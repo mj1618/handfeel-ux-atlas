@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is on call now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pc1{--p:var(--c1)}.pc2{--p:var(--c2)}.pc3{--p:var(--c3)}.pc4{--p:var(--c4)}.pc5{--p:var(--c5)}.pc6{--p:var(--c6)}
+.end-note{margin-top:var(--sp-6)}
+.teams { display: grid; }
+.team { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, 1.1fr) 150px; gap: var(--sp-2) var(--sp-6); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+.team:last-child { border-bottom: 1px solid var(--line); }
+.team h2 { font-size: var(--fs-14); font-weight: 600; margin: 0; }
+.team p { margin: 0; }
+.duty { display: flex; gap: var(--sp-3); align-items: center; min-width: 0; }
+.duty b { display: block; font-size: var(--fs-20); line-height: 1.25; font-weight: 600; }
+.duty .none { color: var(--bad); }
+.duty > span:last-child { min-width: 0; }
+.find { max-width: 420px; }
+.chain { list-style: none; margin: 0; padding: 0; display: grid; }
+.chain li { display: grid; grid-template-columns: auto 1fr auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.chain li:first-child { border-top: 0; }
+.chain li[aria-current] b { font-size: var(--fs-16); }
+.chain li:not([aria-current]) b { font-weight: 400; }
+@media (max-width: 859px) {
+  .team { grid-template-columns: minmax(0, 1fr) auto; }
+  .team > :nth-child(1) { grid-column: 1 / -1; }
+  .team > :nth-child(2) { grid-column: 1; }
+  .team > :nth-child(4) { grid-column: 2; grid-row: 2; }
+  .team > :nth-child(3) { grid-column: 1 / -1; }
+  .covers { display: none; }
+  .find { max-width: none; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>On call now</h1></div>
+    <p class="ui-pagehead__lead">Monday 28 December, 2:10 pm</p>
+  </header>
+  <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="What is not working?" aria-label="Find a team by what is not working" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <section class="teams" id="teams" aria-label="Teams"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="call" aria-labelledby="call-t" data-ui-strict>
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="call-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Stop calling"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><ol class="chain" id="chain"></ol></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="noans"></button><button class="ui-btn ui-btn--primary" id="ans"></button></div>
+</dialog>
+<script>
+/* Shared by all options: the people, and time as hours since Monday 28 December 2026, 0:00 */
+const P = {
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, tel: '0491 570 006' },
+  tom: { n: 'Tom Whitfield', i: 'TW', c: 1, tel: '0491 570 156' },
+  aisha: { n: 'Aisha Karim', i: 'AK', c: 3, tel: '0491 570 157' },
+  lukas: { n: 'Lukas Brandt', i: 'LB', c: 2, tel: '0491 570 158' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 4, tel: '0491 570 159' },
+  ravi: { n: 'Ravi Menon', i: 'RM', c: 6, tel: '0491 570 110' }
+};
+const first = id => P[id].n.split(' ')[0];
+const $ = id => document.getElementById(id);
+const NOW = 14 + 10 / 60, DAY = 24, WEEK = 168;
+const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateOf = h => new Date(2026, 11, 28 + Math.floor(h / 24));
+const dow = h => DN[((Math.floor(h / 24) % 7) + 7) % 7];
+const dayText = h => { const d = dateOf(h); return `${dow(h)} ${d.getDate()} ${MN[d.getMonth()]}`; };
+const timeText = h => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440, H = Math.floor(m / 60), M = m % 60; return `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const when = h => `${dayText(h)}, ${timeText(h)}`;
+const avatar = (id, size = '') => `<span class="ui-avatar ui-avatar--${P[id].c} ${size}" aria-hidden="true">${P[id].i}</span>`;
+/* people take turns: one after the other, len hours each */
+const turns = (people, start, len, from, to) => { const out = []; for (let k = Math.floor((from - start) / len); start + k * len < to; k++) out.push({ a: start + k * len, b: start + (k + 1) * len, who: people[((k % people.length) + people.length) % people.length] }); return out; };
+/* what counts: the first list that has somebody wins; gaps come out with who: null */
+function resolve(lists, from, to) {
+  const cuts = [...new Set([from, to, ...lists.flat().flatMap(s => [s.a, s.b])])].filter(x => x >= from && x <= to).sort((x, y) => x - y), out = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const a = cuts[i], b = cuts[i + 1]; let hit = null, src = -1;
+    lists.some((l, n) => { const s = l.find(s => s.a <= a && s.b >= b); if (s) { hit = s; src = n; } return !!s; });
+    const last = out[out.length - 1];
+    if (last && last.who === (hit ? hit.who : null) && last.src === src) last.b = b; else out.push({ a, b, who: hit ? hit.who : null, src });
+  }
+  return out;
+}
+const TEAMS = [
+  { id: 'shop', n: 'Online shop', covers: 'Website, basket, checkout', words: 'site down search images orders page', who: 'priya', until: 7 * 24 + 9, then: [['lukas', 5], ['mei', 15]] },
+  { id: 'pay', n: 'Payments', covers: 'Cards, refunds, payouts', words: 'card declined terminal money', who: 'aisha', until: 24 + 9, then: [['priya', 5], ['mei', 15]] },
+  { id: 'wh', n: 'Warehouse systems', covers: 'Scanners, labels, stock', words: 'printer barcode packing courier', who: 'tom', until: 7 * 24 + 9, then: [['aisha', 5], ['mei', 15]] },
+  { id: 'net', n: 'Network and phones', covers: 'Internet, wifi, phone lines', words: 'vpn slow offline', who: 'lukas', until: 18, then: [['tom', 10], ['mei', 20]] },
+  { id: 'desk', n: 'Laptops and accounts', covers: 'Passwords, email, laptops', words: 'login locked password new starter', who: 'ravi', until: 17, then: [['lukas', 30]], hours: true }
+];
+let taken = {}, team = null, step = 0, left = 0, timer = 0;
+const until = t => { const d = Math.floor(t.until / 24); return d === 0 ? `Until ${timeText(t.until)} today` : d === 1 ? `Until tomorrow, ${timeText(t.until)}` : `Until ${when(t.until)}`; };
+const chainOf = t => (t.who ? [[t.who, 0]] : []).concat(t.then);
+function draw() {
+  const q = $('q').value.trim(), list = TEAMS.filter(t => ui.matches([t.n, t.covers, t.words, t.who ? P[t.who].n : ''].join(' '), q));
+  $('teams').innerHTML = list.map(t => {
+    const c = chainOf(t), on = taken[t.id], rest = c.slice(1);
+    return `<article class="team"><div><h2>${ui.mark(t.n, q)}</h2><p class="ui-small ui-muted covers">${ui.mark(t.covers, q)}</p></div>
+      <div class="duty">${t.who ? avatar(t.who, 'ui-avatar--lg') + `<span><b>${P[t.who].n}</b><span class="ui-small ui-muted">${until(t)}</span></span>` : `<span class="ui-avatar ui-avatar--lg ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span><span><b class="none">Nobody</b><span class="ui-small ui-muted">Until tomorrow, 9 am</span></span>`}</div>
+      <p class="ui-small">${on ? `<span class="ui-badge ui-badge--good">${first(on.who)} is on it since ${on.at}</span>` : t.who ? `<span class="ui-muted">If no answer:</span><br>${rest.map(([p, m]) => `${first(p)} after ${m} min`).join(', ')}` : `Calls go to ${P[c[0][0]].n}`}</p>
+      <button class="ui-btn ui-btn--lg" style="justify-self:end" data-call="${t.id}">${ui.icon('phone')}Call ${first(c[0][0])}</button></article>`;
+  }).join('') || `<div class="ui-empty"><h3>No team covers “${ui.escape(q)}”</h3><p>Mei Tanaka, IT manager, takes everything else.</p><div class="ui-empty__actions"><button class="ui-btn" data-call="other">${ui.icon('phone')}Call Mei</button></div></div>`;
+}
+const OTHER = { id: 'other', n: 'Everything else', who: 'mei', then: [] };
+const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function drawCall() {
+  const c = chainOf(team), over = step >= c.length;
+  $('call-t').textContent = over ? 'Nobody answered' : `Calling ${P[c[step][0]].n}`;
+  $('chain').innerHTML = c.map(([p], i) => `<li ${i === step ? 'aria-current="step"' : ''}>${avatar(p, i === step ? 'ui-avatar--lg' : '')}<span class="ui-two ui-two--wrap"><b>${P[p].n}</b><small>${i < step ? 'No answer' : i === step ? `${P[p].tel}` : 'Next'}</small></span><span class="ui-small ui-muted ui-num" ${i === step ? 'id="count"' : ''}></span></li>`).join('');
+  $('ans').textContent = over ? `Start again with ${first(c[0][0])}` : `${first(c[step][0])} answered`;
+  $('noans').hidden = over; if (!over) $('noans').textContent = c[step + 1] ? `No answer, call ${first(c[step + 1][0])}` : 'No answer';
+  left = over || !c[step + 1] ? 0 : (c[step + 1][1] - c[step][1]) * 60; tick(0);
+}
+function tick(by = 1) { const el = $('count'); if (!el) return; if (!left) { el.textContent = ''; return; } left -= by; if (left <= 0) return next(); el.textContent = `Next person in ${clock(left)}`; }
+function next() { step++; drawCall(); ui.settle($('call')); ui.say($('call-t').textContent); }
+function start(id) { team = id === 'other' ? OTHER : TEAMS.find(t => t.id === id); step = 0; drawCall(); ui.open('call'); clearInterval(timer); timer = setInterval(tick, 1000); }
+$('q').addEventListener('input', draw);
+$('teams').addEventListener('click', e => { const b = e.target.closest('[data-call]'); if (b) start(b.dataset.call); });
+$('noans').addEventListener('click', next);
+$('ans').addEventListener('click', () => {
+  const c = chainOf(team); if (step >= c.length) { step = 0; drawCall(); return; }
+  const who = c[step][0], id = team.id; taken[id] = { who, at: '2:10 pm' }; ui.close('call'); draw();
+  ui.toast(`${first(who)} is on it. The others are not called.`, { kind: 'good', action: 'Undo', onAction() { delete taken[id]; draw(); } });
+});
+$('call').addEventListener('close', () => clearInterval(timer));
+if (ui.state === 'nobody-on-duty') Object.assign(TEAMS[1], { who: null, then: [['mei', 0]] });
+if (ui.state === 'search') $('q').value = 'card';
+if (ui.state === 'not-found') $('q').value = 'coffee machine';
+draw();
+if (ui.state === 'calling') queueMicrotask(() => { start('shop'); step = 1; drawCall(); });
+</script>
+</body>
+</html>

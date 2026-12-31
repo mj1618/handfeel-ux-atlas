@@ -84,3 +84,4 @@ Settings on top, then two photos in a row. One photo opens as a sheet. Save stay
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - Alternative to [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md): Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 - Alternative to [One design in many sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/one-design-many-sizes.md): Tick the sizes you need; text, photo and button are arranged anew in each one.
+- Alternative to [Batch watermark with free placement](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos/batch-watermark.md) in Text, captions and watermarks on photos: One name for all photos. Drag it on a single photo to move only that one.

@@ -76,3 +76,5 @@ The same rules help people with a screen reader. The keyboard of the phone stays
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md): Delete, cancel or close something without losing the wrong thing.
 - [Focus kept in a dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-kept-in-a-dialog.md): Tab goes round inside the dialog. Closing puts you back on its button.
 - Alternative to [Skip link](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/skip-link.md): The first Tab shows a link that jumps over the menu to the content.
+- Alternative to [Focus moves to the message](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/focus-moves-to-the-message.md) in Text for screen readers: The focus jumps to the message, so it is read and the next Tab is the fix.
+- Alternative to [Page change announcement (route announcer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/page-change-announcement.md) in Text for screen readers: Says the name of the new page when the app changes it without loading.

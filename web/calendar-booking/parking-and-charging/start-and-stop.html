@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start and stop parking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pk { min-height: 100dvh; display: grid; align-content: center; justify-items: center; padding: var(--sp-8) var(--sp-4); box-sizing: border-box; } .pk :is(h1, h2, p, dl, dd, ul, ol) { margin: 0; } .pk > section { width: 100%; max-width: 560px; display: grid; gap: var(--sp-6); } .pk [hidden] { display: none !important; }
+  .plate { display: inline-block; padding: 1px 8px; border: 1.5px solid var(--text); border-radius: var(--r-sm); font: 600 var(--fs-14)/22px var(--font-mono); letter-spacing: .04em; white-space: nowrap; } .huge { font-size: 64px; line-height: 70px; font-weight: 600; letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .huge small { display: block; font-size: var(--fs-20); line-height: 30px; letter-spacing: -.01em; }
+  h1:focus { outline: 0; } .skip { position: fixed; left: var(--sp-4); bottom: var(--sp-4); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .pk { align-content: start; padding: var(--sp-5) var(--sp-4) 72px; } .huge { font-size: 56px; line-height: 62px; } }
+  .pk > section { max-width: 440px; } .go { min-height: 120px; font-size: 28px; letter-spacing: -.015em; border-radius: var(--r-lg); } .bar { height: 8px; border-radius: 4px; background: var(--line-press); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--text); } .is-long .bar i { background: var(--warn); } .ends { display: flex; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-2) !important; } .where { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main class="pk"><section id="s" aria-label="Parking"><div class="where"><div><b>Church Street, zone 4120</b><p class="ui-small ui-muted">$4.20 an hour, by the minute</p></div><button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="cars" aria-label="Car, change" id="carB"><span class="plate" data-ui-label id="plate">1QK 7TD</span><i data-ui-icon="chevron-down sm"></i></button><span class="plate" id="plateF" hidden></span></div>
+  <div id="ready" class="ui-stack"><button class="ui-btn ui-btn--primary ui-btn--block go" type="button" id="start">Start parking</button><p>Press stop when you leave. You pay for the minutes you stayed.</p></div>
+  <div id="run" class="ui-stack ui-stack--lg" hidden><div><h1 class="huge" id="big" tabindex="-1"></h1></div><div id="ask" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Still parked?</p><p>In <span id="askT"></span> you reach the longest stay and must move the car.</p></div></div>
+    <button class="ui-btn ui-btn--primary ui-btn--block go" type="button" id="stop" style="min-height:88px">Stop parking</button>
+    <div><div class="bar" aria-hidden="true"><i id="fill"></i></div><p class="ends ui-small ui-muted"><span id="since"></span><span id="auto"></span></p></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked id="rem"><span>Ask me every hour if I am still parked</span></label></div>
+  <div id="end" class="ui-stack ui-stack--lg" hidden><h1 class="huge" id="sum" tabindex="-1"></h1><p id="how"></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" id="again">Done</button><button class="ui-btn" type="button" id="back">I am still parked</button></div></div></section></main>
+<div class="ui-menu" id="cars" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>1QK 7TD</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>1MC 4RP</span></button></div>
+<button class="ui-btn ui-btn--ghost ui-btn--sm skip ui-muted" type="button" id="skip" hidden>Demo: skip 20 min</button>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, st = ui.state;
+const T = (m) => { const n = Math.round(612 + m), h = Math.floor(n / 60) % 24, x = n % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')}\u00a0${h < 12 ? 'am' : 'pm'}`; }; /* minutes after 10:12 am */
+const span = (m) => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; }, RATE = 4.2 / 60, cost = (m) => ui.money(Math.round(m * RATE * 100) / 100);
+let mode = 'ready', t = 0; const MAX = 180; if (st === 'running') { mode = 'run'; t = 47; } if (st === 'still-parked') { mode = 'run'; t = 162; } if (st === 'stopped') { mode = 'end'; t = 47; } if (st === 'stopped-by-itself') { mode = 'end'; t = 180; }
+function draw() { ['ready', 'run', 'end'].forEach((m) => { $('#' + m).hidden = m !== mode; }); $('#skip').hidden = mode !== 'run'; const long = t >= 150; $('#carB').hidden = mode !== 'ready'; $('#plateF').hidden = mode === 'ready'; $('#plateF').textContent = $('#plate').textContent;
+  if (mode === 'run') { $('#big').innerHTML = `${cost(Math.floor(t))}<small>${t < 1 ? 'Just started' : `for ${span(Math.floor(t))}`}</small>`; $('#fill').style.width = `${t / MAX * 100}%`; $('#since').textContent = `Since ${T(0)}`; $('#auto').textContent = `Stops by itself at ${T(MAX)}`; $('#ask').hidden = !long; $('#askT').textContent = span(MAX - t); $('#s').classList.toggle('is-long', long); }
+  if (mode === 'end') { const m = Math.max(1, Math.floor(t)); $('#sum').innerHTML = `${cost(m)}<small>paid for ${span(m)}</small>`; $('#how').textContent = t >= MAX ? `Parking stopped by itself at ${T(MAX)}, the longest stay. If the car is still there, move it now.` : `${T(0)} to ${T(m)}, on Visa ending 4471.`; $('#back').hidden = t >= MAX; } }
+const to = (m, f) => { mode = m; draw(); $(f).focus({ preventScroll: true }); ui.settle($('#' + m)); }; $('#start').onclick = () => { t = 0; to('run', '#big'); ui.say('Parking started'); }; $('#stop').onclick = () => { to('end', '#sum'); }; $('#back').onclick = () => { to('run', '#big'); ui.toast('Still running. Nothing was charged.'); }; $('#again').onclick = () => { t = 0; to('ready', '#start'); };
+const pass = (m) => { if (mode !== 'run') return; const h = Math.floor(t / 60); t = Math.min(MAX, t + m); if (t >= MAX) { to('end', '#sum'); return; } draw(); if ($('#rem').checked && Math.floor(t / 60) > h) ui.toast(`${span(Math.floor(t))} so far. Still parked?`, { action: 'Stop', ms: 10000, onAction() { to('end', '#sum'); } }); }; setInterval(() => { if (!window.hf?.paused) pass(1 / 60); }, 1000); $('#skip').onclick = () => pass(20);
+$('#rem').onchange = (e) => ui.toast(e.target.checked ? 'We ask every hour' : `We only tell you before ${T(MAX)}`); draw();
+</script>
+</body>
+</html>

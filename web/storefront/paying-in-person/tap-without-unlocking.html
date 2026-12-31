@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap on public transport without unlocking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, p { margin: 0; } h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.stage { box-sizing: border-box; max-width: 1080px; min-height: 100vh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6) 72px; align-items: center; }
+.stage > * { min-width: 0; }
+.who { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; }
+.phone { box-sizing: border-box; position: relative; width: 352px; height: 664px; margin: 0 auto; padding: 28px 24px 24px; border-radius: 40px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press), 0 0 0 9px var(--surface-2), 0 0 0 10px var(--line-press); overflow: hidden; display: flex; flex-direction: column; }
+.view { flex: 1; display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; } .view[hidden] { display: none; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); text-align: center; } .mid > * { max-width: 100%; }
+.amount { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { display: grid; gap: var(--sp-2); }
+.ok, .no { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .no { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .ok .ui-icon, .no .ui-icon { width: 36px; height: 36px; }
+.qr { box-sizing: border-box; max-width: 100%; margin: 0; padding: 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); line-height: 0; } .qr svg { display: block; width: 100%; height: auto; }
+.pin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .pin button { height: 52px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-20); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; } .pin button:hover { background: var(--wash-3); } .pin button.bare { background: none; }
+.dots { display: flex; gap: 14px; justify-content: center; } .dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-field); } .dots i.on { background: var(--text); box-shadow: none; }
+.bank { box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 16px 18px; border: 0; border-radius: 14px; background: var(--strong); color: var(--on-strong); font: inherit; text-align: left; display: flex; flex-direction: column; justify-content: space-between; } .bank b { font-weight: var(--fw-strong); } .bank span { display: flex; justify-content: space-between; gap: 8px; }
+.bank.is-2 { background: var(--primary); color: var(--on-primary); } .bank.is-3 { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.waves { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.held { touch-action: none; cursor: grab; transition: translate .32s var(--ease-out); } .held.is-moving { cursor: grabbing; transition: none; z-index: 5; }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 0 0 var(--sp-6); gap: var(--sp-5); align-content: start; }
+  .main .phone, .phone.main { width: auto; height: auto; min-height: 560px; margin: 0; padding: var(--sp-6) var(--sp-4); border-radius: 0; box-shadow: 0 1px 0 var(--line-press); }
+  .main > .who { display: none; } .other { padding: 0 var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) { .held { transition: none; } }
+/* ---- this option ---- */
+.phone { background: var(--strong); color: var(--on-strong); cursor: grab; } .phone .quiet { color: inherit; }
+.time { font-size: 72px; line-height: 76px; font-weight: var(--fw-strong); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.trip { box-sizing: border-box; width: 100%; padding: var(--sp-4); border-radius: 16px; background: var(--surface); color: var(--text); display: grid; gap: 4px; text-align: left; } .trip .quiet { color: var(--text-muted); } .trip .big { font-size: 32px; line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.phone .ok, .phone .no { background: var(--surface); }
+.go { animation: pop .3s var(--ease-out); } @keyframes pop { from { scale: .7; } }
+.gate { box-sizing: border-box; width: 100%; max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: stretch; min-height: 420px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: center; }
+.post { box-sizing: border-box; border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); padding: var(--sp-5) var(--sp-4); display: flex; flex-direction: column; align-items: center; gap: var(--sp-5); }
+.pad { width: 136px; height: 136px; flex: none; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 3px var(--text); } .pad .waves { width: 64px; height: 64px; rotate: -90deg; } .pad .ui-icon { width: 64px; height: 64px; } .gate:hover .pad { background: var(--wash-1); }
+.gate.is-open .pad { background: var(--good); color: var(--surface); box-shadow: none; } .gate.is-shut .pad { background: var(--bad); color: var(--surface); box-shadow: none; }
+.wing { display: flex; align-items: center; overflow: hidden; } .wing i { display: block; width: 100%; height: 190px; border-radius: 0 60px 60px 0; background: color-mix(in oklab, var(--text) 22%, var(--surface)); transform-origin: left; transition: transform .35s var(--ease-out); } .gate.is-open .wing i { transform: scaleX(.08); }
+.dead { flex: 1; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; }
+@media (max-width: 860px) { .other { order: -1; padding: 0; } .other .who { display: none; } .stage { gap: 0; padding: 0; } .main .phone { min-height: calc(min(100vh, 844px) - 108px); box-shadow: none; } .gate { min-height: 0; grid-template-columns: minmax(0, 1fr) 72px; } .post { border-radius: 0; box-shadow: none; flex-direction: row; text-align: left; padding: var(--sp-4); } .pad { width: 72px; height: 72px; } .pad .waves, .pad .ui-icon { width: 38px; height: 38px; } .wing i { height: 72px; } .held { touch-action: auto; } }
+@media (prefers-reduced-motion: reduce) { .go { animation: none; } .wing i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="main" aria-label="Your phone, locked"><p class="who">Your phone, locked</p>
+    <div class="phone" id="phone">
+      <div class="view" data-s="locked in out low ask"><div class="mid" style="justify-content:flex-start;padding-top:20px"><i data-ui-icon="lock"></i><p class="time" id="time">8:41</p><p id="day">Monday 28 December</p></div>
+        <div class="mid" id="msg" role="status" style="justify-content:flex-end"></div>
+        <div class="foot" data-s="low ask" hidden><button class="ui-btn ui-btn--xl ui-btn--block" id="fix"></button></div></div>
+      <div class="view" data-s="dead" hidden><div class="dead"><i data-ui-icon="bolt"></i><p class="lead">Battery empty</p><p class="quiet">Your travel card still works for a while.</p></div></div>
+    </div></section>
+  <section class="other" aria-label="Station gate"><p class="who">Station gate</p>
+    <button class="gate" id="gate"><span class="post"><span class="pad" id="pad"></span><span><span class="lead" style="display:block" id="gt"></span><span class="quiet" id="gs"></span></span></span><span class="wing"><i></i></span></button></section>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let step = '';
+/* every part with data-s="a b" is shown in the steps it names */
+function show(name) { step = name; document.body.dataset.step = name; for (const el of document.querySelectorAll('[data-s]')) el.hidden = !el.dataset.s.split(' ').includes(name); }
+/* after a press took its own button away, the focus goes to what came instead */
+function land(id) { const el = $(id); if (el) { el.focus({ preventScroll: true }); if (el.closest('button')) ui.settle(el); } }
+const WAVES = '<svg class="waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a7 7 0 0 1 0 6M10 6.500a12 12 0 0 1 0 11M14 4a17 17 0 0 1 0 16"/></svg>';
+for (const el of document.querySelectorAll('[data-waves]')) el.innerHTML = WAVES;
+/* pick something up and hold it to a target: drag it there, or press it and it goes by itself */
+function carry(el, target, { touch, leave, auto = true, buttons = false }) {
+  let from = null, moved = false, on = false, busy = false; el.classList.add('held');
+  const near = () => { const a = el.getBoundingClientRect(), b = target().getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 24 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 24; };
+  const home = () => { el.classList.remove('is-moving'); el.style.translate = ''; if (on) { on = false; leave?.(); } };
+  el.addEventListener('pointerdown', (e) => { if (busy || e.button || (buttons && e.target.closest('button, select, input, a'))) return; from = [e.clientX, e.clientY]; moved = false; });
+  addEventListener('pointermove', (e) => { if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (!moved && Math.hypot(x, y) < 6) return; moved = true; el.classList.add('is-moving'); el.style.translate = `${x}px ${y}px`; const n = near(); if (n && !on) { on = true; touch(); } else if (!n && on) { on = false; leave?.(); } });
+  const up = () => { if (!from) return; from = null; if (moved) { home(); setTimeout(() => { moved = false; }, 0); } }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  async function go() { if (busy || moved) return; busy = true; const a = el.getBoundingClientRect(), b = target().getBoundingClientRect(), side = b.left > a.right - 40; if (a.width < innerWidth - 40) el.style.translate = side ? `${Math.round(b.left - a.right + 48)}px 0` : `${Math.round(b.left + b.width / 2 - a.left - a.width / 2)}px ${Math.round(b.top + b.height * .3 - a.top - a.height / 2)}px`; await wait(340); on = true; await touch(); await wait(260); el.style.translate = ''; on = false; busy = false; }
+  if (auto) el.addEventListener('click', go); return { go, get on() { return on; } };
+}
+/* ---- this option ---- */
+const FARE = 4.2; let bal = 18.2, inside = false, dead = false, mode = '', reading = false, back = 0;
+const trip = (a, b, c, ok) => `<span class="${ok ? 'ok' : 'no'} go">${ui.icon(ok ? 'check' : 'x')}</span><div class="trip"><span class="quiet">Travel card</span><span class="big">${a}</span><span>${b}</span><span class="quiet">${c}</span></div>`;
+function gate(cls, icon, title) { $('gate').className = 'gate ' + cls; $('pad').innerHTML = icon ? ui.icon(icon) : WAVES; $('gt').textContent = title; $('gs').textContent = inside && step !== 'in' ? 'Harrow Street' : 'Central'; $('gate').setAttribute('aria-label', `${title}. Hold the phone to the gate at ${$('gs').textContent}`); }
+function idle() { clearTimeout(back); show(dead ? 'dead' : 'locked'); $('msg').innerHTML = `<p class="quiet">${inside ? 'Travelling since 8:41 am from Central' : 'Travel card ready'}</p>`; $('time').textContent = inside ? '9:03' : '8:41'; gate('', '', inside ? 'Tap to get out' : 'Tap to get in'); }
+async function touch(now) {
+  if (reading) return; if (step !== 'locked' && step !== 'dead') idle(); if (now !== 'now') { reading = true; await wait(260); reading = false; navigator.vibrate?.(inside ? [30, 60, 30] : 30); }
+  if (mode === 'ask') { show('ask'); $('msg').innerHTML = trip('Unlock to pay', 'No card is set for travel', 'Pick one once, then you never unlock at a gate', false); $('fix').textContent = 'Use Travel ••5518 for travel'; gate('is-shut', 'x', 'See your phone'); return; }
+  if (!inside && bal < FARE) { show('low'); $('msg').innerHTML = trip(ui.money(bal), 'Not enough for a trip', `A trip costs up to ${ui.money(FARE)}`, false); $('fix').textContent = 'Add $20'; gate('is-shut', 'x', 'Not enough money'); return; }
+  if (!inside) { show(dead ? 'dead' : 'in'); $('msg').innerHTML = trip('Go', 'In at Central, 8:41 am', `${ui.money(bal)} left`, true); gate('is-open', 'check', 'Go'); ui.say('Go'); inside = true; }
+  else { bal = Math.round((bal - FARE) * 100) / 100; show(dead ? 'dead' : 'out'); $('msg').innerHTML = trip(ui.money(FARE), 'Central to Harrow Street', `${ui.money(bal)} left`, true); gate('is-open', 'check', 'Goodbye'); $('gs').textContent = 'Harrow Street'; ui.say(`Trip ${ui.money(FARE)}`); inside = false; }
+  back = setTimeout(idle, 3200);
+}
+const c = carry($('phone'), () => $('gate'), { touch: () => touch(), auto: false, buttons: true }); $('gate').onclick = () => (innerWidth <= 860 ? touch() : c.go());
+$('fix').onclick = async () => { const b = $('fix'); if (mode === 'ask') mode = ''; else { b.setAttribute('aria-busy', 'true'); await wait(700); b.removeAttribute('aria-busy'); bal += 20; } idle(); $('gate').focus({ preventScroll: true }); ui.say('Ready. Hold the phone to the gate again.'); };
+function start() { const s = ui.state; bal = s === 'too-little-money' ? 1.1 : 18.2; inside = s === 'getting-out'; dead = s === 'battery-empty'; mode = s === 'no-travel-card' ? 'ask' : ''; idle(); if (s === 'too-little-money' || s === 'no-travel-card') touch('now'); if (s === 'gate-open') { touch('now'); clearTimeout(back); } }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

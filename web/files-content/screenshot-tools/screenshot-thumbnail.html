@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot thumbnail</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; overflow: hidden; }
+.stage { position: relative; height: 100dvh; min-height: 520px; overflow: hidden; background: var(--surface-2); }
+.desk { position: absolute; inset: 0; container-type: size; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.win--app { left: 5cqw; top: 5cqh; width: min(780px, 62cqw); height: 68cqh; }
+.win--chat { right: 5cqw; top: 15cqh; width: min(300px, 25cqw); height: 46cqh; }
+.win__bar { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+.win__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-press); }
+.win__bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { flex: 1; min-height: 0; padding: 20px 24px; overflow: hidden; }
+.app__t { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+.app__r { display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1.5fr) 76px 78px; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.app__r > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app__r--h { min-height: 32px; font-size: 12px; color: var(--text-muted); }
+.app__r .n { text-align: right; font-variant-numeric: tabular-nums; }
+.app__r .m { color: var(--text-muted); font-size: 13px; }
+.app__r .late { color: var(--bad); font-weight: 500; }
+.chat { padding: 14px; font-size: 13px; display: grid; gap: 8px; align-content: start; }
+.chat p { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.chat small { color: var(--text-muted); font-size: 12px; }
+@container (max-width: 700px) {
+  .win--app { left: 12px; right: 12px; top: 12px; width: auto; height: 62cqh; }
+  .win--chat { display: none; }
+  .app { padding: 16px 14px; }
+  .app__r { grid-template-columns: 40px minmax(0, 1fr) 66px 62px; gap: 8px; font-size: 13px; }
+  .app__r .m { grid-column: 2 / -1; grid-row: 2; margin-top: -8px; padding-bottom: 6px; font-size: 12px; }
+  .app__r--h .m { display: none; }
+}
+.shot { position: relative; text-align: left; overflow: hidden; background: var(--surface-2); flex: none; max-width: 100%; }
+.shot > .desk { inset: auto; left: 0; top: 0; transform-origin: 0 0; }
+.desk .win--app { height: 58cqh; }
+.top { position: absolute; inset: 0 0 auto; height: 48px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 3; }
+.desk { top: 49px; }
+.msg { position: absolute; right: 24px; top: 78px; width: min(300px, 27%); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 14px; box-sizing: border-box; }
+.msg h2 { margin: 0 0 10px; font-size: 14px; }
+.msg__in { display: grid; gap: 10px; padding: 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
+.msg__in.is-over { outline: 3px solid var(--accent); background: var(--wash-accent); }
+.msg .shot { border-radius: var(--r-sm); border: 1px solid var(--line); }
+.pics { display: flex; flex-wrap: wrap; gap: 6px; } .pics:empty { display: none; }
+.stack { position: absolute; right: 24px; bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; z-index: 2; }
+.th { position: relative; border-radius: 12px; background: var(--surface-float); box-shadow: var(--shadow); border: 1px solid var(--line-press); overflow: hidden; animation: come .32s var(--ease-out); touch-action: none; cursor: grab; }
+@keyframes come { from { transform: translateX(120%); } }
+.th.is-drag { cursor: grabbing; z-index: 9; box-shadow: var(--shadow); animation: none; }
+.th__open { display: block; border: 0; padding: 0; background: none; cursor: inherit; } .th__open:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.th__acts { display: flex; gap: 2px; padding: 6px; border-top: 1px solid var(--line); }
+.th__acts .ui-btn { flex: 1; min-width: 0; }
+.th__left { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: 0 0; }
+.big { display: grid; justify-items: center; } .big .shot { border: 1px solid var(--line); border-radius: var(--r-md); }
+@media (max-width: 700px) {
+  .stage .desk .win--app { height: 34cqh; } .msg { left: 12px; right: 12px; width: auto; top: calc(49px + 12px + (100dvh - 49px) * .34 + 12px); }
+  .stack { right: 12px; bottom: 12px; } .th__acts .ui-btn { min-width: 44px; }
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <h1 class="ui-sr">Screenshot thumbnail</h1>
+  <div class="top"><button class="ui-btn ui-btn--ghost" id="lib" data-ui-popover="saved">Saved <span class="ui-count" id="n">0</span></button><button class="ui-btn ui-btn--primary" id="take">Take screenshot</button></div>
+  <div class="desk" id="desk"><div></div></div>
+  <section class="msg" aria-label="Message to Malik"><h2>To Malik Osei</h2><div class="msg__in" id="drop"><div class="pics" id="pics"></div><textarea class="ui-textarea" rows="2" aria-label="Message">Order 4179 is the late one.</textarea><button class="ui-btn" id="send">Send</button></div></section>
+  <div class="stack" id="stack" role="region" aria-label="New screenshots"></div>
+</main>
+<div class="ui-popover" id="saved" popover aria-label="Saved screenshots"><p class="ui-strong" style="margin:0 0 8px">Saved screenshots</p><div id="list"></div></div>
+<dialog class="ui-dialog ui-dialog--xl" id="view"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Orders, 28 December</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body big" id="big"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="vcopy">Copy</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const ORDERS = [
+  ['4182', 'Margaux Oyelaran', 'margaux.oyelaran@mailbox.example', '412.50', 'To pack'],
+  ['4181', 'Bellbird Primary School', 'office@bellbird.example', '1,290.00', 'To pack'],
+  ['4179', 'Tobias Lindqvist', 'tobias@lindqvist.example', '86.00', 'Late'],
+  ['4178', 'Okafor and Daughters', 'orders@okafor.example', '638.40', 'Sent'],
+  ['4175', 'Ailsa McKinnon', 'ailsa.mck@mailbox.example', '318.40', 'Sent'],
+  ['4174', 'Hana Petrov', 'hana.petrov@mailbox.example', '54.90', 'Sent']];
+const deskHTML = () => `<div class="win win--app" data-win="Orders"><div class="win__bar"><i></i><i></i><i></i><span>Harrow Street, shop admin</span></div>
+  <div class="app"><p class="app__t">Orders</p><div class="app__r app__r--h"><span>Order</span><span>Customer</span><span class="m">Email</span><span class="n">Total</span><span>State</span></div>
+  ${ORDERS.map(o => `<div class="app__r"><span>${o[0]}</span><span>${o[1]}</span><span class="m">${o[2]}</span><span class="n">$${o[3]}</span><span class="${o[4] === 'Late' ? 'late' : ''}">${o[4]}</span></div>`).join('')}</div></div>
+  <div class="win win--chat" data-win="Chat"><div class="win__bar"><i></i><i></i><i></i><span>Malik Osei</span></div><div class="chat"><p>Which order is late?</p><small>9:12 am</small></div></div>`;
+document.querySelectorAll('.desk').forEach(d => { if (!d.children.length) d.innerHTML = deskHTML(); });
+/* A picture of part of the desk: a copy of it, cut to r and drawn w pixels wide. */
+function shot(desk, r, w) {
+  const s = w / r.w, box = document.createElement('div'), c = desk.cloneNode(true);
+  box.className = 'shot'; box.style.width = w + 'px'; box.style.height = Math.round(r.h * s) + 'px';
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'Screenshot of the orders list');
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.inert = true;
+  c.style.cssText = `width:${desk.offsetWidth}px;height:${desk.offsetHeight}px;transform:scale(${s}) translate(${-r.x}px,${-r.y}px)`;
+  box.append(c); return box;
+}
+const rectIn = (el, root) => { const a = el.getBoundingClientRect(), b = root.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const stage = $('stage'), desk = $('desk'); desk.innerHTML = deskHTML(); desk.querySelector('.win--chat').remove();
+const LIFE = 8000, saved = []; let no = 0;
+const small = () => innerWidth < 700, area = () => rectIn(desk.querySelector('.win--app'), desk);
+function savedList() { $('n').textContent = saved.length; $('list').innerHTML = saved.length ? `<ul class="ui-list ui-list--flush">${saved.map(s => `<li><span class="ui-list__row"><i data-ui-icon="image"></i><span>${s}</span></span></li>`).join('')}</ul>` : '<p class="ui-small ui-muted" style="margin:0">Nothing saved yet.</p>'; }
+function save(name) { saved.unshift(name); savedList(); }
+function leave(t, why) { if (t.gone) return; t.gone = true; const had = t.contains(document.activeElement); cancelAnimationFrame(t.raf); t.remove(); if (why === 'save') { save(t.name); ui.say('Saved'); } if (had) ($('stack').querySelector('button') || $('take')).focus(); }
+function attach(t) { const p = shot(desk, area(), 96); p.style.animation = 'none'; $('pics').append(p); leave(t); ui.say('Added to the message'); }
+function add(hold) {
+  const t = document.createElement('div'); t.className = 'th'; t.name = `Orders ${++no}.png`; t.left = LIFE; t.hold = hold;
+  const w = small() ? 180 : 320; t.innerHTML = `<button class="th__open" aria-label="Open ${t.name}"></button><div class="th__acts"></div>`;
+  t.firstChild.append(shot(desk, area(), w));
+  const acts = [['copy', 'Copy', () => { leave(t, 'save'); ui.toast('Copied'); }], ['paperclip', 'Add to message', () => attach(t)], ['download', 'Save now', () => { leave(t, 'save'); ui.toast('Saved'); }], ['trash', 'Delete', () => { const n = t.name; leave(t); ui.toast(n + ' deleted', { action: 'Undo', onAction() { save(n); } }); }]];
+  acts.forEach(([i, l, f]) => { const b = document.createElement('button'); b.className = 'ui-btn ui-btn--ghost ui-btn--icon'; b.dataset.uiTip = l; b.setAttribute('aria-label', l); b.innerHTML = ui.icon(i); b.onclick = f; t.lastChild.append(b); });
+  t.firstChild.onclick = () => { if (t.moved) { t.moved = false; return; } $('big').replaceChildren(shot(desk, area(), Math.min(innerWidth - 48, 900))); t.hold = true; ui.open('view', t.firstChild); $('vcopy').onclick = () => { ui.close('view'); leave(t, 'save'); ui.toast('Copied'); }; };
+  if (!hold) { const l = document.createElement('i'); l.className = 'th__left'; t.append(l); let last = performance.now();
+    const step = now => { const d = now - last; last = now; if (!t.matches(':hover, :focus-within, .is-drag') && !t.hold && !hf.paused) { t.left -= d; l.style.transform = `scaleX(${Math.max(0, t.left / LIFE)})`; if (t.left <= 0) return leave(t, 'save'); } t.raf = requestAnimationFrame(step); }; t.raf = requestAnimationFrame(step); }
+  let d = null;
+  t.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.th__acts')) return; d = { x: e.clientX, y: e.clientY, on: false }; });
+  addEventListener('pointermove', e => { if (!d) return; const x = e.clientX - d.x, y = e.clientY - d.y; if (!d.on && Math.hypot(x, y) < 6) return; d.on = true; t.classList.add('is-drag'); t.style.transform = `translate(${x}px,${y}px)`; $('drop').classList.toggle('is-over', over(e)); });
+  const up = e => { if (!d) return; const on = d.on, x = e.clientX - d.x; d = null; if (!on) return; t.moved = true; setTimeout(() => { t.moved = false; }); t.classList.remove('is-drag'); $('drop').classList.remove('is-over'); if (e.type === 'pointerup' && over(e)) return attach(t); if (e.type === 'pointerup' && x > 60) return leave(t, 'save'); t.style.transform = ''; };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  const st = $('stack'); st.append(t); while (st.children.length > (small() ? 1 : 2)) leave(st.firstElementChild, 'save'); return t;
+}
+const over = e => { const r = $('drop').getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; };
+$('take').onclick = () => { add(false); ui.say('Screenshot taken. It is saved in 8 seconds.'); };
+$('send').onclick = () => { $('pics').replaceChildren(); $('drop').querySelector('textarea').value = ''; ui.toast('Sent to Malik'); };
+document.addEventListener('ui:state', () => { savedList(); if (ui.state === 'none') return; if (ui.state === 'attached') { attach(add(true)); return; } add(true); if (ui.state === 'two') add(true); });
+</script>
+</body>
+</html>

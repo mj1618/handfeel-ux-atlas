@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal intake form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+/* this option */
+main { max-width: 600px; margin-inline: auto; padding: 24px 24px 48px; display: grid; gap: 32px; } .brand { font-weight: var(--fw-strong); display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 40px; }
+#view { display: grid; gap: 24px; } #view > * { min-width: 0; } .answers { display: grid; gap: 8px; } .answers button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; text-align: start; cursor: pointer; } .answers button:hover { background: var(--wash-1); } .answers button[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); } .answers button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .answers svg { color: var(--text-muted); flex: none; }
+.due { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .lead { font-size: var(--fs-16); line-height: 26px; }
+.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .slots .ui-choice { min-height: 48px; } .told { border-top: 1px solid var(--line); } .told div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; } .told dt { color: var(--text-muted); font-size: var(--fs-13); } .told dd { grid-row: 2; } .told .ui-btn { grid-row: 1 / 3; grid-column: 2; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 640px) { main { padding: 12px 16px 32px; gap: 20px; } }
+</style>
+</head>
+<body>
+<main><div class="brand"><span>Carrow Legal</span><a class="ui-btn ui-btn--ghost" href="#x" data-demo><i data-ui-icon="phone"></i>0491 570 110</a></div>
+<div id="view"></div>
+<footer class="q">Example firm. The 21 days, 6 months and 1 year follow Legal Aid NSW, read in December 2026. General information, not legal advice.</footer></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+const left = (iso) => { const n = away(iso); return n < 0 ? (n === -1 ? '1 day late' : -n + ' days late') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* this option */
+// Each question knows which one follows. The answers decide how many there are.
+let A = {}, at = 'topic', trail = [];
+const lodge = () => plus(A.last, 21);
+const Q = {
+  topic: { q: 'What do you need help with?', hint: 'Up to 4 short questions, then you see if we can help.', o: { job: 'I lost my job', pay: 'I was not paid properly', home: 'A problem with my landlord', other: 'Something else' }, to: () => ({ job: 'last', pay: 'still', home: 'homewhat', other: 'end' })[A.topic] },
+  last: { q: 'When did your job end?', hint: 'Your last day, or the day they told you, whichever was later.', date: true, to: () => 'worked' },
+  worked: { q: 'How long had you worked there?', o: { less: 'Less than 6 months', mid: '6 months to 1 year', more: 'More than 1 year' }, to: () => A.worked === 'mid' ? 'size' : 'end' },
+  size: { q: 'How many people work there?', hint: 'All their shops and offices together. A guess is fine.', o: { small: 'Fewer than 15', big: '15 or more', unsure: 'I do not know' }, to: () => 'end' },
+  still: { q: 'Do you still work there?', o: { yes: 'Yes', no: 'No' }, to: () => 'owed' },
+  owed: { q: 'About how much are you owed?', o: { low: 'Less than $1,000', mid: '$1,000 to $10,000', high: 'More than $10,000', unsure: 'I do not know' }, to: () => 'end' },
+  homewhat: { q: 'What is the problem?', o: { notice: 'I was told to leave', bond: 'I did not get my bond back', repairs: 'Repairs are not done', rent: 'The rent went up' }, to: () => A.homewhat === 'notice' ? 'leave' : 'end' },
+  leave: { q: 'When do they want you out?', hint: 'The date in the letter or message.', date: true, future: true, to: () => 'end' },
+};
+const SHORT = { topic: 'Help with', last: 'Job ended', worked: 'Worked there', size: 'People there', still: 'Still work there', owed: 'Owed', homewhat: 'Problem', leave: 'Leave by' };
+const text = (k) => Q[k].date ? longDay(A[k]) : Q[k].o[A[k]];
+function verdict() {
+  if (A.topic === 'other') return { no: true, h: 'This is not something we do', p: 'We only take cases about work and renting. A community legal centre near you can tell you who does, for free.' };
+  if (A.topic === 'pay') return { h: 'We can help you get paid', p: A.still === 'yes' ? 'You can ask for unpaid wages while you still work there. We never contact your employer without your yes.' : 'Bring payslips, rosters or bank statements if you have them.' };
+  if (A.topic === 'home') return A.homewhat === 'notice' ? { h: 'Do not move out yet', p: `A letter is not an order to leave. Talk to us before ${longDay(A.leave)}.`, soon: away(A.leave) <= 7 } : { h: 'We can help with this', p: 'Have your rental agreement and any photos or messages ready.' };
+  if (away(lodge()) < 0) return { h: `The 21 days ended on ${longDay(lodge())}`, p: 'A late claim for unfair dismissal is accepted only in rare cases. Talk to us now if something kept you from applying, such as illness.', soon: true };
+  if (A.worked === 'less' || (A.worked === 'mid' && A.size === 'small')) return { h: 'An unfair dismissal claim will probably not work', p: `You need ${A.worked === 'less' ? '6 months' : '1 year with a small employer'} for it. You may still be owed notice or holiday pay, and other rules apply if you were dismissed for being ill, pregnant or for complaining.` };
+  return { h: `You may have a claim. Lodge it by ${longDay(lodge())}`, p: `That is 21 days after your job ended${away(lodge()) < 8 ? `, and ${left(lodge()).toLowerCase().replace('in ', 'only ').replace('days', 'days away')}` : ''}. ${A.size === 'unsure' ? 'It depends on how many people work there. We find that out.' : 'We talk it through with you for free.'}`, soon: away(lodge()) < 8 };
+}
+const SLOTS = [['Today', '4:15 pm'], ['Tomorrow', '9:00 am'], ['Tomorrow', '1:30 pm'], ['Wed 30 Dec', '11:00 am']];
+const total = () => { let n = trail.length + 1, k = at; const seen = { topic: { job: 3, pay: 3, home: 2 }[A.topic] || 3 }; if (k === 'topic') return 0; return Math.max(seen.topic + (A.worked === 'mid' || A.homewhat === 'notice' ? 1 : 0), n); };
+function draw(focus = true) {
+  const v = $('#view'), back = trail.length ? `<div><button class="ui-btn ui-btn--ghost" id="back" style="margin-left:-12px">${icon('arrow-left', 'sm')}Back</button></div>` : '';
+  if (at === 'booked') v.innerHTML = `<div class="g"><h1 tabindex="-1">We call you ${A.slot.toLowerCase().replace(/^wed/, 'Wed').replace('dec', 'Dec')}</h1><p class="lead">From 0491 570 110, for about 20 minutes. It is free.</p></div><div class="g"><h2>Have these ready</h2><ul class="g"><li>${A.topic === 'home' ? 'The letter or message from your landlord' : 'The letter or message that ended your job'}</li><li>${A.topic === 'home' ? 'Your rental agreement' : 'Your last payslips and contract, if you have them'}</li></ul></div><div class="acts"><button class="ui-btn" id="rebook">Change the time</button></div>`;
+  else if (at === 'end') {
+    const r = verdict();
+    v.innerHTML = `${back}<div class="g"><h1 tabindex="-1">${r.h}</h1><p class="lead">${r.p}</p></div>${r.no ? '<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-demo>Find a free legal centre</button></div>' : `<form class="ui-stack ui-stack--lg" id="book" novalidate><fieldset class="g"><legend class="ui-heading" style="padding:0">Book a free call</legend><div class="slots" role="radiogroup" aria-label="Time">${SLOTS.map(([d, t], i) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="slot" value="${d}, ${t}" ${i ? '' : 'checked'}><span class="ui-choice__text"><b>${t}</b><span class="q">${d}</span></span></label>`).join('')}</div></fieldset>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="nm">Your name</label><input class="ui-input" id="nm" autocomplete="name"><p class="ui-error" id="nm-e" hidden>Write your name</p></div><div class="ui-field is-half"><label class="ui-label" for="ph">Phone</label><input class="ui-input" id="ph" type="tel" autocomplete="tel"><p class="ui-error" id="ph-e" hidden>Write a number we can call</p></div>
+    <div class="ui-field"><label class="ui-label" for="them">${A.topic === 'home' ? 'Landlord or agency' : 'Employer'}</label><input class="ui-input" id="them" autocomplete="off" aria-describedby="them-h"><p class="ui-help" id="them-h">We check that we do not already work for them. They are not told.</p><p class="ui-error" id="them-e" hidden>Write who it is about</p></div></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Book the call</button></div></form>`}
+    <section class="g"><h2>Your answers</h2><dl class="told">${trail.map((k) => `<div><dt>${SHORT[k]}</dt><dd>${text(k)}</dd><button class="ui-btn ui-btn--sm ui-btn--ghost" data-fix="${k}" aria-label="Change: ${SHORT[k]}">Change</button></div>`).join('')}</dl></section>`;
+  } else {
+    const q = Q[at], n = total();
+    v.innerHTML = `${back}<div class="g">${n ? `<p class="q">Question ${trail.length + 1} of ${n}</p>` : ''}<h1 tabindex="-1" id="qh">${q.q}</h1>${q.hint ? `<p class="ui-muted" id="qp">${q.hint}</p>` : ''}</div>${A.last && at !== 'last' && away(lodge()) >= 0 ? `<p class="due"><b>${longDay(lodge())}</b> is the last day to lodge a claim for unfair dismissal.</p>` : ''}
+    ${q.date ? `<form id="dform" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="dt">Date</label><div class="ui-control" data-ui-date id="dt-box" style="max-width:280px"><input class="ui-input" id="dt" ${q.future ? `data-min="${TODAY}"` : `data-max="${TODAY}"`} ${A[at] ? `data-value="${A[at]}"` : ''} placeholder="10 Dec"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div><p class="ui-error" id="dt-e" hidden></p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button></div></form>`
+      : `<div class="answers" role="group" aria-labelledby="qh">${Object.entries(q.o).map(([k, t]) => `<button type="button" data-a="${k}" aria-pressed="${A[at] === k}">${t}${icon('chevron-right', 'sm')}</button>`).join('')}</div>`}`;
+  }
+  if (focus) { scrollTo(0, 0); $('h1', v).focus({ preventScroll: true }); ui.settle(v); }
+}
+const go = () => { const to = Q[at].to(); trail.push(at); at = to; draw(); };
+const rewind = (k) => { trail = trail.slice(0, trail.indexOf(k)); at = k; draw(); };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-a]'), f = e.target.closest('[data-fix]');
+  if (a) { if (A[at] !== a.dataset.a && at === 'topic') A = {}; A[at] = a.dataset.a; go(); }
+  if (f) rewind(f.dataset.fix); if (e.target.closest('#back')) { at = trail.pop(); draw(); } if (e.target.closest('#rebook')) { at = 'end'; draw(); }
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (e.target.id === 'dform') { const v = $('#dt-box').uiValue, bad = $('#dt').getAttribute('aria-invalid') === 'true'; const wrong = !v ? 'Write the day, such as 10 Dec' : Q[at].future ? (v < TODAY && 'That day has passed') : (v > TODAY && 'That day has not come yet'); if (bad && !v) return $('#dt').focus(); $('#dt-e').hidden = !wrong; if (wrong) { $('#dt-e').textContent = wrong; $('#dt').setAttribute('aria-invalid', 'true'); return $('#dt').focus(); } A[at] = v; go(); }
+  if (e.target.id === 'book') { const miss = ['nm', 'ph', 'them'].filter((k) => { const el = document.getElementById(k), no = k === 'ph' ? el.value.replace(/\D/g, '').length < 8 : !el.value.trim(); el.setAttribute('aria-invalid', no); document.getElementById(k + '-e').hidden = !no; return no; }); if (miss.length) return document.getElementById(miss[0]).focus(); A.slot = $('[name=slot]:checked').value; $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { at = 'booked'; draw(); }, 600); }
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; A = {}; at = 'topic'; trail = []; const run = (o, last) => { A = o; trail = Object.keys(o).filter((k) => Q[k]); at = last || 'end'; };
+  if (s === 'question') run({ topic: 'job', last: '2026-12-10' }, 'worked'); if (s === 'may-have-a-claim') run({ topic: 'job', last: '2026-12-10', worked: 'more' }); if (s === 'too-late') run({ topic: 'job', last: '2026-11-20', worked: 'more' }); if (s === 'not-long-enough') run({ topic: 'job', last: '2026-12-18', worked: 'mid', size: 'small' }); if (s === 'not-our-work') run({ topic: 'other' });
+  if (s === 'booked') run({ topic: 'job', last: '2026-12-10', worked: 'more', slot: 'Today, 4:15 pm' }, 'booked'); draw(false);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables table with modes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.ed { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; }
+.canvas { background: var(--surface-2); display: grid; place-items: center; padding: 32px; min-width: 0; box-sizing: border-box; }
+.panel { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; box-sizing: border-box; min-width: 0; }
+.panel h1 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.swt { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 5px; background: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); }
+@media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .canvas { padding: 20px 16px; } .panel { border-left: 0; border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 2; max-height: 50dvh; overflow: auto; padding: 16px; box-shadow: var(--shadow); border-radius: 16px 16px 0 0; } }
+.v { display: grid; grid-template-columns: 190px minmax(0, 1fr) 300px; min-height: 100dvh; background: var(--surface); }
+.v nav { border-right: 1px solid var(--line); padding: 16px 12px; } .v__m { padding: 20px 24px 40px; min-width: 0; } .v__p { background: var(--surface-2); border-left: 1px solid var(--line); padding: 24px 20px; display: grid; gap: 16px; align-content: start; }
+.v nav .ui-nav__item { width: 100%; border: 0; font: 400 14px var(--font-ui); cursor: pointer; text-align: left; } .v nav .ui-nav__item:not([aria-current]) { background: none; }
+.v__p[hidden] { display: none; }
+.v h1 { margin: 0; font-size: 20px; font-weight: 600; flex: 1; }
+.vt { width: 100%; border-collapse: collapse; margin-top: 16px; table-layout: fixed; } .vt th { text-align: left; font-size: 13px; font-weight: 500; color: var(--text-muted); height: 36px; padding: 0 8px; border-bottom: 1px solid var(--line-press); } .vt td { padding: 0; height: 44px; border-bottom: 1px solid var(--line); } .vt .grp td { padding: 16px 8px 6px; height: auto; font-weight: 600; } .vt .nm { padding: 0 8px; font-size: 14px; overflow-wrap: anywhere; }
+.val { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--text); font: 400 14px var(--font-ui); cursor: pointer; text-align: left; border-radius: var(--r-sm); } .val:hover { background: var(--wash-1); } .val > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .val .al { padding: 2px 8px; border: 1px solid var(--line-press); border-radius: 6px; }
+.mail { background: var(--a); color: var(--t); border: 1px solid var(--l); border-radius: calc(var(--rd) * 1px); padding: calc(var(--sp) * 1px); display: grid; gap: calc(var(--sp) * .6px); font-size: 14px; } .mail b { font-size: 16px; } .mail p { margin: 0; color: var(--m); } .mail span { justify-self: start; background: var(--b); color: var(--o); border-radius: calc(var(--rd) * 1px); padding: 9px 14px; font-weight: 500; }
+.v__p h2 { margin: 0 0 -8px; font-size: 13px; font-weight: 500; }
+.pop { display: grid; gap: 14px; width: 280px; box-sizing: border-box; } .hexr { display: flex; gap: 8px; } .hexr input[type=color] { width: 44px; height: var(--h-lg); padding: 2px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); flex: none; } .hexr .ui-input { min-width: 0; }
+.onlyp { display: none; }
+@media (max-width: 1100px) { .v { grid-template-columns: 160px minmax(0, 1fr); } .v__p { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } .v__p h2 { margin: 0 0 8px; } }
+@media (max-width: 640px) { .pop { width: 100%; } }
+@media (max-width: 700px) { .v { grid-template-columns: minmax(0, 1fr); align-content: start; } .v nav { border: 0; padding: 12px 16px 0; } .v nav ul { display: flex; gap: 4px; } .v__m { padding: 16px 16px 24px; } .onlyp { display: flex; margin-top: 12px; } .vt .off { display: none; } .vt th { height: 32px; } .v__p { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="v">
+  <nav aria-label="Collections"><ul class="ui-nav" id="cols"></ul></nav>
+  <section class="v__m"><div class="ui-row ui-row--wrap"><h1 id="ti"></h1><button class="ui-btn" id="addm">Add mode</button><button class="ui-btn ui-btn--primary" id="add">New variable</button></div>
+    <span class="ui-segment onlyp" role="group" aria-label="Mode" id="seg"></span><table class="vt" id="t"></table><div id="none"></div></section>
+  <aside class="v__p" id="prev" aria-label="Where it is used"></aside>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Change value"><div class="pop" id="popin"></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const okHex = s => { s = s.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(s)) s = '#' + [...s.slice(1)].map(c => c + c).join(''); return /^#[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : null; };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const lum = h => { const [r, g, b] = rgb(h).map(lin); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+let modes = ['Light', 'Dark'], col = 'Colour', view = 0, uid = 0, at = null;
+const V = (g, n, ...v) => ({ id: 'v' + ++uid, g, n, v });
+let data = { Colour: [V('Base', 'blue', '#1D5FBF', '#7FB0F5'), V('Base', 'ink', '#1A2230', '#EEF2F8'), V('Base', 'paper', '#FFFFFF', '#161C26'), V('Use', 'background', '=paper', '=paper'), V('Use', 'text', '=ink', '=ink'), V('Use', 'text quiet', '#5B6575', '#A7B1C2'), V('Use', 'line', '#D5DAE2', '#333D4D'), V('Use', 'button', '=blue', '=blue'), V('Use', 'text on button', '#FFFFFF', '#10151D')],
+  Sizes: [V('Space', 'space inside', 20, 20), V('Shape', 'corner', 8, 8)] };
+const isC = () => col === 'Colour', find = n => Object.values(data).flat().find(x => x.n === n);
+function val(x, i, seen = []) { const v = x.v[i]; if (typeof v !== 'string' || v[0] !== '=') return v; const y = find(v.slice(1)); return !y || seen.includes(y) ? '#888888' : val(y, i, [...seen, y]); }
+const cell = (x, i) => { const v = x.v[i], a = typeof v === 'string' && v[0] === '='; return `<button class="val" data-v="${x.id}" data-i="${i}" id="${x.id}-${i}" aria-label="${ui.escape(x.n)}, ${ui.escape(modes[i])}: ${ui.escape(a ? 'same as ' + v.slice(1) : String(v))}">${typeof val(x, i) === 'string' ? `<i class="swt" style="--k:${val(x, i)}"></i>` : ''}<span class="${a ? 'al' : 'ui-num'}">${ui.escape(a ? v.slice(1) : typeof v === 'number' ? v + ' px' : v)}</span></button>`; };
+function draw() {
+  $('cols').innerHTML = Object.keys(data).map(c => `<li><button class="ui-nav__item" data-c="${c}" ${c === col ? 'aria-current="true"' : ''}><span>${c}</span><span class="ui-count">${data[c].length}</span></button></li>`).join(''); $('ti').textContent = col;
+  $('seg').innerHTML = modes.map((m, i) => `<button aria-pressed="${i === view}" data-value="${i}">${ui.escape(m)}</button>`).join('');
+  const off = i => i === view ? '' : 'off', gs = [...new Set(data[col].map(x => x.g))];
+  $('t').hidden = !data[col].length; $('t').innerHTML = `<thead><tr><th>Name</th>${modes.map((m, i) => `<th class="${off(i)}">${ui.escape(m)}</th>`).join('')}</tr></thead><tbody>${gs.map(g => `<tr class="grp"><td colspan="${innerWidth < 700 ? 2 : modes.length + 1}">${g}</td></tr>` + data[col].filter(x => x.g === g).map(x => `<tr><td class="nm">${ui.escape(x.n)}</td>${modes.map((m, i) => `<td class="${off(i)}">${cell(x, i)}</td>`).join('')}</tr>`).join('')).join('')}</tbody>`;
+  $('none').innerHTML = data[col].length ? '' : `<div class="ui-empty"><h3>No variables yet</h3><p>Name a value once, then use the name everywhere.</p></div>`; prev(); }
+function prev() { $('prev').hidden = !data.Colour.length; if ($('prev').hidden) return; const g = (n, i) => { const x = find(n); return x ? val(x, i) : n === 'space inside' ? 20 : n === 'corner' ? 8 : '#888888'; }; $('prev').innerHTML = modes.map((m, i) => `<div style="display:grid;gap:16px"><h2>${ui.escape(m)}</h2><div class="mail" style="--a:${g('background', i)};--t:${g('text', i)};--m:${g('text quiet', i)};--l:${g('line', i)};--b:${g('button', i)};--o:${g('text on button', i)};--sp:${g('space inside', i)};--rd:${g('corner', i)}"><b>Your order is on its way</b><p>Order 4179, arrives Thursday.</p><span>Follow it</span></div></div>`).join(''); }
+$('cols').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { col = b.dataset.c; draw(); document.querySelector(`[data-c="${col}"]`).focus(); } };
+$('seg').addEventListener('ui:change', e => { view = +e.detail.value; draw(); });
+const loops = (x, y, i) => { let z = y, n = 0; while (z && n++ < 50) { if (z === x) return true; const v = z.v[i]; z = typeof v === 'string' && v[0] === '=' ? find(v.slice(1)) : null; } return false; };
+$('t').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const x = data[col].find(q => q.id === b.dataset.v), i = +b.dataset.i, was = x.v[i], c = isC(); at = b.id;
+  const links = data[col].filter(y => y !== x && !loops(x, y, i)), al = typeof was === 'string' && was[0] === '=';
+  $('popin').innerHTML = `<div class="ui-strong">${ui.escape(x.n)}, ${ui.escape(modes[i])}</div><div class="ui-field"><label class="ui-label" for="pv">${c ? 'Colour' : 'Size'}</label><div class="hexr">${c ? `<input type="color" id="pc" aria-label="Pick a colour" value="${val(x, i).toLowerCase()}">` : ''}<input class="ui-input" id="pv" value="${val(x, i)}" ${c ? '' : 'inputmode="numeric"'} spellcheck="false"></div><p class="ui-error" id="pe" hidden></p></div><div class="ui-field"><label class="ui-label" for="pl">Same as</label><span class="ui-select"><select id="pl"><option value="">Own value</option>${links.map(y => `<option ${al && was.slice(1) === y.n ? 'selected' : ''}>${ui.escape(y.n)}</option>`).join('')}</select></span></div>`;
+  const put = v => { x.v[i] = v; const el = $(x.id + '-' + i); draw(); }; const inp = $('pv');
+  inp.oninput = () => { const v = c ? okHex(inp.value) : /^\d{1,3}$/.test(inp.value.trim()) ? +inp.value : null; if (v !== null) { $('pe').hidden = true; inp.removeAttribute('aria-invalid'); if (c) $('pc').value = v.toLowerCase(); $('pl').value = ''; put(v); } };
+  inp.onchange = () => { const good = c ? okHex(inp.value) : /^\d{1,3}$/.test(inp.value.trim()); $('pe').hidden = !!good; $('pe').textContent = c ? 'Write 6 letters or digits, like 1D5FBF' : 'Write a whole number from 0 to 999'; good ? inp.removeAttribute('aria-invalid') : inp.setAttribute('aria-invalid', 'true'); };
+  inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); inp.onchange(); if ($('pe').hidden) { ui.hide($('pop')); $(at).focus(); } } };
+  if (c) $('pc').oninput = () => { inp.value = $('pc').value.toUpperCase(); $('pl').value = ''; put(inp.value); };
+  $('pl').onchange = () => { put($('pl').value ? '=' + $('pl').value : val(x, i)); inp.value = val(x, i); if (c) $('pc').value = inp.value.toLowerCase(); };
+  $('pop').ontoggle = ev => { if (ev.newState !== 'closed') return; const now = x.v[i]; if (now !== was) { const n = Object.values(data).flat().filter(y => y !== x && y.v.includes('=' + x.n)).length; ui.toast(`${x.n} changed${n ? `, and ${n} that follow${n > 1 ? "" : "s"} it` : ''}`, { action: 'Undo', onAction() { x.v[i] = was; draw(); } }); } if (!document.activeElement || document.activeElement === document.body) $(at)?.focus(); };
+  ui.show($('pop'), b); inp.focus(); inp.select(); };
+$('addm').onclick = () => { if (modes.length > 3) return ui.toast('Four modes is the most this table holds'); const n = modes.includes('High contrast') ? 'Mode ' + (modes.length + 1) : 'High contrast'; modes.push(n); Object.values(data).flat().forEach(x => x.v.push(x.v[0])); view = innerWidth < 700 ? modes.length - 1 : view; draw(); ui.toast(`${n} added with the values of Light`, { action: 'Undo', onAction() { modes.pop(); Object.values(data).flat().forEach(x => x.v.pop()); view = 0; draw(); } }); };
+$('add').onclick = () => { $('popin').innerHTML = `<form style="display:grid;gap:14px"><div class="ui-field"><label class="ui-label" for="nn">Name</label><input class="ui-input" id="nn" placeholder="${isC() ? 'warning' : 'space between'}" autocomplete="off"><p class="ui-error" id="ne" hidden></p></div><button class="ui-btn ui-btn--primary">Add variable</button></form>`; $('pop').ontoggle = null;
+  $('popin').firstChild.onsubmit = ev => { ev.preventDefault(); const n = $('nn').value.trim(), bad = !n ? 'Give it a name' : find(n) ? 'There is already a variable called ' + n : ''; if (bad) { $('ne').hidden = false; $('ne').textContent = bad; $('nn').setAttribute('aria-invalid', 'true'); return $('nn').focus(); } const x = V(isC() ? 'Use' : 'Space', n, ...modes.map(() => isC() ? '#888888' : 16)); data[col].push(x); ui.hide($('pop')); draw(); $(x.id + '-' + view).click(); }; ui.show($('pop'), $('add'), { align: 'end' }); $('nn').focus(); };
+let nar = innerWidth < 700; addEventListener('resize', () => { if (nar !== innerWidth < 700) { nar = !nar; draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'three-modes') { modes.push('High contrast'); const hc = { blue: '#003C9E', ink: '#000000', 'text quiet': '#2B3340', line: '#000000' }; Object.values(data).flat().forEach(x => x.v.push(hc[x.n] || x.v[0])); } if (s === 'sizes') col = 'Sizes'; if (s === 'empty') data = { Colour: [], Sizes: [] }; draw(); if (s === 'change-a-value') setTimeout(() => $(data.Colour[0].id + '-0').click(), 60); });
+</script>
+</body>
+</html>

@@ -83,3 +83,4 @@ The card sits at the bottom of the screen, and the list moves so that the ringed
 - [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
 - [Dismissible announcement bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/news-you-can-skip.md) in Banners and site-wide notices: A slim dark strip with one piece of news and a link. Close it once and it never returns.
 - Alternative to [Tooltip tour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tooltip-tour.md): A small card points at one thing after another; press Next to go on.
+- Alternative to [Words at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/words-at-the-edge.md) in Touch gestures: A few words stand where the gesture starts, and go once you have done it twice.

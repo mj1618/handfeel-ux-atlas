@@ -82,6 +82,7 @@ Project and customer on top, its level as a full-width button below. The menu co
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Team notification recipients](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/team-recipients.md): Each work event with the people who are really told about it, and a warning when it is nobody.
+- Alternative to [Playback settings for one show](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/settings-for-one-show.md) in Sound, voice and playback settings: Speed, skipped intro and silence for this show only. The way back is beside each.
 
 ## Tested by agents, not by people
 

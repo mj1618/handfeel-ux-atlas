@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw on a shared screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; overflow: hidden; }
+.stage { position: relative; height: 100dvh; min-height: 520px; overflow: hidden; background: var(--surface-2); }
+.desk { position: absolute; inset: 0; container-type: size; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.win--app { left: 5cqw; top: 5cqh; width: min(780px, 62cqw); height: 68cqh; }
+.win--chat { right: 5cqw; top: 15cqh; width: min(300px, 25cqw); height: 46cqh; }
+.win__bar { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+.win__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-press); }
+.win__bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { flex: 1; min-height: 0; padding: 20px 24px; overflow: hidden; }
+.app__t { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+.app__r { display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1.5fr) 76px 78px; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.app__r > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app__r--h { min-height: 32px; font-size: 12px; color: var(--text-muted); }
+.app__r .n { text-align: right; font-variant-numeric: tabular-nums; }
+.app__r .m { color: var(--text-muted); font-size: 13px; }
+.app__r .late { color: var(--bad); font-weight: 500; }
+.chat { padding: 14px; font-size: 13px; display: grid; gap: 8px; align-content: start; }
+.chat p { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.chat small { color: var(--text-muted); font-size: 12px; }
+@container (max-width: 700px) {
+  .win--app { left: 12px; right: 12px; top: 12px; width: auto; height: 62cqh; }
+  .win--chat { display: none; }
+  .app { padding: 16px 14px; }
+  .app__r { grid-template-columns: 40px minmax(0, 1fr) 66px 62px; gap: 8px; font-size: 13px; }
+  .app__r .m { grid-column: 2 / -1; grid-row: 2; margin-top: -8px; padding-bottom: 6px; font-size: 12px; }
+  .app__r--h .m { display: none; }
+}
+.shot { position: relative; text-align: left; overflow: hidden; background: var(--surface-2); flex: none; max-width: 100%; }
+.shot > .desk { inset: auto; left: 0; top: 0; transform-origin: 0 0; }
+.stage { display: flex; flex-direction: column; background: var(--surface); }
+.hd { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 40px; } .hd b { font-weight: 600; } .hd .ui-choice { margin-left: auto; }
+.share { position: relative; flex: 1; min-height: 0; } .share .win--app { inset: 0 0 auto 0; width: auto; height: 100%; border: 0; border-radius: 0; } .share .win--chat { display: none; } .share .app__r { min-height: 54px; font-size: 15px; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; } .ink.is-off { cursor: default; touch-action: auto; }
+.ink g { fill: none; stroke: var(--k); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: opacity .8s; } .ink g.is-gone { opacity: 0; }
+.k1 { --k: var(--accent); } .k2 { --k: var(--bad); } .k3 { --k: var(--good); }
+.tagn { position: absolute; padding: 2px 8px; border-radius: 10px; background: var(--k); color: var(--surface); font-size: 12px; font-weight: 600; pointer-events: none; white-space: nowrap; transition: opacity .8s; } .tagn.is-gone { opacity: 0; }
+.dk { flex: none; display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-height: 44px; }
+.tl { display: flex; gap: 4px; } .tl button { display: grid; justify-items: center; gap: 3px; min-width: 76px; padding: 6px 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 500 12px var(--font-ui); cursor: pointer; min-height: 48px; } .tl button:hover { background: var(--wash-1); } .tl button[aria-pressed=true] { background: var(--wash-accent); color: var(--accent); }
+@media (max-width: 640px) { .hd { padding: 8px 12px; flex-wrap: wrap; } .hd .ui-choice { margin-left: 0; } .tl { width: 100%; } .tl button { flex: 1; min-width: 0; } .dk { padding: 8px 12px 12px; } .share .app__r .m { display: none; } .share .app__r { font-size: 13px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="hd"><h1 id="who" style="margin:0;font-size:16px;font-weight:600">Imogen is showing her screen</h1><label class="ui-choice" id="allow" hidden><input class="ui-switch" type="checkbox" role="switch" id="can" checked><span>Others can draw</span></label></div>
+  <div class="share" id="share"><div class="desk" id="desk"></div><svg class="ink" id="ink" role="img" aria-label="Drawings on the shared screen"></svg><div id="tags"></div></div>
+  <div class="dk"><div class="tl" id="tl" role="group" aria-label="Draw with"></div><div class="ui-row" id="acts"><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn" id="clear">Clear mine</button><button class="ui-btn" id="keep"><i data-ui-icon="download"></i><span>Save picture</span></button></div><p id="off" hidden style="margin:0">Imogen has turned drawing off.</p></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ORDERS = [
+  ['4182', 'Margaux Oyelaran', 'margaux.oyelaran@mailbox.example', '412.50', 'To pack'],
+  ['4181', 'Bellbird Primary School', 'office@bellbird.example', '1,290.00', 'To pack'],
+  ['4179', 'Tobias Lindqvist', 'tobias@lindqvist.example', '86.00', 'Late'],
+  ['4178', 'Okafor and Daughters', 'orders@okafor.example', '638.40', 'Sent'],
+  ['4175', 'Ailsa McKinnon', 'ailsa.mck@mailbox.example', '318.40', 'Sent'],
+  ['4174', 'Hana Petrov', 'hana.petrov@mailbox.example', '54.90', 'Sent']];
+const deskHTML = () => `<div class="win win--app" data-win="Orders"><div class="win__bar"><i></i><i></i><i></i><span>Harrow Street, shop admin</span></div>
+  <div class="app"><p class="app__t">Orders</p><div class="app__r app__r--h"><span>Order</span><span>Customer</span><span class="m">Email</span><span class="n">Total</span><span>State</span></div>
+  ${ORDERS.map(o => `<div class="app__r"><span>${o[0]}</span><span>${o[1]}</span><span class="m">${o[2]}</span><span class="n">$${o[3]}</span><span class="${o[4] === 'Late' ? 'late' : ''}">${o[4]}</span></div>`).join('')}</div></div>
+  <div class="win win--chat" data-win="Chat"><div class="win__bar"><i></i><i></i><i></i><span>Malik Osei</span></div><div class="chat"><p>Which order is late?</p><small>9:12 am</small></div></div>`;
+document.querySelectorAll('.desk').forEach(d => { if (!d.children.length) d.innerHTML = deskHTML(); });
+/* A picture of part of the desk: a copy of it, cut to r and drawn w pixels wide. */
+function shot(desk, r, w) {
+  const s = w / r.w, box = document.createElement('div'), c = desk.cloneNode(true);
+  box.className = 'shot'; box.style.width = w + 'px'; box.style.height = Math.round(r.h * s) + 'px';
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'Screenshot of the orders list');
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.inert = true;
+  c.style.cssText = `width:${desk.offsetWidth}px;height:${desk.offsetHeight}px;transform:scale(${s}) translate(${-r.x}px,${-r.y}px)`;
+  box.append(c); return box;
+}
+const rectIn = (el, root) => { const a = el.getBoundingClientRect(), b = root.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const ink = $('ink'), share = $('share'), P = { 1: 'You', 2: 'Malik', 3: 'Priya' }; let tool = 'fade', marks = [], uid = 0, boss = false, locked = false;
+const T = [['fade', 'Fading pen', 'M3 15c3-9 5-9 5-4s2 4 3 1M13 8.500l.500-1.500M15.500 5.500l1.500-1'], ['pen', 'Pen', 'M3 15c3-10 5-10 5-4s3 4 4 0 3-3 5-2'], ['arrow', 'Arrow', 'M4 16L16 4M8 4h8v8'], ['box', 'Box', 'M3.500 5h13v10h-13z']];
+$('tl').innerHTML = T.map(([k, l, d], i) => `<button data-t="${k}" data-ui-key="${i + 1}" aria-pressed="${k === tool}"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="${d}"/></svg>${l}</button>`).join('');
+const path = m => { const p = m.p, a = p[0], b = p.at(-1); if (m.t === 'box') return `M${a}H${b[0]}V${b[1]}H${a[0]}Z`; if (m.t === 'arrow') { const g = Math.atan2(b[1] - a[1], b[0] - a[0]), h = d => `${b[0] - 18 * Math.cos(g + d)} ${b[1] - 18 * Math.sin(g + d)}`; return `M${a}L${b}M${h(.5)}L${b}L${h(-.5)}`; } return 'M' + p.join('L'); };
+function render(m) { if (!m.g) { m.g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); m.g.setAttribute('class', 'k' + m.by); m.g.append(document.createElementNS('http://www.w3.org/2000/svg', 'path')); ink.append(m.g); if (m.by > 1) { m.tag = document.createElement('span'); m.tag.className = 'tagn k' + m.by; m.tag.textContent = P[m.by]; $('tags').append(m.tag); } }
+  m.g.firstChild.setAttribute('d', path(m)); if (m.tag) { const x = Math.max(...m.p.map(q => q[0])), y = m.t === 'box' ? Math.min(...m.p.map(q => q[1])) : m.p.at(-1)[1]; m.tag.style.left = Math.max(4, Math.min(share.clientWidth - 64, m.t === 'box' ? x - 64 : x + 8)) + 'px'; m.tag.style.top = Math.max(2, y - 11) + 'px'; } }
+function drop(m) { m.g.remove(); m.tag?.remove(); marks = marks.filter(x => x !== m); btns(); }
+function fade(m) { m.timer = setTimeout(() => { m.g.classList.add('is-gone'); m.tag?.classList.add('is-gone'); m.timer = setTimeout(() => drop(m), 850); }, 3000); }
+function btns() { const had = document.activeElement?.closest?.('#acts button'), mine = marks.some(m => m.by === 1 && !m.live); $('undo').disabled = !mine; $('clear').disabled = boss ? !marks.length : !mine; $('clear').textContent = boss ? 'Clear all' : 'Clear mine'; if (had && had.disabled) $('tl').querySelector('[aria-pressed=true]').focus(); }
+const at = e => { const r = share.getBoundingClientRect(); return [Math.round(Math.max(0, Math.min(r.width, e.clientX - r.left))), Math.round(Math.max(0, Math.min(r.height, e.clientY - r.top)))]; };
+let cur = null; ink.addEventListener('pointerdown', e => { if (e.button || locked || cur) return; cur = { id: ++uid, t: tool, by: 1, p: [at(e)] }; ink.setPointerCapture(e.pointerId); });
+ink.addEventListener('pointermove', e => { if (!cur) return; const q = at(e); if (!cur.g && Math.hypot(q[0] - cur.p[0][0], q[1] - cur.p[0][1]) < 4) return; if (cur.t === 'box' || cur.t === 'arrow') cur.p[1] = q; else cur.p.push(q); if (!cur.g) marks.push(cur); render(cur); });
+const end = () => { if (cur?.g) { if (cur.t === 'fade') fade(cur); btns(); } cur = null; }; ink.addEventListener('pointerup', end); ink.addEventListener('pointercancel', end);
+$('tl').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; tool = b.dataset.t; $('tl').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (e.detail === 0 && document.activeElement === b) { const r = rectIn(share.querySelectorAll('.app__r')[row = row % 6 + 1], share), y = r.y + r.h / 2; const m = { id: ++uid, t: tool, by: 1, p: tool === 'box' ? [[r.x - 6, r.y + 4], [r.x + r.w + 6, r.y + r.h - 4]] : tool === 'arrow' ? [[r.x + r.w * .6, y + 50], [r.x + r.w * .45, y + 8]] : [[r.x, r.y + r.h - 6], [r.x + r.w * .4, r.y + r.h - 6]] }; marks.push(m); render(m); if (tool === 'fade') fade(m); btns(); ui.say(`${ORDERS[row - 1][1]} marked`); } }; let row = 0;
+$('undo').onclick = () => { const m = marks.filter(x => x.by === 1).at(-1); if (m) { clearTimeout(m.timer); drop(m); } };
+$('clear').onclick = () => { const was = marks.filter(m => boss || m.by === 1); was.forEach(m => { clearTimeout(m.timer); drop(m); }); ui.toast(boss ? 'All drawings cleared' : 'Your drawings cleared', { action: 'Undo', onAction() { was.forEach(m => { m.g = m.tag = null; marks.push(m); render(m); if (m.t === 'fade') fade(m); }); btns(); } }); };
+$('keep').onclick = () => ui.toast('Picture saved with the drawings'); $('can').onchange = e => ui.toast(e.target.checked ? 'Others can draw again' : 'Only you can draw now');
+document.addEventListener('ui:state', () => { const s = ui.state, r = i => rectIn(share.querySelectorAll('.app__r')[i], share), a = r(3), b = r(1);
+  if (s === 'presenting') { boss = true; $('who').textContent = 'You are showing your screen'; $('allow').hidden = false; }
+  if (s === 'turned-off') { locked = true; $('tl').hidden = $('acts').hidden = true; $('off').hidden = false; ink.classList.add('is-off'); return; }
+  const put = (t, by, p) => { const m = { id: ++uid, t, by, p }; marks.push(m); render(m); return m; };
+  const malik = () => put('box', 2, [[a.x - 10, a.y + 4], [a.x + a.w + 8, a.y + a.h - 4]]);
+  if (s !== 'nobody-yet') { malik(); if (!boss) put('arrow', 1, [[a.x + a.w * .74, a.y + 100], [a.x + a.w * .66, a.y + a.h + 4]]); const y = b.y + b.h - 8, x = b.x; put('pen', 3, Array.from({ length: 24 }, (_, i) => [Math.round(x + i * Math.min(9, b.w / 40)), Math.round(y + Math.sin(i) * 3)])); } btns(); });
+let lw = share.clientWidth, lh; addEventListener('resize', () => { const k = share.clientWidth / lw; lw = share.clientWidth; marks.forEach(m => { m.p = m.p.map(q => [q[0] * k, q[1]]); render(m); }); });
+</script>
+</body>
+</html>

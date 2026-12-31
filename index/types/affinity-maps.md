@@ -65,6 +65,6 @@ One note in the middle, the groups as big buttons below. Press one, the next not
 
 ## Often used with it
 
-[Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md)
+[Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Form and survey responses](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses.md), [Notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps.md), [Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Surveys](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md), [Putting ideas and tasks in order of importance](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=affinity-maps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.json

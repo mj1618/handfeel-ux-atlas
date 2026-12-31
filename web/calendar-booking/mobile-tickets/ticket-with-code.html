@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket with QR code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 960px; margin-inline: auto; padding: 40px 32px; } .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; align-items: start; } .side { display: grid; gap: 16px; min-width: 0; } .side h2, .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.tk { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; min-width: 0; }
+.tk__top { display: grid; gap: 2px; padding: 16px 20px; background: var(--tone); color: oklch(1 0 0); } .tk__top b { font-size: 18px; line-height: 26px; } .tk__top span { font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 20px 18px; text-align: center; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 20px; border: 0; background: oklch(1 0 0); color: oklch(.2 0 0); font: inherit; min-width: 0; } .code svg.qr { width: min(100%, 216px); display: block; } .code .n { font-variant-numeric: tabular-nums; }
+.demo { justify-self: center; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .row > :nth-child(1):not(input):not(.ui-avatar):not(svg) { flex: 1; min-width: 0; } .grow { flex: 1; min-width: 0; } .row small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row > .ui-btn, .row > .ui-num { flex: none; }
+.tick { width: 56px; height: 56px; color: var(--good); }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 28px; } }
+/* this option */
+main { max-width: 1160px; } .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; } figure { display: grid; gap: 10px; min-width: 0; } figcaption { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+button.code { cursor: pointer; } button.code:hover { background: oklch(.97 0 0); } button.code:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; } .code .hint { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.wait { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 264px; padding: 24px 20px; text-align: center; } .old { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 20px; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+.in .facts dd { font-size: 32px; line-height: 40px; } .life { width: 120px; height: 4px; border-radius: 2px; background: oklch(.9 0 0); overflow: hidden; } .life i { display: block; height: 100%; background: oklch(.35 0 0); }
+.door { display: grid; justify-items: center; gap: 8px; } .door .code svg.qr { width: min(100%, 320px); } .door .facts { width: 100%; padding-inline: 0; }
+@media (max-width: 860px) { .forms { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 28px; } #f1 figcaption { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Your tickets for the New Year Concert</h1>
+  <div class="forms">
+    <figure id="f1"><figcaption>At the door: press the code to fill the screen</figcaption><div class="tk" id="t1"></div></figure>
+    <figure><figcaption>Code that changes, so a screenshot does not work</figcaption><div class="tk" id="t2"></div></figure>
+    <figure><figcaption>After the scan: now the seat matters most</figcaption><div class="tk in" id="t3"></div></figure>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="full" aria-labelledby="full-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="full-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="door" id="door"></div></div>
+</dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const clock = (m, s) => { m = (Math.floor(m) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${s === undefined ? '' : ':' + String(s).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const SHOW = { name: 'New Year Concert', place: 'Harbour Hall', when: 'Thursday 31 December, 7:30 pm', gate: 'C', row: '14' };
+/* A drawn stand-in for a QR code: make the real one with a library. */
+const qr = (label, s = 7) => { let d = ''; const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103 + 377) % 7919; const e = eye(x, y); let on = s % 2; if (e) { const m = Math.max(Math.abs(x - e[0] - 3), Math.abs(y - e[1] - 3)); on = m === 3 || m < 2; } if (on) d += `M${x} ${y}h1v1h-1z`; } return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="${label}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+/* ---- this option ---- */
+const seats = [{ seat: 22, seed: 7, used: '' }, { seat: 23, seed: 91, used: '' }]; let at = 0, early = false, offline = false, lock = null, left = 15, turn = 3;
+const top3 = `<div class="tk__top"><b>${SHOW.name}</b><span>${SHOW.when}</span><span>${SHOW.place}</span></div>`;
+const facts = (s) => `<dl class="facts"><div><dt>Gate</dt><dd>${SHOW.gate}</dd></div><div><dt>Row</dt><dd>${SHOW.row}</dd></div><div><dt>Seat</dt><dd>${s}</dd></div></dl>`;
+const scanned = (time) => `<div class="wait" role="status">${icon('check-circle').replace('ui-icon', 'ui-icon tick')}<b class="ui-title">You are in</b><p class="ui-muted">Scanned at Gate C, ${time}</p></div>`;
+const draw = (focus) => {
+  const s = seats[at];
+  $('#t1').classList.toggle('in', !!s.used);
+  $('#t1').innerHTML = top3 + (s.used ? scanned(s.used) : early
+    ? `<div class="wait">${icon('lock')}<b class="ui-title">Your code appears on Wednesday at 7:30 pm</b><p class="ui-muted">One day before the concert. We will send you a message.</p></div>`
+    : `<button class="code" type="button" data-full>${qr('QR code of your ticket, seat ' + s.seat, s.seed)}<span class="hint">${icon('maximize', 'sm')}Fill the screen</span></button>`)
+    + facts(s.seat) + (offline ? `<p class="old">${icon('offline', 'sm')}No internet. The ticket is saved on this phone and works.</p>` : '')
+    + `<div class="pager"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="-1" aria-label="Ticket before" ${at ? '' : 'disabled'}>${icon('chevron-left')}</button><span aria-live="polite">Ticket ${at + 1} of ${seats.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-go="1" aria-label="Next ticket" ${at < seats.length - 1 ? '' : 'disabled'}>${icon('chevron-right')}</button></div>`;
+  if (focus) ($(`#t1 [data-go="${focus}"]:not(:disabled)`) || $('#t1 [data-go]:not(:disabled)')).focus();
+};
+const drawDoor = () => { const s = seats[at]; $('#full-t').textContent = `Seat ${s.seat}, ticket ${at + 1} of ${seats.length}`; $('#door').innerHTML = (s.used ? scanned(s.used) : `<div class="code">${qr('QR code of your ticket, seat ' + s.seat, s.seed)}</div>`) + facts(s.seat) + (s.used
+  ? (seats.some((x) => !x.used) ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" data-next>Show the next ticket</button>' : '<button class="ui-btn ui-btn--xl ui-btn--block" type="button" data-ui-close>Done</button>')
+  : '<button class="ui-btn ui-btn--link" type="button" data-scan>Demo: the door scans it</button>'); };
+const openFull = async () => { drawDoor(); ui.open('full'); try { lock = await navigator.wakeLock?.request('screen'); } catch { /* not allowed here: the ticket still shows */ } };
+$('#t1').addEventListener('click', (e) => { if (e.target.closest('[data-full]')) return openFull(); const g = e.target.closest('[data-go]'); if (g) { at += +g.dataset.go; draw(g.dataset.go); } });
+$('#t1').addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && seats[at + d]) { at += d; draw(String(d)); } });
+let x0 = null; $('#t1').addEventListener('pointerdown', (e) => { x0 = e.pointerType === 'mouse' ? null : e.clientX; }); $('#t1').addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0 < -50 ? 1 : e.clientX - x0 > 50 ? -1 : 0; if (d && seats[at + d]) { at += d; draw(); } });
+$('#t1').style.touchAction = 'pan-y';
+$('#door').addEventListener('click', (e) => { if (e.target.closest('[data-scan]')) { seats[at].used = '6:52 pm'; navigator.vibrate?.(60); drawDoor(); draw(); ui.settle($('#door')); $('#door button').focus(); } if (e.target.closest('[data-next]')) { at = seats.findIndex((s) => !s.used); drawDoor(); draw(); $('#door button').focus(); } });
+$('#full').addEventListener('close', () => { lock?.release?.(); lock = null; });
+const second = () => { $('#t2').innerHTML = top3 + `<div class="code">${qr('QR code that changes every 15 seconds', turn * 37)}<span class="life"><i></i></span><span class="hint ui-num" id="sec"></span></div>` + facts(22); };
+const tickSec = () => { $('#sec').textContent = `New code in ${left} s`; $('.life i').style.width = left / 15 * 100 + '%'; };
+second(); tickSec(); setInterval(() => { if (hf.paused) return; if (--left < 1) { left = 15; turn++; second(); } tickSec(); }, 1000);
+$('#t3').innerHTML = top3 + scanned('6:52 pm') + facts(22);
+onState((st) => { early = st === 'early'; offline = st === 'offline'; at = 0; seats.forEach((s) => { s.used = ''; }); if (st === 'scanned') seats[0].used = '6:52 pm'; draw(); if (st === 'full') openFull(); });
+</script>
+</body>
+</html>

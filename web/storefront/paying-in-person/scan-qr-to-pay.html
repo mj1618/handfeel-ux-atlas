@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan a QR code to pay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, p { margin: 0; } h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.stage { box-sizing: border-box; max-width: 1080px; min-height: 100vh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6) 72px; align-items: center; }
+.stage > * { min-width: 0; }
+.who { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; }
+.phone { box-sizing: border-box; position: relative; width: 352px; height: 664px; margin: 0 auto; padding: 28px 24px 24px; border-radius: 40px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press), 0 0 0 9px var(--surface-2), 0 0 0 10px var(--line-press); overflow: hidden; display: flex; flex-direction: column; }
+.view { flex: 1; display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; } .view[hidden] { display: none; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); text-align: center; } .mid > * { max-width: 100%; }
+.amount { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { display: grid; gap: var(--sp-2); }
+.ok, .no { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .no { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .ok .ui-icon, .no .ui-icon { width: 36px; height: 36px; }
+.qr { box-sizing: border-box; max-width: 100%; margin: 0; padding: 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); line-height: 0; } .qr svg { display: block; width: 100%; height: auto; }
+.pin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .pin button { height: 52px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-20); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; } .pin button:hover { background: var(--wash-3); } .pin button.bare { background: none; }
+.dots { display: flex; gap: 14px; justify-content: center; } .dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-field); } .dots i.on { background: var(--text); box-shadow: none; }
+.bank { box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 16px 18px; border: 0; border-radius: 14px; background: var(--strong); color: var(--on-strong); font: inherit; text-align: left; display: flex; flex-direction: column; justify-content: space-between; } .bank b { font-weight: var(--fw-strong); } .bank span { display: flex; justify-content: space-between; gap: 8px; }
+.bank.is-2 { background: var(--primary); color: var(--on-primary); } .bank.is-3 { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.waves { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.held { touch-action: none; cursor: grab; transition: translate .32s var(--ease-out); } .held.is-moving { cursor: grabbing; transition: none; z-index: 5; }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 0 0 var(--sp-6); gap: var(--sp-5); align-content: start; }
+  .main .phone, .phone.main { width: auto; height: auto; min-height: 560px; margin: 0; padding: var(--sp-6) var(--sp-4); border-radius: 0; box-shadow: 0 1px 0 var(--line-press); }
+  .main > .who { display: none; } .other { padding: 0 var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) { .held { transition: none; } }
+/* ---- this option ---- */
+.counter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); align-items: end; }
+.thing { min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: grid; gap: var(--sp-3); justify-items: center; border-radius: 14px; }
+.thing .qr { width: 100%; padding: 14px 14px 10px; display: grid; gap: 8px; line-height: 18px; font-size: var(--fs-12); transition: translate .18s var(--ease-out); } .thing:hover .qr { translate: 0 -4px; } .thing .qr b { font-size: var(--fs-13); } .thing > span:last-child { font-size: var(--fs-13); color: var(--text-muted); line-height: 18px; }
+.finder { position: relative; flex: 1; margin: -28px -24px -24px; padding: 28px 24px 24px; background: var(--strong); color: var(--on-strong); display: flex; flex-direction: column; gap: var(--sp-4); }
+.finder h1 { text-align: center; }
+.frame { position: relative; width: 236px; aspect-ratio: 1; margin: auto; display: grid; place-items: center; } .frame::before { content: ''; position: absolute; inset: 0; border: 3px solid currentColor; border-radius: 22px; -webkit-mask: conic-gradient(currentColor 0 0) 0 0/52px 52px no-repeat, conic-gradient(currentColor 0 0) 100% 0/52px 52px no-repeat, conic-gradient(currentColor 0 0) 0 100%/52px 52px no-repeat, conic-gradient(currentColor 0 0) 100% 100%/52px 52px no-repeat; mask: conic-gradient(currentColor 0 0) 0 0/52px 52px no-repeat, conic-gradient(currentColor 0 0) 100% 0/52px 52px no-repeat, conic-gradient(currentColor 0 0) 0 100%/52px 52px no-repeat, conic-gradient(currentColor 0 0) 100% 100%/52px 52px no-repeat; }
+.frame .qr { width: 188px; animation: in .22s var(--ease-out); } .frame .is-far { filter: blur(5px); animation: none; } @keyframes in { from { scale: .8; opacity: 0; } }
+.tools { display: flex; justify-content: center; gap: var(--sp-2); } .tools .ui-btn { color: inherit; } .tools .ui-btn:is(:hover, [aria-pressed="true"]) { background: color-mix(in oklab, var(--on-strong) 20%, transparent); color: inherit; }
+.type { width: 100%; } .type .ui-control { height: 72px; } .type .ui-control > .ui-input.ui-input { height: 100%; font-size: 40px; font-weight: var(--fw-strong); text-align: center; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.now { font-variant-numeric: tabular-nums; }
+.finder .counter { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); } .finder .thing .qr { padding: 8px; } .finder .thing > span:last-child { color: inherit; } .finder .thing .qr > span:last-child { display: none; }
+@media (max-width: 860px) { .phone.main, .main .phone { min-height: min(100vh, 844px); } .stage { padding: 0; } .finder { margin: -24px -16px; padding: 24px 16px; } .other { display: none; } }
+@media (prefers-reduced-motion: reduce) { .frame .qr { animation: none; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="main" aria-label="Your phone"><p class="who">Your phone</p>
+    <div class="phone">
+      <div class="view" data-s="aim"><div class="finder"><h1 class="lead" id="aimh" tabindex="-1">Point at the shop's code</h1><div class="frame" id="frame"></div><div id="inphone"></div><div class="tools"><button class="ui-btn ui-btn--ghost" id="light" data-ui-press aria-pressed="false"><i data-ui-icon="bulb"></i>Light</button><button class="ui-btn ui-btn--ghost" id="photo"><i data-ui-icon="image"></i>Use a photo</button></div></div></div>
+      <form class="view" data-s="pay" id="form" hidden novalidate><div class="mid"><span class="ui-avatar ui-avatar--xl ui-avatar--square ui-avatar--3" id="av">HS</span><div><p class="quiet">Pay to</p><h2 class="lead" id="payee" tabindex="-1"></h2><p class="quiet" id="known"></p></div>
+          <p class="amount" id="fixed"></p>
+          <div class="ui-field type" id="typed"><label class="ui-label" for="sum">Amount the cashier told you</label><div class="ui-control ui-control--xl"><input class="ui-input" id="sum" inputmode="decimal" autocomplete="off" placeholder="$0.00" aria-describedby="sum-e"></div><p class="ui-error" id="sum-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+        <div class="foot"><p class="quiet" style="text-align:center">From Everyday ••4821</p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="paynow">Pay</button><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" type="button" data-again>Cancel</button></div></form>
+      <div class="view" data-s="paid" hidden><div class="mid"><span class="ok"><i data-ui-icon="check"></i></span><h2 class="amount" id="paidh" tabindex="-1"></h2><p class="lead" id="to"></p><p class="quiet">Today, <span class="now" id="now"></span></p></div><div class="foot"><p class="quiet" style="text-align:center">Show this to the cashier. The clock keeps running, so it cannot be a picture.</p><button class="ui-btn ui-btn--xl ui-btn--block" data-again>Done</button></div></div>
+      <div class="view" data-s="wrong" hidden><div class="mid"><span class="no"><i data-ui-icon="x"></i></span><h2 class="lead" id="wrongh" tabindex="-1">This code is not for paying</h2><p class="quiet">It joins the Wi-Fi network "Harrow Guest". Look for the code that says Pay.</p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-again>Scan again</button></div></div>
+      <div class="view" data-s="nocam" hidden><div class="mid"><i data-ui-icon="eye-off"></i><h2 class="lead">The camera is off for this app</h2><p class="quiet">Allow it in the phone's settings, or type the number under the code.</p><div class="ui-field type"><label class="ui-label" for="num">Number under the code</label><input class="ui-input" style="font-size:20px;height:48px" id="num" inputmode="numeric" autocomplete="off" placeholder="118 2450"></div></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="bynum">Go on</button><button class="ui-btn ui-btn--xl ui-btn--block" id="allow">Open settings</button></div></div>
+    </div></section>
+  <section class="other" aria-label="On the counter" id="desk"><div class="counter" id="counter">
+    <button class="thing" data-c="sign"><span class="qr ui-paper"><b>Pay here</b><span data-qr="https://pay.harrow.example/s/counter"></span><span>Harrow Street Coffee</span></span><span>Sign on paper</span></button>
+    <button class="thing" data-c="till"><span class="qr ui-paper"><b>$24.50</b><span data-qr="https://pay.harrow.example/118-2450-k7m2"></span><span>118 2450</span></span><span>Screen at the till</span></button>
+    <button class="thing" data-c="wifi"><span class="qr ui-paper"><b>Free Wi-Fi</b><span data-qr="WIFI:S:Harrow Guest;T:WPA;P:example;;"></span><span>Harrow Guest</span></span><span>Wi-Fi card</span></button>
+  </div></section>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let step = '';
+/* every part with data-s="a b" is shown in the steps it names */
+function show(name) { step = name; document.body.dataset.step = name; for (const el of document.querySelectorAll('[data-s]')) el.hidden = !el.dataset.s.split(' ').includes(name); }
+/* after a press took its own button away, the focus goes to what came instead */
+function land(id) { const el = $(id); if (el) { el.focus({ preventScroll: true }); if (el.closest('button')) ui.settle(el); } }
+const WAVES = '<svg class="waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a7 7 0 0 1 0 6M10 6.500a12 12 0 0 1 0 11M14 4a17 17 0 0 1 0 16"/></svg>';
+for (const el of document.querySelectorAll('[data-waves]')) el.innerHTML = WAVES;
+/* a real QR code: version 3, level M, up to 42 letters */
+function qr(text) {
+  const N = 29, bits = [], put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push(v >> i & 1); }, bytes = [...new TextEncoder().encode(text)].slice(0, 42);
+  put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, 352 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; data.length < 44; p ^= 1) data.push(p ? 17 : 236);
+  const E = [], L = []; for (let i = 0, x = 1; i < 255; i++) { E[i] = x; L[x] = i; x <<= 1; if (x > 255) x ^= 285; } const mul = (a, b) => a && b ? E[(L[a] + L[b]) % 255] : 0;
+  let g = [1]; for (let i = 0; i < 26; i++) { const n = [...g, 0]; g.forEach((c, j) => { n[j + 1] ^= mul(c, E[i]); }); g = n; }
+  const rest = [...data, ...Array(26).fill(0)]; for (let i = 0; i < 44; i++) { const f = rest[i]; if (f) g.forEach((c, j) => { rest[i + j] ^= mul(c, f); }); }
+  const all = [...data, ...rest.slice(44)].flatMap((b) => [7, 6, 5, 4, 3, 2, 1, 0].map((i) => b >> i & 1)), m = Array.from({ length: N }, () => Array(N).fill(null));
+  const finder = (r, c) => { for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) if (m[r + y]?.[c + x] !== undefined) m[r + y][c + x] = +(y >= 0 && y < 7 && x >= 0 && x < 7 && (y % 6 === 0 || x % 6 === 0 || (y > 1 && y < 5 && x > 1 && x < 5))); };
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0); for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) m[22 + y][22 + x] = +(Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < N - 8; i++) m[6][i] = m[i][6] = +(i % 2 === 0); m[N - 8][8] = 1;
+  const f = [...'101010000010010'].map(Number); [0, 1, 2, 3, 4, 5, 7, 8].forEach((c, i) => { m[8][c] = f[i]; }); [7, 5, 4, 3, 2, 1, 0].forEach((r, i) => { m[r][8] = f[8 + i]; }); for (let i = 0; i < 7; i++) m[N - 1 - i][8] = f[i]; for (let i = 0; i < 8; i++) m[8][N - 8 + i] = f[7 + i];
+  let k = 0, up = true; for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let j = 0; j < N; j++) { const r = up ? N - 1 - j : j; for (const x of [c, c - 1]) if (m[r][x] === null) m[r][x] = (all[k++] || 0) ^ +((r + x) % 2 === 0); } up = !up; }
+  let d = ''; m.forEach((row, y) => row.forEach((v, x) => { if (v) d += `M${x} ${y}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+for (const el of document.querySelectorAll('[data-qr]')) el.innerHTML = qr(el.dataset.qr);
+/* ---- this option ---- */
+const narrow = matchMedia('(max-width: 860px)'), num = (t) => Math.round(parseFloat(String(t).replace(/,(\d{1,2})$/, '.$1').replace(/[$,\s]/g, '')) * 100) / 100; let fixed = 0, sum = 0, aiming = false;
+const place = () => (narrow.matches ? $('inphone') : $('desk')).append($('counter')); narrow.addEventListener('change', place); place();
+const err = (t) => { $('sum-e').hidden = !t; $('sum-e').querySelector('span').textContent = t; t ? $('sum').setAttribute('aria-invalid', 'true') : $('sum').removeAttribute('aria-invalid'); };
+const label = () => { const v = fixed || num($('sum').value); $('paynow').textContent = v > 0 ? `Pay ${ui.money(v)}` : 'Pay'; };
+function ask({ amount = 0, person = false } = {}, focus = true) {
+  fixed = amount; $('payee').textContent = person ? 'Daniel Pryce' : 'Harrow Street Coffee'; $('av').textContent = person ? 'DP' : 'HS'; $('av').className = `ui-avatar ui-avatar--xl ${person ? 'ui-avatar--5' : 'ui-avatar--square ui-avatar--3'}`;
+  $('known').innerHTML = person ? '<span class="ui-badge ui-badge--warn">A person, not a business</span><br>Check this name with the cashier.' : 'Business. You paid here on 3 December.';
+  $('fixed').hidden = !amount; $('fixed').textContent = ui.money(amount); $('typed').hidden = !!amount; $('sum').value = ''; err(''); show('pay'); label(); if (focus) land(amount ? 'paynow' : 'sum');
+}
+const far = () => { $('frame').innerHTML = `<span class="qr ui-paper is-far" aria-hidden="true">${qr('https://pay.harrow.example/s/counter')}</span>`; }; far();
+async function aim(b) { if (aiming || step !== 'aim') return; aiming = true; const c = b.dataset.c; $('frame').innerHTML = `<span class="qr ui-paper">${b.querySelector('[data-qr]').innerHTML}</span>`; navigator.vibrate?.(20); await wait(650); far(); aiming = false; if (c === 'wifi') { show('wrong'); land('wrongh'); ui.say('This code is not for paying'); } else ask({ amount: c === 'till' ? 24.5 : 0 }); }
+$('counter').onclick = (e) => { const b = e.target.closest('.thing'); if (!b) return; if (step === 'aim') aim(b); else if (step !== 'nocam') { show('aim'); aim(b); } };
+$('sum').oninput = () => { err(''); label(); }; $('sum').onblur = () => { const v = num($('sum').value); if (v > 0) $('sum').value = ui.money(v); };
+$('form').onsubmit = async (e) => { e.preventDefault(); sum = fixed || num($('sum').value); if (!(sum > 0)) { err('Type the amount first'); $('sum').focus(); return; } if (sum > 1204.1) { err('You have $1,204.10 in this account'); $('sum').focus(); return; } const b = $('paynow'); b.setAttribute('aria-busy', 'true'); await wait(900); b.removeAttribute('aria-busy'); done($('payee').textContent); land('paidh'); ui.say(`Paid ${ui.money(sum)}`); };
+function done(to) { show('paid'); $('paidh').textContent = ui.money(sum); $('to').textContent = `Paid to ${to}`; }
+document.addEventListener('click', (e) => { if (e.target.closest('[data-again]')) { show('aim'); land('aimh'); } });
+$('photo').onclick = () => ui.toast('Your photos open here. A code in a picture is read the same way.', { at: 'top center' }); $('allow').onclick = () => { show('aim'); land('aimh'); }; $('bynum').onclick = () => { if (/118\s*2450/.test($('num').value)) ask({ amount: 24.5 }); else { ui.toast('No payment has this number. Check it on the till, such as 118 2450.', { kind: 'bad', at: 'top center' }); $('num').focus(); } };
+const clock = () => { $('now').textContent = new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' }); }; setInterval(clock, 1000); clock();
+function start() { const s = ui.state; if (s === 'type-the-amount') ask({}, false); else if (s === 'amount-is-set') ask({ amount: 24.5 }, false); else if (s === 'a-person') ask({ person: true }, false); else if (s === 'not-a-payment') show('wrong'); else if (s === 'no-camera') show('nocam'); else if (s === 'paid') { sum = 24.5; done('Harrow Street Coffee'); } else show('aim'); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

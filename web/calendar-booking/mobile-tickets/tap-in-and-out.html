@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel card: tap in and tap out</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 960px; margin-inline: auto; padding: 40px 32px; } .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; align-items: start; } .side { display: grid; gap: 16px; min-width: 0; } .side h2, .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.tk { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; min-width: 0; }
+.tk__top { display: grid; gap: 2px; padding: 16px 20px; background: var(--tone); color: oklch(1 0 0); } .tk__top b { font-size: 18px; line-height: 26px; } .tk__top span { font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 20px 18px; text-align: center; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 20px; border: 0; background: oklch(1 0 0); color: oklch(.2 0 0); font: inherit; min-width: 0; } .code svg.qr { width: min(100%, 216px); display: block; } .code .n { font-variant-numeric: tabular-nums; }
+.demo { justify-self: center; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .row > :nth-child(1):not(input):not(.ui-avatar):not(svg) { flex: 1; min-width: 0; } .grow { flex: 1; min-width: 0; } .row small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row > .ui-btn, .row > .ui-num { flex: none; }
+.tick { width: 56px; height: 56px; color: var(--good); }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 28px; } }
+/* this option */
+main { max-width: 920px; } .card { position: relative; display: grid; align-content: space-between; aspect-ratio: 1.586; width: 100%; padding: 20px 22px; border-radius: 18px; background: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); color: oklch(1 0 0); text-align: left; min-width: 0; overflow: hidden; transition: transform var(--dur-3) var(--ease-out); } .card.is-in { background: color-mix(in oklab, var(--good) 45%, oklch(.24 .06 150)); } .card.is-tap { transform: translateY(-14px); } .card__top { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-strong); font-size: 16px; } .card__top svg { width: 34px; height: 34px; flex: none; } .card__sum { font-size: 38px; line-height: 46px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tell { display: grid; justify-items: center; gap: 4px; padding: 20px 0 16px; text-align: center; min-height: 104px; align-content: center; } .tell .ui-title { display: flex; align-items: center; gap: 8px; } .tell .ui-icon { color: var(--good); }
+.cap { display: grid; gap: 8px; } .side .ui-alert { margin: 0; } .kind { display: grid; justify-items: center; margin-bottom: 16px; }
+@media (max-width: 860px) { .side { gap: 20px; } }
+</style>
+</head>
+<body>
+<main class="two">
+  <section aria-label="Travel card">
+    <h1 class="ui-sr">Travel card</h1>
+    <div class="card" id="card"></div>
+    <div class="tell" id="tell" role="status"></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="tap"></button>
+  </section>
+  <section class="side" id="side" aria-label="Today"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="where"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Where did you get off yesterday?</h2></div><div class="ui-dialog__body"><p class="ui-muted">You tapped in at Central, 5:52 pm.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Stop" id="stops"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="ok">Correct the fare</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const clock = (m, s) => { m = (Math.floor(m) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${s === undefined ? '' : ':' + String(s).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const SHOW = { name: 'New Year Concert', place: 'Harbour Hall', when: 'Thursday 31 December, 7:30 pm', gate: 'C', row: '14' };
+/* ---- this option ---- */
+const WAVES = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 0 6M10 7a10 10 0 0 1 0 10M14 5a14 14 0 0 1 0 14"/></svg>';
+const FARE = 3.2, CAP = 9.6; let bal, riding, pass, missed, spent, trips, note;
+const draw = () => {
+  const low = !pass && !riding && bal < FARE;
+  $('#card').classList.toggle('is-in', riding);
+  $('#card').innerHTML = `<div class="card__top"><span>Harbour Transit</span>${WAVES}</div><div>${pass ? '<div class="card__sum">Monthly pass</div><div>Zones 1 and 2, until 31 January</div>' : `<div class="card__sum">${money(bal)}</div><div>${riding ? 'On a ride since 2:41 pm' : 'Balance'}</div>`}</div>`;
+  $('#tell').innerHTML = note || (low ? `<b class="ui-title">Not enough for a ride</b><span class="ui-muted">A ride needs at least ${money(FARE)}</span>` : riding ? '<b class="ui-title">Tap out when you leave</b><span class="ui-muted">Hold the phone to the reader at the door</span>' : `<b class="ui-title">Ready to tap in</b><span class="ui-muted">Hold the phone to the reader. No need to unlock it.</span>`);
+  $('#tap').textContent = low ? 'Add $20.00' : riding ? 'Demo: hold to the reader, tap out' : 'Demo: hold to the reader, tap in';
+  $('#tap').classList.toggle('ui-btn--primary', low); 
+  $('#side').innerHTML = (missed ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">You did not tap out yesterday</p><p>So you paid ${money(8.4)}, the highest fare. Say where you got off and get the rest back.</p><button class="ui-btn ui-btn--sm" type="button" data-fix style="margin-top:8px">Correct it</button></div></div>` : '')
+    + (pass ? '' : `<div class="cap"><h2>${spent >= CAP ? 'The rest of today is free' : `${money(spent)} today`}</h2><progress class="ui-progress" max="${CAP}" value="${spent}" aria-label="Spent today"></progress><p class="sub">${spent >= CAP ? `You reached the most for one day, ${money(CAP)}.` : `You never pay more than ${money(CAP)} in one day.`}</p></div>`)
+    + `<div class="part"><h2>Rides</h2><ul style="margin-top:8px">${(riding ? ['<li class="row"><span class="ui-two ui-two--wrap"><span>Central to ...</span><small>Tapped in 2:41 pm</small></span><span class="ui-badge ui-badge--accent">Now</span></li>'] : []).concat(trips.map((t) => `<li class="row"><span class="ui-two ui-two--wrap"><span>${t[0]}</span><small>${t[1]}</small></span><span class="ui-num">${pass ? 'In pass' : t[2] === 0 ? 'Free' : money(t[2])}</span></li>`)).join('')}</ul></div>`;
+};
+const go = () => {
+  if (!pass && !riding && bal < FARE) { bal += 20; note = ''; draw(); ui.toast('$20.00 added from card ending 4471', { kind: 'good' }); return; }
+  $('#card').classList.add('is-tap'); setTimeout(() => $('#card').classList.remove('is-tap'), 450); navigator.vibrate?.(riding ? [40, 60, 40] : 40);
+  if (!riding) { riding = true; note = `<b class="ui-title">${icon('check-circle')}Tapped in at Central</b><span class="ui-muted">2:41 pm. Tap out when you leave.</span>`; }
+  else { const cost = pass ? 0 : Math.max(0, Math.min(FARE, +(CAP - spent).toFixed(2))); riding = false; bal = +(bal - cost).toFixed(2); spent = +(spent + cost).toFixed(2); trips.unshift(['Central to Harbour', 'Today, 2:41 to 2:58 pm', cost]); note = `<b class="ui-title">${icon('check-circle')}Tapped out at Harbour</b><span class="ui-muted">${pass ? 'Covered by your pass' : cost ? `${money(cost)}. ${money(bal)} left.` : 'Free: you reached the daily limit.'}</span>`; }
+  draw(); $('#tap').focus();
+};
+$('#tap').addEventListener('click', go);
+$('#stops').innerHTML = [['Market Square', 2.4], ['Harbour', 3.2], ['Botanic Gardens', 3.2], ['Airport', 8.4]].map(([s, f], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="stop" value="${s}" data-f="${f}" ${i === 1 ? 'checked' : ''}><span class="ui-choice__text"><span>${s}</span><span class="ui-small ui-muted">${8.4 - f > .01 ? `You get ${money(8.4 - f)} back` : 'The fare was right'}</span></span></label>`).join('');
+$('#side').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (b) ui.open('where', b); });
+$('#where').addEventListener('close', () => { if ($('#where').returnValue !== 'ok') return; const r = $('[name=stop]:checked'), f = +r.dataset.f, back = 8.4 - f; missed = false; bal = +(bal + back).toFixed(2); const y = trips.find((t) => t[0] === 'Central to ?'); y[0] = 'Central to ' + r.value; y[1] = 'Yesterday, corrected'; y[2] = f; note = ''; draw(); ui.toast(back > .01 ? `Corrected. ${money(back)} is back on your card.` : 'Corrected. The fare stays the same.', { kind: 'good' }); $('#tap').focus(); });
+onState((st) => { bal = 18.4; riding = pass = missed = false; note = ''; spent = 3.2; trips = [['Botanic Gardens to Central', 'Today, 8:12 to 8:30 am', 3.2], ['Central to Harbour', 'Yesterday, 5:52 to 6:09 pm', 3.2]];
+  if (st === 'riding') riding = true; if (st === 'forgot-to-tap-out') { missed = true; trips[1] = ['Central to ?', 'Yesterday, tapped in 5:52 pm', 8.4]; } if (st === 'monthly-pass') pass = true; if (st === 'low-balance') bal = 1.6; draw(); });
+</script>
+</body>
+</html>

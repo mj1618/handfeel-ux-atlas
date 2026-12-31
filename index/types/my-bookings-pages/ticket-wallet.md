@@ -90,8 +90,8 @@ The open ticket is the page, the others follow under it. A press on one brings i
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md): The next booking fills the top with time, place and buttons. Later ones are short rows.
 - [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- Alternative to [Ticket with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/ticket-with-code.md) in Tickets on the phone: The code fills the ticket, with gate, row and seat below. Press it to fill the screen.
 - Alternative to [Attendee names on each ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/name-on-each-ticket.md) in Ticket type and quantity pickers: Each ticket is a line for a name. Fill it in now, later, or send a link.
-- Alternative to [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/ticket-qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A code to show at the door: press it and it fills the screen in white.
 
 ## Tested by agents, not by people
 

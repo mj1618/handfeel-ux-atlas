@@ -76,6 +76,7 @@ This is the phone. In the demo the list of moments stands below the phone instea
 - watch: The same two facts as a face corner or a card in the stack. See [Watch complication](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/component.json): A small live value from an app on the watch face: read it at a glance, tap it to open the app. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/)
 - car: Arrival time and gate in one line of the dashboard.
 - desktop: A small window or menu bar item with the same two facts.
+- Equivalent to [Transit ticket with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/time-left-ticket.md) in Tickets on the phone: A ring shows the time left on your ticket. The code for the inspector is beside it.
 
 ## Also consider
 

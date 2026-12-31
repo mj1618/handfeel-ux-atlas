@@ -1,0 +1,905 @@
+{
+  "id": "screen-reader-text",
+  "name": "Text for screen readers",
+  "section": "foundations-elements",
+  "job": "Tell people who cannot see the page what others see on it, and what has just changed.",
+  "summary": "Hidden words in the page, polite and urgent messages, new page names, moved focus, progress.",
+  "usefulness": 58,
+  "aka": [
+    "visually hidden text",
+    "visually hidden",
+    "sr-only",
+    "screen reader only",
+    "screen reader only text",
+    "live region",
+    "aria-live",
+    "status announcement",
+    "screen reader announcement",
+    "route announcer",
+    "reading out page changes",
+    "aria-notify",
+    "ariaNotify",
+    "screen reader live message",
+    "status role",
+    "alert role",
+    "announcer",
+    "assertive",
+    "polite"
+  ],
+  "tags": [
+    "accessibility",
+    "screen reader",
+    "aria",
+    "live region",
+    "hidden text",
+    "announcement",
+    "focus"
+  ],
+  "decide": [
+    {
+      "if": "A picture, a colour or the place on the page says something that no word says",
+      "use": "visually-hidden-text",
+      "because": "The words stand in the page itself, so they are read in the right place, every time."
+    },
+    {
+      "if": "Something small changed elsewhere: a count, \"Saved\", \"Order packed\"",
+      "use": "polite-announcement",
+      "because": "It is said after the current sentence, and nobody loses their place."
+    },
+    {
+      "if": "Money, work or access is at stake right now",
+      "use": "urgent-announcement",
+      "because": "It cuts in. Use it a few times in a whole product, or people stop trusting it."
+    },
+    {
+      "if": "Pages change without the browser loading a new one",
+      "use": "page-change-announcement",
+      "because": "A link is pressed and nothing is said otherwise, so it seems broken."
+    },
+    {
+      "if": "The person has to act on the message, or the form they were in is gone",
+      "use": "focus-moves-to-the-message",
+      "because": "A spoken message cannot be pressed. With the focus on it, the next Tab is the fix."
+    },
+    {
+      "if": "A job runs longer than about ten seconds",
+      "use": "progress-announcement",
+      "because": "Five short messages say that it is alive. A hundred would drown everything else."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "When it is heard",
+      "Interrupts",
+      "Focus moves",
+      "Can be read again",
+      "In the code",
+      "Main risk"
+    ],
+    "rows": {
+      "visually-hidden-text": [
+        "On reaching that place",
+        "No",
+        "No",
+        "Yes, always there",
+        "Text with a hiding class",
+        "Too many words"
+      ],
+      "polite-announcement": [
+        "After the current sentence",
+        "No",
+        "No",
+        "Only if also visible",
+        "role=\"status\"",
+        "Lost when people move on"
+      ],
+      "urgent-announcement": [
+        "At once",
+        "Yes",
+        "No",
+        "Yes, message stays",
+        "role=\"alert\"",
+        "Used for small things"
+      ],
+      "page-change-announcement": [
+        "When the page is there",
+        "No",
+        "Only if link is gone",
+        "Yes, title and heading",
+        "Page title, then status",
+        "Said twice"
+      ],
+      "focus-moves-to-the-message": [
+        "At once",
+        "Yes",
+        "Yes",
+        "Yes, with the arrows",
+        "tabindex=\"-1\" and focus()",
+        "Jumps nobody asked for"
+      ],
+      "progress-announcement": [
+        "Start, quarters, end",
+        "No",
+        "No",
+        "Yes, on the bar",
+        "Progress bar and status",
+        "Every percent is said"
+      ]
+    }
+  },
+  "smallVariations": [
+    "aria-label on the control, in place of a hidden span: shorter to write, but some translation tools skip it",
+    "Hidden text that becomes visible when it gets the focus (skip link)",
+    "ariaNotify() instead of a hidden live region, with a live region where it is missing",
+    "role=\"log\" for a chat: each new line is said, the old ones are not repeated",
+    "Half as many progress messages, or one every 30 seconds",
+    "A characters-left count that is said only when the typing stops",
+    "Decoration hidden from the reader with aria-hidden"
+  ],
+  "pitfalls": [
+    "display: none or the hidden attribute on the words: screen readers skip them too",
+    "A live region that is put on the page together with its message: many readers say nothing. Have it there, empty, from the start",
+    "Hidden text that says more than others can see. If it helps, everybody should get it",
+    "A hidden link or button: people with a keyboard reach something they cannot see",
+    "The word \"button\" or \"link\" in the text: the reader adds it by itself",
+    "Everything urgent, so nothing is",
+    "The same message in a toast and in a second region: it is heard twice",
+    "A message at every key: people hear their own typing cut to pieces",
+    "The same text twice in a row is not a change. Empty the region first",
+    "Tested with one reader only. Try NVDA or JAWS on Windows and VoiceOver on a phone"
+  ],
+  "usedIn": [
+    "data-tables",
+    "table-filters",
+    "form-validation",
+    "app-shells",
+    "toasts",
+    "uploads",
+    "checkouts"
+  ],
+  "goesWith": [
+    "keyboard-focus",
+    "toasts",
+    "form-validation",
+    "buttons",
+    "icons-logos",
+    "count-badges",
+    "status-labels",
+    "loading"
+  ],
+  "sources": [
+    {
+      "title": "Hiding elements visually",
+      "url": "https://www.accessibility-developer-guide.com/examples/hiding-elements/visually/",
+      "publisher": "Accessibility Developer Guide",
+      "howUsed": "The hiding class, tests with several readers, and showing it when it has the focus",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Invisible content just for screen reader users",
+      "url": "https://webaim.org/techniques/css/invisiblecontent/",
+      "publisher": "WebAIM",
+      "howUsed": "Use it seldom, and never for something that takes the focus",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Visually hidden",
+      "url": "https://getbootstrap.com/docs/5.3/helpers/visually-hidden/",
+      "publisher": "Bootstrap",
+      "howUsed": "A hiding class, and a second one that shows itself on focus",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "ARIA live regions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions",
+      "publisher": "MDN",
+      "howUsed": "Polite waits until the reader is idle, assertive only for critical news, and the region starts empty",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding status messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "publisher": "W3C",
+      "howUsed": "Messages without the focus: search results, cart count, progress in steps, errors",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Element: ariaNotify()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaNotify",
+      "publisher": "MDN",
+      "howUsed": "Announcing without a region, normal or high priority, and how these match polite and assertive",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Live region properties",
+      "url": "https://raw.githubusercontent.com/cloudscape-design/components/main/src/live-region/interfaces.ts",
+      "publisher": "Cloudscape (AWS)",
+      "howUsed": "Polite unless asked, assertive only when absolutely necessary, and the region may be hidden",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Accessible notifications with ARIA live regions, part 2",
+      "url": "https://www.sarasoueidan.com/blog/accessible-notifications-with-aria-live-regions-part-2/",
+      "publisher": "Sara Soueidan",
+      "howUsed": "Short messages only, and moving the focus when the message holds something to press",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Alert pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/",
+      "publisher": "W3C ARIA Authoring Practices",
+      "howUsed": "An alert does not move the focus and must not vanish by itself",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "alert role",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role",
+      "publisher": "MDN",
+      "howUsed": "For urgent text that appears later, not for text that is there when the page opens",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Accessibility: route announcements",
+      "url": "https://nextjs.org/docs/architecture/accessibility",
+      "publisher": "Next.js",
+      "howUsed": "Says the page title, else the first heading, else the address",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Accessibility: route announcements and focus",
+      "url": "https://svelte.dev/docs/kit/accessibility",
+      "publisher": "SvelteKit",
+      "howUsed": "Reads the title after each change of page, and every page needs its own title",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What we learned from user testing of accessible client-side routing",
+      "url": "https://www.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing/",
+      "publisher": "Gatsby",
+      "howUsed": "The ways to handle a change of page: focus on a heading, a small link, or an announcement",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Error summary",
+      "url": "https://design-system.service.gov.uk/components/error-summary/",
+      "publisher": "GOV.UK Design System",
+      "howUsed": "The focus moves to the summary, its heading, and links to each field",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Character count",
+      "url": "https://design-system.service.gov.uk/components/character-count/",
+      "publisher": "GOV.UK Design System",
+      "howUsed": "The visible count follows each key, the spoken one waits until the typing stops",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "progressbar role",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role",
+      "publisher": "MDN",
+      "howUsed": "Lowest, highest and present value, and words where a percentage would be wrong",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "visually-hidden-text",
+      "name": "Visually hidden text (sr-only)",
+      "usefulness": 58,
+      "idea": "Extra words stand in the page, but only a screen reader reads them.",
+      "bestFor": "Icon buttons, repeated links such as View, counts, arrows, struck-out prices and links to a new tab",
+      "avoidWhen": "The words would help everybody: then show them",
+      "tradeoffs": {
+        "gains": [
+          "Read in the right place, each time somebody passes",
+          "Translated and searched like any other text",
+          "No script"
+        ],
+        "costs": [
+          "Nobody on the team sees it, so it goes out of date",
+          "Each extra word is heard on every visit"
+        ]
+      },
+      "seenIn": [
+        "Bootstrap: .visually-hidden, and a second class that shows itself on focus",
+        "Next.js, SvelteKit and Cloudscape: the hidden part that holds their announcements"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The visible part: icon, short word, number or arrow. The icon itself is hidden from the reader",
+          "A span with the missing words, inside the same button, link or line, at the place where they belong in the sentence",
+          "The hiding class: absolute position, 1 by 1 px, overflow hidden, clip-path: inset(50%), white-space: nowrap"
+        ],
+        "flow": [
+          "Read the visible part aloud, without looking",
+          "Write down what is missing: which one, up or down, was or now, what the number counts",
+          "Put only that into the hidden span",
+          "Listen to the whole line once"
+        ],
+        "behaviour": [
+          "Icon only: name what it does and to what. \"Edit invoice INV-2046\"",
+          "Same word on every row: visible word first, then the difference. \"View order 4127, Harbour Bakery\"",
+          "Count: say what is counted. \"Notifications, 3 unread\"",
+          "Arrow or colour: the word for it. \"Up 12% on last month\"",
+          "Two prices: \"Was $48.00, now $36.00\"",
+          "Link that opens elsewhere: \", opens in a new tab\" at its end",
+          "The visible words stay at the start of the name, so people who speak their commands can say what they see",
+          "Nothing that takes the focus is hidden this way, except a skip link that shows itself"
+        ],
+        "states": [
+          "With hidden text: the added words are bright and bold at the right",
+          "Without: the same page as it sounds then. \"button\", \"View, link\", \"12%\"",
+          "The count changes: change the number, the hidden words stay",
+          "Nothing to count: \"Notifications, none unread\""
+        ],
+        "keyboard": [
+          "Tab: goes to the control, and the reader says all of its words",
+          "Arrow keys: in a real reader these also pass plain text such as 12%"
+        ],
+        "phone": "The same words. On a phone people swipe from item to item, so a good name matters even more. In the demo both columns stay side by side.",
+        "a11y": [
+          "A real button or link, so the reader adds the kind by itself",
+          "aria-hidden on the drawing",
+          "Do not mix aria-label and hidden text on one control: the label wins and the text is lost",
+          "white-space: nowrap keeps readers from running words together"
+        ],
+        "copy": [
+          "Short: two to six words",
+          "No \"click here\", \"icon\", \"button\" or \"link\"",
+          "Same language as the page"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "iOS accessibilityLabel, Android contentDescription: the same words"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The same label, shorter: two or three words"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The spoken label of each tile: title, then what kind it is"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The words are the whole answer, so they are written first"
+        }
+      ],
+      "alternatives": [
+        "icons-logos/icon-only",
+        "keyboard-focus/skip-link",
+        "images/picture-with-full-text",
+        "count-badges/number-badge"
+      ],
+      "states": [
+        "default",
+        "without"
+      ],
+      "height": 660,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "polite-announcement",
+      "name": "Polite announcement (live region)",
+      "usefulness": 54,
+      "idea": "Says a change aloud once the reader has finished its sentence.",
+      "bestFor": "Search counts, saved, added to cart, packed, copied, filters that change a list",
+      "avoidWhen": "The person must act on it, or loses money if they miss it",
+      "tradeoffs": {
+        "gains": [
+          "Keeps the place and the sentence",
+          "One small part for the whole app",
+          "Can carry the text that is on the screen anyway"
+        ],
+        "costs": [
+          "Gone once it is said",
+          "Dropped when people press on quickly"
+        ]
+      },
+      "seenIn": [
+        "GOV.UK: characters left, said when the typing stops",
+        "Cloudscape: a live region that is polite unless you ask for more"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The visible change: \"2 orders found\" under the search field",
+          "One empty element with role=\"status\", on the page from the start, hidden or visible",
+          "In the demo: a dark panel that shows what a reader says. Quiet lines are what the person did, bright ones are the messages"
+        ],
+        "flow": [
+          "Type \"harb\": the list and the visible count follow each letter",
+          "Stop typing: 0.7 s later the reader says \"2 orders found\"",
+          "Press Pack: the button turns to Undo, the focus stays, and the reader says \"Order 4127 packed. 4 left.\"",
+          "Undo: \"Order 4127 is back in the list to pack. 5 left.\""
+        ],
+        "behaviour": [
+          "Waits for the end of the sentence that is being read",
+          "Only the newest message waits. An older one that was not said yet is dropped",
+          "Typing: wait 0.7 s after the last key, so nobody hears a count for each letter",
+          "Empty the region, then write 60 ms later. So the same text is said again",
+          "The whole message is said, not only the word that changed",
+          "One region for the whole app is enough. It sits outside of what is redrawn",
+          "With ariaNotify() the same message needs no element: priority normal"
+        ],
+        "states": [
+          "Found: \"2 orders found\"",
+          "Nothing found: \"No orders found\", and a button to clear the search",
+          "Packed: what happened, and how many are left",
+          "Waiting: the message stands under the panel until the sentence is over"
+        ],
+        "keyboard": [
+          "No keys of its own. The focus never moves",
+          "Any key cuts what is being said, and a waiting message with it"
+        ],
+        "phone": "Same behaviour. In the demo the panel stays at the bottom, so that you see it react.",
+        "a11y": [
+          "role=\"status\" is polite and reads the whole text",
+          "The visible count can be hidden from the reader when the region says the same words later",
+          "Never put buttons in it: they are read as plain words"
+        ],
+        "copy": [
+          "Result first: \"2 orders found\", \"Order 4127 packed\"",
+          "Under about ten words, no \"Success\"",
+          "What it is about, because the reader may be somewhere else by then"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "toasts-on-phone",
+          "how": "iOS: a posted announcement. Android: a live region on the text that changes"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "toasts-on-watch",
+          "how": "A light tap on the wrist and the same few words"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Said after the person has finished speaking"
+        }
+      ],
+      "alternatives": [
+        "toasts/basic-toast",
+        "toasts/inline-confirmation",
+        "screen-reader-text/urgent-announcement"
+      ],
+      "states": [
+        "default",
+        "nothing-found",
+        "packed",
+        "waiting"
+      ],
+      "height": 620,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "urgent-announcement",
+      "name": "Urgent announcement (alert)",
+      "usefulness": 45,
+      "idea": "Cuts the reader off in the middle of a sentence and says the message at once.",
+      "bestFor": "A declined payment, a lost connection with unsaved work, a failed send, a session that is about to end",
+      "avoidWhen": "Good news, or anything that can wait for ten seconds",
+      "tradeoffs": {
+        "gains": [
+          "Heard within a second, wherever the reader is",
+          "Stays on the screen for everybody"
+        ],
+        "costs": [
+          "People lose the sentence they were in",
+          "Loses its force when used often"
+        ]
+      },
+      "seenIn": [
+        "ariaNotify with high priority",
+        "Cloudscape: assertive, only when absolutely necessary"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "An empty element with role=\"alert\" at the place of the message, on the page from the start",
+          "The message in it: title with the fact, one line with what is safe and what to do",
+          "The button that was pressed, ready for the next try",
+          "In the demo: a switch to hear the same error politely"
+        ],
+        "flow": [
+          "Press Charge: the button is busy",
+          "The person reads on in the order",
+          "The bank says no: the reader stops in the middle of a word group and says \"Card declined. Nothing was charged. Try another card.\"",
+          "Choose the other card and press again: \"Paid $1,284.50\" comes politely"
+        ],
+        "behaviour": [
+          "Cuts the current sentence, and what was cut is not read again",
+          "Everything that was waiting is dropped",
+          "Only for text that appears later. What is there when the page opens is not said",
+          "The box stays until the next try or another card is chosen. It never leaves by itself",
+          "The focus does not move. If there is something to press first, use a dialog or move the focus",
+          "One at a time: two problems together become one message"
+        ],
+        "states": [
+          "Before: no box, only the empty region",
+          "Declined: red box above the button, button ready again",
+          "Waits its turn: the same error after the whole order was read, about ten seconds later",
+          "Paid: green box, said politely"
+        ],
+        "keyboard": [
+          "Enter on Charge: pays, the focus stays on the button",
+          "Shift+Tab from the button: the cards"
+        ],
+        "phone": "The box stands above the button, in view. Add an error vibration where the phone has one.",
+        "a11y": [
+          "role=\"alert\" is assertive and reads the whole text",
+          "Do not add aria-live to it as well: some readers say it twice",
+          "A session that runs out needs a dialog with Stay signed in, not only a message"
+        ],
+        "copy": [
+          "Fact, what is safe, what to do: \"Card declined. Nothing was charged. Try another card.\"",
+          "No \"Error:\" in front, no codes"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "press-feedback/success-and-error-vibration",
+          "how": "The same alert, with an error vibration"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "A spoken warning, only for what matters while driving"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "Said through the headphone socket and shown large"
+        }
+      ],
+      "alternatives": [
+        "toasts/persistent-error-toast",
+        "form-validation/beside-each-field",
+        "screen-reader-text/polite-announcement",
+        "screen-reader-text/focus-moves-to-the-message"
+      ],
+      "states": [
+        "default",
+        "before",
+        "waits",
+        "paid"
+      ],
+      "height": 600,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "focus-moves-to-the-message",
+      "name": "Focus moves to the message",
+      "usefulness": 44,
+      "idea": "The focus jumps to the message, so it is read and the next Tab is the fix.",
+      "bestFor": "A form with errors, a finished form, a step that replaces the one before",
+      "avoidWhen": "Small news while somebody types or reads elsewhere",
+      "tradeoffs": {
+        "gains": [
+          "Cannot be missed",
+          "Links in the message are the next stop",
+          "Can be read again at any speed"
+        ],
+        "costs": [
+          "People leave the place they were in",
+          "Wrong for anything they did not start themselves"
+        ]
+      },
+      "seenIn": [
+        "GOV.UK: the error summary takes the focus after Continue"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A box above the form: heading, number of answers to fix, one link for each",
+          "Each field with its own error under it, in the same words",
+          "After success: a box in the place of the form with \"Customer added.\" and the next button"
+        ],
+        "flow": [
+          "Press Add customer with gaps",
+          "The box appears above the form, the page scrolls to it and it has the focus",
+          "The reader says \"There is a problem. 2 answers to fix\"",
+          "Tab, Enter on a link: the focus is in that field, and its error is read with it",
+          "Press again when all is right: the form goes, \"Customer added.\" has the focus"
+        ],
+        "behaviour": [
+          "Only after a press by the person, never by itself",
+          "The box takes the focus with tabindex=\"-1\": script can put it there, Tab does not stop on it",
+          "The error under a field goes as soon as the answer is right. The list stays until the next press",
+          "What was typed is kept",
+          "No live region as well, or it is heard twice",
+          "Focus on the box, not on the first field: people first learn how many there are"
+        ],
+        "states": [
+          "Before: form with what was typed",
+          "Errors: red frame, focus ring, links in the order of the fields",
+          "One error: \"1 answer to fix\"",
+          "Added: the box says who was added and offers another"
+        ],
+        "keyboard": [
+          "Enter in a field: sends the form",
+          "Tab from the box: first link",
+          "Enter on a link: into the field"
+        ],
+        "phone": "The page scrolls so that the box is at the top and the ring is seen. Links are at least 44 px high.",
+        "a11y": [
+          "The box is a group that is named by its heading and the number",
+          "aria-invalid and aria-describedby on each wrong field",
+          "The ring is shown for everybody, not only for the keyboard"
+        ],
+        "copy": [
+          "\"There is a problem.\", then the number",
+          "Each link says what to do: \"Enter a phone number with at least 8 digits\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The screen reader cursor is set on the heading of the message"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The message opens with its button in focus"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "The message fills the screen, with one button"
+        }
+      ],
+      "alternatives": [
+        "form-validation/list-that-jumps",
+        "keyboard-focus/focus-after-a-change",
+        "screen-reader-text/urgent-announcement"
+      ],
+      "states": [
+        "default",
+        "before",
+        "added"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "page-change-announcement",
+      "name": "Page change announcement (route announcer)",
+      "usefulness": 42,
+      "idea": "Says the name of the new page when the app changes it without loading.",
+      "bestFor": "Every app that swaps pages with script",
+      "avoidWhen": "Pages that really load: the browser and the reader do it by themselves",
+      "tradeoffs": {
+        "gains": [
+          "A pressed link gets an answer",
+          "Built once for all pages",
+          "Good titles help in tabs, history and search too"
+        ],
+        "costs": [
+          "Needs a true title on every page",
+          "Easily said twice, by the title and by the focus"
+        ]
+      },
+      "seenIn": [
+        "Next.js: title, then first heading, then the address",
+        "SvelteKit: reads the title after each change of page"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Menu with the current page marked",
+          "Page with one heading of level 1",
+          "Browser title: page first, then product. \"Customers, Pellrowe\"",
+          "One hidden status element outside the part that is swapped"
+        ],
+        "flow": [
+          "Press Customers in the menu: the page changes, the focus stays on the link, the reader says \"Customers, Pellrowe\"",
+          "Press a customer in the list: that link is gone, so the focus goes to the new heading, and the reader says \"Harbour Bakery, heading level 1\"",
+          "Press Customers above the heading: back in the list, the focus is on Harbour Bakery again",
+          "Press Reports, which is slow: after 1 s \"Loading Reports\", then the title"
+        ],
+        "behaviour": [
+          "Order: set the title, draw the page, then announce",
+          "Either the title is said or the focus moves, never both",
+          "The pressed link is still there: say the title. It is gone: focus the heading",
+          "Back: the focus returns to the link people left by",
+          "Loading is said only after 1 s. Shorter waits stay silent",
+          "A new press while a page loads drops the old page and its message",
+          "Filters and tabs inside a page are not a new page: a polite message is enough",
+          "Each page has its own address, so the browser's Back works"
+        ],
+        "states": [
+          "Arrived: title said",
+          "Slow: grey shapes, and \"Loading Reports\"",
+          "Inside a record: focus on the heading",
+          "Not found: \"Page not found\" with the focus, and a link on"
+        ],
+        "keyboard": [
+          "Enter on a menu link: changes the page, the next Tab goes on in the menu",
+          "Tab from the heading: the first thing in the page"
+        ],
+        "phone": "The same. A menu that closes takes its links away, so there the focus goes to the heading.",
+        "a11y": [
+          "aria-current=\"page\" on the menu link",
+          "Heading with tabindex=\"-1\", so script can focus it",
+          "The status element is polite"
+        ],
+        "copy": [
+          "Page, then product: \"Customers, Pellrowe\"",
+          "A record by its own name: \"Harbour Bakery\", not \"Customer details\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The system says the title of the new screen by itself"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The title of the screen, then the tile in focus"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"You are in Customers. 5 customers.\""
+        }
+      ],
+      "alternatives": [
+        "keyboard-focus/focus-after-a-change",
+        "keyboard-focus/page-regions",
+        "keyboard-focus/skip-link"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "record",
+        "not-found"
+      ],
+      "height": 600,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "progress-announcement",
+      "name": "Progress announcement",
+      "usefulness": 34,
+      "idea": "Speaks at the start, at each quarter and at the end, not at every percent.",
+      "bestFor": "Imports, uploads, exports and reports that take from ten seconds to some minutes",
+      "avoidWhen": "Work that is done within two seconds: say only the result",
+      "tradeoffs": {
+        "gains": [
+          "People know that it is alive",
+          "They can do something else meanwhile"
+        ],
+        "costs": [
+          "Needs a rule for each kind of job",
+          "Nothing to say when the length is unknown"
+        ]
+      },
+      "seenIn": [
+        "W3C lists a progress bar that is announced now and then as an example"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading that changes: Importing customers, 240 customers added",
+          "Number: \"120 of 240\"",
+          "Bar",
+          "Under it the five moments when it speaks. Those that were said are bold with a speech mark. Leave this row out in a product",
+          "One button: Start, Cancel, Continue from row 149"
+        ],
+        "flow": [
+          "Press Start import: \"Import started, 240 customers\"",
+          "The bar moves all the time, the reader stays quiet until \"25 percent\"",
+          "Row 149 has no name: the import stops and that is said at once",
+          "Press Continue from row 149: it goes on and ends with \"Import done. 240 customers added.\""
+        ],
+        "behaviour": [
+          "Said: start, 25, 50, 75 percent, end",
+          "Two quarters passed in one jump: only the newer one is said",
+          "Shorter than ten seconds: only start and end",
+          "Length unknown: \"Still importing\" every 30 seconds",
+          "Polite, except for a stop, which is urgent",
+          "Cancel keeps what was done and says how much",
+          "Several jobs at once: one message for all of them"
+        ],
+        "states": [
+          "Ready: one main button",
+          "Running: number, bar, Cancel",
+          "Stopped: red bar, what was kept, which row and why",
+          "Cancelled: how many were added",
+          "Done: how many, how long, Import again"
+        ],
+        "keyboard": [
+          "Enter on the button: starts, cancels, goes on. The focus stays on it"
+        ],
+        "phone": "The same bar over the full width. When the app is left, a notification says the end.",
+        "a11y": [
+          "role=\"progressbar\" with lowest, highest and present value, so people can look at any time",
+          "aria-valuetext where a percentage says too little: \"120 of 240 customers\"",
+          "The bar itself is not a live region"
+        ],
+        "copy": [
+          "Numbers people can use: \"240 customers added\"",
+          "On a stop: what was kept, where it stopped"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A live notification with the bar, and a spoken message at the end"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "A tap at the end, nothing in between"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Only the end, or an answer when asked"
+        }
+      ],
+      "alternatives": [
+        "toasts/progress-toast",
+        "screen-reader-text/polite-announcement"
+      ],
+      "states": [
+        "default",
+        "ready",
+        "running",
+        "failed"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

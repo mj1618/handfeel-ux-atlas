@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words at the edge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 1080px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 36px; align-items: start; }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 12px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c12 { grid-column: 1 / -1; } .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .note { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { main { padding: 16px 16px 48px; gap: 28px; } .c4, .c5, .c7 { grid-column: 1 / -1; } }
+  .list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .sw { position: relative; overflow: hidden; } .sw + .sw { border-top: 1px solid var(--line); }
+  .front { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 76px; padding: 14px 8px 14px 16px; background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default; }
+  .front.glide { transition: transform var(--dur-2) var(--ease-out); }
+  .msg { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-sm); cursor: pointer; }
+  .msg > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .msg b { font-weight: var(--fw-regular); } .is-new .msg b { font-weight: var(--fw-strong); } .msg b::before { content: ''; display: none; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px; } .is-new .msg b::before { display: inline-block; }
+  .msg span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .msg[aria-expanded="true"] span { white-space: normal; }
+  .front time { flex: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 22px; white-space: nowrap; } .front .ui-btn--icon { flex: none; margin-top: -4px; }
+  .back { position: absolute; inset: 0 0 0 auto; display: flex; visibility: hidden; } .back--l { inset: 0 auto 0 0; } .shows-r .back--r, .shows-l .back--l { visibility: visible; }
+  .back button, .back span { flex: 1 1 76px; min-width: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0 4px; border: 0; background: var(--strong); color: var(--on-strong); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); overflow: hidden; cursor: pointer; }
+  .back .arch { background: var(--primary); color: var(--on-primary); } .back :focus-visible { outline-offset: -4px; outline-color: currentColor; } .will .back--r .other { flex: 0 0 0; padding: 0; }
+  .empty { margin: 0; padding: 40px 16px; text-align: center; color: var(--text-muted); }
+  .view { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); touch-action: pan-y; cursor: zoom-in; } .view.zoomed { touch-action: none; cursor: grab; } .view.zoomed:active { cursor: grabbing; }
+  .sheet { position: absolute; left: 0; top: 0; width: 420px; height: 540px; padding: 36px 32px; transform-origin: 0 0; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); user-select: none; -webkit-user-select: none; font-size: 11px; line-height: 16px; } .sheet.glide { transition: transform var(--dur-2) var(--ease-out); }
+  .sheet h3 { margin: 0 0 2px; font-size: 20px; line-height: 26px; } .sheet p { margin: 0; } .sheet table { width: 100%; margin: 24px 0 12px; border-collapse: collapse; } .sheet :is(td, th) { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .sheet :is(td, th):last-child { text-align: right; } .sheet .sum td { border: 0; font-size: 14px; font-weight: var(--fw-strong); } .two { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; }
+  .sw .tip { position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 0 16px 0 56px; background: linear-gradient(90deg, transparent, var(--surface) 40px); color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-medium); pointer-events: none; }
+  .top { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 8px 16px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; border-bottom: 1px solid var(--line); }
+  .view { height: 380px; } .pill { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; pointer-events: none; white-space: nowrap; }
+  [data-hint] { transition: opacity var(--dur-2); } [data-hint].bye { opacity: 0; } .plus { position: absolute; right: 10px; top: 10px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Words at the edge</h1>
+<section class="cell c7"><h2 id="h">Inbox</h2>
+  <ul class="list" id="list" aria-labelledby="h"></ul>
+  <p class="note" id="how" role="status"></p>
+</section>
+<section class="cell c5"><h2 id="h2">Attachment: INV-2046.pdf</h2>
+  <div class="view" id="view" tabindex="0" role="group" aria-labelledby="h2"><div class="sheet"><h3>Tax invoice</h3><p>INV-2046, 14 December 2026</p><div class="two"><p><b>Harrow Street Homewares</b><br>18 Kerr Street, Fitzroy<br>ABN 00 000 000 000</p><p>For<br><b>Pell and Rowe</b><br>Level 2, 40 Lygon Street</p></div>
+<table><tbody><tr><th>Dinner set, stone, 12 places</th><td>1,140.00</td></tr><tr><th>Serving bowl, large, 6 pieces</th><td>354.00</td></tr><tr><th>Linen napkins, 48 pieces</th><td>528.00</td></tr><tr><th>Delivery, two people, before 9 am</th><td>85.00</td></tr><tr><th>GST 10%</th><td>210.70</td></tr><tr class="sum"><td>Total AUD</td><td>2,317.70</td></tr></tbody></table><p>Pay within 30 days. Please write INV-2046 with the payment.</p></div><button class="ui-btn ui-btn--icon plus" id="plus" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><div class="pill" id="pill" data-hint></div></div>
+  <p class="note" id="how2" role="status"></p>
+</section>
+<div class="c12"><button class="ui-btn" id="again"><i data-ui-icon="refresh"></i>Show the words again</button></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const MAIL = [
+  { id: 'priya', who: 'Priya Raghunathan', av: 1, at: '9:12 am', isNew: true, text: 'Could you send invoice INV-2046 to our accounts team as well? They did not get the first one.' },
+  { id: 'malik', who: 'Malik Osei', av: 2, at: '8:47 am', isNew: true, text: 'We can take the delivery on Friday from 7 am. The gate code is the same as last time.' },
+  { id: 'hannah', who: 'Hannah Lindqvist-Abernathy', av: 3, at: '8:05 am', text: 'Thanks, the second quote works for us. When could you start?' },
+  { id: 'duc', who: 'Duc Tran', av: 4, at: 'Sunday', text: 'One box of order 4182 arrived open. Nothing is missing, I only wanted you to know.' },
+  { id: 'rosa', who: 'Rosa Delgado', av: 5, at: 'Saturday', text: 'I booked the long table for twelve on Thursday.' }];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const front = (m, more = true) => `<div class="front"><span class="ui-avatar ui-avatar--lg ui-avatar--${m.av}" aria-hidden="true">${initials(m.who)}</span><button class="msg" aria-expanded="false"><b>${m.who}</b><span>${m.text}</span></button><time>${m.at}</time>${more ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more aria-label="Actions for ${m.who}"><i data-ui-icon="more"></i></button>` : ''}</div>`;
+/* One row that slides. Right edge: two buttons. Left edge: unread. Past the middle, letting go archives. */
+const R = 152, L = 96, still = () => hf.reducedMotion;
+let openRow = null;
+const backs = `<div class="back back--l"><span aria-hidden="true">${ui.icon('mail')}Unread</span></div><div class="back back--r"><button class="other" tabindex="-1" data-do="flag">${ui.icon('flag')}Flag</button><button class="arch" tabindex="-1" data-do="archive">${ui.icon('archive')}Archive</button></div>`;
+function slide(li, x, glide) {
+  const f = li.querySelector('.front'), r = li.querySelector('.back--r'), l = li.querySelector('.back--l');
+  f.classList.toggle('glide', !!glide); f.style.transform = x ? `translateX(${x}px)` : '';
+  if (x) { li.classList.toggle('shows-r', x < 0); li.classList.toggle('shows-l', x > 0); r.style.width = Math.max(R, -x) + 'px'; l.style.width = Math.max(L, x) + 'px'; }
+  else setTimeout(() => { if (!f.style.transform) li.classList.remove('shows-r', 'shows-l'); }, glide ? 190 : 0);
+  li.x = x; for (const b of r.querySelectorAll('button')) b.tabIndex = x === -R ? 0 : -1;
+}
+const shut = () => { if (openRow) { slide(openRow, 0, true); openRow = null; } };
+function swipeable(li, act) {
+  const f = li.querySelector('.front'); let s = null;
+  f.addEventListener('pointerdown', (e) => {
+    if (e.button || !e.isPrimary || (e.pointerType === 'touch' && e.clientX < 24)) return;
+    if (openRow && openRow !== li) shut();
+    s = { x: e.clientX, y: e.clientY, from: li.x || 0, t: e.timeStamp, lock: false }; li.touched?.();
+  });
+  f.addEventListener('pointermove', (e) => {
+    if (!s) return; const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (!s.lock) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (Math.abs(dx) < 10 || Math.abs(dx) < 1.5 * Math.abs(dy)) return; s.lock = true; f.setPointerCapture(e.pointerId); }
+    let x = s.from + dx; if (x > L) x = L + (x - L) * .2; x = Math.max(-li.offsetWidth, x);
+    const will = x < -li.offsetWidth * .55; if (will !== li.classList.contains('will')) { li.classList.toggle('will', will); navigator.vibrate?.(8); }
+    slide(li, x); s.v = (x - (s.last ?? x)) / Math.max(1, e.timeStamp - (s.lt ?? e.timeStamp)); s.last = x; s.lt = e.timeStamp;
+  });
+  const end = (e) => {
+    if (!s) return; const d = s; s = null; if (!d.lock) return;
+    f.dataset.slid = '1'; setTimeout(() => delete f.dataset.slid, 60);
+    const x = li.x; if (e.type === 'pointercancel') { li.classList.remove('will'); slide(li, 0, true); return; }
+    if (li.classList.contains('will')) return act(li, 'archive');
+    if (x > L * .6) { slide(li, 0, true); return act(li, 'unread'); }
+    if (x < -50 || (d.v < -.5 && x < 0)) { slide(li, -R, true); openRow = li; act(li, 'open'); } else { slide(li, 0, true); if (openRow === li) openRow = null; }
+  };
+  f.addEventListener('pointerup', end); f.addEventListener('pointercancel', end);
+  f.addEventListener('click', (e) => { if (f.dataset.slid || (openRow === li && !e.target.closest('[data-more]'))) { e.stopPropagation(); e.preventDefault(); if (!f.dataset.slid) shut(); } }, true);
+  li.querySelector('.back--r').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) act(li, b.dataset.do); });
+}
+document.addEventListener('pointerdown', (e) => { if (openRow && !openRow.contains(e.target)) shut(); });
+/* Takes a row out of the list; the function that comes back puts it in again. */
+async function takeOut(li) {
+  const list = li.parentNode, next = li.nextElementSibling, to = next || li.previousElementSibling, had = li.contains(document.activeElement);
+  if (openRow === li) openRow = null; li.inert = true; li.classList.add('will'); slide(li, -li.offsetWidth, true); li.classList.add('shows-r');
+  if (!still()) { await new Promise((r) => setTimeout(r, 180)); await li.animate([{ height: li.offsetHeight + 'px' }, { height: 0 }], { duration: 160, easing: 'ease-out' }).finished; }
+  li.remove(); li.inert = false; li.classList.remove('will'); slide(li, 0); if (had) to?.querySelector('.msg').focus();
+  return () => { list.insertBefore(li, next?.parentNode === list ? next : null); li.querySelector('.msg').focus(); };
+}
+/* A sheet that is moved and scaled by one transform. scale 1 = the whole sheet fits. */
+function zoomer(view, changed) {
+  const el = view.querySelector('.sheet'), W = 420, H = 540, MAX = 5; let s = 1, x = 0, y = 0, base = 1; const pts = new Map(); let g = null, tap = null;
+  const put = (glide) => { el.classList.toggle('glide', !!glide && !hf.reducedMotion); el.style.transform = `translate(${x}px, ${y}px) scale(${base * s})`; view.classList.toggle('zoomed', s > 1.01); changed?.(s); };
+  const clamp = () => { const w = W * base * s, h = H * base * s, bw = view.clientWidth, bh = view.clientHeight; x = w <= bw ? (bw - w) / 2 : Math.min(0, Math.max(bw - w, x)); y = h <= bh ? (bh - h) / 2 : Math.min(0, Math.max(bh - h, y)); };
+  const fit = () => { base = Math.min((view.clientWidth - 32) / W, (view.clientHeight - 32) / H); clamp(); put(); };
+  const to = (n, px = view.clientWidth / 2, py = view.clientHeight / 2, glide = true) => { n = Math.min(MAX, Math.max(1, n)); x = px - (px - x) * n / s; y = py - (py - y) * n / s; s = n; clamp(); put(glide); };
+  const pos = (e) => { const r = view.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const start = () => { const [a, b] = [...pts.values()]; g = b ? { d: Math.hypot(a.x - b.x, a.y - b.y), s, x, y, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 } : { one: true, x, y, mx: a.x, my: a.y }; };
+  view.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button')) return; pts.set(e.pointerId, pos(e)); view.setPointerCapture(e.pointerId); if (pts.size < 3) start(); if (pts.size > 1) tap = null; else e.downAt = pos(e), view.down = { ...pos(e), t: e.timeStamp }; });
+  view.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, pos(e)); const [a, b] = [...pts.values()]; if (!g) return;
+    if (b && g.d) { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, n = Math.min(MAX * 1.1, Math.max(.8, g.s * Math.hypot(a.x - b.x, a.y - b.y) / g.d)); x = mx - (g.mx - g.x) * n / g.s; y = my - (g.my - g.y) * n / g.s; s = n; view.pinched = true; put(); }
+    else if (s > 1.01) { x = g.x + a.x - g.mx; y = g.y + a.y - g.my; clamp(); put(); } });
+  const end = (e) => { if (!pts.delete(e.pointerId)) return; if (pts.size) { start(); return; } g = null;
+    if (s < 1 || s > MAX) to(s); else { clamp(); put(true); }
+    const p = pos(e), d = view.down; if (view.pinched) { view.pinched = false; tap = null; view.dispatchEvent(new CustomEvent('zoomed')); return; }
+    if (e.type === 'pointerup' && d && Math.hypot(p.x - d.x, p.y - d.y) < 10 && e.timeStamp - d.t < 300) { if (tap && e.timeStamp - tap.t < 320 && Math.hypot(p.x - tap.x, p.y - tap.y) < 30) { tap = null; to(s > 1.01 ? 1 : 2.5, p.x, p.y); view.dispatchEvent(new CustomEvent('zoomed')); } else tap = { ...p, t: e.timeStamp }; } };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  view.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const p = pos(e); to(s * Math.exp(-e.deltaY / 200), p.x, p.y, false); clearTimeout(view.wt); view.wt = setTimeout(() => view.dispatchEvent(new CustomEvent('zoomed')), 250); }, { passive: false });
+  const STEP = [1, 1.5, 2, 3, 4, 5];
+  const api = { to, fit, get s() { return s; }, in: () => to(STEP.find((n) => n > s + .01) ?? MAX), out: () => to([...STEP].reverse().find((n) => n < s - .01) ?? 1), pan: (dx, dy) => { x += dx; y += dy; clamp(); put(true); } };
+  view.addEventListener('keydown', (e) => { if (e.target !== view || e.ctrlKey || e.metaKey) return; const k = { '+': api.in, '=': api.in, '-': api.out, '0': () => to(1) }[e.key], a = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (k) { e.preventDefault(); k(); } else if (a && s > 1.01) { e.preventDefault(); api.pan(...a); } });
+  addEventListener('resize', fit); fit(); return api;
+}
+const $ = (id) => document.getElementById(id), list = $('list'), finger = matchMedia('(pointer: coarse)').matches || ui.state === 'finger';
+/* The words name what this person has in the hand: a finger, or a mouse and keys. */
+const WORDS = finger ? { swipe: 'Swipe to archive', zoom: 'Pinch to zoom' } : { swipe: 'Drag left, or press E', zoom: 'Double-click to zoom' };
+const NEED = 2, times = { swipe: 0, zoom: 0 };
+function tell() { const left = (n, a) => n >= NEED ? 'Learned. The words do not come back.' : n ? `Done once. The words go after one more ${a}.` : `The words go when you have done it twice.`; $('how').textContent = left(times.swipe, 'time'); $('how2').textContent = left(times.zoom, 'time'); }
+function place() { document.querySelectorAll('.tip').forEach((t) => t.remove()); const li = list.firstElementChild; if (times.swipe < NEED && li) { li.querySelector('time').style.visibility = 'hidden'; li.querySelector('.front').insertAdjacentHTML('beforeend', `<span class="tip" data-hint>${ui.icon('arrow-left', 'sm')}${WORDS.swipe}</span>`); } for (const l of list.children) if (l !== li || times.swipe >= NEED) l.querySelector('time').style.visibility = ''; }
+function did(what) { times[what]++; if (what === 'zoom' && times.zoom >= NEED) { $('pill').classList.add('bye'); setTimeout(() => $('pill').hidden = true, 200); } if (what === 'swipe') place(); tell(); }
+async function act(li, what) { if (what === 'open') { did('swipe'); return; } if (what === 'archive') { did('swipe'); const back = await takeOut(li); place(); ui.toast(`${li.m.who} archived`, { action: 'Undo', onAction() { back(); place(); } }); return; } shut(); if (what === 'unread') { li.m.isNew = !li.m.isNew; li.classList.toggle('is-new', li.m.isNew); } else ui.toast(`${li.m.who} flagged`); }
+for (const m of MAIL) { const li = document.createElement('li'); li.className = 'sw' + (m.isNew ? ' is-new' : ''); li.m = m; li.innerHTML = backs + front(m, false); list.append(li); swipeable(li, act); const b = li.querySelector('.msg'); b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); li.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'e' && !e.metaKey && !e.ctrlKey) act(li, 'archive'); if (e.key === 'Escape') shut(); }); }
+const z = zoomer($('view')); $('view').addEventListener('zoomed', () => did('zoom')); $('plus').onclick = () => { z.s >= 4.9 ? z.to(1) : z.in(); };
+$('pill').innerHTML = ui.icon('search', 'sm') + `<span>${WORDS.zoom}</span>`;
+$('again').onclick = () => { times.swipe = times.zoom = 0; $('pill').hidden = false; $('pill').classList.remove('bye'); z.to(1); place(); tell(); };
+if (ui.state === 'learned') { times.swipe = times.zoom = NEED; $('pill').hidden = true; } place(); tell();
+</script>
+</body>
+</html>

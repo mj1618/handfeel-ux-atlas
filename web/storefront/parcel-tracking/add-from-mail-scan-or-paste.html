@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add parcels from mail, a scan or a pasted number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; } legend { padding: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); } b { font-weight: var(--fw-strong); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > *, main > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .acts .ui-btn { flex: none; }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 24px; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+/* this option */
+main { max-width: 600px; gap: 32px; } .num .ui-control { padding-right: 4px; } #hit { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 16px; } .found { border-block: 1px solid var(--line); } .found li { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); min-height: 40px; } .found li:first-child { border-top: 0; } .found .t { flex: 1; } .done { color: var(--good); display: inline-flex; gap: 6px; align-items: center; font-weight: var(--fw-medium); white-space: nowrap; }
+.cam { position: relative; height: 300px; border-radius: var(--r-md); overflow: hidden; background: oklch(.24 .01 80); display: grid; place-items: center; } .label { width: 270px; padding: 14px 16px; background: oklch(.97 .005 80); color: oklch(.22 0 0); border-radius: 4px; display: grid; gap: 8px; animation: in 1.4s var(--ease-out) both; } .label svg { width: 100%; height: 64px; fill: oklch(.16 0 0); } .label p { font: 500 13px/18px var(--font-mono); } @keyframes in { from { transform: translate(46px, 60px) rotate(9deg) scale(.86); filter: blur(5px); } } .cam::after { content: ''; position: absolute; inset: 50% 36px auto; height: 2px; background: var(--bad); } @media (prefers-reduced-motion: reduce) { .label { animation: none; } }
+.or { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main><h1>Add a parcel</h1>
+<section class="g"><div class="ui-field num"><label class="ui-label" for="no">Tracking number</label><div class="acts" style="flex-wrap:nowrap"><div class="ui-control" style="flex:1"><input class="ui-input" id="no" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste number or message" aria-describedby="no-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--lg" id="scan"><i data-ui-icon="barcode"></i>Scan</button></div><p class="ui-help" id="no-h" role="status">We find the carrier ourselves.</p></div><form id="hit" hidden></form></section>
+<section class="g" id="mail"></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="camdlg" aria-labelledby="cam-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cam-h">Hold the label in front of the camera</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="cam"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const show = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* this option */
+const KNOWN = { NW4827193605: 'Desk lamp' }, RX = [['Northway', /NW\d{10}/], ['Swiftline', /SL\d{9}/], ['City Post', /CP\d{9}AU/]];
+const NEWS = { SL771240066: ['Arrives Thursday 31 December', 'Garden chair'], NW4827200458: ['Arrives tomorrow', ''] };
+const MAIL = [['Winter boots', 'Fernhill Sports', 'Arrives tomorrow'], ['Bed linen, two sets', 'Marlow and Finch', 'Arrives Wed 30 Dec'], ['Printer ink', 'Harrow Street', 'Arrives Mon 4 Jan']];
+let last = '', by = '', added = [];
+// Reads a number out of any text: capitals, spaces and dashes do not matter
+function read(text) { const t = text.toUpperCase().replace(/[\s-]+/g, ''); for (const [c, r] of RX) { const m = t.match(r); if (m) return { no: m[0], by: c }; } const d = t.match(/(?<!\d)\d{12}(?!\d)/); return d ? { no: d[0], by: '' } : null; }
+function look() {
+  const v = $('#no').value.trim(), r = read(v), help = $('#no-h'), hit = $('#hit');
+  if (!r) { last = ''; hit.hidden = true; help.textContent = !v ? 'We find the carrier ourselves.' : v.replace(/\W/g, '').length < 11 ? 'Keep going. Most numbers have 11 to 14 letters and digits.' : 'We do not know this kind of number. Check it against the label or the email.'; return; }
+  if (r.no === last) return; last = r.no; by = r.by;
+  if (KNOWN[r.no]) { hit.hidden = true; help.textContent = `You have this one already: ${KNOWN[r.no]}.`; return; }
+  help.textContent = ''; const n = NEWS[r.no]; hit.hidden = false;
+  hit.innerHTML = `<div class="t"><h2>${by ? (n ? n[0] : `${by} does not know it yet`) : 'Who brings it?'}</h2><p class="q">${by ? `${by} ${r.no}${n ? '' : '. That is normal in the first day. We keep looking.'}` : `${r.no} could be from either of these.`}</p></div>
+  ${by ? '' : `<div class="acts" role="radiogroup" aria-label="Carrier">${['Swiftline', 'City Post'].map((c, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="by" value="${c}" ${i ? '' : 'checked'}><span>${c}</span></label>`).join('&nbsp;&nbsp;')}</div>`}
+  <div class="ui-field"><label class="ui-label" for="nm">What is in it? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nm" autocomplete="off" maxlength="60" value="${n ? n[1] : ''}"></div><div><button class="ui-btn ui-btn--primary">Add parcel</button></div>`;
+  ui.say(hit.querySelector('h2').textContent);
+}
+$('#no').addEventListener('input', look);
+$('#hit').addEventListener('submit', (e) => { e.preventDefault(); const no = last, name = $('#nm').value.trim() || `Parcel from ${by || $('[name=by]:checked').value}`; KNOWN[no] = name; const was = $('#no').value; $('#no').value = ''; last = ''; $('#no').dispatchEvent(new Event('input', { bubbles: true })); $('#no').focus(); ui.toast(`${name} added`, { action: 'Undo', onAction: () => { delete KNOWN[no]; $('#no').value = was; $('#no').dispatchEvent(new Event('input', { bubbles: true })); } }); });
+// Code 39 bars, drawn from the number
+const C39 = { 0: '000110100', 1: '100100001', 2: '001100001', 3: '101100000', 4: '000110001', 5: '100110000', 6: '001110000', 7: '000100101', 8: '100100100', 9: '001100100', '*': '010010100' };
+const bars = (n) => { let x = 0, d = ''; for (const c of `*${n}*`) { [...C39[c]].forEach((w, i) => { const k = w === '1' ? 3 : 1; if (i % 2 === 0) d += `M${x} 0h${k}v40h-${k}z`; x += k; }); x += 1; } return `<svg viewBox="0 0 ${x - 1} 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; };
+let timer; const blocked = () => ui.state === 'camera-blocked';
+function scan() {
+  $('#cam').innerHTML = blocked() ? `<div class="ui-stack"><p><b>The camera is blocked for this page.</b></p><p>Allow it in the address bar of your browser, or type the number that stands under the bars.</p><div><button class="ui-btn ui-btn--primary" data-ui-close>Type the number</button></div></div>` : `<div class="cam"><div class="label"><p>SWIFTLINE</p>${bars('771240066')}<p>SL 771 240 066</p></div></div>`;
+  $('#cam-h').textContent = blocked() ? 'No camera' : 'Hold the label in front of the camera'; ui.open('camdlg', $('#scan')); clearTimeout(timer);
+  if (!blocked() && ui.state !== 'scanning') timer = setTimeout(() => { if (!$('#camdlg').open) return; ui.close('camdlg'); $('#no').value = 'SL771240066'; $('#no').dispatchEvent(new Event('input', { bubbles: true })); $('#nm')?.focus(); }, 2200);
+}
+$('#scan').onclick = scan; $('#camdlg').addEventListener('close', () => { clearTimeout(timer); if (blocked()) $('#no').focus(); });
+let linked = true;
+function mail(busy) {
+  const left = MAIL.filter((_, i) => !added.includes(i)).length;
+  $('#mail').innerHTML = busy ? `<h2>Looking through your mail</h2><p class="q"><span class="ui-spinner ui-spinner--sm"></span> Messages of the last 30 days</p>` : !linked ? `<h2 tabindex="-1">Let your mail do it</h2><p>We find parcels in messages from shops and carriers and add them for you. We read no other mail.</p><div class="acts"><button class="ui-btn" id="link">${icon('mail')}Connect mail</button></div><p class="q">Or send messages on to parcels@tracker.example</p>`
+    : `<div class="or"><h2 tabindex="-1">${left ? `${left} found in your mail` : 'All from your mail are added'}</h2>${left > 1 ? '<button class="ui-btn ui-btn--sm" id="every">Add all</button>' : ''}</div><ul class="found">${MAIL.map(([a, b, c], i) => `<li><span class="t"><b>${a}</b><span class="q">${b}. ${c}</span></span>${added.includes(i) ? `<span class="done">${icon('check', 'sm')}Added</span>` : `<button class="ui-btn ui-btn--sm" data-add="${i}" aria-label="Add ${a}">Add</button>`}</li>`).join('')}</ul><p class="q">Looked at 1:04 pm. <button class="ui-link" id="unlink" style="border:0;background:none;font:inherit;padding:3px 0;cursor:pointer">Stop reading my mail</button></p>`;
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-add]')?.dataset.add, was = added.slice();
+  if (a) { added.push(+a); mail(); ($('[data-add]') || $('#mail h2')).focus(); ui.toast(`${MAIL[a][0]} added`, { action: 'Undo', onAction: () => { added = was; mail(); } }); }
+  if (e.target.closest('#every')) { added = [0, 1, 2]; mail(); $('#mail h2').focus(); ui.toast('Added to your parcels', { action: 'Undo', onAction: () => { added = was; mail(); } }); }
+  if (e.target.closest('#link')) { mail(true); setTimeout(() => { linked = true; mail(); $('#mail h2').focus(); }, 1200); }
+  if (e.target.closest('#unlink')) { linked = false; mail(); $('#mail h2').focus(); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; added = []; linked = s !== 'mail-not-connected'; mail(); const put = { recognised: 'Your parcel SL 771 240 066 is on its way', 'two-carriers': '4400 1827 3365', 'not-known-yet': 'NW 9001 2233 44', 'already-added': 'NW4827193605' }[s]; $('#no').value = put || ''; last = ''; look(); if (s === 'camera-blocked' || s === 'scanning') queueMicrotask(scan); });
+</script>
+</body>
+</html>

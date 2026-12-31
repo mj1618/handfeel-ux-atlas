@@ -88,6 +88,8 @@ Customer and period each take a full row. The page is shown whole and opens to r
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
 - [Aged receivables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
+- Alternative to [Repeating table header](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/repeating-table-header.md) in Page setup and print layout: Column names come back on top of each new page. Drag the line to choose which rows repeat.
+- Alternative to [Paid stamp in the corner](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/status-stamp.md) in Page setup and print layout: Record the payment and the invoice gets a Paid stamp with the date, in a free corner.
 
 ## Tested by agents, not by people
 

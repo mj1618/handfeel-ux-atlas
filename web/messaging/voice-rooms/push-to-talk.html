@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Always-on channel with push to talk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.face { position: relative; display: inline-grid; flex: none; }
+.face .ui-avatar { --_s: var(--s, 72px); font-size: calc(var(--s, 72px) * .32); font-weight: 600; }
+.face.is-talking::after { content: ''; position: absolute; inset: -5px; border: 3px solid var(--accent); border-radius: 50%; }
+.face .off { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--bad); }
+.talks { color: var(--accent); font-weight: 600; }
+.ptt { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: 100vh; height: 100dvh; min-height: 560px; }
+.talk { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 24px 32px; overflow: auto; }
+.chan { display: flex; flex-wrap: wrap; justify-content: center; } .state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; width: 100%; }
+.state h1 { margin: 0; font-size: 24px; line-height: 32px; overflow-wrap: anywhere; } .state p { margin: 4px 0 0; color: var(--text-muted); min-height: 20px; }
+.big { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; width: 232px; height: 232px; padding: 0; border: 0; border-radius: 50%; background: var(--primary); color: var(--on-primary); font: 600 20px/26px var(--font-ui); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.big .ui-icon { width: 44px; height: 44px; } .big > * { pointer-events: none; }
+.big.is-on { box-shadow: 0 0 0 10px color-mix(in oklab, var(--accent) 28%, var(--surface)); } .big.is-on .ui-icon { width: 36px; height: 36px; } .big[aria-disabled=true] { background: var(--surface-2); color: var(--text); cursor: not-allowed; } .big .face { --s: 72px; }
+.big:focus-visible { outline-offset: 14px; } .big span.ui-num { font-size: 16px; font-weight: 500; }
+.opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
+.log { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); background: var(--bg); } .log h2 { margin: 0; padding: 28px 24px 8px; font-size: 16px; line-height: 24px; } .log ul { flex: 1; overflow: auto; list-style: none; margin: 0; padding: 0 16px 24px; }
+.log li { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 8px; } .log li + li { border-top: 1px solid var(--line); border-radius: 0; } .log .t { flex: 1; min-width: 0; } .log b { font-weight: 600; } .log small { display: block; color: var(--text-muted); font-size: 13px; line-height: 18px; } .log .face { --s: 36px; } .log .face .ui-avatar { font-size: 13px; } .log .new b::after { content: ' missed'; color: var(--accent); font-weight: 600; font-size: 13px; }
+@media (max-width: 860px) { .ptt { display: flex; flex-direction: column; height: auto; min-height: 100vh; } .talk { padding: 16px; min-height: 560px; } .chan { width: 100%; } .log { border: 0; border-top: 1px solid var(--line); } .log h2 { padding: 20px 20px 8px; } .log ul { padding: 0 12px 24px; } .opts { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="ptt">
+  <main class="talk">
+    <div class="chan"><span class="ui-segment" role="group" aria-label="Channel" id="chan"></span></div>
+    <div class="state"><div aria-live="polite"><h1 id="now"></h1><p id="sub"></p></div><button class="big" id="big" type="button"></button>
+      <div class="opts"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="listen" checked><span>Listen to this channel</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="tap"><span>Press once to start and stop</span></label></div></div>
+  </main>
+  <section class="log" aria-labelledby="lh"><h2 id="lh">Said today</h2><ul id="log"></ul></section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const MICOFF = svg('<path d="M7.5 7.5V10a2.5 2.5 0 0 0 4.2 1.8M12.5 9V5.5a2.5 2.5 0 0 0-4.7-1.2M4.75 9.5v.5a5.25 5.25 0 0 0 8.6 4.05M15.2 11a5.2 5.2 0 0 0 .05-1v-.5M10 15.25V17.5M3.5 3.5l13 13"/>');
+const HAND = svg('<path d="M6.5 10.5V5.25a1.25 1.25 0 0 1 2.5 0V9M9 9V3.75a1.25 1.25 0 0 1 2.5 0V9M11.500 9V4.75a1.250 1.250 0 0 1 2.500 0V11.500c0 3.500-1.750 6-4.750 6-2.250 0-3.500-1.200-4.500-3l-1.600-2.900a1.150 1.150 0 0 1 1.900-1.250L6.500 12"/>');
+const EARS = svg('<path d="M3.750 12.500V10a6.250 6.250 0 0 1 12.500 0v2.500"/><rect x="3" y="11.500" width="3.250" height="5" rx="1.400"/><rect x="13.750" y="11.500" width="3.250" height="5" rx="1.400"/>');
+const MIC = ui.icon('mic');
+const NAMES = ['Imogen Kerr', 'Malik Osei', 'Priya Raghunathan', 'Tomasz Zielinski', 'Aroha Ngata', 'Ben Whitlock', 'Chiara Donati', 'Dewi Lestari', 'Farah Haddad', 'Gus Petrakis', 'Hana Sato', 'Isla McKinnon', 'Jonah Adeyemi', 'Katya Morozova', 'Liam O’Rourke', 'Mei-Ling Chau', 'Nadia El-Masri', 'Oscar Lindqvist'];
+const ME = NAMES[0];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const tone = (n) => (Math.max(0, NAMES.indexOf(n)) % 6) + 1;
+const pic = (n, cls = '') => `<span class="ui-avatar ui-avatar--${tone(n)} ${cls}" aria-hidden="true">${initials(n)}</span>`;
+const first = (n) => (n === ME ? 'You' : n.split(' ')[0]);
+/* pretends that people take turns in talking: every few seconds somebody else, sometimes nobody */
+const turns = (list, tell, every = 2600) => { let i = 0; const t = () => { if (!hf.paused) { const l = list(); i++; tell(l.length && i % 4 !== 3 ? l[i % l.length] : ''); } }; tell(list()[0] || ''); return setInterval(t, every); };
+const st = ui.state, LIMIT = 60, CH = [['ware', 'Warehouse', 9], ['dock', 'Loading dock', 4], ['shop', 'Shop floor', 12]];
+const LOGS = { ware: [[4, '2:14 pm', 6, 1], [3, '2:09 pm', 11, 1], [0, '1:52 pm', 4], [5, '1:51 pm', 8], [4, '11:30 am', 15], [3, '9:05 am', 5]], dock: [[7, '1:20 pm', 9], [9, '10:42 am', 7]], shop: [[2, '2:01 pm', 12, 1], [6, '12:15 pm', 5]] };
+Object.values(LOGS).forEach((l) => l.forEach((x, i) => { l[i] = { n: NAMES[x[0]], at: x[1], s: x[2], miss: !!x[3] }; }));
+let ch = 'ware', on = false, other = st === 'somebody-is-talking' ? NAMES[4] : '', offline = st === 'offline', secs = 0, tick, play = null, playT, auto, waiting = 0;
+if (st === 'nothing-said-yet') LOGS.ware = [];
+if (st === 'not-listening') $('listen').checked = false;
+const c = () => CH.find((x) => x[0] === ch), clock = (s) => `0:${String(s).padStart(2, '0')}`;
+$('chan').innerHTML = CH.map((x, i) => `<button aria-pressed="${!i}" data-value="${x[0]}">${x[1]}</button>`).join('');
+const face = () => {
+  const b = $('big'), listen = $('listen').checked, tap = $('tap').checked; b.classList.toggle('is-on', on); b.setAttribute('aria-disabled', !!other && !on); if (tap) b.setAttribute('aria-pressed', on); else b.removeAttribute('aria-pressed');
+  b.innerHTML = on ? `${MIC}<span>${tap ? 'Press to stop' : 'Let go to stop'}</span><span class="ui-num">${LIMIT - secs <= 10 ? `${LIMIT - secs} seconds left` : clock(secs)}</span>` : other ? `<span class="face is-talking">${pic(other)}</span><span style="margin-top:6px">Wait</span>` : `${MIC}<span>${tap ? 'Press to talk' : 'Hold to talk'}</span>`;
+  $('now').textContent = on ? (offline ? 'Recording' : `${c()[2]} people hear you`) : other ? `${other} is talking` : offline ? 'No connection' : !listen ? 'You hear nothing now' : c()[1];
+  $('sub').textContent = on ? (offline ? 'It is sent when you are back online' : c()[1]) : other ? 'You can talk when they have finished' : offline ? (waiting ? `${waiting} waiting to be sent` : 'You can talk. It is sent when you are back online') : !listen ? 'What is said is kept in the list, marked as missed' : `${c()[2]} people listening${matchMedia('(pointer: fine)').matches && !tap ? '. Or hold the space bar' : ''}`;
+};
+const drawLog = () => { const f = document.activeElement?.dataset?.play; $('log').innerHTML = LOGS[ch].length ? LOGS[ch].map((m, i) => `<li class="${m.miss ? 'new' : ''}"><span class="face">${pic(m.n)}</span><span class="t"><b>${m.n === ME ? 'You' : m.n}</b><small>${m.wait ? 'Waiting to be sent' : m.at}, <span class="ui-num">${play === m ? `${clock(m.p)} of ` : ''}${clock(m.s)}</span></small></span><button class="ui-btn ui-btn--icon" data-play="${i}" aria-label="${play === m ? 'Stop' : 'Play'} ${m.n === ME ? 'your own' : m.n}, ${m.at}">${ui.icon(play === m ? 'stop' : 'play')}</button></li>`).join('') : '<li class="ui-muted">Nothing has been said yet. What people say is kept here until midnight, so that you can hear it again.</li>'; if (f !== undefined) $('log').querySelector(`[data-play="${f}"]`)?.focus(); };
+const stopPlay = () => { clearInterval(playT); play = null; drawLog(); };
+const start = () => { if (on) return; if (other) { ui.say(`Wait, ${other} is talking`); return; } if (play) stopPlay(); on = true; secs = 0; face(); tick = setInterval(() => { secs++; if (secs >= LIMIT) return stop(); face(); }, 1000); from = Date.now(); };
+let from = 0;
+const stop = () => { if (!on) return; on = false; clearInterval(tick); const long = Date.now() - from; if (long < 400) { face(); $('sub').textContent = $('tap').checked ? 'That was too short to hear' : 'Keep the button down while you talk'; return; } LOGS[ch].unshift({ n: ME, at: '2:16 pm', s: Math.max(1, Math.round(long / 1000)), wait: offline }); if (offline) waiting++; face(); drawLog(); if (!offline) { $('sub').textContent = `Heard by ${c()[2]} people`; answer(); } };
+/* somebody answers a moment later, so that waiting for a turn can be tried */
+const answer = () => { clearTimeout(auto); if (!$('listen').checked) return; auto = setTimeout(() => { if (on || offline) return; const n = NAMES[{ ware: 4, dock: 7, shop: 2 }[ch]], here = ch; other = n; face(); auto = setTimeout(() => { other = ''; LOGS[here].unshift({ n, at: '2:16 pm', s: 4 }); face(); drawLog(); }, 4000); }, 1800); };
+const big = $('big'); let held = false, spaced = false;
+big.addEventListener('pointerdown', (e) => { if (e.button) return; if ($('tap').checked) return; big.setPointerCapture(e.pointerId); held = true; start(); });
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) big.addEventListener(t, () => { if (held) { held = false; stop(); } });
+big.addEventListener('click', () => { if ($('tap').checked) (on ? stop : start)(); });
+big.addEventListener('contextmenu', (e) => e.preventDefault());
+document.addEventListener('keydown', (e) => { const el = e.target; if (e.key !== ' ' && !(e.key === 'Enter' && el === big)) return; if (el !== big && el.closest('button, input, a')) return; if ($('tap').checked) { if (el !== big) { e.preventDefault(); if (!e.repeat) (on ? stop : start)(); } return; } e.preventDefault(); if (!e.repeat) { spaced = true; start(); } });
+document.addEventListener('keyup', (e) => { if (spaced && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); spaced = false; stop(); } });
+addEventListener('blur', () => { if (!$('tap').checked) { spaced = held = false; stop(); } });
+$('chan').addEventListener('ui:change', (e) => { stop(); clearTimeout(auto); other = ''; if (play) stopPlay(); ch = e.detail.value; face(); drawLog(); });
+$('listen').addEventListener('change', () => { if (!$('listen').checked) { clearTimeout(auto); other = ''; } face(); }); $('tap').addEventListener('change', () => { stop(); face(); });
+$('log').addEventListener('click', (e) => { const b = e.target.closest('[data-play]'); if (!b) return; const m = LOGS[ch][+b.dataset.play]; if (play === m) return stopPlay(); clearInterval(playT); play = m; m.p = 0; m.miss = false; drawLog(); playT = setInterval(() => { m.p++; if (m.p > m.s) stopPlay(); else drawLog(); }, 1000); });
+if (st === 'talking') { $('tap').checked = true; start(); secs = 52; from = Date.now() - 52000; }
+if (other) auto = setTimeout(() => { other = ''; LOGS[ch].unshift({ n: NAMES[4], at: '2:16 pm', s: 8 }); face(); drawLog(); }, 8000);
+face(); drawLog();
+</script>
+</body>
+</html>

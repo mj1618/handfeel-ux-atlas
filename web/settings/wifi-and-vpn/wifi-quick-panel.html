@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi quick panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+main { width: min(var(--w, 680px), 100% - 48px); margin-inline: auto; padding-block: 32px 56px; } .try { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+.sig { width: 22px; height: 22px; flex: none; } .sig path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .sig .o { stroke: var(--line-press); } .sig circle { fill: currentColor; }
+@media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; } }
+body { background: var(--surface-2); min-height: 100vh; position: relative; } .barx { display: flex; justify-content: flex-end; align-items: center; gap: 4px; height: 44px; padding-inline: 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .barx .clock { margin-left: 8px; } .barx #ic { width: 40px; padding: 0; }
+.panel { width: min(380px, calc(100vw - 24px)); position: absolute; top: 56px; right: 16px; padding: 8px; background: var(--surface-float, var(--surface)); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); box-sizing: border-box; } .panel[hidden] { display: none; }
+@media (min-width: 900px) { .panel { right: calc(50vw - 210px); width: 420px; } .barx { padding-right: calc(50vw - 210px); } }
+.sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 4px 12px; } .sw b { font-size: var(--fs-16); } .panel hr { border: 0; border-top: 1px solid var(--line); margin: 8px 12px; } .panel h2 { font-size: var(--fs-13); color: var(--text-muted); padding: 6px 12px; line-height: 20px; }
+.n { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .n:hover { background: var(--wash-1); } .n .ui-two { flex: 1; } .n[aria-current] { background: var(--wash-accent); } .n[aria-current] .ui-two > span { font-weight: var(--fw-strong); } .n .ui-icon { color: var(--text-muted); }
+.pw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 4px 12px 12px; } .pw .ui-error { grid-column: 1 / -1; } .sw .ui-two { min-width: 0; } .hintx { padding: 0 12px 8px; color: var(--text-muted); } .try { color: var(--text); position: absolute; bottom: 16px; left: 24px; right: 24px; }
+@media (max-width: 640px) { .panel { right: 12px; top: 52px; } }
+</style>
+</head>
+<body>
+<h1 class="ui-sr">Wi-Fi quick panel</h1>
+<div class="barx"><button class="ui-btn ui-btn--ghost" id="ic" aria-expanded="true" aria-controls="panel"></button><span class="clock ui-num">2:40 pm</span></div>
+<div class="panel" id="panel" role="group" aria-label="Wi-Fi and VPN"></div>
+<p class="try">Example data. The password of Harbour Cafe is flatwhite7.</p>
+<script>
+/* Signal: 0 to 3 arcs filled, always with a word for screen readers */
+const sig = (n) => `<svg class="sig" viewBox="0 0 22 22" role="img" aria-label="${['No', 'Weak', 'Fair', 'Strong'][n]} signal"><circle cx="11" cy="17" r="1.7"/>${['M8 13.5a4.3 4.3 0 0 1 6 0', 'M5.2 10.5a8.3 8.3 0 0 1 11.6 0', 'M2.4 7.5a12.3 12.3 0 0 1 17.2 0'].map((d, i) => `<path d="${d}"${i < n ? '' : ' class="o"'}/>`).join('')}</svg>`;
+const $ = (id) => document.getElementById(id), P = $('panel');
+const NETS = [['Pellrowe-Office', 3, 1, 1], ['Pellrowe-Guest', 3, 1, 1], ['Priya’s phone', 2, 1, 1], ['Harbour Cafe', 2, 1, 0], ['Station Free Wi-Fi', 1, 0, 0]];
+let S, t;
+const draw = (f) => { const net = S.on && S.cur, off = !S.on;
+  $('ic').innerHTML = off ? ui.icon('offline') : sig(S.cur ? NETS.find((x) => x[0] === S.cur)[1] : 0); $('ic').setAttribute('aria-label', off ? 'Wi-Fi is off' : S.cur ? `Wi-Fi: ${S.cur}` : 'Wi-Fi: not connected');
+  P.innerHTML = `<div class="sw"><b>Wi-Fi</b><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="pow" aria-label="Wi-Fi"${S.on ? ' checked' : ''}></div>${off ? '<p class="hintx">Off. Turns on again by itself tomorrow at 7 am.</p>' : `<div id="list">${NETS.filter((x) => x[3] || S.more || x[0] === S.cur || x[0] === S.ask).sort((a, b) => (b[0] === S.cur) - (a[0] === S.cur)).map(([n, s, l]) => `<button class="n" data-n="${n}"${n === S.cur ? ' aria-current="true"' : ''}>${sig(s)}<span class="ui-two"><span>${n}</span>${S.busy === n ? '<small role="status">Joining...</small>' : n === S.cur ? '<small>Connected</small>' : ''}</span>${n === S.cur ? ui.icon('check') : S.busy === n ? '<span class="ui-spinner ui-spinner--sm"></span>' : l ? ui.icon('lock', 'sm') : ''}</button>${S.ask === n ? `<form class="pw" novalidate><input class="ui-input" id="pw" type="password" aria-label="Password for ${n}" placeholder="Password" autocomplete="off" aria-describedby="pe"><button class="ui-btn ui-btn--primary ui-btn--lg">Join</button><p class="ui-error" id="pe" hidden>${ui.icon('alert', 'sm')}<span>That password is not right</span></p></form>` : ''}`).join('')}</div>${S.more ? '' : '<button class="n" id="more"><span class="ui-two"><span>Other networks</span></span>' + ui.icon('chevron-down', 'sm') + '</button>'}`}
+  <hr><div class="sw"><span class="ui-two"><b style="font-size:var(--fs-14)">VPN</b><small>${!net ? 'Needs Wi-Fi first' : S.vpn === 2 ? 'Connecting...' : S.vpn ? 'Pellrowe office, protected' : 'Off'}</small></span><input class="ui-switch" type="checkbox" role="switch" id="vpn" aria-label="VPN"${S.vpn && net ? ' checked' : ''}${net ? '' : ' disabled'}></div><hr><button class="n" id="set"><span class="ui-two"><span>Wi-Fi settings</span></span></button>`;
+  if (f) P.querySelector(f)?.focus(); };
+const q = (n) => `[data-n="${n}"]`;
+const join = (n) => { S.ask = ''; S.busy = n; S.vpn = 0; draw(q(n)); clearTimeout(t); t = setTimeout(() => { S.busy = ''; S.cur = n; NETS.find((x) => x[0] === n)[3] = 1; draw(q(n)); ui.say(`Connected to ${n}`); }, 1000); };
+P.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.n) { const n = b.dataset.n, x = NETS.find((r) => r[0] === n); if (n === S.cur || n === S.busy) return; if (x[3] || !x[2]) return join(n); S.ask = S.ask === n ? '' : n; return draw(S.ask ? '#pw' : q(n)); } if (b.id === 'more') { S.more = true; draw(q('Harbour Cafe')); } if (b.id === 'set') { shut(); ui.toast('Opens all Wi-Fi settings'); } };
+P.onchange = (e) => { if (e.target.id === 'pow') { S.on = e.target.checked; S.ask = ''; if (!S.on) { S.cur = ''; S.vpn = 0; } draw('#pow'); if (S.on) join('Pellrowe-Office'); } if (e.target.id === 'vpn') { S.vpn = e.target.checked ? 2 : 0; draw('#vpn'); if (S.vpn) setTimeout(() => { if (S.vpn === 2) { S.vpn = 1; draw(document.activeElement?.id === 'vpn' ? '#vpn' : ''); } }, 900); } };
+P.onsubmit = (e) => { e.preventDefault(); if ($('pw').value === 'flatwhite7') return join(S.ask); $('pe').hidden = false; $('pw').setAttribute('aria-invalid', 'true'); $('pw').focus(); $('pw').select(); };
+const shut = () => { P.hidden = true; $('ic').setAttribute('aria-expanded', 'false'); };
+$('ic').onclick = () => { if (P.hidden) { P.hidden = false; $('ic').setAttribute('aria-expanded', 'true'); draw('#pow'); } else shut(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !P.hidden) { if (S.ask) { const n = S.ask; S.ask = ''; draw(q(n)); } else { shut(); $('ic').focus(); } } });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.panel, .barx, .ui-toast') && !P.hidden) shut(); });
+document.addEventListener('ui:state', () => { NETS[3][3] = 0; S = { on: true, cur: 'Pellrowe-Office', vpn: 0, ask: '', busy: '', more: false }; if (ui.state === 'off') Object.assign(S, { on: false, cur: '' }); if (ui.state === 'password') Object.assign(S, { more: true, ask: 'Harbour Cafe' }); if (ui.state === 'not-connected') Object.assign(S, { cur: '', more: true }); if (ui.state === 'with-vpn') S.vpn = 1; P.hidden = false; draw(); });
+</script>
+</body>
+</html>

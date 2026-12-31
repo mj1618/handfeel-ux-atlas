@@ -89,6 +89,7 @@ The pages use the width, and a tap on a word marks it. At the foot: the list wit
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md): Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - Alternative to [Mark up and fill in a PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/mark-up-a-pdf.md): Highlight, draw, type, stamp and measure on the page, and fill in its form fields.
+- Alternative to [Screenshot markup editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screenshot-markup-editor.md) in Screenshots and drawing on the screen: Draw arrows, boxes, numbers and text on the shot, and blur what is private.
 
 ## Tested by agents, not by people
 

@@ -74,3 +74,4 @@ The same field over the full width, with 16 px text so that the page does not zo
 - [Form and code side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/form-or-code.md): The same settings as a form and as a file, each following the other.
 - [JSON viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/json-viewer.md) in Code blocks and snippets: Data as a tree: open what you need, press a value, copy it or its path.
 - Alternative to [Pattern field with live matches](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/regex-tester.md): Type a regular expression or wildcards and see what it finds in your own examples.
+- Alternative to [Error text at the end of the line](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/error-text-in-line.md) in Code hints and errors: The reason stands in the same line, after the code, with a button that repairs it.

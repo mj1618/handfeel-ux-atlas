@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute centre</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p, blockquote { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .end { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+  /* this option */
+  body { background: var(--surface); } .dc { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 100vh; } .side { border-right: 1px solid var(--line); background: var(--bg); padding: 24px 0; } .side__h { padding: 0 20px 16px; display: grid; gap: 14px; } .side h1 { font-size: var(--fs-20); line-height: 28px; }
+  .cs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .cs button { display: grid; gap: 2px; width: 100%; padding: 14px 20px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .cs button:hover { background: var(--wash-1); } .cs button[aria-current] { background: var(--wash-accent); } .cs b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .cs small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .main { padding: 28px 40px 48px; min-width: 0; } .main > div { max-width: 720px; } .cap { color: var(--text-muted); } .next { margin: 4px 0 24px; } .next h2 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .next p { margin-top: 6px; } .next .ui-row { margin-top: 16px; flex-wrap: wrap; }
+  .talk { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); } .talk .ui-chat { margin-bottom: 16px; } .write { display: flex; gap: 8px; align-items: flex-end; } .write .ui-field { flex: 1; min-width: 0; }
+  .form { display: grid; gap: 28px; } .form h2 { font-size: var(--fs-24); line-height: 32px; } .form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .form legend { padding: 0; margin-bottom: 8px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .back { display: none; margin: 0 0 12px -12px; }
+  @media (max-width: 860px) { .dc { grid-template-columns: minmax(0, 1fr); min-height: 0; } .side { border: 0; min-height: 100vh; padding: 16px 0; box-sizing: border-box; } .side__h { padding: 0 16px 16px; } .cs button { padding: 14px 16px; } .main { padding: 12px 16px 40px; } .back { display: inline-flex; } .dc.is-list .main, .dc:not(.is-list) .side { display: none; } .dc.is-none .side { min-height: 0; } .dc.is-none .main { display: block; } } @media (max-width: 480px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="dc is-list" id="dc"><aside class="side"><div class="side__h"><h1>Dispute centre</h1><button class="ui-btn ui-btn--primary" id="open"><i data-ui-icon="plus"></i>Open a case</button></div><ul class="cs" id="cs"></ul></aside>
+<main class="main"><button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>All cases</button><div id="view"></div></main></div>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+const STEP = ['Case opened', 'Seller answers', 'We decide', 'Solved'];
+let CASES = [
+  { id: 1, t: 'Espresso machine leaks', seller: 'Alder Kitchen Supply', step: 1, short: 'Seller answers by 30 December', want: '$640.00 back', log: [['me', 'Water under the machine every morning since the 18th. I would like my money back.', 'You, 26 December']] },
+  { id: 2, t: 'Bath towels did not arrive', seller: 'Linen and Loom', step: 2, short: 'We decide by 4 January', want: '$58.00 back', log: [['me', 'Tracking says delivered, but nothing is here.', 'You, 19 December'], ['them', 'The courier says it was left at the door.', 'Linen and Loom, 21 December']] },
+  { id: 3, t: 'Desk lamp in the wrong colour', seller: 'Brightside Lamps', step: 4, short: 'Solved: $42.00 back', want: '$42.00 back', log: [['them', 'Sorry about that. Keep the lamp, we pay you back.', 'Brightside Lamps, 3 December']] }];
+const ORDERS = [['Fennick E3 espresso machine', 'Alder Kitchen Supply, delivered 14 December', 640], ['Oak serving board', 'Alder Kitchen Supply, delivered 21 December', 48], ['Wool throw, 140 by 200 cm', 'Linen and Loom, arrives 30 December', 95]];
+const WRONG = [['Broken or faulty', 'does not work'], ['Did not arrive', 'did not arrive'], ['Not as described', 'is not as described'], ['Wrong item', 'is the wrong item']], WANT = ['Money back', 'A new one', 'A repair', 'Part of the money'];
+let cur = 1;
+function side() { $('open').classList.toggle('ui-btn--primary', !!cur && !CASES.find(c => c.id === cur)?.offer || !CASES.length); $('cs').innerHTML = CASES.map(c => `<li><button data-c="${c.id}" ${c.id === cur ? 'aria-current="true"' : ''}><b>${E(c.t)}</b><small>${E(c.short)}</small></button></li>`).join(''); }
+function next(c) {
+  if (c.offer) return [`${c.seller} offers a repair and $50.00`, 'Accept, and the case closes when the repaired machine is back with you.', '<button class="ui-btn ui-btn--primary" data-do="yes">Accept the offer</button><button class="ui-btn" data-do="no">Say no</button><button class="ui-btn ui-btn--ghost" data-do="us">Let us decide</button>'];
+  if (c.step === 1) return [`${c.seller} has until Wednesday 30 December to answer`, c.said ? 'You said no to a repair and $50.00. If you do not agree by then, we decide.' : 'No answer by then? We decide without the seller.', c.said ? '<button class="ui-btn" data-do="us">Let us decide now</button>' : ''];
+  if (c.step === 2) return ['We decide by Monday 4 January', 'You and the seller can still add messages and photos until 31 December.', ''];
+  return [c.short, c.id === 3 ? 'Paid to your Visa ending 4471 on 4 December.' : 'The case is closed. You can open it again for 30 days.', '']; }
+const nextHtml = c => { const [h, p, b] = next(c); return `<h2 id="h" tabindex="-1">${E(h)}</h2><p class="ui-muted">${E(p)}</p>${b ? `<div class="ui-row">${b}</div>` : ''}`; };
+const logHtml = c => c.log.map(m => `<div class="ui-bubble ${m[0] === 'me' ? 'ui-bubble--me' : ''}">${E(m[1])}</div><span class="ui-chat__meta ${m[0] === 'me' ? 'ui-chat__meta--me' : ''}">${E(m[2])}</span>`).join('');
+function show(focus) { const c = CASES.find(x => x.id === cur); side(); $('view').innerHTML = `<p class="cap">${E(c.t)}. You asked for: ${E(c.want.charAt(0).toLowerCase() + c.want.slice(1))}</p><div class="next" id="next">${nextHtml(c)}</div>
+  <ol class="ui-steps">${STEP.map((s, i) => `<li ${i < c.step ? 'class="is-done"' : i === c.step ? 'aria-current="step"' : ''}>${s}</li>`).join('')}</ol>
+  <div class="talk"><div class="ui-chat" id="log">${logHtml(c)}</div>${c.step < 4 ? `<form class="write" id="write"><div class="ui-field"><label class="ui-label" for="msg">Message to ${E(c.seller)}</label><input class="ui-input" id="msg" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Send</button></form>` : ''}</div>`;
+  if (focus) { $('h').focus({ preventScroll: true }); scrollTo(0, 0); } }
+/* news while somebody types: only the sentence and the messages change, never the field */
+function news(c) { side(); if (cur === c.id && $('next')) { $('next').innerHTML = nextHtml(c); $('log').innerHTML = logHtml(c); ui.settle($('next')); } }
+function form() { cur = 0; side(); const R = (n, list) => list.map((o, i) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${n}" value="${i}"><span class="ui-choice__text"><span>${E(Array.isArray(o) ? o[0] : o)}</span>${n === 'order' ? `<span class="ui-small ui-muted">${E(o[1])}</span>` : ''}</span></label>`).join('');
+  $('view').innerHTML = `<form class="form" id="new" novalidate><h2 tabindex="-1" id="h">Open a case</h2><fieldset><legend>Which order?</legend><div class="ui-stack ui-stack--sm">${R('order', ORDERS)}</div></fieldset><fieldset><legend>What is wrong?</legend><div class="grid">${R('wrong', WRONG)}</div></fieldset><fieldset><legend>What would solve it?</legend><div class="grid">${R('want', WANT)}</div></fieldset><div class="ui-field"><label class="ui-label" for="tell">Tell the seller what happened</label><textarea class="ui-textarea" id="tell"></textarea></div><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b id="files">Add photos or a video</b><input type="file" multiple aria-label="Add photos or a video"></label><p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="ui-row"><button class="ui-btn ui-btn--primary">Send to the seller</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></form>`; $('h').focus({ preventScroll: true }); scrollTo(0, 0); }
+$('open').onclick = () => { $('dc').classList.remove('is-list', 'is-none'); $('cs').hidden = !CASES.length; $('back').hidden = false; form(); }; $('back').onclick = () => { $('dc').classList.add('is-list'); if (!cur && CASES.length) cur = CASES[0].id; if (cur) show(); else location.reload(); $('open').focus(); };
+$('cs').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { cur = +b.dataset.c; $('dc').classList.remove('is-list'); show(true); } };
+$('view').addEventListener('ui:files', e => { $('files').textContent = `${e.detail.files.length} added`; });
+$('view').onclick = e => { if (e.target.closest('#cancel')) { $('back').onclick(); return; } const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const c = CASES.find(x => x.id === cur), old = { ...c, log: [...c.log] };
+  if (d === 'yes') Object.assign(c, { offer: 0, step: 4, short: 'Solved: repair and $50.00' }); if (d === 'no') Object.assign(c, { offer: 0, said: 1, short: 'Seller answers by 30 December' }); if (d === 'us') Object.assign(c, { offer: 0, step: 2, short: 'We decide by 4 January' });
+  show(true); ui.toast({ yes: 'Offer accepted', no: 'The seller is told', us: 'We have the case now' }[d], { ms: 10000, action: 'Undo', onAction() { Object.assign(c, old); show(true); } }); };
+$('view').addEventListener('submit', e => { e.preventDefault();
+  if (e.target.id === 'write') { const t = $('msg').value.trim(); if (!t) return $('msg').focus(); const c = CASES.find(x => x.id === cur); c.log.push(['me', t, 'You, just now']); news(c); ui.write($('msg'), ''); $('msg').focus(); if (c.id === 1 && c.step === 1 && !c.offer && !c.said) setTimeout(() => { c.offer = 1; c.short = 'Seller made an offer'; c.log.push(['them', 'We are sorry. We can repair it within a week and pay $50 for the trouble.', 'Alder Kitchen Supply, just now']); news(c); ui.toast('Alder Kitchen Supply made an offer'); }, 2500); return; }
+  const v = n => e.target.querySelector(`[name=${n}]:checked`)?.value, miss = [['order', 'Choose the order'], ['wrong', 'Choose what is wrong'], ['want', 'Choose what would solve it']].find(([n]) => v(n) === undefined);
+  if (miss) { $('err').hidden = false; $('err').lastElementChild.textContent = miss[1]; e.target.querySelector(`[name=${miss[0]}]`).focus(); return; }
+  const o = ORDERS[v('order')], id = Date.now(); $('cs').hidden = false; CASES.unshift({ id, t: `${o[0]} ${WRONG[v('wrong')][1]}`, seller: o[1].split(',')[0], step: 1, short: 'Seller answers by 30 December', want: WANT[v('want')], log: [['me', $('tell').value.trim() || `${WRONG[v('wrong')][0]}. I would like: ${WANT[v('want')].toLowerCase()}.`, 'You, just now']] }); cur = id; show(true); });
+const S = ui.state; if (S === 'seller-offer') { Object.assign(CASES[0], { offer: 1, short: 'Seller made an offer' }); CASES[0].log.push(['them', 'We are sorry. We can repair it within a week and pay $50 for the trouble.', 'Alder Kitchen Supply, 28 December']); } if (S === 'we-decide') cur = 2; if (S === 'solved') cur = 3;
+if (S !== 'default') $('dc').classList.remove('is-list'); if (S === 'no-cases') { CASES = []; cur = 0; $('cs').innerHTML = ''; $('cs').hidden = true; $('back').hidden = true; $('view').innerHTML = '<div class="ui-empty"><h3>No cases</h3><p>If something is wrong with an order, open a case and we help you and the seller to solve it.</p></div>'; $('dc').classList.add('is-list', 'is-none'); } else if (S === 'open-a-case') { side(); form(); } else show();
+</script>
+</body>
+</html>

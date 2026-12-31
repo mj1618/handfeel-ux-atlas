@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Wi-Fi by code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+main { width: min(var(--w, 680px), 100% - 48px); margin-inline: auto; padding-block: 32px 56px; } .try { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+.sig { width: 22px; height: 22px; flex: none; } .sig path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .sig .o { stroke: var(--line-press); } .sig circle { fill: currentColor; }
+@media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; } }
+main { --w: 880px; } .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 24px; } .code { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: Canvas; color-scheme: light; color: CanvasText; } .code svg { display: block; width: 100%; height: auto; }
+.say h1 { font-size: 32px; line-height: 40px; overflow-wrap: anywhere; } .say > p { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; } .pwx { margin-top: 24px; border-block: 1px solid var(--line); padding-block: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .pwx b { font-size: var(--fs-20); font-family: var(--font-mono); font-weight: var(--fw-medium); overflow-wrap: anywhere; } .pwx .ui-row { margin-left: auto; } .acts { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.req { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; } .req > div { flex: 1 1 260px; } .req h2 + p { color: var(--text-muted); } .blank svg { margin-inline: auto; } .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .blank { aspect-ratio: 1; display: grid; place-items: center; text-align: center; padding: 24px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .code, .blank { width: min(280px, 100%); margin-inline: auto; box-sizing: border-box; } .say h1 { font-size: 26px; line-height: 32px; } .say { text-align: center; } .pwx { justify-content: center; } .pwx .ui-row { margin: 0; } .acts { justify-content: center; } }
+@media print { .top, .req, .acts, .pwx .ui-row, .try { display: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<div id="req"></div>
+<div class="top"><span class="ui-segment" role="group" aria-label="Network" id="seg"><button aria-pressed="true" data-value="guest">Guest</button><button aria-pressed="false" data-value="home">Meeting room</button><button aria-pressed="false" data-value="office">Office</button></span></div>
+<div class="two"><div id="code"></div><div class="say" id="say"></div></div>
+<p class="try">Example data. The code is real: a phone camera reads the name and password of an invented network.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* Text to QR code: bytes, error correction level M or H, versions 1 to 9 */
+const qr = (text, high) => { /* high: level H, for a code with a logo on it */
+  const data = [...new TextEncoder().encode(text)], EC = high ? [0, 17, 28, 22, 16, 22, 28, 26, 26, 24] : [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BL = high ? [0, 1, 1, 2, 4, 4, 4, 5, 6, 8] : [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292];
+  let v = 1; while (v < 10 && data.length + 2 > ALL[v] - EC[v] * BL[v]) v++; if (v > 9) return null;
+  const cap = ALL[v] - EC[v] * BL[v], n = 17 + 4 * v, bits = [], put = (x, len) => { for (let i = len; i--;) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, 8); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let i = 0; bits.length < cap * 8; i++) put(i % 2 ? 17 : 236, 8);
+  const bytes = Array.from({ length: cap }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let gen = [1], root = 1; for (let i = 0; i < EC[v]; i++) { const next = [...gen, 0]; gen.forEach((g, j) => { next[j + 1] ^= mul(g, root); }); gen = next; root = mul(root, 2); }
+  const parts = [], fix = [], short = Math.floor(cap / BL[v]); let at = 0;
+  for (let b = 0; b < BL[v]; b++) { const len = short + (b >= BL[v] - cap % BL[v] ? 1 : 0), part = bytes.slice(at, at += len), rest = [...part, ...Array(EC[v]).fill(0)]; part.forEach((_, i) => { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }); parts.push(part); fix.push(rest.slice(len)); }
+  const out = []; for (const [set, len] of [[parts, short + 1], [fix, EC[v]]]) for (let i = 0; i < len; i++) set.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  const m = Array.from({ length: n }, () => Array(n).fill(null)), set = (x, y, on) => { if (m[y] && x >= 0 && x < n) m[y][x] = on ? 1 : 0; };
+  for (const [a, b] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d < 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  for (const a of mid) for (const b of mid) if (m[b][a] === null) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const w = v << 12 | r; for (let i = 0; i < 18; i++) { set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); } }
+  let r = (high ? 2 : 0) << 3; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = ((high ? 2 : 0) << 13 | r) ^ 21522, bit = (i) => f >> i & 1;
+  for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, 1);
+  let k = 0; for (let right = n - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let s = 0; s < n; s++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) ? s : n - 1 - s, up = !(right + 1 & 2); const yy = up ? n - 1 - s : s; if (m[yy][x] === null) { m[yy][x] = (out[k >> 3] >> (7 - (k & 7)) & 1) ^ ((x + yy) % 2 === 0 ? 1 : 0); k++; } } }
+  return m;
+};
+/* four empty squares on every side belong to the code: without them many cameras do not see it */
+const draw = (m, label, logo) => { const n = m.length, s = n + 8, w = Math.round(n * 0.2) | 1, at = (s - w) / 2; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c && !(logo && x + 4 >= at - 1 && x + 4 < at + w + 1 && y + 4 >= at - 1 && y + 4 < at + w + 1)) d += `M${x + 4} ${y + 4}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><path d="${d}" fill="currentColor"/>${logo ? `<g shape-rendering="auto"><rect x="${at}" y="${at}" width="${w}" height="${w}" rx="1" fill="currentColor"/><path d="M${at + w * 0.3} ${at + w * 0.22}v${w * 0.56}M${at + w * 0.7} ${at + w * 0.22}v${w * 0.56}M${at + w * 0.3} ${at + w * 0.5}h${w * 0.4}" stroke="Canvas" stroke-width="${w * 0.13}" fill="none"/></g>` : ''}</svg>`; };
+const N = { guest: { n: 'Pellrowe-Guest', p: 'welcome-in-27', t: 'For visitors. No access to files or printers.' }, home: { n: 'Pellrowe-Meeting; Level 2', p: 'round:table;64', t: 'For screens and laptops in the meeting room.' }, office: { n: 'Pellrowe-Office' } };
+let k = 'guest', see = false;
+/* \ ; , : and " get a backslash, or the camera cuts the name short */
+const q = (s) => s.replace(/([\\;,:"])/g, '\\$1');
+const show = () => { const x = N[k];
+  if (!x.p) { $('code').innerHTML = `<div class="blank"><div>${ui.icon('lock')}<p style="margin-top:8px"><b>No code for this one</b></p></div></div>`; $('say').innerHTML = `<h1>${x.n}</h1><p>Everybody signs in here with their own work login, so there is no password to share.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="useguest">Share Pellrowe-Guest instead</button></div>`; return; }
+  $('code').innerHTML = `<div class="code">${draw(qr(`WIFI:T:WPA;S:${q(x.n)};P:${q(x.p)};;`), `Code to join ${x.n}`)}</div>`;
+  $('say').innerHTML = `<h1>${esc(x.n)}</h1><p>Point a phone camera at the code and press Join.</p><div class="pwx"><span class="ui-muted">Password</span> <b id="pw">${see ? esc(x.p) : '••••••••'}</b><span class="ui-row"><button class="ui-btn" id="see">${see ? 'Hide' : 'Show'}</button><button class="ui-btn" data-ui-copy="${esc(x.p)}">Copy</button></span></div><div class="acts"><button class="ui-btn" id="print">${ui.icon('printer')}Print a sign</button></div><p class="ui-small ui-muted">${x.t}</p>`; };
+const req = (on) => { $('req').innerHTML = !on ? '' : `<section class="req" role="alertdialog" aria-labelledby="rq" aria-describedby="rd"><span class="ui-avatar ui-avatar--lg ui-avatar--3">NH</span><div><h2 id="rq">Noor Haddad wants to join Pellrowe-Guest</h2><p id="rd">Her phone is near this laptop, and she is in your contacts.</p></div><span class="ui-row"><button class="ui-btn" id="no">Not now</button><button class="ui-btn ui-btn--primary" id="yes">Share password</button></span></section>`; };
+$('seg').addEventListener('ui:change', (e) => { k = e.detail.value; see = false; show(); });
+document.querySelector('main').addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+  if (id === 'see') { see = !see; show(); $('see').focus(); } if (id === 'print') print(); if (id === 'useguest') $('seg').children[0].click();
+  if (id === 'no') { req(false); $('seg').children[0].focus(); ui.toast('Noor was not told. She can still scan the code.'); }
+  if (id === 'yes') { const b = $('yes'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { req(false); $('seg').children[0].focus(); ui.toast('Noor’s phone is on Pellrowe-Guest', { kind: 'good' }); }, 1000); } });
+document.addEventListener('ui:state', () => { k = ui.state === 'work-login' ? 'office' : 'guest'; see = ui.state === 'password-shown'; [...$('seg').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); req(ui.state === 'someone-asks'); show(); });
+</script>
+</body>
+</html>

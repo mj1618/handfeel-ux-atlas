@@ -81,3 +81,4 @@ The same names. Screen readers on phones step through them after "landmarks" is 
 - [Skip link](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/skip-link.md): The first Tab shows a link that jumps over the menu to the content.
 - [Whole app by keyboard (J and K, single keys)](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/whole-app-by-keyboard.md): Move with J and K, act with one letter, and go anywhere with G and a letter.
 - [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md): Arrange what is on a page so that the main thing comes first, also on a phone.
+- Alternative to [Page change announcement (route announcer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/page-change-announcement.md) in Text for screen readers: Says the name of the new page when the app changes it without loading.

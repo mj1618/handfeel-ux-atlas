@@ -86,6 +86,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, footers
 - school-pages (Course and school websites; online course website): checkers-calculators, footers
 - quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, countdowns
+- emergency-and-public-works-pages (crisis page; disaster page): council-websites, timelines, address-fields, ways-to-give
 
 ## Messaging
 
@@ -142,6 +143,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - support-and-safety-pages (manuals and downloads; serial number lookup): help-blocks, content-moderation, post-composers
 - translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
 - pull-requests (pull request list; merge box): table-filters, comments, status-trackers
+- music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, menus
+- screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
 - code-package-pages (npm page; library page): code-blocks, tabs
 
 ## Forms
@@ -193,6 +196,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - crm-screen (sales dashboard; contact page): pipelines, customer-profiles, record-pages, timelines, attention-insights, message-composers, quotes, task-lists
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
 - review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns
+- case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts
 
 ## Calendar and booking
 

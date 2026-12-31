@@ -80,4 +80,5 @@ The ring and the bar stand under each other. In a test the bar sticks to the top
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md): Prove it is really you, with something besides a password.
 - Alternative to [Ring with a percentage](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/ring-with-figure.md) in Meters and gauges: A circle fills up around its percentage; small ones stand in front of a name.
+- Alternative to [Transit ticket with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/time-left-ticket.md) in Tickets on the phone: A ring shows the time left on your ticket. The code for the inspector is beside it.
 - Alternative to [Button that acts by itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/acts-when-time-is-up.md) in Buttons: The button fills up and runs when its time is over, unless you stop it or press earlier.

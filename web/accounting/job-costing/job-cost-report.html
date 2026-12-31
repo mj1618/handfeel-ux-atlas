@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job cost report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; }
+  .page { width: 100%; max-width: 1240px; margin-inline: auto; gap: var(--sp-6); } .ui-num { white-space: nowrap; }
+  .answer { font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin-top: 4px; }
+  .bad { color: var(--bad); font-weight: var(--fw-medium); } .end-note { color: var(--text-muted); font-size: var(--fs-13); }
+  .fold { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  @media (max-width: 640px) { .fold { min-height: 44px; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+  .rep { min-width: 780px; } .rep td, .rep th { height: 48px; } .rep thead th { height: 40px; } .rep .main { cursor: pointer; } .rep .main[data-on] .fold { font-weight: var(--fw-strong); } .rep tfoot :is(td, th) { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); border-bottom: 0; } .fc { font-weight: var(--fw-medium); }
+  .rep .more > td { height: auto; padding: 4px 12px 24px 36px; } .rep tbody tr.more:hover { background: none; } .items { width: 100%; border-collapse: collapse; } .items :is(td, th) { height: 36px; padding: 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .items td + td { padding-left: 16px; } .items .ui-num { text-align: right; } .items .d { width: 72px; color: var(--text-muted); } .items .w { color: var(--text-muted); } .items .k { width: 110px; color: var(--text-muted); }
+  .left { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; } .left .ui-control { width: 150px; } .left p { flex: 1; min-width: 200px; color: var(--text-muted); font-size: var(--fs-13); padding-bottom: 8px; } .of { display: none; }
+  @media (max-width: 860px) { .rep { min-width: 0; } .rep, .rep tbody, .rep tfoot { display: block; } .rep thead { display: none; } .rep tr.main, .rep tfoot tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: center; } .rep .main > *, .rep tfoot tr > * { height: auto; padding: 0; border: 0 !important; } .rep .c { display: none; } .rep .of { display: block; grid-column: 1 / -1; padding-left: 24px !important; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular) !important; } .rep tfoot .of { padding-left: 0 !important; }
+    .rep .more { display: block; } .rep .more[hidden] { display: none; } .rep .more > td { display: block; padding: 8px 0 20px; } .items tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; border-bottom: 1px solid var(--line); } .items td, .items td + td { height: auto; padding: 0; border: 0; } .items .t { grid-column: 1; grid-row: 1; } .items .ui-num { grid-column: 2; grid-row: 1; } .items .d { display: none; } .items .k { grid-row: 2; grid-column: 2; width: auto; text-align: right; } .items .w { grid-row: 2; grid-column: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#top">Jobs</a></li><li><a href="#top">Okafor kitchen and bathroom</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="top">Job cost report</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="exp"><i data-ui-icon="download"></i>Export</button></div><p class="ui-pagehead__lead">Up to 28 December, without GST</p></header>
+  <div id="has" class="ui-stack ui-stack--lg"><div><p class="answer" id="answer" aria-live="polite"></p><p class="ui-muted" id="why"></p></div>
+  <div><table class="ui-table rep" aria-label="Costs by trade"><thead><tr><th>Trade</th><th class="is-num">Budget</th><th class="is-num">Spent</th><th class="is-num"><span data-ui-tip="Ordered or agreed, no bill yet" tabindex="0">Committed</span></th><th class="is-num">Still to buy</th><th class="is-num">Forecast</th><th class="is-num">Against budget</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h3>No costs on this job yet</h3><p>The budget from the estimate is $39,213. Bills, orders and hours with this job on them turn up here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="bill">Add a bill</button></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), whole = (n) => (n < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), sum = (a, f = (x) => x) => a.reduce((t, x) => t + f(x), 0), esc = ui.escape;
+/* ---------- The scenario: the same renovation, eight weeks in. Costs without GST. ---------- */
+const JOB = { price: 50157.25, before: 9044.75 }; /* price with the approved change; profit in the estimate */
+const COSTS = [
+  { id: 'demo', name: 'Demolition', plan: 2700, left: 0, note: '', items: [['14 Nov', 'Hours', 'Strip out, 38 hours', 'Own team', 2356], ['16 Nov', 'Bill', 'Two skip bins', 'Northside Skips', 764]] },
+  { id: 'carp', name: 'Carpentry', plan: 18382, left: 1300, note: 'Vanity fitting and door trims', items: [['18 Nov', 'Bill', 'Cabinets, half in advance', 'Marlow Joinery', 7100], ['24 Nov', 'Bill', 'Timber and plasterboard', 'Fairfield Timber', 1252], ['18 Dec', 'Hours', 'Framing, 24 hours', 'Own team', 1488], ['PO-118', 'Order', 'Cabinets, second half', 'Marlow Joinery', 7100]] },
+  { id: 'plumb', name: 'Plumbing', plan: 6590, left: 2250, note: 'Second fix, 18 hours, and the toilet', items: [['3 Dec', 'Bill', 'First fix, 28 hours', 'Reid Plumbing', 2660], ['8 Dec', 'Bill', 'Burst pipe behind the shower', 'Reid Plumbing', 1650], ['PO-121', 'Order', 'Taps, basin and shower', 'Bathline', 1480]] },
+  { id: 'elec', name: 'Electrical', plan: 6180, left: 1650, change: 1900, note: 'Floor heating', items: [['2 Dec', 'Bill', 'New switchboard', 'Lumen Electrical', 1480], ['PO-124', 'Order', 'Lights, power points and fan', 'Lumen Electrical', 2900]] },
+  { id: 'tile', name: 'Tiling', plan: 5456.5, left: 742.5, note: 'Splashback', items: [['15 Dec', 'Bill', 'Waterproofing', 'Dryline', 1056], ['PO-127', 'Order', 'Wall and floor tiles, laid', 'Tran Tiling', 3658]] },
+  { id: 'paint', name: 'Painting', plan: 1804, left: 1804, note: 'Nothing ordered yet', items: [] }];
+const spent = (c) => sum(c.items.filter((i) => i[1] !== 'Order'), (i) => i[4]), ordered = (c) => sum(c.items.filter((i) => i[1] === 'Order'), (i) => i[4]), end = (c) => spent(c) + ordered(c) + c.left, over = (c) => end(c) - c.plan;
+const gap = (n) => Math.abs(n) < .5 ? 'On budget' : `${whole(Math.abs(n)).slice(1).replace(/^/, '$')} ${n > 0 ? 'over' : 'under'}`;
+const open = new Set(ui.state === 'trade-open' ? ['plumb'] : []);
+const KIND = { Hours: 'Hours', Bill: 'Bill', Order: 'Not billed yet' };
+function draw() {
+  $('rows').innerHTML = COSTS.map((c) => `<tr class="main" data-id="${c.id}" ${open.has(c.id) ? 'data-on' : ''}><th scope="row"><button class="fold" aria-expanded="${open.has(c.id)}"><i data-ui-icon="chevron-right sm"></i>${c.name}</button></th><td class="is-num c">${ui.money(c.plan, '')}</td><td class="is-num c">${ui.money(spent(c), '')}</td><td class="is-num c">${ui.money(ordered(c), '')}</td><td class="is-num c" data-left></td><td class="is-num c fc" data-end></td><td class="is-num" data-gap></td><td class="of"></td></tr>
+    <tr class="more" data-more="${c.id}" ${open.has(c.id) ? '' : 'hidden'}><td colspan="7"><table class="items" aria-label="${c.name}, bills, hours and orders"><tbody>${c.items.map((i) => `<tr><td class="d">${i[0]}</td><td class="t">${i[2]}</td><td class="w">${i[3]}</td><td class="k">${KIND[i[1]]}</td><td class="ui-num">${ui.money(i[4], '')}</td></tr>`).join('') || '<tr><td class="t">No bills, hours or orders yet</td></tr>'}</tbody></table>
+      <div class="left"><div class="ui-field"><label class="ui-label" for="l-${c.id}">Still to buy</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="l-${c.id}" data-l="${c.id}" inputmode="decimal" value="${ui.money(c.left, '')}"></div></div><p>${c.note}${c.change ? `${c.note ? '. ' : ''}The budget has $1,900 for a change the customer approved on 9 December` : ''}</p></div></td></tr>`).join(''); fill(); }
+function fill() { for (const c of COSTS) { const r = $('rows').querySelector(`[data-id="${c.id}"]`), g = over(c), t = r.querySelector('[data-gap]'); r.querySelector('[data-left]').textContent = ui.money(c.left, ''); r.querySelector('[data-end]').textContent = ui.money(end(c), ''); t.textContent = gap(g); t.classList.toggle('bad', g > c.plan * .02); r.querySelector('.of').textContent = `Forecast ${whole(end(c))}, budget ${whole(c.plan)}`; }
+  const P = sum(COSTS, (c) => c.plan), E = sum(COSTS, end), g = E - P, profit = JOB.price - E; $('foot').innerHTML = `<tr><th scope="row">Whole job</th><td class="is-num c">${ui.money(P, '')}</td><td class="is-num c">${ui.money(sum(COSTS, spent), '')}</td><td class="is-num c">${ui.money(sum(COSTS, ordered), '')}</td><td class="is-num c">${ui.money(sum(COSTS, (c) => c.left), '')}</td><td class="is-num c">${ui.money(E, '')}</td><td class="is-num ${g > P * .02 ? 'bad' : ''}">${gap(g)}</td><td class="of">Forecast ${whole(E)}, budget ${whole(P)}</td></tr>`;
+  $('answer').textContent = Math.abs(g) < .5 ? 'This job will end on budget' : `This job will end ${whole(Math.abs(g))} ${g > 0 ? 'over' : 'under'} budget`; const w = [...COSTS].sort((a, b) => over(b) - over(a))[0]; $('why').textContent = `${over(w) > 0.5 ? `${g > 0 ? `Most of it is ${w.name.toLowerCase()}, ${gap(over(w))}` : `${w.name} is ${gap(over(w))}`}. ` : ''}${profit >= 0 ? `Profit ${whole(profit)}` : `Loss ${whole(-profit)}`} instead of ${whole(JOB.before)}.`; }
+$('rows').addEventListener('click', (e) => { const r = e.target.closest('tr.main'); if (!r) return; const id = r.dataset.id, on = !open.has(id); on ? open.add(id) : open.delete(id); r.toggleAttribute('data-on', on); r.querySelector('.fold').setAttribute('aria-expanded', on); $('rows').querySelector(`[data-more="${id}"]`).hidden = !on; });
+$('rows').addEventListener('input', (e) => { const c = COSTS.find((x) => x.id === e.target.dataset.l); if (!c) return; const n = Number(e.target.value.replace(/[,$\s]/g, '')); const ok = Number.isFinite(n) && n >= 0; ok ? e.target.removeAttribute('aria-invalid') : e.target.setAttribute('aria-invalid', 'true'); if (ok) { c.left = n; fill(); } });
+$('rows').addEventListener('change', (e) => { const c = COSTS.find((x) => x.id === e.target.dataset.l); if (c && !e.target.hasAttribute('aria-invalid')) ui.write(e.target, ui.money(c.left, '')); });
+$('exp').onclick = () => ui.toast('Job cost report saved as a spreadsheet'); $('bill').onclick = () => ui.toast('A new bill opens with this job filled in');
+if (ui.state === 'no-costs') { $('has').hidden = true; $('none').hidden = false; $('exp').disabled = true; } else draw();
+</script>
+</body>
+</html>

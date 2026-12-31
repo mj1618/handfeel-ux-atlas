@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code on a screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, p { margin: 0; } h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.stage { box-sizing: border-box; max-width: 1080px; min-height: 100vh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6) 72px; align-items: center; }
+.stage > * { min-width: 0; }
+.who { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; }
+.phone { box-sizing: border-box; position: relative; width: 352px; height: 664px; margin: 0 auto; padding: 28px 24px 24px; border-radius: 40px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press), 0 0 0 9px var(--surface-2), 0 0 0 10px var(--line-press); overflow: hidden; display: flex; flex-direction: column; }
+.view { flex: 1; display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; } .view[hidden] { display: none; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); text-align: center; } .mid > * { max-width: 100%; }
+.amount { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { display: grid; gap: var(--sp-2); }
+.ok, .no { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .no { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .ok .ui-icon, .no .ui-icon { width: 36px; height: 36px; }
+.qr { box-sizing: border-box; max-width: 100%; margin: 0; padding: 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); line-height: 0; } .qr svg { display: block; width: 100%; height: auto; }
+.pin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .pin button { height: 52px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-20); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; } .pin button:hover { background: var(--wash-3); } .pin button.bare { background: none; }
+.dots { display: flex; gap: 14px; justify-content: center; } .dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-field); } .dots i.on { background: var(--text); box-shadow: none; }
+.bank { box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 16px 18px; border: 0; border-radius: 14px; background: var(--strong); color: var(--on-strong); font: inherit; text-align: left; display: flex; flex-direction: column; justify-content: space-between; } .bank b { font-weight: var(--fw-strong); } .bank span { display: flex; justify-content: space-between; gap: 8px; }
+.bank.is-2 { background: var(--primary); color: var(--on-primary); } .bank.is-3 { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.waves { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.held { touch-action: none; cursor: grab; transition: translate .32s var(--ease-out); } .held.is-moving { cursor: grabbing; transition: none; z-index: 5; }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 0 0 var(--sp-6); gap: var(--sp-5); align-content: start; }
+  .main .phone, .phone.main { width: auto; height: auto; min-height: 560px; margin: 0; padding: var(--sp-6) var(--sp-4); border-radius: 0; box-shadow: 0 1px 0 var(--line-press); }
+  .main > .who { display: none; } .other { padding: 0 var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) { .held { transition: none; } }
+/* ---- this option ---- */
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(0, 1fr) auto; } }
+.till { box-sizing: border-box; width: 100%; max-width: 560px; min-height: 640px; margin: 0 auto; padding: var(--sp-8); border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); display: flex; flex-direction: column; }
+.till .amount { font-size: 64px; line-height: 68px; }
+.code { position: relative; width: 292px; max-width: 100%; margin: var(--sp-2) 0; } .code .qr { padding: 18px; } .code.is-old svg { visibility: hidden; }
+.over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-4); } .over[hidden] { display: none; }
+.last { color: var(--text); font-weight: var(--fw-strong); }
+.other .phone { width: 300px; height: 560px; }
+.cam { flex: 1; border-radius: 16px; background: var(--strong); color: var(--on-strong); display: grid; place-content: center; justify-items: center; gap: var(--sp-4); padding: var(--sp-4); text-align: center; }
+.cam i { display: block; width: 132px; height: 132px; border-radius: 16px; border: 3px solid currentColor; }
+.mob { display: none; } .same .mob { display: grid; } .same .code, .same .desk { display: none; } .same.show .code { display: block; } .same.show .desk { display: block; } .same.show .mob { display: none; }
+.same .stage { grid-template-columns: minmax(0, 1fr); max-width: 520px; } .same .other { display: none; } .same.inbank .other { display: block; } .same.inbank .main { display: none; } .same .cam { display: none; } .same.show .other { display: block; } .same.show .cam { display: grid; }
+@media (max-width: 860px) { .till .amount { font-size: 48px; line-height: 56px; } }
+.pay { width: 100%; gap: var(--sp-3); }
+@media (max-width: 860px) { .till { max-width: none; border-radius: 0; box-shadow: 0 1px 0 var(--line-press); padding: var(--sp-6) var(--sp-4); min-height: 560px; } .same:not(.show) .till { min-height: min(100vh, 844px); box-shadow: none; } .same:not(.show) .stage { padding: 0; } .same.inbank .stage { padding-top: 0; } .other .phone { width: auto; height: 440px; margin: 0 -16px; border-radius: 0; box-shadow: none; border-top: 1px solid var(--line-press); } .same.inbank .other .phone { height: 640px; border: 0; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="main" aria-label="Screen at the till"><p class="who">Screen at the till</p>
+    <div class="till">
+      <div class="mid">
+        <div data-s="wait scanned expired stopped"><p>Harrow Street Coffee</p><h1 class="amount">$24.50</h1></div>
+        <div class="code" id="code" data-s="wait scanned expired stopped"><div class="qr ui-paper" id="qr" role="img" aria-label="QR code to pay $24.50"></div>
+          <div class="over" id="over" data-s="scanned expired stopped"><p class="lead" id="ot"></p><p class="quiet" id="oq"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="again" data-s="expired stopped">Show a new code</button><span class="ui-spinner" data-s="scanned" role="img" aria-label="Waiting"></span></div></div>
+        <div class="desk" data-s="wait"><p class="lead">Scan with your bank app or camera</p><p class="quiet" id="clock"></p></div>
+        <div class="pay mob" data-s="wait"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="openbank">Open your bank app</button><button class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" id="showcode">Pay with another phone</button></div>
+        <div class="mid" data-s="paid" hidden><span class="ok"><i data-ui-icon="check"></i></span><h2 class="amount" id="paidh" tabindex="-1">Paid $24.50</h2><p class="quiet">Order 118. Harrow Street Coffee has the money.</p></div>
+      </div>
+      <div class="foot" data-s="paid" hidden><button class="ui-btn ui-btn--lg ui-btn--block" id="next">Next customer</button></div>
+    </div></section>
+  <section class="other" aria-label="Customer's phone"><p class="who">Customer's phone</p>
+    <div class="phone">
+      <div class="view" data-s="wait"><button class="cam ui-btn--reset" id="scan" style="border:0;font:inherit;cursor:pointer"><i></i><span class="ui-strong">Scan the code</span></button></div>
+      <div class="view" data-s="scanned" hidden><div class="mid"><p class="quiet">Pay to</p><h2 class="lead" id="bankh" tabindex="-1">Harrow Street Coffee</h2><p class="amount">$24.50</p><p class="quiet">From Everyday ••4821</p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="paynow">Pay $24.50</button><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" id="stop">Do not pay</button></div></div>
+      <div class="view" data-s="paid" hidden><div class="mid"><span class="ok"><i data-ui-icon="check"></i></span><p class="lead">Paid $24.50</p><p class="quiet">Harrow Street Coffee</p></div><div class="foot mob"><button class="ui-btn ui-btn--xl ui-btn--block" id="back">Back to the shop</button></div></div>
+      <div class="view" data-s="expired stopped" hidden><div class="mid"><p class="lead">Nothing was paid</p><p class="quiet">Scan the new code when it is on the screen.</p></div></div>
+    </div></section>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let step = '';
+/* every part with data-s="a b" is shown in the steps it names */
+function show(name) { step = name; document.body.dataset.step = name; for (const el of document.querySelectorAll('[data-s]')) el.hidden = !el.dataset.s.split(' ').includes(name); }
+/* after a press took its own button away, the focus goes to what came instead */
+function land(id) { const el = $(id); if (el) { el.focus({ preventScroll: true }); if (el.closest('button')) ui.settle(el); } }
+const WAVES = '<svg class="waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a7 7 0 0 1 0 6M10 6.500a12 12 0 0 1 0 11M14 4a17 17 0 0 1 0 16"/></svg>';
+for (const el of document.querySelectorAll('[data-waves]')) el.innerHTML = WAVES;
+/* a real QR code: version 3, level M, up to 42 letters */
+function qr(text) {
+  const N = 29, bits = [], put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push(v >> i & 1); }, bytes = [...new TextEncoder().encode(text)].slice(0, 42);
+  put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, 352 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; data.length < 44; p ^= 1) data.push(p ? 17 : 236);
+  const E = [], L = []; for (let i = 0, x = 1; i < 255; i++) { E[i] = x; L[x] = i; x <<= 1; if (x > 255) x ^= 285; } const mul = (a, b) => a && b ? E[(L[a] + L[b]) % 255] : 0;
+  let g = [1]; for (let i = 0; i < 26; i++) { const n = [...g, 0]; g.forEach((c, j) => { n[j + 1] ^= mul(c, E[i]); }); g = n; }
+  const rest = [...data, ...Array(26).fill(0)]; for (let i = 0; i < 44; i++) { const f = rest[i]; if (f) g.forEach((c, j) => { rest[i + j] ^= mul(c, f); }); }
+  const all = [...data, ...rest.slice(44)].flatMap((b) => [7, 6, 5, 4, 3, 2, 1, 0].map((i) => b >> i & 1)), m = Array.from({ length: N }, () => Array(N).fill(null));
+  const finder = (r, c) => { for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) if (m[r + y]?.[c + x] !== undefined) m[r + y][c + x] = +(y >= 0 && y < 7 && x >= 0 && x < 7 && (y % 6 === 0 || x % 6 === 0 || (y > 1 && y < 5 && x > 1 && x < 5))); };
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0); for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) m[22 + y][22 + x] = +(Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < N - 8; i++) m[6][i] = m[i][6] = +(i % 2 === 0); m[N - 8][8] = 1;
+  const f = [...'101010000010010'].map(Number); [0, 1, 2, 3, 4, 5, 7, 8].forEach((c, i) => { m[8][c] = f[i]; }); [7, 5, 4, 3, 2, 1, 0].forEach((r, i) => { m[r][8] = f[8 + i]; }); for (let i = 0; i < 7; i++) m[N - 1 - i][8] = f[i]; for (let i = 0; i < 8; i++) m[8][N - 8 + i] = f[7 + i];
+  let k = 0, up = true; for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let j = 0; j < N; j++) { const r = up ? N - 1 - j : j; for (const x of [c, c - 1]) if (m[r][x] === null) m[r][x] = (all[k++] || 0) ^ +((r + x) % 2 === 0); } up = !up; }
+  let d = ''; m.forEach((row, y) => row.forEach((v, x) => { if (v) d += `M${x} ${y}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+for (const el of document.querySelectorAll('[data-qr]')) el.innerHTML = qr(el.dataset.qr);
+/* ---- this option ---- */
+const LIFE = 300, B = document.body.classList, narrow = matchMedia('(max-width: 860px)'); let left = LIFE, code = 0;
+const same = () => ui.state === 'same-phone' || (narrow.matches && ui.state !== 'shop-screen');
+function fresh() { code++; left = LIFE; $('qr').innerHTML = qr('https://pay.harrow.example/118-2450-' + 'k7m2q9x4'.slice(code % 5) + code); tick(); }
+function tick() { $('clock').innerHTML = left > 30 ? `This code works for <span class="ui-num">${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</span>` : `<span class="last">Only <span class="ui-num">${left}</span> seconds left</span>`; }
+function go(s, focus) {
+  show(s); $('code').classList.toggle('is-old', s !== 'wait');
+  const [t, q] = { scanned: ['Code scanned', 'Finish on the phone'], expired: ['This code has expired', 'Nothing was paid'], stopped: ['Payment stopped on the phone', 'Nothing was paid'] }[s] || ['', '']; $('ot').textContent = t; $('oq').textContent = q;
+  if (s === 'expired' || s === 'stopped') { B.remove('inbank'); if (same()) B.add('show'); }
+  if (t || s === 'paid') ui.say(t ? `${t}. ${q}` : 'Paid $24.50'); if (focus) land(focus);
+}
+setInterval(() => { if (step !== 'wait' || hf.paused) return; left--; if (left <= 0) go('expired', document.activeElement?.id === 'scan' ? 'again' : ''); else tick(); }, 1000);
+$('scan').onclick = () => go('scanned', 'bankh');
+$('openbank').onclick = () => { B.add('inbank'); go('scanned', 'bankh'); };
+$('showcode').onclick = () => { B.add('show'); land('scan'); };
+$('paynow').onclick = async (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); await wait(900); b.removeAttribute('aria-busy'); go('paid', 'paidh'); if (B.contains('inbank')) land('back'); };
+$('stop').onclick = () => go('stopped', 'again');
+$('back').onclick = () => { B.remove('inbank'); land('paidh'); };
+const restart = () => { B.remove('inbank', 'show'); fresh(); go('wait', same() ? 'openbank' : 'scan'); };
+$('again').onclick = () => { fresh(); go('wait', 'scan'); }; $('next').onclick = restart;
+const layout = () => { B.toggle('same', same()); if (!same()) B.remove('inbank', 'show'); }; narrow.addEventListener('change', layout);
+function start() { B.remove('inbank', 'show'); layout(); fresh(); const s = { scanned: 'scanned', expired: 'expired', paid: 'paid', stopped: 'stopped' }[ui.state] || 'wait'; if (ui.state === 'last-seconds') { left = 24; tick(); B.toggle('show', same()); } B.toggle('inbank', s === 'scanned' && same()); go(s); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

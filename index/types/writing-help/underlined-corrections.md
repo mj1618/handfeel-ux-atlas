@@ -79,6 +79,7 @@ The card stands at the bottom edge and the page scrolls so that the word stays i
 
 - phone: A tap on the word opens the card at the bottom edge, or the fix is offered above the keyboard.
 - email: The same check as a list beside the message, just before it is sent. See [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
+- Equivalent to [Error underline with a card](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/error-underline.md) in Code hints and errors: A wavy line under the exact wrong word. Point at it or tap it to read why and fix it.
 
 ## Also consider
 
@@ -87,7 +88,6 @@ The card stands at the bottom edge and the page scrolls so that the word stays i
 - [Suggested corrections list](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/suggested-corrections-list.md) in Versions and suggested changes: A list beside the text gives each mistake, the reason and better wordings to choose from.
 - Alternative to [Notes from an AI reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/notes-from-an-ai-reader.md): Choose who reads your text. That reader leaves notes beside it and never changes a word.
 - Alternative to [Uncertain words marked in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/uncertain-words-marked.md) in AI warnings and limits: Doubtful words are shaded in the text. Press one to choose another reading or type it.
-- Alternative to [Brand check](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/brand-check.md) in Brand kits: Marks what does not fit the brand in a design, and fixes each with one press.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-step guide recorder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; overflow: hidden; }
+.stage { position: relative; height: 100dvh; min-height: 520px; overflow: hidden; background: var(--surface-2); }
+.desk { position: absolute; inset: 0; container-type: size; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.win--app { left: 5cqw; top: 5cqh; width: min(780px, 62cqw); height: 68cqh; }
+.win--chat { right: 5cqw; top: 15cqh; width: min(300px, 25cqw); height: 46cqh; }
+.win__bar { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+.win__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-press); }
+.win__bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { flex: 1; min-height: 0; padding: 20px 24px; overflow: hidden; }
+.app__t { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+.app__r { display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1.5fr) 76px 78px; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.app__r > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app__r--h { min-height: 32px; font-size: 12px; color: var(--text-muted); }
+.app__r .n { text-align: right; font-variant-numeric: tabular-nums; }
+.app__r .m { color: var(--text-muted); font-size: 13px; }
+.app__r .late { color: var(--bad); font-weight: 500; }
+.chat { padding: 14px; font-size: 13px; display: grid; gap: 8px; align-content: start; }
+.chat p { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.chat small { color: var(--text-muted); font-size: 12px; }
+@container (max-width: 700px) {
+  .win--app { left: 12px; right: 12px; top: 12px; width: auto; height: 62cqh; }
+  .win--chat { display: none; }
+  .app { padding: 16px 14px; }
+  .app__r { grid-template-columns: 40px minmax(0, 1fr) 66px 62px; gap: 8px; font-size: 13px; }
+  .app__r .m { grid-column: 2 / -1; grid-row: 2; margin-top: -8px; padding-bottom: 6px; font-size: 12px; }
+  .app__r--h .m { display: none; }
+}
+.shot { position: relative; text-align: left; overflow: hidden; background: var(--surface-2); flex: none; max-width: 100%; }
+.shot > .desk { inset: auto; left: 0; top: 0; transform-origin: 0 0; }
+body { overflow: auto; }
+.g { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 100dvh; }
+.side { border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; height: 100dvh; position: sticky; top: 0; }
+.side__h { padding: 16px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); } .side__h h1 { margin: 0; font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center; min-width: 0; }
+.dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--bad); }
+.steps { list-style: none; margin: 0; padding: 20px; display: grid; gap: 24px; overflow: auto; flex: 1; align-content: start; }
+.step { display: grid; gap: 10px; } .step__t { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--strong); color: var(--on-strong); font-weight: 600; font-size: 13px; }
+.pic { position: relative; height: 150px; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .pic > div { position: absolute; transform-origin: 0 0; }
+.hit { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid var(--bad); box-sizing: border-box; }
+.shop { padding: 28px 32px; background: var(--surface); min-width: 0; } .shop h2 { margin: 0 0 16px; font-size: 24px; }
+.row { display: grid; grid-template-columns: 60px minmax(0, 1fr) 90px 80px; gap: 12px; align-items: center; width: 100%; min-height: 52px; padding: 0 8px; border: 0; border-bottom: 1px solid var(--line); background: none; font: 400 14px var(--font-ui); color: var(--text); text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row span:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; } .late { color: var(--bad); font-weight: 500; }
+.go { position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 4; display: none; }
+@media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); padding-bottom: 84px; } .side { position: static; height: auto; border: 0; border-top: 1px solid var(--line); } .g.is-rec > .side { display: none; } .g.is-end > .shop { display: none; } .g.is-end { padding-bottom: 0; } .shop { padding: 20px 16px; } .row { grid-template-columns: 44px minmax(0, 1fr) 72px 56px; gap: 8px; } .is-rec ~ .go { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; background: var(--strong); color: var(--on-strong); border-radius: 14px; } .go span { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="g is-rec" id="g">
+  <section class="shop" id="shop" aria-label="Shop admin"></section>
+  <section class="side" aria-label="Guide"><div class="side__h"><h1 id="t"></h1><button class="ui-btn ui-btn--primary" id="main"></button></div><ol class="steps" id="steps"></ol></section>
+</main>
+<div class="go"><i class="dot"></i><span id="pn"></span><button class="ui-btn" id="pstop">Stop</button></div>
+<script>
+const $ = id => document.getElementById(id);
+const ORDERS = [
+  ['4182', 'Margaux Oyelaran', 'margaux.oyelaran@mailbox.example', '412.50', 'To pack'],
+  ['4181', 'Bellbird Primary School', 'office@bellbird.example', '1,290.00', 'To pack'],
+  ['4179', 'Tobias Lindqvist', 'tobias@lindqvist.example', '86.00', 'Late'],
+  ['4178', 'Okafor and Daughters', 'orders@okafor.example', '638.40', 'Sent'],
+  ['4175', 'Ailsa McKinnon', 'ailsa.mck@mailbox.example', '318.40', 'Sent'],
+  ['4174', 'Hana Petrov', 'hana.petrov@mailbox.example', '54.90', 'Sent']];
+const deskHTML = () => `<div class="win win--app" data-win="Orders"><div class="win__bar"><i></i><i></i><i></i><span>Harrow Street, shop admin</span></div>
+  <div class="app"><p class="app__t">Orders</p><div class="app__r app__r--h"><span>Order</span><span>Customer</span><span class="m">Email</span><span class="n">Total</span><span>State</span></div>
+  ${ORDERS.map(o => `<div class="app__r"><span>${o[0]}</span><span>${o[1]}</span><span class="m">${o[2]}</span><span class="n">$${o[3]}</span><span class="${o[4] === 'Late' ? 'late' : ''}">${o[4]}</span></div>`).join('')}</div></div>
+  <div class="win win--chat" data-win="Chat"><div class="win__bar"><i></i><i></i><i></i><span>Malik Osei</span></div><div class="chat"><p>Which order is late?</p><small>9:12 am</small></div></div>`;
+document.querySelectorAll('.desk').forEach(d => { if (!d.children.length) d.innerHTML = deskHTML(); });
+/* A picture of part of the desk: a copy of it, cut to r and drawn w pixels wide. */
+function shot(desk, r, w) {
+  const s = w / r.w, box = document.createElement('div'), c = desk.cloneNode(true);
+  box.className = 'shot'; box.style.width = w + 'px'; box.style.height = Math.round(r.h * s) + 'px';
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'Screenshot of the orders list');
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.inert = true;
+  c.style.cssText = `width:${desk.offsetWidth}px;height:${desk.offsetHeight}px;transform:scale(${s}) translate(${-r.x}px,${-r.y}px)`;
+  box.append(c); return box;
+}
+const rectIn = (el, root) => { const a = el.getBoundingClientRect(), b = root.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const g = $('g'), shop = $('shop'); let page = 'list', packed = false, rec = true, steps = [], uid = 0;
+function draw() { shop.innerHTML = page === 'list' ? `<h2>Orders</h2>${ORDERS.map(o => `<button class="row" data-go="order" data-say="Press order ${o[0]}"><span>${o[0]}</span><span class="ui-truncate">${o[1]}</span><span>$${o[3]}</span><span class="${o[4] === 'Late' && !packed ? 'late' : ''}">${o[0] === '4179' && packed ? 'Packed' : o[4]}</span></button>`).join('')}`
+  : `<button class="ui-btn ui-btn--ghost" data-go="list" data-say="Press Back to orders" style="margin-left:-12px">${ui.icon('arrow-left')}Back to orders</button><h2 style="margin-top:12px">Order 4179</h2><dl class="ui-dl ui-dl--start"><dt>Customer</dt><dd>Tobias Lindqvist</dd><dt>Total</dt><dd>$86.00</dd><dt>State</dt><dd>${packed ? 'Packed' : 'Late'}</dd></dl><div class="ui-row ui-row--wrap" style="margin-top:24px"><button class="ui-btn" data-go="label" data-say="Press Print label">Print label</button><button class="ui-btn" data-go="pack" data-say="Press ${packed ? 'Unpack' : 'Mark as packed'}">${packed ? 'Unpack' : 'Mark as packed'}</button></div>`; }
+function snap(el, say) { const r = rectIn(el, shop), c = shop.cloneNode(true); c.removeAttribute('id'); c.inert = true; const w = shop.offsetWidth; c.style.cssText = `width:${w}px;min-height:300px;box-sizing:border-box`; steps.push({ id: ++uid, say, html: c, x: r.x + Math.min(r.w / 2, 90), y: r.y + r.h / 2, w }); }
+function act(go) { if (go === 'order') page = 'order'; if (go === 'list') page = 'list'; if (go === 'pack') packed = !packed; draw(); }
+shop.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (rec) { snap(b, b.dataset.say); ui.say('Step ' + steps.length + ': ' + b.dataset.say); } const go = b.dataset.go; act(go); if (go === 'label') ui.toast('Label sent to the printer'); if (rec) list(true); if (go !== 'label') shop.querySelector(go === 'pack' ? '[data-go=pack]' : '[data-go]').focus({ preventScroll: true }); });
+function picture(s) { const p = document.createElement('div'); p.className = 'pic'; p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Screenshot with the place to press circled'); const k = .8, vw = Math.min(360, innerWidth - 40), x = Math.min(0, Math.max(vw - s.w * k, vw / 2 - s.x * k)), y = Math.min(0, 75 - s.y * k); const c = document.createElement('div'); c.append(s.html); const h = document.createElement('i'); h.className = 'hit'; h.style.cssText = `left:${s.x}px;top:${s.y}px`; c.append(h); c.style.transform = `translate(${x}px,${y}px) scale(${k})`; p.append(c); return p; }
+function list(end) { const n = steps.length; g.className = 'g ' + (rec ? 'is-rec' : 'is-end'); $('t').innerHTML = rec ? '<span class="dot"></span>Recording steps' : `<span class="ui-truncate">How to pack a late order</span>`; $('main').textContent = rec ? 'Stop' : 'Copy link'; $('main').disabled = false; $('pn').textContent = n + (n === 1 ? ' step' : ' steps') + ' recorded';
+  const ol = $('steps'); ol.replaceChildren(...steps.map((s, i) => { const li = document.createElement('li'); li.className = 'step'; li.innerHTML = `<div class="step__t"><span class="no">${i + 1}</span>${rec ? `<b style="font-weight:600">${s.say}</b>` : `<input class="ui-input" aria-label="Step ${i + 1}" value="${ui.escape(s.say)}">`}${rec ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="sm" data-i="${s.id}" aria-label="More for step ${i + 1}"><i data-ui-icon="more"></i></button>`}</div>`; li.append(picture(s)); const inp = li.querySelector('input'); if (inp) inp.oninput = () => { s.say = inp.value; }; return li; }));
+  if (!n) ol.innerHTML = '<li class="ui-empty"><h3>Press anything in the shop</h3><p>Each press becomes a step with a picture.</p></li>'; if (!rec) { const li = document.createElement('li'); li.innerHTML = '<button class="ui-btn" id="more">Record more steps</button>'; ol.append(li); $('more').onclick = () => { rec = true; list(); (shop.querySelector('[data-go]')).focus({ preventScroll: true }); }; } if (end) ol.scrollTop = ol.scrollHeight; }
+const stop = () => { if (!steps.length) return ui.toast('Nothing recorded yet. Press something in the shop first.'); rec = false; list(); $('steps').scrollTop = 0; scrollTo(0, 0); ui.settle($('main')); $('steps').querySelector('input').focus({ preventScroll: true }); }; $('main').onclick = () => rec ? stop() : ui.toast('Link copied'); $('pstop').onclick = stop;
+const menu = document.createElement('div'); menu.className = 'ui-menu'; menu.id = 'sm'; menu.setAttribute('popover', ''); menu.innerHTML = `<button class="ui-menu__item" data-a="up">${ui.icon('arrow-up')}<span>Move up</span></button><button class="ui-menu__item" data-a="down">${ui.icon('arrow-down')}<span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="del">${ui.icon('trash')}<span>Delete step</span></button>`; document.body.append(menu);
+let forId = 0; document.addEventListener('click', e => { const b = e.target.closest('[data-ui-menu=sm]'); if (b) forId = +b.dataset.i; }, true);
+menu.onclick = e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; ui.hide(menu); const i = steps.findIndex(s => s.id === forId), was = [...steps]; if (a === 'del') { steps.splice(i, 1); ui.toast('Step deleted', { action: 'Undo', onAction() { steps = was; list(); } }); } else { const j = i + (a === 'up' ? -1 : 1); if (j < 0 || j >= steps.length) return; [steps[i], steps[j]] = [steps[j], steps[i]]; } list(); (document.querySelector(`[data-i="${forId}"]`) || $('main')).focus(); };
+document.addEventListener('ui:state', () => { draw(); const s = ui.state; if (s !== 'nothing-yet') { snap(shop.querySelectorAll('.row')[2], 'Press order 4179'); act('order'); snap(shop.querySelector('[data-go=label]'), 'Press Print label'); if (s === 'finished') { snap(shop.querySelector('[data-go=pack]'), 'Press Mark as packed'); act('pack'); rec = false; } } list(); });
+</script>
+</body>
+</html>

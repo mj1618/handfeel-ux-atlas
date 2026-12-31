@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success and error vibration</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, h3, p { margin: 0; }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; } }
+ .sets { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); } .sets .cap { flex: 1 1 260px; min-width: 0; }
+  main { max-width: 880px; } .rows { display: grid; } .r { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 260px); gap: 8px 32px; align-items: center; min-height: 124px; padding: 16px 0; border-top: 1px solid var(--line); } .r:first-child { border-top: 0; }
+  h2 { font-size: var(--fs-20); line-height: 28px; } .pat { display: block; width: 100%; max-width: 320px; height: auto; } .pat rect { fill: var(--text); } .pat rect.is-now { fill: var(--accent); }
+  .act { display: grid; gap: 8px; justify-items: stretch; } .res { display: flex; gap: 6px; align-items: flex-start; min-height: 20px; font-size: var(--fs-14); line-height: 20px; } .res .ui-icon { margin-top: 2px; flex: none; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .ask { display: flex; flex-wrap: wrap; gap: 8px; } .ask .ui-btn { flex: 1 1 auto; }
+  @media (max-width: 760px) { .r { grid-template-columns: minmax(0, 7fr) minmax(0, 9fr); gap: 12px 16px; min-height: 0; padding: 20px 0; } .act { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Success and error vibration</h1>
+<div class="rows">
+<section class="r" data-k="good" aria-label="Worked"><div><h2>Worked</h2><p class="cap">Two light taps</p></div><svg class="pat" viewBox="0 -2 266 48" role="img" aria-label="15 milliseconds, then 30 milliseconds"><rect x="0" y="12" width="15" height="20" rx="4" data-at="0"/><rect x="95" y="12" width="30" height="20" rx="4" data-at="95"/></svg><div class="act"><button class="ui-btn ui-btn--lg" data-go>Take payment</button><p class="res" role="status"></p></div></section>
+<section class="r" data-k="bad" aria-label="Failed"><div><h2>Failed</h2><p class="cap">Three hard taps</p></div><svg class="pat" viewBox="0 -2 266 48" role="img" aria-label="45 milliseconds, then 45 milliseconds, then 45 milliseconds"><rect x="0" y="0" width="45" height="44" rx="4" data-at="0"/><rect x="105" y="0" width="45" height="44" rx="4" data-at="105"/><rect x="210" y="0" width="45" height="44" rx="4" data-at="210"/></svg><div class="act"><button class="ui-btn ui-btn--lg" data-go>Take payment</button><p class="res" role="status"></p></div></section>
+<section class="r" data-k="warn" aria-label="Careful"><div><h2>Careful</h2><p class="cap">One long buzz</p></div><svg class="pat" viewBox="0 -2 266 48" role="img" aria-label="140 milliseconds"><rect x="0" y="0" width="140" height="44" rx="4" data-at="0"/></svg><div class="act"><button class="ui-btn ui-btn--lg" data-go>Delete order</button><p class="res" role="status"></p></div></section>
+</div>
+<div class="sets"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="buzz" checked><span>Vibration</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sound"><span>Sound</span></label><p class="cap" id="cannot">This device cannot vibrate from a web page. Turn on the sound to hear the same rhythm.</p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), can = 'vibrate' in navigator && matchMedia('(pointer: coarse)').matches; let audio, sound = false, felt = true;
+/* The same moment for the hand and the ear. Sound is off until somebody asks for it. */
+const tone = (at, ms, hz, vol) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at / 1000; o.type = 'triangle'; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + ms / 1000 + .03); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000 + .05); };
+$('sound').addEventListener('change', () => { sound = $('sound').checked; if (sound) { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } });
+$('buzz').addEventListener('change', () => { felt = $('buzz').checked; if (!felt && can) navigator.vibrate(0); });
+$('cannot').hidden = can;
+const PAT = { good: [15, 80, 30], bad: [45, 60, 45, 60, 45], warn: [140] }, HZ = { good: [660, 990], bad: [160, 160, 150], warn: [240] };
+const TEXT = { good: ['check', 'Paid $84.00'], bad: ['x-circle', 'Card declined. Nothing was charged.'], warn: ['alert', 'Order 4128 has been paid. Delete it?'] };
+/* The words appear in the same moment as the first tap. Nothing is told by vibration alone. */
+function buzz(k) { const p = PAT[k], row = document.querySelector(`[data-k="${k}"]`), r = [...row.querySelectorAll('rect')]; if (felt && can) navigator.vibrate(p);
+  let at = 0, b = 0; p.forEach((ms, i) => { if (i % 2 === 0) { const el = r[b], hz = HZ[k][b]; b += 1; if (sound) tone(at, ms, hz, .4); if (felt || sound) { setTimeout(() => el.classList.add('is-now'), at); setTimeout(() => el.classList.remove('is-now'), at + Math.max(ms, 160)); } } at += ms; }); }
+const res = (k, on = true) => { const row = document.querySelector(`[data-k="${k}"]`), p = row.querySelector('.res'); p.className = 'res ' + (on ? k : ''); p.innerHTML = on ? ui.icon(TEXT[k][0], 'sm') + '<span>' + TEXT[k][1] + '</span>' : ''; };
+const word = (k, t) => { document.querySelector(`[data-k="${k}"] .res`).className = 'res'; document.querySelector(`[data-k="${k}"] .res`).textContent = t; };
+const first = { good: 'Take payment', bad: 'Take payment', warn: 'Delete order' };
+function ask(row, focus) { row.querySelector('.act > :first-child').outerHTML = '<div class="ask"><button class="ui-btn ui-btn--lg" data-no>Keep it</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-yes>Delete</button></div>'; res('warn'); if (focus) { row.querySelector('[data-no]').focus(); ui.settle(row.querySelector('.ask')); } }
+function reset(row, focus) { row.querySelector('.act > :first-child').outerHTML = '<button class="ui-btn ui-btn--lg" data-go>' + first[row.dataset.k] + '</button>'; if (focus) row.querySelector('[data-go]').focus(); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'), row = b?.closest('[data-k]'); if (!row) return; const k = row.dataset.k;
+  if (b.hasAttribute('data-no')) { reset(row, true); word(k, 'Order kept'); return; } if (b.hasAttribute('data-yes')) { reset(row, true); word(k, 'Order deleted'); return; }
+  if (b.getAttribute('aria-busy') === 'true') return; if (k === 'warn') { ask(row, true); buzz(k); return; }
+  /* The tap answers the result, not the press: it comes when the bank has answered. */
+  res(k, false); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); res(k); buzz(k); }, 700); });
+function set() { const s = ui.state; document.querySelectorAll('[data-k]').forEach((row) => { reset(row); res(row.dataset.k, false); }); if (s === 'default' || s === 'vibration-off') { res('good'); res('bad'); } if (s === 'asking') ask(document.querySelector('[data-k="warn"]')); $('buzz').checked = felt = s !== 'vibration-off'; $('sound').checked = sound = false; }
+document.addEventListener('ui:state', set); set();
+</script>
+</body>
+</html>

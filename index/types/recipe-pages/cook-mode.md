@@ -79,6 +79,7 @@ The same, with 28 px type. A swipe to the left or right turns the step as well. 
 - watch: Only the running timers and "Next step", with a tap on the wrist when time is up.
 - tv: The step in the lower third, left and right on the remote.
 - voice: "Next", "how much oil?", "how long still?" while the hands are busy.
+- Equivalent to [Food blog by season](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners/food-blog-by-season.md) in Meal planners and recipe sites: A recipe site that opens with what is ripe now. Every card can jump to the recipe.
 
 ## Also consider
 

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alert sound list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+.strip { display: inline-flex; align-items: center; height: 14px; } .strip i { height: 100%; } .strip .on { border-radius: 3px; background: currentColor; }
+/* this option */
+main { max-width: 560px; } .vol { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; } .vol .ui-range { flex: 1; } .vol .ui-icon { flex: none; color: var(--text-muted); } .s { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 12px; border-top: 1px solid var(--line); cursor: pointer; } .s:hover { background: var(--wash-1); } .s:has(:checked) { background: var(--wash-accent); } .s:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .s__n { flex: 1; min-width: 0; } .bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; color: var(--accent); visibility: hidden; } .bars i { width: 4px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: bar .35s ease-in-out infinite alternate; } .bars i:nth-child(2) { animation-delay: -.2s; } .bars i:nth-child(3) { animation-delay: -.1s; } .is-on .bars { visibility: visible; } @keyframes bar { from { transform: scaleY(.3); } }
+.group { padding: 20px 12px 8px; font-size: var(--fs-13); color: var(--text-muted); } .ui-alert { margin-bottom: 16px; } .also { margin-top: 24px; } @media (max-width: 640px) { .s, .group { padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">Sound for new orders</h1>
+  <div class="ui-alert" id="silent" hidden><i data-ui-icon="bell-off"></i><div class="ui-alert__body"><p class="ui-alert__title">This phone is on silent</p><p>You hear the sounds here, but a new order only buzzes.</p></div></div>
+  <div class="vol"><i data-ui-icon="bell"></i><input class="ui-range" type="range" id="vol" min="0" max="100" value="70" aria-label="Volume of alerts"></div>
+  <div id="list" role="radiogroup" aria-label="Sound"></div>
+  <div class="also"><label class="set"><span class="set__t">Buzz as well</span><input class="ui-switch" type="checkbox" role="switch" id="also" checked></label></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* Sounds are made here, so nothing is loaded. In a product they are short files. */
+let ctx, bus; const sound = () => { ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+const hush = () => { if (bus) { bus.gain.cancelScheduledValues(ctx.currentTime); bus.gain.setTargetAtTime(0, ctx.currentTime, .02); bus = null; } };
+const note = (f, at, len, { type = 'sine', vol = .3, to = bus } = {}) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(to); o.start(t); o.stop(t + len + .02); };
+const start = (vol = .8) => { sound(); hush(); bus = ctx.createGain(); bus.gain.value = vol; bus.connect(ctx.destination); return bus; };
+const TUNES = { Chime: [[880, 0, .7], [1175, .14, .9]], Bell: [[1319, 0, 1.4], [2637, 0, .5, .1]], Drop: [[1400, 0, .09], [700, .07, .22]], Marimba: [[523, 0, .3], [659, .12, .3], [784, .24, .5]], Knock: [[190, 0, .1, .7], [190, .16, .1, .7]], Harp: [[392, 0, .9], [494, .09, .9], [587, .18, .9], [784, .27, 1.2]], Alarm: [[988, 0, .18], [740, .22, .18], [988, .44, .18], [740, .66, .3]], Horn: [[294, 0, .5, .4], [370, .04, .5, .3]] };
+const lasts = (name) => Math.max(0, ...(TUNES[name] || []).map((n) => n[1] + n[2])) * 1000;
+const ring = (name, vol = .8) => { if (!TUNES[name]) return 0; start(vol); TUNES[name].forEach(([f, at, len, v = .3]) => note(f, at, len, { vol: v, type: ['Marimba', 'Knock', 'Horn'].includes(name) ? 'triangle' : 'sine' })); return lasts(name); };
+/* A buzz: [on, off, on ...] in ms. Phones without vibration, and computers, hear a low hum. */
+const buzz = (p, hum = true) => { if (!p.length) return 0; navigator.vibrate?.(p); if (hum) { if (!bus) start(.8); let at = 0; p.forEach((ms, i) => { if (i % 2 === 0) { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at / 1000; o.type = 'square'; o.frequency.value = 75; g.gain.setValueAtTime(.12, t); g.gain.setValueAtTime(0, t + ms / 1000); o.connect(g).connect(bus); o.start(t); o.stop(t + ms / 1000 + .02); } at += ms; }); } return p.reduce((a, b) => a + b, 0); };
+const strip = (p) => `<span class="strip" aria-hidden="true">${p.map((ms, i) => `<i class="${i % 2 ? '' : 'on'}" style="width:${Math.round(ms / 14)}px"></i>`).join('')}</span>`;
+/* ---- this option ---- */
+const GROUPS = [['Short', ['Drop', 'Knock', 'Chime', 'Marimba']], ['Longer', ['Bell', 'Harp', 'Horn', 'Alarm']]]; let timer, wait;
+const row = (n, text = n) => `<label class="s" data-n="${n}"><input class="ui-radio" type="radio" name="s" value="${n}"><span class="s__n">${text}</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></label>`;
+$('#list').innerHTML = row('None', 'No sound') + GROUPS.map(([g, all]) => `<p class="group">${g}</p>` + all.map((n) => row(n)).join('')).join('');
+const play = () => { const n = $('[name=s]:checked').value; clearTimeout(timer); $$('.is-on').forEach((x) => x.classList.remove('is-on')); hush(); const ms = ring(n, $('#vol').value / 100); if ($('#also').checked) navigator.vibrate?.([80, 60, 80]); if (!ms) return; $(`[data-n="${n}"]`).classList.add('is-on'); timer = setTimeout(() => $$('.is-on').forEach((x) => x.classList.remove('is-on')), ms); };
+/* A click plays at once, also on the chosen one. With the arrow keys it waits a moment, so passing by stays quiet. */
+$('#list').addEventListener('click', (e) => { if (e.target.name === 's') { clearTimeout(wait); wait = setTimeout(play, e.detail || e.pointerType ? 0 : 250); } });
+$('#vol').addEventListener('change', play); $('#also').addEventListener('change', (e) => { if (e.target.checked) buzz([80, 60, 80]); });
+onState((st) => { $(`[value="${st === 'no-sound' ? 'None' : 'Chime'}"]`).checked = true; $('#silent').hidden = st !== 'phone-on-silent'; $$('.is-on').forEach((x) => x.classList.remove('is-on')); if (st === 'playing') $('[data-n="Chime"]').classList.add('is-on'); });
+</script>
+</body>
+</html>

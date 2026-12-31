@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical risk score calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); height: auto; min-height: 100%; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: 32px 32px 40px; display: grid; gap: 24px; align-items: start; }
+.wrap > *, .stack > * { min-width: 0; } .stack { display: grid; gap: 20px; }
+.cols { display: grid; grid-template-columns: var(--cols, minmax(0, 1fr) 360px); gap: 24px 56px; align-items: start; } .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; } .quiet { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+.big { margin: 0; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big small { font-size: 20px; line-height: 28px; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
+.ui-segment { display: flex; } .ui-segment button { flex: 1; min-width: 0; justify-content: center; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.fine { max-width: var(--w, 1040px); margin: 0 auto; padding: 8px 32px 32px; color: var(--text-muted); font-size: 13px; line-height: 20px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .h1 { font-size: 22px; line-height: 29px; } .fine { padding: 8px 16px 32px; } .big { font-size: 44px; line-height: 48px; } }
+/* ---- this option ---- */
+.q { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 6px 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 60px; } .q b { display: block; font-weight: 500; } .q .quiet { display: block; } .q.is-3 { grid-template-columns: minmax(0, 1fr) 320px; }
+.q .ui-segment small { margin-left: 5px; color: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
+.res { position: sticky; top: 32px; display: grid; gap: 16px; } .res .p { font-size: 16px; line-height: 24px; } .res h2 { font-size: 20px; line-height: 28px; }
+.bars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; height: 96px; margin: 0; padding: 0; list-style: none; } .bars li { display: grid; align-content: end; gap: 4px; height: 100%; text-align: center; font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .bars i { display: block; background: var(--surface-2); border-radius: 2px 2px 0 0; min-height: 2px; } .bars .on { color: var(--text); font-weight: 600; } .bars .on i { background: var(--accent); }
+@media (max-width: 860px) { .q { grid-template-columns: minmax(0, 1fr) 176px; gap: 6px 12px; } .res { position: sticky; top: auto; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); margin: 0 -16px; padding: 12px 16px; gap: 8px; } .q.is-3 { grid-template-columns: 1fr; } .res .bars, .res .src { display: none; } .res .big { font-size: 32px; line-height: 36px; } .res h2 { font-size: 16px; line-height: 22px; } .res .p { font-size: 13px; line-height: 19px; } .res .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1">Stroke risk in atrial fibrillation</h1><p class="quiet">CHA₂DS₂-VASc score. Rosa Delgado-Whitcombe, 76 years</p></header>
+  <div class="cols"><form id="f" novalidate></form><section class="res" aria-label="Result"><div id="out" role="status" class="stack" style="gap:8px"></div><ol class="bars" id="bars" aria-label="Strokes in a year for each score"></ol><p class="quiet src">Of 100 people with this score, how many have a stroke in a year without a blood thinner.</p><div class="row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy">Copy for the notes</button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="clear">Clear</button></div></section></div></main>
+<footer class="fine">Example data, not medical advice. Points: CHA₂DS₂-VASc, as shown on MDCalc and Wikipedia. Yearly risk: Friberg 2012.</footer>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+/* "16,4 kg" is 16.4. null when it cannot be read */
+const read = (t) => { const s = String(t).trim().replace(',', '.').replace(/[^\d.]+$/, ''); return /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? +s : null; };
+const ROSA = { name: 'Rosa Delgado-Whitcombe', age: 76, sex: 'female', weight: 62, line: '76 years, atrial fibrillation' };
+const say = (t) => ui.say(t);
+const DAN = { name: 'Daniel Whitlock', line: '58 years, arrived 2:38 pm' }, ARRIVED = 14 * 60 + 38;
+const clock = (m) => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+/* ---- this option ---- */
+const Q = [['age', 'Age', '', [['Under 65', 0], ['65–74', 1], ['75+', 2]]], ['sex', 'Sex', '', [['Male', 0], ['Female', 1]]], ['chf', 'Heart failure', 'Or a weak left ventricle'], ['htn', 'High blood pressure', 'Above 140/90, or treated for it'], ['dm', 'Diabetes', ''], ['str', 'Stroke before', 'Or a mini-stroke or a blood clot', [['No', 0], ['Yes', 2]]], ['vas', 'Vascular disease', 'Heart attack, narrowed leg arteries, plaque in the aorta']];
+const RISK = [.2, .6, 2.2, 3.2, 4.8, 7.2, 9.7, 11.2, 10.8, 12.2], A = { age: 2, sex: 1, chf: 0, htn: 1, dm: 0, str: 0, vas: 0 };
+$('f').innerHTML = Q.map(([k, n, h, o]) => `<div class="q${o?.length === 3 ? ' is-3' : ''}"><div id="q-${k}"><b>${n}</b>${h ? `<span class="quiet">${h}</span>` : ''}</div><span class="ui-segment" role="group" aria-labelledby="q-${k}" data-k="${k}">${(o || [['No', 0], ['Yes', 1]]).map(([t, p]) => `<button type="button" data-value="${p}" aria-pressed="false">${t}${p ? `<small aria-label="${p} points">+${p}</small>` : ''}</button>`).join('')}</span></div>`).join('');
+$('bars').innerHTML = RISK.map((r, i) => `<li><i style="height:${r / 12.2 * 72}px"></i>${i}</li>`).join('');
+function advice(t) { const others = t - A.sex; return others === 0 ? ['Low risk', 'No blood thinner is advised.'] : others === 1 && !A.sex ? ['Medium risk', 'Consider a blood thinner. Talk it over with the patient.'] : ['High risk', 'A blood thinner by mouth is recommended. Check the bleeding risk first.']; }
+function draw() {
+  const open = Q.filter(([k]) => A[k] === undefined), t = Q.reduce((n, [k]) => n + (A[k] || 0), 0); document.querySelectorAll('[data-k]').forEach((s) => { for (const b of s.children) b.setAttribute('aria-pressed', String(A[s.dataset.k]) === b.dataset.value); });
+  $('bars').querySelectorAll('li').forEach((l, i) => { l.classList.toggle('on', !open.length && i === t); l.setAttribute('aria-label', `Score ${i}: ${RISK[i]} in 100`); });
+  if (open.length) $('out').innerHTML = `<p class="big">${open.length === 7 ? '?' : `${t}+`} <small>of 9 points</small></p><h2 class="h2">${open.length} ${open.length === 1 ? 'question' : 'questions'} left</h2><p class="p">${open.length === 7 ? 'The result appears when all are answered.' : `Still open: ${open.map((q) => q[1].toLowerCase()).join(', ')}.`}</p>`;
+  else { const [a, b] = advice(t); $('out').innerHTML = `<p class="big">${t} <small>of 9 points</small></p><h2 class="h2">${a}: ${RISK[t]} in 100 have a stroke each year</h2><p class="p">${b}</p>`; }
+  $('copy').setAttribute('aria-disabled', !!open.length); $('copy').classList.toggle('ui-btn--primary', !open.length); $('copy').textContent = 'Copy for the notes';
+}
+$('f').addEventListener('ui:change', (e) => { A[e.target.closest('[data-k]').dataset.k] = +e.detail.value; draw(); });
+$('copy').onclick = () => { const o = Q.find(([k]) => A[k] === undefined); if (o) { const b = document.querySelector(`[data-k=${o[0]}] button`); b.scrollIntoView({ block: 'center' }); b.focus(); return; } const t = Q.reduce((n, [k]) => n + A[k], 0), text = `CHA2DS2-VASc ${t} (${Q.filter(([k]) => A[k]).map(([k, n]) => `${n.toLowerCase()} ${A[k]}`).join(', ') || 'no risk factor'}). ${advice(t).join('. ')} ${ui.date.text(ui.date.today())}`; navigator.clipboard?.writeText(text).catch(() => {}); $('copy').textContent = 'Copied'; say('Copied: ' + text); };
+$('clear').onclick = () => { const was = { ...A }; for (const k in A) delete A[k]; draw(); document.querySelector('[data-k] button').focus(); ui.toast('Answers cleared', { action: 'Undo', onAction: () => { Object.assign(A, was); draw(); } }); };
+if (ui.state === 'empty') for (const k in A) delete A[k]; if (ui.state === 'one-left') delete A.vas; if (ui.state === 'low') Object.assign(A, { age: 0, htn: 0 }); if (ui.state === 'medium') Object.assign(A, { age: 1, sex: 0, htn: 0 });
+draw();
+</script>
+</body>
+</html>

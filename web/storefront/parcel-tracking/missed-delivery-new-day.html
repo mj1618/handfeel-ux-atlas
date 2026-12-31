@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed delivery: pick a new day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; } legend { padding: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); } b { font-weight: var(--fw-strong); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > *, main > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .acts .ui-btn { flex: none; }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 24px; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+/* this option */
+main { max-width: 600px; } .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .days .ui-choice { min-width: 0; } .lead { font-size: var(--fs-16); line-height: 26px; } legend { font-weight: var(--fw-strong); padding-bottom: 8px; } .q2 { display: grid; gap: 28px; } .other { border-top: 1px solid var(--line); padding-top: 20px; display: flex; gap: 12px 20px; justify-content: space-between; align-items: center; flex-wrap: wrap; } .other .t { flex: 1 1 260px; }
+@media (max-width: 640px) { .days { grid-template-columns: repeat(2, minmax(0, 1fr)); } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main id="view"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const show = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* this option */
+const DAYS = [['2026-12-29', 'Tomorrow'], ['2026-12-30', 'Wednesday'], ['2026-12-31', 'Thursday'], ['2027-01-02', 'Saturday']];
+const PART = { am: 'morning', pm: 'afternoon' }, HRS = { am: '8 am to 1 pm', pm: '1 to 6 pm' }, IF = { shop: 'Take it to Corner News', back: 'Leave it at the back door', next: 'Give it to a neighbour' };
+let V;
+const label = () => `${V.day === '2026-12-29' ? 'tomorrow' : D.DAYS[D.fromIso(V.day).getDay()]} ${PART[V.part]}`;
+const collect = `<div class="other"><div class="t"><h2>Rather collect it?</h2><p>At Corner News, 118 Albert Street, from 5 pm today until Tuesday 5 January.</p></div><button class="ui-btn" id="collect">Collect it</button></div>`;
+function draw(focus) {
+  const v = $('#view'), s = V.at;
+  if (s === 'form') v.innerHTML = `<div class="g"><h1 tabindex="-1">We missed you at 11:42 am</h1><p class="lead">Your desk lamp from Harrow Street is back on the van. When shall we bring it again?</p></div>
+    <form class="q2" id="f"><fieldset><legend>Day</legend><div class="days" role="radiogroup" aria-label="Day">${DAYS.map(([d, t]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="day" value="${d}" ${V.day === d ? 'checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="q">${D.fromIso(d).getDate()} ${D.MONTHS[D.fromIso(d).getMonth()].slice(0, 3)}</span></span></label>`).join('')}</div><p class="q" style="padding-top:8px">No deliveries on Friday 1 January or on Sundays.</p></fieldset>
+    <fieldset><legend>Time</legend><span class="ui-segment" role="group" aria-label="Time">${Object.keys(PART).map((p) => `<button type="button" data-value="${p}" aria-pressed="${V.part === p}">${HRS[p]}</button>`).join('')}</span></fieldset>
+    ${V.sign ? `<p>Somebody has to sign for it, so we cannot leave it anywhere.</p>` : `<div class="ui-field"><label class="ui-label" for="else">If nobody opens again</label><span class="ui-select"><select id="else">${Object.entries(IF).map(([k, t]) => `<option value="${k}" ${V.else === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div><div class="ui-field" id="nb" ${V.else === 'next' ? '' : 'hidden'}><label class="ui-label" for="nb-i">Which neighbour?</label><input class="ui-input" id="nb-i" value="${h(V.nb)}" placeholder="Name or house number"><p class="ui-error" id="nb-e" hidden>Write a name or a house number</p></div>`}
+    <div class="g go"><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Bring it ${label()}</button></div><p class="q">Free. Choose by 6 pm today, or it goes to Corner News.</p></div></form>${collect}`;
+  if (s === 'booked') v.innerHTML = `<div class="g"><h1 tabindex="-1">We bring it ${label()}</h1><p class="lead">${longDay(V.day)}, ${HRS[V.part]}. We text you when the van is 30 minutes away.</p></div>${V.sign ? '<p>Somebody has to sign for it.</p>' : `<p><b>If nobody opens:</b> ${V.else === 'next' ? 'we give it to ' + h(V.nb) : V.else === 'back' ? 'we leave it at the back door and send a photo' : 'we take it to Corner News'}.</p>`}<div class="acts"><button class="ui-btn" id="change">Change</button></div>`;
+  if (s === 'collect') v.innerHTML = `<div class="g"><h1 tabindex="-1">Collect it at Corner News</h1><p class="lead">118 Albert Street, from 5 pm today until Tuesday 5 January. We text you the code when it is there.</p></div><div class="acts"><button class="ui-btn" id="change">Bring it home instead</button></div>`;
+  if (s === 'second') v.innerHTML = `<div class="g"><h1 tabindex="-1">Your desk lamp waits at Corner News</h1><p class="lead">Nobody was home the second time either, so we do not drive again. Collect it by <b>Tuesday 5 January, 6 pm</b>. Then it goes back to Harrow Street.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-demo>Show pick-up code</button><button class="ui-btn ui-btn--lg" data-demo>Directions</button></div>`;
+  if (s === 'returned') v.innerHTML = `<div class="g"><h1 tabindex="-1">Your desk lamp went back to Harrow Street</h1><p class="lead">It waited until Monday 21 December. The shop pays you back or sends it again, whichever you ask for.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-demo>Write to Harrow Street</button></div><p class="q">Order 4182, $84.00</p>`;
+  if (focus) { show($('h1', v)); ui.settle(v); }
+}
+const keepNb = () => { if ($('#nb-i')) V.nb = $('#nb-i').value.trim(); };
+document.addEventListener('change', (e) => { if (e.target.name === 'day') { V.day = e.target.value; $('#go').textContent = `Bring it ${label()}`; } if (e.target.id === 'else') { V.else = e.target.value; $('#nb').hidden = V.else !== 'next'; if (V.else === 'next') $('#nb-i').focus(); } });
+document.addEventListener('ui:change', (e) => { if (e.detail?.value in PART) { V.part = e.detail.value; $('#go').textContent = `Bring it ${label()}`; } });
+document.addEventListener('submit', (e) => { e.preventDefault(); keepNb(); const miss = V.else === 'next' && !V.sign && !V.nb; if ($('#nb-e')) { $('#nb-e').hidden = !miss; $('#nb-i').setAttribute('aria-invalid', miss); } if (miss) return $('#nb-i').focus(); $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { V.at = 'booked'; draw(true); }, 600); });
+document.addEventListener('click', (e) => { if (e.target.closest('#change')) { V.at = 'form'; draw(true); } if (e.target.closest('#collect')) { keepNb(); V.at = 'collect'; draw(true); } });
+document.addEventListener('ui:state', () => { const s = ui.state; V = { at: { booked: 'booked', 'second-miss': 'second', returned: 'returned', collect: 'collect' }[s] || 'form', day: DAYS[0][0], part: 'pm', else: 'shop', nb: '', sign: s === 'signature-needed' }; draw(); });
+</script>
+</body>
+</html>

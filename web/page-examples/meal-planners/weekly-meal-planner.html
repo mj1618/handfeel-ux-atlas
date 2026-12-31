@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly meal planner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --f-red: #d4452f; --f-herb: #4c8a3a; --f-lime: #a9c65a; --f-cream: #f6ecd2; --f-pasta: #edc76a; --f-brown: #8a4f2a; --f-chilli: #a63d22; --f-bean: #6d2f22; --f-corn: #f3c33c; --f-salmon: #f0906a; --f-rice: #f4eedd; --f-curry: #dd9a2e; --f-pump: #e57f1f; --f-lemon: #f5d84a; --f-white: #fffdf7; --f-olive: #55532f; --f-berry: #7a2350; --f-blue: #3f4a86; --f-peach: #f2a45f; --f-crust: #c98c46; --f-egg: #f7b52c;
+  --f-plate: #fbf9f4; --f-slate: #47525c; --f-bowl: #5b86a6; --f-terra: #c4704f; --f-t1: #e7ddcc; --f-t2: #d3e0dc; --f-t3: #efd6c8; --f-t4: #dbe1ec; }
+.pic { display: block; width: 100%; height: 100%; object-fit: cover; }
+.th { flex: 0 0 auto; display: block; width: 56px; height: 44px; border-radius: var(--r-md); overflow: hidden; }
+.wrap { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.shelf { display: grid; gap: var(--sp-2); }
+.shelf ul { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow: auto; }
+.rec { width: 100%; display: flex; align-items: center; gap: var(--sp-3); padding: 6px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: grab; touch-action: pan-y; }
+.rec:hover { background: var(--wash-1); }
+.rec small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-2); }
+.day { display: grid; grid-template-rows: auto; gap: var(--sp-2); align-content: start; min-width: 0; }
+.day h2 { margin: 0; font-size: var(--fs-14); font-weight: 600; }
+.day h2 span { display: block; font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); }
+.day.is-today h2 { color: var(--accent); }
+.slot { position: relative; min-width: 0; }
+.slot > p { margin: 0 0 4px; font-size: var(--fs-12); color: var(--text-muted); }
+.meal { width: 100%; height: 150px; display: grid; grid-template-rows: 84px 1fr; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-14); text-align: left; overflow: hidden; cursor: grab; touch-action: pan-y; }
+.meal > span:last-child { padding: var(--sp-2); line-height: 1.3; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.meal small { display: block; color: var(--text-muted); font-size: var(--fs-13); margin-top: 2px; }
+.meal > .p { overflow: hidden; }
+.free { width: 100%; height: 150px; display: grid; place-items: center; border: 1px dashed var(--line-press); border-radius: var(--r-lg); background: none; color: var(--text-muted); cursor: pointer; }
+.free:hover { background: var(--wash-1); color: var(--text); }
+.slot.is-over > :last-child { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--wash-accent); }
+.ghost { position: fixed; z-index: 99; width: 130px; pointer-events: none; box-shadow: var(--shadow); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-float); font-size: var(--fs-13); rotate: 2deg; }
+.ghost b { display: block; padding: 6px 8px; font-weight: 600; } .ghost .pic { height: 70px; }
+.shop:has(:checked) .ui-two > span, .shop:has(:checked) > .ui-num { text-decoration: line-through; color: var(--text-muted); }
+@media (max-width: 1000px) { .wrap { grid-template-columns: minmax(0, 1fr); } .shelf { display: none; } }
+@media (max-width: 760px) {
+  .week { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .day h2 { font-size: var(--fs-16); } .day h2 span { display: inline; margin-left: 6px; }
+  .slot { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; } .slot > p { margin: 0; font-size: var(--fs-13); }
+  .meal { height: auto; min-height: 60px; grid-template: auto / 80px 1fr; align-items: center; } .meal > .p { height: 60px; } .meal > span:last-child { padding: var(--sp-2) var(--sp-3); }
+  .free { height: 48px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>This week’s meals</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="shopb" data-ui-dialog="shop"></button></div></header>
+  <div class="wrap">
+    <aside class="shelf" aria-label="Recipes"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a recipe" aria-label="Find a recipe"></div><ul id="shelf"></ul></aside>
+    <section class="week" id="week" aria-label="28 December to 3 January"></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm" style="height:min(520px,70vh)"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="pq" type="search" placeholder="Find a recipe" aria-label="Find a recipe" autofocus></div><ul class="ui-list ui-list--flush" id="plist"></ul></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="shop" aria-labelledby="shop-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="shop-t">Shopping list</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 8px">For 4 people. Tick what you already have.</p><div id="slist"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="send">Send to my phone</button></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="mm" popover></div>
+<script>
+/* Shared by all options: the dishes, their pictures (drawn here) and what they need. Amounts are for 4 people. */
+const $ = id => document.getElementById(id);
+const V = 'Fruit and vegetables', M = 'Meat and fish', F = 'Fridge', C = 'Cupboard';
+const DISH = [
+  { id: 'pasta', n: 'Tomato and basil pasta', min: 20, course: 'Dinner', season: ['Summer'], veg: 1, need: [['Tomatoes', 600, 'g', V], ['Basil', 1, 'bunch', V], ['Garlic', 3, 'cloves', V], ['Pasta', 400, 'g', C], ['Parmesan', 60, 'g', F]] },
+  { id: 'chicken', n: 'Lemon chicken tray bake', min: 50, course: 'Dinner', season: ['Winter', 'Spring'], need: [['Chicken thighs', 8, '', M], ['Potatoes', 800, 'g', V], ['Lemons', 2, '', V], ['Garlic', 4, 'cloves', V], ['Feta', 100, 'g', F]] },
+  { id: 'curry', n: 'Chickpea curry', min: 30, course: 'Dinner', season: ['Autumn', 'Winter'], veg: 1, need: [['Chickpeas', 2, 'tins', C], ['Coconut milk', 1, 'tin', C], ['Onions', 2, '', V], ['Spinach', 200, 'g', V], ['Rice', 300, 'g', C]] },
+  { id: 'tacos', n: 'Fish tacos', min: 25, course: 'Dinner', season: ['Summer'], need: [['White fish', 500, 'g', M], ['Tortillas', 12, '', C], ['Corn', 2, 'cobs', V], ['Avocados', 2, '', V], ['Limes', 2, '', V]] },
+  { id: 'chilli', n: 'Beef chilli', min: 60, course: 'Dinner', season: ['Autumn', 'Winter'], need: [['Beef mince', 500, 'g', M], ['Kidney beans', 2, 'tins', C], ['Tinned tomatoes', 2, 'tins', C], ['Onions', 2, '', V], ['Rice', 300, 'g', C]] },
+  { id: 'friedrice', n: 'Egg fried rice', min: 20, course: 'Dinner', season: ['Spring', 'Winter'], veg: 1, need: [['Eggs', 4, '', F], ['Rice', 300, 'g', C], ['Peas', 200, 'g', F], ['Spring onions', 1, 'bunch', V], ['Soy sauce', 1, 'bottle', C]] },
+  { id: 'salmon', n: 'Salmon with green beans', min: 25, course: 'Dinner', season: ['Spring', 'Summer'], need: [['Salmon fillets', 4, '', M], ['Green beans', 400, 'g', V], ['Potatoes', 600, 'g', V], ['Lemons', 1, '', V]] },
+  { id: 'risotto', n: 'Mushroom risotto', min: 40, course: 'Dinner', season: ['Autumn'], veg: 1, need: [['Mushrooms', 400, 'g', V], ['Risotto rice', 300, 'g', C], ['Onions', 1, '', V], ['Parmesan', 80, 'g', F]] },
+  { id: 'noodles', n: 'Ginger beef noodles', min: 20, course: 'Dinner', season: ['Spring', 'Autumn'], need: [['Beef strips', 400, 'g', M], ['Egg noodles', 300, 'g', C], ['Ginger', 1, 'piece', V], ['Carrots', 2, '', V], ['Soy sauce', 1, 'bottle', C]] },
+  { id: 'peach', n: 'Peach and mozzarella salad', min: 15, course: 'Lunch', season: ['Summer'], veg: 1, need: [['Peaches', 4, '', V], ['Mozzarella', 250, 'g', F], ['Rocket', 100, 'g', V], ['Basil', 1, 'bunch', V]] },
+  { id: 'greek', n: 'Greek salad', min: 15, course: 'Lunch', season: ['Summer'], veg: 1, need: [['Tomatoes', 400, 'g', V], ['Cucumbers', 1, '', V], ['Feta', 200, 'g', F], ['Olives', 1, 'jar', C]] },
+  { id: 'frittata', n: 'Spinach and feta frittata', min: 25, course: 'Lunch', season: ['Spring'], veg: 1, need: [['Eggs', 8, '', F], ['Spinach', 200, 'g', V], ['Feta', 100, 'g', F], ['Onions', 1, '', V]] },
+  { id: 'soup', n: 'Pumpkin soup', min: 45, course: 'Lunch', season: ['Autumn', 'Winter'], veg: 1, need: [['Pumpkin', 1000, 'g', V], ['Onions', 1, '', V], ['Coconut milk', 1, 'tin', C], ['Bread', 1, 'loaf', C]] },
+  { id: 'fritters', n: 'Corn fritters', min: 25, course: 'Breakfast', season: ['Summer'], veg: 1, need: [['Corn', 3, 'cobs', V], ['Eggs', 2, '', F], ['Flour', 150, 'g', C], ['Spring onions', 1, 'bunch', V]] },
+  { id: 'oats', n: 'Overnight oats with berries', min: 10, course: 'Breakfast', season: ['Summer', 'Spring'], veg: 1, need: [['Oats', 200, 'g', C], ['Yoghurt', 500, 'g', F], ['Berries', 250, 'g', V]] },
+  { id: 'crumble', n: 'Berry crumble', min: 45, course: 'Sweet', season: ['Summer', 'Autumn'], veg: 1, need: [['Berries', 500, 'g', V], ['Flour', 150, 'g', C], ['Butter', 100, 'g', F], ['Oats', 80, 'g', C]] },
+  { id: 'cake', n: 'Lemon yoghurt cake', min: 55, course: 'Sweet', season: ['Winter', 'Spring'], veg: 1, need: [['Lemons', 2, '', V], ['Yoghurt', 250, 'g', F], ['Eggs', 3, '', F], ['Flour', 250, 'g', C]] }
+];
+const dish = id => DISH.find(d => d.id === id);
+/* a picture: table, plate, what lies on it. Each part: [shape, colour, how many, size] */
+const ART = {
+  pasta: ['t1', 'plate', 'pasta', ['strand', 'cream', 16, 15], ['strand', 'pasta', 14, 14], ['dot', 'red', 11, 5], ['leaf', 'herb', 7, 6]],
+  chicken: ['t2', 'slate', 'lemon', ['cube', 'pasta', 14, 7], ['blob', 'crust', 6, 13], ['ring', 'lemon', 5, 7], ['leaf', 'herb', 8, 4]],
+  curry: ['t3', 'bowl', 'curry', ['dot', 'corn', 26, 4], ['leaf', 'herb', 10, 6], ['blob', 'cream', 3, 7]],
+  tacos: ['t4', 'plate', 'cream', ['blob', 'corn', 4, 17], ['blob', 'white', 7, 8], ['leaf', 'lime', 10, 6], ['dot', 'red', 9, 3], ['dot', 'egg', 14, 2]],
+  chilli: ['t2', 'terra', 'chilli', ['dot', 'bean', 24, 4], ['dot', 'red', 10, 4], ['blob', 'white', 2, 8], ['leaf', 'herb', 6, 4]],
+  friedrice: ['t3', 'slate', 'rice', ['grain', 'cream', 60, 3], ['blob', 'egg', 7, 6], ['dot', 'herb', 16, 3], ['ring', 'lime', 7, 3]],
+  salmon: ['t1', 'plate', 'white', ['strand', 'herb', 13, 15], ['fillet', 'salmon', 2, 17], ['ring', 'lemon', 3, 7]],
+  risotto: ['t4', 'slate', 'cream', ['grain', 'rice', 60, 3], ['blob', 'brown', 11, 6], ['leaf', 'herb', 6, 4]],
+  noodles: ['t2', 'bowl', 'crust', ['strand', 'pasta', 22, 15], ['cube', 'brown', 8, 8], ['cube', 'pump', 9, 5], ['leaf', 'lime', 7, 4]],
+  peach: ['t4', 'plate', 'white', ['leaf', 'herb', 18, 8], ['wedge', 'peach', 9, 10], ['blob', 'white', 7, 8], ['leaf', 'lime', 6, 4]],
+  greek: ['t2', 'plate', 'white', ['wedge', 'red', 9, 9], ['ring', 'lime', 9, 7], ['cube', 'white', 8, 7], ['dot', 'olive', 9, 4]],
+  frittata: ['t1', 'slate', 'egg', ['blob', 'corn', 8, 9], ['leaf', 'herb', 14, 7], ['cube', 'white', 9, 5]],
+  soup: ['t2', 'bowl', 'pump', ['blob', 'peach', 3, 15], ['strand', 'cream', 4, 16], ['dot', 'olive', 10, 2], ['leaf', 'herb', 4, 4]],
+  fritters: ['t4', 'plate', 'white', ['blob', 'crust', 5, 15], ['dot', 'corn', 22, 3], ['leaf', 'herb', 7, 5], ['blob', 'white', 2, 7]],
+  oats: ['t3', 'bowl', 'cream', ['grain', 'crust', 26, 3], ['dot', 'blue', 12, 4], ['dot', 'red', 8, 5], ['leaf', 'herb', 3, 4]],
+  crumble: ['t1', 'terra', 'berry', ['blob', 'crust', 16, 8], ['dot', 'berry', 9, 4], ['dot', 'pasta', 22, 2]],
+  cake: ['t3', 'plate', 'pasta', ['blob', 'white', 4, 17], ['ring', 'lemon', 5, 8], ['leaf', 'herb', 4, 5]]
+};
+function pic(id, cls = 'pic', label = '') {
+  const [bg, plate, base, ...parts] = ART[id], v = c => `var(--f-${c})`; let s = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+  const rnd = () => (s = s * 1664525 + 1013904223 >>> 0) / 4294967296, r1 = x => Math.round(x * 10) / 10; let g = '';
+  for (const [shape, col, n, z] of parts) for (let i = 0; i < n; i++) {
+    const a = (i * 2.39996) + rnd() * .7, d = 37 * Math.sqrt((i + .5) / n) * (z > 12 ? .72 : .95), x = r1(80 + Math.cos(a) * d), y = r1(60 + Math.sin(a) * d), q = r1(z * (.85 + rnd() * .3)), t = Math.round(rnd() * 360), f = `fill="${v(col)}"`, sh = 'stroke="var(--f-olive)" stroke-opacity=".22" stroke-width=".7"';
+    g += `<g transform="translate(${x} ${y}) rotate(${t})">` + (shape === 'dot' ? `<circle r="${q}" ${f} ${sh}/><circle cx="${r1(-q * .3)}" cy="${r1(-q * .3)}" r="${r1(q * .25)}" fill="var(--f-white)" opacity=".5"/>`
+      : shape === 'leaf' ? `<path d="M${-q} 0Q0 ${r1(-q * .8)} ${q} 0Q0 ${r1(q * .8)} ${-q} 0Z" ${f} ${sh}/><path d="M${-q} 0H${r1(q * .7)}" stroke="var(--f-white)" stroke-opacity=".45" stroke-width=".6"/>`
+      : shape === 'ring' ? `<circle r="${q}" ${f} ${sh}/><circle r="${r1(q * .74)}" fill="var(--f-white)" opacity=".55"/><path d="M0 ${r1(-q * .7)}V${r1(q * .7)}M${r1(-q * .7)} 0H${r1(q * .7)}" stroke="${v(col)}" stroke-width=".9"/>`
+      : shape === 'wedge' ? `<path d="M${-q} 0A${q} ${q} 0 0 1 ${q} 0Q0 ${r1(q * .5)} ${-q} 0Z" ${f} ${sh}/><path d="M${r1(-q * .8)} ${r1(-q * .2)}A${r1(q * .85)} ${r1(q * .85)} 0 0 1 ${r1(q * .8)} ${r1(-q * .2)}" fill="none" stroke="${v('red')}" stroke-opacity=".5"/>`
+      : shape === 'cube' ? `<rect x="${r1(-q * .6)}" y="${r1(-q * .5)}" width="${r1(q * 1.2)}" height="${q}" rx="1.6" ${f} ${sh}/>`
+      : shape === 'fillet' ? `<rect x="${r1(-q * 1.2)}" y="${r1(-q * .5)}" width="${r1(q * 2.4)}" height="${q}" rx="6" ${f} ${sh}/><path d="M${r1(-q * .7)} ${r1(-q * .4)}l4 ${r1(q * .8)}M${r1(-q * .2)} ${r1(-q * .4)}l4 ${r1(q * .8)}M${r1(q * .3)} ${r1(-q * .4)}l4 ${r1(q * .8)}" stroke="var(--f-cream)" stroke-width="1.2" opacity=".8"/>`
+      : shape === 'strand' ? `<path d="M${-q} 0Q${r1(-q * .3)} ${r1(-q * .9)} 0 0T${q} 0" fill="none" stroke="${v(col)}" stroke-width="3" stroke-linecap="round"/><path d="M${-q} 1.4Q${r1(-q * .3)} ${r1(-q * .9 + 1.4)} 0 1.4T${q} 1.4" fill="none" stroke="var(--f-olive)" stroke-opacity=".25" stroke-width=".7"/>`
+      : shape === 'grain' ? `<ellipse rx="${q}" ry="${r1(q * .42)}" ${f} ${sh}/>` : `<path d="M${-q} 0C${-q} ${r1(-q * .9)} ${r1(q * .5)} ${r1(-q * 1.1)} ${q} ${r1(-q * .1)}S${r1(-q * .8)} ${q} ${-q} 0Z" ${f} ${sh}/>`) + '</g>';
+  }
+  const k = 'c' + id + (pic.k = (pic.k || 0) + 1);
+  return `<svg class="${cls}" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><clipPath id="${k}"><circle cx="80" cy="60" r="41"/></clipPath><rect width="160" height="120" fill="${v(bg)}"/><circle cx="82" cy="63" r="52" fill="var(--f-olive)" opacity=".16"/><circle cx="80" cy="60" r="51" fill="${v(plate)}"/><circle cx="80" cy="60" r="43" fill="var(--f-olive)" opacity=".1"/><circle cx="80" cy="60" r="41" fill="${v(base)}"/><g clip-path="url(#${k})">${g}</g></svg>`;
+}
+const thumb = id => `<span class="th">${pic(id)}</span>`;
+const DAYN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const dayOf = i => { const d = new Date(2026, 11, 28 + i); return `${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`; };
+const amount = (q, u) => { if (u === 'g') { q = Math.ceil(q / 10) * 10; return q >= 1000 ? `${Math.round(q / 100) / 10} kg` : `${q} g`; } q = Math.ceil(q); return `${q}${u ? ' ' + (q === 1 ? u.replace(/s$/, '') : /s$/.test(u) ? u : u === 'bunch' ? 'bunches' : u === 'loaf' ? 'loaves' : u + 's') : ''}`; };
+/* one list from many dishes: [{ id, people, day }] */
+function shopping(meals) {
+  const all = {}; for (const m of meals) for (const [n, q, u, aisle] of dish(m.id).need) { const x = all[n] ||= { n, u, aisle, q: 0, f: [] }; x.q += q * (m.people || 4) / 4; if (!x.f.includes(dish(m.id).n)) x.f.push(dish(m.id).n); }
+  return [V, M, F, C].map(a => [a, Object.values(all).filter(x => x.aisle === a).sort((x, y) => x.n.localeCompare(y.n))]).filter(g => g[1].length);
+}
+const have = new Set();
+const shopHtml = meals => shopping(meals).map(([a, l]) => `<h3 class="ui-list__group"><b>${a}</b></h3><ul class="ui-list ui-list--flush">${l.map(x => `<li><label class="ui-list__row ui-list__row--link shop"><input class="ui-check" type="checkbox" data-have="${x.n}" ${have.has(x.n) ? 'checked' : ''}><span class="ui-two ui-two--wrap ui-list__main"><span>${x.n}</span><small>${x.f.join(', ')}</small></span><span class="ui-num">${amount(x.q, x.u)}</span></label></li>`).join('')}</ul>`).join('');
+let plan = { '0l': 'greek', '0d': 'pasta', '1d': 'chicken', '2l': 'frittata', '2d': 'curry', '3d': 'tacos', '5l': 'fritters', '5d': 'salmon' };
+if (ui.state === 'empty') plan = {};
+if (ui.state === 'full-week') plan = Object.fromEntries([...Array(7)].flatMap((_, d) => [[d + 'l', ['greek', 'peach', 'frittata', 'soup', 'fritters', 'greek', 'peach'][d]], [d + 'd', ['pasta', 'chicken', 'curry', 'tacos', 'noodles', 'salmon', 'chilli'][d]]]));
+const SL = { l: 'Lunch', d: 'Dinner' }, order = [...Array(7)].flatMap((_, d) => [d + 'l', d + 'd']);
+const say = k => `${DAYN[+k[0]]} ${SL[k[1]].toLowerCase()}`;
+let cur = '';
+function draw(focus) {
+  $('week').innerHTML = DAYN.map((n, d) => `<div class="day ${d ? '' : 'is-today'}"><h2>${n}<span>${d ? dayOf(d) : 'Today'}</span></h2>${['l', 'd'].map(s => { const k = d + s, m = plan[k] && dish(plan[k]); return `<div class="slot" data-k="${k}"><p>${SL[s]}</p>${m ? `<button class="meal" data-meal="${k}" aria-haspopup="menu" aria-label="${say(k)}: ${m.n}"><span class="p">${pic(m.id)}</span><span>${m.n}</span></button>` : `<button class="free" data-free="${k}" aria-label="Add ${say(k)}">${ui.icon('plus')}</button>`}</div>`; }).join('')}</div>`).join('');
+  const meals = Object.values(plan).map(id => ({ id })), left = shopping(meals).flatMap(g => g[1]).filter(x => !have.has(x.n)).length;
+  $('shopb').innerHTML = `${ui.icon('list-check')}Shopping list${left ? ` (${left})` : ''}`;
+  $('slist').innerHTML = meals.length ? shopHtml(meals) : '<div class="ui-empty"><h3>Nothing to buy yet</h3><p>Add a dish to a day and what it needs turns up here.</p></div>'; $('send').hidden = !meals.length;
+  if (focus) document.querySelector(`[data-k="${focus}"] button`)?.focus();
+}
+function change(next, text, focus) { const old = plan; plan = next; draw(focus); ui.toast(text, { action: 'Undo', onAction() { plan = old; draw(focus); } }); }
+const put = (k, id) => change({ ...plan, [k]: id }, `${dish(id).n} on ${say(k)}`, k);
+function move(a, b) { if (a === b) return; const n = { ...plan }, x = n[a], y = n[b]; delete n[a]; n[b] = x; if (y) n[a] = y; change(n, y ? `${dish(x).n} and ${dish(y).n} swapped` : `${dish(x).n} moved to ${say(b)}`, b); }
+const found = q => DISH.filter(d => d.course !== 'Sweet' && ui.matches(`${d.n} ${d.course} ${d.need.map(x => x[0]).join(' ')}`, q));
+const shelf = () => { $('shelf').innerHTML = found($('q').value).map(d => `<li><button class="rec" data-rec="${d.id}">${thumb(d.id)}<span>${d.n}<small>${d.min} min</small></span></button></li>`).join('') || '<li class="ui-small ui-muted" style="padding:8px">No recipe with that</li>'; };
+const plist = () => { $('plist').innerHTML = found($('pq').value).map(d => `<li><button class="rec" data-put="${d.id}" style="cursor:pointer">${thumb(d.id)}<span>${d.n}<small>${d.min} min</small></span></button></li>`).join('') || '<li class="ui-small ui-muted" style="padding:8px">No recipe with that</li>'; };
+function openPick(k) { cur = k; $('pick-t').textContent = say(k); $('pq').value = ''; plist(); ui.open('pick'); }
+$('q').addEventListener('input', shelf); $('pq').addEventListener('input', plist);
+$('plist').addEventListener('click', e => { const b = e.target.closest('[data-put]'); if (b) { ui.close('pick'); put(cur, b.dataset.put); } });
+let dragged = false;
+$('week').addEventListener('click', e => { if (dragged) return; const b = e.target.closest('button'); if (!b) return; if (b.dataset.free) return openPick(b.dataset.free);
+  cur = b.dataset.meal; const i = +cur[0]; $('mm').innerHTML = `<div class="ui-menu__label">${dish(plan[cur]).n}, ${dish(plan[cur]).min} min</div><button class="ui-menu__item" data-do="change">${ui.icon('edit')}<span>Choose another dish</span></button><button class="ui-menu__item" data-do="-1" ${i ? '' : 'disabled'}>${ui.icon('arrow-left')}<span>A day earlier</span></button><button class="ui-menu__item" data-do="1" ${i < 6 ? '' : 'disabled'}>${ui.icon('arrow-right')}<span>A day later</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Take off the plan</span></button>`; ui.open('mm', b); });
+$('mm').addEventListener('click', e => { const d = e.target.closest('button')?.dataset.do; if (!d) return; ui.hide($('mm')); if (d === 'change') return openPick(cur); if (d === 'del') { const n = { ...plan }, t = dish(n[cur]).n; delete n[cur]; return change(n, `${t} is off the plan`, cur); } move(cur, (+cur[0] + +d) + cur[1]); });
+$('shelf').addEventListener('click', e => { const b = e.target.closest('[data-rec]'); if (!b || dragged) return; const k = order.find(k => k[1] === (dish(b.dataset.rec).course === 'Dinner' ? 'd' : 'l') && !plan[k]) || order.find(k => !plan[k]); if (k) put(k, b.dataset.rec); else ui.toast('Every meal is planned. Drag the dish onto the one to replace.'); });
+$('week').addEventListener('keydown', e => { const b = e.target.closest('[data-meal]'); if (!b || !e.altKey) return; const k = b.dataset.meal, d = +k[0], to = { ArrowLeft: d > 0 && d - 1 + k[1], ArrowRight: d < 6 && d + 1 + k[1], ArrowUp: d + 'l', ArrowDown: d + 'd' }[e.key]; if (to) { e.preventDefault(); move(k, to); } });
+addEventListener('pointerdown', e => { const b = e.target.closest?.('.wrap [data-rec], [data-meal]'); dragged = false; if (!b || e.button || e.pointerType === 'touch') return; const x0 = e.clientX, y0 = e.clientY, id = b.dataset.rec || plan[b.dataset.meal]; let g = null, over = null; e.target.setPointerCapture && 0;
+  const mv = ev => { if (!g && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return; if (!g) { g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = pic(id) + `<b>${dish(id).n}</b>`; document.body.append(g); getSelection().removeAllRanges(); } g.style.left = ev.clientX - 60 + 'px'; g.style.top = ev.clientY - 30 + 'px'; const s = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.slot') || null; if (s !== over) { over?.classList.remove('is-over'); s?.classList.add('is-over'); over = s; } };
+  const up = ev => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); over?.classList.remove('is-over'); if (!g) return; g.remove(); dragged = true; setTimeout(() => dragged = false, 0); if (over && ev.type === 'pointerup') b.dataset.rec ? put(over.dataset.k, id) : move(b.dataset.meal, over.dataset.k); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+addEventListener('dragstart', e => e.preventDefault());
+$('slist').addEventListener('change', e => { const n = e.target.dataset.have; if (!n) return; e.target.checked ? have.add(n) : have.delete(n); const c = $('slist').querySelectorAll('input:not(:checked)').length; $('shopb').innerHTML = `${ui.icon('list-check')}Shopping list${c ? ` (${c})` : ''}`; });
+$('send').addEventListener('click', () => { ui.close('shop'); ui.toast('The list is on your phone', { kind: 'good' }); });
+shelf(); draw();
+if (ui.state === 'shopping-list') queueMicrotask(() => { ['Rice', 'Garlic'].forEach(x => have.add(x)); draw(); ui.open('shop'); });
+</script>
+</body>
+</html>

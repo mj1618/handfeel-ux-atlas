@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marked delivered but not here: look, then report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; } legend { padding: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); } b { font-weight: var(--fw-strong); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > *, main > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .acts .ui-btn { flex: none; }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 24px; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+/* this option */
+main { max-width: 960px; } .lead { font-size: var(--fs-16); line-height: 26px; } .two { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 48px; align-items: start; } .pic svg { width: 100%; height: auto; display: block; border-radius: var(--r-lg); } .pic figcaption { padding-top: 8px; }
+.look { border-top: 1px solid var(--line); } .look li { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 36px; } .look .ui-choice { flex: 1; } .look li:has(:checked) .ui-choice__text > span:first-child { color: var(--text-muted); }
+.right { display: grid; gap: 24px; } #view { display: grid; gap: 24px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .end .ui-btn { flex: 1 1 100%; } .pic svg { max-height: 220px; } }
+</style>
+</head>
+<body>
+<main><div id="view"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rep" aria-labelledby="r-h"><form id="rf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-h">Report the cookbook missing</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><fieldset class="ui-choices ui-choices--list"><legend>If we do not find it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="want" value="again" checked autofocus><span class="ui-choice__text"><span>Send it again</span><span class="q">Pellrowe Books has it in stock</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="want" value="money"><span class="ui-choice__text"><span>Pay me back</span><span class="q">$46.00 to the card you paid with</span></span></label></fieldset><div class="ui-field"><label class="ui-label" for="more">Anything the driver should know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="more" rows="2"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sendrep">Report it missing</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const show = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* this option */
+let V;
+const PLACES = [['bins', 'Behind the bins and the side gate', ''], ['box', 'Mailbox and parcel box', ''], ['home', 'Somebody at home took it in', 'home'], ['next', 'Neighbours at 12 and 16', 'next']];
+// The driver's photo, drawn: a doorstep with the parcel on the mat
+const photo = `<svg viewBox="0 0 340 255" role="img" aria-label="Photo from the driver: a small parcel on the mat in front of a green door, number 14 beside it"><path fill="oklch(.8 .035 60)" d="M0 0h340v200H0z"/><path stroke="oklch(.72 .035 55)" stroke-width="2" d="M0 25h340M0 50h340M0 75h340M0 100h340M0 125h340M0 150h340M0 175h340M40 0v25M120 0v25M300 0v25M20 25v25M80 25v25M280 25v25M40 50v25M300 50v25M20 75v25M80 75v25M280 75v25M40 100v25M300 100v25M80 125v25M280 125v25M40 150v25M300 150v25"/><path fill="oklch(.95 .01 90)" d="M106 8h134v194H106z"/><path fill="oklch(.42 .07 160)" d="M116 18h114v184H116z"/><path fill="oklch(.37 .065 160)" d="M130 34h38v58h-38zM178 34h38v58h-38zM130 108h38v76h-38zM178 108h38v76h-38z"/><circle cx="222" cy="112" r="4" fill="oklch(.8 .1 85)"/><rect x="254" y="66" width="34" height="26" rx="3" fill="oklch(.25 .01 60)"/><text x="271" y="85" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="oklch(.97 0 0)">14</text><path fill="oklch(.7 .012 80)" d="M0 200h340v55H0z"/><path fill="oklch(.62 .012 80)" d="M0 200h340v5H0z"/><path fill="oklch(.36 .03 50)" d="M112 212h122l14 24H98z"/><path fill="oklch(.72 .07 70)" d="M144 176h60v40h-60z"/><path fill="oklch(.8 .06 72)" d="M144 176l8-9h60l-8 9z"/><path fill="oklch(.63 .07 66)" d="M204 176l8-9v40l-8 9z"/><path fill="oklch(.94 .01 90)" d="M152 186h26v16h-26z"/><path fill="oklch(.5 .08 35)" d="M34 178h40l-6 36H40z"/><path fill="oklch(.52 .1 145)" d="M54 180c-26-10-28-40-16-46 2 16 8 20 14 26-2-22 4-36 14-38-2 18 0 26-4 38 8-8 14-10 20-8-2 14-12 24-28 28z"/></svg>`;
+const log = (l) => `<ol class="ui-timeline">${l.map(([t, w, k]) => `<li class="is-${k}">${k === 'now' ? `<b>${t}</b>` : `<span>${t}</span>`}<time>${w}</time></li>`).join('')}</ol>`;
+function draw(focus) {
+  const v = $('#view'), a = V.at;
+  if (a === 'look') v.innerHTML = `<header class="g"><h1 tabindex="-1">Your cookbook was left at the front door</h1><p class="lead">Today at 9:20 am. Not there? Most turn up close by.</p></header><div class="two">
+    ${V.nophoto ? `<div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">The driver took no photo</p><p>We ask what the house looked like when you report it.</p></div></div>` : `<figure class="pic">${photo}<figcaption class="g"><span class="q">Photo from the driver, 9:20 am</span><span class="acts"><b>Is this your door?</b><button class="ui-btn ui-btn--sm" id="notmine">No, another door</button></span></figcaption></figure>`}
+    <div class="right"><section class="g"><h2>Look here first</h2><ul class="look">${PLACES.map(([k, t, ask]) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${k}" ${V.seen.includes(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${V.asked.includes(k) ? '<span class="q">Asked today at 1:05 pm</span>' : ''}</span></label>${ask && !V.asked.includes(k) ? `<button class="ui-btn ui-btn--sm" data-ask="${k}" aria-label="${k === 'home' ? 'Ask at home' : 'Write a note for the neighbours'}">${k === 'home' ? 'Ask them' : 'Write a note'}</button>` : ''}</li>`).join('')}</ul></section>
+    <div class="g"><div class="acts end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="report">Report it missing</button><button class="ui-btn ui-btn--lg" id="found">I found it</button></div><p class="q">You can report it until Monday 11 January. ${V.remind ? 'We ask you again tomorrow at 6 pm.' : '<button class="ui-link" id="remind" style="border:0;background:none;font:inherit;padding:3px 0;cursor:pointer">Ask me again tomorrow</button>'}</p></div></div></div>`;
+  if (a === 'reported') v.innerHTML = `<header class="g"><h1 tabindex="-1">We are looking for it. You hear from us by Wednesday</h1><p class="lead">${V.wrong ? 'You said the photo shows another door, so the driver goes back there first.' : 'The driver is asked today where exactly it was left.'}</p></header>${log([['Reported missing', 'Today, 1:06 pm', 'done'], [V.wrong ? 'Driver goes back to that door' : 'Asking the driver', 'Today', 'now'], [V.want === 'money' ? 'If it is not found: $46.00 back to your card' : 'If it is not found: Pellrowe Books sends it again', 'Wed 30 Dec', 'next']])}<div class="acts"><button class="ui-btn" id="found">I found it</button></div><p class="q">Report NW4827190011. You need to do nothing more.</p>`;
+  if (a === 'found') v.innerHTML = `<header class="g"><h1 tabindex="-1">Good, it is found</h1><p class="lead">${V.was === 'reported' ? 'We stop looking and tell Pellrowe Books. Nothing is sent again.' : 'We keep it as delivered.'}</p></header><fieldset class="g"><legend style="padding-bottom:12px"><h2>Next time, leave it</h2></legend><div class="acts">${['At the front door', 'Behind the side gate', 'With a neighbour'].map((t, i) => `<label class="ui-choice" style="margin-right:12px"><input class="ui-radio" type="radio" name="safe" ${i ? '' : 'checked'}><span>${t}</span></label>`).join('')}</div></fieldset><div class="acts"><button class="ui-btn ui-btn--primary" data-demo>Done</button><button class="ui-btn" id="undo">Undo</button></div>`;
+  if (a === 'again') v.innerHTML = `<header class="g"><h1 tabindex="-1">A new cookbook comes on Monday 4 January</h1><p class="lead">We could not find the first one. Pellrowe Books sent it again, at no cost to you.</p></header>${log([['Reported missing', 'Mon 28 Dec', 'done'], ['Not found', 'Wed 30 Dec', 'done'], ['Sent again', 'Thu 31 Dec', 'now']])}<div class="acts"><button class="ui-btn" data-demo>Follow the new parcel</button></div><p class="q">If the first one turns up after all, keep it or hand it to any driver.</p>`;
+  if (a === 'money') v.innerHTML = `<header class="g"><h1 tabindex="-1">$46.00 is on its way back to you</h1><p class="lead">We could not find your cookbook. The money is on your card ending 4471 by Thursday 7 January.</p></header>${log([['Reported missing', 'Mon 28 Dec', 'done'], ['Not found', 'Wed 30 Dec', 'done'], ['Paid back', 'Thu 31 Dec', 'now']])}`;
+  if (focus) { show($('h1', v)); ui.settle(v); }
+}
+function report(wrong) { V.wrong = wrong; $('#r-h').textContent = wrong ? 'Left at another door' : 'Report the cookbook missing'; ui.open('rep'); }
+document.addEventListener('change', (e) => { const p = e.target.dataset?.p; if (p) V.seen = e.target.checked ? [...V.seen, p] : V.seen.filter((x) => x !== p); });
+document.addEventListener('click', (e) => {
+  const q = e.target.closest('[data-ask]')?.dataset.ask;
+  if (q === 'home') { V.asked.push(q); draw(); $('[data-p=home]').focus(); ui.toast('Message sent to Tom and Priya', { action: 'Undo', onAction: () => { V.asked = V.asked.filter((x) => x !== q); draw(); } }); }
+  if (q === 'next') { navigator.clipboard?.writeText('Do you have a parcel for number 14? Please ring or text 0491 570 006.').catch(() => {}); V.asked.push(q); draw(); $('[data-p=next]').focus(); ui.toast('Copied: “Do you have a parcel for number 14? Please ring or text 0491 570 006.”', { ms: 10000 }); }
+  if (e.target.closest('#report')) report(false); if (e.target.closest('#notmine')) report(true);
+  if (e.target.closest('#found')) { V.was = V.at; V.at = 'found'; draw(true); } if (e.target.closest('#undo')) { V.at = V.was; draw(true); }
+  if (e.target.closest('#remind')) { V.remind = true; draw(); $('#report').focus(); ui.toast('We ask you tomorrow at 6 pm'); }
+});
+$('#rf').addEventListener('submit', (e) => { e.preventDefault(); V.want = $('[name=want]:checked').value; ui.close('rep'); V.at = 'reported'; draw(true); });
+document.addEventListener('ui:state', () => { const s = ui.state; V = { at: { reported: 'reported', found: 'found', 'sent-again': 'again', 'paid-back': 'money' }[s] || 'look', was: 'look', seen: [], asked: [], want: 'again', nophoto: s === 'no-photo' }; draw(); if (s === 'another-door') queueMicrotask(() => report(true)); });
+</script>
+</body>
+</html>

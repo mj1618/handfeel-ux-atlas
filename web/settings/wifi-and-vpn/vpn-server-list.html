@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN server list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+main { width: min(var(--w, 680px), 100% - 48px); margin-inline: auto; padding-block: 32px 56px; } .try { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+.sig { width: 22px; height: 22px; flex: none; } .sig path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .sig .o { stroke: var(--line-press); } .sig circle { fill: currentColor; }
+@media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; } }
+main { --w: 720px; } .now { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .now > div { flex: 1 1 240px; min-width: 0; } .now .st { display: flex; align-items: center; gap: 8px; } .now .st .ui-icon { flex: none; } .prot { color: var(--good); }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px 8px; } .bar .ui-control { flex: 1 1 260px; } h2 { margin-top: 20px; font-size: var(--fs-13); color: var(--text-muted); line-height: 24px; }
+.l > li { border-top: 1px solid var(--line); } .r { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; } .r .go { display: grid; grid-template-columns: minmax(0, 1fr) 132px 96px; gap: 16px; align-items: center; width: 100%; min-height: 52px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; padding: 6px 8px; border-radius: var(--r-md); } .r .go:hover { background: var(--wash-1); } .r .ms { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); } .is-on .go { background: var(--wash-accent); font-weight: var(--fw-strong); }
+.load { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); font-weight: 400; } .load i { width: 48px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--lc, var(--text-muted)) var(--v), var(--line) var(--v)); flex: none; } .full { --lc: var(--bad); } .star { color: var(--text-muted); } .star[aria-pressed="true"] svg { fill: currentColor; } .star[aria-pressed="true"] { color: var(--accent); } .sub { padding-left: 24px; } .cn { font-weight: 400; }
+@media (max-width: 640px) { .r .go { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .r .load { grid-column: 1; grid-row: 2; margin-top: -4px; } .r .ms { grid-row: 1 / 3; grid-column: 2; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main><h1 class="ui-sr">VPN locations</h1><div class="now" id="now" aria-live="polite"></div>
+<div class="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a city or country" placeholder="City or country" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-segment" role="group" aria-label="Order" id="ord"><button aria-pressed="true" data-value="ms">Fastest first</button><button aria-pressed="false" data-value="az">By country</button></span></div>
+<div id="list"></div><p class="try">Example data. ms: time to the server and back, measured 2 minutes ago. Bar: how full the servers are.</p></main>
+<script>
+/* city, country, lon, lat, milliseconds there and back, how full in percent */
+const PL = [['Melbourne', 'Australia', 145, -37.8, 6, 41], ['Sydney', 'Australia', 151.2, -33.9, 18, 63], ['Auckland', 'New Zealand', 174.8, -36.8, 44, 22], ['Singapore', 'Singapore', 103.8, 1.3, 92, 78], ['Tokyo', 'Japan', 139.7, 35.7, 121, 35], ['Osaka', 'Japan', 135.5, 34.7, 126, 18], ['Los Angeles', 'United States', -118.2, 34, 158, 54], ['New York', 'United States', -74, 40.7, 214, 71], ['Chicago', 'United States', -87.6, 41.9, 203, 30], ['Toronto', 'Canada', -79.4, 43.7, 219, 25], ['São Paulo', 'Brazil', -46.6, -23.5, 309, 40], ['London', 'United Kingdom', -0.1, 51.5, 248, 82], ['Amsterdam', 'Netherlands', 4.9, 52.4, 252, 47], ['Frankfurt', 'Germany', 8.7, 50.1, 256, 58], ['Paris', 'France', 2.3, 48.9, 254, 39], ['Stockholm', 'Sweden', 18, 59.3, 271, 14], ['Zurich', 'Switzerland', 8.5, 47.4, 261, 96], ['Johannesburg', 'South Africa', 28, -26.2, 288, 33]].map(([c, l, x, y, ms, load]) => ({ c, l, x: (x + 180) * 2, y: (84 - y) * 2.4, ms, load }));
+const $ = (id) => document.getElementById(id); let cur, busy, fav, ord = 'ms', t, open = new Set();
+const cn = (ms) => ms == null ? '<span class="cn">Not measured</span>' : `${ms} ms`;
+const row = (p, sub) => `<li class="r${sub ? ' sub' : ''}${cur === p.c ? ' is-on' : ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon star" data-f="${p.c}" aria-pressed="${fav.has(p.c)}" aria-label="Keep ${p.c} on top">${ui.icon('star')}</button><button class="go" data-c="${p.c}"${cur === p.c ? ' aria-current="true"' : ''}><span class="ui-two"><span>${ui.mark(p.c, $('q').value)}</span>${busy === p.c ? '<small role="status">Connecting...</small>' : cur === p.c ? '<small>Connected</small>' : sub || p.l === p.c ? '' : `<small>${ui.mark(p.l, $('q').value)}</small>`}</span><span class="load${p.load > 90 ? ' full' : ''}" style="--v:${p.load}%"><i></i>${p.load > 90 ? 'Nearly full' : p.load + '% full'}</span><span class="ms">${cn(ui.state === 'not-measured' ? null : p.ms)}</span></button></li>`;
+const fast = () => PL.reduce((a, b) => (b.ms + (b.load > 90 ? 500 : 0) < a.ms ? b : a));
+const head = () => { const p = PL.find((x) => x.c === (busy || cur)); $('now').innerHTML = `<div><div class="st${cur && !busy ? ' prot' : ''}">${ui.icon(cur && !busy ? 'shield' : 'globe')}<h2 style="margin:0;font-size:var(--fs-20);line-height:28px;color:inherit" id="nh">${busy ? `Connecting to ${busy}...` : cur ? `Protected through ${cur}` : 'Not protected'}</h2></div><p class="ui-muted">${busy ? (cur ? `Still through ${cur} until then` : 'One moment') : p ? `${p.l}, ${p.ms} ms` : `Fastest now: ${fast().c}, ${fast().ms} ms`}</p></div>${busy ? '<button class="ui-btn" id="stop">Cancel</button>' : cur ? '<button class="ui-btn" id="stop">Disconnect</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" id="quick">Connect to the fastest</button>'}`; };
+const list = () => { const q = $('q').value.trim(), hit = PL.filter((p) => ui.matches(`${p.c} ${p.l}`, q)), by = (a, b) => (ui.state === 'not-measured' ? a.c.localeCompare(b.c) : a.ms - b.ms); let h = '';
+  const fv = hit.filter((p) => fav.has(p.c)).sort(by); if (fv.length && !q) h += `<h2>Your places</h2><ul class="l">${fv.map((p) => row(p)).join('')}</ul>`;
+  if (!hit.length) h = `<div class="ui-empty"><h3>No server for “${ui.escape(q)}”</h3><p>We are in ${new Set(PL.map((p) => p.l)).size} countries. The nearest to you is ${fast().c}.</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Show all places</button></div></div>`;
+  else if (ord === 'ms') h += `<h2>${q ? `${hit.length} found` : 'All places'}</h2><ul class="l">${hit.filter((p) => q || !fav.has(p.c)).sort(by).map((p) => row(p)).join('')}</ul>`;
+  else { const g = [...new Set(hit.map((p) => p.l))].sort(); h += `<h2>Countries</h2><ul class="l">${g.map((l) => { const c = hit.filter((p) => p.l === l).sort(by); if (c.length === 1 && PL.filter((p) => p.l === l).length === 1) return row(c[0]); const o = open.has(l) || q; return `<li class="r"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-o="${l}" aria-expanded="${!!o}" aria-label="Cities in ${l}">${ui.icon(o ? 'chevron-down' : 'chevron-right')}</button><button class="go" data-c="${c[0].c}"><span class="ui-two"><span>${ui.mark(l, q)}</span><small>${c.length} cities, fastest: ${c[0].c}</small></span><span></span><span class="ms">${cn(ui.state === 'not-measured' ? null : c[0].ms)}</span></button></li>${o ? c.map((p) => row(p, 1)).join('') : ''}`; }).join('')}</ul>`; }
+  $('list').innerHTML = h; };
+const draw = () => { const a = document.activeElement, k = a?.dataset?.c ? `[data-c="${a.dataset.c}"]` : a?.dataset?.f ? `[data-f="${a.dataset.f}"]` : a?.dataset?.o ? `[data-o="${a.dataset.o}"]` : a?.closest?.('#now') ? '#now button' : ''; head(); list(); if (k) document.querySelector(k)?.focus({ preventScroll: true }); };
+const go = (c) => { if (c === cur && !busy) return; busy = c; draw(); clearTimeout(t); t = setTimeout(() => { cur = c; busy = ''; draw(); }, 1300); };
+$('q').oninput = list; $('ord').addEventListener('ui:change', (e) => { ord = e.detail.value; list(); });
+document.querySelector('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.c) go(d.c); if (d.f) { fav.has(d.f) ? fav.delete(d.f) : fav.add(d.f); draw(); } if (d.o) { open.has(d.o) ? open.delete(d.o) : open.add(d.o); draw(); } if (b.id === 'quick') go(fast().c); if (b.id === 'stop') { clearTimeout(t); if (busy) busy = ''; else cur = ''; draw(); } if (b.id === 'clr') { $('q').value = ''; list(); $('q').focus(); } });
+document.addEventListener('ui:state', () => { cur = ui.state === 'connected' ? 'Sydney' : ''; busy = ''; fav = new Set(['Sydney', 'London']); $('q').value = ui.state === 'nothing-found' ? 'Reykjavik' : ''; ord = ui.state === 'by-country' ? 'az' : 'ms'; if (ord === 'az') open = new Set(['Japan']); [...$('ord').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === ord)); draw(); });
+</script>
+</body>
+</html>

@@ -84,3 +84,4 @@ The same, with the length on its own line. The step buttons matter most here, be
 
 - [Type the start and end time](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/start-and-end-times.md): Type when the clip starts and ends, or press "Set to here" while you watch.
 - [Cut on the sound wave](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/sound-wave-cutter.md): Drag across the wave to remove any piece. Long silences go with one press.
+- Alternative to [Screen recording controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/screenshot-tools/screen-recording-controls.md) in Screenshots and drawing on the screen: A small floating bar with the time, pause, microphone, camera and Stop while you record.

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case page with summary, tabs and timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+/* this option */
+.head { display: grid; gap: 6px; } .head__row { display: flex; gap: 12px 24px; justify-content: space-between; align-items: start; flex-wrap: wrap; } .head__row > .t { flex: 1 1 320px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 48px; align-items: start; } .main { display: grid; gap: 28px; min-width: 0; }
+.next { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px; display: grid; gap: 16px; } .next__top { display: flex; gap: 12px 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; } .next__top > .t { flex: 1 1 300px; }
+.next h2 { font-size: var(--fs-20); line-height: 28px; } .need { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; } .need .ui-choice.is-done > span { color: var(--text-muted); }
+.facts summary { display: none; } .facts h2 { padding-bottom: 8px; } .facts dl { display: grid; gap: 12px; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .facts dd { overflow-wrap: anywhere; }
+.note { display: grid; gap: 8px; } .note textarea { min-height: 40px; height: 40px; resize: vertical; } .note.open textarea { height: 88px; }
+.log { display: grid; } .log li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 2px 20px; padding: 14px 0; border-top: 1px solid var(--line); } .log li:first-child { border-top: 0; } .log time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .log b { font-weight: var(--fw-strong); }
+.pane { display: grid; gap: 16px; }
+@media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .facts { grid-row: 2; border-block: 1px solid var(--line); } .main { display: contents; } .next { order: 0; } .facts summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; cursor: pointer; font-weight: var(--fw-strong); list-style: none; } .facts summary::-webkit-details-marker { display: none; } .facts[open] summary svg { rotate: 180deg; } .facts h2 { display: none; } .facts dl { padding-bottom: 16px; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .next { padding: 16px; } .next__top .acts, .next__top .acts .ui-btn--primary { flex: 1 1 100%; } .log li { grid-template-columns: minmax(0, 1fr); } .cols { gap: 20px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-demo>Cases</a></li></ol></nav>
+    <div class="head__row"><div class="t"><h1>Nadia Ferreira v Brightline Cleaning</h1><p class="ui-muted" id="line"></p></div>
+    <div class="acts"><button class="ui-btn" data-ui-menu="more">Actions<i data-ui-icon="chevron-down sm"></i></button></div></div></header>
+  <div class="cols"><div class="main"><section class="next" id="next" aria-label="Next date"></section>
+    <section class="g"><div class="ui-tabs" role="tablist" aria-label="Case"><button class="ui-tab" role="tab" aria-controls="p-log">Timeline</button><button class="ui-tab" role="tab" aria-controls="p-papers">Papers <span class="ui-tab__n">4</span></button><button class="ui-tab" role="tab" aria-controls="p-people">People <span class="ui-tab__n">3</span></button></div>
+      <div class="pane" id="p-log"><form class="note" id="note"><textarea class="ui-textarea" id="note-t" aria-label="Add a note" placeholder="Add a note"></textarea><div class="acts" hidden><button class="ui-btn ui-btn--sm">Save note</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="reset">Cancel</button></div></form><ol class="log" id="log"></ol></div>
+      <div id="p-papers"><ul class="ui-list ui-list--flush" id="papers"></ul></div>
+      <div id="p-people"><ul class="ui-list ui-list--flush" id="people"></ul></div></section></div>
+    <details class="facts" id="facts" open><summary>Case facts <i data-ui-icon="chevron-down sm"></i></summary><h2>Case facts</h2><dl id="dl"></dl></details></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="date"><i data-ui-icon="calendar"></i><span>Change next date</span></button><button class="ui-menu__item" data-ui-menu="hand"><i data-ui-icon="user"></i><span>Hand over to</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" id="close"><i data-ui-icon="archive"></i><span>Close case</span></button></div>
+<div class="ui-menu" id="hand" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlg-h"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="dlg-p" class="ui-muted"></p><div class="ui-field"><label class="ui-label" for="what">What happens next</label><input class="ui-input" id="what" autocomplete="off"><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say what happens next</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="when">When</label><div class="ui-control" data-ui-date id="when-box"><input class="ui-input" id="when" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help">No date from the court yet? Set the day you will ask.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+const left = (iso) => { const n = away(iso); return n < 0 ? (n === -1 ? '1 day late' : -n + ' days late') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+// Carrow Legal, a small firm for work and housing cases. Everybody here is invented.
+const TEAM = { IK: 'Imogen Kerr', MO: 'Malik Osei', PR: 'Priya Raghunathan', TA: 'Tom Albrecht' }, TONE = { IK: 1, MO: 2, PR: 5, TA: 3 };
+const STAGES = { new: 'New', papers: 'Getting papers', lodged: 'Lodged', talks: 'Settlement talks', hearing: 'Hearing' };
+const CASES = [
+  ['C-2291', 'Nadia Ferreira', 'Brightline Cleaning', 'Unfair dismissal', 'papers', 'IK', '2026-12-31', 'Lodge the claim'],
+  ['C-2284', 'Tomasz Wierzbicki', 'Corrigan Freight', 'Unpaid wages', 'lodged', 'MO', '2026-12-22', 'Send the payslips'],
+  ['C-2270', 'Grace Adeyemi', 'Lakeside Rentals', 'Notice to leave', 'hearing', 'IK', '2027-01-05', 'Hearing, 10:00 am'],
+  ['C-2266', 'Samir Haddad', 'Pellrowe Hotels', 'Unfair dismissal', 'talks', 'PR', '2027-01-07', 'Phone conference, 2:00 pm'],
+  ['C-2288', 'Ailsa McKinnon', 'Kestrel Property', 'Bond not returned', 'papers', 'TA', '2026-12-30', 'Photos from the client'],
+  ['C-2259', 'Marguerite Oyelaran-Whitfield', 'Department of Community Services and Public Housing', 'Repairs', 'lodged', 'MO', '2027-01-12', 'Answer from the landlord'],
+  ['C-2245', 'Joel Santos', 'Harbour Bakery', 'Unpaid wages', 'talks', 'PR', '', ''],
+  ['C-2293', 'Rosa Lindqvist', 'Ondine Cafe', 'Unfair dismissal', 'new', 'IK', '2026-12-29', 'First meeting, 11:30 am'],
+  ['C-2240', 'Dev Patel', 'Corrigan Freight', 'Unfair dismissal', 'hearing', 'MO', '2027-01-19', 'Hearing, 9:30 am'],
+  ['C-2292', 'Hana Suzuki', 'Fernhill Sports', 'Unpaid wages', 'new', 'TA', '', ''],
+  ['C-2233', 'Bellbird Tenants Group', 'Lakeside Rentals', 'Rent increase', 'talks', 'IK', '2027-01-14', 'Reply to the offer'],
+  ['C-2251', 'Callum Reid', 'Northgate Motors', 'Unfair dismissal', 'lodged', 'PR', '2027-01-08', 'Answer from the employer'],
+].map(([id, client, other, type, stage, who, next, what]) => ({ id, client, other, type, stage, who, next, what }));
+const face = (w, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TONE[w]}" aria-hidden="true">${w}</span>`;
+/* this option */
+let V;
+const LOG = [
+  ['2026-12-22', 'Payslips asked for', 'Text to Nadia. She has September and October, November is missing.', 'IK'],
+  ['2026-12-18', 'Letter from Brightline Cleaning', 'They say the job was cut. The rosters show somebody new on her shifts since 14 December.', 'IK'],
+  ['2026-12-15', 'Case taken on', 'Free first meeting, then no win no fee. Agreement signed.', 'IK'],
+  ['2026-12-14', 'Online enquiry', 'Dismissed by text message on 10 December after 3 years. Wants her job back or fair pay.', ''],
+];
+const PAPERS = [['Letter from Brightline Cleaning', '18 Dec, from the employer'], ['Rosters October to December', '16 Dec, from Nadia'], ['Work contract 2023', '15 Dec, from Nadia'], ['Client agreement, signed', '15 Dec, both sides']];
+const PEOPLE = [['Nadia Ferreira', 'Client. 0491 570 006, after 3 pm', 'NF', 4], ['Dana Holt', 'Brightline Cleaning, staff office. dana@brightline.example', 'DH', 6], ['Imogen Kerr', 'Lawyer on this case', 'IK', 1]];
+const FACTS = [['Dismissed', 'Thu 10 Dec, by text message'], ['Worked there', '3 years 2 months'], ['Employer size', 'About 60 people'], ['Pay', '$1,040 a week'], ['Wants', 'Her job back, or fair pay'], ['Fee', 'No win, no fee']];
+const NEEDS = [['Statement signed by Nadia', true], ['Payslip for November', false]];
+function draw(focus) {
+  $('[data-ui-menu=more]').hidden = !!V.closed;
+  $('#line').textContent = `Unfair dismissal, ${V.id}. ${V.closed ? 'Closed' : STAGES[V.stage]}. ${TEAM[V.who]}`;
+  const n = $('#next');
+  if (V.closed) n.innerHTML = `<div class="next__top"><div class="t"><h2 tabindex="-1">Closed on ${longDay(V.closed)}</h2><p>Settled for $9,200. Papers are kept for the client on request.</p></div><button class="ui-btn" data-do="reopen">Open again</button></div>`;
+  else if (!V.next) n.innerHTML = `<div class="next__top"><div class="t"><h2 tabindex="-1">No next date</h2><p>Nobody is reminded of this case until it has one.</p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="date">Set next date</button></div></div>`;
+  else {
+    const late = away(V.next) < 0, soon = away(V.next) <= 3, lodge = V.what === 'Lodge the claim', open = V.needs.filter((x) => !x[1]).length;
+    n.innerHTML = `<div class="next__top"><div class="t"><h2 tabindex="-1">${h(V.what)}${lodge ? ' by ' : ', '}${longDay(V.next)}</h2><p><b class="${late || soon ? 'bad' : ''}">${left(V.next)}.</b>${lodge ? ' 21 days after the dismissal on 10 December.' : ''}</p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="done">${lodge ? 'Mark as lodged' : 'Mark as done'}</button></div></div>
+    ${lodge ? `<fieldset class="need"><legend class="ui-sr">Needed before lodging</legend>${V.needs.map((x, i) => `<label class="ui-choice${x[1] ? ' is-done' : ''}"><input class="ui-check" type="checkbox" data-need="${i}" ${x[1] ? 'checked' : ''}><span>${x[0]}</span></label>`).join('')}</fieldset>` : ''}`;
+  }
+  $('#log').innerHTML = V.log.map(([d, t, s, w]) => `<li><time datetime="${d}">${d === TODAY ? 'Today' : day(d)}</time><div class="t"><b>${h(t)}</b>${s ? `<p>${h(s)}</p>` : ''}${w ? `<p class="q">${TEAM[w]}</p>` : '<p class="q">Website</p>'}</div></li>`).join('');
+  $('#dl').innerHTML = FACTS.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#hand').innerHTML = Object.entries(TEAM).filter(([k]) => k !== V.who).map(([k, v]) => `<button class="ui-menu__item" data-who="${k}">${face(k, 'xs')}<span>${v}</span></button>`).join('');
+  if (focus) { n.querySelector('h2').focus({ preventScroll: true }); ui.settle(n); }
+}
+const keep = () => JSON.stringify(V), back = (s) => { V = JSON.parse(s); draw(true); };
+const log = (t, s) => V.log.unshift([TODAY, t, s, 'IK']);
+let mode;
+function ask(m, by) {
+  mode = m; const lodge = V.what === 'Lodge the claim';
+  $('#dlg-h').textContent = m === 'done' ? (lodge ? 'Claim lodged. What comes next?' : 'Done. What comes next?') : 'Next date';
+  $('#dlg-p').textContent = m === 'done' ? 'An open case always has a next date, so it cannot be forgotten.' : ''; $('#dlg-p').hidden = m !== 'done';
+  $('#what').value = m === 'done' ? (lodge ? 'Ask for the conference date' : '') : V.what; $('#what-e').hidden = true; $('#what').removeAttribute('aria-invalid');
+  $('#when-box').uiSet(m === 'done' ? plus(TODAY, 14) : V.next && away(V.next) >= 0 ? V.next : TODAY); ui.open('dlg', by);
+}
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); const what = $('#what').value.trim(), when = $('#when-box').uiValue;
+  $('#what-e').hidden = !!what; $('#what').setAttribute('aria-invalid', !what); if (!what) return $('#what').focus(); if (!when || $('#when').getAttribute('aria-invalid') === 'true') return $('#when').focus();
+  const was = keep(), old = V.what;
+  if (mode === 'done') { if (old === 'Lodge the claim') { log('Claim lodged', ''); V.stage = 'lodged'; } else log(old + ': done', ''); } else log('Next date changed', `${what}, ${day(when)}`);
+  V.what = what; V.next = when; ui.close('dlg'); draw(true); ui.toast(mode === 'done' ? 'Written in the timeline' : 'Next date saved', { action: 'Undo', onAction: () => back(was) });
+});
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]'), w = e.target.closest('[data-who]');
+  if (w) { const was = keep(); V.who = w.dataset.who; log('Handed over', `To ${TEAM[V.who]}`); ui.hide($('#hand')); ui.hide($('#more')); draw(); ui.toast(`${TEAM[V.who]} has this case now`, { action: 'Undo', onAction: () => back(was) }); }
+  if (d?.dataset.do === 'reopen') { V.closed = ''; V.next = ''; V.what = ''; log('Opened again', ''); draw(true); } else if (d) ask(d.dataset.do, d);
+  if (e.target.closest('#close')) { const was = keep(); V.closed = TODAY; log('Case closed', ''); ui.hide($('#more')); draw(true); ui.toast('Case closed', { action: 'Undo', onAction: () => back(was) }); }
+});
+document.addEventListener('change', (e) => { const i = e.target.dataset.need; if (i) { V.needs[i][1] = e.target.checked; e.target.closest('.ui-choice').classList.toggle('is-done', e.target.checked); } });
+const note = $('#note'), openNote = (on) => { note.classList.toggle('open', on); note.querySelector('.acts').hidden = !on; };
+$('#note-t').addEventListener('focus', () => openNote(true));
+note.addEventListener('reset', () => { openNote(false); });
+note.addEventListener('submit', (e) => { e.preventDefault(); const t = $('#note-t').value.trim(); if (!t) return $('#note-t').focus(); const was = keep(); log('Note', t); note.reset(); draw(); ui.toast('Note saved', { action: 'Undo', onAction: () => back(was) }); });
+$('#papers').innerHTML = PAPERS.map(([a, b]) => `<li><a class="ui-list__row" href="#x" data-demo>${icon('file')}<span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span></a></li>`).join('');
+$('#people').innerHTML = PEOPLE.map(([a, b, c, t]) => `<li class="ui-list__row"><span class="ui-avatar ui-avatar--${t}" aria-hidden="true">${c}</span><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span></li>`).join('');
+const small = matchMedia('(max-width: 960px)'), fold = () => { $('#facts').open = !small.matches; }; small.addEventListener('change', fold); fold();
+document.addEventListener('ui:state', () => {
+  const s = ui.state; V = { ...CASES[0], log: LOG.map((x) => [...x]), needs: NEEDS.map((x) => [...x]), closed: '' };
+  if (s === 'late') { V.what = 'Send the signed statement'; V.next = '2026-12-24'; V.stage = 'lodged'; V.log.unshift(['2026-12-23', 'Claim lodged', '', 'IK']); }
+  if (s === 'no-next-date') { V.next = ''; V.what = ''; V.stage = 'talks'; V.log.unshift(['2026-12-23', 'Offer from Brightline Cleaning', '$4,000 and a reference. Nadia is thinking about it.', 'IK']); }
+  if (s === 'closed') { V.closed = '2026-12-23'; V.log.unshift(['2026-12-23', 'Settled and closed', '$9,200 and a reference', 'IK']); }
+  draw();
+});
+</script>
+</body>
+</html>

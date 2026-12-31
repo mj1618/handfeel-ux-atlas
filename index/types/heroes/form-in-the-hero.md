@@ -84,6 +84,7 @@ Headline, one sentence, then the form directly, one field per row with 44 px fie
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 - [Request a quote page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
 - Alternative to [Big type landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-page-designs/big-type-landing-page.md) in Landing page designs: The words are the picture: an enormous tight headline on full-width blocks of flat, strong colour.
+- Alternative to [Insurance website, quote first](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/insurance-website-quote-first.md) in Bank and insurance websites: Pick the kind of insurance, answer two questions and see the price on the start page.
 - Alternative to [Freight website with quote and tracking in the hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites/freight-website-quote-and-track.md) in Courier, freight and moving websites: Two tabs on the first screen: get a price or track. Prices for three ways come right below.
 
 ## Tested by agents, not by people

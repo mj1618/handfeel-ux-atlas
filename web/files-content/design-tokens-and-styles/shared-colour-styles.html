@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared colour styles list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.ed { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; }
+.canvas { background: var(--surface-2); display: grid; place-items: center; padding: 32px; min-width: 0; box-sizing: border-box; }
+.panel { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; box-sizing: border-box; min-width: 0; }
+.panel h1 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.swt { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 5px; background: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); }
+@media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .canvas { padding: 20px 16px; } .panel { border-left: 0; border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 2; max-height: 50dvh; overflow: auto; padding: 16px; box-shadow: var(--shadow); border-radius: 16px 16px 0 0; } }
+.card { width: min(440px, 100%); border-radius: 14px; padding: 28px; box-sizing: border-box; display: grid; gap: 14px; background: var(--k0); border: 1px solid var(--k4); }
+.card > * { margin: 0; } .card .b { justify-self: start; }
+.pt { cursor: pointer; border: 0; text-align: left; font: inherit; border-radius: 6px; padding: 0; background: none; } .pt:hover { outline: 2px solid color-mix(in oklab, var(--accent) 50%, transparent); outline-offset: 4px; } .pt.is-on { outline: 2px solid var(--accent); outline-offset: 4px; }
+.pt--t { color: var(--k); font-size: 22px; font-weight: 600; } .pt--p { color: var(--k); font-size: 15px; line-height: 1.5; } .pt--b { background: var(--k); color: var(--k0); padding: 11px 18px; font-weight: 600; font-size: 15px; } .pt--n { background: var(--k); color: var(--k1); padding: 12px 14px; font-size: 14px; } .pt--l { height: 24px; width: 100%; background: linear-gradient(var(--k), var(--k)) center / 100% 2px no-repeat; }
+.now { padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); display: grid; gap: 10px; margin-bottom: 20px; } .now__r { display: flex; align-items: center; gap: 10px; min-width: 0; } .now__r > span { flex: 1; min-width: 0; } .now .swt { width: 32px; height: 32px; border-radius: 8px; }
+.g { margin: 16px 0 4px; font-size: 13px; font-weight: 600; } .sty { list-style: none; margin: 0 -8px; padding: 0; } .sty li { display: flex; align-items: center; border-radius: var(--r-md); } .sty li:hover, .sty li:has([aria-pressed=true]) { background: var(--wash-1); } .sty li:has([aria-pressed=true]) { background: var(--wash-accent); }
+.pick { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; border: 0; background: none; font: 400 14px var(--font-ui); color: var(--text); cursor: pointer; text-align: left; min-width: 0; } .pick span { flex: 1; }
+.hexr { display: flex; gap: 8px; } .hexr input[type=color] { width: 44px; height: var(--h-lg); padding: 2px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); flex: none; } .hexr .ui-input { min-width: 0; }
+.pop { width: 270px; display: grid; gap: 14px; }
+@media (max-width: 640px) { .pop { width: 100%; } }
+@media (max-width: 860px) { .pick { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ed"><section class="canvas" aria-label="Design"><div class="card" id="card"></div></section>
+<section class="panel"><h1>Colour styles</h1><div class="now" id="now"></div><div id="list"></div></section></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Edit style"><div class="pop" id="popin"></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const okHex = s => { s = s.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(s)) s = '#' + [...s.slice(1)].map(c => c + c).join(''); return /^#[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : null; };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const lum = h => { const [r, g, b] = rgb(h).map(lin); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+let S = [['ink', 'Text', 'Main text', '#1A2230'], ['quiet', 'Text', 'Quiet text', '#5B6575'], ['blue', 'Fill', 'Brand blue', '#1D5FBF'], ['paper', 'Fill', 'Paper', '#FFFFFF'], ['mist', 'Fill', 'Mist', '#E9F0FA'], ['line', 'Line', 'Fine line', '#D5DAE2'], ['ok', 'Status', 'Done', '#1E7A46'], ['bad', 'Status', 'Problem', '#B3261E']].map(([id, g, n, c]) => ({ id, g, n, c }));
+let P = [['t', 'Heading', 'ink'], ['p', 'Text', 'quiet'], ['n', 'Notice', 'mist'], ['l', 'Line', 'line'], ['b', 'Button', 'blue']].map(([id, n, s]) => ({ id, n, s, c: null })), on = 'b', edit = null;
+const st = id => S.find(s => s.id === id), colour = p => p.s ? st(p.s).c : p.c, part = () => P.find(p => p.id === on), uses = id => P.filter(p => p.s === id).length + ({ ink: 21, quiet: 14, blue: 8, paper: 6, mist: 3, line: 11, ok: 4, bad: 5 }[id] || 0);
+const TX = { t: 'Your order is on its way', p: 'Order 4179 left us this morning and arrives on Thursday.', n: 'Nobody has to be at home.', l: '', b: 'Follow my order' };
+function draw() { const f = document.activeElement?.id; const c = $('card'); c.style.setProperty('--k0', st('paper').c); c.style.setProperty('--k1', st('ink').c); c.style.setProperty('--k4', st('line').c);
+  c.innerHTML = P.map(p => `<button class="pt pt--${p.id} ${p.id} ${p.id === on ? 'is-on' : ''}" id="p-${p.id}" aria-pressed="${p.id === on}" ${p.id === 'l' ? 'aria-label="Line"' : ''} style="--k:${colour(p)}">${TX[p.id]}</button>`).join('');
+  const p = part(), s = p.s && st(p.s); $('now').innerHTML = `<div class="now__r"><i class="swt" style="--k:${colour(p)}"></i><span class="ui-two"><span>${s ? ui.escape(s.n) : colour(p)}</span><small>${p.n}${s ? '' : ', no style'}</small></span>${s ? `<button class="ui-btn ui-btn--sm" id="loose">Unlink</button>` : ''}</div>${s ? '' : `<div class="hexr"><input type="color" id="own" aria-label="Own colour" value="${colour(p).toLowerCase()}"><button class="ui-btn ui-btn--primary ui-btn--lg" id="make" style="flex:1">Save as style</button></div>`}`;
+  $('list').innerHTML = [...new Set(S.map(x => x.g))].map(g => `<h2 class="g">${g}</h2><ul class="sty">${S.filter(x => x.g === g).map(x => `<li><button class="pick" id="s-${x.id}" aria-pressed="${p.s === x.id}"><i class="swt" style="--k:${x.c}"></i><span>${ui.escape(x.n)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="e-${x.id}" aria-label="Edit ${ui.escape(x.n)}"><i data-ui-icon="edit sm"></i></button></li>`).join('')}</ul>`).join('');
+  if ($('loose')) $('loose').onclick = () => { p.c = colour(p); p.s = null; draw(); $('make').focus(); ui.toast(`${p.n} no longer follows ${s.n}`, { action: 'Undo', onAction() { p.s = s.id; draw(); } }); };
+  if ($('make')) { $('make').onclick = () => form(null, $('make')); $('own').oninput = e => { p.c = e.target.value.toUpperCase(); $('p-' + p.id).style.setProperty('--k', p.c); $('now').querySelector('.swt').style.setProperty('--k', p.c); $('now').querySelector('.ui-two span').textContent = p.c; }; }
+  if (f && !document.activeElement?.id) $(f)?.focus({ preventScroll: true }); }
+function form(s, by) { const p = part(), was = s && { ...s }; edit = s; $('popin').innerHTML = `<form style="display:grid;gap:14px"><div class="ui-field"><label class="ui-label" for="fn">Name</label><input class="ui-input" id="fn" value="${s ? ui.escape(s.n) : ''}" placeholder="Offer orange" autocomplete="off"><p class="ui-error" id="fe" hidden></p></div>${s ? `<div class="ui-field"><label class="ui-label" for="fh">Colour</label><div class="hexr"><input type="color" id="fc" aria-label="Pick a colour" value="${s.c.toLowerCase()}"><input class="ui-input" id="fh" value="${s.c}" spellcheck="false"></div></div><p class="ui-small ui-muted" style="margin:0">Used in ${uses(s.id)} places. All of them change.</p>` : ''}<button class="ui-btn ui-btn--primary">${s ? 'Done' : 'Save style'}</button></form>`;
+  const live = v => { s.c = v; draw(); }; if (s) { $('fc').oninput = () => { $('fh').value = $('fc').value.toUpperCase(); live($('fh').value); }; $('fh').oninput = () => { const v = okHex($('fh').value); if (v) { $('fc').value = v.toLowerCase(); live(v); } }; }
+  $('popin').firstChild.onsubmit = e => { e.preventDefault(); const n = $('fn').value.trim(), dup = S.find(x => x !== s && x.n.toLowerCase() === n.toLowerCase()), hexBad = s && !okHex($('fh').value), bad = !n ? 'Give it a name' : dup ? 'That name is taken' : hexBad ? 'Write the colour like 1D5FBF' : ''; $('fe').hidden = !bad; $('fe').textContent = bad; if (bad) return (hexBad && n && !dup ? $('fh') : $('fn')).focus();
+    if (s) { s.n = n; } else { const id = 'x' + S.length; S.push({ id, g: ({ t: 'Text', p: 'Text', l: 'Line' })[p.id] || 'Fill', n, c: p.c }); p.s = id; p.c = null; } $('pop').ontoggle = null; ui.hide($('pop')); draw(); ($('e-' + (s ? s.id : p.s)) || by).focus();
+    if (!s) ui.toast(n + ' saved. ' + p.n + ' uses it now.'); else if (was.c !== s.c || was.n !== s.n) ui.toast(was.c !== s.c ? `${n} changed in ${uses(s.id)} places` : 'Renamed to ' + n, { action: 'Undo', onAction() { Object.assign(s, was); draw(); } }); };
+  $('pop').ontoggle = e => { if (e.newState === 'closed' && s) { const ch = was.c !== s.c; draw(); if (ch) ui.toast(`${s.n} changed in ${uses(s.id)} places`, { action: 'Undo', onAction() { Object.assign(s, was); draw(); } }); } };
+  ui.show($('pop'), by, { align: 'end' }); $('fn').focus(); }
+$('card').onclick = e => { const b = e.target.closest('.pt'); if (b) { on = b.id.slice(2); draw(); $(b.id).focus({ preventScroll: true }); } };
+$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = st(b.id.slice(2)); if (b.id[0] === 'e') return form(s, b); const p = part(); p.s = s.id; p.c = null; draw(); $(b.id).focus({ preventScroll: true }); ui.say(`${p.n} uses ${s.n}`); };
+document.addEventListener('ui:state', () => { if (ui.state === 'no-style-yet') { P[4].s = null; P[4].c = '#C2541B'; } draw(); if (ui.state === 'edit-a-style') setTimeout(() => $('e-blue').click(), 60); });
+</script>
+</body>
+</html>

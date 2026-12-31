@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice list with samples to play</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+/* this option */
+.find { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; margin-bottom: 20px; } .v { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-top: 1px solid var(--line); min-width: 0; cursor: pointer; } .v:hover { background: var(--wash-1); } .v:has(:checked) { background: var(--wash-accent); } .v:has(.ui-radio:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .v .ui-two { flex: 1; } .v > .ui-radio, .v > .ui-btn { flex: none; } .v .ui-progress { width: 88px; flex: none; }
+#list > li:last-child .v { border-bottom: 1px solid var(--line); } .says { min-height: 20px; margin-bottom: 12px; } .says mark { background: var(--wash-accent); color: inherit; border-radius: 3px; box-shadow: 0 0 0 2px var(--wash-accent); }
+@media (max-width: 640px) { .find { grid-template-columns: minmax(0, 1fr); gap: 8px; } .v { padding-inline: 4px; gap: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">Reading voice</h1>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name, language or tone" aria-label="Find a voice"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="lang" aria-label="Language"></select></span></div>
+  <p class="says ui-muted" id="says"></p>
+  <ul id="list" role="radiogroup" aria-label="Voice"></ul>
+  <p class="ui-sr" id="n" aria-live="polite"></p>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* Speaks with a voice that is on this computer. Where there is none, the words still move along at the right speed. */
+const words = (t) => [...t.matchAll(/\S+/g)].map((m) => [m.index, m[0].length]);
+let run = null; const quiet = () => { if (!run) return; clearTimeout(run.timer); const r = run; run = null; globalThis.speechSynthesis?.cancel(); r.end?.(); };
+const speak = (text, { rate = 1, pitch = 1, lang = 'en-AU', from = 0, word, end } = {}) => {
+  quiet(); const list = words(text), r = run = { end, i: from }; let heard = false;
+  const step = () => { if (run !== r) return; if (r.i >= list.length) { run = null; return end?.(); } word?.(r.i); const w = text.substr(...list[r.i]); r.i++; r.timer = setTimeout(step, (150 + w.length * 42 + (/[.,?!]$/.test(w) ? 220 : 0)) / rate); };
+  const v = globalThis.speechSynthesis?.getVoices().filter((x) => x.localService), voice = v?.find((x) => x.lang.replace('_', '-') === lang) || v?.find((x) => x.lang.startsWith(lang.slice(0, 2)));
+  if (voice && list[from]) { const u = new SpeechSynthesisUtterance(text.slice(list[from][0])), off = list[from][0]; u.voice = voice; u.lang = voice.lang; u.rate = rate; u.pitch = pitch; u.onboundary = (e) => { if (run !== r || e.name === 'sentence') return; heard = true; clearTimeout(r.timer); r.i = Math.max(0, list.findLastIndex(([at]) => at <= e.charIndex + off)); word?.(r.i); }; u.onend = () => { if (run === r && (heard || r.i >= list.length)) { clearTimeout(r.timer); run = null; end?.(); } }; speechSynthesis.speak(u); }
+  step(); return r; };
+addEventListener('pagehide', () => globalThis.speechSynthesis?.cancel()); globalThis.speechSynthesis?.getVoices();
+/* ---- this option ---- */
+const V = [['Nora', 'English', 'Australia', 'warm, low', 'en-AU', .9], ['Callum', 'English', 'Australia', 'clear, quick', 'en-AU', .7], ['Edith', 'English', 'United Kingdom', 'calm, older', 'en-GB', .85], ['Samuel', 'English', 'United States', 'friendly, deep', 'en-US', .6], ['Aoife', 'English', 'Ireland', 'bright, light', 'en-IE', 1.2], ['Camille', 'French', 'France', 'warm, clear', 'fr-FR', 1.05], ['Luc', 'French', 'Canada', 'calm, deep', 'fr-CA', .7], ['Giulia', 'Italian', 'Italy', 'lively, bright', 'it-IT', 1.15], ['Jonas', 'German', 'Germany', 'clear, even', 'de-DE', .75], ['Inés', 'Spanish', 'Spain', 'warm, quick', 'es-ES', 1.1]].map(([name, lang, land, tone, code, pitch], i) => ({ id: i, name, lang, land, tone, code, pitch, here: i !== 2 && i < 5, load: 0 }));
+const SAY = { English: 'Good morning. Here are the three stories you saved yesterday.', French: 'Bonjour. Voici les trois articles gardés hier.', Italian: 'Buongiorno. Ecco i tre articoli salvati ieri.', German: 'Guten Morgen. Hier sind die drei Artikel von gestern.', Spanish: 'Buenos días. Aquí están los tres artículos de ayer.' };
+let chosen = 0, playing = -1;
+const says = (v, i = -1) => { const t = SAY[v.lang], w = words(t)[i]; $('#says').lang = v.code; $('#says').innerHTML = w ? esc(t.slice(0, w[0])) + '<mark>' + esc(t.substr(...w)) + '</mark>' + esc(t.slice(w[0] + w[1])) : esc(t); };
+const row = (v) => `<li><label class="v"><button class="play ${playing === v.id ? 'is-on' : ''}" type="button" data-play="${v.id}" aria-label="${playing === v.id ? 'Stop' : 'Play'} ${v.name}">${playing === v.id ? STOP : icon('play')}</button><span class="ui-two ui-two--wrap"><span>${v.name}</span><small>${v.lang}, ${v.land}. ${v.tone[0].toUpperCase() + v.tone.slice(1)}</small></span>${v.here ? '' : v.load ? `<progress class="ui-progress" max="100" value="${v.load}" aria-label="Loading ${v.name}"></progress>` : `<button class="ui-btn ui-btn--sm" type="button" data-get="${v.id}" aria-label="Get ${v.name}, 84 MB">Get, 84 MB</button>`}<input class="ui-radio" type="radio" name="v" value="${v.id}" aria-label="${v.name}, ${v.lang}, ${v.land}" ${chosen === v.id ? 'checked' : ''} ${v.here ? '' : 'disabled hidden'}></label></li>`;
+const draw = () => { const q = $('#q').value, l = $('#lang').value, hits = V.filter((v) => (!l || v.lang === l) && ui.matches(`${v.name} ${v.lang} ${v.land} ${v.tone}`, q)); $('#says').hidden = !hits.length; $('#n').textContent = `${hits.length} ${hits.length === 1 ? 'voice' : 'voices'}`;
+  $('#list').innerHTML = hits.length ? hits.map(row).join('') : `<li class="ui-empty"><h3>No voice for “${esc(q)}”${l ? ' in ' + l : ''}</h3><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all voices</button></div></li>`; };
+const again = (sel) => { draw(); $(sel)?.focus(); };
+const play = (id, focus) => { if (playing === id) { quiet(); return; } quiet(); playing = id; const v = V[id]; draw(); if (focus) $(focus)?.focus(); speak(SAY[v.lang], { lang: v.code, pitch: v.pitch, word: (i) => says(v, i), end: () => { if (playing !== id) return; playing = -1; says(v); const f = document.activeElement?.dataset?.play, r = document.activeElement?.name === 'v'; draw(); if (f) $(`[data-play="${f}"]`)?.focus(); else if (r) $('.v .ui-radio:checked')?.focus(); } }); };
+$('#lang').innerHTML = '<option value="">All languages</option>' + [...new Set(V.map((v) => v.lang))].map((l) => `<option>${l}</option>`).join('');
+$('#q').addEventListener('input', () => { quiet(); draw(); }); $('#lang').addEventListener('change', () => { quiet(); draw(); });
+$('#list').addEventListener('click', (e) => { const p = e.target.closest('[data-play]'), get = e.target.closest('[data-get]'); if (p) { e.preventDefault(); play(+p.dataset.play, `[data-play="${p.dataset.play}"]`); } if (get) { e.preventDefault(); load(V[get.dataset.get]); again(`[data-play="${get.dataset.get}"]`); } if (!p && !get) { const b = e.target.closest('.v'); if (b && $('.ui-radio', b).disabled) { e.preventDefault(); const i = $('.play', b).dataset.play; play(+i, `[data-play="${i}"]`); } } if (e.target.closest('[data-all]')) { $('#q').value = ''; $('#lang').value = ''; again('.play'); } });
+const load = (v) => { v.load = 10; const t = setInterval(() => { v.load += 15; const bar = $(`[aria-label="Loading ${v.name}"]`); if (bar) bar.value = v.load; if (v.load >= 100) { clearInterval(t); v.here = true; v.load = 0; const f = document.activeElement?.dataset?.play; draw(); if (f) $(`[data-play="${f}"]`)?.focus(); ui.toast(`${v.name} is ready`, { action: 'Use it', onAction: () => { chosen = v.id; says(v); draw(); } }); } }, 350); };
+$('#list').addEventListener('change', (e) => { if (e.target.name !== 'v') return; chosen = +e.target.value; playing = -1; play(chosen, '.v .ui-radio:checked'); });
+onState((st) => { quiet(); V.forEach((v, i) => { v.here = i !== 2 && i < 5; v.load = 0; }); chosen = 0; playing = -1; $('#q').value = st === 'nothing-found' ? 'Portuguese' : ''; $('#lang').value = st === 'french' ? 'French' : ''; if (st === 'loading-a-voice') V[2].load = 55; if (st === 'playing') { playing = 0; says(V[0], 5); } else says(V[st === 'french' ? 5 : 0]); draw(); });
+</script>
+</body>
+</html>

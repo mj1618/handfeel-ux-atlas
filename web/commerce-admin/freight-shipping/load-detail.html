@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load detail page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ol, ul, dl, dd) { margin: 0; } .top { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: end; justify-content: space-between; } .top h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8) var(--sp-12); align-items: start; } .sec { display: grid; gap: var(--sp-3); } .col { display: grid; gap: var(--sp-8); min-width: 0; }
+  .stops { list-style: none; padding: 0; } .stops li { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding-bottom: var(--sp-5); } .stops li:last-child { padding-bottom: 0; } .stops li::before { content: ""; width: 12px; height: 12px; margin: 4px 0 0 4px; border: 2px solid var(--text-muted); border-radius: 50%; background: var(--surface); box-sizing: border-box; z-index: 1; }
+  .stops li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 12px; bottom: -4px; width: 2px; background: var(--line-press); } .stops .is-done::before { background: var(--text); border-color: var(--text); } .stops .is-done:not(:last-child)::after { background: var(--text); } .stops .is-now::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--wash-accent); } .stops .is-now b { color: var(--accent); } .stops time { text-align: right; font-variant-numeric: tabular-nums; } .stops small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); display: block; }
+  .pap { list-style: none; padding: 0; } .pap li { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; border-bottom: 1px solid var(--line); } .pap li > .ui-two { flex: 1; } .pap i, .pap .ui-icon { flex: none; }
+  .ui-totals { width: 100%; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: var(--fs-24); line-height: 32px; } .top { flex-wrap: nowrap; } .top:has(#acts > :nth-child(2)) { flex-wrap: wrap; } .top:has(#acts > :nth-child(2)) .ui-row { width: 100%; } .top .ui-row .ui-btn:not(.ui-btn--icon) { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><div><p class="ui-muted" id="sub"></p><h1 id="h"></h1></div><div class="ui-row" id="acts"></div></header>
+  <div id="note"></div>
+  <div class="two"><div class="col">
+    <section class="sec"><div class="ui-heading"><h2>Stops</h2></div><ol class="stops" id="stops"></ol></section>
+    <section class="sec"><div class="ui-heading"><h2>Goods</h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>What</th><th>Size of one</th><th class="is-num">Number</th><th class="is-num">Weight</th></tr></thead><tbody>
+      <tr><td data-m="title">Desk frames, flat packed</td><td data-m="meta">120 x 120 x 150 cm</td><td class="is-num" data-m="status">3 pallets</td><td class="is-num" data-m="end">1,140 kg</td></tr><tr><td data-m="title">Desk tops, laminated, do not stack</td><td data-m="meta">120 x 120 x 90 cm</td><td class="is-num" data-m="status">1 pallet</td><td class="is-num" data-m="end">340 kg</td></tr></tbody></table></div></section>
+  </div><div class="col">
+    <section class="sec"><div class="ui-heading"><h2>Rate</h2></div><dl class="ui-totals" id="rate"></dl><div id="pay"></div></section>
+    <section class="sec"><div class="ui-heading"><h2>Papers</h2></div><ul class="pap" id="pap"></ul></section>
+    <section class="sec"><div class="ui-heading"><h2>Carrier</h2></div><div class="ui-row"><span class="ui-two" style="flex:1"><span>Tandem Road Freight</span><small>Driver Malik Osei, truck XS 41 KD</small></span><a class="ui-btn ui-btn--icon" href="#call" id="call" aria-label="Call the driver"><i data-ui-icon="phone"></i></a></div></section>
+  </div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="share" popover><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="lnk">Tracking link</label><input class="ui-input" id="lnk" readonly value="track.harrowsupply.example/48213"></div><p class="ui-small ui-muted">Shows the map and the arrival. Not the price or the papers.</p><button class="ui-btn ui-btn--primary" type="button" data-ui-copy="#lnk">Copy link</button></div></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-say="Consignment note sent to the printer"><i data-ui-icon="printer"></i><span>Print papers</span></button><button class="ui-menu__item" data-say="Copied into a new quote"><i data-ui-icon="copy"></i><span>Send the same again</span></button><button class="ui-menu__item" data-say="Report opened for load 48213"><i data-ui-icon="alert"></i><span>Report damage</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="doc" aria-labelledby="docT"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="docT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper" id="docB"></article></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" type="button" id="dl">Download</button></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), ic = ui.icon; let st = ui.state, paid = false, pod = false, asked = false;
+const W = { default: { h: 'Arrives Tue 29 Dec, 7:10 am', on: 2 }, booked: { h: 'Pick-up today, 2 to 4 pm', on: 0 }, late: { h: 'Arrives Tue 29 Dec, 11:20 am', on: 2 }, delivered: { h: 'Delivered Tue 29 Dec, 7:04 am', on: 5 }, 'charged-more': { h: 'Delivered Tue 29 Dec, 7:04 am', on: 5 } }, SAY = { default: 'on the road', booked: 'booked', late: 'on the road, late', delivered: 'delivered', 'charged-more': 'delivered' };
+function draw() {
+  const w = W[st] || W.default, end = w.on === 5, late = st === 'late'; $('#sub').textContent = `Load 48213, ${SAY[st] || SAY.default}`; $('#h').textContent = w.h;
+  $('#acts').innerHTML = `${st === 'booked' ? '<button class="ui-btn ui-btn--primary" type="button" data-say="Papers and 4 labels sent to the printer">Print papers and labels</button>' : end ? '' : `<button class="ui-btn ${late ? '' : 'ui-btn--primary'}" type="button" data-ui-popover="share">Share tracking</button>`}<button class="ui-btn ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More">${ic('more')}</button>`;
+  $('#note').innerHTML = late ? `<div class="ui-alert ui-alert--warn">${ic('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${asked ? 'Asked for 11 am to 1 pm' : 'It misses the 7 to 9 am slot'}</p><p>${asked ? 'Wetherill Park has not answered yet.' : 'Roadworks at Tarcutta. Wetherill Park is free from 11 am to 1 pm.'}</p></div>${asked ? '' : '<button class="ui-btn ui-btn--primary" type="button" data-slot>Ask for 11 am</button>'}</div>` : ''; $('#note').hidden = !late;
+  const S = [['Dandenong South VIC', '18 Fowler Road. Picked up, 4 pallets', 'Picked up', '28 Dec, 2:10 pm'], ['Albury NSW', 'Change of driver', '', '28 Dec, 6:50 pm'], ['Near Holbrook NSW', 'Seen 2 min ago', 'now', 'Now, 8:40 pm'], ['Goulburn NSW', 'Rest until 4:30 am', '', '28 Dec, 11:40 pm'], ['Wetherill Park NSW', '7 Redfern Street, dock 3. Booked 7 to 9 am', '', late ? '29 Dec, 11:20 am' : end ? '29 Dec, 7:04 am' : '29 Dec, 7:10 am']];
+  $('#stops').innerHTML = S.map((s, i) => { if ((end || st === 'booked') && i === 2) return ''; const c = i < w.on ? 'is-done' : i === w.on ? 'is-now' : ''; return `<li class="${c}"><span><b>${s[0]}</b><small>${st === 'booked' && !i ? '18 Fowler Road, 4 pallets' : end && i === 4 ? '7 Redfern Street. Signed by R. Okafor' : s[1]}</small></span><time>${st === 'booked' && !i ? 'Today, 2 to 4 pm' : s[3]}${c || s[2] ? '' : '<small>expected</small>'}</time></li>`; }).join('');
+  const more = st === 'charged-more', R = [['Freight', 489], ['Fuel', 67.73], ...(more ? [['Waiting at delivery, 1 h', 62]] : []), ['GST', more ? 61.87 : 55.67]], sum = R.reduce((a, r) => a + r[1], 0);
+  $('#rate').innerHTML = R.map((r) => `<dt>${r[0]}</dt><dd>${ui.money(r[1], '')}</dd>`).join('') + `<div class="ui-totals__sum"><dt>${end ? 'Invoiced' : 'Agreed'}</dt><dd>${ui.money(sum)}</dd></div>`;
+  $('#pay').innerHTML = !end ? '' : paid ? `<p class="ui-small ui-muted">${paid}</p>` : more ? '<div class="ui-stack ui-stack--sm"><p><b>$68.20 more than agreed.</b> The truck was unloaded 20 minutes after it arrived.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-pay="Question sent to Tandem Road Freight. Nothing is paid yet.">Question the $62.00</button><button class="ui-btn" type="button" data-pay="$680.60 approved for payment.">Pay it all</button></div></div>' : '<div class="ui-stack ui-stack--sm"><p class="ui-small ui-muted">The same as agreed.</p><div><button class="ui-btn ui-btn--primary" type="button" data-pay="$612.40 approved for payment.">Approve $612.40</button></div></div>';
+  const P = [['Consignment note', 'CN-48213'], ['Labels', '4 pages'], ['Proof of delivery', end || pod ? 'Signed 7:04 am, 2 photos' : 'Comes when it is delivered', end || pod], ['Carrier invoice', end ? 'TRF-9920' : 'Comes after delivery', end]];
+  $('#pap').innerHTML = P.map((p) => `<li>${ic(p[2] === false ? 'clock' : 'file')}<span class="ui-two"><span>${p[0]}</span><small>${p[1]}</small></span>${p[2] === false ? '' : `<button class="ui-btn ui-btn--ghost" type="button" data-doc="${p[0]}" aria-label="Open ${p[0]}">Open</button>`}</li>`).join('');
+}
+document.addEventListener('click', (e) => { const t = (s) => e.target.closest(s); let b;
+  if ((b = t('[data-say]'))) ui.toast(b.dataset.say); if (t('[data-slot]')) { asked = true; draw(); $('#acts button').focus(); ui.toast('Asked for 11 am to 1 pm'); } if ((b = t('[data-pay]'))) { paid = b.dataset.pay; draw(); ui.toast(paid, { action: 'Undo', onAction() { paid = false; draw(); } }); }
+  if ((b = t('[data-doc]'))) { const n = b.dataset.doc; $('#docT').textContent = n; $('#docB').innerHTML = `<h3 class="ui-title">${n}</h3><dl class="ui-dl ui-dl--start"><dt>Load</dt><dd>48213</dd><dt>From</dt><dd>Harrow Supply, 18 Fowler Road, Dandenong South</dd><dt>To</dt><dd>Harrow Supply, 7 Redfern Street, Wetherill Park</dd><dt>Goods</dt><dd>4 pallets, 1,480 kg</dd>${n.startsWith('Proof') ? '<dt>Signed</dt><dd>R. Okafor, Tue 29 Dec, 7:04 am</dd>' : ''}${n.startsWith('Carrier') ? `<dt>Total</dt><dd>${$('#rate .ui-totals__sum dd').textContent}</dd>` : ''}</dl>`; ui.open('doc', b); }
+  if (t('#dl')) { ui.close('doc'); ui.toast(`${$('#docT').textContent} downloaded`); } if (t('#call')) { e.preventDefault(); ui.toast('Calling Malik Osei'); } });
+draw();
+</script>
+</body>
+</html>

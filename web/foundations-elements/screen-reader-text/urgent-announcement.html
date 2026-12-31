@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urgent announcement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 32px; align-items: start; }
+  main > * { min-width: 0; } h2, p { margin: 0; }
+  /* The dark panel: what is heard, word by word. Quiet lines are what the person asked for, bright ones are messages. */
+  .reader { --_dim: color-mix(in oklab, var(--on-strong) 74%, var(--strong)); position: sticky; top: 24px; display: flex; flex-direction: column; padding: 16px 20px 20px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); }
+  .reader__head { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--_dim); font-size: var(--fs-13); } .reader__head h2 { flex: 1; font-size: inherit; font-weight: var(--fw-regular); }
+  .reader .ui-btn { background: transparent; border-color: transparent; color: var(--on-strong); } .reader .ui-btn:hover { background: color-mix(in srgb, var(--on-strong) 16%, transparent); } .reader :focus-visible { outline-color: var(--on-strong); }
+  .said { list-style: none; margin: 0; padding: 0; height: 232px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+  .said li { flex: none; color: var(--_dim); font-size: var(--fs-14); line-height: 20px; overflow-wrap: anywhere; }
+  .said li:last-child { margin-bottom: auto; }
+  .said .is-live { color: var(--on-strong); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .said .is-cut::after { content: " (cut off)"; font-style: italic; }
+  .next { min-height: 20px; margin-top: 10px; color: var(--_dim); font-size: var(--fs-13); line-height: 20px; } .next:empty { visibility: hidden; }
+  @media (max-width: 860px) { html { --bar-bottom: 208px; }
+    main { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 0; }
+    .reader { bottom: 0; top: auto; margin-inline: -16px; padding: 8px 16px 12px; border-radius: var(--r-lg) var(--r-lg) 0 0; } .said { height: 128px; gap: 6px; } .next { margin-top: 4px; }
+  }
+
+  .pay { padding: 20px; display: grid; gap: 20px; } .how { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; } .pay h2 { font-size: var(--fs-16); line-height: 24px; } .sum { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .pay fieldset { margin: 0; } .slot:empty { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Urgent announcement</h1>
+<section aria-label="Take a payment">
+<div class="how"><span id="howName">The error</span><span class="ui-segment" role="group" aria-labelledby="howName" id="how"><button aria-pressed="true" data-value="alert">Cuts in</button><button aria-pressed="false" data-value="status">Waits its turn</button></span></div>
+<div class="ui-card pay">
+<div><h2>Order 4129, Northgate Veterinary Clinic</h2><p class="sum ui-num">$1,284.50</p></div>
+<fieldset class="ui-choices" id="cards"><legend>Pay with</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="card" value="4417" checked><span>Card ending 4417</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="card" value="9920"><span>Card ending 9920</span></label></fieldset>
+<div class="slot" id="alert" role="alert"></div><div class="slot" id="status" role="status"></div>
+<button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Charge $1,284.50</button>
+</div>
+</section>
+<section class="reader" aria-labelledby="readerName"><div class="reader__head"><h2 id="readerName">What a screen reader says</h2><button class="ui-btn ui-btn--sm" id="sound" aria-pressed="false" hidden>Play sound</button></div><ol class="said" id="said"></ol><p class="next" id="next"></p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* What a screen reader makes of an element: its name without anything hidden from it, then what it is, its state and its description. */
+const words = (el) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('[aria-hidden="true"], svg, [hidden]').forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+const byIds = (el, a) => (el.getAttribute(a) || '').split(' ').filter(Boolean).map((i) => words($(i))).filter(Boolean).join(' ');
+function describe(el) {
+  const field = el.matches('input:not([type=radio])'), name = byIds(el, 'aria-labelledby') || el.getAttribute('aria-label') || words(el.labels?.[0]) || words(el), tag = el.tagName;
+  const what = field ? 'edit' : el.type === 'radio' ? 'radio button' : el.getAttribute('role') === 'group' ? 'group' : tag === 'BUTTON' ? 'button' : tag === 'A' ? 'link' : /^H[1-6]$/.test(tag) ? 'heading level ' + tag[1] : '';
+  return [name, what, el.checked && 'checked', el.getAttribute('aria-pressed') === 'true' && 'pressed', el.getAttribute('aria-current') === 'page' && 'current page', el.getAttribute('aria-disabled') === 'true' && 'unavailable', el.getAttribute('aria-invalid') === 'true' && 'invalid entry', field && (el.value || 'blank'), byIds(el, 'aria-describedby')].filter(Boolean).join(', ');
+}
+/* One voice. A key or a press cuts what is being said. A polite message waits for its end, an urgent one cuts it off. */
+const reader = (() => {
+  let now = null, wait = [], timer, sound = false, voice = null;
+  const add = (text, kind) => { const li = document.createElement('li'); li.className = 'is-' + kind; li.textContent = text; $('said').append(li); while ($('said').children.length > 8) $('said').firstChild.remove(); return li; };
+  const showNext = () => { $('next').textContent = wait.length ? 'Waiting: ' + wait[0].text : ''; };
+  const done = () => { clearTimeout(timer); if (!now) return; now.li.textContent = now.text; now = null; const n = wait.shift(); showNext(); if (n) start(n.text, 'live'); };
+  function start(text, kind) {
+    const me = now = { text, kind, li: add('', kind), all: text.split(' '), n: 0 };
+    if (sound && voice) { const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.onboundary = (e) => { if (now === me) me.li.textContent = text.slice(0, e.charIndex + (e.charLength || 0)) || me.all[0]; }; u.onend = u.onerror = () => { if (now === me) done(); }; speechSynthesis.speak(u); me.li.textContent = me.all[0]; return; }
+    const step = () => { if (now !== me) return; me.n += 1; me.li.textContent = me.all.slice(0, me.n).join(' '); timer = setTimeout(me.n < me.all.length ? step : done, me.n < me.all.length ? 170 : 450); };
+    step();
+  }
+  const cut = (mark) => { clearTimeout(timer); if (voice) speechSynthesis.cancel(); if (!now) return; if (mark && now.li.textContent !== now.text) now.li.classList.add('is-cut'); now = null; };
+  const pick = () => { voice = speechSynthesis.getVoices().find((v) => v.localService && v.lang.startsWith('en')) || null; $('sound').hidden = !voice; };
+  if ('speechSynthesis' in window) { pick(); speechSynthesis.addEventListener?.('voiceschanged', pick); addEventListener('pagehide', () => speechSynthesis.cancel()); }
+  $('sound').addEventListener('click', () => { sound = !sound; $('sound').setAttribute('aria-pressed', sound); $('sound').textContent = sound ? 'Stop sound' : 'Play sound'; if (!sound) { speechSynthesis.cancel(); done(); } });
+  return {
+    read(text, kind = 'read') { cut(); wait = []; showNext(); start(text, kind); },
+    typed(ch) { const last = $('said').lastElementChild; cut(); wait = []; showNext(); if (last?.classList.contains('is-typed')) last.textContent += ' ' + ch; else add(ch, 'read').classList.add('is-typed'); },
+    polite(text) { if (now) { wait = [{ text }]; showNext(); } else start(text, 'live'); },
+    urgent(text) { cut(true); wait = []; showNext(); start(text, 'live'); },
+    show(lines, next = '') { cut(); wait = []; $('said').replaceChildren(); lines.forEach(([kind, text, was]) => { const li = add(text, kind); if (was) li.classList.add('is-cut'); }); $('next').textContent = next && 'Waiting: ' + next; },
+  };
+})();
+/* A live region is watched, as a screen reader does it: a change of its text is said. */
+let mute = false;
+const watch = (el) => new MutationObserver(() => { const t = words(el); if (t && !mute) reader[el.getAttribute('role') === 'alert' ? 'urgent' : 'polite'](t); }).observe(el, { childList: true, characterData: true, subtree: true });
+const put = (el, text) => { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 60); };
+document.addEventListener('focusin', (e) => { if (e.target.id !== 'sound' && e.target !== document.body) reader.read(describe(e.target), e.target.tabIndex < 0 ? 'live' : 'read'); }); /* Script put the focus here: that is the message. */
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (b && b.id !== 'sound' && document.activeElement !== b && b.isConnected && document.activeElement === document.body) b.focus({ preventScroll: true }); });
+
+const LONG = 'Order 4129. Northgate Veterinary Clinic. 12 boxes of nitrile gloves, medium. 6 cooling racks. 24 storage tins with lids. Deliver to the side entrance.';
+const BAD = 'Card declined. Nothing was charged. Try another card.'; let how = 'alert', timers = [], paid = false;
+const later = (fn, ms) => timers.push(setTimeout(fn, ms)), stop = () => { timers.forEach(clearTimeout); timers = []; };
+const box = (kind, title, text) => `<div class="ui-alert ui-alert--${kind}">${ui.icon(kind === 'bad' ? 'x-circle' : 'check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p> <p>${text}</p></div></div>`;
+const clear = () => { $('alert').replaceChildren(); $('status').replaceChildren(); };
+const fail = () => { $(how).innerHTML = box('bad', 'Card declined.', 'Nothing was charged. Try another card.'); };
+const well = () => { paid = true; $('status').innerHTML = box('good', 'Paid $1,284.50.', 'The receipt was sent to the clinic.'); };
+const btn = () => { const b = $('go'); b.removeAttribute('aria-busy'); b.textContent = paid ? 'Start again' : 'Charge $1,284.50'; b.classList.toggle('ui-btn--primary', !paid); };
+[$('alert'), $('status')].forEach(watch);
+$('go').addEventListener('click', () => { if ($('go').getAttribute('aria-busy') === 'true') return; stop(); clear(); if (paid) { paid = false; document.querySelector('[value="4417"]').checked = true; btn(); return; }
+  const ok = document.querySelector('[name=card]:checked').value === '9920'; $('go').setAttribute('aria-busy', 'true');
+  /* While the bank thinks, the person reads on. Then the answer arrives. */
+  later(() => reader.read(LONG), 900); later(() => { ok ? well() : fail(); btn(); }, 3300); });
+$('how').addEventListener('ui:change', (e) => { how = e.detail.value; });
+$('cards').addEventListener('change', () => { if (!$('go').hasAttribute('aria-busy')) { clear(); if (paid) { paid = false; btn(); } } });
+function set() { const s = ui.state; stop(); clear(); paid = s === 'paid'; how = s === 'waits' ? 'status' : 'alert'; $('how').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how)); document.querySelector(`[value="${s === 'paid' ? 9920 : 4417}"]`).checked = true; btn();
+  /* What is there when the page opens is not said: only changes are. */
+  mute = true; if (s === 'paid') well(); else if (s !== 'before') fail(); btn(); setTimeout(() => { mute = false; });
+  const press = ['read', 'Charge $1,284.50, button'];
+  reader.show({ before: [['read', 'Card ending 4417, radio button, checked']], waits: [press, ['read', LONG], ['live', BAD]], paid: [press, ['read', LONG], ['live', 'Paid $1,284.50. The receipt was sent to the clinic.']] }[s] || [press, ['read', 'Order 4129. Northgate Veterinary Clinic. 12 boxes of nitrile', true], ['live', BAD]]); }
+document.addEventListener('ui:state', set); set();
+</script>
+</body>
+</html>

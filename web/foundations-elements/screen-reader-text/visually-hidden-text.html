@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visually hidden text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2 { margin: 0; }
+  main { margin-inline: auto; max-width: 960px; padding: 32px 24px; }
+  .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 20px; } .top .ui-segment { margin-right: auto; }
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .two > * { min-width: 0; min-height: 76px; display: flex; align-items: center; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .two > :is(.h) { min-height: 44px; border-top: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .see { border-left: 1px solid var(--line); gap: 12px; } .see.h { border-top: 1px solid var(--line); border-top-left-radius: var(--r-lg); color: var(--text-muted); } .see:nth-last-child(2) { border-bottom: 1px solid var(--line); border-bottom-left-radius: var(--r-lg); }
+  .hear { --_dim: color-mix(in oklab, var(--on-strong) 74%, var(--strong)); background: var(--strong); color: var(--_dim); font-size: var(--fs-16); line-height: 24px; border-top-color: color-mix(in oklab, var(--on-strong) 18%, var(--strong)); } .hear b { color: var(--on-strong); font-weight: var(--fw-strong); }
+  .hear.h { border-top-right-radius: var(--r-lg); font-size: var(--fs-13); } .hear:last-child { border-bottom-right-radius: var(--r-lg); }
+  .hear p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .is-now { background: var(--wash-1); }
+  .bell { position: relative; } .bell .ui-count { position: absolute; top: -6px; right: -8px; }
+  .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: inline-flex; align-items: center; gap: 6px; } .was { color: var(--text-muted); text-decoration: line-through; }
+  .ui-link { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; }
+  @media (max-width: 640px) { main { padding: 16px 12px 32px; } .two { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); } .two > * { padding: 12px; } .two .h { min-height: 40px; } .hear { font-size: var(--fs-14); line-height: 20px; } .big { font-size: var(--fs-16); } .see { flex-wrap: wrap; gap: 4px 8px; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Visually hidden text</h1>
+<div class="top"><span class="ui-segment" role="group" aria-label="Hidden text" id="mode"><button aria-pressed="true" data-value="with">With hidden text</button><button aria-pressed="false" data-value="without">Without</button></span><button class="ui-btn" id="sound" aria-pressed="false" hidden>Play sound</button></div>
+<div class="two" id="two">
+<h2 class="see h">What you see</h2><h2 class="hear h">What a screen reader says</h2>
+<div class="see"><button class="ui-btn ui-btn--icon" data-s><i data-ui-icon="edit"></i><span class="ui-sr">Edit invoice INV-2046</span></button></div>
+<div class="see"><span>Harbour Bakery</span><a class="ui-link" href="#order" data-s>View<span class="ui-sr"> order 4127, Harbour Bakery</span></a></div>
+<div class="see"><button class="ui-btn ui-btn--icon bell" data-s><i data-ui-icon="bell"></i><span class="ui-sr">Notifications, </span><span class="ui-count ui-count--accent">3</span><span class="ui-sr"> unread</span></button></div>
+<div class="see"><span class="big" data-s><i data-ui-icon="arrow-up"></i><span class="ui-sr">Up </span>12%<span class="ui-sr"> on last month</span></span></div>
+<div class="see"><span class="big" data-s><span class="ui-sr">Was </span><s class="was">$48.00</s><span class="ui-sr">, now</span> <span>$36.00</span></span></div>
+<div class="see"><a class="ui-link" href="#prices" data-s>Price list<i data-ui-icon="external sm"></i><span class="ui-sr">, opens in a new tab</span></a></div>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* The right column is read from the left one: every piece of text, hidden words marked, nothing written twice. */
+const pieces = (el, on) => { const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, hid = !!n.parentElement.closest('.ui-sr'); if (n.parentElement.closest('svg') || (hid && !on)) continue; out.push([n.textContent, hid]); }
+  const role = el.tagName === 'BUTTON' ? 'button' : el.tagName === 'A' ? 'link' : ''; if (role) out.push([(out.some(([t]) => t.trim()) ? ', ' : '') + role, false]); return out; };
+const draw = (p, list, upTo = 1e9) => { let left = upTo, h = ''; for (const [t, hid] of list) { const cut = t.slice(0, left); left -= cut.length; h += hid ? '<b>' + esc(cut) + '</b>' : esc(cut); if (left <= 0) break; } p.innerHTML = h; };
+let on = true, sound = false, voice = null, timer;
+const rows = [...document.querySelectorAll('[data-s]')].map((el) => { const cell = document.createElement('div'), p = document.createElement('p'); cell.className = 'hear'; cell.append(p); el.closest('.see').after(cell); return { el, cell, p }; });
+const all = () => { clearTimeout(timer); rows.forEach((r) => { draw(r.p, pieces(r.el, on)); r.el.closest('.see').classList.remove('is-now'); }); };
+/* Reaching or pressing something on the left says it again on the right, word by word, aloud if you want. */
+function say(r) { all(); r.el.closest('.see').classList.add('is-now'); const list = pieces(r.el, on), text = list.map((x) => x[0]).join('');
+  if (sound && voice) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.trim()); u.voice = voice; u.lang = voice.lang; speechSynthesis.speak(u); }
+  let i = 0; const step = () => { i = text.indexOf(' ', i + 1); draw(r.p, list, i < 0 ? 1e9 : i); if (i > 0) timer = setTimeout(step, 170); }; step(); }
+rows.forEach((r) => { r.el.addEventListener('focus', () => say(r)); r.el.addEventListener('click', (e) => { e.preventDefault(); say(r); }); });
+const set = (value) => { on = value === 'with'; $('mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === value)); all(); };
+$('mode').addEventListener('ui:change', (e) => { on = e.detail.value === 'with'; all(); });
+if ('speechSynthesis' in window) { const pick = () => { voice = speechSynthesis.getVoices().find((v) => v.localService && v.lang.startsWith('en')) || null; $('sound').hidden = !voice; }; pick(); speechSynthesis.addEventListener?.('voiceschanged', pick); }
+$('sound').addEventListener('click', () => { sound = !sound; $('sound').setAttribute('aria-pressed', sound); $('sound').textContent = sound ? 'Stop sound' : 'Play sound'; if (sound) say(rows[0]); else speechSynthesis.cancel(); });
+document.addEventListener('ui:state', () => set(ui.state === 'without' ? 'without' : 'with'));
+set('with');
+</script>
+</body>
+</html>

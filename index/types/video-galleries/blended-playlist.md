@@ -75,3 +75,4 @@ The same, one column. Lengths go, the bar stays at the bottom.
 
 - [Audio playlist with player](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/audio-playlist.md): A small player on top, the songs below as lines. Press a line to hear it.
 - [Playlist with Play all](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/playlist-with-play-all.md): A named list with one button that plays it from first to last. Drag the rows to change the order.
+- Alternative to [Shared playlist](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/shared-playlist.md) in Music libraries and playlists: Several people add to one list. Each song shows who added it, and they can take turns.

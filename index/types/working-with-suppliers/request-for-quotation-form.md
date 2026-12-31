@@ -78,6 +78,7 @@ One column: items, dates, files, suppliers. The bar with both buttons stays at t
 - phone: Same form in one column. Items can be repeated from an earlier request in one tap.
 - tablet: Two columns as on a desktop.
 - voice: "Ask our three box suppliers for 2,000 small boxes by the 25th" fills in the form to check.
+- Equivalent to [Ask carriers for bids](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/ask-carriers-for-bids.md) in Freight quotes and load tracking: Send one load to several carriers. Their prices arrive until a set time, and you accept one.
 
 ## Also consider
 

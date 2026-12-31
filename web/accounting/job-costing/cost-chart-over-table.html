@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost chart over table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; }
+  .page { width: 100%; max-width: 1240px; margin-inline: auto; gap: var(--sp-6); } .ui-num { white-space: nowrap; }
+  .answer { font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin-top: 4px; }
+  .bad { color: var(--bad); font-weight: var(--fw-medium); } .end-note { color: var(--text-muted); font-size: var(--fs-13); }
+  .fold { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  @media (max-width: 640px) { .fold { min-height: 44px; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+  .t { width: 100%; } .t td, .t th { height: 48px; } .t thead th { height: 40px; } .t tbody tr { cursor: pointer; } .t .ui-radio { margin-right: 10px; vertical-align: -3px; } .t tr:has(:checked) { background: var(--wash-accent); } .t label { cursor: pointer; } .t tr.sum :is(td, th) { font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); }
+  figure.ui-chart { margin: 0; } figcaption { font-weight: var(--fw-medium); } .of { display: none; }
+  @media (max-width: 640px) { .t, .t tbody { display: block; } .t thead, .t .c { display: none; } .t tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 10px 8px; border-bottom: 1px solid var(--line); min-height: 60px; align-items: center; } .t :is(td, th) { height: auto; padding: 0; border: 0 !important; } .t .of { display: block; grid-column: 1 / -1; padding-left: 30px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular) !important; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#top">Jobs</a></li><li><a href="#top">Okafor kitchen and bathroom</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="top">Costs over time</h1></div><p class="ui-pagehead__lead">Up to 28 December, without GST</p></header>
+  <div><p class="answer" id="answer" aria-live="polite"></p><p class="ui-muted" id="why"></p></div>
+  <figure class="ui-chart" id="chart"></figure>
+  <table class="ui-table t" aria-label="Choose what the chart shows"><thead><tr><th>Show</th><th class="is-num">Budget</th><th class="is-num">Spent</th><th class="is-num">Forecast</th><th class="is-num">Against budget</th><th>Passes the budget</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), whole = (n) => (n < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), sum = (a, f = (x) => x) => a.reduce((t, x) => t + f(x), 0), esc = ui.escape;
+/* ---------- The scenario: the same renovation, eight weeks in. Costs without GST. ---------- */
+const JOB = { price: 50157.25, before: 9044.75 }; /* price with the approved change; profit in the estimate */
+const COSTS = [
+  { id: 'demo', name: 'Demolition', plan: 2700, left: 0, note: '', items: [['14 Nov', 'Hours', 'Strip out, 38 hours', 'Own team', 2356], ['16 Nov', 'Bill', 'Two skip bins', 'Northside Skips', 764]] },
+  { id: 'carp', name: 'Carpentry', plan: 18382, left: 1300, note: 'Vanity fitting and door trims', items: [['18 Nov', 'Bill', 'Cabinets, half in advance', 'Marlow Joinery', 7100], ['24 Nov', 'Bill', 'Timber and plasterboard', 'Fairfield Timber', 1252], ['18 Dec', 'Hours', 'Framing, 24 hours', 'Own team', 1488], ['PO-118', 'Order', 'Cabinets, second half', 'Marlow Joinery', 7100]] },
+  { id: 'plumb', name: 'Plumbing', plan: 6590, left: 2250, note: 'Second fix, 18 hours, and the toilet', items: [['3 Dec', 'Bill', 'First fix, 28 hours', 'Reid Plumbing', 2660], ['8 Dec', 'Bill', 'Burst pipe behind the shower', 'Reid Plumbing', 1650], ['PO-121', 'Order', 'Taps, basin and shower', 'Bathline', 1480]] },
+  { id: 'elec', name: 'Electrical', plan: 6180, left: 1650, change: 1900, note: 'Floor heating', items: [['2 Dec', 'Bill', 'New switchboard', 'Lumen Electrical', 1480], ['PO-124', 'Order', 'Lights, power points and fan', 'Lumen Electrical', 2900]] },
+  { id: 'tile', name: 'Tiling', plan: 5456.5, left: 742.5, note: 'Splashback', items: [['15 Dec', 'Bill', 'Waterproofing', 'Dryline', 1056], ['PO-127', 'Order', 'Wall and floor tiles, laid', 'Tran Tiling', 3658]] },
+  { id: 'paint', name: 'Painting', plan: 1804, left: 1804, note: 'Nothing ordered yet', items: [] }];
+const spent = (c) => sum(c.items.filter((i) => i[1] !== 'Order'), (i) => i[4]), ordered = (c) => sum(c.items.filter((i) => i[1] === 'Order'), (i) => i[4]), end = (c) => spent(c) + ordered(c) + c.left, over = (c) => end(c) - c.plan;
+const gap = (n) => Math.abs(n) < .5 ? 'On budget' : `${whole(Math.abs(n)).slice(1).replace(/^/, '$')} ${n > 0 ? 'over' : 'under'}`;
+/* Cost per week. The first nine weeks are real, the rest is what is ordered and still to buy, in the week it is planned for. */
+const WEEKS = ['2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec', '28 Dec', '4 Jan', '11 Jan', '18 Jan', '25 Jan', '1 Feb'], NOW = 8;
+const BY = { demo: [0, 2356, 764], carp: [0, 0, 7100, 1252, 0, 0, 1488, 0, 0, 0, 7100, 700, 600, 0], plumb: [0, 0, 0, 0, 2660, 1650, 0, 0, 0, 1480, 0, 1250, 1000, 0], elec: [0, 0, 0, 0, 1480, 0, 0, 0, 0, 1450, 1450, 1650, 0, 0], tile: [0, 0, 0, 0, 0, 0, 1056, 0, 0, 0, 1829, 1829, 742.5, 0], paint: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 902, 902] };
+const early = ui.state === 'on-budget'; if (early) { BY.plumb[5] = 0; COSTS[2].items.splice(1, 1); }
+const week = (id, i) => id === 'all' ? sum(COSTS, (c) => BY[c.id][i] || 0) : BY[id][i] || 0, run = (id) => { let t = 0; return WEEKS.map((w, i) => (t += week(id, i))); };
+const ROWS = [{ id: 'all', name: 'Whole job', plan: sum(COSTS, (c) => c.plan), spent: sum(COSTS, spent), end: sum(COSTS, end) }, ...COSTS.map((c) => ({ id: c.id, name: c.name, plan: c.plan, spent: spent(c), end: end(c) }))];
+const pass = (r) => run(r.id).findIndex((v) => v > r.plan + .5), when = (r) => { const i = pass(r); return i < 0 ? 'No' : i <= NOW ? `Since ${WEEKS[i]}` : `Week of ${WEEKS[i]}`; };
+let at = ui.state === 'one-trade' ? 'plumb' : 'all';
+$('rows').innerHTML = ROWS.map((r) => { const g = r.end - r.plan, bad = g > r.plan * .02; return `<tr class="${r.id === 'all' ? 'sum' : ''}" data-id="${r.id}"><th scope="row"><label><input class="ui-radio" type="radio" name="show" value="${r.id}" ${r.id === at ? 'checked' : ''}>${r.name}</label></th><td class="is-num c">${ui.money(r.plan, '')}</td><td class="is-num c">${ui.money(r.spent, '')}</td><td class="is-num c">${ui.money(r.end, '')}</td><td class="is-num ${bad ? 'bad' : ''}">${gap(g)}</td><td class="c">${when(r)}</td><td class="of">Forecast ${whole(r.end)} of ${whole(r.plan)}${pass(r) < 0 ? '' : `, over ${when(r).toLowerCase().replace('week of', 'from').replace(/(nov|dec|jan|feb)/, (m) => m[0].toUpperCase() + m.slice(1))}`}</td></tr>`; }).join('');
+function show() { const r = ROWS.find((x) => x.id === at), i = pass(r), g = r.end - r.plan, name = at === 'all' ? 'The job' : r.name;
+  $('answer').textContent = i < 0 ? `${name} stays within its budget` : i <= NOW ? `${name} has been over budget since the week of ${WEEKS[i]}` : `${name} goes over budget in the week of ${WEEKS[i]}`;
+  $('why').textContent = i < 0 ? `${whole(r.spent)} spent, ${whole(r.end)} expected, ${whole(r.plan)} in the budget.` : `It ends ${gap(g)}. ${i > NOW ? `${i - NOW} weeks left to change something.` : 'The money is spent, so look at what is still to come.'}`;
+  const f = $('chart'); f.innerHTML = `<figcaption>${r.name}: cost so far and forecast</figcaption>`; ui.chart(f, { type: 'line', format: 'money', height: 260, labels: WEEKS, ahead: WEEKS.length - 1 - NOW, series: [{ name: 'Cost', values: run(at), colour: 1 }, { name: 'Budget', values: WEEKS.map(() => r.plan), colour: 2 }] }); }
+$('rows').addEventListener('change', (e) => { at = e.target.value; show(); });
+$('rows').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (r && !e.target.closest('label')) { const i = r.querySelector('input'); if (!i.checked) { i.checked = true; at = i.value; show(); } i.focus({ focusVisible: false }); } });
+show();
+</script>
+</body>
+</html>

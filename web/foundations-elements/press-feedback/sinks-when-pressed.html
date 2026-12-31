@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinks when pressed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, h3, p { margin: 0; }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; } }
+
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; } .cols section { display: grid; gap: 16px; align-content: start; min-width: 0; } h2 { font-size: var(--fs-16); line-height: 24px; } h2 + .cap { margin-top: -16px; }
+  .st { display: grid; gap: 8px; } .hold { display: grid; align-items: center; min-height: 116px; } .st--down .hold > div { border-radius: 14px; outline: 1px dashed var(--line-field); outline-offset: 0; }
+  .st--down { pointer-events: none; } span.k { display: grid; place-content: center; } span.k--card { justify-content: start; }
+  .k { width: 100%; min-height: 72px; padding: 12px 20px; font: inherit; font-size: var(--fs-16); font-weight: var(--fw-medium); border-radius: 14px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out), background-color .18s; }
+  .k--btn { border: 0; background: var(--primary); color: var(--on-primary); } .k--card { display: grid; gap: 2px; min-height: 108px; align-content: center; text-align: start; border: 1px solid var(--line-press); background: var(--surface); color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-regular); } .k--card span { color: var(--text-muted); }
+  .k--key { --_edge: color-mix(in oklab, var(--primary) 70%, var(--text)); border: 0; background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 0 var(--_edge); translate: 0 -3px; }
+  .k:is(.is-down, .is-held) { transition-duration: .06s; } .k--btn.is-down { transform: scale(.97); background: color-mix(in oklab, var(--primary) 88%, var(--text)); } .k--card.is-down { transform: scale(.98); background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .k--key.is-down { transform: translateY(4px); box-shadow: 0 2px 0 var(--_edge); }
+  @media (prefers-reduced-motion: reduce) { .k { transition: none; } .k--btn.is-down, .k--card.is-down { transform: none; } }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .cols section { grid-template-columns: 1fr 1fr; gap: 8px 16px; } h2, h2 + .cap { grid-column: 1 / -1; } h2 + .cap { margin-top: -8px; } .k { padding: 12px; font-size: var(--fs-14); } .hold { min-height: 108px; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Sinks when pressed</h1>
+<div class="cols">
+<section aria-label="Button"><h2>Button</h2><p class="cap">Shrinks to 97%</p><div class="st"><span class="cap">Try it</span><div class="hold"><div><button class="k k--btn " data-k>Send invoice</button></div></div></div><div class="st st--down"><span class="cap">Pressed</span><div class="hold"><div><span class="k k--btn is-down" >Send invoice</span></div></div></div></section>
+<section aria-label="Key with an edge"><h2>Key with an edge</h2><p class="cap">Goes down 4 px</p><div class="st"><span class="cap">Try it</span><div class="hold"><div><button class="k k--key " data-k>Pack order</button></div></div></div><div class="st st--down"><span class="cap">Pressed</span><div class="hold"><div><span class="k k--key is-down" >Pack order</span></div></div></div></section>
+<section aria-label="Card"><h2>Card</h2><p class="cap">Shrinks to 98%</p><div class="st"><span class="cap">Try it</span><div class="hold"><div><button class="k k--card " data-k><b>Harbour Bakery</b><span>Order 4127, $420.00</span></button></div></div></div><div class="st st--down"><span class="cap">Pressed</span><div class="hold"><div><span class="k k--card is-down" ><b>Harbour Bakery</b><span>Order 4127, $420.00</span></span></div></div></div></section>
+</div>
+<p class="ui-sr" role="status" id="say"></p>
+</main>
+<script>
+/* Down in 0.06 s, up in 0.18 s. A quick tap stays down for at least 0.1 s, or nobody would see it. Sliding off lets it come up, and nothing is done. */
+for (const b of document.querySelectorAll('[data-k]')) { let since = 0, t; const box = b.parentElement;
+  const down = () => { clearTimeout(t); since = performance.now(); b.classList.add('is-down'); }, up = () => { clearTimeout(t); t = setTimeout(() => b.classList.remove('is-down'), Math.max(0, 100 - (performance.now() - since))); };
+  let held = false; b.addEventListener('pointerdown', (e) => { if (e.button) return; held = true; down(); });
+  /* The box around it does not shrink, so the edge of the button cannot slip away from under the pointer. */
+  box.addEventListener('pointerleave', () => { if (held) up(); }); box.addEventListener('pointerenter', (e) => { if (held && e.buttons) down(); }); addEventListener('pointerup', () => { if (held) { held = false; up(); } }); b.addEventListener('pointercancel', () => { held = false; up(); });
+  b.addEventListener('keydown', (e) => { if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) { down(); if (e.key === 'Enter') up(); } }); b.addEventListener('keyup', up); b.addEventListener('blur', up);
+  b.addEventListener('click', () => { document.getElementById('say').textContent = b.textContent + ' pressed'; });
+}
+</script>
+</body>
+</html>

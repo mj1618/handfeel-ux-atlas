@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm transfer: talk to the colleague first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .callbar { display: flex; align-items: center; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .callbar > .ui-two { flex: 1; min-width: 0; } .callbar__t { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 8px; vertical-align: 1px; } .live.is-off { background: var(--text-muted); }
+  @media (max-width: 640px) { .callbar { padding: 8px 16px; gap: 8px; } }
+  /* this option */
+  body { background: var(--bg); } .wrap { max-width: 800px; margin: 0 auto; padding: 32px 32px 48px; } .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .now { padding: 28px 28px 8px; text-align: center; } .now h1 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .now p { margin-top: 4px; color: var(--text-muted); } .now p.is-long { color: var(--bad); }
+  .lines { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center; padding: 20px 28px 24px; }
+  .who { display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; padding: 16px 8px; border-radius: var(--r-lg); border: 2px solid transparent; } .who b { overflow-wrap: anywhere; } .who small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .who.on { border-color: var(--good); } .who.held { border: 2px dashed var(--line-field); }
+  .wire { height: 0; border-top: 3px solid var(--good); } .wire.cut { border-top: 2px dashed var(--line-field); }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 16px 28px; border-top: 1px solid var(--line); } .told { padding: 16px 28px 20px; border-top: 1px solid var(--line); } .told .ui-textarea { min-height: 64px; field-sizing: content; }
+  .pick { padding: 0 28px 20px; } .pick ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .pick li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .pick li .ui-two { flex: 1; }
+  @media (max-width: 640px) { .wrap { padding: 12px 16px 40px; } .now { padding: 20px 16px 4px; } .lines { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; } .who { grid-template-columns: 40px minmax(0, 1fr) auto; justify-items: start; align-items: center; text-align: left; gap: 10px; padding: 10px 12px; } .wire { width: 0; height: 14px; border-top: 0; border-left: 3px solid var(--good); margin-left: 32px; } .wire.cut { border-top: 0; border-left: 2px dashed var(--line-field); } .do { padding: 12px 16px; } .do .ui-btn { flex: 1 1 100%; } .told, .pick { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="panel">
+  <div class="now" aria-live="polite"><h1 id="h" tabindex="-1"></h1><p id="p"></p></div>
+  <div class="lines" id="lines"></div>
+  <div class="pick" id="pick" hidden><ul id="people"></ul></div>
+  <div class="do" id="do"></div>
+  <div class="told" id="told"><div class="ui-field"><label class="ui-label" for="note"><span><span id="nl">Leo</span> sees this</span></label><textarea class="ui-textarea" id="note">Espresso machine leaks, tank pressed in twice. Under warranty until December 2028. Hanna asks for a new machine instead of a repair.</textarea></div></div>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape, clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const P = [{ n: 'Leo Marchetti', i: 'LM', c: 2, s: 'Team leader, free' }, { n: 'Kofi Asante', i: 'KA', c: 1, s: 'Repairs, free' }, { n: 'Priya Raghunathan', i: 'PR', c: 5, s: 'Accounts, on a call', busy: 1 }];
+let ph = 'customer', c = P[0], held = 0, t = 0, talk = 212;
+const first = () => c.n.split(' ')[0];
+/* two callers in turn */
+const CALL = [{ n: 'Hanna Lindqvist', f: 'Hanna', i: 'HL', note: $('note').value }, { n: 'Mei Tanaka', f: 'Mei', i: 'MT', note: 'Invoice 2046 came twice. Wants to know which one to pay.' }]; let C = CALL[0];
+const V = {
+  customer: () => [`You are talking to ${C.f}`, '', '<button class="ui-btn ui-btn--primary" data-do="choose">Bring in a colleague</button>'],
+  choose: () => ['Who should take over?', `${C.f} still hears you. She goes on hold when you call.`, '<button class="ui-btn" data-do="customer">Cancel</button>'],
+  ring: () => [`Ringing ${first()}`, `${C.f} is on hold and hears music.`, `<button class="ui-btn" data-do="customer">Back to ${C.f}</button>`],
+  consult: () => [`Only ${first()} hears you`, `${C.f} is on hold and hears music.`, `<button class="ui-btn ui-btn--primary" data-do="over">Hand ${C.f} over</button><button class="ui-btn" data-do="three">Talk all three</button><button class="ui-btn" data-do="swap">Switch to ${C.f}</button><button class="ui-btn ui-btn--ghost" data-do="customer">Let ${first()} go</button>`],
+  swapped: () => [`Only ${C.f} hears you`, `${first()} is on hold.`, `<button class="ui-btn ui-btn--primary" data-do="over">Hand ${C.f} over</button><button class="ui-btn" data-do="three">Talk all three</button><button class="ui-btn" data-do="consult">Switch to ${first()}</button><button class="ui-btn ui-btn--ghost" data-do="customer">Let ${first()} go</button>`],
+  three: () => ['All three hear each other', `Tell ${C.f} that ${first()} takes over.`, `<button class="ui-btn ui-btn--primary" data-do="over">Leave the two of them</button><button class="ui-btn" data-do="consult">${C.f} on hold</button><button class="ui-btn ui-btn--ghost" data-do="customer">Let ${first()} go</button>`],
+  no: () => [`${first()} cannot take it`, `You are back with ${C.f}. She hears you now.`, '<button class="ui-btn ui-btn--primary" data-do="choose">Ask somebody else</button>'],
+  over: () => [`${C.f} is with ${first()}`, 'You are off the call. Your note went along.', '<button class="ui-btn ui-btn--primary" data-do="reset">Next call</button>'] };
+const who = (i, col, n, s, k) => `<div class="who ${k}"><span class="ui-avatar ui-avatar--lg ui-avatar--${col}">${i}</span><b>${E(n)}</b><small>${s}</small></div>`;
+function draw(focus) { const [h, p, b] = V[ph](); $('h').textContent = h; $('p').textContent = p; $('do').innerHTML = b; $('nl').textContent = first();
+  const you = ph !== 'over', hOn = ['customer', 'choose', 'three', 'swapped', 'no'].includes(ph), cIn = ['ring', 'consult', 'three', 'swapped', 'over'].includes(ph), cOn = ph === 'consult' || ph === 'three';
+  $('pick').hidden = ph !== 'choose'; $('lines').hidden = ph === 'choose' || ph === 'over'; $('told').hidden = !['ring', 'consult', 'three', 'swapped'].includes(ph);
+  $('lines').innerHTML = who(C.i, 3, C.n, hOn ? 'Hears you' : '<span id="held"></span>', hOn ? 'on' : 'held') + `<div class="wire ${hOn ? '' : 'cut'}"></div>` + who('NR', 6, 'You', 'Speaking', you ? 'on' : '') + `<div class="wire ${cOn ? '' : 'cut'}" ${cIn ? '' : 'style="visibility:hidden"'}></div>` + (cIn ? who(c.i, c.c, c.n, cOn ? 'Hears you' : ph === 'ring' ? 'Ringing' : 'On hold', cOn ? 'on' : 'held') : '<div></div>');
+  $('people').innerHTML = P.map((x, i) => `<li><span class="ui-avatar ui-avatar--${x.c}">${x.i}</span><span class="ui-two"><span>${x.n}</span><small>${x.s}</small></span>${x.busy ? '' : `<button class="ui-btn" data-p="${i}" aria-label="Call ${x.n}">Call</button>`}</li>`).join(''); tick(0);
+  if (focus) { $('h').focus(); ui.settle($('do')); } }
+function to(n) { if (!['ring', 'consult'].includes(n) || !['ring', 'consult'].includes(ph)) held = 0; ph = n; t = 0; draw(true); }
+function tick(n = 1) { if (n) { talk++; if (ph === 'ring' || ph === 'consult') held++; } if ($('held')) $('held').textContent = `On hold ${clock(held)}`; const long = (ph === 'consult' || ph === 'ring') && held >= 60; $('p').classList.toggle('is-long', long); if (long) $('p').textContent = `${C.f} has waited over a minute. Go back and tell her.`; if (ph === 'customer') $('p').textContent = clock(talk); }
+$('do').onclick = e => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; if (d === 'swap') to('swapped'); else if (d === 'reset') { talk = 0; C = CALL[C === CALL[0] ? 1 : 0]; $('note').value = C.note; to('customer'); } else to(d); };
+$('people').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { c = P[+b.dataset.p]; to('ring'); } };
+const S = ui.state; setInterval(() => { if (window.hf?.paused) return; tick(); if (ph === 'ring' && S !== 'ringing' && ++t === 3) to(c.i === 'KA' ? 'no' : 'consult'); }, 1000);
+if (S === 'default') { ph = 'consult'; held = 24; } if (S === 'ringing') ph = 'ring'; if (S === 'choose-a-colleague') ph = 'choose'; if (S === 'all-three') ph = 'three'; if (S === 'long-hold') { ph = 'consult'; held = 65; } if (S === 'declined') { c = P[1]; ph = 'no'; } if (S === 'handed-over') ph = 'over'; if (S === 'before') ph = 'customer';
+draw();
+</script>
+</body>
+</html>

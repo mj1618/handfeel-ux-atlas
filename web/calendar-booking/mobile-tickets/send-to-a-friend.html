@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a ticket to a friend</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 960px; margin-inline: auto; padding: 40px 32px; } .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; align-items: start; } .side { display: grid; gap: 16px; min-width: 0; } .side h2, .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.tk { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; min-width: 0; }
+.tk__top { display: grid; gap: 2px; padding: 16px 20px; background: var(--tone); color: oklch(1 0 0); } .tk__top b { font-size: 18px; line-height: 26px; } .tk__top span { font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 20px 18px; text-align: center; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 20px; border: 0; background: oklch(1 0 0); color: oklch(.2 0 0); font: inherit; min-width: 0; } .code svg.qr { width: min(100%, 216px); display: block; } .code .n { font-variant-numeric: tabular-nums; }
+.demo { justify-self: center; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .row > :nth-child(1):not(input):not(.ui-avatar):not(svg) { flex: 1; min-width: 0; } .grow { flex: 1; min-width: 0; } .row small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row > .ui-btn, .row > .ui-num { flex: none; }
+.tick { width: 56px; height: 56px; color: var(--good); }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 28px; } }
+/* this option */
+main { max-width: 880px; } .ev { display: grid; gap: 4px; margin-bottom: 28px; } .ev h1 { font-size: 24px; line-height: 32px; } .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start; } .part { display: grid; gap: 12px; min-width: 0; } .seats { display: grid; gap: 8px; }
+.seat { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: 12px; min-width: 0; cursor: pointer; } .seat:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .seat:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .seat.is-out { cursor: default; border-color: var(--line); background: var(--surface-2); } .seat b { font-variant-numeric: tabular-nums; } .seat .ui-btn { flex: none; }
+.people { display: flex; flex-wrap: wrap; gap: 4px; } .who { display: grid; justify-items: center; gap: 6px; flex: 1 1 72px; min-width: 72px; padding: 10px 4px; border: 1px solid transparent; border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; } .who:hover { background: var(--wash-1); } .who[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); } .foot { display: grid; gap: 8px; margin-top: 8px; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ev { margin-bottom: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="ev"><h1 class="ui-title">Send a ticket</h1><p class="ui-muted">New Year Concert, Harbour Hall. Thursday 31 December, 7:30 pm</p></header>
+  <div class="ui-alert ui-alert--info" id="closed" hidden style="margin-bottom:20px"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Sending opens on Wednesday 30 December, 7:30 pm</p><p>The hall opens it one day before. We will send you a message.</p></div></div>
+  <div class="cols">
+    <section class="part" aria-labelledby="s-h"><h2 id="s-h">1. Which seats?</h2><div class="seats" id="seats"></div></section>
+    <section class="part" aria-labelledby="p-h" id="to"><h2 id="p-h">2. Who gets them?</h2>
+      <div class="people" id="people" role="group" aria-label="People you sent tickets to before"></div>
+      <div class="ui-field"><label class="ui-label" for="mail">Or their email or mobile number</label><input class="ui-input ui-input--xl" id="mail" autocomplete="off" placeholder="name@company.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="send"></button><p class="sub">The seat stays yours until they accept. You can take it back until then.</p></div>
+    </section>
+  </div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const clock = (m, s) => { m = (Math.floor(m) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${s === undefined ? '' : ':' + String(s).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const SHOW = { name: 'New Year Concert', place: 'Harbour Hall', when: 'Thursday 31 December, 7:30 pm', gate: 'C', row: '14' };
+/* ---- this option ---- */
+const PEOPLE = [['Malik Osei', 'malik@osei.example', 2], ['Ailsa McKinnon', 'ailsa@mckinnon.example', 1], ['Tomasz Wiśniewski', 'tomasz@wisniewski.example', 5]]; let seats, who, closed;
+const initials = (n) => n.split(' ').map((w) => w[0]).join('');
+const chosen = () => seats.filter((s) => s.on && s.st === 'mine');
+const drawSeats = () => { $('#seats').innerHTML = seats.map((s, i) => s.st === 'mine'
+  ? `<label class="seat"><input class="ui-check ui-check--lg" type="checkbox" data-i="${i}" ${s.on ? 'checked' : ''} ${closed ? 'disabled' : ''}><span class="grow"><b>Row 14, seat ${s.seat}</b></span></label>`
+  : `<div class="seat is-out"><span class="grow"><b>Row 14, seat ${s.seat}</b><span class="sub" style="color:var(--text)">${s.st === 'wait' ? `Waiting for ${esc(s.to)}. Sent just now.` : `${esc(s.to)} has it. Your code no longer works.`}</span></span>${s.st === 'wait' ? `<button class="ui-btn ui-btn--sm" type="button" data-back="${i}" aria-label="Take back seat ${s.seat}">Take back</button>` : icon('check')}</div>`).join('')
+  + (seats.some((s) => s.st === 'wait') ? '<button class="ui-btn ui-btn--link demo" type="button" data-accept>Demo: they accept</button>' : ''); drawBtn(); };
+const drawPeople = () => { $('#people').innerHTML = PEOPLE.map(([n, m, c], i) => `<button class="who" type="button" data-p="${i}" aria-pressed="${who === i}" ${closed ? 'disabled' : ''}><span class="ui-avatar ui-avatar--lg ui-avatar--${c}">${initials(n)}</span><span>${n.split(' ')[0]}</span></button>`).join(''); };
+const target = () => who !== null ? PEOPLE[who][0].split(' ')[0] : $('#mail').value.trim();
+const drawBtn = () => { const c = chosen(), t = target(), b = $('#send'), w = c.length > 1 ? `${c.length} tickets` : c.length ? `seat ${c[0].seat}` : ''; b.textContent = !c.length ? 'Choose a seat first' : t ? `Send ${w} to ${t}` : `Send ${w}`; b.disabled = closed || !c.length; };
+$('#seats').addEventListener('change', (e) => { seats[e.target.dataset.i].on = e.target.checked; drawBtn(); });
+$('#seats').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (b) { const s = seats[b.dataset.back]; s.st = 'mine'; s.on = false; drawSeats(); $(`[data-i="${b.dataset.back}"]`).focus(); ui.say(`Seat ${s.seat} is yours again`); } if (e.target.closest('[data-accept]')) { seats.forEach((s) => { if (s.st === 'wait') s.st = 'gone'; }); drawSeats(); ui.say('Your friend has the ticket now'); ($('[data-i]') || $('#mail')).focus(); } });
+$('#people').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; who = who === +b.dataset.p ? null : +b.dataset.p; $('#mail').value = ''; err(''); $$('.who').forEach((x, i) => x.setAttribute('aria-pressed', who === i)); drawBtn(); });
+const err = (t) => { $('#mail-e').hidden = !t; $('#mail-e span').textContent = t; t ? $('#mail').setAttribute('aria-invalid', 'true') : $('#mail').removeAttribute('aria-invalid'); };
+$('#mail').addEventListener('input', () => { if (who !== null) { who = null; $$('.who').forEach((x) => x.setAttribute('aria-pressed', false)); } err(''); drawBtn(); });
+$('#mail').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#send').click(); });
+$('#send').addEventListener('click', () => { const v = $('#mail').value.trim(); if (who === null && !/^\S+@\S+\.\S+$/.test(v) && v.replace(/[\s+()-]/g, '').search(/^\d{8,15}$/) < 0) { err(v ? 'Write an email such as name@company.example, or a mobile number' : 'Choose a person, or write their email or number'); return $('#mail').focus(); }
+  const t = target(), c = chosen(); c.forEach((s) => { s.st = 'wait'; s.on = false; s.to = t; }); who = null; $('#mail').value = ''; drawPeople(); drawSeats(); ui.say(`Waiting for ${t}`); $('[data-back]').focus(); });
+onState((st) => { closed = st === 'not-yet-allowed'; who = 0; seats = [22, 23, 24, 25].map((n, i) => ({ seat: n, st: 'mine', on: i === 1 })); if (st === 'waiting' || st === 'accepted') { Object.assign(seats[1], { st: st === 'waiting' ? 'wait' : 'gone', to: 'Malik', on: false }); who = null; } if (closed) { who = null; seats[1].on = false; } $('#closed').hidden = !closed; $('#mail').disabled = closed; drawPeople(); drawSeats(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent assist panel during a call</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .callbar { display: flex; align-items: center; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .callbar > .ui-two { flex: 1; min-width: 0; } .callbar__t { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 8px; vertical-align: 1px; } .live.is-off { background: var(--text-muted); }
+  @media (max-width: 640px) { .callbar { padding: 8px 16px; gap: 8px; } }
+  /* this option */
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: calc(100vh - 69px); }
+  .help { padding: 28px 32px 40px; min-width: 0; background: var(--surface); } .talk { border-left: 1px solid var(--line); background: var(--bg); padding: 20px 24px; min-width: 0; }
+  .talk h2, .old h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .hint { max-width: 720px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+  .heard { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; margin-bottom: 8px; overflow-wrap: anywhere; } .hint h1 { font-size: 28px; line-height: 36px; text-wrap: balance; } .hint .why { margin-top: 8px; line-height: 22px; }
+  .hint .ui-row { margin-top: 20px; flex-wrap: wrap; } .hint .rate { margin-left: auto; display: flex; gap: 4px; }
+  .src { margin: 16px 0 0; padding: 12px 16px; border-left: 2px solid var(--line-press); line-height: 22px; } .src small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .new { margin-bottom: 12px; max-width: 720px; } .old { margin-top: 32px; max-width: 720px; } .old ul, .talk ol { list-style: none; margin: 0; padding: 0; }
+  .old button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .old button span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .old button:hover { background: var(--wash-1); }
+  .find { max-width: 720px; margin-top: 28px; } .found { margin-top: 8px; }
+  .talk li { margin-top: 14px; line-height: 20px; } .talk li b { display: block; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-muted); } .talk li mark { border-radius: 2px; }
+  .listen { max-width: 720px; padding: 32px 0; } .listen h1 { font-size: var(--fs-20); line-height: 28px; } .listen p { margin-top: 6px; color: var(--text-muted); }
+  @media (max-width: 860px) { .desk { grid-template-columns: minmax(0, 1fr); min-height: 0; } .help { padding: 16px 16px 24px; } .hint { padding: 16px; } .talk { border: 0; border-top: 1px solid var(--line); padding: 16px 16px 40px; } .hint h1 { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<header class="callbar"><span class="ui-avatar ui-avatar--3">HL</span><span class="ui-two"><span><b>Hanna Lindqvist</b></span><small>Espresso machine, order #4182</small></span><span class="callbar__t"><span class="live" id="dot"></span><span id="clock">2:14</span></span>
+  <button class="ui-btn ui-btn--icon ui-btn--toggle" data-ui-press aria-pressed="false" data-ui-tip="Mute me"><i data-ui-icon="mic"></i></button><button class="ui-btn" id="end">End call</button></header>
+<main class="desk">
+  <section class="help" aria-label="Agent assist"><div class="new" id="new" hidden><button class="ui-btn ui-btn--block ui-btn--soft" id="show"></button></div><div id="now" aria-live="polite"></div>
+    <div class="find"><div class="ui-field"><label class="ui-label" for="q">Look something up</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Warranty, refund, courier" data-ui-key="/"><kbd class="ui-kbd">/</kbd></div></div><ul class="ui-list found" id="found"></ul></div>
+    <div class="old" id="old" hidden><h2>Earlier in this call</h2><ul id="past"></ul></div></section>
+  <section class="talk" aria-label="What is said"><h2>What is said</h2><ol id="log"></ol></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+const HINTS = {
+  tank: { heard: 'There is water under it every morning.', say: 'Ask her to press the water tank down until it clicks', why: 'A loose tank is the most common reason for water below this machine.', src: 'Help article: Water under the machine', text: 'Take the tank out, wipe the seal, press it back in until it clicks. Run one cup and look again.', words: 'leak water tank seal' },
+  cover: { heard: 'Is it still under warranty?', say: 'Yes, covered until 14 December 2028', why: 'Delivered on 14 December 2026, with two years of cover. Leaks are included.', act: 'Start a repair', done: 'Repair started', src: 'Warranty terms, section 2', text: 'We repair or replace the machine free of charge for two years from the day of delivery. Leaks, heating and the pump are covered.', words: 'warranty cover guarantee' },
+  time: { heard: 'How long does a repair take?', say: 'Pick-up tomorrow, back on Wednesday 6 January', why: 'Repairs take 5 working days now. New Year’s Day is not one of them.', act: 'Book pick-up for tomorrow', done: 'Pick-up booked', src: 'Repair times, updated today', text: 'Coffee machines: 5 working days from pick-up. Courier slots tomorrow: 8 am to 12 pm, 1 pm to 6 pm.', words: 'courier pick-up repair time days' },
+  money: { heard: 'Can I not just have my money back?', say: 'Yes, until 13 January: $640.00', why: 'It is within 30 days of delivery. She sends the machine back first, postage is free.', act: 'Start a refund', done: 'Refund started', src: 'Returns policy, section 4', text: 'Within 30 days of delivery the customer may choose their money back instead of a repair. The refund is paid when the machine has arrived.', words: 'refund money return back' } };
+const TALK = [['c', 'Hi, my espresso machine leaks. There is water under it every morning.', 'tank'], ['a', 'I am sorry, Hanna. Could you press the water tank down until it clicks?'], ['c', 'I did that. It still leaks. Is it still under warranty?', 'cover'], ['a', 'One moment, I am checking that for you.'], ['a', 'Yes, you are covered until December 2028.'], ['c', 'Good. How long does a repair take? I am away from the 8th.', 'time'], ['a', 'We pick it up tomorrow and you have it back on Wednesday the 6th.'], ['c', 'Hm. Can I not just have my money back?', 'money'], ['a', 'You can, until 13 January. Which would you like?']];
+let at = 0, now = null, past = [], wait = null, secs = 134, ended = false, live = true; const did = {};
+const inUse = () => { const c = $('now').querySelector('.hint'); return c && (c.matches(':hover') || c.contains(document.activeElement)); };
+function card(id) { const h = HINTS[id]; now = id; $('now').innerHTML = `<article class="hint"><p class="heard">${h.free ? 'You looked up' : 'Hanna:'} “${E(h.heard)}”</p><h1>${E(h.say)}</h1><p class="why">${E(h.why)}</p>
+  <blockquote class="src" id="src" hidden>${E(h.text)}<small>${E(h.src)}</small></blockquote>
+  <div class="ui-row">${h.act ? `<button class="ui-btn ${did[id] ? 'ui-btn--done' : 'ui-btn--primary'}" ${did[id] ? 'aria-disabled="true"' : ''} id="act">${did[id] ? h.done : h.act}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--fold" data-ui-toggle="src" aria-expanded="false">Read the source</button><span class="rate"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rate="up" aria-label="This helped" data-ui-tip="This helped"><svg class="ui-icon" aria-hidden="true"><use href="#i-thumb-up"/></svg></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rate="down" aria-label="Wrong hint" data-ui-tip="Wrong hint"><svg class="ui-icon" aria-hidden="true"><use href="#i-thumb-down"/></svg></button></span></div></article>`; }
+function listen(title = 'Listening', text = 'A hint shows up here when Hanna asks something you can look up.') { now = null; $('now').innerHTML = `<div class="listen"><h1>${title}</h1><p>${text}</p></div>`; }
+function older() { $('old').hidden = !past.length; $('past').innerHTML = past.map(id => `<li><button data-old="${id}"><span>${E(HINTS[id].say)}</span>${ui.icon('chevron-right', 'sm')}</button></li>`).join(''); }
+function swap(id) { if (now && now !== id && !past.includes(now)) past.unshift(now); past = past.filter(p => p !== id); wait = null; $('new').hidden = true; card(id); older(); }
+/* a card that is being used is never taken away: the next one waits above it */
+function hint(id) { if (now && inUse()) { wait = id; $('show').textContent = `New hint: ${HINTS[id].say}`; $('new').hidden = false; } else swap(id); }
+function line([who, text, id], quiet) { const li = document.createElement('li'); li.innerHTML = `<b>${who === 'c' ? 'Hanna' : 'You'}</b>${id ? E(text).replace(E(HINTS[id].heard), m => `<mark>${m}</mark>`) : E(text)}`; $('log').append(li); if (id) quiet ? (now = id, card(id)) : hint(id); }
+function step(quiet) { if (at < TALK.length) { const t = TALK[at++]; if (quiet && t[2] && now) past.unshift(now); line(t, quiet); older(); } }
+$('show').onclick = () => { swap(wait); $('now').querySelector('button').focus(); };
+$('past').onclick = e => { const b = e.target.closest('[data-old]'); if (b) { swap(b.dataset.old); $('now').querySelector('button').focus(); } };
+$('now').onclick = e => { const id = now, a = e.target.closest('#act'), r = e.target.closest('[data-rate]');
+  if (a && !did[id]) { did[id] = 1; a.className = 'ui-btn ui-btn--done'; a.setAttribute('aria-disabled', 'true'); a.textContent = HINTS[id].done; ui.toast(HINTS[id].done, { action: 'Undo', onAction() { delete did[id]; if (now === id) card(id); } }); }
+  if (r?.dataset.rate === 'up') { r.setAttribute('aria-pressed', 'true'); r.classList.add('ui-btn--toggle'); ui.say('Thank you'); }
+  if (r?.dataset.rate === 'down') { now = null; if (wait) swap(wait); else listen('Hint removed', 'It will not come up again in this call.'); ui.toast('Marked as wrong', { action: 'Undo', onAction() { swap(id); } }); } };
+$('q').oninput = () => { const q = $('q').value.trim(), hits = q ? Object.keys(HINTS).filter(k => !HINTS[k].free && ui.matches(`${HINTS[k].words} ${HINTS[k].say} ${HINTS[k].src}`, q)) : []; $('found').innerHTML = !q ? '' : hits.length ? hits.map(k => `<li><button class="ui-list__row" data-hit="${k}" style="width:100%"><span class="ui-two ui-two--wrap"><span>${E(HINTS[k].say)}</span><small>${E(HINTS[k].src)}</small></span></button></li>`).join('') : `<li class="ui-list__row"><span>Nothing about “${E(q)}”. Ask your team leader.</span></li>`; };
+$('q').onkeydown = e => { if (e.key === 'Enter') { const b = $('found').querySelector('[data-hit]'); if (b) b.click(); } if (e.key === 'ArrowDown') { const b = $('found').querySelector('[data-hit]'); if (b) { e.preventDefault(); b.focus(); } } };
+$('found').onclick = e => { const b = e.target.closest('[data-hit]'); if (b) { swap(b.dataset.hit); $('q').value = ''; $('q').oninput(); $('now').querySelector('button').focus(); } };
+$('end').onclick = () => { if (ended) return; ended = true; $('dot').classList.add('is-off'); $('end').textContent = 'Call ended'; $('end').setAttribute('aria-disabled', 'true'); wait = null; $('new').hidden = true; const done = Object.keys(did).map(k => HINTS[k].done); listen('Call ended', done.length ? `For your note: ${done.join(', ').toLowerCase()}.` : 'Nothing was started in this call.'); };
+const S = ui.state;
+if (S === 'default') { for (let i = 0; i < 3; i++) step(true); }
+if (S === 'listening') { line(['a', 'Larkfield Home, this is Nadia. How can I help?']); listen(); }
+if (S === 'no-answer') { step(true); at = 99; line(['c', 'Do you also sell the machine in green?']); past = ['tank']; older(); listen('No sure answer found', 'Hanna: “Do you also sell the machine in green?” Tell her you will check, or look it up below.'); }
+if (S === 'not-recorded') { live = false; $('log').innerHTML = '<li>Hanna does not want the call written down.</li>'; listen('No hints in this call', 'Hanna said no to the transcript. You can still look things up.'); }
+if (S === 'new-hint-waits') { for (let i = 0; i < 3; i++) step(true); at = 5; line(['a', TALK[3][1]]); line(['a', TALK[4][1]]); $('log').insertAdjacentHTML('beforeend', `<li><b>Hanna</b>Good. <mark>${HINTS.time.heard}</mark> I am away from the 8th.</li>`); at = 6; wait = 'time'; $('show').textContent = `New hint: ${HINTS.time.say}`; $('new').hidden = false; }
+let beat = 0; setInterval(() => { if (ended || window.hf?.paused) return; secs++; $('clock').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; if (live && !(S === 'no-answer') && !wait && ++beat % 6 === 0) step(); }, 1000);
+</script>
+</body>
+</html>

@@ -57,7 +57,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Request access `request-access` | flow | 59 | reviewed | `share-dialogs` `error-pages` | 3 of 6 | Ask the owner to let you in, and hear the answer |
 | Change password `change-password` | flow | 58 | reviewed | `profile-security` | 1 of 4 | Set a new password while signed in |
 | Check your email screen `check-your-email` | screen | 58 | built | `sign-in-messages` | 4 of 4 | Say where the link went, and what if nothing arrives |
-| Hidden text for screen readers `hidden-text-for-screen-readers` | component | 58 | mapped |  | 0 of 0 | Text only assistive technology reads |
+| Hidden text for screen readers `hidden-text-for-screen-readers` | component | 58 | built | `screen-reader-text` | 1 of 1 | Text only assistive technology reads |
 | Save and come back later `save-and-return` | flow | 58 | reviewed | `multi-step-forms` | 4 of 4 | Leave a long form half done and carry on another day or device |
 | Confirm it is you before a risky step `step-up-check` | flow | 58 | reviewed | `extra-checks` | 1 of 3 | Ask for a fresh proof just before money, secrets or deletion |
 | Task list page for a long application `task-list-form` | page | 58 | reviewed | `multi-step-forms` | 2 of 3 | Show the parts of a long form with their state, done in any order |
@@ -167,7 +167,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Form filled by several people `second-signer` | flow | 34 | reviewed | `multi-step-forms` | 2 of 4 | Each person fills and confirms a part of one form |
 | Choose or change a PIN `set-pin` | flow | 34 | built | `id-number-fields` | 1 of 4 | Set a short code for a device, card or till, and repeat it once |
 | You are all set `setup-finished` | section | 34 | built | `result-messages` | 2 of 4 | Close the set-up with a clear first thing to do |
-| Touch gestures `touch-gestures` | component | 34 | mapped, brief ready |  | 0 of 0 | Finger moves as input |
+| Touch gestures `touch-gestures` | component | 34 | built | `touch-gestures` | 4 of 4 | Finger moves as input |
 | Tell us about a change `update-details-everywhere` | flow | 34 | built | `account-changes` | 1 of 1 | Change a detail once for several bodies |
 | Complaint form `complaint-form` | flow | 33 | reviewed | `contact-pages` `form-layouts` | 2 of 3 | Send a formal complaint and get a number and a date |
 | Join with a code `join-with-code` | flow | 33 | built | `polls` | 2 of 4 | Type a short code or scan to get into a room, class or game |
@@ -186,7 +186,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Preparing your plan screen `preparing-your-plan` | screen | 30 | mapped |  | 0 of 4 | Fill the wait after the questions by showing how the answers are used |
 | Install an app or program `software-install` | section | 30 | built | `app-listings` | 1 of 6 | Choose place and options, then put a program on the device |
 | Work email needed `work-email-required` | component | 30 | built | `personal-details-fields` | 1 of 2 | Ask for a company address and offer a way on without one |
-| Screen reader announcement `screen-reader-announcement` | element | 29 | mapped |  | 0 of 5 | Says a change aloud to people who cannot see it |
+| Screen reader announcement `screen-reader-announcement` | element | 29 | built | `screen-reader-text` | 5 of 6 | Says a change aloud to people who cannot see it |
 | Wi-Fi sign-in page `captive-portal` | page | 28 | mapped |  | 0 of 4 | Get online in a hotel, café or office after agreeing or signing in |
 | Add a fingerprint or face `fingerprint-enrolment` | flow | 28 | mapped |  | 0 of 3 | Scan a finger or face until the device knows it |
 | Support needs and language `other-support-needs` | flow | 28 | mapped |  | 0 of 3 | Ask what help, format or interpreter someone needs to take part |

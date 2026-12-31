@@ -82,4 +82,5 @@ First the list. A request opens as its own page with “All requests” on top; 
 - [Work request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/work-request-form.md): Four short questions. After sending you see who reads it and by when you get an answer.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- Alternative to [RICE score table](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/rice-score-table.md) in Putting ideas and tasks in order of importance: Reach, effect, certainty and weeks per idea. The table works out a score and sorts itself.
 - Alternative to [Swap for planned work](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests/swap-for-planned-work.md): The date stays. Tick planned work that can wait until the new wish fits in.

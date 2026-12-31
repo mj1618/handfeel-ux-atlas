@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two at a time (pairwise comparison)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .grip { cursor: grab; touch-action: none; color: var(--text-muted); } .is-lift { position: relative; z-index: 3; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); } .is-lift .grip { cursor: grabbing; }
+  .t { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ui-page { max-width: 920px; margin-inline: auto; } .ask { display: grid; gap: 24px; align-content: center; min-height: min(620px, 86vh); } .ask[hidden], #end[hidden] { display: none; } .ask h1 { margin: 0; text-align: center; font: 600 var(--fs-32)/1.200 var(--font-display); }
+  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; } .pair > span { color: var(--text-muted); } .pick { position: relative; min-height: 220px; padding: 28px; display: grid; place-content: center; gap: 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: 600 var(--fs-20)/1.300 var(--font-ui); text-align: center; cursor: pointer; transition: border-color var(--dur-1), background var(--dur-1); overflow-wrap: anywhere; } .pick small { font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .pick:hover { background: var(--wash-1); border-color: var(--accent); } .pick.is-won { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pick kbd { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); } .low { display: flex; align-items: center; justify-content: center; gap: 8px; } .far { display: grid; gap: 6px; max-width: 320px; width: 100%; margin: 0 auto; text-align: center; }
+  h1:focus { outline: none; } #end { max-width: 640px; width: 100%; margin-inline: auto; } #rank { list-style: none; margin: 0; padding: 0; } #rank li { display: flex; gap: 14px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } #rank b { width: 24px; text-align: right; font-variant-numeric: tabular-nums; } #rank span { flex: 1; min-width: 0; padding: 8px 0; } #rank li:first-child span { font-weight: 600; font-size: var(--fs-16); }
+  @media (max-width: 640px) { .ask { gap: 16px; } .ask h1 { font-size: var(--fs-24); } .pair { grid-template-columns: minmax(0, 1fr); gap: 8px; text-align: center; } .pick { min-height: 148px; padding: 16px; font-size: 18px; } .pick kbd, .keys { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="ask" id="ask"><h1>Which one first?</h1><div class="pair"><button class="pick" id="a"></button><span>or</span><button class="pick" id="b"></button></div><div class="low"><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Back</button><button class="ui-btn" id="skip">Cannot decide</button></div><div class="far"><progress class="ui-progress" id="bar" max="100" aria-label="How far you are"></progress><span class="ui-small ui-muted" id="left" role="status"></span></div></section>
+  <section class="ui-stack" id="end" hidden><h1 class="ui-title" id="won" tabindex="-1"></h1><p class="ui-muted" id="note" style="margin:0"></p><ol id="rank"></ol><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="copy">Copy the order</button><button class="ui-btn" id="undo2">Change the last answer</button><button class="ui-btn" id="again">Start again</button></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* rows glide to their new place: measure, change, measure again */
+const flip = (rows, change) => {
+  const was = new Map(rows().map((r) => [r.dataset.id, r.getBoundingClientRect().top])); change(); if (calm.matches) return;
+  rows().forEach((r) => { const a = was.get(r.dataset.id); if (a === undefined) return; const d = a - r.getBoundingClientRect().top; if (Math.abs(d) > 1) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+};
+/* drag a row by its handle (.grip), or focus the handle and use the arrow keys. `moved(row, done)` runs after every step and at the end */
+const sortable = (list, moved) => {
+  const rows = () => [...list.children].filter((x) => x.dataset.id), say = (li) => ui.say(`${li.dataset.name}, place ${rows().indexOf(li) + 1} of ${rows().length}`);
+  const step = (li, by) => { const all = rows(), o = all[all.indexOf(li) + by]; if (!o) return false; by < 0 ? o.before(li) : o.after(li); return true; };
+  list.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault();
+    const li = g.closest('[data-id]'); let ok; flip(rows, () => { ok = step(li, e.key === 'ArrowUp' ? -1 : 1); if (ok) moved(li, true); }); g.focus(); if (ok) say(li);
+  });
+  list.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true });
+    const li = g.closest('[data-id]'), first = rows().indexOf(li); let y0 = e.clientY, y = y0, live = true; li.classList.add('is-lift');
+    const swap = (o, by) => { const a = li.offsetTop; step(li, by); moved(li, false); y0 += li.offsetTop - a; };
+    const place = () => { for (let n = 0; n < 40; n++) { const all = rows(), i = all.indexOf(li), up = all[i - 1], dn = all[i + 1], d = y - y0; if (dn && li.offsetTop + d + li.offsetHeight > dn.offsetTop + dn.offsetHeight / 2 && d > 0) swap(dn, 1); else if (up && li.offsetTop + d < up.offsetTop + up.offsetHeight / 2 && d < 0) swap(up, -1); else break; } li.style.transform = `translateY(${y - y0}px)`; };
+    const move = (v) => { if (v.pointerId === e.pointerId) { y = v.clientY; place(); } };
+    const roll = () => { if (!live) return; const by = y < 56 ? -8 : y > innerHeight - 72 ? 8 : 0; if (by) { const a = scrollY; scrollBy(0, by); y0 -= scrollY - a; place(); } requestAnimationFrame(roll); };
+    const stop = (v) => { if (v.pointerId !== e.pointerId) return; live = false; li.classList.remove('is-lift'); li.style.transform = ''; for (const [t, f] of [['pointermove', move], ['pointerup', stop], ['pointercancel', stop]]) document.removeEventListener(t, f); if (rows().indexOf(li) !== first) { moved(li, true); say(li); } };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop); requestAnimationFrame(roll);
+  });
+};
+
+/* the same twelve ideas of a booking product in every option: name, customers reached in three months, effect (0.25 to 3), certainty in %, weeks of work, place on the grid (work, effect) */
+const IDEAS = [
+  ['remind', 'Text reminder before each booking', 2400, 2, 100, 2, 18, 88], ['deposit', 'Take a deposit when booking', 1600, 2, 80, 4, 40, 76], ['move', 'Let customers move or cancel a booking themselves, without calling the front desk', 1900, 2, 80, 5, 60, 90],
+  ['repeat', 'Repeat bookings', 900, 2, 100, 3, 30, 64], ['sync', 'Two-way calendar sync', 800, 3, 80, 6, 74, 74], ['logo', 'Own logo on invoices', 500, 0.5, 100, 0.5, 8, 34], ['search', 'Faster customer search', 1000, 1, 80, 2, 24, 44], ['import', 'Import customers from a spreadsheet', 300, 1, 100, 1, 14, 58],
+  ['wait', 'Waiting list for full days', 600, 1, 80, 2, 34, 28], ['dark', 'Dark mode', 1200, 0.25, 80, 3, 42, 12], ['voucher', 'Gift vouchers', 700, 0.5, 50, 4, 60, 32], ['app', 'Phone app for staff', 400, 2, 50, 12, 88, 40],
+].map(([id, name, reach, impact, sure, weeks, x, y]) => ({ id, name, reach, impact, sure, weeks, x, y }));
+const idea = (id) => IDEAS.find((i) => i.id === id), weeks = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`;
+const ALL = ['deposit', 'remind', 'logo', 'move', 'voucher', 'sync', 'repeat', 'wait'].map(idea), WHY = { remind: 'Fewer people forget to come', deposit: 'Fewer empty hours', move: 'Fewer calls at the front desk', repeat: 'Weekly clients book once', sync: 'No double bookings', logo: 'Looks more like the clinic', voucher: 'New customers around holidays', wait: 'Fills hours that come free' };
+/* each new idea is compared with the middle of the order so far, then with the middle of the half that is left. The answers alone give the order, so going back only drops the last one.
+   'a' and 'b' choose; 's' (cannot decide) asks about a neighbour instead, and with no neighbour left the two stand level */
+let ans = [];
+const work = (answers) => { const order = [[ALL[0]]], took = [...answers]; let asked = 0;
+  for (let i = 1; i < ALL.length; i++) { const x = ALL[i]; let lo = 0, hi = order.length, no = new Set(), put = false;
+    while (lo < hi) { const mid = (lo + hi) >> 1, tries = []; for (let d = 0; d < order.length; d++) for (const m of [mid - d, mid + d]) if (m >= lo && m < hi && !no.has(m) && !tries.includes(m)) tries.push(m); if (!tries.length) { order[mid].push(x); put = true; break; }
+      const m = tries[0], y = order[m][0], swap = (i + m) % 2 === 1; if (!took.length) { let more = Math.ceil(Math.log2(hi - lo + 1)); for (let j = i + 1; j < ALL.length; j++) more += Math.ceil(Math.log2(j + 1)); return { pair: swap ? [y, x] : [x, y], asked, more }; }
+      const r = took.shift(); asked++; if (r === 's') { no.add(m); continue; } if ((r === 'a') !== swap) hi = m; else lo = m + 1; no = new Set([...no].filter((n) => n >= lo && n < hi)); }
+    if (!put) order.splice(lo, 0, [x]); }
+  return { order, asked }; };
+const card = (x, key) => `<span>${esc(x.name)}</span><small>${WHY[x.id]}</small><kbd class="ui-kbd">${key}</kbd>`;
+const draw = (focus) => { const w = work(ans), end = !!w.order; $('#ask').hidden = end; $('#end').hidden = !end;
+  if (!end) { $$('.pick').forEach((p) => p.classList.remove('is-won')); $('#a').innerHTML = card(w.pair[0], '←'); $('#b').innerHTML = card(w.pair[1], '→'); $('#undo').disabled = !ans.length; const n = w.asked + w.more; $('#bar').value = Math.round(w.asked / n * 100); $('#left').textContent = w.more === 1 ? 'Last question' : `About ${w.more} left`; ui.say(`${w.pair[0].name}, or ${w.pair[1].name}?`); if (focus) document.activeElement?.blur(); return; }
+  const lines = []; let n = 1; w.order.forEach((g) => { g.forEach((x) => lines.push([n, x, g.length > 1])); n += g.length; }); $('#won').textContent = `${lines[0][1].name} comes first`; $('#note').textContent = `From ${ans.length} answers.${lines.some((l) => l[2]) ? ' Ideas with the same number are level: you could not decide between them.' : ''}`; $('#rank').innerHTML = lines.map(([k, x]) => `<li><b>${k}</b><span>${esc(x.name)}</span></li>`).join(''); $('#won').focus(); ui.settle($('#end')); };
+let busy = false; const answer = (r) => { if (busy || !$('#end').hidden) return; const go = () => { busy = false; ans.push(r); draw(true); ui.settle($('.pair')); }; if (r === 's' || calm.matches) return go(); busy = true; $(`#${r}`).classList.add('is-won'); setTimeout(go, 220); };
+const back = () => { if (ans.length) { ans.pop(); draw(true); } };
+$('#a').onclick = () => answer('a'); $('#b').onclick = () => answer('b'); $('#skip').onclick = () => answer('s'); $('#undo').onclick = back; $('#undo2').onclick = back; $('#again').onclick = () => { const was = ans; ans = []; draw(); ui.toast('Started again', { action: 'Undo', onAction: () => { ans = was; draw(); } }); };
+$('#copy').onclick = async () => { const t = $$('#rank li').map((l) => `${$('b', l).textContent}. ${$('span', l).textContent}`).join('\n'); try { await navigator.clipboard.writeText(t); ui.toast('The order is copied'); } catch { ui.toast('Copying is blocked in this browser', { kind: 'bad' }); } };
+document.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || $('#ask').hidden) return; const r = { ArrowLeft: 'a', ArrowRight: 'b', ArrowDown: 's' }[e.key]; if (r) { e.preventDefault(); answer(r); } else if (e.key === 'Backspace') { e.preventDefault(); back(); } });
+document.addEventListener('ui:state', () => { const run = (stop, skips = []) => { for (let n = 0; n < stop; n++) { const w = work(ans); if (w.order) break; const s = (x) => x.reach * x.impact * x.sure / x.weeks; ans.push(skips.includes(n) ? 's' : s(w.pair[0]) > s(w.pair[1]) ? 'a' : 'b'); } }; if (ui.state === 'halfway') run(8); if (ui.state === 'result') run(99); if (ui.state === 'level') run(99, [3, 4, 5, 12, 13, 14, 15]); draw(); });
+</script>
+</body>
+</html>

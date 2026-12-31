@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project updates by date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; } ol, ul { padding: 0; list-style: none; }
+h1 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(1080px, 100% - 64px); margin-inline: auto; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 8px 20px; min-height: 60px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: var(--fs-16); min-width: 0; } .brand svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+.site .end { margin-left: auto; display: flex; gap: 20px; } .site .end > * { padding-block: 10px; }
+main { padding-block: 32px 72px; } .note { color: var(--text-muted); font-size: var(--fs-13); margin-top: 48px; }
+.lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+.rows > li { border-top: 1px solid var(--line); padding-block: 14px; } .rows > li:last-child { border-bottom: 1px solid var(--line); }
+.lvl { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .lvl svg { width: 20px; height: 20px; flex: none; }
+.lvl--3 { color: var(--bad); } .lvl--2 { color: var(--warn); } .lvl--1 { color: var(--text); } .lvl--0 { color: var(--good); }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 30px; line-height: 36px; } main { padding-block: 20px 56px; } }
+.wrap { width: min(860px, 100% - 64px); } .crumb { color: var(--text-muted); margin-bottom: 6px; } .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; } .bar .ui-btn { margin-left: auto; }
+.next { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 8px 24px 12px; } .next h2 { padding-block: 12px 4px; }
+.day { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 24px; padding-block: 20px; border-top: 1px solid var(--line); } .next .day:first-of-type { border-top: 0; } .next .day { padding-block: 12px; } .day time { font-weight: var(--fw-strong); } .day time small { display: block; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } .day p { margin-top: 4px; } .day .ui-muted { font-size: var(--fs-13); } .day .ui-badge { margin-left: 8px; } .day h3 { overflow-wrap: anywhere; }
+.month { margin-top: 36px; margin-bottom: 8px; } .more { padding-top: 8px; } .fresh { background: var(--wash-accent); margin-inline: -16px; padding-inline: 16px; border-radius: var(--r-md); }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } .day { grid-template-columns: minmax(0, 1fr); } .day time small { display: inline; margin-left: 8px; } .next { padding-inline: 16px; } .bar .ui-segment { width: 100%; overflow-x: auto; } .bar .ui-btn { margin-left: 0; } .site .end { display: none; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c4-7 18-7 22 0M2 12v4m22-4v4M8 8.5V16m5-9v9m5-7.5V16M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>Tarrow Bridge Council</span>
+<div class="end"><a class="ui-link" href="#x" onclick="event.preventDefault();ui.toast('Opens the project page with stages and cost')">About the project</a></div></div></header>
+<main class="wrap"><p class="crumb">Bank Road: new drains and footpaths</p><h1 id="head"></h1><p class="lead" id="lead" style="margin-top:10px"></p>
+<section class="next" id="nextbox"><h2>Coming up</h2><div id="next"></div></section>
+<div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="road">Road</button><button aria-pressed="false" data-value="water">Water</button><button aria-pressed="false" data-value="bus">Bus</button></span><button class="ui-btn" id="follow" data-ui-press aria-pressed="false"><i data-ui-icon="bell"></i><span>Tell me about new ones</span></button></div>
+<div id="log" aria-live="polite"></div><p class="note">Example data.</p></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const NEXT = [['Wed 6 Jan', '9 am to 1 pm', 'Water off', 'Bank Road 60 to 140. Fill a jug the evening before.', 'water'], ['Mon 11 Jan', 'From 7 am', 'Loud work for two weeks', 'Breaking up the old road between High Street and Quarry Street. Weekdays until 5 pm.', 'road'], ['Fri 26 Feb', '', 'Road opens again', 'High Street to Quarry Street, if the weather holds.', 'road']];
+const LOG = [['December 2026', [['Mon 28 Dec', 'Today, 9:10 am', 'Footpath open on the south side', 'You can walk the whole way again. The ramp at number 88 is steep: use the one at number 96 with a pram or wheelchair.', 'road'], ['Fri 18 Dec', '', 'First 40 metres of pipe are in', 'We are two days ahead. The holes are covered with steel plates over the holidays.', 'road', 'The crew works again from Monday 4 January. Until then a guard checks the fences twice a day. If one has blown over, ring 1300 975 710.'], ['Mon 7 Dec', '', 'Bus 6 stops at High Street 15', 'Until 26 February. The bus shelter moved with it.', 'bus']]],
+  ['November 2026', [['Mon 30 Nov', '', 'Closed: High Street to Quarry Street', 'Until 26 February. Residents drive in before 7 am and after 5 pm.', 'road', 'Rubbish is collected as usual. Couriers stop at the corner of High Street and walk. If you have a move, a delivery or a carer who needs the car, ring us the day before and we open the fence.'], ['Fri 27 Nov', '', 'Open: Orchard Street to High Street', 'Stage 1 is finished, on the day we planned.', 'road'], ['Tue 10 Nov', '', 'Brown water at Orchard Street', 'Harmless. Run the cold tap for five minutes.', 'water']]],
+  ['October 2026', [['Mon 12 Oct', '', 'Bus 6 every 20 minutes instead of 15', 'Until the road is open again.', 'bus'], ['Mon 5 Oct', '', 'Work has started', 'Drains first, then footpaths and trees. The last day is 25 June 2027.', 'road']]]];
+let kind = 'all', all = false;
+const day = ([d, sub, h, p, k, more], fresh) => `<article class="day${fresh ? ' fresh' : ''}"><time>${d}${sub ? `<small>${sub}</small>` : ''}</time><div><h3>${h}${fresh ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</h3><p>${p}</p>${more ? `<button class="ui-btn ui-btn--link" aria-expanded="false" data-more>Read more<span class="ui-sr">: ${h}</span></button><p class="more" hidden>${more}</p>` : ''}</div></article>`;
+const draw = () => { const st = ui.state, ok = (r) => kind === 'all' || r[4] === kind; const quiet = st === 'quiet', fin = st === 'finished';
+  $('head').textContent = fin ? 'Bank Road is finished' : quiet ? 'No news since 18 December' : 'Water off on Wednesday 6 January'; $('lead').textContent = fin ? 'Open since 25 June 2027. This page stays as a record.' : quiet ? 'The crew is on holiday. We write again on Monday 4 January, even if nothing changed.' : '9 am to 1 pm, Bank Road 60 to 140.';
+  $('nextbox').hidden = fin; const nx = (quiet ? NEXT.slice(1) : NEXT).filter(ok); $('next').innerHTML = nx.length ? nx.map((r) => day(r)).join('') : '<p class="ui-muted" style="padding-block:8px">Nothing planned of this kind.</p>';
+  let log = quiet ? LOG.map(([m, r], i) => [m, i ? r : r.slice(1)]) : fin ? [['June 2027', [['Fri 25 Jun', '', 'Bank Road is finished', 'Something not right? Tell us before June 2028 and the builder fixes it.', 'road']]], ...LOG] : LOG; const total = log.reduce((n, m) => n + m[1].filter(ok).length, 0), older = !all && kind === 'all'; if (older) log = log.slice(0, 2);
+  $('log').innerHTML = log.map(([m, r]) => [m, r.filter(ok)]).filter(([, r]) => r.length).map(([m, r]) => `<h2 class="month">${m}</h2>${r.map((x) => day(x, st === 'since-last-visit' && ['Mon 28 Dec', 'Fri 18 Dec'].includes(x[0]))).join('')}`).join('') + (older ? `<button class="ui-btn" id="old">Show all ${total}</button>` : '');
+  $('follow').hidden = fin; };
+document.addEventListener('ui:state', draw); draw();
+$('seg').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+$('log').onclick = (e) => { const b = e.target.closest('[data-more]'); if (b) { const p = b.nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); b.firstChild.data = p.hidden ? 'Read more' : 'Show less'; } if (e.target.closest('#old')) { const n = $('log').querySelectorAll('.day').length; all = true; draw(); const h = $('log').querySelectorAll('.day h3')[n]; h.tabIndex = -1; h.focus(); } };
+$('follow').addEventListener('click', () => setTimeout(() => { const on = $('follow').getAttribute('aria-pressed') === 'true'; $('follow').querySelector('span').textContent = on ? 'You get new ones' : 'Tell me about new ones'; ui.toast(on ? 'We write to priya@pellrowe.example, at most once a week' : 'No more messages about Bank Road'); }));
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeating table header</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.bar { box-sizing: border-box; min-height: 60px; padding: var(--sp-3) var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 6; }
+.bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+.desk { min-width: 0; padding: var(--sp-6); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-6); align-content: flex-start; }
+.side { box-sizing: border-box; min-height: calc(100vh - 61px); padding: var(--sp-6); background: var(--surface); border-left: 1px solid var(--line); display: grid; gap: var(--sp-5); align-content: start; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+/* paper is always light: bright colours of a dark theme get dark enough to read on it */
+body { --raw-a: var(--accent); --raw-g: var(--good); --raw-b: var(--bad); } .ui-paper.sheet { --accent: oklch(from var(--raw-a) min(l, .45) c h); --good: oklch(from var(--raw-g) min(l, .45) c h); --bad: oklch(from var(--raw-b) min(l, .48) c h); --wash-accent: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+/* A sheet has the real size of the paper. On the screen it is only scaled with zoom, so what you see is what prints. */
+.ui-paper.sheet { zoom: var(--z, .5); transition: none !important; box-sizing: border-box; flex: none; position: relative; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; font-size: 10pt; line-height: 1.5; }
+.sheet .body { position: absolute; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; overflow: visible; }
+.sheet .b { display: flow-root; } .sheet h2 { font-size: 20pt; line-height: 1.2; padding: 0 0 5mm; letter-spacing: -.02em; } .sheet h3 { font-size: 13pt; line-height: 1.3; padding: 4mm 0 2mm; } .sheet .b p { padding: 0 0 3mm; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9pt; line-height: 1.4; } .sheet :is(th, td) { padding: 1.5mm 1.5mm 1.5mm 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sheet th { font-weight: 600; border-bottom: 1px solid var(--text); } .sheet .n { text-align: right; padding-right: 0; padding-left: 2mm; font-variant-numeric: tabular-nums; } .sheet .grp td { font-weight: 600; padding-top: 3.5mm; }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } .side { min-height: 0; border: 0; border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .desk { padding: var(--sp-5) var(--sp-4); gap: var(--sp-4); } .bar { padding: var(--sp-3) var(--sp-4); } }
+@media print { @page { size: A4; margin: 0; } @page wide { size: A4 landscape; margin: 0; } .sheet.is-wide { page: wide; } body { background: none; } .bar, .side, .ui-dialog, .screen { display: none !important; } .bench { display: block; } .desk { display: block; padding: 0; } .ui-paper.sheet { zoom: 1; box-shadow: none; break-after: page; height: calc(var(--h) - .4mm); } }
+/* ---- this option ---- */
+.sheet table { font-size: 11.5pt; } .sheet :is(th, td) { padding-block: 2.5mm; }
+.sheet thead tr { background: transparent; } .rep thead tr.is-rep { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .sheet th { padding-left: 1.5mm; } .sheet td:first-child { padding-left: 1.5mm; } .sheet .n { padding-right: 1.5mm; } .sheet .u th { font-weight: 400; color: var(--text-muted); } .rep .sheet .u th { color: var(--text); }
+.sheet .cont td { color: var(--text-muted); }
+.wrap { position: relative; } .wrap .grab { position: absolute; left: 0; right: 0; height: 28px; margin-top: -14px; z-index: 2; cursor: ns-resize; touch-action: none; display: flex; align-items: center; justify-content: flex-end; outline: 0; } .grab::before { content: ''; position: absolute; left: 0; right: 0; top: 12px; height: 3px; background: var(--accent); } .grab span { position: relative; top: var(--up, 0); padding: 3px 10px; border-radius: 99px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-strong); white-space: nowrap; } .grab:focus-visible span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.desk { gap: var(--sp-6) 28px; }
+@media (max-width: 860px) { .bar h1 { flex-basis: 100%; } .grab { height: 44px !important; margin-top: -22px !important; } .grab::before { top: 20px; } }
+@media print { .grab { display: none !important; } .rep thead tr.is-rep { background: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Costs, quote Q-1048</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="rep"><span>Repeat header on each page</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="cont"><span>Say which room goes on</span></label><button class="ui-btn ui-btn--primary" onclick="window.print()">Print</button></header>
+<main class="desk" id="desk"></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), MM = 96 / 25.4, PAPER = { A5: [148, 210], A4: [210, 297], A3: [297, 420], Letter: [216, 279], Legal: [216, 356] };
+const phone = matchMedia('(max-width: 860px)');
+/* the document: a quote for fitting out a practice */
+const ROOMS = { Reception: [['Counter in oak veneer, 3.2 m', 1, 4850], ['Seating for eight', 1, 2960], ['Acoustic ceiling panels', 24, 85], ['Paint, two coats', 62, 18.5], ['Vinyl floor, welded seams', 38, 74]], 'Treatment room 1': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 18, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 44, 18.5], ['Power and data points', 8, 145]], 'Treatment room 2': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 17, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 43, 18.5], ['Power and data points', 8, 145]], 'Treatment room 3': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 21, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 48, 18.5], ['Power and data points', 10, 145]], 'Cleaning room': [['Stainless steel bench, 2.4 m', 1, 3150], ['Double sink', 1, 980], ['Extractor fan', 1, 760], ['Wall tiles to 2.1 m', 26, 112]], 'Staff kitchen': [['Kitchen units, 3 m', 1, 5200], ['Dishwasher and fridge', 1, 2380], ['Splashback tiles', 4, 128], ['Paint, two coats', 31, 18.5]], 'Whole site': [['Site set-up and protection', 1, 2400], ['Removal of old fittings', 1, 3850], ['Electrical certificate', 1, 620], ['Final clean', 1, 890], ['Project management, weeks', 6, 1450]] };
+const cash = (n) => ui.money(n, ''), COST = { t: 'table', cols: [46, 12, 20, 22], head: ['<tr><th>Item</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Amount</th></tr>'], rows: Object.entries(ROOMS).flatMap(([g, r]) => [{ g, h: `<tr class="grp"><td colspan="4">${g}</td></tr>` }, ...r.map(([a, q, p]) => ({ g, v: q * p, h: `<tr><td>${a}</td><td class="n">${q}</td><td class="n">${cash(p)}</td><td class="n">${cash(q * p)}</td></tr>` }))]) };
+const PLAN = { t: 'table', wide: true, cols: [17, 10, 10, 10, 10, 10, 10, 10, 13], head: ['<tr><th>Work</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5</th><th>Week 6</th><th>Week 7</th><th>Who</th></tr>'], rows: [['Protection and removal', 'All rooms', '', '', '', '', '', '', 'Site team'], ['Electrical and data', '', 'Rooms 1, 2', 'Room 3', '', '', 'Testing', '', 'Marlow Electrical'], ['Plumbing', '', 'Rooms 1, 2', 'Room 3, cleaning', 'Kitchen', '', '', '', 'Okafor Plumbing'], ['Floors', '', '', 'Rooms 1, 2', 'Room 3', 'Reception', '', '', 'Site team'], ['Cabinets and counter', '', '', '', 'Rooms 1, 2', 'Room 3', 'Reception', '', 'Lindqvist Joinery'], ['Paint', '', '', '', '', 'Rooms', 'Reception', '', 'Site team'], ['Clean and hand over', '', '', '', '', '', '', 'All rooms', 'Imogen Kerr']].map((r) => ({ h: `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>` })) };
+const para = (s) => ({ t: 'p', h: `<p>${s}</p>` }), head = (s) => ({ t: 'h', h: `<h3>${s}</h3>` });
+const DOC = [{ t: 'h', h: '<h2>Office fit-out for Greenhill Dental</h2>' }, para('Quote Q-1048, 28 December 2026, valid until 27 January 2027.'), para('Thank you for showing us the rooms at 14 Alder Street. This quote covers the full fit-out: reception, three treatment rooms, a cleaning room and a staff kitchen. The practice can stay open in the old rooms until the last week.'),
+  head('What you get'), para('We take out the old fittings, renew floors, walls, power and water, and build in new cabinets and counters. Everything is ready to use when we hand over. You deal with one person, Imogen Kerr, from the first day to the last.'), para('Dental chairs, X-ray equipment and compressors are not part of this quote. We prepare their connections to the drawings of your supplier, and check them together before the walls are closed.'),
+  head('Materials'), para('Floors are welded vinyl that can be cleaned with every common disinfectant. Cabinet fronts are laminate with sealed edges. Counter tops in the treatment rooms are stone, 20 mm thick, with a raised edge at the back.'), para('We bring samples of all colours before we order. Choices made by 15 January do not change the price or the dates.'),
+  head('Noise and dust'), para('Drilling happens before 8:30 in the morning and after 5:30 in the afternoon. Dust walls with zip doors stand between the work and your patients. The site is cleaned every evening.'), para('Two days are loud: Tuesday of week 1 and Thursday of week 2. We tell you a week ahead, so that you can plan appointments around them.'),
+  head('Timetable'), para('Work starts on Monday 1 February and takes seven weeks. The table shows who works where.'), PLAN,
+  head('Payment'), para('A third is due when you accept, a third when the floors are in, and the rest after we have walked through the finished rooms together. Small things that are still open are written down and done within ten working days.'),
+  head('Costs'), para('All amounts are in dollars without tax.'), COST, para('Total without tax: <b>$' + cash(COST.rows.reduce((s, r) => s + (r.v || 0), 0)) + '</b>')];
+/* fills page after page with whole blocks and whole rows, measured at real size */
+function table(b, rows, first, o) { const heads = first ? b.head : b.head.slice(0, o.repeat ?? 1); return `<table data-i="${b.i}"><colgroup>${b.cols.map((c) => `<col style="width:${c}%">`).join('')}</colgroup>${heads.length ? `<thead>${heads.join('')}</thead>` : ''}<tbody>${rows.map((r) => r.h).join('')}</tbody></table>`; }
+function paginate(blocks, o = {}) {
+  const pages = [], box = document.createElement('div'); box.className = 'ui-paper sheet measure'; box.setAttribute('aria-hidden', 'true'); document.body.append(box);
+  let land = !!o.land, page = null, room = 0;
+  const open = () => { let [w, h] = o.size || PAPER[o.paper || 'A4']; if (land) [w, h] = [h, w]; const m = o.margins ? o.margins(pages.length + 1) : [20, 20, 20, 20]; page = { w, h, m, land, html: '', from: null }; room = (h - m[0] - m[2]) * MM; pages.push(page); box.style.setProperty('--w', w - m[1] - m[3] + 'mm'); };
+  const size = (html) => { box.innerHTML = html; return box.scrollHeight; }, wrap = (b) => `<div class="b" data-i="${b.i}">${b.h}</div>`; open();
+  blocks.forEach((b, i) => {
+    b = { ...b, i }; if (b.t === 'break' || b.t === 'land' || b.t === 'port') { if (b.t !== 'break') land = b.t === 'land'; if (b.mark) page.html += b.mark(i); if (page.html || b.t === 'break') open(); else { pages.pop(); open(); } return; }
+    if (b.t !== 'table') { const html = wrap(b), h = size(html), nx = blocks[i + 1]; let need = h; if (b.t === 'h' && nx?.h) need += Math.min(size(wrap(nx)), 90); else if (b.t === 'h') need += 90; if (need > room && page.html) open(); page.html += html; room -= h; return; }
+    box.innerHTML = table(b, b.rows, true, o); const hh = [...box.querySelectorAll('thead tr')].map((r) => r.offsetHeight), rh = [...box.querySelectorAll('tbody tr')].map((r) => r.offsetHeight), all = hh.reduce((s, x) => s + x, 0), again = hh.slice(0, o.repeat ?? 1).reduce((s, x) => s + x, 0);
+    let rows = [], first = true; if (room < all + rh[0] + (rh[1] || 0)) open(); room -= all; const flush = () => { page.html += table(b, rows, first, o); first = false; rows = []; };
+    b.rows.forEach((r, k) => { const last = b.rows[k + 1], alone = r.g && !('v' in r) && last ? rh[k + 1] : 0; if (rh[k] + alone > room && rows.length) { flush(); open(); room -= again; if (o.cont && r.g && 'v' in r) { const c = { h: `<tr class="grp"><td colspan="${b.cols.length}">${r.g}, continued</td></tr>` }; rows.push(c); room -= rh[0]; } } rows.push(r); room -= rh[k]; }); flush();
+  });
+  box.remove(); if (pages.length > 1 && !pages.at(-1).html) pages.pop(); return pages;
+}
+const sheet = (p, n, all, extra = '') => `<article class="ui-paper sheet${p.land ? ' is-wide' : ''}" data-n="${n}" aria-label="Page ${n} of ${all}" style="--w:${p.w}mm;--h:${p.h}mm"><div class="body" style="inset:${p.m.map((x) => x + 'mm').join(' ')}">${p.html}</div>${extra}</article>`;
+/* ---- this option ---- */
+const TABLE = { ...COST, cols: [42, 16, 20, 22], head: ['<tr class="is-rep"><th>Item</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Amount</th></tr>', '<tr class="u"><th>by room</th><th class="n">pieces, m²</th><th class="n">$ each</th><th class="n">$ without tax</th></tr>'] };
+let level = 1; const SAY = ['Nothing repeats', 'This row repeats', 'Both rows repeat'];
+function draw(focus) {
+  const heads = TABLE.head.map((h, i) => h.replace(/<tr class="(is-rep ?)?(u)?"/, (m, a, u) => `<tr class="${i < level ? 'is-rep ' : ''}${u || ''}"`)); const p = paginate([{ t: 'h', h: '<h2>Costs</h2>' }, { ...TABLE, head: heads }], { repeat: level, cont: $('cont').checked });
+  document.body.classList.toggle('rep', level > 0); $('rep').checked = level > 0; $('desk').innerHTML = p.map((x, i) => `<div class="wrap">${sheet(x, i + 1, p.length)}</div>`).join('').replace(/<tr class="grp"><td colspan="4">([^<]*), continued/g, '<tr class="grp cont"><td colspan="4">$1, continued'); fit();
+  const g = document.createElement('div'); g.className = 'grab screen'; g.tabIndex = 0; g.setAttribute('role', 'slider'); g.setAttribute('aria-orientation', 'vertical'); g.setAttribute('aria-label', 'Rows above this line repeat on each page'); g.setAttribute('aria-valuemin', 0); g.setAttribute('aria-valuemax', 2); g.setAttribute('aria-valuenow', level); g.setAttribute('aria-valuetext', SAY[level]); g.innerHTML = `<span>${SAY[level]}</span>`; $('desk').firstElementChild.append(g); put(g); if (focus) g.focus({ preventScroll: true });
+}
+const edges = () => { const w = $('desk').firstElementChild, t = w.getBoundingClientRect().top, r = [...w.querySelectorAll('thead tr')].map((x) => x.getBoundingClientRect()); return [r[0].top - t, ...r.map((x) => x.bottom - t)]; };
+const put = (g = document.querySelector('.grab')) => { if (!g) return; const e = edges(); g.style.top = e[level] + 'px'; g.style.setProperty('--up', `${e[0] - e[level] - 18}px`); };
+function to(n, focus = true) { n = Math.max(0, Math.min(2, n)); if (n === level) { put(); return; } level = n; draw(focus); ui.say(SAY[level]); }
+$('desk').addEventListener('pointerdown', (e) => { const g = e.target.closest('.grab'); if (!g) return; e.preventDefault(); g.focus({ preventScroll: true }); const y = e.clientY, s = parseFloat(g.style.top); const mv = (m) => { g.style.top = s + m.clientY - y + 'px'; }, up = (m) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); const at = s + m.clientY - y, d = edges().map((v) => Math.abs(v - at)); to(d.indexOf(Math.min(...d))); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+$('desk').addEventListener('keydown', (e) => { if (!e.target.closest('.grab')) return; const d = { ArrowDown: 1, ArrowUp: -1, Home: -9, End: 9 }[e.key]; if (d) { e.preventDefault(); to(level + d); } });
+$('rep').onchange = () => { level = $('rep').checked ? 1 : 0; draw(); }; $('cont').onchange = () => draw();
+const fit = () => { const room = $('desk').clientWidth - (phone.matches ? 32 : 48); $('desk').style.setProperty('--z', phone.matches ? room / 794 : Math.min(.62, (room - 56) / $('desk').children.length / 794)); put(); }; addEventListener('resize', fit);
+function start() { const s = ui.state; level = s === 'header-only-once' ? 0 : s === 'two-rows' ? 2 : 1; $('cont').checked = s !== 'header-only-once'; draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

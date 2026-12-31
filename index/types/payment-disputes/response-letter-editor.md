@@ -74,3 +74,4 @@ The proofs come first, then the letter over the full width. A bar at the bottom 
 ## Also consider
 
 - [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/evidence-checklist-by-reason.md): A list of the proof this reason needs, most important first, filled in from the order.
+- Alternative to [Complaint case with reply letter](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty/complaint-case.md) in Complaints, disputes and warranty cases: Decide each point of the complaint and the remedy; the reply writes itself beside it.

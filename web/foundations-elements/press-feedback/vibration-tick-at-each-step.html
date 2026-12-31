@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibration tick at each step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, h3, p { margin: 0; }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; } }
+ .sets { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); } .sets .cap { flex: 1 1 260px; min-width: 0; }
+  main { max-width: 760px; } .two { display: grid; gap: 40px; } .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--fs-16); font-weight: var(--fw-medium); } .lab output { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .sl { --p: 0; position: relative; margin-top: 16px; } .sl input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 48px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+  .sl::before, .sl::after { content: ""; position: absolute; top: 20px; height: 8px; border-radius: 4px; left: 0; pointer-events: none; } .sl::before { right: 0; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .sl::after { width: calc(20px + (100% - 40px) * var(--p)); background: var(--primary); } .sl input { position: relative; z-index: 1; }
+  .sl input::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-field); background: var(--surface-float); box-shadow: var(--shadow); } .sl input::-moz-range-thumb { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-field); background: var(--surface-float); box-shadow: var(--shadow); box-sizing: border-box; } .sl input:focus-visible { outline: 0; } .sl input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; } .sl input:focus-visible::-moz-range-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ticks { display: flex; justify-content: space-between; align-items: flex-start; height: 44px; padding: 4px 20px 0; } .ticks i { width: 6px; height: 16px; margin-inline: -3px; border-radius: 3px; background: var(--line-field); transition: background-color .5s, scale .3s; transform-origin: top; } .ticks i:is(:first-child, :last-child) { height: 32px; } .ticks i.is-hit { background: var(--accent); scale: 1.600 1.250; transition-duration: 0s; }
+  .ends { display: flex; justify-content: space-between; gap: 12px; text-align: center; }
+  .st { display: flex; align-items: center; gap: 12px; } .st .ui-btn { width: 64px; height: 64px; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; } .st output { flex: 0 0 72px; text-align: center; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .qty { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: var(--fs-16); font-weight: var(--fw-medium); }
+  @media (prefers-reduced-motion: reduce) { .ticks i { transition: none; } .ticks i.is-hit { scale: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Vibration tick at each step</h1>
+<div class="two">
+<section aria-label="Discount"><div class="lab"><label for="d">Discount</label><output for="d" id="dOut">15%</output></div>
+<div class="sl" id="sl"><input type="range" id="d" min="0" max="50" step="5" value="15"></div><div class="ticks" id="ticks" aria-hidden="true"></div><p class="ends cap"><span>Long buzz</span><span>Short tick at each step</span><span>Long buzz</span></p></section>
+<section class="qty" aria-label="Quantity"><span id="qName">Boxes</span><div class="st" role="group" aria-labelledby="qName"><button class="ui-btn ui-btn--icon" id="less" aria-label="One less"><i data-ui-icon="minus"></i></button><output id="q" aria-live="polite">6</output><button class="ui-btn ui-btn--icon" id="more" aria-label="One more"><i data-ui-icon="plus"></i></button></div></section>
+</div>
+<div class="sets"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="buzz" checked><span>Vibration</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sound"><span>Sound</span></label><p class="cap" id="cannot">This device cannot vibrate from a web page. Turn on the sound to hear the same rhythm.</p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), can = 'vibrate' in navigator && matchMedia('(pointer: coarse)').matches; let audio, sound = false, felt = true;
+/* The same moment for the hand and the ear. Sound is off until somebody asks for it. */
+const tone = (at, ms, hz, vol) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at / 1000; o.type = 'triangle'; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + ms / 1000 + .03); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000 + .05); };
+$('sound').addEventListener('change', () => { sound = $('sound').checked; if (sound) { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } });
+$('buzz').addEventListener('change', () => { felt = $('buzz').checked; if (!felt && can) navigator.vibrate(0); });
+$('cannot').hidden = can;
+const STEP = 10, END = 30, d = $('d'); $('ticks').innerHTML = '<i></i>'.repeat(11); const marks = [...$('ticks').children]; let was = 15, n = 6, lastAt = 0;
+/* One tick for each new step, never more than one in 0.04 s, however fast the finger is. */
+function tick(end) { const now = performance.now(); if (!end && now - lastAt < 40) return; lastAt = now; if (felt && can) navigator.vibrate(end ? END : STEP); if (sound) tone(0, end ? 40 : 8, end ? 140 : 900, end ? .5 : .25); }
+const show = () => { $('dOut').textContent = d.value + '%'; d.setAttribute('aria-valuetext', d.value + ' percent'); $('sl').style.setProperty('--p', d.value / 50); };
+const hit = (i) => { const m = marks[i]; m.classList.add('is-hit'); setTimeout(() => m.classList.remove('is-hit'), 120); };
+d.addEventListener('input', () => { const v = +d.value; if (v === was) return; const dir = Math.sign(v - was); for (let x = was + dir * 5; x !== v + dir * 5; x += dir * 5) hit(x / 5); was = v; show(); tick(v === 0 || v === 50); });
+function qty(by) { const to = Math.min(24, Math.max(1, n + by)); const end = to === n; n = to; $('q').textContent = n; $('less').setAttribute('aria-disabled', n === 1); $('more').setAttribute('aria-disabled', n === 24); tick(end || n === 1 || n === 24); return !end; }
+/* Hold: after 0.4 s it goes on by itself, eight a second, one tick for each. It stops at the end with the long one. */
+for (const [id, by] of [['less', -1], ['more', 1]]) { let t, held = false; const stop = () => clearTimeout(t); $(id).addEventListener('pointerdown', (e) => { if (e.button) return; held = false; const go = () => { held = true; if (qty(by) && n > 1 && n < 24) t = setTimeout(go, 125); }; t = setTimeout(go, 400); }); ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach((x) => $(id).addEventListener(x, stop)); $(id).addEventListener('contextmenu', (e) => e.preventDefault()); $(id).addEventListener('click', (e) => { if (held && e.detail) { held = false; return; } qty(by); }); }
+function set() { const s = ui.state; d.value = was = s === 'at-the-end' ? 50 : 15; n = s === 'at-the-end' ? 24 : 6; $('q').textContent = n; $('less').setAttribute('aria-disabled', false); $('more').setAttribute('aria-disabled', n === 24); $('buzz').checked = felt = s !== 'vibration-off'; $('sound').checked = false; sound = false; show(); }
+document.addEventListener('ui:state', set); set();
+</script>
+</body>
+</html>

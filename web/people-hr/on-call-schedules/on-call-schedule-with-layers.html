@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-call schedule with layers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pc1{--p:var(--c1)}.pc2{--p:var(--c2)}.pc3{--p:var(--c3)}.pc4{--p:var(--c4)}.pc5{--p:var(--c5)}.pc6{--p:var(--c6)}
+.end-note{margin-top:var(--sp-6)}
+.sched { --label: 190px; display: grid; gap: 0; }
+.line { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: stretch; }
+.lab { padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; display: grid; align-content: center; justify-items: start; min-width: 0; }
+.days { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); font-size: var(--fs-12); color: var(--text-muted); }
+.days span { padding: var(--sp-1) 0 var(--sp-2) 6px; border-left: 1px solid var(--line); }
+.days b { display: block; font-size: var(--fs-14); font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; }
+.days .we { background: var(--surface-2); }
+.days .is-today b { font-weight: 600; color: var(--accent); }
+.track { position: relative; height: 44px; border-top: 1px solid var(--line); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--n))); touch-action: pan-y; }
+.final .track { height: 76px; border-top-color: var(--line-press); cursor: cell; }
+.final { margin-bottom: var(--sp-6); }
+.final .lab h2 { font-size: var(--fs-16); margin: 0; }
+.bar { position: absolute; top: 5px; bottom: 5px; min-width: 0; padding: 0 var(--sp-2); display: flex; align-items: center; gap: var(--sp-2); overflow: hidden; border: 1px solid color-mix(in oklab, var(--p) 55%, var(--surface)); border-radius: var(--r-md); background: color-mix(in oklab, var(--p) 18%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; white-space: nowrap; }
+.bar span { overflow: hidden; text-overflow: ellipsis; }
+.bar:disabled { cursor: default; }
+.bar:not(:disabled):hover { border-color: var(--p); }
+.final .bar { font-size: var(--fs-14); font-weight: 600; }
+.layer .bar.is-lost { background: transparent; border-style: dashed; color: var(--text-muted); }
+.bar.gap { --p: var(--bad); color: var(--bad); border-style: dashed; }
+.pick { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--accent) 22%, transparent); outline: 2px solid var(--accent); border-radius: var(--r-md); pointer-events: none; }
+.now { position: absolute; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--accent); pointer-events: none; }
+.bar.is-slim { padding: 0; }
+.bar.is-slim .ui-avatar, .bar.is-tiny > * { display: none; }
+.bar.is-slim { justify-content: center; }
+@media (min-width: 701px) { .lab .ui-btn { height: 24px; padding: 0; } }
+.ppl { list-style: none; margin: 0; padding: 0; }
+.ppl li { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) 0; border-top: 1px solid var(--line); }
+.ppl li > span:nth-child(2) { flex: 1; min-width: 0; }
+.how { font-size: var(--fs-13); color: var(--text-muted); margin: 0 0 var(--sp-2); }
+@media (max-width: 700px) { .line { grid-template-columns: minmax(0, 1fr); } .lab { padding: var(--sp-3) 0 var(--sp-1); } .days-line .lab { display: none; } .bar { padding: 0 5px; } .bar .ui-avatar { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Online shop on call</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add">Add cover</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div class="ui-row"><button class="ui-btn" id="today">Today</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Later"><i data-ui-icon="chevron-right"></i></button><b id="span" aria-live="polite"></b></div>
+  <section class="sched" id="sched" aria-label="Schedule"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="cover" aria-labelledby="cover-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cover-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="c-who">Who covers</label><span class="ui-select"><select id="c-who"></select></span></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="c-a">From</label><span class="ui-select"><select id="c-a"></select></span></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="c-at">Time</label><span class="ui-select"><select id="c-at"></select></span></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="c-b">Until</label><span class="ui-select"><select id="c-b"></select></span></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="c-bt">Time</label><span class="ui-select"><select id="c-bt"></select></span></div>
+  </div><p class="ui-error" id="c-err" role="alert" hidden style="margin-top:12px"><span>The end has to be after the start</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="c-del">Remove cover</button><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="c-ok"></button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="layer" aria-labelledby="l-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="l-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div><p class="ui-label" style="margin:0 0 8px">People, in the order they take turns</p><ol class="ppl" id="l-ppl"></ol></div>
+    <div class="ui-field" id="l-addf"><label class="ui-label" for="l-add">Add somebody</label><span class="ui-select"><select id="l-add"></select></span></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="l-on"><span>Use this layer</span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="l-ok">Save layer</button></div>
+</dialog>
+<script>
+/* Shared by all options: the people, and time as hours since Monday 28 December 2026, 0:00 */
+const P = {
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, tel: '0491 570 006' },
+  tom: { n: 'Tom Whitfield', i: 'TW', c: 1, tel: '0491 570 156' },
+  aisha: { n: 'Aisha Karim', i: 'AK', c: 3, tel: '0491 570 157' },
+  lukas: { n: 'Lukas Brandt', i: 'LB', c: 2, tel: '0491 570 158' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 4, tel: '0491 570 159' },
+  ravi: { n: 'Ravi Menon', i: 'RM', c: 6, tel: '0491 570 110' }
+};
+const first = id => P[id].n.split(' ')[0];
+const $ = id => document.getElementById(id);
+const NOW = 14 + 10 / 60, DAY = 24, WEEK = 168;
+const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateOf = h => new Date(2026, 11, 28 + Math.floor(h / 24));
+const dow = h => DN[((Math.floor(h / 24) % 7) + 7) % 7];
+const dayText = h => { const d = dateOf(h); return `${dow(h)} ${d.getDate()} ${MN[d.getMonth()]}`; };
+const timeText = h => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440, H = Math.floor(m / 60), M = m % 60; return `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const when = h => `${dayText(h)}, ${timeText(h)}`;
+const avatar = (id, size = '') => `<span class="ui-avatar ui-avatar--${P[id].c} ${size}" aria-hidden="true">${P[id].i}</span>`;
+/* people take turns: one after the other, len hours each */
+const turns = (people, start, len, from, to) => { const out = []; for (let k = Math.floor((from - start) / len); start + k * len < to; k++) out.push({ a: start + k * len, b: start + (k + 1) * len, who: people[((k % people.length) + people.length) % people.length] }); return out; };
+/* what counts: the first list that has somebody wins; gaps come out with who: null */
+function resolve(lists, from, to) {
+  const cuts = [...new Set([from, to, ...lists.flat().flatMap(s => [s.a, s.b])])].filter(x => x >= from && x <= to).sort((x, y) => x - y), out = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const a = cuts[i], b = cuts[i + 1]; let hit = null, src = -1;
+    lists.some((l, n) => { const s = l.find(s => s.a <= a && s.b >= b); if (s) { hit = s; src = n; } return !!s; });
+    const last = out[out.length - 1];
+    if (last && last.who === (hit ? hit.who : null) && last.src === src) last.b = b; else out.push({ a, b, who: hit ? hit.who : null, src });
+  }
+  return out;
+}
+let covers = [{ a: 3 * 24 + 9, b: 4 * 24 + 9, who: 'aisha' }];
+let layers = [
+  { id: 'we', n: 'Weekends', rule: 'Sat 9 am to Mon 9 am', on: true, ppl: ['lukas', 'mei'], segs(f, t) { return turns(this.ppl, 5 * 24 + 9, WEEK, f, t).map(s => ({ ...s, b: s.a + 48 })); } },
+  { id: 'wk', n: 'Weekly turns', rule: 'Changes Mon 9 am', on: true, ppl: ['priya', 'tom', 'aisha', 'lukas'], segs(f, t) { return turns(this.ppl, 9, WEEK, f, t); } }
+];
+let start = 0, sel = null, edit = null;
+const n = () => innerWidth <= 700 ? 7 : 14;
+const lists = (f, t) => [covers, ...layers.map(l => l.on && l.ppl.length ? l.segs(f, t) : [])];
+const SRC = ['Cover', ...layers.map(l => l.n)];
+const bar = (s, f, t, attrs, cls = '', text) => { const a = Math.max(s.a, f), b = Math.min(s.b, t), w = t - f; const h = (b - a) / w * 14 * (n() === 7 ? .8 : 1); cls += h < .7 ? ' is-slim is-tiny' : h < 1.6 ? ' is-slim' : ''; return `<button class="bar ${s.who ? 'pc' + P[s.who].c : 'gap'} ${cls}" style="left:calc(${(a - f) / w * 100}% + 1px);width:calc(${(b - a) / w * 100}% - 2px)" ${attrs}>${text}</button>`; };
+function draw() {
+  const N = n(), f = start * 24, t = f + N * 24, fin = resolve(lists(f - WEEK, t + WEEK), f, t), days = [...Array(N)].map((_, i) => f + i * 24);
+  const cur = resolve(lists(-WEEK, 3 * WEEK), 0, 3 * WEEK), at = cur.findIndex(s => s.a <= NOW && s.b > NOW), c = cur[at], nx = cur[at + 1];
+  $('lead').innerHTML = `<b style="color:var(--text)">${c.who ? P[c.who].n : 'Nobody'}</b> now. ${nx.who ? P[nx.who].n : 'Nobody'} from ${when(nx.a)}.`;
+  $('span').textContent = `${dayText(f)} to ${dayText(t - 24)}`;
+  const now = f <= NOW && NOW < t ? `<i class="now" style="left:${(NOW - f) / (t - f) * 100}%"></i>` : '';
+  const label = s => `${s.who ? P[s.who].n : 'Nobody'}, ${when(s.a)} to ${when(s.b)}`;
+  $('sched').style.setProperty('--n', N);
+  $('sched').innerHTML = `<div class="line days-line"><span class="lab"></span><div class="days">${days.map(d => `<span class="${['Sat', 'Sun'].includes(dow(d)) ? 'we' : ''} ${d === 0 ? 'is-today' : ''}">${dow(d)}<b>${dateOf(d).getDate()}</b></span>`).join('')}</div></div>
+    <div class="line final"><div class="lab"><h2>On call</h2><span class="ui-small ui-muted">What counts</span></div><div class="track" id="final">${fin.map(s => bar(s, f, t, `data-a="${s.a}" data-b="${s.b}" ${s.b <= NOW ? 'disabled' : ''} aria-label="${label(s)}. ${s.who ? 'Get cover' : 'Fill the gap'}"`, '', (s.who ? avatar(s.who, 'ui-avatar--xs') : '') + `<span>${s.who ? first(s.who) : 'Nobody'}</span>`)).join('')}${now}</div></div>
+    <p class="how">Worked out from these. The upper one wins.</p>
+    <div class="line layer"><div class="lab"><span>Cover</span><span class="ui-small ui-muted">For one time only</span></div><div class="track">${covers.map((s, i) => s.b > f && s.a < t ? bar(s, f, t, `data-cover="${i}" aria-label="Cover: ${label(s)}. Change"`, '', `<span>${first(s.who)}</span>`) : '').join('')}</div></div>
+    ${layers.map((l, k) => { const segs = lists(f - WEEK, t + WEEK)[k + 1].filter(s => s.b > f && s.a < t), above = lists(f - WEEK, t + WEEK).slice(0, k + 1).flat();
+      return `<div class="line layer"><div class="lab"><button class="ui-btn ui-btn--link" data-layer="${l.id}">${l.n}</button><span class="ui-small ui-muted">${l.on ? l.rule : 'Not in use'}</span></div><div class="track">${segs.flatMap(s => resolve([above, [s]], Math.max(s.a, f), Math.min(s.b, t)).map(x => x.src === 1 ? bar(x, f, t, `data-layer="${l.id}" tabindex="-1" aria-label="${l.n}: ${label(x)}"`, '', `<span>${first(x.who)}</span>`) : bar({ ...x, who: s.who }, f, t, `data-layer="${l.id}" tabindex="-1" aria-label="${l.n}: ${first(s.who)}, not used here, a higher layer wins"`, 'is-lost', ''))).join('')}</div></div>`; }).join('')}`;
+}
+const opt = (v, text, on) => `<option value="${v}" ${on ? 'selected' : ''}>${text}</option>`;
+function openCover(a, b, i = null) {
+  edit = i; a = i === null ? Math.max(a, Math.floor(NOW / 24) * 24 + 15) : a; if (b <= a) b = a + 24;
+  const from = resolve(lists(-WEEK, 6 * WEEK), a, b), was = i === null ? from[0].who : null, d0 = Math.min(0, Math.floor(a / 24));
+  $('cover-t').textContent = i !== null ? `Cover by ${first(covers[i].who)}` : was ? `Cover for ${first(was)}` : 'Fill the gap';
+  const cur = i !== null ? covers[i].who : null, ids = Object.keys(P).filter(p => p !== was && p !== 'ravi');
+  $('c-who').innerHTML = ids.map(p => opt(p, P[p].n, p === cur)).join('');
+  const D = [...Array(42)].map((_, k) => (d0 + k) * 24), H = [...Array(24)].map((_, k) => k);
+  for (const [id, v] of [['a', a], ['b', b]]) { $('c-' + id).innerHTML = D.map(d => opt(d, dayText(d), d === Math.floor(v / 24) * 24)).join(''); $('c-' + id + 't').innerHTML = H.map(h => opt(h, timeText(h), h === Math.floor(v % 24))).join(''); }
+  $('c-del').hidden = i === null; $('c-err').hidden = true; say(); ui.open('cover');
+}
+const say = () => { $('c-ok').textContent = edit !== null ? 'Save' : `Put ${first($('c-who').value)} on call`; };
+$('c-who').addEventListener('change', say);
+$('c-ok').addEventListener('click', () => {
+  const a = +$('c-a').value + +$('c-at').value, b = +$('c-b').value + +$('c-bt').value, who = $('c-who').value, old = covers.slice();
+  if (b <= a) { $('c-err').hidden = false; $('c-b').focus(); return; }
+  const keep = covers.filter((_, i) => i !== edit).flatMap(c => [{ ...c, b: Math.min(c.b, a) }, { ...c, a: Math.max(c.a, b) }].filter(x => x.b > x.a));
+  covers = [...keep, { a, b, who }]; ui.close('cover'); draw(); undo(`${first(who)} is on call from ${when(a)} to ${when(b)}`, old);
+});
+$('c-del').addEventListener('click', () => { const old = covers.slice(); covers = covers.filter((_, i) => i !== edit); ui.close('cover'); draw(); undo('Cover removed. The usual turns count again.', old); });
+const undo = (text, old) => ui.toast(text, { kind: 'good', action: 'Undo', onAction() { covers = old; draw(); } });
+/* layers */
+let draft = null;
+function drawPpl() {
+  $('l-ppl').innerHTML = draft.ppl.map((p, i) => `<li>${avatar(p)}<span>${P[p].n}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up="${i}" ${i ? '' : 'disabled'} aria-label="${first(p)} earlier">${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-down="${i}" ${i < draft.ppl.length - 1 ? '' : 'disabled'} aria-label="${first(p)} later">${ui.icon('arrow-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" ${draft.ppl.length > 1 ? '' : 'disabled'} aria-label="Take ${first(p)} out">${ui.icon('x')}</button></li>`).join('');
+  const rest = Object.keys(P).filter(p => !draft.ppl.includes(p)); $('l-addf').hidden = !rest.length; $('l-add').innerHTML = opt('', 'Choose a person', true) + rest.map(p => opt(p, P[p].n)).join('');
+}
+function openLayer(id) { const l = layers.find(l => l.id === id); draft = { id, ppl: l.ppl.slice() }; $('l-t').textContent = l.n; $('l-on').checked = l.on; drawPpl(); ui.open('layer'); }
+$('l-ppl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const { up, down, off } = b.dataset, a = draft.ppl; let to;
+  if (off) { a.splice(+off, 1); to = '[data-off]'; } else { const i = +(up ?? down), j = up ? i - 1 : i + 1; [a[i], a[j]] = [a[j], a[i]]; to = `[data-${up ? 'up' : 'down'}="${j}"]`; }
+  drawPpl(); const t = $('l-ppl').querySelector(to); (t && !t.disabled ? t : $('l-ppl').querySelector('button:not(:disabled)') || $('l-add')).focus(); });
+$('l-add').addEventListener('change', e => { if (e.target.value) { draft.ppl.push(e.target.value); drawPpl(); } });
+$('l-ok').addEventListener('click', () => { const l = layers.find(l => l.id === draft.id), old = [l.ppl, l.on]; l.ppl = draft.ppl; l.on = $('l-on').checked; ui.close('layer'); draw(); ui.toast(`${l.n} saved`, { action: 'Undo', onAction() { [l.ppl, l.on] = old; draw(); } }); });
+/* press a shift, or drag over days */
+$('sched').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || sel === 'done') { sel = null; return; }
+  if (b.dataset.layer) openLayer(b.dataset.layer); else if (b.dataset.cover) { const c = covers[+b.dataset.cover]; openCover(c.a, c.b, +b.dataset.cover); } else if (b.dataset.a) openCover(+b.dataset.a, +b.dataset.b); });
+$('sched').addEventListener('pointerdown', e => { const tr = e.target.closest('#final'); sel = null; if (!tr || e.button || e.pointerType === 'touch') return;
+  const r = tr.getBoundingClientRect(), N = n(), day = x => Math.max(0, Math.min(N - 1, Math.floor((x - r.left) / r.width * N))), d0 = day(e.clientX), x0 = e.clientX; let box = null, d1 = d0;
+  const mv = ev => { if (!box && Math.abs(ev.clientX - x0) < 8) return; if (!box) { box = document.createElement('i'); box.className = 'pick'; tr.append(box); } d1 = day(ev.clientX); const [p, q] = [Math.min(d0, d1), Math.max(d0, d1) + 1]; box.style.left = p / N * 100 + '%'; box.style.width = (q - p) / N * 100 + '%'; };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (box) { box.remove(); sel = 'done'; setTimeout(() => sel = null, 0); openCover((start + Math.min(d0, d1)) * 24 + 9, (start + Math.max(d0, d1) + 1) * 24 + 9); } };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); });
+$('add').addEventListener('click', () => openCover(24 + 9, 48 + 9));
+$('prev').addEventListener('click', () => { start -= 7; draw(); }); $('next').addEventListener('click', () => { start += 7; draw(); }); $('today').addEventListener('click', () => { start = 0; draw(); });
+let lastN = n(); addEventListener('resize', () => { if (n() !== lastN) { lastN = n(); draw(); } });
+if (ui.state === 'gap') { layers[0].on = false; layers[1].segs = function (f, t) { return turns(this.ppl, 9, WEEK, f, t).map(s => ({ ...s, b: s.a + 96 + 8 })); }; layers[1].rule = 'Mon 9 am to Fri 5 pm'; }
+if (ui.state === 'no-cover') covers = [];
+draw();
+if (ui.state === 'add-cover') queueMicrotask(() => openCover(4 * 24 + 9, 5 * 24 + 9));
+if (ui.state === 'edit-layer') queueMicrotask(() => openLayer('wk'));
+</script>
+</body>
+</html>

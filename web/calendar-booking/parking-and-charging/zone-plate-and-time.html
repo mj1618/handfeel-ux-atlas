@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone, plate and time form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pk { min-height: 100dvh; display: grid; align-content: center; justify-items: center; padding: var(--sp-8) var(--sp-4); box-sizing: border-box; } .pk :is(h1, h2, p, dl, dd, ul, ol) { margin: 0; } .pk > section { width: 100%; max-width: 560px; display: grid; gap: var(--sp-6); } .pk [hidden] { display: none !important; }
+  .plate { display: inline-block; padding: 1px 8px; border: 1.5px solid var(--text); border-radius: var(--r-sm); font: 600 var(--fs-14)/22px var(--font-mono); letter-spacing: .04em; white-space: nowrap; } .huge { font-size: 64px; line-height: 70px; font-weight: 600; letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .huge small { display: block; font-size: var(--fs-20); line-height: 30px; letter-spacing: -.01em; }
+  h1:focus { outline: 0; } .skip { position: fixed; left: var(--sp-4); bottom: var(--sp-4); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .pk { align-content: start; padding: var(--sp-5) var(--sp-4) 72px; } .huge { font-size: 56px; line-height: 62px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-4); align-items: start; } .times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-2); } fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .tm { position: relative; display: grid; gap: 2px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .tm input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .tm b { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; } .tm span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .tm:hover { background: var(--wash-1); }
+  .tm:has(:checked) { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .tm:has(:checked) span { color: var(--text); } .tm:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .tm:has(:disabled) { cursor: not-allowed; background: var(--surface-2); } .tm:has(:disabled) b { color: var(--text-muted); font-weight: 400; }
+  .card { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+  #more .ui-btn { padding-inline: 6px; }
+  @media (max-width: 480px) { .tm { padding: var(--sp-3) 10px; } }
+</style>
+</head>
+<body>
+<main class="pk">
+  <section id="form"><h1 class="ui-title" style="font-size:var(--fs-24);line-height:32px">Pay for parking</h1>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="zone">Zone on the sign</label><input class="ui-input ui-input--xl" id="zone" inputmode="numeric" maxlength="4" value="4120" autocomplete="off" aria-describedby="zoneH"><p class="ui-help" id="zoneH"></p><p class="ui-error" id="zoneE" hidden><i data-ui-icon="alert sm"></i><span>There is no zone with this number. Look at the sign again.</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="car">Number plate</label><span class="ui-select"><select id="car" style="height:var(--h-xl)"><option>1QK 7TD</option><option>1MC 4RP</option><option value="new">Another car</option></select></span><input class="ui-input ui-input--xl" id="other" placeholder="ABC 123" aria-label="Plate of the other car" maxlength="9" autocomplete="off" hidden><p class="ui-error" id="plateE" hidden><i data-ui-icon="alert sm"></i><span>Write the plate as on the car</span></p></div></div>
+    <fieldset id="long"><legend class="ui-label">How long</legend><div class="times" id="times"></div></fieldset>
+    <div id="free" class="ui-alert" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Parking here is free now</p><p>You pay on weekdays, 8 am to 6 pm. Nothing to do until tomorrow, 8 am.</p></div></div>
+    <div class="ui-stack ui-stack--sm" id="go"><p class="ui-error" id="cardE" hidden><i data-ui-icon="alert sm"></i><span>Visa 4471 was declined. You have not paid yet. Choose another card.</span></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="pay"></button><div class="card ui-small"><span class="ui-muted" id="cardT"></span><button class="ui-btn ui-btn--link" type="button" data-ui-menu="cards">Change</button></div></div>
+  </section>
+  <section id="on" hidden><div><h1 class="huge" id="till" tabindex="-1"></h1></div><p><span class="plate" id="onP"></span>&ensp;<span id="onZ"></span></p><p class="ui-muted" id="paid" role="status"></p>
+    <fieldset id="add"><legend class="ui-label">Add time</legend><div class="times" id="more"></div></fieldset><p id="max" hidden>This is the longest you can stay. Move the car by then.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" id="rec"><i data-ui-icon="receipt"></i>Email the receipt</button><button class="ui-btn ui-btn--ghost" type="button" id="new">Park another car</button></div></section>
+</main>
+<div class="ui-menu" id="cards" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-card="Visa ending 4471"><i data-ui-icon="check"></i><span>Visa ending 4471</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-card="Mastercard ending 0932"><i data-ui-icon="check"></i><span>Mastercard ending 0932</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, st = ui.state;
+const T = (m) => { const n = Math.round(612 + m), h = Math.floor(n / 60) % 24, x = n % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')}\u00a0${h < 12 ? 'am' : 'pm'}`; }; /* minutes after 10:12 am */
+const span = (m) => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; }, RATE = 4.2 / 60, cost = (m) => ui.money(Math.round(m * RATE * 100) / 100);
+const Z = { 4120: ['Church Street', 180], 4121: ['Church Street, short stay', 30], 4130: ['Mill End Car Park', 180] }, OPT = [30, 60, 90, 120, 150, 180]; let len = 60, end = 60, total = 0, card = 'Visa ending 4471', bad = st === 'card-declined', max = 180;
+if (st === 'zone-not-found') $('#zone').value = '4129'; if (st === 'free-now') $('#form h1').textContent = 'Pay for parking';
+const tile = (n, name, l, sub, dis) => `<label class="tm"><input type="radio" name="${name}" value="${n}" ${l} ${dis ? 'disabled' : ''}><b>${span(n).replace(/(h \d+) min/, '$1')}</b>${sub}</label>`;
+function times() { $('#times').innerHTML = OPT.map((n) => tile(n, 't', n === len ? 'checked' : '', n > max ? '<span>Too long here</span>' : `<span>until ${T(n)}</span><span>${cost(n)}</span>`, n > max)).join(''); }
+function say() { const z = Z[$('#zone').value], typed = $('#zone').value.length === 4, free = st === 'free-now' && z; $('#zoneH').hidden = !z && typed; $('#zoneE').hidden = !!z || !typed; $('#zone').toggleAttribute('aria-invalid', false); if (!z && typed) $('#zone').setAttribute('aria-invalid', 'true');
+  $('#zoneH').textContent = z ? `${z[0]}, $4.20 an hour` : 'Four numbers, under the P'; $('#long').hidden = $('#go').hidden = !z || !!free; $('#free').hidden = !free; $('#pay').textContent = `Pay ${cost(len)}, park until ${T(len)}`; $('#cardT').textContent = card; }
+function zone() { const z = Z[$('#zone').value]; if (z && z[1] !== max) { max = z[1]; len = Math.min(len, max); times(); } say(); }
+$('#zone').addEventListener('input', zone); $('#zone').addEventListener('blur', () => { if ($('#zone').value && $('#zone').value.length < 4) { $('#zoneE').hidden = false; $('#zoneH').hidden = true; } }); $('#times').addEventListener('change', (e) => { len = +e.target.value; say(); });
+$('#car').onchange = (e) => { $('#other').hidden = e.target.value !== 'new'; if (e.target.value === 'new') $('#other').focus(); $('#plateE').hidden = true; }; const plate = () => ($('#car').value === 'new' ? $('#other').value.trim().toUpperCase() : $('#car').value);
+$('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-card]'); if (b) { card = b.dataset.card; $$('[data-card]').forEach((x) => x.setAttribute('aria-checked', x === b)); $('#cardE').hidden = true; bad = false; say(); } });
+$('#pay').onclick = () => { if (plate().replace(/\s/g, '').length < 3) { $('#plateE').hidden = false; $('#other').focus(); return; } const b = $('#pay'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (bad) { $('#cardE').hidden = false; ui.say($('#cardE').textContent); return; } end = len; total = len * RATE; parked(); }, 700); };
+function parked(add) { $('#form').hidden = true; $('#on').hidden = false; $('#till').innerHTML = `<small>Parked until</small>${T(end)}`; $('#onP').textContent = plate(); $('#onZ').textContent = `${(Z[$('#zone').value] || Z[4120])[0]}, zone ${$('#zone').value}`; $('#paid').textContent = `Paid ${ui.money(total)} with ${card}. We remind you 10 minutes before.`;
+  const left = OPT.filter((n) => n <= 90 && end + n <= max); $('#add').hidden = !left.length; $('#max').hidden = !!left.length; $('#more').innerHTML = left.map((n) => `<button class="ui-btn" type="button" data-add="${n}" style="height:auto;padding-block:10px;display:grid;gap:0"><b>${span(n).replace(/(h \d+) min/, '$1')}</b><span class="ui-small">until ${T(end + n)}</span><span class="ui-small">${cost(n)}</span></button>`).join(''); if (!add) { $('#till').focus(); ui.settle($('#on')); scrollTo(0, 0); } }
+$('#more').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const n = +b.dataset.add; end += n; total += n * RATE; parked(true); $('#till').focus(); ui.settle($('#more')); ui.toast(`Paid ${cost(n)} more. Parked until ${T(end)}.`, { kind: 'good' }); });
+$('#rec').onclick = () => ui.toast('Receipt sent to mia@harrowsupply.example'); $('#new').onclick = () => { $('#on').hidden = true; $('#form').hidden = false; $('#car').value = '1MC 4RP'; $('#zone').focus(); };
+times(); say(); if (bad) { $('#cardE').hidden = false; } if (st === 'parked') { total = 4.2; parked(); } if (st === 'longest-stay') { len = end = 180; total = 12.6; parked(); }
+</script>
+</body>
+</html>

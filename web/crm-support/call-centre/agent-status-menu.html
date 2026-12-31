@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent status menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .callbar { display: flex; align-items: center; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .callbar > .ui-two { flex: 1; min-width: 0; } .callbar__t { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 8px; vertical-align: 1px; } .live.is-off { background: var(--text-muted); }
+  @media (max-width: 640px) { .callbar { padding: 8px 16px; gap: 8px; } }
+  /* this option */
+  body { background: var(--bg); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+  figure { margin: 0; min-width: 0; } figcaption { margin-bottom: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .others { display: grid; gap: 28px; }
+  .agent { position: relative; }
+  .face { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 16px; align-items: center; gap: 2px 12px; width: 100%; padding: 12px 14px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+  .face:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); }
+  .face b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .face small { grid-column: 2 / 4; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .face .ui-icon { grid-area: 1 / 4; }
+  .t { font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .big .face { padding: 18px 20px; } .big .face b, .big .t { font-size: var(--fs-24); line-height: 32px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); } [data-look="ready"] .dot { background: var(--good); } [data-look="call"] .dot { background: var(--accent); } [data-look="after"] .dot { background: none; border: 3px solid var(--accent); } [data-look="missed"] .dot { background: var(--bad); }
+  [data-look="missed"] .face { border-color: var(--bad); } .is-over { color: var(--bad) !important; }
+  .list { margin-top: 6px; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+  .others .list { position: absolute; z-index: 5; left: 0; right: 0; }
+  .list p { padding: 6px 10px; font-size: var(--fs-12); color: var(--text-muted); }
+  .list button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .list button:hover, .list button:focus-visible { background: var(--wash-1); } .list button[aria-checked="true"] { font-weight: var(--fw-strong); } .list button[aria-checked="false"] .ui-icon { visibility: hidden; }
+  .list small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .list .last { border-top: 1px solid var(--line); border-radius: 0; margin-top: 6px; }
+  .does { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .does:empty { display: none; }
+  .try { margin-top: 16px; }
+  @media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 40px; } .others { grid-row: 2; } .list button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 class="ui-sr">Agent status menu</h1>
+  <figure><figcaption>Your status, top right in every screen</figcaption><div class="agent big" id="main"></div><button class="ui-btn ui-btn--ghost try" id="ring"><i data-ui-icon="phone"></i>Let a call come in</button></figure>
+  <div class="others">
+    <figure><figcaption>During a call: your choice waits until the call ends</figcaption><div class="agent" data-first="call"></div></figure>
+    <figure><figcaption>After-call work: the time for notes runs down</figcaption><div class="agent" data-first="after"></div></figure>
+    <figure><figcaption>Missed a call: paused, one press brings you back</figcaption><div class="agent" data-first="missed"></div></figure>
+  </div>
+</main>
+<script>
+const E = ui.escape, clock = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+const LIST = [['ready', 'Available'], ['break', 'Break', 30], ['lunch', 'Lunch', 45], ['train', 'Training'], ['desk', 'Other work'], ['off', 'Finished for today']];
+const nameOf = id => LIST.find(l => l[0] === id)[1], maxOf = id => LIST.find(l => l[0] === id)?.[2];
+const all = [];
+/* one status control. Texts are changed in place, so the focus and an open menu stay */
+function Agent(root, first, openAtStart) {
+  const m = { st: 'ready', s: 252, next: 'ready', left: 45, used: { break: 12 * 60, lunch: 0 }, who: 'Hanna Lindqvist' };
+  root.innerHTML = `<button class="face" aria-haspopup="menu" aria-expanded="false"><span class="dot"></span><b></b><span class="t"></span>${ui.icon('chevron-down', 'sm')}<small></small></button>
+    <div class="list" role="menu" aria-label="Set your status" hidden><p></p>${LIST.map(([id, name]) => `<button role="menuitemradio" tabindex="-1" data-id="${id}" class="${id === 'off' ? 'last' : ''}">${ui.icon('check', 'sm')}<span>${name}</span><small></small></button>`).join('')}</div><div class="does"></div>`;
+  const q = s => root.querySelector(s), face = q('.face'), list = q('.list'), items = [...list.querySelectorAll('button')], does = q('.does');
+  let shown = '';
+  const set = (st, more = {}) => { Object.assign(m, { st, s: 0 }, more); paint(); };
+  const go = id => { if (m.st === 'call' || m.st === 'after') { m.next = id; paint(); ui.say(id === 'ready' ? 'You stay available' : `${nameOf(id)} starts afterwards`); } else { set(id); ui.say(`${nameOf(id)}. ${id === 'ready' ? 'Calls come in' : 'No calls'}`); } };
+  const ways = { end: () => set('after', { left: 45 }), more: () => { m.left += 60; paint(); }, done: () => { const n = m.next; m.next = 'ready'; set(n); }, back: () => go('ready') };
+  function paint() {
+    const max = maxOf(m.st), over = max && m.used[m.st] > max * 60, left = max && Math.ceil((max * 60 - m.used[m.st]) / 60);
+    const look = ['ready', 'call', 'after', 'missed'].includes(m.st) ? m.st : 'away';
+    root.dataset.look = look;
+    q('b').textContent = { call: 'On a call', after: 'After-call work', missed: 'Not taking calls' }[m.st] || nameOf(m.st);
+    q('.t').textContent = m.st === 'after' ? clock(m.left) : m.st === 'missed' ? '' : clock(m.s);
+    const small = q('.face small'), then = m.next === 'ready' ? '' : `Then: ${nameOf(m.next)}`;
+    small.textContent = { ready: 'Calls come in', call: then || `With ${m.who}`, after: then || 'Then: Available', missed: 'You missed a call at 2:41 pm', off: 'No more calls today' }[m.st] || (max ? (over ? `${Math.floor(m.used[m.st] / 60) - max} min over` : `No calls. ${left} of ${max} min left today`) : 'No calls');
+    small.classList.toggle('is-over', !!over);
+    list.querySelector('p').textContent = m.st === 'call' ? 'When this call ends' : m.st === 'after' ? 'After your notes' : 'Set your status';
+    const on = m.st === 'call' || m.st === 'after' ? m.next : m.st;
+    items.forEach(b => { b.setAttribute('aria-checked', b.dataset.id === on); const mx = maxOf(b.dataset.id); if (mx) b.querySelector('small').textContent = `${Math.floor(m.used[b.dataset.id] / 60)} of ${mx} min used`; });
+    const key = m.st; if (key !== shown) { shown = key; const had = does.contains(document.activeElement);
+      does.innerHTML = { call: '<button class="ui-btn" data-do="end">End call</button>', after: '<button class="ui-btn" data-do="done">Done</button><button class="ui-btn ui-btn--ghost" data-do="more">1 more minute</button>', missed: '<button class="ui-btn ui-btn--primary" data-do="back">Take calls again</button>', break: '<button class="ui-btn" data-do="back">Take calls again</button>', lunch: '<button class="ui-btn" data-do="back">Take calls again</button>' }[m.st] || '';
+      if (had) face.focus(); if (does.innerHTML) ui.settle(does); if (root.id === 'main') document.getElementById('ring').hidden = m.st !== 'ready'; }
+  }
+  const open = on => { list.hidden = !on; face.setAttribute('aria-expanded', on); if (on) (items.find(b => b.getAttribute('aria-checked') === 'true') || items[0]).focus(); };
+  face.onclick = () => open(list.hidden);
+  face.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(true); } };
+  list.onclick = e => { const b = e.target.closest('button'); if (b) { open(false); face.focus(); go(b.dataset.id); } };
+  list.onkeydown = e => { const i = items.indexOf(document.activeElement), n = items.length; let to;
+    if (e.key === 'ArrowDown') to = (i + 1) % n; else if (e.key === 'ArrowUp') to = (i - 1 + n) % n; else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = n - 1;
+    else if (e.key === 'Escape') { e.preventDefault(); open(false); face.focus(); return; } else if (e.key === 'Tab') { open(false); return; }
+    else if (/^[a-z]$/i.test(e.key)) to = items.findIndex(b => b.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase()));
+    if (to >= 0) { e.preventDefault(); items[to].focus(); } };
+  does.onclick = e => { const b = e.target.closest('[data-do]'); if (b) ways[b.dataset.do](); };
+  document.addEventListener('pointerdown', e => { if (!list.hidden && !root.contains(e.target)) open(false); });
+  m.tick = () => { if (m.st === 'after') { m.left--; if (m.left <= 0) return ways.done(); } else m.s++; if (m.used[m.st] !== undefined) m.used[m.st]++; paint(); };
+  m.set = set; m.first = f => { if (f === 'call') set('call', { s: 134, next: 'break' }); if (f === 'after') set('after', { left: 38 }); if (f === 'missed') set('missed'); };
+  if (first) m.first(first); else paint();
+  if (openAtStart) { list.hidden = false; face.setAttribute('aria-expanded', 'true'); }
+  all.push(m); return m;
+}
+const start = ui.state;
+const main = Agent(document.getElementById('main'), '', start === 'default');
+if (start === 'on-a-call') main.first('call'); if (start === 'after-call') main.first('after'); if (start === 'missed-call') main.first('missed');
+if (start === 'break-over') main.set('break', { s: 1130, used: { break: 33 * 60, lunch: 45 * 60 } });
+document.querySelectorAll('[data-first]').forEach(el => Agent(el, el.dataset.first));
+document.getElementById('ring').onclick = () => { main.set('call', { next: 'ready' }); document.querySelector('#main .face').focus(); };
+setInterval(() => { if (!window.hf?.paused) all.forEach(m => m.tick()); }, 1000);
+</script>
+</body>
+</html>

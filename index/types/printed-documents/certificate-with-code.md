@@ -87,6 +87,7 @@ The page is shown whole, with the check below it and print at the bottom. For th
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - Alternative to [Inspection report with problems first](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/inspection-report.md) in Inspections and safety checklists: A page to send or print: the result and each problem with its photo first, then every check.
+- Alternative to [Watermark across the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/watermark.md) in Page setup and print layout: One pale word behind the text of each page: Draft, Copy, Confidential or your own.
 
 ## Tested by agents, not by people
 

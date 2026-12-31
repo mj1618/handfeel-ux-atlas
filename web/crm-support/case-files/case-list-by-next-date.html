@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case list by next date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+/* this option */
+.top { display: flex; gap: 12px; justify-content: space-between; align-items: center; } .ui-toolbar .ui-control { max-width: 280px; }
+.name { display: inline-block; padding: 2px 0; border: 0; background: none; font: inherit; font-weight: var(--fw-medium); color: var(--text); text-align: start; cursor: pointer; overflow-wrap: anywhere; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
+td.case { max-width: 420px; } td .t { padding: 4px 0; } td[data-m=meta] { color: var(--text); } .nodate { color: var(--warn); font-weight: var(--fw-medium); } tbody tr:hover .set { visibility: visible; }
+.lawyer { display: inline-flex; gap: 8px; align-items: center; } .draw { display: grid; gap: 20px; } #foot { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .ui-toolbar .ui-control { max-width: none; flex: 1 1 100%; } .name { min-height: 28px; } .ui-figs { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Cases</h1><button class="ui-btn ui-btn--primary" data-demo>New case</button></header>
+  <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+  <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find a case" placeholder="Client, other side or number"></div>
+    <button class="ui-btn" data-ui-menu="m-who"><span data-ui-label>Every lawyer</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" data-ui-menu="m-stage"><span data-ui-label>Every stage</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead><tr><th aria-sort="none"><button class="ui-sort" data-by="client">Case<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="ascending"><button class="ui-sort" data-by="next">Next date<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort" data-by="stage">Stage<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort" data-by="who">Lawyer<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden></div><p id="foot" role="status"></p>
+</main>
+<div class="ui-menu" id="m-who" popover></div><div class="ui-menu" id="m-stage" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="case" aria-labelledby="c-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="c-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body draw"><p class="ui-muted" id="c-type"></p><form class="draw" id="form" novalidate><div class="ui-field"><label class="ui-label" for="what">What happens next</label><input class="ui-input" id="what" autocomplete="off"></div>
+  <div class="ui-field"><label class="ui-label" for="when">Next date</label><div class="ui-control" data-ui-date id="when-box"><input class="ui-input" id="when" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="stage">Stage</label><span class="ui-select"><select id="stage"></select></span></div><div class="ui-field"><label class="ui-label" for="who">Lawyer</label><span class="ui-select"><select id="who"></select></span></div></form></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-demo>Open case</button><button class="ui-btn ui-btn--primary" form="form">Save</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+const left = (iso) => { const n = away(iso); return n < 0 ? (n === -1 ? '1 day late' : -n + ' days late') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+// Carrow Legal, a small firm for work and housing cases. Everybody here is invented.
+const TEAM = { IK: 'Imogen Kerr', MO: 'Malik Osei', PR: 'Priya Raghunathan', TA: 'Tom Albrecht' }, TONE = { IK: 1, MO: 2, PR: 5, TA: 3 };
+const STAGES = { new: 'New', papers: 'Getting papers', lodged: 'Lodged', talks: 'Settlement talks', hearing: 'Hearing' };
+const CASES = [
+  ['C-2291', 'Nadia Ferreira', 'Brightline Cleaning', 'Unfair dismissal', 'papers', 'IK', '2026-12-31', 'Lodge the claim'],
+  ['C-2284', 'Tomasz Wierzbicki', 'Corrigan Freight', 'Unpaid wages', 'lodged', 'MO', '2026-12-22', 'Send the payslips'],
+  ['C-2270', 'Grace Adeyemi', 'Lakeside Rentals', 'Notice to leave', 'hearing', 'IK', '2027-01-05', 'Hearing, 10:00 am'],
+  ['C-2266', 'Samir Haddad', 'Pellrowe Hotels', 'Unfair dismissal', 'talks', 'PR', '2027-01-07', 'Phone conference, 2:00 pm'],
+  ['C-2288', 'Ailsa McKinnon', 'Kestrel Property', 'Bond not returned', 'papers', 'TA', '2026-12-30', 'Photos from the client'],
+  ['C-2259', 'Marguerite Oyelaran-Whitfield', 'Department of Community Services and Public Housing', 'Repairs', 'lodged', 'MO', '2027-01-12', 'Answer from the landlord'],
+  ['C-2245', 'Joel Santos', 'Harbour Bakery', 'Unpaid wages', 'talks', 'PR', '', ''],
+  ['C-2293', 'Rosa Lindqvist', 'Ondine Cafe', 'Unfair dismissal', 'new', 'IK', '2026-12-29', 'First meeting, 11:30 am'],
+  ['C-2240', 'Dev Patel', 'Corrigan Freight', 'Unfair dismissal', 'hearing', 'MO', '2027-01-19', 'Hearing, 9:30 am'],
+  ['C-2292', 'Hana Suzuki', 'Fernhill Sports', 'Unpaid wages', 'new', 'TA', '', ''],
+  ['C-2233', 'Bellbird Tenants Group', 'Lakeside Rentals', 'Rent increase', 'talks', 'IK', '2027-01-14', 'Reply to the offer'],
+  ['C-2251', 'Callum Reid', 'Northgate Motors', 'Unfair dismissal', 'lodged', 'PR', '2027-01-08', 'Answer from the employer'],
+].map(([id, client, other, type, stage, who, next, what]) => ({ id, client, other, type, stage, who, next, what }));
+const face = (w, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TONE[w]}" aria-hidden="true">${w}</span>`;
+/* this option */
+let all = [], show = 'all', who = '', stage = '', by = 'next', dir = 1, cur, limit = 50;
+const order = Object.keys(STAGES), week = plus(TODAY, 6);
+const TEST = { all: () => true, late: (c) => c.next && c.next < TODAY, week: (c) => c.next >= TODAY && c.next <= week, none: (c) => !c.next };
+const KEY = { client: (c) => c.client.toLowerCase(), next: (c) => c.next || '9999', stage: (c) => order.indexOf(c.stage), who: (c) => TEAM[c.who] };
+const fits = (c) => (!who || c.who === who) && (!stage || c.stage === stage) && ui.matches(`${c.client} ${c.other} ${c.id} ${c.type}`, $('#find').value);
+function figs() {
+  const base = all.filter(fits), F = [['all', 'All open', ''], ['late', 'Late', 'ui-fig--bad'], ['week', 'Next 7 days', ''], ['none', 'No next date', '']];
+  if (!$('#figs').children.length) $('#figs').innerHTML = F.map(([k, t, x]) => `<button class="ui-fig" role="tab" data-value="${k}" data-tone="${x}" aria-selected="${k === show}"><b></b><span>${t}</span></button>`).join('');
+  $$('#figs button').forEach((b) => { const n = base.filter(TEST[b.dataset.value]).length; b.firstChild.textContent = n; if (b.dataset.tone) b.classList.toggle(b.dataset.tone, n > 0); });
+}
+function draw() {
+  figs(); const q = $('#find').value, hit = all.filter((c) => fits(c) && TEST[show](c)).sort((a, b) => { const x = KEY[by](a), y = KEY[by](b); return (x < y ? -1 : x > y ? 1 : 0) * dir || (KEY.next(a) < KEY.next(b) ? -1 : 1); }), list = hit.slice(0, limit);
+  $('#rows').innerHTML = list.map((c) => `<tr><td class="case" data-m="title"><span class="t"><button class="name" data-id="${c.id}" aria-haspopup="dialog">${ui.mark(c.client, q)} v ${ui.mark(c.other, q)}</button><span class="q">${c.type}, ${ui.mark(c.id, q)}</span></span></td>
+    <td data-m="meta">${c.next ? `<span class="t"><span><b class="ui-strong${c.next < TODAY ? ' bad' : ''}">${day(c.next)}</b>${c.next < TODAY || away(c.next) < 2 ? `, ${left(c.next).toLowerCase()}` : ''}</span><span class="q">${h(c.what)}</span></span>` : `<button class="ui-btn ui-btn--sm" data-id="${c.id}" aria-label="Set next date for ${h(c.client)}">Set next date</button>`}</td>
+    <td data-m="status">${STAGES[c.stage]}</td><td data-m="status-end"><span class="lawyer">${face(c.who, 'xs')}${TEAM[c.who]}</span></td></tr>`).join('');
+  $$('th[aria-sort]').forEach((t) => t.setAttribute('aria-sort', t.firstChild.dataset.by === by ? (dir > 0 ? 'ascending' : 'descending') : 'none'));
+  $('#wrap').hidden = !list.length; $('#none').hidden = !!list.length;
+  if (!list.length) $('#none').innerHTML = all.length ? `<h3>${q ? `Nothing for “${h(q)}”` : 'No cases here'}</h3><p>${q ? 'Try a client, the other side or a case number.' : 'No open case fits these choices.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all cases</button></div>` : `${ui.art('files')}<h3>No cases yet</h3><p>Cases you take on are listed here, the next date first.</p>`;
+  $('#foot').innerHTML = hit.length > list.length ? `Showing ${list.length} of ${hit.length} <button class="ui-btn ui-btn--link" id="rest">Show all</button>` : '';
+}
+const menu = (id, any, o, cur) => { $(id).innerHTML = [['', any], ...Object.entries(o)].map(([k, v]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === cur}" data-k="${k}">${icon('check')}<span>${v}</span></button>`).join(''); };
+const menus = () => { menu('#m-who', 'Every lawyer', TEAM, who); menu('#m-stage', 'Every stage', STAGES, stage); $('[data-ui-menu=m-who] [data-ui-label]').textContent = TEAM[who] || 'Every lawyer'; $('[data-ui-menu=m-stage] [data-ui-label]').textContent = STAGES[stage] || 'Every stage'; };
+$('#stage').innerHTML = Object.entries(STAGES).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('#who').innerHTML = Object.entries(TEAM).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+$('#m-who').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { who = b.dataset.k; draw(); } });
+$('#m-stage').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { stage = b.dataset.k; draw(); } });
+$('#find').addEventListener('input', draw);
+document.addEventListener('click', (e) => {
+  const f = e.target.closest('.ui-fig'), s = e.target.closest('.ui-sort'), o = e.target.closest('[data-id]');
+  if (f) { show = f.dataset.value; $$('.ui-fig').forEach((b) => b.setAttribute('aria-selected', b === f)); draw(); }
+  if (s) { dir = by === s.dataset.by ? -dir : 1; by = s.dataset.by; draw(); }
+  if (o) { cur = all.find((c) => c.id === o.dataset.id); $('#c-h').textContent = `${cur.client} v ${cur.other}`; $('#c-type').textContent = `${cur.type}, ${cur.id}`; $('#what').value = cur.what; $('#when-box').uiSet(cur.next); $('#stage').value = cur.stage; $('#who').value = cur.who; ui.open('case', o); }
+  if (e.target.closest('#clear')) { show = 'all'; who = stage = ''; $('#find').value = ''; $$('.ui-fig').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === 'all')); menus(); draw(); $('#find').focus(); }
+  if (e.target.closest('#rest')) { limit = 1e4; draw(); }
+});
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('#figs')) { const v = e.detail?.value; if (v && TEST[v] && v !== show) { show = v; draw(); } } });
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); if ($('#when').getAttribute('aria-invalid') === 'true') return $('#when').focus();
+  const was = { ...cur }, c = cur; Object.assign(c, { what: $('#what').value.trim() || ($('#when-box').uiValue ? 'Check the case' : ''), next: $('#when-box').uiValue || '', stage: $('#stage').value, who: $('#who').value });
+  ui.close('case'); draw(); ui.toast(`${c.client}: ${c.next ? 'next date ' + day(c.next) : 'saved without a next date'}`, { action: 'Undo', onAction: () => { Object.assign(c, was); draw(); } });
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; all = s === 'empty' ? [] : CASES.map((c) => ({ ...c })); show = s === 'no-next-date' ? 'none' : 'all'; limit = 50; $('#figs').innerHTML = '';
+  $('#find').value = s === 'nothing-found' ? 'Feretti' : '';
+  if (s === 'many') { const f = 'Ana Ben Chloe Dylan Esther Farid Gina Hugo Isla Jonas Kira Leo'.split(' '), l = 'Abbott Banerjee Costa Dunne Eriksen Fraser Gallo Huang Ivanov'.split(' '), k = Object.keys(TEAM); for (let i = 0; i < 188; i++) { const m = CASES[i % 12]; all.push({ ...m, id: 'C-' + (2230 - i), client: f[i % 12] + ' ' + l[(i * 5) % 9], who: k[i % 4], stage: order[(i * 3) % 5], next: i % 17 === 0 ? '' : plus(TODAY, 8 + (i * 7) % 90), what: i % 17 === 0 ? '' : ['Papers from the client', 'Reply to the offer', 'Answer from the other side'][i % 3] }); } }
+  menus(); draw();
+});
+</script>
+</body>
+</html>

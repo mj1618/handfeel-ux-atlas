@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print large across several sheets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.bar { box-sizing: border-box; min-height: 60px; padding: var(--sp-3) var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 6; }
+.bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+.desk { min-width: 0; padding: var(--sp-6); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-6); align-content: flex-start; }
+.side { box-sizing: border-box; min-height: calc(100vh - 61px); padding: var(--sp-6); background: var(--surface); border-left: 1px solid var(--line); display: grid; gap: var(--sp-5); align-content: start; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+/* paper is always light: bright colours of a dark theme get dark enough to read on it */
+body { --raw-a: var(--accent); --raw-g: var(--good); --raw-b: var(--bad); } .ui-paper.sheet { --accent: oklch(from var(--raw-a) min(l, .45) c h); --good: oklch(from var(--raw-g) min(l, .45) c h); --bad: oklch(from var(--raw-b) min(l, .48) c h); --wash-accent: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+/* A sheet has the real size of the paper. On the screen it is only scaled with zoom, so what you see is what prints. */
+.ui-paper.sheet { zoom: var(--z, .5); transition: none !important; box-sizing: border-box; flex: none; position: relative; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; font-size: 10pt; line-height: 1.5; }
+.sheet .body { position: absolute; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; overflow: visible; }
+.sheet .b { display: flow-root; } .sheet h2 { font-size: 20pt; line-height: 1.2; padding: 0 0 5mm; letter-spacing: -.02em; } .sheet h3 { font-size: 13pt; line-height: 1.3; padding: 4mm 0 2mm; } .sheet .b p { padding: 0 0 3mm; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9pt; line-height: 1.4; } .sheet :is(th, td) { padding: 1.5mm 1.5mm 1.5mm 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sheet th { font-weight: 600; border-bottom: 1px solid var(--text); } .sheet .n { text-align: right; padding-right: 0; padding-left: 2mm; font-variant-numeric: tabular-nums; } .sheet .grp td { font-weight: 600; padding-top: 3.5mm; }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } .side { min-height: 0; border: 0; border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .desk { padding: var(--sp-5) var(--sp-4); gap: var(--sp-4); } .bar { padding: var(--sp-3) var(--sp-4); } }
+@media print { @page { size: A4; margin: 0; } @page wide { size: A4 landscape; margin: 0; } .sheet.is-wide { page: wide; } body { background: none; } .bar, .side, .ui-dialog, .screen { display: none !important; } .bench { display: block; } .desk { display: block; padding: 0; } .ui-paper.sheet { zoom: 1; box-shadow: none; break-after: page; height: calc(var(--h) - .4mm); } }
+/* ---- this option ---- */
+.desk { display: grid; gap: var(--sp-4); justify-content: stretch; } .desk > * { min-width: 0; }
+.map { display: block; width: 100%; height: auto; max-height: calc(100vh - 190px); } .map .paper { fill: var(--surface); }
+.draw { color: var(--text); } .draw .wall { fill: none; stroke: currentColor; stroke-width: 5; stroke-linejoin: miter; } .draw .thin { fill: none; stroke: currentColor; stroke-width: 1.4; } .draw text { fill: currentColor; font-family: var(--font-ui); }
+.tile { cursor: pointer; } .tile rect.t { fill: transparent; stroke: var(--accent); stroke-width: 2; } .tile .lap { fill: color-mix(in oklab, var(--accent) 22%, transparent); } .tile:hover rect.t { fill: color-mix(in oklab, var(--accent) 8%, transparent); } .tile .tag { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; } .tile text { fill: var(--accent); font-weight: 700; font-family: var(--font-ui); } .tile.is-on rect.t { stroke-width: 7; } .tile.is-on .tag { fill: var(--primary); } .tile.is-on text { fill: var(--on-primary); } .tile.is-off rect.t { stroke-dasharray: 8 8; stroke: var(--text-muted); } .tile.is-off text { fill: var(--text-muted); font-weight: 400; } .tile.is-off .tag { stroke: var(--text-muted); } .tile:focus { outline: 0; } .tile:focus-visible rect.t { stroke-width: 9; }
+.one { display: grid; gap: var(--sp-2); justify-items: center; background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4); } .one svg { height: 200px; width: auto; max-width: 100%; } .one svg, .out svg { background: var(--surface); }
+.pg { color: var(--text); } .pg .ln { stroke: currentColor; stroke-width: .4; fill: none; } .pg .dash { stroke-dasharray: 2 1.500; } .pg .glue { fill: color-mix(in oklab, var(--text) 9%, transparent); } .pg text { fill: currentColor; font-family: var(--font-ui); }
+.quiet .ui-link { display: inline-block; min-height: 24px; line-height: 24px; }
+.one .ui-paper, .out.ui-paper { max-width: none; padding: 0; margin: 0; box-shadow: none; line-height: 0; }
+.lead { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .row2 .ui-stepper { width: 100%; } .row2 .ui-stepper .ui-input { flex: 1; min-width: 0; }
+.out { display: none; } .side { gap: var(--sp-4); padding-block: var(--sp-5); }
+@media (max-width: 860px) { .map { max-height: none; } .one svg { height: 260px; } }
+@media print { .bench { display: none !important; } .out { display: block; } .out svg { display: block; break-after: page; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Floor plan 1:20, Greenhill Dental</h1><button class="ui-btn ui-btn--primary" id="print"></button></header>
+<div class="bench"><main class="desk"><div class="ui-spread"><p class="lead" id="lead" role="status"></p><p class="quiet" id="size"></p></div><svg class="map" id="map" role="group" aria-label="Sheets"></svg></main>
+<aside class="side" aria-label="How to print">
+  <div class="one"><div id="one" class="ui-paper"></div><p class="quiet" id="onet"></p></div>
+  <div class="ui-field"><label class="ui-label" for="sc">Size</label><span class="ui-select"><select id="sc"><option value="100">Full, 78 × 53 cm</option><option value="70">70 %, 55 × 37 cm</option><option value="50">Half, 39 × 27 cm</option><option value="150">150 %, 117 × 80 cm</option></select></span></div>
+  <div class="row2"><div class="ui-field"><label class="ui-label" for="pa">Paper</label><span class="ui-select"><select id="pa"><option>A4</option><option>A3</option><option>Letter</option></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="ov">Overlap, mm</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="ov" type="number" min="0" max="30" step="5" value="10"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More"><i data-ui-icon="plus sm"></i></button></div></div></div>
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="mk" checked><span>Marks to join the sheets</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="sk" checked><span>Leave out empty sheets</span></label>
+  <button class="ui-btn" id="test">Print one sheet to check the size</button>
+</aside></div><div class="out ui-paper" id="out" aria-hidden="true"></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), MM = 96 / 25.4, PAPER = { A5: [148, 210], A4: [210, 297], A3: [297, 420], Letter: [216, 279], Legal: [216, 356] };
+const phone = matchMedia('(max-width: 860px)');
+/* ---- this option ---- */
+const X0 = 10, Y0 = 10, W = 780, H = 530, EDGE = 5, ROOMS = [[175, 250, 'Reception'], [515, 235, 'Room 1'], [730, 235, 'Room 2'], [125, 332, 'Staff kitchen'], [345, 470, 'Cleaning'], [480, 388, 'Room 3']];
+const DRAW = `<g class="draw"><path class="wall" d="M60 60H780V270H560V530H60ZM360 60V270M560 60V270M60 270H200M240 270H560M240 300V530M400 330V530M240 330H290M330 330H440M480 330H560"/><path class="thin" d="M200 270a40 40 0 0 1 40 40M290 330a40 40 0 0 1 40-40M440 330a40 40 0 0 1 40-40M100 110h120v34H100zM100 180h34v34h-34zM150 180h34v34h-34zM200 180h34v34h-34zM380 80h160v28H380zM600 80h160v28H600zM440 170a26 34 0 1 0 .1 0zM670 170a26 34 0 1 0 .1 0zM480 410a26 34 0 1 0 .1 0zM420 482h120v28H420zM260 482h120v28H260zM80 482h140v28H80zM110 350h80v80h-80zM60 40H780M60 34v12M780 34v12M40 60V530M34 60h12M34 530h12"/>${ROOMS.map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="17">${t}</text>`).join('')}<text x="420" y="30" text-anchor="middle" font-size="15">14.40 m</text><text x="24" y="295" text-anchor="middle" font-size="15" transform="rotate(-90 24 295)">9.40 m</text></g>`;
+const FILL = [[34, 14, 750, 260], [14, 34, 549, 500]], P = { A4: [210, 297], A3: [297, 420], Letter: [216, 279] }; let cur = 'A1', T = null, off = new Set(), drew = '';
+/* the direction of the paper that needs fewer sheets is taken by itself */
+function plan() { const k = +$('sc').value / 100, o = Math.max(0, Math.min(30, +$('ov').value || 0)), w = W * k, h = H * k, tries = [P[$('pa').value], [...P[$('pa').value]].reverse()].map(([pw, ph]) => { const iw = pw - 2 * EDGE, ih = ph - 2 * EDGE, cols = Math.max(1, Math.ceil((w - o) / (iw - o))), rows = Math.max(1, Math.ceil((h - o) / (ih - o))); return { k, o, w, h, pw, ph, iw, ih, cols, rows }; }); return tries[0].cols * tries[0].rows <= tries[1].cols * tries[1].rows ? tries[0] : tries[1]; }
+const id = (r, c) => String.fromCharCode(65 + r) + (c + 1), at = (n) => [n.charCodeAt(0) - 65, +n.slice(1) - 1];
+const box = (r, c) => { return [X0 * T.k + c * (T.iw - T.o), Y0 * T.k + r * (T.ih - T.o), T.iw, T.ih]; };
+const empty = (r, c) => { const [x, y, w, h] = box(r, c).map((v) => v / T.k); return !FILL.some(([a, b, d, e]) => x < a + d && x + w > a && y < b + e && y + h > b); };
+const list = () => { const a = []; for (let r = 0; r < T.rows; r++) for (let c = 0; c < T.cols; c++) if (!off.has(id(r, c)) && !($('sk').checked && empty(r, c))) a.push(id(r, c)); return a; };
+/* one printed sheet: the part of the drawing, a strip to glue on, crosses that must meet, its name, and a 50 mm line on the first */
+function page(n) {
+  const [r, c] = at(n), [x, y] = box(r, c), { pw, ph, iw, ih, o, k } = T, E = EDGE, m = $('mk').checked, right = m && o && c < T.cols - 1, down = m && o && r < T.rows - 1, cross = (a, b) => `<path class="ln" d="M${a - 4} ${b}h8M${a} ${b - 4}v8"/>`; let s = `<svg class="pg" viewBox="0 0 ${pw} ${ph}" style="width:${pw}mm;height:${ph}mm" role="img" aria-label="Sheet ${n}"><svg x="${E}" y="${E}" width="${iw}" height="${ih}" viewBox="${x} ${y} ${iw} ${ih}"><g transform="scale(${k})">${DRAW}</g></svg>`;
+  if (right) s += `<rect class="glue" x="${E + iw - o}" y="${E}" width="${o}" height="${ih}"/><path class="ln dash" d="M${E + iw - o} ${E}v${ih}"/><text x="${E + iw - o / 2}" y="${ph / 2}" font-size="${Math.min(5, o * .55)}" text-anchor="middle" dominant-baseline="central" transform="rotate(90 ${E + iw - o / 2} ${ph / 2})">${id(r, c + 1)} goes here</text>`;
+  if (down) s += `<rect class="glue" x="${E}" y="${E + ih - o}" width="${iw}" height="${o}"/><path class="ln dash" d="M${E} ${E + ih - o}h${iw}"/><text x="${pw / 2}" y="${E + ih - o / 2}" font-size="${Math.min(5, o * .55)}" text-anchor="middle" dominant-baseline="central">${id(r + 1, c)} goes here</text>`;
+  if (m) { if (c) s += `<path class="ln" d="M${E} ${E}v${ih}"/>`; if (r) s += `<path class="ln" d="M${E} ${E}h${iw}"/>`; const xs = [c ? E + o / 2 : null, c < T.cols - 1 ? E + iw - o / 2 : null].filter((v) => v), ys = [r ? E + o / 2 : null, r < T.rows - 1 ? E + ih - o / 2 : null].filter((v) => v); for (const a of xs) for (const b of [E + ih * .2, E + ih * .8]) s += cross(a, b); for (const b of ys) for (const a of [E + iw * .2, E + iw * .8]) s += cross(a, b); s += `<rect x="${E + o + 3}" y="${E + o + 2}" width="22" height="16" style="fill:var(--surface)"/><text x="${E + o + 6}" y="${E + o + 14}" font-size="12" font-weight="700">${n}</text>`; }
+  if (n === list()[0]) s += `<g transform="translate(${E + o + 30} ${E + o + 13})"><path class="ln" style="stroke-width:.8" d="M0 -3v6M0 0h50M50 -3v6"/><text x="25" y="-2" font-size="4.500" text-anchor="middle">must be 50 mm</text></g>`; return s + '</svg>';
+}
+function draw(focus) {
+  T = plan(); const [r0, c0] = at(cur); if (r0 >= T.rows || c0 >= T.cols || !cur) cur = 'A1'; const L = list(); if (!L.includes(cur) && !focus) cur = L[0] || 'A1'; const [bx, by] = box(0, 0), tw = T.cols * (T.iw - T.o) + T.o, th = T.rows * (T.ih - T.o) + T.o, u = Math.max(tw, th) / 841, v = u * (phone.matches ? 1.7 : 1), pad = 6 * u; $('map').setAttribute('viewBox', `${bx - pad} ${by - pad} ${tw + 2 * pad} ${th + 2 * pad}`);
+  let s = `<rect class="paper" x="${bx}" y="${by}" width="${tw}" height="${th}"/><g transform="scale(${T.k})">${DRAW}</g>`;
+  for (let r = 0; r < T.rows; r++) for (let c = 0; c < T.cols; c++) { const [x, y, w, h] = box(r, c), n = id(r, c), out = !L.includes(n); s += `<g class="tile${n === cur ? ' is-on' : ''}${out ? ' is-off' : ''}" data-n="${n}" tabindex="${n === cur ? 0 : -1}" role="button" aria-pressed="${n === cur}" aria-label="Sheet ${n}${out ? ', not printed' : ''}">${c && T.o ? `<rect class="lap" x="${x}" y="${y}" width="${T.o}" height="${h}"/>` : ''}${r && T.o ? `<rect class="lap" x="${x}" y="${y}" width="${w}" height="${T.o}"/>` : ''}<rect class="t" x="${x}" y="${y}" width="${w}" height="${h}" style="stroke-width:${(n === cur ? 6 : 1.8) * u}"/><circle class="tag" cx="${x + T.o + 32 * v}" cy="${y + T.o + 32 * v}" r="${21 * v}"/><text x="${x + T.o + 32 * v}" y="${y + T.o + 32 * v}" font-size="${19 * v}" text-anchor="middle" dominant-baseline="central">${n}</text></g>`; }
+  $('map').innerHTML = s; const all = T.cols * T.rows; $('lead').textContent = `${L.length} sheet${L.length === 1 ? '' : 's'} of ${$('pa').value}${all > L.length ? `, ${all - L.length} left out` : ''}`; $('size').textContent = `Finished size ${Math.round(T.w / 10)} × ${Math.round(T.h / 10)} cm`; $('print').textContent = `Print ${L.length} sheet${L.length === 1 ? '' : 's'}`;
+  $('one').innerHTML = page(cur); const sv = $('one').firstElementChild; sv.style.width = sv.style.height = ''; $('onet').innerHTML = L.includes(cur) ? `Sheet ${cur} as it prints. <button class="ui-link" type="button" id="drop">Leave it out</button>` : off.has(cur) ? `Sheet ${cur} is left out. <button class="ui-link" type="button" id="drop">Print it</button>` : `Sheet ${cur} is empty.`; if ($('drop')) $('drop').onclick = () => { off.has(cur) ? off.delete(cur) : off.add(cur); draw(true); $('drop')?.focus({ preventScroll: true }); };
+  if (focus === 'tile') $('map').querySelector('.is-on').focus({ preventScroll: true });
+}
+$('map').addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (t) { cur = t.dataset.n; draw('tile'); } });
+$('map').addEventListener('keydown', (e) => { const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (d) { e.preventDefault(); const [r, c] = at(cur); cur = id(Math.max(0, Math.min(T.rows - 1, r + d[0])), Math.max(0, Math.min(T.cols - 1, c + d[1]))); draw('tile'); } else if (e.key === ' ' || e.key === 'Delete') { e.preventDefault(); if ($('drop')) { off.has(cur) ? off.delete(cur) : off.add(cur); draw('tile'); } } });
+for (const i of ['sc', 'pa', 'ov']) $(i).addEventListener('change', () => { off.clear(); draw(); }); phone.addEventListener('change', () => draw()); $('ov').addEventListener('input', () => { if ($('ov').value !== '') draw(); }); $('mk').onchange = $('sk').onchange = () => draw();
+function printSheets(names) { let st = $('ps'); if (!st) { st = document.createElement('style'); st.id = 'ps'; document.head.append(st); } st.textContent = `@page { size: ${T.pw}mm ${T.ph}mm; margin: 0; }`; $('out').innerHTML = names.map(page).join(''); window.print(); }
+$('print').onclick = () => printSheets(list()); $('test').onclick = () => { printSheets(list().slice(0, 1)); ui.toast('Measure the 50 mm line. If it is shorter, choose 100 % in the print window, not Fit to page.', { ms: 10000 }); };
+function start() { const s = ui.state; off.clear(); $('sc').value = s === 'half-size' ? '50' : '100'; $('pa').value = s === 'larger-paper' ? 'A3' : 'A4'; $('ov').value = s === 'no-overlap' ? 0 : 10; $('mk').checked = s !== 'no-overlap'; $('sk').checked = s !== 'all-sheets'; cur = s === 'half-size' ? 'A1' : 'B2'; draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

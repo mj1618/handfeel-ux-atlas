@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code problems panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--bg); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px; }
+.win { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.win-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 48px; padding: 6px 12px 6px 16px; border-bottom: 1px solid var(--line); }
+.win-head h1 { margin: 0 auto 0 0; min-width: 0; font: 600 14px/20px var(--font-mono); overflow-wrap: anywhere; }
+.win-foot { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: 13px; line-height: 20px; }
+[hidden].win-foot { display: none; }
+.win-foot span:first-child { margin-right: auto; }
+/* a real text area over a coloured copy of its text */
+.ed { --lh: 26px; position: relative; font: 15px/var(--lh) var(--font-mono); }
+.ed:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ed-scroll { position: relative; height: 100%; overflow: auto; overscroll-behavior-x: contain; }
+.ed-row { display: flex; min-width: max-content; min-height: 100%; }
+.ed-gutter { position: sticky; left: 0; z-index: 3; flex: none; padding: 12px 12px 12px 8px; min-width: 52px; text-align: right; color: var(--text-muted); background: var(--surface); user-select: none; }
+.ed-gutter > * { display: block; height: var(--lh); }
+.ed-gutter .is-now { color: var(--text); font-weight: 600; }
+.ed-in { position: relative; flex: 1; display: grid; }
+.ed-in > pre, .ed-in > textarea { grid-area: 1 / 1; margin: 0; padding: 12px 24px 12px 8px; border: 0; font: inherit; white-space: pre; tab-size: 2; letter-spacing: 0; }
+.ed-in > pre { pointer-events: none; }
+.ed-in > textarea { position: relative; width: 100%; height: 100%; min-height: 0; resize: none; overflow: hidden; background: none; color: var(--text); -webkit-text-fill-color: transparent; caret-color: var(--text); outline: none; }
+.ed-in > textarea::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.t-k { color: var(--info); } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); } .t-f { color: var(--accent); }
+.pop { position: absolute; z-index: 5; max-width: calc(100% - 16px); border-radius: var(--r-md); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); font: 14px/20px var(--font-ui); }
+.pop[hidden] { display: none; }
+code { font-family: var(--font-mono); font-size: .95em; }
+@media (max-width: 640px) { .wrap { padding: 12px; } .ed { --lh: 28px; font-size: 16px; } .ed-gutter { min-width: 40px; padding-inline: 4px 8px; } .win-head { padding-left: 12px; } .win-foot { padding-inline: 12px; } }
+.by-finger { display: none; }
+@media (pointer: coarse), (max-width: 640px) { .by-keys, .win-head .ui-kbd { display: none; } .by-finger { display: inline; } }
+#ed { height: 300px; }
+.m { text-decoration: underline wavy var(--bad) 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; } .m-warn { text-decoration: underline dotted var(--warn) 2.5px; }
+.files { display: flex; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--line); overflow-x: auto; background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.files button { min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: none; color: var(--text-muted); font: 13px/20px var(--font-mono); white-space: nowrap; cursor: pointer; } .files [aria-selected=true] { background: var(--surface); border-color: var(--line); color: var(--text); margin-bottom: -1px; }
+.panel { border-top: 1px solid var(--line); }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px 10px 16px; } .panel-head h2 { margin: 0 auto 0 0; font-size: 16px; line-height: 24px; } .panel-head h2 span { font-weight: 400; color: var(--text-muted); margin-left: 6px; font-size: 14px; } .panel-head .ui-control { width: 190px; }
+.rows { height: 296px; overflow: auto; padding: 0 8px 8px; overscroll-behavior: contain; }
+.rows h3 { margin: 0; padding: 10px 8px 4px; font-size: 13px; line-height: 20px; } .rows h3 span { color: var(--text-muted); font-weight: 400; margin-left: 6px; } .rows h3.mono { font-family: var(--font-mono); } .rows h3 span { font-family: var(--font-ui); }
+.rows ul { list-style: none; margin: 0; padding: 0; }
+.rows li { display: flex; align-items: center; gap: 8px; border-radius: 6px; padding-right: 6px; } .rows li:not(:has(.fixb)) { padding-right: 52px; } .rows .fixb { width: 38px; padding-inline: 0; } .rows li:hover { background: var(--wash-1); } .rows li.is-on { background: var(--wash-accent); }
+.go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 8px; border: 0; background: none; color: var(--text); font: 14px/20px var(--font-ui); text-align: left; cursor: pointer; border-radius: 6px; } .go .ui-icon { flex: none; color: var(--bad); } .go .warn { color: var(--warn); } .go > span:not(.at) { min-width: 0; overflow-wrap: anywhere; } .at { margin-left: auto; color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+.fixb { visibility: hidden; } li:hover .fixb, li:focus-within .fixb, li.is-on .fixb { visibility: visible; }
+.calm { display: flex; align-items: center; gap: 10px; padding: 16px 8px; margin: 0; } .calm .ui-icon { color: var(--good); }
+@media (max-width: 640px), (pointer: coarse) { #ed { height: 220px; } .rows { height: auto; min-height: 200px; } .panel-head .ui-control { flex: 1; min-width: 130px; } .go { align-items: flex-start; min-height: 48px; padding-block: 8px; } .go { flex-wrap: wrap; } .go > span:not(.at) { flex: 1; } .at { width: 100%; padding-left: 26px; margin-top: -8px; } .fixb { visibility: visible; } .files button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="win">
+  <div class="files" role="tablist" aria-label="Open files" id="files"></div>
+  <div id="ed"></div>
+  <section class="panel" aria-labelledby="ph">
+    <div class="panel-head"><h2 id="ph">Problems<span id="count" role="status"></span></h2>
+      <div class="ui-control ui-control--sm" id="fbox"><i data-ui-icon="search sm"></i><input class="ui-input ui-input--sm" id="find" type="search" aria-label="Filter the problems" placeholder="Filter"></div>
+      <span class="ui-segment" role="group" aria-label="Order" id="by"><button aria-pressed="true" data-value="file">By file</button><button aria-pressed="false" data-value="kind">By severity</button></span></div>
+    <div class="rows" id="rows"></div>
+  </section>
+</div></main>
+<script>
+/* ---- what the language knows: every name, what it holds, and one line of help ---- */
+const f = (d, ret, ...forms) => ({ fn: 1, d, ret, forms }), a = (n, t, d, more) => ({ n, t, d, ...more }), v = (t, d) => ({ t, d });
+const TYPES = {
+  shop: {
+    findInvoices: f('Gives a list of invoices, the oldest first.', 'Invoice[]', [a('status', 'text', 'Which invoices you want.', { one: ['late', 'open', 'paid', 'draft'] }), a('limit', 'number', 'At most this many. 100 when you leave it out.', { opt: 1 })]),
+    findOrders: f('Gives a list of orders, the newest first.', 'Order[]', [a('status', 'text', 'Which orders you want.', { one: ['new', 'packed', 'sent', 'returned'] }), a('limit', 'number', 'At most this many. 100 when you leave it out.', { opt: 1 })]),
+    findCustomer: f('Gives the customer with this email address, or nothing.', 'Customer', [a('email', 'text', 'The whole address. Capital letters do not matter.')]),
+    addTag: f('Puts a tag on an order, an invoice or a customer.', '', [a('record', 'record', 'The order, invoice or customer that gets the tag.'), a('tag', 'text', 'The words on the tag. It is made when it does not exist yet.')]),
+    name: v('text', 'The name of your shop, as customers see it.'),
+    currency: v('text', 'Three letters, such as AUD.')
+  },
+  mail: {
+    send: f('Sends one email now.', '', [a('to', 'text', 'The address that gets the email.'), a('subject', 'text', 'One line. It is what people see in their inbox.'), a('message', 'text', 'What the email says. Line breaks stay.')], [a('template', 'text', 'The name of a saved email.', { one: ['Friendly reminder', 'Second reminder', 'Thank you'] }), a('record', 'record', 'The order or invoice that fills the gaps in it.')]),
+    schedule: f('Sends one email later.', '', [a('to', 'text', 'The address that gets the email.'), a('subject', 'text', 'One line. It is what people see in their inbox.'), a('message', 'text', 'What the email says.'), a('day', 'date', 'The day it goes out, at 9 am.')])
+  },
+  tasks: { create: f('Puts a task on somebody’s list.', '', [a('title', 'text', 'What has to be done, in a few words.'), a('person', 'text', 'The email address of who does it.'), a('due', 'date', 'The last day for it.', { opt: 1 })]) },
+  Invoice: {
+    number: v('text', 'The number on the invoice, such as INV-2046.'), customer: v('Customer', 'Who has to pay it.'), total: v('number', 'The amount with tax.'),
+    dueDate: v('date', 'The last day to pay.'), daysLate: v('number', 'Days since it was due. 0 when it is not late.'), paid: v('yes or no', 'Yes once the whole amount has arrived.'),
+    addNote: f('Writes a note that only your team sees.', '', [a('text', 'text', 'What the note says.')])
+  },
+  Order: { number: v('text', 'The order number, such as 4182.'), customer: v('Customer', 'Who placed it.'), total: v('number', 'The amount with tax.'), status: v('text', 'new, packed, sent or returned.') },
+  Customer: {
+    email: v('text', 'Where invoices and reminders go.'), name: v('text', 'The person or the company, as written on the invoice.'), phone: v('text', 'With the country in front. Empty when there is none.'),
+    language: v('text', 'The language they read, such as en or fr.'), owes: v('number', 'What is still open on all invoices together.'), daysToPay: v('number', 'How long they usually take to pay, in days.'), since: v('date', 'The day of the first order.'),
+    openInvoices: f('Gives the invoices they have not paid yet.', 'Invoice[]', [])
+  },
+  list: { length: v('number', 'How many there are.'), first: v('any', 'The first one in the list.') }
+};
+const GLOBAL = { shop: v('shop', 'Orders, invoices and customers of your shop.'), mail: v('mail', 'Sends emails, now or later.'), tasks: v('tasks', 'Tasks for your team.'), today: v('date', 'The day the script runs.'), log: f('Writes a line to the record of this run.', '', [a('text', 'text', 'What to write down.')]) };
+const WORDS = ['const', 'let', 'for', 'of', 'if', 'else', 'return', 'function', 'continue', 'true', 'false', 'null'];
+const RE = /(\/\/.*)|("(?:[^"\\\n]|\\.)*"?)|\b(const|let|for|of|if|else|return|function|continue|true|false|null)\b|\b(\d[\d.]*)\b|([A-Za-z_]\w*)|(===|!==|==|!=|<=|>=|&&|\|\||\+=|[^\s\w])/g;
+const lex = (s) => [...s.matchAll(RE)].map((m) => ({ t: 'cskni'[[1, 2, 3, 4, 5].findIndex((n) => m[n] !== undefined)] || 'p', v: m[0], a: m.index, b: m.index + m[0].length }));
+const near = (word, words) => {
+  const far = (x, y) => { let d = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= y.length; j++) { const q = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] === y[j - 1] ? 0 : 1)); p = q; } } return d[y.length]; };
+  const w = word.toLowerCase(), hit = words.map((x) => [far(w, x.toLowerCase()), x]).sort((p, q) => p[0] - q[0])[0];
+  return hit && hit[0] <= Math.max(1, Math.floor(w.length / 3)) ? hit[1] : '';
+};
+const members = (t) => (t && t.endsWith('[]') ? TYPES.list : TYPES[t]);
+/* reads the code once: which names exist, what they hold, and what is wrong */
+function read(text) {
+  const all = lex(text), k = all.filter((x) => x.t !== 'c'), known = new Map(Object.entries(GLOBAL).map(([n, x]) => [n, { ...x, own: false }])), issues = [], used = new Set();
+  const say = (kind, from, to, msg, help, fix) => issues.push({ kind, a: from, b: to, msg, help, fix });
+  const pair = (i) => { let d = 0; for (let j = i; j < k.length; j++) { if ('([{'.includes(k[j].v)) d++; if (')]}'.includes(k[j].v) && --d === 0) return j; } return -1; };
+  const chain = (i, tell) => {
+    let now = known.get(k[i].v), name = k[i].v, at = i, holds = now ? (now.fn ? null : now.t) : undefined, def = now;
+    for (let j = i + 1; j < k.length;) {
+      if (k[j].v === '(') {
+        const e = pair(j);
+        if (def && def.fn && e > 0) {
+          let n = e === j + 1 ? 0 : 1, d = 0;
+          for (let q = j; q < e; q++) { if ('([{'.includes(k[q].v)) d++; if (')]}'.includes(k[q].v)) d--; if (k[q].v === ',' && d === 1) n++; }
+          const ok = def.forms.some((x) => n >= x.filter((y) => !y.opt).length && n <= x.length);
+          if (!ok && tell) { const x = def.forms[0], need = x.filter((y) => !y.opt).length, short = n < need; say('bad', k[i].a, k[e].b, short ? `${name} needs ${need} ${need === 1 ? 'value' : 'values'}. This has ${n || 'none'}.` : `${name} takes ${x.length ? 'at most ' + x.length : 'no'} ${x.length === 1 ? 'value' : 'values'}. This has ${n}.`, short ? `Missing: ${x.slice(n, need).map((y) => y.n).join(' and ')}.` : `It takes ${x.map((y) => y.n).join(', ') || 'nothing between the brackets'}.`); }
+        }
+        holds = def && def.fn ? def.ret || undefined : undefined; def = null; if (e < 0) break; j = e + 1; continue;
+      }
+      if (k[j].v === '.' && k[j + 1] && k[j + 1].t === 'i') {
+        const set = members(holds), m = k[j + 1];
+        if (set && !Object.hasOwn(set, m.v)) {
+          const g = near(m.v, Object.keys(set));
+          if (tell) say('bad', m.a, m.b, `${name} has no “${m.v}”.`, g ? `Did you mean ${g}?` : `It has ${Object.keys(set).slice(0, 4).join(', ')} and more.`, g && { label: `Change to ${g}`, a: m.a, b: m.b, text: g });
+          return undefined;
+        }
+        def = set ? set[m.v] : undefined; holds = def ? (def.fn ? null : def.t) : undefined; name += '.' + m.v; at = j + 1; j += 2; continue;
+      }
+      break;
+    }
+    return holds === 'any' ? undefined : holds;
+  };
+  /* names first, in the order they are written */
+  k.forEach((x, i) => {
+    if (x.t !== 'k') return;
+    if ((x.v === 'const' || x.v === 'let') && k[i + 1]?.t === 'i') {
+      const n = k[i + 1], after = k[i + 2]?.v, first = k[i + 3];
+      let t; if (after === 'of' && first?.t === 'i') t = (chain(i + 3) || '').replace(/\[\]$/, '') || undefined;
+      else if (after === '=' && first) t = first.t === 's' ? 'text' : first.t === 'n' ? 'number' : first.t === 'i' ? chain(i + 3) : undefined;
+      known.set(n.v, { t, own: true, a: n.a, b: n.b, i: i + 1, loop: after === 'of', d: 'Made in this file, on line ' + text.slice(0, n.a).split('\n').length + '.' });
+    }
+    if (x.v === 'function') { if (k[i + 1]?.t === 'i') { known.set(k[i + 1].v, { own: true, a: k[i + 1].a, i: i + 1, loop: true, d: 'Made in this file.' }); used.add(k[i + 1].v); } const o = k.findIndex((y, j) => j > i && y.v === '('), e = pair(o); if (o > 0) for (let j = o + 1; j < e; j++) if (k[j].t === 'i') { known.set(k[j].v, { own: true, i: j, loop: true, d: 'Comes in from outside.' }); used.add(k[j].v); } }
+  });
+  k.forEach((x, i) => {
+    if (x.t === 's' && !/^"(?:[^"\\]|\\.)*"$/.test(x.v)) say('bad', x.a, x.b, 'This text has no closing quote mark.', 'Everything after the first " counts as text.', { label: 'Add "', a: x.b, b: x.b, text: '"' });
+    if (x.t === 'i' && k[i - 1]?.v !== '.' && known.get(x.v)?.i !== i) {
+      if (!known.has(x.v)) { const g = near(x.v, [...known.keys()]); say('bad', x.a, x.b, `“${x.v}” does not exist.`, g ? `Did you mean ${g}?` : 'Make it first, with const.', g && { label: `Change to ${g}`, a: x.a, b: x.b, text: g }); }
+      else { used.add(x.v); chain(i, true); }
+    }
+    if (x.v === 'if' && k[i + 1]?.v === '(') { const e = pair(i + 1); for (let j = i + 2; j < e; j++) if (k[j].v === '=') say('bad', k[j].a, k[j].b, 'One = changes the value. It does not compare.', 'Use === to ask whether two things are the same.', { label: 'Change to ===', a: k[j].a, b: k[j].b, text: '===' }); }
+    if (x.v === '==') say('warn', x.a, x.b, '== also takes the text "5" for the number 5.', 'Use === to be sure.', { label: 'Change to ===', a: x.a, b: x.b, text: '===' });
+    if ('([{'.includes(x.v) && pair(i) < 0) say('bad', x.a, x.b, `This ${x.v} is never closed.`, `Add ${{ '(': ')', '[': ']', '{': '}' }[x.v]} where it ends.`);
+  });
+  for (const [n, x] of known) if (x.own && !x.loop && !used.has(n)) {
+    const s = text.lastIndexOf('\n', x.a - 1) + 1, e = text.indexOf('\n', x.a) + 1 || text.length;
+    say('warn', x.a, x.b, `“${n}” is made but never used.`, 'Use it, or take the line out.', { label: 'Remove the line', a: s, b: e, text: '' });
+  }
+  return { known, chain: (src) => { const saved = k.length, q = lex(src).filter((y) => y.t !== 'c'); const base = known.get(q[0]?.v); if (!base) return undefined; let t = base.fn ? base.ret : base.t, d = base; for (let i = 1; i < q.length; i++) { if (q[i].v === '.' && q[i + 1]) { d = members(t)?.[q[i + 1].v]; t = d ? (d.fn ? null : d.t) : undefined; i++; } else if (q[i].v === '(') { t = d?.fn ? d.ret : undefined; let n = 0; for (; i < q.length; i++) { if (q[i].v === '(') n++; if (q[i].v === ')' && --n === 0) break; } } } return { t, d }; }, issues: issues.sort((p, q) => p.a - q.a) };
+}
+const lineAt = (text, p) => text.slice(0, p).split('\n').length;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const countText = (l) => { const e = l.filter((i) => i.kind === 'bad').length, w = l.length - e; return [e && plural(e, 'error'), w && plural(w, 'warning')].filter(Boolean).join(', ') || 'No problems'; };
+/* ---- the editor: colours, marks that move with the text, places on screen ---- */
+function editor(host, o) {
+  host.classList.add('ed');
+  host.innerHTML = '<div class="ed-scroll"><div class="ed-row"><div class="ed-gutter"></div><div class="ed-in"><pre aria-hidden="true"></pre><textarea rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div></div>';
+  const q = (s) => host.querySelector(s), ta = q('textarea'), pre = q('pre'), gut = q('.ed-gutter'), box = q('.ed-scroll');
+  let last = ta.value = o.value, issues = [], timer, free = false, ready = false;
+  ta.setAttribute('aria-label', o.label || 'Code'); if (o.describedby) ta.setAttribute('aria-describedby', o.describedby);
+  const paint = () => {
+    const text = ta.value, cuts = new Set([0, text.length]), tok = lex(text), cls = new Map();
+    tok.forEach((t, i) => { cuts.add(t.a); cuts.add(t.b); cls.set(t.a, [t.b, t.t === 'i' ? (tok[i + 1]?.v === '(' ? 't-f' : '') : t.t === 'p' ? '' : 't-' + t.t]); });
+    issues.forEach((i) => { cuts.add(i.a); cuts.add(i.b); });
+    const c = [...cuts].sort((x, y) => x - y); let html = '', end = 0, now = '';
+    for (let i = 0; i < c.length - 1; i++) {
+      if (cls.has(c[i])) [end, now] = cls.get(c[i]); else if (c[i] >= end) now = '';
+      const n = issues.findIndex((x) => x.a <= c[i] && x.b >= c[i + 1]), s = ui.escape(text.slice(c[i], c[i + 1]));
+      const k = [now, n >= 0 ? 'm m-' + issues[n].kind : ''].filter(Boolean).join(' ');
+      html += k ? `<span class="${k}"${n >= 0 ? ` data-i="${n}"` : ''}>${s}</span>` : s;
+    }
+    pre.innerHTML = html + '\n'; gutter(); if (ready) o.onPaint?.();
+  };
+  const gutter = () => { const now = lineAt(ta.value, ta.selectionStart); gut.innerHTML = ta.value.split('\n').map((_, n) => o.gutter ? o.gutter(n + 1, n + 1 === now) : `<span aria-hidden="true"${n + 1 === now ? ' class="is-now"' : ''}>${n + 1}</span>`).join(''); };
+  const spot = (p) => { const w = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT); for (let n, left = p; (n = w.nextNode()); left -= n.length) if (left <= n.length) { const r = document.createRange(); r.setStart(n, left); r.setEnd(n, left); const b = r.getBoundingClientRect(); if (b.height) return b; const r2 = document.createRange(); r2.setStart(n, Math.max(0, left - 1)); r2.setEnd(n, left); const e = r2.getBoundingClientRect(); return { left: e.right, right: e.right, top: e.top, bottom: e.bottom, height: e.height }; } return pre.getBoundingClientRect(); };
+  const at = (p) => { const b = spot(p), h = host.getBoundingClientRect(), lh = parseFloat(getComputedStyle(pre).lineHeight), n = lineAt(ta.value, p) - 1, top = pre.getBoundingClientRect().top + 12 + n * lh - h.top; return { x: b.left - h.left, top, bottom: top + lh, w: h.width, h: h.height }; };
+  const check = () => { clearTimeout(timer); issues = o.lint ? o.lint(ta.value) : []; ta.setAttribute('aria-invalid', issues.some((i) => i.kind === 'bad')); paint(); if (ready) o.onIssues?.(issues); };
+  const later = () => { clearTimeout(timer); timer = setTimeout(check, 500); };
+  ta.addEventListener('input', (e) => {
+    const old = last, now = last = ta.value; let s = 0, t = 0; free = false;
+    while (s < old.length && s < now.length && old[s] === now[s]) s++;
+    while (t < old.length - s && t < now.length - s && old[old.length - 1 - t] === now[now.length - 1 - t]) t++;
+    const by = now.length - old.length;
+    issues = issues.flatMap((i) => i.b < s ? [i] : i.a > old.length - t ? [{ ...i, a: i.a + by, b: i.b + by, fix: i.fix && { ...i.fix, a: i.fix.a + by, b: i.fix.b + by } }] : []);
+    if (e.inputType === 'historyUndo' && ta.selectionStart !== ta.selectionEnd) ta.setSelectionRange(ta.selectionEnd, ta.selectionEnd);
+    paint(); o.onInput?.(e); if (o.lint) later();
+  });
+  const insert = (text, x = ta.selectionStart, y = ta.selectionEnd) => { ta.focus({ preventScroll: true }); ta.setSelectionRange(x, y); if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) { ta.setRangeText(text, x, y, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); } };
+  ta.addEventListener('keydown', (e) => {
+    if (o.onKey?.(e)) return e.preventDefault();
+    if (e.key === 'Escape') { free = true; ui.say('Tab now leaves the code'); return; }
+    const s = ta.value.lastIndexOf('\n', ta.selectionStart - 1) + 1;
+    if (e.key === 'Tab' && !free) { if (!e.shiftKey) { e.preventDefault(); insert('  '); } else if (ta.value.startsWith('  ', s)) { e.preventDefault(); insert('', s, s + 2); } }
+    if (e.key === 'Enter' && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.isComposing) { e.preventDefault(); const head = ta.value.slice(s, ta.selectionStart); insert('\n' + head.match(/^ */)[0] + (/[{(]\s*$/.test(head) ? '  ' : '')); show(ta.selectionStart); }
+  });
+  const show = (p) => { const b = at(p), left = gut.offsetWidth; if (b.bottom > box.clientHeight - 8) box.scrollTop += b.bottom - box.clientHeight + 40; if (b.top < 0) box.scrollTop += b.top - 40; if (b.x > box.clientWidth - 24) box.scrollLeft += b.x - box.clientWidth + 90; if (b.x < left + 8) box.scrollLeft += b.x - left - 40; gutter(); };
+  let caret = -1; document.addEventListener('selectionchange', () => { if (document.activeElement === ta && caret !== ta.selectionStart) { caret = ta.selectionStart; gutter(); o.onCaret?.(caret); } });
+  ta.addEventListener('blur', () => { free = false; o.onBlur?.(); }); ta.addEventListener('focus', () => o.onFocus?.());
+  box.addEventListener('scroll', () => o.onScroll?.()); addEventListener('resize', () => o.onPaint?.());
+  const again = new Map(), sizes = new ResizeObserver((l) => l.forEach((e) => again.get(e.target)()));
+  const api = {
+    ta, pre, box, host, at, show, insert, check, paint, gutter,
+    get issues() { return issues; }, set issues(l) { issues = l; paint(); o.onIssues?.(issues); },
+    set(text) { last = ta.value = text; check(); },
+    go(x, y = x) { ta.focus({ preventScroll: true }); ta.setSelectionRange(x, y); show(y); show(x); },
+    apply(i) { const f = i.fix; insert(f.text, f.a, f.b); check(); ui.say(`${f.label}: done. ${countText(issues)}`); },
+    /* puts a card under (or above) a place in the text, inside the editor */
+    put(el, p, o2 = {}) { const { above = false, gap = 4, dx = 0, left } = o2; if (!again.has(el)) sizes.observe(el); again.set(el, () => { if (!el.hidden) api.put(el, p, o2); }); el.hidden = false; const b = at(p), room = innerHeight - host.getBoundingClientRect().top; el.style.maxHeight = ''; el.style.left = Math.max(8, Math.min(left ?? b.x + dx, b.w - el.offsetWidth - 8)) + 'px'; const up = b.top - el.offsetHeight - gap, down = b.bottom + gap; el.style.top = (above ? (up + host.getBoundingClientRect().top > 0 ? up : down) : down + el.offsetHeight > room - 4 && up + host.getBoundingClientRect().top > 0 ? up : down) + 'px'; }
+  };
+  check(); ready = true; return api;
+}
+const FILES = {
+  'late-invoices.js': `// Every morning: remind customers about late invoices
+const late = shop.findInvoices("late", 50);
+const limit = 30;
+
+for (const invoice of late) {
+  if (invoice.paid = true) continue;
+
+  const customer = invoice.customer;
+  const message = "You owe $" + invoice.totl;
+
+  mail.send(customer.email, "Reminder", message);
+  shop.addTag(invoice);
+}
+`,
+  'returns.js': `// Every hour: look at what came back
+const returned = shop.findOrders("returned");
+
+for (const order of returned) {
+  if (order.status == "sent") continue;
+
+  tasks.create("Look at return " + order.numbr, "malik@harrowstreet.example");
+  shop.addTag(order, "returned");
+}
+`,
+  'thank-you.js': `// Each evening: thank everybody who paid
+const paid = shop.findInvoices("paid", 100);
+
+for (const invoice of paid) {
+  const customer = invoice.customer;
+
+  mail.send("Thank you", invoice);
+  invoice.addNote("Thanked on " + tody);
+}
+`
+};
+const names = Object.keys(FILES), $ = (id) => document.getElementById(id), state = ui.state;
+if (state === 'no-problems') { FILES[names[0]] = FILES[names[0]].replace('const limit = 30;\n', '').replace('paid = true', 'paid === true').replace('totl', 'total').replace('addTag(invoice)', 'addTag(invoice, "reminded")'); FILES[names[1]] = FILES[names[1]].replace('==', '===').replace('numbr', 'number'); FILES[names[2]] = FILES[names[2]].replace('const customer = invoice.customer;\n\n  ', '').replace('tody', 'today'); }
+if (state === 'many') FILES[names[1]] = FILES[names[1]].replace('}\n', '\n' + Array.from({ length: 120 }, (_, i) => `  log(order.nr + " row ${i + 1}");`).join('\n') + '\n}\n');
+let file = names[0], by = state === 'by-severity' ? 'kind' : 'file', on = '', room = 40, off = state === 'could-not-check';
+const all = () => names.flatMap((n) => (n === file ? ed.issues : read(FILES[n]).issues).map((i) => ({ ...i, i, file: n, line: lineAt(n === file ? ed.ta.value : FILES[n], i.a) })));
+const key = (p) => p.file + p.msg + p.line;
+const row = (p) => `<li${key(p) === on ? ' class="is-on"' : ''}><button class="go" data-k="${ui.escape(key(p))}">${ui.icon(p.kind === 'bad' ? 'x-circle' : 'alert', 'sm').replace('class="', `class="${p.kind} `)}<span><span class="ui-sr">${p.kind === 'bad' ? 'Error' : 'Warning'}: </span>${ui.mark(p.msg, $('find').value)}</span><span class="at">${by === 'kind' ? p.file + ', ' : ''}line ${p.line}</span></button>${p.fix ? `<button class="ui-btn ui-btn--sm fixb" data-f="${ui.escape(key(p))}" aria-label="${ui.escape(p.fix.label)}, ${p.file} line ${p.line}">Fix</button>` : ''}</li>`;
+let list = [];
+const draw = () => {
+  const f = $('find').value.trim(), every = all(); list = every.filter((p) => ui.matches(`${p.msg} ${p.help} ${p.file} ${p.kind === 'bad' ? 'error' : 'warning'}`, f));
+  $('count').textContent = countText(every).replace('No problems', 'none'); $('fbox').hidden = $('by').hidden = !every.length;
+  $('files').querySelectorAll('button').forEach((b) => { b.setAttribute('aria-selected', b.dataset.n === file); b.tabIndex = b.dataset.n === file ? 0 : -1; });
+  const focus = document.activeElement?.closest?.('.rows [data-k]')?.dataset.k;
+  if (!every.length) $('rows').innerHTML = `<p class="calm">${ui.icon('check-circle')}No problems in 3 files.</p>`;
+  else if (!list.length) $('rows').innerHTML = `<p class="calm">Nothing here has “${ui.escape(f)}” in it. <button class="ui-btn ui-btn--sm" id="clear">Show all ${every.length}</button></p>`;
+  else {
+    const groups = by === 'file' ? names.map((n) => [n, list.filter((p) => p.file === n)]) : [['Errors', list.filter((p) => p.kind === 'bad')], ['Warnings', list.filter((p) => p.kind === 'warn')]];
+    list = groups.flatMap((g) => g[1]); let left = room;
+    $('rows').innerHTML = groups.filter((g) => g[1].length).map(([n, l]) => { const s = l.slice(0, Math.max(0, left)); left -= l.length; return `<h3${by === 'file' ? ' class="mono"' : ''}>${n}<span>${by === 'file' ? countText(l) : l.length}</span></h3><ul>${s.map(row).join('')}</ul>`; }).join('') + (list.length > room ? `<p class="calm"><button class="ui-btn ui-btn--sm" id="more">Show ${Math.min(100, list.length - room)} more</button> ${list.length - room} left</p>` : '');
+  }
+  if (off) $('rows').insertAdjacentHTML('afterbegin', '<div class="ui-alert ui-alert--warn" style="margin:4px 8px 8px"><div class="ui-alert__body"><p class="ui-alert__title">The code could not be checked</p><p>This is the list from 9:12 am. Your code is safe.</p></div><button class="ui-btn ui-btn--sm" id="again">Check again</button></div>');
+  if (focus) [...$('rows').querySelectorAll('[data-k]')].find((b) => b.dataset.k === focus)?.focus({ preventScroll: true });
+};
+const openFile = (n) => { if (n === file) return; FILES[file] = ed.ta.value; file = n; ed.set(FILES[n]); ed.ta.setAttribute('aria-label', 'Code of ' + n); ed.box.scrollTop = ed.box.scrollLeft = 0; draw(); };
+const find = (k) => list.find((p) => key(p) === k);
+const go = (p, focus = true) => { on = key(p); openFile(p.file); if (focus) ed.go(p.a, p.b); else { ed.ta.setSelectionRange(p.a, p.b); ed.show(p.a); } draw(); ui.say(`${p.file}, line ${p.line}. ${p.msg} ${p.help}`); };
+const ed = editor($('ed'), { value: FILES[file], label: 'Code of ' + file, lint: (t) => read(t).issues, onIssues: () => draw(),
+  onKey: (e) => { if (e.key === 'F8') { if (!list.length) return true; const n = list.findIndex((p) => key(p) === on); go(list[(n + (e.shiftKey ? -1 : 1) + list.length) % list.length]); return true; } } });
+$('files').innerHTML = names.map((n) => `<button role="tab" data-n="${n}">${n}</button>`).join('');
+$('files').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { on = ''; openFile(b.dataset.n); } });
+$('files').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = names[(names.indexOf(file) + d + names.length) % names.length]; openFile(n); $('files').querySelector(`[data-n="${n}"]`).focus(); });
+$('rows').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'more') { room += 100; return draw(); } if (b.id === 'clear') { $('find').value = ''; draw(); return $('find').focus(); }
+  if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); return setTimeout(() => { off = false; draw(); $('rows').querySelector('.go')?.focus(); }, 900); }
+  if (b.dataset.k) return go(find(b.dataset.k), e.detail === 0 || matchMedia('(pointer: fine)').matches);
+  const p = find(b.dataset.f), n = list.indexOf(p); go(p, false); ed.apply(ed.issues.find((i) => i.a === p.a && i.msg === p.msg)); on = '';
+  draw(); ui.settle($('rows')); const next = list[Math.min(n, list.length - 1)]; if (next && e.detail === 0) [...$('rows').querySelectorAll('[data-k]')].find((x) => x.dataset.k === key(next))?.focus(); else document.activeElement.blur();
+  ui.toast(`${p.fix.label.replace(/^Change/, 'Changed').replace(/^Remove/, 'Removed')} in ${p.file}, line ${p.line}`, { action: 'Undo', onAction() { openFile(p.file); ed.ta.focus(); document.execCommand('undo'); ed.check(); } });
+});
+$('rows').addEventListener('keydown', (e) => {
+  const l = [...$('rows').querySelectorAll('.go')], n = l.indexOf(e.target.closest('li')?.querySelector('.go')); if (n < 0) return;
+  const to = { ArrowDown: n + 1, ArrowUp: n - 1, Home: 0, End: l.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); l[Math.max(0, Math.min(l.length - 1, to))].focus(); }
+  if (e.key === 'Escape') { e.preventDefault(); ed.ta.focus(); }
+});
+$('find').addEventListener('input', () => { room = 40; draw(); });
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+shift+m')) { e.preventDefault(); ($('rows').querySelector('.is-on .go') || $('rows').querySelector('button'))?.focus(); } });
+if (by === 'kind') $('by').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'kind'));
+ed.check();
+if (state === 'default' || state === 'by-severity') go(list.find((p) => /totl/.test(p.msg)), false); else { ed.ta.setSelectionRange(0, 0); ed.gutter(); }
+</script>
+</body>
+</html>

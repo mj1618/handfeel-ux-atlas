@@ -117,13 +117,13 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Welcome back message `welcome-back` | component | 35 | reviewed | `notification-centres` | 1 of 3 | Eases people in after time away |
 | Request a call back `callback-request` | flow | 34 | built | `enquiry-forms` | 1 of 4 | Leave a number and a time to be phoned |
 | Grouped notifications `grouped-notifications` | component | 34 | reviewed | `notification-centres` `notification-centres-on-phone` | 1 of 2 | Several messages about one thing fold into one |
-| Vibration feedback `haptic-feedback` | element | 34 | mapped |  | 0 of 3 | A short buzz confirms, warns or marks a step |
+| Vibration feedback `haptic-feedback` | element | 34 | built | `press-feedback` | 2 of 3 | A short buzz confirms, warns or marks a step |
 | End of a feature notice `sunset-notice` | component | 34 | reviewed | `changelog-pages` | 1 of 4 | This goes away on a date; here is what to do |
 | Changed terms notice `terms-changed` | component | 34 | built | `terms-consent` | 3 of 3 | Tells of new rules or prices, may ask to agree; only the full policy page exists |
 | Emergency banner `emergency-banner` | component | 33 | reviewed | `banners` | 1 of 3 | Site-wide notice of danger, closure or a serious event |
 | Live indicator `live-badge` | element | 33 | built | `live-stream-pages` | 1 of 4 | Marks something as happening now |
 | Incomplete results notice `partial-data` | component | 33 | built | `content-freshness` | 1 of 4 | Some of the data is missing or still coming |
-| Press and hover feedback `press-feedback` | element | 33 | mapped, brief ready |  | 0 of 4 | Things react when pointed at, pressed or focused |
+| Press and hover feedback `press-feedback` | element | 33 | built | `press-feedback` | 5 of 5 | Things react when pointed at, pressed or focused |
 | Reconnecting notice `reconnecting` | component | 33 | built | `sync-presence` | 1 of 3 | The live link broke and is being restored |
 | Answers while you write to support `suggested-answers` | component | 33 | built | `contact-pages` | 1 of 4 | Offers matching articles before the message is sent |
 | Achievement badge `achievement` | component | 32 | built | `badges-and-streaks` | 3 of 10 | A thing earned, with date and level |
@@ -137,7 +137,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | First sync `first-sync` | screen | 30 | reviewed | `empty-states` | 1 of 3 | Gets everything from a connected account for the first time |
 | Shimmering loading words `loading-text` | element | 30 | built | `ai-answers` | 1 of 3 | Words with moving light say what is going on |
 | Already open in another tab `open-elsewhere` | page | 30 | mapped |  | 0 of 3 | The app runs in one tab only; use this one or go there |
-| Gesture hint `gesture-hint` | component | 29 | mapped |  | 0 of 3 | Shows how to swipe, hold or pinch the first time |
+| Gesture hint `gesture-hint` | component | 29 | built | `touch-gestures` | 3 of 3 | Shows how to swipe, hold or pinch the first time |
 | Known issues list `known-issues` | page | 29 | mapped |  | 0 of 3 | Problems we know of, with a way around each |
 | Not available in your language `language-missing` | component | 29 | mapped |  | 0 of 3 | Says a page exists only in another language |
 | Data saver and network use `data-saver` | component | 28 | built | `data-saver` | 5 of 5 | Use less mobile data |

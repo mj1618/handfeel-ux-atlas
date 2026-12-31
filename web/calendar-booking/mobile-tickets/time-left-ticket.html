@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transit ticket with time left</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 960px; margin-inline: auto; padding: 40px 32px; } .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; align-items: start; } .side { display: grid; gap: 16px; min-width: 0; } .side h2, .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.tk { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; min-width: 0; }
+.tk__top { display: grid; gap: 2px; padding: 16px 20px; background: var(--tone); color: oklch(1 0 0); } .tk__top b { font-size: 18px; line-height: 26px; } .tk__top span { font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 20px 18px; text-align: center; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 20px; border: 0; background: oklch(1 0 0); color: oklch(.2 0 0); font: inherit; min-width: 0; } .code svg.qr { width: min(100%, 216px); display: block; } .code .n { font-variant-numeric: tabular-nums; }
+.demo { justify-self: center; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .row > :nth-child(1):not(input):not(.ui-avatar):not(svg) { flex: 1; min-width: 0; } .grow { flex: 1; min-width: 0; } .row small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row > .ui-btn, .row > .ui-num { flex: none; }
+.tick { width: 56px; height: 56px; color: var(--good); }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 28px; } }
+/* this option */
+main { max-width: 860px; } .tt { display: grid; } .tt__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; } .ring { position: relative; display: grid; place-items: center; padding: 28px 20px; } .ring svg.r { width: min(100%, 280px); transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 10; } .ring .bg { stroke: var(--surface-2); } .ring .fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset var(--dur-3); } .is-warn .fg { stroke: var(--warn); } .ring__t { position: absolute; display: grid; justify-items: center; text-align: center; } .ring__t b { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.say { padding: 8px 24px 24px; text-align: center; display: grid; gap: 4px; justify-items: center; } .say .ui-btn { margin-top: 12px; } .tt .code { border-left: 1px solid var(--line); height: 100%; align-content: center; } .over { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 330px; padding: 24px; text-align: center; } .over .ui-btn { margin-top: 12px; }
+.jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 16px; }
+@media (max-width: 640px) { .tt__in { grid-template-columns: minmax(0, 1fr); } .ring { padding: 20px 20px 12px; } .ring svg.r { width: 216px; } .tt .code { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .tt .code svg.qr { width: 168px; } .say { padding: 16px 16px 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Your tram ticket</h1>
+  <div class="tk tt" id="t" tabindex="-1"></div>
+  <p class="jump" id="jump"></p>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const clock = (m, s) => { m = (Math.floor(m) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${s === undefined ? '' : ':' + String(s).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const SHOW = { name: 'New Year Concert', place: 'Harbour Hall', when: 'Thursday 31 December, 7:30 pm', gate: 'C', row: '14' };
+/* A drawn stand-in for a QR code: make the real one with a library. */
+const qr = (label, s = 7) => { let d = ''; const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103 + 377) % 7919; const e = eye(x, y); let on = s % 2; if (e) { const m = Math.max(Math.abs(x - e[0] - 3), Math.abs(y - e[1] - 3)); on = m === 3 || m < 2; } if (on) d += `M${x} ${y}h1v1h-1z`; } return `<svg class="qr" viewBox="0 0 25 25" role="img" aria-label="${label}"><path d="${d}" fill="oklch(.2 0 0)"/></svg>`; };
+/* ---- this option ---- */
+let left = 72, next = false; const END = 16 * 60 + 41, LONG = 120;
+const words = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+const draw = () => {
+  const warn = left <= 10, end = END + (next === 'on' ? LONG : 0);
+  $('#t').innerHTML = `<div class="tk__top"><b>Tram and bus, 2 hours</b><span>1 adult, all zones</span></div>` + (left <= 0
+    ? `<div class="over" role="status">${icon('clock')}<b class="ui-title">Your time ended at ${clock(END)}</b><p class="ui-muted">Already on board? Finish this ride. For the next one you need a new ticket.</p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-new>Buy 2 hours, ${money(4.6)}</button></div>`
+    : `<div class="tt__in"><div class="ring ${warn ? 'is-warn' : ''}"><svg class="r" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - left / LONG * 100}"/></svg><span class="ring__t"><b>${left >= 60 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : left}</b><span>${left >= 60 ? 'hours left' : left === 1 ? 'minute left' : 'minutes left'}</span></span></div><div class="code">${qr('QR code for the inspector', 53)}<span>For the inspector or the gate</span></div></div>
+    <div class="say"><b class="ui-title">Board by ${clock(end)}</b><p class="ui-muted">A ride you are already on may finish later.</p>${warn ? (next ? `<p role="status"><b>Next ticket starts at ${clock(END)}.</b></p><button class="ui-btn ui-btn--link" type="button" data-undo>Take it back</button>` : `<button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-more>Add 2 hours, ${money(4.6)}</button>`) : ''}</div>`);
+  $('#jump').innerHTML = left > 0 ? `<button class="ui-btn ui-btn--link" type="button" data-skip>Demo: ${left > 10 ? (left > 30 ? '30 minutes later' : 'last 8 minutes') : 'time is up'}</button>` : '';
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if ('skip' in b.dataset) { if (left <= 10) { if (next) { left = LONG; next = false; ui.toast('Your next ticket has started'); } else left = 0; } else left = left > 30 ? left - 30 : 8; draw(); ($('[data-skip]') || $('#t')).focus(); ui.say(left ? words(left) + ' left' : 'Your time has ended'); }
+  if ('more' in b.dataset) { next = true; draw(); $('[data-undo]').focus(); } if ('undo' in b.dataset) { next = false; draw(); $('[data-more]').focus(); }
+  if ('new' in b.dataset) { left = LONG; next = false; draw(); ui.toast('New ticket started', { kind: 'good' }); $('#t').focus(); } });
+setInterval(() => { if (hf.paused || left <= 0) return; left--; if (!left && next) { left = LONG; next = false; } draw(); }, 60000);
+onState((st) => { next = false; left = { ending: 8, ended: 0 }[st] ?? 72; draw(); });
+</script>
+</body>
+</html>

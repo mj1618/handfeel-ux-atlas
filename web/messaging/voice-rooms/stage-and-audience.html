@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live audio room with stage and audience</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.face { position: relative; display: inline-grid; flex: none; }
+.face .ui-avatar { --_s: var(--s, 72px); font-size: calc(var(--s, 72px) * .32); font-weight: 600; }
+.face.is-talking::after { content: ''; position: absolute; inset: -5px; border: 3px solid var(--accent); border-radius: 50%; }
+.face .off { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--bad); }
+.talks { color: var(--accent); font-weight: 600; }
+.live { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; max-width: 1000px; margin: 0 auto; }
+.live header { padding: 28px 32px 0; } .live h1 { margin: 0; font-size: 24px; line-height: 32px; overflow-wrap: anywhere; } .live header p { margin: 4px 0 0; color: var(--text-muted); }
+.scroll { flex: 1; min-height: 0; overflow: auto; padding: 8px 32px 24px; } .scroll h2 { margin: 20px 0 16px; font-size: 16px; line-height: 24px; } .scroll h2 span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+.stage, .crowd { display: grid; list-style: none; margin: 0; padding: 5px 0 0; text-align: center; } .stage { grid-template-columns: repeat(auto-fill, 136px); gap: 24px 16px; } .stage .face { --s: 96px; margin-bottom: 12px; }
+.stage b, .stage small { display: block; overflow-wrap: anywhere; } .stage small { min-height: 20px; font-size: 14px; line-height: 20px; color: var(--text-muted); } .stage small.talks { color: var(--accent); }
+.crowd { grid-template-columns: repeat(auto-fill, 76px); gap: 16px 8px; margin-left: -8px; } .crowd .face { --s: 48px; margin-bottom: 6px; } .crowd li > span:last-child { display: block; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; } .crowd .up { position: absolute; right: -8px; top: -6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--strong); color: var(--on-strong); } .crowd .up .ui-icon { width: 16px; height: 16px; }
+.foot { border-top: 1px solid var(--line); padding: 14px 32px; background: var(--surface); } .row { display: flex; align-items: center; gap: 12px; } .row p { flex: 1; min-width: 0; margin: 0; } .row p small { display: block; color: var(--text-muted); font-size: 13px; line-height: 18px; }
+.ask { margin-bottom: 14px; padding: 16px; border-radius: var(--r-lg); background: var(--wash-accent); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .ask p { flex: 1 1 260px; margin: 0; } .ask p small { display: block; color: var(--text-muted); font-size: 14px; line-height: 20px; }
+@media (max-width: 640px) { .live header { padding: 16px 16px 0; } .live h1 { font-size: 20px; line-height: 28px; } .scroll { padding: 4px 16px 16px; } .stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 8px; } .stage .face { --s: 76px; } .crowd { margin-left: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); } .foot { padding: 12px 16px; } .row { flex-wrap: wrap; } .row p { flex: 1 0 100%; } .row .ui-btn { flex: 1; } .row p:empty { display: none; } .ask .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="live">
+  <header><h1>Plans for 2027</h1><p id="sub"></p></header>
+  <div class="scroll" id="body"></div>
+  <div class="foot" id="foot" data-ui-foot></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const MICOFF = svg('<path d="M7.5 7.5V10a2.5 2.5 0 0 0 4.2 1.8M12.5 9V5.5a2.5 2.5 0 0 0-4.7-1.2M4.75 9.5v.5a5.25 5.25 0 0 0 8.6 4.05M15.2 11a5.2 5.2 0 0 0 .05-1v-.5M10 15.25V17.5M3.5 3.5l13 13"/>');
+const HAND = svg('<path d="M6.5 10.5V5.25a1.25 1.25 0 0 1 2.5 0V9M9 9V3.75a1.25 1.25 0 0 1 2.5 0V9M11.500 9V4.75a1.250 1.250 0 0 1 2.500 0V11.500c0 3.500-1.750 6-4.750 6-2.250 0-3.500-1.200-4.500-3l-1.600-2.900a1.150 1.150 0 0 1 1.900-1.250L6.500 12"/>');
+const EARS = svg('<path d="M3.750 12.500V10a6.250 6.250 0 0 1 12.500 0v2.500"/><rect x="3" y="11.500" width="3.250" height="5" rx="1.400"/><rect x="13.750" y="11.500" width="3.250" height="5" rx="1.400"/>');
+const MIC = ui.icon('mic');
+const NAMES = ['Imogen Kerr', 'Malik Osei', 'Priya Raghunathan', 'Tomasz Zielinski', 'Aroha Ngata', 'Ben Whitlock', 'Chiara Donati', 'Dewi Lestari', 'Farah Haddad', 'Gus Petrakis', 'Hana Sato', 'Isla McKinnon', 'Jonah Adeyemi', 'Katya Morozova', 'Liam O’Rourke', 'Mei-Ling Chau', 'Nadia El-Masri', 'Oscar Lindqvist'];
+const ME = NAMES[0];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const tone = (n) => (Math.max(0, NAMES.indexOf(n)) % 6) + 1;
+const pic = (n, cls = '') => `<span class="ui-avatar ui-avatar--${tone(n)} ${cls}" aria-hidden="true">${initials(n)}</span>`;
+const first = (n) => (n === ME ? 'You' : n.split(' ')[0]);
+/* pretends that people take turns in talking: every few seconds somebody else, sometimes nobody */
+const turns = (list, tell, every = 2600) => { let i = 0; const t = () => { if (!hf.paused) { const l = list(); i++; tell(l.length && i % 4 !== 3 ? l[i % l.length] : ''); } }; tell(list()[0] || ''); return setInterval(t, every); };
+const st = ui.state, TITLES = { [NAMES[1]]: 'Head of shop', [NAMES[2]]: 'Finance', [NAMES[4]]: 'Warehouse' };
+let me = { 'hand-up': 'up', invited: 'invited', 'on-stage': 'stage' }[st] || (st === 'not-started' ? 'early' : st === 'ended' ? 'ended' : 'listen');
+let sec = 0, playing = 0, muted = true, place = 3, talking = '', remind = false, timer, more = false;
+const speakers = [NAMES[1], NAMES[2], NAMES[4]], off = new Set([NAMES[4]]), crowd = NAMES.slice(5), hands = new Set([NAMES[7], NAMES[9]]);
+const onStage = () => (me === 'stage' ? [...speakers, ME] : speakers), isOff = (n) => (n === ME ? muted : off.has(n));
+const people = () => {
+  const rest = 48 - crowd.length - 1, list = [...(me === 'stage' ? [] : [ME]), ...crowd];
+  $('body').innerHTML = `<h2>On stage</h2><ul class="stage">${onStage().map((n) => `<li data-p="${n}"><span class="face">${pic(n)}${isOff(n) ? `<span class="off">${MICOFF}</span>` : ''}</span><b>${n === ME ? 'You' : n}</b><small>${TITLES[n] || ''}</small></li>`).join('')}</ul>
+  <h2>Listening<span>48</span></h2><ul class="crowd">${list.map((n) => `<li><span class="face">${pic(n)}${hands.has(n) || (n === ME && me === 'up') ? `<span class="up">${HAND}<span class="ui-sr">hand is up</span></span>` : ''}</span><span>${first(n)}</span></li>`).join('')}<li><span class="face"><span class="ui-avatar" aria-hidden="true">+${rest}</span></span><span>more</span></li></ul>`;
+};
+const rings = () => $('body').querySelectorAll('[data-p]').forEach((e) => { const on = e.dataset.p === talking; e.querySelector('.face').classList.toggle('is-talking', on); const s = e.querySelector('small'); s.textContent = on ? 'Talking' : TITLES[e.dataset.p] || (isOff(e.dataset.p) ? 'Microphone off' : 'Microphone on'); s.classList.toggle('talks', on); });
+const LEAVE = '<button class="ui-btn ui-btn--lg" data-do="leave">Leave quietly</button>';
+const foot = () => {
+  const f = document.activeElement?.dataset?.do;
+  $('foot').innerHTML = {
+    listen: `<div class="row"><p>You are listening<small>Nobody can hear you</small></p>${LEAVE}<button class="ui-btn ui-btn--lg ui-btn--primary" data-do="raise">${HAND}Raise hand</button></div>`,
+    up: `<div class="row"><p><b>Your hand is up</b><small>${place === 1 ? 'You are next' : `${place - 1} before you`}. Go on listening</small></p>${LEAVE}<button class="ui-btn ui-btn--lg" data-do="lower">Take hand down</button></div>`,
+    invited: `<div class="ask" id="ask"><p><b>Malik asks you on stage</b><small>All 51 people can hear you there. Your microphone stays off until you turn it on.</small></p><button class="ui-btn ui-btn--lg" data-do="no">Not now</button><button class="ui-btn ui-btn--lg ui-btn--primary" data-do="yes">Go on stage</button></div><div class="row"><p>You are listening<small>Nobody can hear you</small></p>${LEAVE}</div>`,
+    stage: `<div class="row"><p><b>You are on stage</b><small>${muted ? 'Your microphone is off' : 'Everybody can hear you'}</small></p><button class="ui-btn ui-btn--lg" data-do="down">Back to listening</button><button class="ui-btn ui-btn--lg ${muted ? 'ui-btn--primary' : ''}" data-do="mute">${muted ? MIC : MICOFF}${muted ? 'Turn microphone on' : 'Turn microphone off'}</button></div>`,
+    early: `<div class="row"><p>Starts at 2 pm, in 25 minutes<small>12 people have asked to be told</small></p><button class="ui-btn ui-btn--lg ${remind ? 'ui-btn--done' : 'ui-btn--primary'}" data-do="remind">${ui.icon(remind ? 'check' : 'bell')}${remind ? 'You will be told' : 'Tell me when it starts'}</button></div>`,
+    ended: `<div class="row"><p id="time">${sec ? '' : 'It lasted 42 minutes<small>51 people were there</small>'}</p><button class="ui-btn ui-btn--lg ui-btn--primary" data-do="play">${ui.icon(playing ? 'pause' : 'play')}${playing ? 'Pause' : 'Play the recording'}</button></div>`,
+    left: '<div class="row"><p>You have left<small>The others were not told</small></p><button class="ui-btn ui-btn--lg ui-btn--primary" data-do="back">Listen again</button></div>'
+  }[me];
+  if (f) ($('foot').querySelector(`[data-do="${f}"]`) || $('foot').querySelector('button')).focus();
+};
+const draw = () => {
+  $('sub').textContent = { early: 'Today at 2 pm, with Malik Osei, Priya Raghunathan and Aroha Ngata', ended: 'Ended at 2:42 pm', left: 'Live, 50 people' }[me] || 'Live for 18 minutes, 51 people, being recorded';
+  if (me === 'early') $('body').innerHTML = `<h2>Who will speak</h2><ul class="stage">${speakers.map((n) => `<li><span class="face">${pic(n)}</span><b>${n}</b><small>${TITLES[n]}</small></li>`).join('')}</ul>`;
+  else if (me === 'ended') $('body').innerHTML = `<h2>In the recording</h2><ul class="ui-list ui-list--flush">${[['Where the shop stands', '0:00'], ['Money for next year', '9:40'], ['The second warehouse', '21:15'], ['Questions', '30:05']].map((x) => `<li><button class="ui-list__row" data-do="jump" data-at="${x[1]}" style="width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit"><span style="flex:1">${x[0]}</span><span class="ui-list__end ui-num">${x[1]}</span></button></li>`).join('')}</ul>`;
+  else if (me === 'left') $('body').innerHTML = '';
+  else people();
+  foot(); rings();
+};
+const queue = () => { clearTimeout(timer); if (me !== 'up') return; timer = setTimeout(() => { place--; if (place < 1) { me = 'invited'; draw(); ui.settle($('ask')); ui.say('Malik asks you on stage. Your microphone stays off until you turn it on.'); } else { hands.delete([...hands][0]); draw(); queue(); } }, 2500); };
+const clock = () => { if ($('time')) $('time').innerHTML = `<b class="ui-num">${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</b> of 42:00<progress class="ui-progress" max="2520" value="${sec}" aria-label="Played so far" style="margin-top:6px;width:100%"></progress>`; };
+const act = {
+  raise() { me = 'up'; place = hands.size + 1; draw(); ui.say(`Your hand is up. ${place - 1} before you.`); queue(); }, lower() { me = 'listen'; clearTimeout(timer); draw(); ui.say('Your hand is down'); },
+  yes() { me = 'stage'; muted = true; draw(); ui.say('You are on stage. Your microphone is off.'); $('foot').querySelector('[data-do=mute]').focus(); }, no() { me = 'listen'; draw(); ui.toast('You stay in the audience. Raise your hand again whenever you like'); },
+  mute() { muted = !muted; draw(); ui.say(muted ? 'Microphone off' : 'Everybody can hear you'); }, down() { me = 'listen'; muted = true; draw(); ui.say('You are listening. Nobody can hear you.'); },
+  leave() { clearTimeout(timer); me = 'left'; draw(); }, back() { me = 'listen'; draw(); }, remind() { remind = !remind; foot(); }, play() { clearInterval(playing); playing = playing ? 0 : setInterval(() => { if (!hf.paused && sec < 2520) { sec++; clock(); } }, 1000); sec = sec || 1; foot(); clock(); }, jump(b) { const [m, x] = b.dataset.at.split(':'); sec = +m * 60 + +x || 1; if (!playing) act.play(); clock(); }
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) act[b.dataset.do](b); });
+draw(); if (st === 'hand-up') { place = 3; foot(); }
+turns(() => (['early', 'ended', 'left'].includes(me) ? [] : onStage().filter((n) => !isOff(n))), (n) => { talking = n; rings(); });
+</script>
+</body>
+</html>

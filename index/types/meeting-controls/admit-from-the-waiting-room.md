@@ -81,3 +81,4 @@ Small tiles on top and the list below. With the list closed, the card takes the 
 
 - [Waiting room screen for guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/waiting-room-for-guests.md): Tells a guest who will let them in, how many are before them, and about how long.
 - [Join page with name and preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/join-page-with-preview.md) in Joining a call: See yourself, write your name, press Join. No account needed.
+- Alternative to [Host view with raised hands](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/raised-hands-for-the-host.md) in Voice rooms: Everybody who wants to speak, longest wait on top, with Let speak beside each name.

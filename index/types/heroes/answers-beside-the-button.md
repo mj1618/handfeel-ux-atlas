@@ -85,6 +85,7 @@ Headline, sentence and button first, then the six questions as rows of 48 px, al
 - [Accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 - Alternative to [CTA banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/closing-band.md) in Calls to action, newsletter and contact: A band at the end of the page with one sentence, one line and one button.
 - Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
+- Alternative to [Insurance landing page: covered or not](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/insurance-landing-page-covered-or-not.md) in Bank and insurance websites: Press a mishap in the picture and read yes or no; the price stands beside it.
 
 ## Tested by agents, not by people
 

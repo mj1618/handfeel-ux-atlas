@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk score filled from the record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); height: auto; min-height: 100%; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: 32px 32px 40px; display: grid; gap: 24px; align-items: start; }
+.wrap > *, .stack > * { min-width: 0; } .stack { display: grid; gap: 20px; }
+.cols { display: grid; grid-template-columns: var(--cols, minmax(0, 1fr) 360px); gap: 24px 56px; align-items: start; } .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; } .quiet { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+.big { margin: 0; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big small { font-size: 20px; line-height: 28px; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
+.ui-segment { display: flex; } .ui-segment button { flex: 1; min-width: 0; justify-content: center; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.fine { max-width: var(--w, 1040px); margin: 0 auto; padding: 8px 32px 32px; color: var(--text-muted); font-size: 13px; line-height: 20px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .h1 { font-size: 22px; line-height: 29px; } .fine { padding: 8px 16px 32px; } .big { font-size: 44px; line-height: 48px; } }
+/* ---- this option ---- */
+body { --w: 880px; } .sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 20px 0; border-block: 1px solid var(--line-press); } .sum .h2 { font-size: 20px; line-height: 28px; }
+.it { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .it .pt { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 16px; } .it .pt.is-0 { color: var(--text-muted); font-weight: 400; } .it b { font-weight: 500; } .ask b { font-weight: 600; font-size: 16px; line-height: 24px; }
+.ev { grid-column: 2 / -1; padding: 12px 0 4px; display: grid; gap: 4px; } .ev dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; font-size: 13px; line-height: 20px; } .ev dt { color: var(--text-muted); } .ev dd { margin: 0; }
+.it .quiet .ui-link { padding: 3px 0; } section > .h2 { padding-bottom: 4px; }
+@media (max-width: 640px) { .sum { grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; position: sticky; bottom: 0; background: var(--surface); order: 9; padding: 12px 0; z-index: 2; border-bottom: 0; } .sum .big { font-size: 40px; } .sum .big small { font-size: 16px; } .sum .h2 { font-size: 16px; line-height: 22px; } .sum .ui-btn { grid-column: 1 / -1; } .it { grid-template-columns: 32px minmax(0, 1fr) auto; } .ask .row { grid-column: 2 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1">Stroke risk of Rosa Delgado-Whitcombe</h1><p class="quiet">CHA₂DS₂-VASc score, filled from her record today</p></header>
+  <div class="sum"><p class="big" id="n"></p><div id="txt" role="status"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save to the record</button></div>
+  <section id="open" aria-labelledby="oh"><h2 class="h2" id="oh"></h2><div id="ol"></div></section><section aria-labelledby="fh"><h2 class="h2" id="fh">From the record</h2><div id="fl"></div></section></main>
+<footer class="fine">Example data, not medical advice. Points: CHA₂DS₂-VASc, as shown on MDCalc and Wikipedia. Yearly risk: Friberg 2012.</footer>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+/* "16,4 kg" is 16.4. null when it cannot be read */
+const read = (t) => { const s = String(t).trim().replace(',', '.').replace(/[^\d.]+$/, ''); return /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? +s : null; };
+const ROSA = { name: 'Rosa Delgado-Whitcombe', age: 76, sex: 'female', weight: 62, line: '76 years, atrial fibrillation' };
+const say = (t) => ui.say(t);
+const DAN = { name: 'Daniel Whitlock', line: '58 years, arrived 2:38 pm' }, ARRIVED = 14 * 60 + 38;
+const clock = (m) => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+/* ---- this option ---- */
+const RISK = [.2, .6, 2.2, 3.2, 4.8, 7.2, 9.7, 11.2, 10.8, 12.2];
+/* p: points when it is true. v: true, false or null (nobody knows). seen: where it comes from */
+const IT = [
+  { k: 'dm', n: 'Diabetes', p: 1, v: null, ask: 'Does she have diabetes?', why: 'No diagnosis, but a long-term sugar of 7.4% on 3 November.', ev: [['Test', 'HbA1c 7.4%, 3 November 2026'], ['Test before', 'HbA1c 6.3%, 9 May 2025'], ['Diagnosis list', 'Nothing about diabetes']] },
+  { k: 'str', n: 'Stroke or blood clot before', p: 2, v: null, ask: 'Has she had a stroke or a blood clot?', why: 'The record goes back to 2014 and says nothing about it.', ev: [['Diagnosis list', 'Nothing about a stroke'], ['Oldest entry', '18 February 2014']] },
+  { k: 'age', n: 'Age 76', p: 2, v: true, from: 'Born 4 June 1950', ev: [['Date of birth', '4 June 1950'], ['Checked', 'Health card, 2 October 2026']] }, { k: 'htn', n: 'High blood pressure', p: 1, v: true, from: 'Diagnosis list, 12 March 2019', ev: [['Diagnosis', 'High blood pressure, 12 March 2019'], ['Medicine', 'Perindopril 5 mg, once a day'], ['Last reading', '148/86, 14 December 2026']] },
+  { k: 'sex', n: 'Female', p: 1, v: true, from: 'Personal details', ev: [['Personal details', 'Female']] }, { k: 'chf', n: 'No heart failure', yes: 'Heart failure', p: 1, v: false, from: 'Heart ultrasound, 20 August 2026', ev: [['Heart ultrasound', 'Pumps normally, 58%, 20 August 2026']] }, { k: 'vas', n: 'No vascular disease', yes: 'Vascular disease', p: 1, v: false, from: 'Diagnosis list, checked 14 December 2026', ev: [['Diagnosis list', 'No heart attack or narrowed arteries'], ['Last checked', 'Dr Amara Osei, 14 December 2026']] }];
+let shown = null, saved = false; const pts = (q) => q.v ? q.p : 0;
+const evid = (q) => shown === q.k ? `<div class="ev"><dl>${q.ev.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${q.ask && q.v === null ? '' : `<div><button class="ui-btn ui-btn--sm" data-do="wrong" data-k="${q.k}">${q.by ? 'Ask me again' : 'This is wrong'}</button></div>`}</div>` : '';
+function draw() {
+  const open = IT.filter((q) => q.v === null), rest = IT.filter((q) => q.v !== null).sort((a, b) => pts(b) - pts(a)), t = IT.reduce((n, q) => n + pts(q), 0), top = t + open.reduce((n, q) => n + q.p, 0), others = t - pts(IT.find((q) => q.k === 'sex'));
+  $('n').innerHTML = open.length ? `${t}<small> to ${top}</small>` : `${t}<small> of 9</small>`; const adv = others === 0 ? 'No blood thinner is advised.' : others === 1 && t === others ? 'Consider a blood thinner.' : 'A blood thinner by mouth is recommended.';
+  $('txt').innerHTML = open.length ? `<h2 class="h2">${RISK[t]} to ${RISK[top]} in 100 have a stroke each year</h2><p class="p">${others >= 2 ? `${adv} Your ${open.length === 1 ? 'answer does' : 'answers do'} not change that.` : 'Answer what is open first.'}</p>` : `<h2 class="h2">${RISK[t]} in 100 have a stroke each year</h2><p class="p">${adv} Check the bleeding risk first.</p>`;
+  $('open').hidden = !open.length; $('oh').textContent = open.length === 1 ? '1 thing only you can answer' : `${open.length} things only you can answer`;
+  $('ol').innerHTML = open.map((q) => `<div class="it ask"><span class="pt is-0">+${q.p}?</span><div><b>${q.ask || `${q.yes || q.n}: is that right?`}</b><p class="quiet">${q.why || 'You marked the record as wrong here.'} <button class="ui-link" data-do="see" data-k="${q.k}" aria-expanded="${shown === q.k}">${shown === q.k ? 'Hide' : 'Look at it'}</button></p></div><span class="row"><button class="ui-btn" data-do="yes" data-k="${q.k}">Yes</button><button class="ui-btn" data-do="no" data-k="${q.k}">No</button></span>${evid(q)}</div>`).join('');
+  $('fl').innerHTML = rest.map((q) => `<div class="it"><span class="pt${pts(q) ? '' : ' is-0'}">${pts(q) ? '+' + q.p : '0'}</span><div><b>${q.v ? q.yes || q.n : `No ${(q.yes || q.n).toLowerCase()}`}</b><p class="quiet">${q.by ? 'Answered by you, today' : q.from}</p></div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="see" data-k="${q.k}" aria-expanded="${shown === q.k}" aria-label="${shown === q.k ? 'Hide' : 'Show'} the source of ${q.n.toLowerCase()}">${shown === q.k ? 'Hide' : 'Source'}</button>${evid(q)}</div>`).join('');
+  $('save').setAttribute('aria-disabled', open.length > 0 || saved); $('save').className = `ui-btn ui-btn--lg ${saved ? 'ui-btn--done' : open.length ? '' : 'ui-btn--primary'}`; $('save').innerHTML = saved ? `${ui.icon('check')}Saved` : open.length ? `Answer ${open.length} first` : 'Save to the record';
+}
+document.querySelector('main').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const q = IT.find((x) => x.k === b.dataset.k), d = b.dataset.do; if (d === 'see') shown = shown === q.k ? null : q.k; else { saved = false; if (d === 'wrong') { q.v = null; q.by = false; } else { q.v = d === 'yes'; q.by = true; } shown = null; } draw();
+  const next = d === 'see' ? document.querySelector(`[data-do=see][data-k=${q.k}]`) : d === 'wrong' ? document.querySelector(`[data-do=yes][data-k=${q.k}]`) : document.querySelector('#ol [data-do=yes]') || $('save'); next.focus(); if (d === 'yes' || d === 'no') { ui.settle($('ol')); ui.settle($('save')); } });
+$('save').onclick = () => { if (saved) return; const o = document.querySelector('#ol [data-do=yes]'); if (o) return o.focus(); saved = true; draw(); ui.toast('Score saved with its sources', { action: 'Undo', onAction: () => { saved = false; draw(); } }); };
+if (ui.state === 'answered' || ui.state === 'saved') { for (const q of IT) if (q.v === null) { q.v = q.k === 'dm'; q.by = true; } saved = ui.state === 'saved'; } if (ui.state === 'source') shown = 'dm';
+draw();
+</script>
+</body>
+</html>

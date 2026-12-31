@@ -75,3 +75,4 @@ Events scroll sideways, the last day stands under the name of the step.
 - [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
+- Alternative to [Recovery help by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/recovery-help-by-topic.md) in Emergency and public works pages: After the emergency: eight needs, and for each the help there is, for whom and until when.

@@ -77,4 +77,5 @@ Picture, name and buttons on top, rows below, with grips always visible. While p
 - [Audio playlist with player](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/audio-playlist.md): A small player on top, the songs below as lines. Press a line to hear it.
 - [Video list beside the player](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/video-list-beside-player.md): The player on the left, small pictures on the right. Press one and it plays in place.
 - [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md): Put lessons in order, fill them, and open them to learners when they are ready.
+- Alternative to [Playlist editor with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/playlist-editor.md) in Music libraries and playlists: One playlist to drag into order. Below it stand songs that fit, each with an Add button.
 - Alternative to [Playlist blended with a friend](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/blended-playlist.md): One list from what two people listen to. Small faces show whose song it is.

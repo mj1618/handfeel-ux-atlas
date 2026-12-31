@@ -89,7 +89,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
-- Alternative to [Swipe to dismiss](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/swipe-away.md): Push the message off the screen with a finger, sideways or down, to close it.
+- Alternative to [Polite announcement (live region)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/polite-announcement.md) in Text for screen readers: Says a change aloud once the reader has finished its sentence.
 
 ## Tested by agents, not by people
 

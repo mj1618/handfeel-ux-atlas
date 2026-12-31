@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playback settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+/* this option */
+.set .ui-segment { flex: none; max-width: 100%; } .fade { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); } .fade__pic { display: block; width: 100%; height: 72px; } .fade__pic .a { fill: color-mix(in oklab, var(--c1) 45%, transparent); } .fade__pic .b { fill: color-mix(in oklab, var(--c2) 45%, transparent); } .fade__pic line { stroke: var(--text); stroke-width: 1.5; } .fade__names { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .set .ui-segment { display: flex; width: 100%; } .set .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">Playback</h1>
+  <section class="part" aria-labelledby="q"><h2 id="q">Quality</h2>
+    <div class="set set--stack"><span class="set__t" id="q1">On Wi-Fi<small id="w-use"></small></span><span class="ui-segment" role="group" aria-labelledby="q1" data-net="wifi"><button type="button" data-value="low">Low</button><button type="button" data-value="good">Good</button><button type="button" data-value="best">Best</button></span></div>
+    <div class="set set--stack"><span class="set__t" id="q2">On mobile data<small id="m-use" aria-live="polite"></small></span><span class="ui-segment" role="group" aria-labelledby="q2" data-net="mobile"><button type="button" data-value="low">Low</button><button type="button" data-value="good">Good</button><button type="button" data-value="best">Best</button></span></div>
+    <label class="set"><span class="set__t">Data saver<small>Low quality and no autoplay on mobile data</small></span><input class="ui-switch" type="checkbox" role="switch" id="saver"></label>
+  </section>
+  <section class="part" aria-labelledby="n"><h2 id="n">Between songs and episodes</h2>
+    <label class="set"><span class="set__t">Autoplay<small id="auto-s"></small></span><input class="ui-switch" type="checkbox" role="switch" id="auto" checked></label>
+    <div class="fade"><div class="ui-spread"><label for="cross">Crossfade <span class="ui-num" id="cross-t"></span></label><button class="ui-btn ui-btn--sm" type="button" id="hear"></button></div>
+      <div><svg class="fade__pic" id="pic" viewBox="0 0 400 72" preserveAspectRatio="none" role="img"></svg><div class="fade__names" aria-hidden="true"><span>This song</span><span>Next song</span></div></div>
+      <input class="ui-range" type="range" id="cross" min="0" max="12" value="4"></div>
+    <label class="set"><span class="set__t">Same volume for all songs<small>Quiet songs louder, loud ones quieter</small></span><input class="ui-switch" type="checkbox" role="switch" checked></label>
+  </section>
+  <section class="part" aria-labelledby="t"><h2 id="t">Podcasts and talks</h2>
+    <div class="set set--stack"><span class="set__t" id="sp">Speed<small>For all shows. A show can have its own.</small></span><span class="ui-segment" role="group" aria-labelledby="sp"><button type="button">0.8×</button><button type="button" aria-pressed="true">1×</button><button type="button">1.2×</button><button type="button">1.5×</button><button type="button">2×</button></span></div>
+  </section>
+  <p class="note">Example figures for data use.</p>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* Sounds are made here, so nothing is loaded. In a product they are short files. */
+let ctx, bus; const sound = () => { ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+const hush = () => { if (bus) { bus.gain.cancelScheduledValues(ctx.currentTime); bus.gain.setTargetAtTime(0, ctx.currentTime, .02); bus = null; } };
+const note = (f, at, len, { type = 'sine', vol = .3, to = bus } = {}) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(to); o.start(t); o.stop(t + len + .02); };
+const start = (vol = .8) => { sound(); hush(); bus = ctx.createGain(); bus.gain.value = vol; bus.connect(ctx.destination); return bus; };
+/* ---- this option ---- */
+const USE = { low: ['about 0.3 GB an hour', 0.3], good: ['about 1.2 GB an hour', 1.2], best: ['about 3 GB an hour', 3] }; const pick = { wifi: 'best', mobile: 'good' }; let saver = false, timer = 0, on = false;
+const mark = () => { for (const net of ['wifi', 'mobile']) { const locked = net === 'mobile' && saver, v = locked ? 'low' : pick[net]; $$(`[data-net="${net}"] button`).forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === v); b.disabled = locked; }); }
+  $('#w-use').textContent = 'Film: ' + USE[pick.wifi][0]; $('#m-use').textContent = saver ? 'Low while data saver is on, about 0.3 GB an hour' : 'Film: ' + USE[pick.mobile][0]; $('#auto-s').textContent = saver ? 'Goes on with something similar, on Wi-Fi only' : 'Goes on with something similar'; $('#saver').checked = saver; };
+$$('[data-net]').forEach((s) => s.addEventListener('ui:change', (e) => { pick[s.dataset.net] = e.detail.value; mark(); })); $('#saver').addEventListener('change', (e) => { saver = e.target.checked; mark(); });
+/* 400 wide = 40 s. The two shapes cross for as long as the crossfade lasts. */
+const fade = () => { const s = +$('#cross').value, w = s * 10, m = 200; $('#cross-t').textContent = s ? `${s} s` : 'off'; $('#cross').setAttribute('aria-valuetext', s ? `${s} seconds` : 'off'); $('#pic').setAttribute('aria-label', s ? `The end of one song and the start of the next overlap for ${s} seconds` : 'One song ends, then the next begins'); $('#pic').innerHTML = `<path class="a" d="M0 72V8H${m - w / 2}L${m + w / 2} 72z"/><path class="b" d="M400 72V8H${m + w / 2}L${m - w / 2} 72z"/><line id="head" x1="0" x2="0" y1="0" y2="72" visibility="hidden"/>`; };
+const label = () => { $('#hear').innerHTML = on ? `${STOP}Stop` : `${icon('play')}Hear it`; };
+const stop = () => { on = false; cancelAnimationFrame(timer); hush(); label(); $('#head')?.setAttribute('visibility', 'hidden'); };
+$('#cross').addEventListener('input', () => { if (on) stop(); fade(); });
+$('#hear').addEventListener('click', () => { if (on) return stop(); start(.7); on = true; label();
+  const s = +$('#cross').value, lead = 2, all = lead * 2 + s, t0 = ctx.currentTime, A = ctx.createGain(), B = ctx.createGain(); A.connect(bus); B.connect(bus); A.gain.setValueAtTime(1, t0); A.gain.setValueAtTime(1, t0 + lead); A.gain.linearRampToValueAtTime(0, t0 + lead + Math.max(s, .02)); B.gain.setValueAtTime(0, t0); B.gain.setValueAtTime(0, t0 + lead); B.gain.linearRampToValueAtTime(1, t0 + lead + Math.max(s, .02));
+  for (let t = 0; t < lead + s; t += .5) note([262, 330, 392, 330][(t * 2) % 4], t, .7, { to: A, type: 'triangle' }); for (let t = 0; t < lead + s; t += .25) note([587, 740, 880, 1175][(t * 4) % 4], lead + t, .3, { to: B, vol: .18 });
+  const go = () => { if (!on) return; const p = ctx.currentTime - t0; if (p > all) return stop(); const x = 200 - s * 5 - 20 * lead + p * 10 + (p < lead ? p * 10 : p > lead + s ? (p - lead - s) * 10 + lead * 10 : lead * 10); const h = $('#head'); h.setAttribute('visibility', 'visible'); h.setAttribute('x1', x); h.setAttribute('x2', x); timer = requestAnimationFrame(go); }; go(); });
+onState((st) => { saver = st === 'data-saver'; $('#cross').value = st === 'crossfade-off' ? 0 : 4; label(); fade(); mark(); });
+</script>
+</body>
+</html>

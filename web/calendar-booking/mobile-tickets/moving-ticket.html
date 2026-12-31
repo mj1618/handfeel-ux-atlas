@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving ticket to show the driver</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 960px; margin-inline: auto; padding: 40px 32px; } .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; align-items: start; } .side { display: grid; gap: 16px; min-width: 0; } .side h2, .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.tk { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; min-width: 0; }
+.tk__top { display: grid; gap: 2px; padding: 16px 20px; background: var(--tone); color: oklch(1 0 0); } .tk__top b { font-size: 18px; line-height: 26px; } .tk__top span { font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 20px 18px; text-align: center; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 20px; border: 0; background: oklch(1 0 0); color: oklch(.2 0 0); font: inherit; min-width: 0; } .code svg.qr { width: min(100%, 216px); display: block; } .code .n { font-variant-numeric: tabular-nums; }
+.demo { justify-self: center; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .row > :nth-child(1):not(input):not(.ui-avatar):not(svg) { flex: 1; min-width: 0; } .grow { flex: 1; min-width: 0; } .row small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row > .ui-btn, .row > .ui-num { flex: none; }
+.tick { width: 56px; height: 56px; color: var(--good); }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 28px; } }
+/* this option */
+.live { position: relative; display: grid; grid-template-rows: auto auto auto auto auto 1fr; width: 100%; min-height: 470px; padding: 0; border: 0; border-radius: 20px; background: var(--tone); color: oklch(1 0 0); font: inherit; text-align: center; cursor: pointer; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background var(--dur-1); } .live:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.live.is-held { background: oklch(.97 .01 90); color: oklch(.2 0 0); }
+.live__who { padding: 20px 20px 0; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); } .live__clock { padding: 4px 12px 0; font-size: clamp(44px, 14vw, 60px); line-height: 1.2; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.track { position: relative; height: 150px; margin: 16px 0; background: color-mix(in oklab, currentColor 12%, transparent); overflow: hidden; } .track::after { content: ''; position: absolute; inset: auto 0 34px; height: 3px; background: currentColor; } .tram { position: absolute; bottom: 37px; left: 0; width: 132px; animation: go 5s linear -1.8s infinite; } @keyframes go { from { transform: translateX(-140px); } to { transform: translateX(440px); } }
+.live__till { padding: 0 20px; font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); } .live__sub { padding: 4px 20px 16px; } .live__tip { align-self: end; padding: 14px 20px; border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent); font-size: var(--fs-13); }
+.flat { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 470px; padding: 24px; border: 1px solid var(--line-press); border-radius: 20px; text-align: center; } .flat .ui-btn { margin-top: 10px; } .flat .ui-icon.lead { width: 40px; height: 40px; color: var(--text-muted); }
+.side .ui-num { white-space: normal; }
+@media (max-width: 860px) { .live, .flat { min-height: 430px; } .track { height: 120px; margin: 12px 0; } }
+@media (prefers-reduced-motion: reduce) { .tram { animation-duration: 5s !important; animation-iteration-count: infinite !important; animation-timing-function: steps(5) !important; } }
+</style>
+</head>
+<body>
+<main class="two">
+  <h1 class="ui-sr">Tram tickets</h1>
+  <div id="one" tabindex="-1"></div>
+  <section class="side" aria-labelledby="h2"><h2 id="h2">Your tickets</h2><ul id="list"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="go"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Start this ticket now?</h2></div><div class="ui-dialog__body"><p>It runs for 2 hours from now, until <b id="until"></b>. You cannot stop it. Start it when you see the tram.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Start ticket</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const clock = (m, s) => { m = (Math.floor(m) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${s === undefined ? '' : ':' + String(s).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const SHOW = { name: 'New Year Concert', place: 'Harbour Hall', when: 'Thursday 31 December, 7:30 pm', gate: 'C', row: '14' };
+/* ---- this option ---- */
+document.querySelector('h1').style.position = 'absolute';
+const TRAM = '<svg class="tram" viewBox="0 0 132 60" aria-hidden="true"><path d="M8 6h104c10 0 18 14 18 28v12a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V12a6 6 0 0 1 6-6z" fill="currentColor"/><g style="fill:var(--hole)"><rect x="12" y="14" width="20" height="16" rx="2"/><rect x="38" y="14" width="20" height="16" rx="2"/><rect x="64" y="14" width="20" height="16" rx="2"/><path d="M92 14h18c5 2 8 9 9 16H92z"/></g><g fill="currentColor"><circle cx="26" cy="52" r="7"/><circle cx="100" cy="52" r="7"/></g></svg>';
+let now = 14 * 60 + 41, sec = 8, shown = 0, asked = 0, tickets;
+const status = (t) => t.from === null ? 'new' : now < t.from + 120 ? 'live' : 'over';
+const label = (t) => ({ new: 'Not started', live: `Until ${clock(t.from + 120)}`, over: `Ended ${clock(t.from + 120)}` })[status(t)];
+const draw = () => {
+  const t = tickets[shown], s = status(t);
+  $('#one').innerHTML = s === 'live'
+    ? `<button class="live tk" type="button" aria-label="Ticket in use, ${t.who}, until ${clock(t.from + 120)}. Touch it to change its colour"><span class="live__who">${t.who}, 2 hours</span><span class="live__clock" id="clock"></span><span class="track" style="--hole:var(--tone)">${TRAM}</span><span class="live__till">Valid until ${clock(t.from + 120)}</span><span class="live__sub">All zones. Started ${clock(t.from)}</span><span class="live__tip">Show this to the driver. Touch it and the colour changes.</span></button>`
+    : s === 'new' ? `<div class="flat">${icon('mobile').replace('ui-icon', 'ui-icon lead')}<b class="ui-title">${t.who}, 2 hours</b><p class="ui-muted">All zones. Good until 28 March 2027.</p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-start="${shown}">Start ticket</button></div>`
+    : `<div class="flat">${icon('clock').replace('ui-icon', 'ui-icon lead')}<b class="ui-title">This ticket ended at ${clock(t.from + 120)}</b><p class="ui-muted">Still on the tram you boarded before that? You may finish the ride.</p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-pick="${tickets.findIndex((x) => status(x) === 'new')}">Use another ticket</button></div>`;
+  tick(0);
+  $('#list').innerHTML = tickets.map((x, i) => `<li class="row"><span class="ui-two ui-two--wrap"><span>${x.who}, 2 hours</span><small>${label(x)}</small></span>${i === shown ? '<span class="ui-badge">Showing</span>' : `<button class="ui-btn" type="button" ${status(x) === 'new' ? 'data-start' : 'data-pick'}="${i}" aria-label="${status(x) === 'new' ? 'Start' : 'Show'} ticket ${i + 1}">${status(x) === 'new' ? 'Start' : 'Show'}</button>`}</li>`).join('');
+};
+const tick = (n) => { sec += n; if (sec > 59) { sec = 0; now++; if (tickets.some((t) => t.from !== null && now === t.from + 120)) draw(); } const c = $('#clock'); if (c) c.textContent = clock(now, sec); };
+setInterval(() => { if (!hf.paused) tick(1); }, 1000);
+document.addEventListener('click', (e) => { const s = e.target.closest('[data-start]'), p = e.target.closest('[data-pick]'); if (s) { asked = +s.dataset.start; $('#until').textContent = clock(now + 120); ui.open('go', s); } else if (p) { shown = +p.dataset.pick; draw(); $('#one').focus(); } });
+$('#go').addEventListener('close', () => { if ($('#go').returnValue !== 'go') return; tickets[asked].from = now; shown = asked; draw(); ui.settle($('#one')); $('.live').focus(); scrollTo({ top: 0 }); $('#go').returnValue = ''; });
+/* The colour answers for as long as it is touched, and at least 0.6 s. */
+let off; const hold = (on) => { const l = $('.live'); if (!l) return; clearTimeout(off); if (on) { l.classList.add('is-held'); $('.track', l).style.setProperty('--hole', 'oklch(.97 .01 90)'); } else off = setTimeout(() => { l.classList.remove('is-held'); $('.track', l).style.setProperty('--hole', 'var(--tone)'); }, 600); };
+$('#one').addEventListener('pointerdown', () => hold(true)); addEventListener('pointerup', () => hold(false)); addEventListener('pointercancel', () => hold(false));
+$('#one').addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') hold(true); }); $('#one').addEventListener('keyup', () => hold(false)); $('#one').addEventListener('contextmenu', (e) => e.preventDefault());
+onState((st) => { now = 14 * 60 + 41; tickets = [{ who: '1 adult', from: 14 * 60 + 38 }, { who: '1 adult', from: null }, { who: '1 child', from: null }]; shown = 0; if (st === 'not-started') tickets[0].from = null; if (st === 'ended') tickets[0].from = 12 * 60 + 35; draw(); });
+</script>
+</body>
+</html>

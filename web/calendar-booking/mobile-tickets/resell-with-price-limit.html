@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resell a ticket with a price limit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 960px; margin-inline: auto; padding: 40px 32px; } .two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; align-items: start; } .side { display: grid; gap: 16px; min-width: 0; } .side h2, .part h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.tk { --tone: color-mix(in oklab, var(--c1) 34%, oklch(.22 .03 240)); border: 1px solid var(--line-press); border-radius: 20px; background: var(--surface); overflow: hidden; min-width: 0; }
+.tk__top { display: grid; gap: 2px; padding: 16px 20px; background: var(--tone); color: oklch(1 0 0); } .tk__top b { font-size: 18px; line-height: 26px; } .tk__top span { font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 20px 18px; text-align: center; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.code { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 20px; border: 0; background: oklch(1 0 0); color: oklch(.2 0 0); font: inherit; min-width: 0; } .code svg.qr { width: min(100%, 216px); display: block; } .code .n { font-variant-numeric: tabular-nums; }
+.demo { justify-self: center; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .row > :nth-child(1):not(input):not(.ui-avatar):not(svg) { flex: 1; min-width: 0; } .grow { flex: 1; min-width: 0; } .row small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row > .ui-btn, .row > .ui-num { flex: none; }
+.tick { width: 56px; height: 56px; color: var(--good); }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 28px; } }
+/* this option */
+main { max-width: 880px; } .ev { display: grid; gap: 4px; margin-bottom: 28px; } .ev h1 { font-size: 24px; line-height: 32px; } .part { display: grid; gap: 12px; min-width: 0; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; } .pair { display: flex; flex-wrap: wrap; gap: 8px; } .pick { display: flex; align-items: center; gap: 10px; flex: 1 1 150px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: 12px; cursor: pointer; } .pick:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.price { margin-top: 28px; } .amt { width: 176px; } .amt .ui-input { font-size: 24px; font-weight: var(--fw-strong); } .scale { position: relative; } .ends { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-13); color: var(--text-muted); } .get { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .get .big { margin-bottom: 4px; }
+.done { max-width: 520px; display: grid; gap: 12px; justify-items: start; } .done .big { display: flex; align-items: center; gap: 10px; } .done .ui-dl { width: 100%; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .ev { margin-bottom: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="ev"><h1 class="ui-title">Sell your tickets</h1><p class="ui-muted">New Year Concert, Harbour Hall. Thursday 31 December, 7:30 pm</p></header>
+  <form class="cols" id="sell" novalidate>
+    <div>
+      <fieldset class="part"><legend class="ui-label" style="margin-bottom:8px">Which seats?</legend><div class="pair"><label class="pick"><input class="ui-check" type="checkbox" value="22" checked><b>Row 14, seat 22</b></label><label class="pick"><input class="ui-check" type="checkbox" value="23" checked><b>Row 14, seat 23</b></label></div></fieldset>
+      <div class="part price"><div class="ui-field"><label class="ui-label" for="p">Price for each ticket</label><div class="ui-control ui-control--xl amt"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p" inputmode="decimal" value="85.00" aria-describedby="p-e p-h"></div><p class="ui-error" id="p-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="scale"><input class="ui-range" type="range" id="r" min="30" max="89" step="1" value="85" aria-label="Price for each ticket"></div><div class="ends"><span>$30</span><span>$89, what you paid</span></div>
+        <p id="p-h"></p></div>
+    </div>
+    <aside class="get" aria-live="polite"><div><p class="ui-muted">You get</p><p class="big" id="get"></p></div><dl class="ui-dl" id="sum"></dl><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Put up for sale</button><p class="sub">Until somebody buys them you can still use the tickets, change the price or stop.</p></aside>
+  </form>
+  <section class="done" id="done" hidden tabindex="-1"></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+const clock = (m, s) => { m = (Math.floor(m) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}${s === undefined ? '' : ':' + String(s).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const SHOW = { name: 'New Year Concert', place: 'Harbour Hall', when: 'Thursday 31 December, 7:30 pm', gate: 'C', row: '14' };
+/* ---- this option ---- */
+const PAID = 89, LOW = 30, KEEP = .9; let price = 85, n = 2, listed = false;
+const read = () => { const v = $('#p').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(v) ? +v : NaN; };
+const problem = (v) => Number.isNaN(v) ? 'Write a price such as 85.00' : v > PAID ? `The most is ${money(PAID)}, what you paid. That is the rule for this concert.` : v < LOW ? `The least is ${money(LOW)}` : '';
+const draw = () => { const bad = problem(price); n = $$('.pick input:checked').length; $('#p-e').hidden = !bad; $('#p-e span').textContent = bad; bad ? $('#p').setAttribute('aria-invalid', 'true') : $('#p').removeAttribute('aria-invalid');
+  $('#p-h').hidden = !!bad; $('#p-h').innerHTML = price <= 75 ? '<b>Cheapest near you.</b> Others in this block ask $79 to $89.' : price < 79 ? '<b>Below the others.</b> In this block they ask $79 to $89.' : '<b>Like the others.</b> In this block they ask $79 to $89.';
+  const ok = !bad && n; $('#get').textContent = ok ? money(price * n * KEEP) : '–'; $('#sum').innerHTML = `<dt>${n} ${n === 1 ? 'ticket' : 'tickets'}</dt><dd class="ui-num">${ok ? money(price * n) : '–'}</dd><dt>Fee, 10%</dt><dd class="ui-num">${ok ? money(-price * n * (1 - KEEP)) : '–'}</dd>`; $('#go').disabled = !n; $('#go').textContent = n ? (listed ? 'Save the new price' : 'Put up for sale') : 'Choose a seat first'; };
+$('#r').addEventListener('input', () => { price = +$('#r').value; ui.write($('#p'), price.toFixed(2)); draw(); });
+$('#p').addEventListener('input', () => { const v = read(); if (!problem(v)) { price = v; $('#r').value = v; draw(); } });
+$('#p').addEventListener('change', () => { price = read(); if (!problem(price)) { ui.write($('#p'), price.toFixed(2)); $('#r').value = price; } draw(); });
+$$('.pick input').forEach((c) => c.addEventListener('change', draw));
+const show = (sold) => { const t = n === 1 ? 'ticket' : 'tickets'; $('#sell').hidden = true; $('#done').hidden = false; $('h1').textContent = sold ? 'Your tickets are sold' : 'Your tickets are for sale'; if (n === 1) $('h1').textContent = $('h1').textContent.replace('tickets are', 'ticket is');
+  $('#done').innerHTML = sold ? `<p class="big">${icon('check-circle')}${money(price * n * KEEP)}</p><p>Goes to your account ending 4471 by Tuesday 5 January. Your old codes no longer work.</p>`
+    : `<p class="big">${money(price)} each</p><p>${n} ${t}. You get ${money(price * n * KEEP)} when sold. Until then you can still use ${n === 1 ? 'it' : 'them'}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" type="button" data-change>Change the price</button><button class="ui-btn ui-btn--lg" type="button" data-stop>Stop selling</button></div><button class="ui-btn ui-btn--link" type="button" data-sold>Demo: somebody buys</button>`; $('#done').focus(); };
+const back = () => { $('#done').hidden = true; $('#sell').hidden = false; $('h1').textContent = listed ? 'Change the price' : 'Sell your tickets'; draw(); $('#p').focus(); };
+$('#sell').addEventListener('submit', (e) => { e.preventDefault(); price = read(); draw(); if (problem(price)) return $('#p').focus(); listed = true; show(false); });
+$('#done').addEventListener('click', (e) => { if (e.target.closest('[data-change]')) back(); if (e.target.closest('[data-stop]')) { listed = false; back(); ui.toast('No longer for sale. The tickets are yours.'); } if (e.target.closest('[data-sold]')) { listed = false; show(true); } });
+onState((st) => { listed = st === 'for-sale'; price = st === 'too-high' ? 120 : 85; $$('.pick input').forEach((c) => { c.checked = true; }); $('#p').value = price.toFixed(2); $('#r').value = Math.min(price, PAID); $('#done').hidden = true; $('#sell').hidden = false; $('h1').textContent = 'Sell your tickets'; draw(); if (st === 'for-sale') show(false); if (st === 'sold') show(true); });
+</script>
+</body>
+</html>

@@ -71,7 +71,7 @@ Remarks fill the width under the line. Lines of code wrap. The bar takes two lin
 ## The same job elsewhere
 
 - phone: One remark at a time, with the two answers at the bottom.
-- desktop: The same remarks in the code editor, before the change is sent.
+- desktop: The same remarks in the code editor, before the change is sent. See [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md): See what is wrong in your code, and what could come next, while you type.
 
 ## Also consider
 

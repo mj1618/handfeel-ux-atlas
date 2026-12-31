@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence from both sides, question by question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p, blockquote { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .end { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+  /* this option */
+  body { background: var(--surface); } .ev { max-width: 1120px; margin: 0 auto; padding: 28px 32px 110px; } .hd h1 { font-size: var(--fs-24); line-height: 32px; } .hd p { margin-top: 2px; color: var(--text-muted); }
+  .who { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; padding: 10px 0; background: var(--surface); border-bottom: 1px solid var(--line-press); } .who small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .q { padding: 28px 0; border-bottom: 1px solid var(--line); } .q h2 { font-size: var(--fs-20); line-height: 28px; margin-bottom: 14px; } .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .pf { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: start; min-width: 0; } .pf.is-text { grid-template-columns: minmax(0, 1fr); }
+  .pic { display: block; width: 100%; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); cursor: zoom-in; overflow: hidden; } .pic svg { display: block; width: 100%; height: auto; } .pic:hover { border-color: var(--accent); } .pf b { display: block; font-weight: var(--fw-medium); } .pf small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .none { padding: 14px 16px; border: 1px dashed var(--line-field); border-radius: var(--r-md); } .none p { color: var(--text-muted); } .none .ui-btn { margin-top: 10px; } .pf blockquote { line-height: 22px; }
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; } .say span:first-child { color: var(--text-muted); } .q.is-miss .say span:first-child { color: var(--bad); font-weight: var(--fw-medium); }
+  .foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; border-top: 1px solid var(--line); background: var(--surface); } .foot > div { max-width: 1120px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; } .foot b { font-variant-numeric: tabular-nums; }
+  .big { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .big .pic { cursor: default; } .big p { margin-top: 8px; } .out { max-width: 640px; } .out dl { margin: 20px 0; } .out dd { text-align: left; } html { --bar-bottom: 72px; }
+  @media (max-width: 760px) { .ev { padding: 16px 16px 110px; } .who, .sides { gap: 12px; } .pf { grid-template-columns: minmax(0, 1fr); } .none { padding: 10px; } .none .ui-btn { white-space: normal; height: auto; min-height: 44px; } .foot > div { padding: 10px 16px; } .say .ui-segment { width: 100%; } .say .ui-segment button { flex: 1; padding-left: 4px; padding-right: 4px; white-space: normal; } .big { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ev"><div id="work"><header class="hd"><h1>Who shows what?</h1><p>Espresso machine, order #4182, $640.00. Both sides can add proof until 30 December</p></header>
+  <div class="who"><div><b>Hanna Lindqvist</b><small>Buyer, wants $640.00 back</small></div><div><b>Alder Kitchen Supply</b><small>Seller, offers a repair and $50.00</small></div></div><div id="qs"></div></div>
+  <div class="out" id="out" hidden></div></main>
+<div class="foot" id="foot"><div><span id="n" role="status"></span><button class="ui-btn ui-btn--primary" id="go">Go to the decision</button></div></div>
+<dialog class="ui-dialog ui-dialog--lg" id="zoom"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="zt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="big" id="zb"></div></div></dialog>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+/* drawn pictures of the machine: wet or dry, on a kitchen bench or in its box */
+const machine = '<rect x="52" y="24" width="56" height="16" rx="3" fill="var(--text)"/><rect x="58" y="40" width="44" height="42" fill="var(--text-muted)"/><rect x="72" y="40" width="16" height="10" fill="var(--text)"/><rect x="71" y="62" width="18" height="14" rx="2" fill="var(--surface)"/><rect x="50" y="80" width="60" height="10" rx="2" fill="var(--text)"/>';
+const PIC = { wet: `<svg viewBox="0 0 160 110" aria-hidden="true"><rect y="90" width="160" height="20" fill="var(--line-press)"/>${machine}<ellipse cx="84" cy="98" rx="58" ry="7" fill="color-mix(in oklab, var(--info) 55%, var(--surface))"/><circle cx="26" cy="96" r="4" fill="color-mix(in oklab, var(--info) 55%, var(--surface))"/><path d="M106 74v12" stroke="var(--info)" stroke-width="3" stroke-linecap="round"/></svg>`,
+  dry: `<svg viewBox="0 0 160 110" aria-hidden="true"><rect y="90" width="160" height="20" fill="var(--line)"/>${machine}<path d="M18 90V52h22v38M120 90V52h22v38" fill="none" stroke="var(--line-field)" stroke-width="3"/></svg>`,
+  soft: `<svg viewBox="0 0 160 110" aria-hidden="true"><rect y="90" width="160" height="20" fill="var(--line-press)"/><path d="M58 26h44l-6 64H64Z" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/><path d="M61 50h38l-4 38H65Z" fill="color-mix(in oklab, var(--info) 35%, var(--surface))"/><path d="M102 38c18 0 18 30-4 30" fill="none" stroke="var(--text)" stroke-width="3"/></svg>` };
+const Q = [
+  { q: 'Did the machine leak from the start?', a: { p: 'wet', b: 'Water under the tank', s: 'Video, 18 December, 4 days after delivery' }, b: { p: 'dry', b: 'Dry after the test', s: 'Photo, 10 December, before packing' } },
+  { q: 'Did she use it as the manual says?', a: null, b: { t: '“Leaks like this come from limescale.”', s: 'Message, 26 December. No proof added' } },
+  { q: 'Did she tell the seller in time?', a: { t: '“The machine leaks. What can we do?”', s: 'Message, 21 December, 7 days after delivery' }, b: { t: '“We have your message of 21 December.”', s: 'Message, 26 December' }, agree: 1 }];
+let pick = ['', '', 'a'], asked = false, done = false;
+const side = (x, i, s) => !x ? `<div class="none"><p id="no${i}">${asked ? 'Hanna is asked. Answer by 30 December' : 'Nothing from Hanna yet'}</p>${asked ? '' : `<button class="ui-btn ui-btn--sm" data-ask="${i}">Ask her for proof</button>`}</div>` : x.t ? `<div class="pf is-text"><div><blockquote>${E(x.t)}</blockquote><small>${E(x.s)}</small></div></div>` : `<div class="pf"><button class="pic" data-zoom="${i}" aria-label="Compare: ${E(x.b)}">${PIC[x.p]}</button><div><b>${E(x.b)}</b><small>${E(x.s)}</small></div></div>`;
+function draw() { $('qs').innerHTML = Q.map((x, i) => `<section class="q" id="q${i}"><h2>${x.q}</h2><div class="sides"><div id="a${i}">${side(x.a, i)}</div><div>${side(x.b, i)}</div></div><div class="say"><span>${x.agree ? 'Both agree' : 'Your view'}</span><span class="ui-segment" role="group" aria-label="${x.q}">${[['a', 'Buyer shows it'], ['b', 'Seller shows it'], ['x', 'Not clear']].map(([v, t]) => `<button aria-pressed="${pick[i] === v}" data-value="${v}" data-i="${i}">${t}</button>`).join('')}</span></div></section>`).join(''); count(); }
+const left = () => pick.filter(p => !p).length;
+function count() { $('n').innerHTML = `<b>${3 - left()} of 3</b> judged`; }
+$('qs').addEventListener('ui:change', e => { const b = e.target.closest('[data-i]'); if (b) { pick[b.dataset.i] = b.dataset.value; $('q' + b.dataset.i).classList.remove('is-miss'); count(); } });
+$('qs').onclick = e => { const z = e.target.closest('[data-zoom]'), a = e.target.closest('[data-ask]');
+  if (z) { const x = Q[z.dataset.zoom]; $('zt').textContent = x.q; $('zb').innerHTML = [x.a, x.b].map((y, k) => `<div>${y?.p ? `<div class="pic">${PIC[y.p]}</div>` : ''}<p><b>${k ? 'Alder Kitchen Supply' : 'Hanna Lindqvist'}</b></p><p>${E(y?.b || y?.t || 'Nothing yet')}</p><p class="ui-small ui-muted">${E(y?.s || '')}</p></div>`).join(''); ui.open('zoom', z); }
+  if (a) { asked = true; $('a1').innerHTML = side(null, 1); $('q1').querySelector('.ui-segment button').focus(); ui.toast('Hanna is asked for proof', { action: 'Undo', onAction() { asked = false; clearTimeout(t); $('a1').innerHTML = side(Q[1].a, 1); } }); const t = setTimeout(reply, 5000); } };
+function reply() { Q[1].a = { p: 'soft', b: 'Filtered water, as the manual says', s: 'Photo of her jug, today' }; $('a1').innerHTML = side(Q[1].a, 1); ui.toast('Hanna added a photo'); }
+$('go').onclick = () => { const i = pick.indexOf(''); if (i >= 0) { const q = $('q' + i); q.classList.add('is-miss'); q.querySelector('.say span').textContent = 'Judge this one first'; q.scrollIntoView({ block: 'center' }); q.querySelector('.ui-segment button').focus({ preventScroll: true }); return; } end(); };
+function end() { const buyer = pick.filter(p => p === 'a').length, seller = pick.filter(p => p === 'b').length, win = buyer > seller ? 'Hanna gets $640.00 back' : seller > buyer ? 'The seller’s offer stands: repair and $50.00' : 'Neither side shows enough: half each, $320.00'; const name = { a: 'Buyer shows it', b: 'Seller shows it', x: 'Not clear' };
+  $('work').hidden = true; $('foot').hidden = true; $('out').hidden = false; $('out').innerHTML = `<p class="ui-muted">Follows from your answers</p><h1 class="ui-title" id="oh" tabindex="-1" style="font-size:var(--fs-24);line-height:32px">${win}</h1><dl class="ui-dl ui-dl--rows">${Q.map((x, i) => `<div><dt>${x.q}</dt><dd>${name[pick[i]]}</dd></div>`).join('')}</dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="save">Send to both</button><button class="ui-btn" id="edit">Back to the evidence</button></div>`; $('oh').focus(); scrollTo(0, 0); ui.settle($('out')); }
+$('out').onclick = e => { if (e.target.id === 'edit') { $('work').hidden = $('foot').hidden = false; $('out').hidden = true; scrollTo(0, 0); $('qs').querySelector('[data-i]').focus({ preventScroll: true }); } if (e.target.id === 'save') { e.target.className = 'ui-btn ui-btn--done'; e.target.textContent = 'Sent to both'; e.target.setAttribute('aria-disabled', 'true'); e.target.id = 'was'; $('edit').hidden = true; ui.say('Decision sent to both sides'); } };
+const S = ui.state; if (S === 'proof-added') Q[1].a = { p: 'soft', b: 'Filtered water, as the manual says', s: 'Photo of her jug, today' }; if (S === 'asked') asked = true; if (S === 'all-judged' || S === 'decision') { Q[1].a = { p: 'soft', b: 'Filtered water, as the manual says', s: 'Photo of her jug, today' }; pick = ['a', 'a', 'a']; }
+draw(); if (S === 'decision') end();
+</script>
+</body>
+</html>

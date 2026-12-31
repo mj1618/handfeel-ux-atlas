@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show your own code to pay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, p { margin: 0; } h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.stage { box-sizing: border-box; max-width: 1080px; min-height: 100vh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6) 72px; align-items: center; }
+.stage > * { min-width: 0; }
+.who { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; }
+.phone { box-sizing: border-box; position: relative; width: 352px; height: 664px; margin: 0 auto; padding: 28px 24px 24px; border-radius: 40px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press), 0 0 0 9px var(--surface-2), 0 0 0 10px var(--line-press); overflow: hidden; display: flex; flex-direction: column; }
+.view { flex: 1; display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; } .view[hidden] { display: none; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); text-align: center; } .mid > * { max-width: 100%; }
+.amount { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { display: grid; gap: var(--sp-2); }
+.ok, .no { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .no { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .ok .ui-icon, .no .ui-icon { width: 36px; height: 36px; }
+.qr { box-sizing: border-box; max-width: 100%; margin: 0; padding: 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); line-height: 0; } .qr svg { display: block; width: 100%; height: auto; }
+.pin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .pin button { height: 52px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-20); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; } .pin button:hover { background: var(--wash-3); } .pin button.bare { background: none; }
+.dots { display: flex; gap: 14px; justify-content: center; } .dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-field); } .dots i.on { background: var(--text); box-shadow: none; }
+.bank { box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 16px 18px; border: 0; border-radius: 14px; background: var(--strong); color: var(--on-strong); font: inherit; text-align: left; display: flex; flex-direction: column; justify-content: space-between; } .bank b { font-weight: var(--fw-strong); } .bank span { display: flex; justify-content: space-between; gap: 8px; }
+.bank.is-2 { background: var(--primary); color: var(--on-primary); } .bank.is-3 { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.waves { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.held { touch-action: none; cursor: grab; transition: translate .32s var(--ease-out); } .held.is-moving { cursor: grabbing; transition: none; z-index: 5; }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 0 0 var(--sp-6); gap: var(--sp-5); align-content: start; }
+  .main .phone, .phone.main { width: auto; height: auto; min-height: 560px; margin: 0; padding: var(--sp-6) var(--sp-4); border-radius: 0; box-shadow: 0 1px 0 var(--line-press); }
+  .main > .who { display: none; } .other { padding: 0 var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) { .held { transition: none; } }
+/* ---- this option ---- */
+.code { width: 248px; } .digits { font-size: var(--fs-16); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.ring { width: 20px; height: 20px; border-radius: 50%; background: conic-gradient(var(--text) calc(var(--p) * 1%), var(--line-press) 0); -webkit-mask: radial-gradient(closest-side, transparent 68%, currentColor 70%); mask: radial-gradient(closest-side, transparent 68%, currentColor 70%); }
+.life { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.till { box-sizing: border-box; max-width: 440px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); display: grid; gap: var(--sp-5); justify-items: center; text-align: center; min-height: 300px; align-content: center; }
+#ask .mid { gap: var(--sp-5); }
+@media (max-width: 860px) { .till { max-width: none; min-height: 0; padding: var(--sp-5) var(--sp-4); gap: var(--sp-3); border-radius: 14px; } .till .amount { font-size: 32px; line-height: 38px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="main" aria-label="Your phone"><p class="who">Your phone</p>
+    <div class="phone">
+      <div class="view" data-s="code"><div class="mid"><h1 class="lead" id="ch" tabindex="-1">Show this to the cashier</h1><div class="qr code ui-paper" id="qr" role="img" aria-label="Your payment code"></div><p class="digits" id="digits"></p><p class="quiet life"><span class="ring" id="ring"></span><span id="life"></span></p><p class="quiet" id="offline" hidden>No connection. The code still works.</p></div>
+        <div class="foot"><div class="ui-field"><label class="ui-label" for="from">Pay from</label><span class="ui-select"><select id="from"><option value="e">Everyday ••4821, $1,204.10</option><option value="t">Travel ••5518, $12.00</option></select></span></div></div></div>
+      <div class="view" id="ask" data-s="ask" hidden><div class="mid"><div><p class="quiet">Harrow Street Coffee wants</p><h2 class="amount" id="big" tabindex="-1">$148.00</h2></div><p>Type your PIN to pay</p><div id="pin" style="width:100%;display:grid;gap:20px"></div></div><div class="foot"><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" id="no">Do not pay</button></div></div>
+      <div class="view" data-s="paid" hidden><div class="mid"><span class="ok"><i data-ui-icon="check"></i></span><h2 class="amount" id="ph" tabindex="-1"></h2><p class="lead">Paid to Harrow Street Coffee</p><p class="quiet" id="pf"></p></div><div class="foot"><button class="ui-btn ui-btn--xl ui-btn--block" data-code>Done</button></div></div>
+      <div class="view" data-s="declined" hidden><div class="mid"><span class="no"><i data-ui-icon="x"></i></span><h2 class="lead" id="dh" tabindex="-1">Not paid</h2><p class="quiet" id="dq"></p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="other">Pay from Everyday ••4821</button></div></div>
+    </div></section>
+  <section class="other" aria-label="The till"><p class="who">The till</p>
+    <div class="till"><p class="amount" id="due">$24.50</p><p class="lead" id="ts" role="status"></p>
+      <button class="ui-btn ui-btn--lg" id="scan"><i data-ui-icon="barcode"></i>Scan the customer's code</button><span class="ui-segment" role="group" aria-label="Amount"><button aria-pressed="true" data-value="24.5">$24.50</button><button aria-pressed="false" data-value="148">$148.00</button></span></div></section>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let step = '';
+/* every part with data-s="a b" is shown in the steps it names */
+function show(name) { step = name; document.body.dataset.step = name; for (const el of document.querySelectorAll('[data-s]')) el.hidden = !el.dataset.s.split(' ').includes(name); }
+/* after a press took its own button away, the focus goes to what came instead */
+function land(id) { const el = $(id); if (el) { el.focus({ preventScroll: true }); if (el.closest('button')) ui.settle(el); } }
+const WAVES = '<svg class="waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a7 7 0 0 1 0 6M10 6.500a12 12 0 0 1 0 11M14 4a17 17 0 0 1 0 16"/></svg>';
+for (const el of document.querySelectorAll('[data-waves]')) el.innerHTML = WAVES;
+/* a real QR code: version 3, level M, up to 42 letters */
+function qr(text) {
+  const N = 29, bits = [], put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push(v >> i & 1); }, bytes = [...new TextEncoder().encode(text)].slice(0, 42);
+  put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, 352 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; data.length < 44; p ^= 1) data.push(p ? 17 : 236);
+  const E = [], L = []; for (let i = 0, x = 1; i < 255; i++) { E[i] = x; L[x] = i; x <<= 1; if (x > 255) x ^= 285; } const mul = (a, b) => a && b ? E[(L[a] + L[b]) % 255] : 0;
+  let g = [1]; for (let i = 0; i < 26; i++) { const n = [...g, 0]; g.forEach((c, j) => { n[j + 1] ^= mul(c, E[i]); }); g = n; }
+  const rest = [...data, ...Array(26).fill(0)]; for (let i = 0; i < 44; i++) { const f = rest[i]; if (f) g.forEach((c, j) => { rest[i + j] ^= mul(c, f); }); }
+  const all = [...data, ...rest.slice(44)].flatMap((b) => [7, 6, 5, 4, 3, 2, 1, 0].map((i) => b >> i & 1)), m = Array.from({ length: N }, () => Array(N).fill(null));
+  const finder = (r, c) => { for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) if (m[r + y]?.[c + x] !== undefined) m[r + y][c + x] = +(y >= 0 && y < 7 && x >= 0 && x < 7 && (y % 6 === 0 || x % 6 === 0 || (y > 1 && y < 5 && x > 1 && x < 5))); };
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0); for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) m[22 + y][22 + x] = +(Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < N - 8; i++) m[6][i] = m[i][6] = +(i % 2 === 0); m[N - 8][8] = 1;
+  const f = [...'101010000010010'].map(Number); [0, 1, 2, 3, 4, 5, 7, 8].forEach((c, i) => { m[8][c] = f[i]; }); [7, 5, 4, 3, 2, 1, 0].forEach((r, i) => { m[r][8] = f[8 + i]; }); for (let i = 0; i < 7; i++) m[N - 1 - i][8] = f[i]; for (let i = 0; i < 8; i++) m[8][N - 8 + i] = f[7 + i];
+  let k = 0, up = true; for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let j = 0; j < N; j++) { const r = up ? N - 1 - j : j; for (const x of [c, c - 1]) if (m[r][x] === null) m[r][x] = (all[k++] || 0) ^ +((r + x) % 2 === 0); } up = !up; }
+  let d = ''; m.forEach((row, y) => row.forEach((v, x) => { if (v) d += `M${x} ${y}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+for (const el of document.querySelectorAll('[data-qr]')) el.innerHTML = qr(el.dataset.qr);
+/* four digits by finger, mouse or number keys; done(digits) after the fourth */
+function pinPad(box, done) {
+  let v = ''; const dots = document.createElement('div'), pad = document.createElement('div');
+  dots.className = 'dots'; dots.setAttribute('role', 'img'); pad.className = 'pin'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'PIN'); box.append(dots, pad);
+  const draw = () => { dots.innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < v.length ? 'on' : ''}"></i>`).join(''); dots.setAttribute('aria-label', `${v.length} of 4 digits`); };
+  const add = (k) => { if (k === 'x') v = v.slice(0, -1); else if (v.length < 4) { v += k; if (v.length === 4) { const full = v; setTimeout(() => { v = ''; draw(); done(full); }, 220); } } draw(); };
+  pad.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, 'x'].map((k) => k === '' ? '<span></span>' : k === 'x' ? `<button type="button" class="bare" data-k="x" aria-label="Delete last digit">${ui.icon('arrow-left')}</button>` : `<button type="button" data-k="${k}">${k}</button>`).join('');
+  pad.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) add(b.dataset.k); });
+  addEventListener('keydown', (e) => { if (box.closest('[hidden]') || e.metaKey || e.ctrlKey) return; if (/^\d$/.test(e.key)) { e.preventDefault(); add(e.key); } else if (e.key === 'Backspace') { e.preventDefault(); add('x'); } });
+  draw(); return { clear() { v = ''; draw(); } };
+}
+/* ---- this option ---- */
+const LIFE = 60; let left = LIFE, n = 0, due = 24.5; const pin = pinPad($('pin'), () => paid());
+function fresh() { n++; left = LIFE; const d = String(4821093755186200 + n * 7919773).slice(0, 16); $('digits').textContent = d.match(/.{4}/g).join(' '); $('qr').innerHTML = qr('harrowpay:' + d); tick(); }
+function tick() { $('ring').style.setProperty('--p', left / LIFE * 100); $('life').innerHTML = `New code in <span class="ui-num">${left}</span> s`; }
+setInterval(() => { if (step !== 'code' || hf.paused) return; if (--left <= 0) fresh(); else tick(); }, 1000);
+function till() { $('due').textContent = ui.money(due); $('ts').textContent = { code: 'Waiting for the code', ask: 'Waiting for the PIN', paid: 'Paid', declined: 'Not paid. Ask for another way.' }[step]; $('scan').hidden = step !== 'code'; document.querySelectorAll('.till .ui-segment button').forEach((b) => { b.disabled = step === 'ask'; b.setAttribute('aria-pressed', +b.dataset.value === due); }); }
+const go = (s, f) => { show(s); till(); if (f) land(f); };
+function paid(f = 'ph') { $('ph').textContent = ui.money(due); $('pf').textContent = `From ${$('from').selectedOptions[0].text.split(',')[0]}. Today, 9:41 am`; go('paid', f); ui.say(`Paid ${ui.money(due)}`); }
+function low(f = 'dh') { $('dq').textContent = `Travel ••5518 has $12.00. This costs ${ui.money(due)}.`; go('declined', f); }
+async function scan() { const b = $('scan'); b.setAttribute('aria-busy', 'true'); await wait(600); b.removeAttribute('aria-busy'); if ($('from').value === 't') low(); else if (due > 100) { $('big').textContent = ui.money(due); pin.clear(); go('ask', 'big'); } else paid(); }
+$('scan').onclick = scan; $('no').onclick = () => { fresh(); go('code', 'ch'); ui.toast('Not paid. This is a new code.', { at: 'top center' }); }; $('other').onclick = () => { $('from').value = 'e'; if (due > 100) { $('big').textContent = ui.money(due); go('ask', 'big'); } else paid(); };
+document.querySelector('[data-code]').onclick = () => { fresh(); go('code', 'ch'); }; document.querySelector('.till .ui-segment').addEventListener('ui:change', (e) => { due = +e.detail.value; if (step !== 'code') { fresh(); go('code'); } else till(); });
+function start() { const s = ui.state; due = s === 'over-the-limit' ? 148 : 24.5; $('from').value = s === 'too-little-money' ? 't' : 'e'; $('offline').hidden = s !== 'offline'; $('big').textContent = ui.money(due); fresh(); if (s === 'over-the-limit') go('ask'); else if (s === 'paid') paid(''); else if (s === 'too-little-money') low(''); else go('code'); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

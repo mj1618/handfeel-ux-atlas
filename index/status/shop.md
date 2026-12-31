@@ -296,34 +296,34 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | In-app purchase sheet `in-app-purchase` | component | 31 | mapped |  | 0 of 3 | The system sheet that confirms a purchase in an app |
 | Look inside preview `look-inside` | component | 31 | mapped |  | 0 of 3 | Read or hear a part before buying |
 | Loyalty programme setup `loyalty-setup` | screen | 31 | built | `rewards-referrals` | 1 of 2 | Rules for points and rewards, with what it costs |
-| Meal planner `meal-planner` | screen | 31 | mapped |  | 0 of 8 | Dishes on the days of a week, then one shopping list |
+| Meal planner `meal-planner` | screen | 31 | built | `meal-planners` | 4 of 8 | Dishes on the days of a week, then one shopping list |
 | Online orders on the till `online-orders-on-till` | screen | 31 | mapped |  | 0 of 3 | Accept orders from delivery apps and set the time |
-| All my parcels `parcel-tracker` | screen | 31 | mapped |  | 0 of 4 | Parcels from every carrier in one list |
-| Pay for parking `parking-session` | flow | 31 | mapped |  | 0 of 4 | Zone, plate, how long; more time from afar |
+| All my parcels `parcel-tracker` | screen | 31 | built | `parcel-tracking` | 3 of 4 | Parcels from every carrier in one list |
+| Pay for parking `parking-session` | flow | 31 | built | `parking-and-charging` | 4 of 5 | Zone, plate, how long; more time from afar |
 | Price tags and shelf labels `price-labels` | flow | 31 | reviewed | `printed-documents` | 1 of 3 | Print or push prices to shelves |
 | Pay to promote a listing `promote-listing` | flow | 31 | mapped |  | 0 of 5 | More people see it for money, with what to expect |
-| Pay by QR code `qr-payment` | flow | 31 | mapped |  | 0 of 5 | Scan a code and pay from a bank or wallet app |
+| Pay by QR code `qr-payment` | flow | 31 | built | `paying-in-person` | 4 of 5 | Scan a code and pay from a bank or wallet app |
 | Rate and tip after a ride or delivery `rate-driver` | flow | 31 | reviewed | `ratings` | 1 of 4 | Stars, what was good, and a tip |
 | Ride type picker `ride-options` | component | 31 | built | `ride-booking` | 1 of 4 | Compare kinds of car by price, seats and wait |
 | List of sellers `seller-directory` | page | 31 | reviewed | `directory-pages` | 2 of 2 | Find a shop or maker in a marketplace |
 | Shops and warehouses settings `stock-locations` | screen | 31 | mapped |  | 0 of 2 | Places that hold stock and what each may do |
 | Store credit and benefit balance `store-credit` | page | 31 | mapped |  | 0 of 3 | Money or credits held in a shop and what they can be used for |
-| Take card payments on a phone `tap-to-pay-phone` | flow | 31 | mapped |  | 0 of 2 | The buyer holds a card to the seller's phone |
-| Send or resell a ticket `ticket-transfer` | flow | 31 | mapped |  | 0 of 3 | Give a ticket to a friend or sell it fairly |
-| Transit ticket or pass `transit-ticket` | component | 31 | mapped |  | 0 of 4 | Shows a valid ticket on the move |
-| Charging station finder `charging-station` | screen | 30 | mapped |  | 0 of 6 | Free chargers near or on the way, with speed and price |
+| Take card payments on a phone `tap-to-pay-phone` | flow | 31 | built | `paying-in-person` | 1 of 2 | The buyer holds a card to the seller's phone |
+| Send or resell a ticket `ticket-transfer` | flow | 31 | built | `mobile-tickets` | 3 of 3 | Give a ticket to a friend or sell it fairly |
+| Transit ticket or pass `transit-ticket` | component | 31 | built | `mobile-tickets` | 3 of 4 | Shows a valid ticket on the move |
+| Charging station finder `charging-station` | screen | 30 | built | `parking-and-charging` | 3 of 6 | Free chargers near or on the way, with speed and price |
 | Departures board `departures-board` | component | 30 | reviewed | `availability-results-pages` | 1 of 9 | Next trains, buses or flights from here with live times |
 | Gift guide `gift-guide` | page | 30 | mapped |  | 0 of 3 | Leads to a present by person, price or occasion |
 | House rules and arrival guide `house-guide` | page | 30 | built | `holiday-rental-websites` | 1 of 4 | How to get in, wifi, rules and leaving |
-| Missed delivery notice `missed-delivery-notice` | component | 30 | mapped |  | 0 of 2 | Nobody was at home: where the parcel is now, until when, and how to get it another way |
+| Missed delivery notice `missed-delivery-notice` | component | 30 | built | `parcel-tracking` | 2 of 2 | Nobody was at home: where the parcel is now, until when, and how to get it another way |
 | Points earning calculator `points-earning-calculator` | section | 30 | mapped |  | 0 of 3 | Work out how many points a trip or purchase will earn |
 | Price history chart `price-history` | component | 30 | mapped |  | 0 of 4 | See what it cost before and whether now is a good time |
-| Ticket with code `ticket-with-code` | screen | 30 | mapped |  | 0 of 0 | Code bright, seat, gate |
+| Ticket with code `ticket-with-code` | screen | 30 | built | `mobile-tickets` | 1 of 1 | Code bright, seat, gate |
 | Virtual try-on `virtual-try-on` | component | 30 | mapped, brief ready |  | 0 of 6 | See clothes, glasses, make-up or a watch on yourself before buying |
 | Waiter order screen `waiter-order` | screen | 30 | reviewed | `point-of-sale` | 1 of 4 | Take an order at the table, by seat and course |
 | Product registration and warranty `warranty-registration` | flow | 30 | mapped |  | 0 of 5 | Register what you bought and see how long it is covered |
 | Waiting orders for missing stock `backorder-list` | screen | 29 | mapped |  | 0 of 2 | Who waits for what and when it can go out |
-| Pay at a reader `contactless-pay` | flow | 29 | mapped |  | 0 of 3 | Hold phone or watch to a reader, confirm and see done |
+| Pay at a reader `contactless-pay` | flow | 29 | built | `paying-in-person` | 2 of 3 | Hold phone or watch to a reader, confirm and see done |
 | Customers who owe the shop `credit-customers` | screen | 29 | mapped |  | 1 of 2 | Who may buy on credit, how much is open |
 | Line-up section `event-lineup` | section | 29 | built | `event-page-designs` | 1 of 3 | Who plays or speaks, by size or time |
 | Get or install button `get-button` | element | 29 | built | `app-listings` | 1 of 3 | Buy, get, fill up and open in one button |
@@ -340,7 +340,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Discount at the till `till-discount` | component | 29 | mapped |  | 0 of 3 | Take money off a line or sale, with who allowed it |
 | Trade account application `trade-account-application` | flow | 29 | built | `wholesale-accounts` | 4 of 4 | A firm asks for trade prices and terms |
 | Feedback for buyer and seller `two-way-feedback` | flow | 29 | built | `review-management` | 1 of 2 | Both sides rate each other after a deal |
-| Parcel marked delivered but not here `delivered-but-not-here` | flow | 28 | mapped |  | 0 of 2 | Look in the likely places, ask at home, then report it; ends found, resent or paid back |
+| Parcel marked delivered but not here `delivered-but-not-here` | flow | 28 | built | `parcel-tracking` | 2 of 2 | Look in the likely places, ask at home, then report it; ends found, resent or paid back |
 | Price advice for sellers `price-suggestion` | component | 28 | mapped |  | 0 of 4 | What to ask, from what like things sold for |
 | Line and service status `service-status` | page | 28 | reviewed | `status-pages` | 2 of 4 | Which lines run well and which do not |
 | App store home `app-store-home` | page | 27 | mapped |  | 0 of 3 | Editors' picks, charts and categories of apps |

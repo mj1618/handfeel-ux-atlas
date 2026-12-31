@@ -73,6 +73,7 @@ Field on top, the answer over the full width, inside now and the last people bel
 - phone: Camera on top, answer below.
 - kiosk: Members scan themselves, staff see only the refusals. See [Check-in kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/check-in-kiosk/component.json): Hold your code under the reader or type your name, and your badge prints. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/check-in-kiosk/)
 - panel: A light and two words at the turnstile.
+- Equivalent to [Ticket with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/ticket-with-code.md) in Tickets on the phone: The code fills the ticket, with gate, row and seat below. Press it to fill the screen.
 
 ## Also consider
 

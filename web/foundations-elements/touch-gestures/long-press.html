@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long press</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 1080px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 36px; align-items: start; }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 12px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c12 { grid-column: 1 / -1; } .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .note { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { main { padding: 16px 16px 48px; gap: 28px; } .c4, .c5, .c7 { grid-column: 1 / -1; } }
+  .list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .sw { position: relative; overflow: hidden; } .sw + .sw { border-top: 1px solid var(--line); }
+  .front { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 76px; padding: 14px 8px 14px 16px; background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default; }
+  .front.glide { transition: transform var(--dur-2) var(--ease-out); }
+  .msg { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-sm); cursor: pointer; }
+  .msg > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .msg b { font-weight: var(--fw-regular); } .is-new .msg b { font-weight: var(--fw-strong); } .msg b::before { content: ''; display: none; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px; } .is-new .msg b::before { display: inline-block; }
+  .msg span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .msg[aria-expanded="true"] span { white-space: normal; }
+  .front time { flex: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 22px; white-space: nowrap; } .front .ui-btn--icon { flex: none; margin-top: -4px; }
+  .back { position: absolute; inset: 0 0 0 auto; display: flex; visibility: hidden; } .back--l { inset: 0 auto 0 0; } .shows-r .back--r, .shows-l .back--l { visibility: visible; }
+  .back button, .back span { flex: 1 1 76px; min-width: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0 4px; border: 0; background: var(--strong); color: var(--on-strong); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); overflow: hidden; cursor: pointer; }
+  .back .arch { background: var(--primary); color: var(--on-primary); } .back :focus-visible { outline-offset: -4px; outline-color: currentColor; } .will .back--r .other { flex: 0 0 0; padding: 0; }
+  .empty { margin: 0; padding: 40px 16px; text-align: center; color: var(--text-muted); }
+  .front { transition: background var(--dur-2), scale .4s var(--ease-out); } .front.hold { background: var(--wash-2); scale: .975; } .front.up { background: var(--wash-2); } .front.up.up { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .msg[aria-expanded="true"] span { white-space: nowrap; } .msg.wide.wide span { white-space: normal; }
+  .pick .ui-avatar { transition: none; } .on .front { background: var(--wash-accent); } .on .ui-avatar { background: var(--primary); color: var(--on-primary); }
+  .ui-bulk { margin-bottom: 8px; } .head { min-height: 44px; margin-bottom: 8px; display: flex; align-items: center; } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .ui-bulk[hidden] { display: none; } .ui-bulk b { flex: 1; } .ui-bulk .ui-btn { --_fg: inherit; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Long press</h1>
+<section class="cell c7"><h2 id="h">Hold for a menu</h2>
+  <ul class="list" id="list" aria-labelledby="h"></ul>
+  <p class="note">Keep a finger or the mouse on a message for half a second. Right-click and the three dots open the same menu.</p>
+</section>
+<section class="cell c5"><h2 id="h2">Hold to select several</h2>
+  <div class="head" id="head"><p>Hold one message, then tap the others.</p></div>
+  <div class="ui-bulk" id="bulk" hidden><button class="ui-btn ui-btn--ghost ui-btn--icon" id="stop" aria-label="Stop selecting"><i data-ui-icon="x"></i></button><b id="n" aria-live="polite"></b><button class="ui-btn ui-btn--ghost" id="arch">Archive</button></div>
+  <ul class="list pick" id="pick" aria-labelledby="h2"></ul>
+</section>
+<div class="ui-menu" id="acts" popover="manual" aria-label="Message">
+  <button class="ui-menu__item" data-do="reply"><i data-ui-icon="undo"></i><span>Reply</span></button>
+  <button class="ui-menu__item" data-do="unread"><i data-ui-icon="mail"></i><span data-w>Mark as unread</span></button>
+  <button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Copy text</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-do="archive"><i data-ui-icon="archive"></i><span>Archive</span></button></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const MAIL = [
+  { id: 'priya', who: 'Priya Raghunathan', av: 1, at: '9:12 am', isNew: true, text: 'Could you send invoice INV-2046 to our accounts team as well? They did not get the first one.' },
+  { id: 'malik', who: 'Malik Osei', av: 2, at: '8:47 am', isNew: true, text: 'We can take the delivery on Friday from 7 am. The gate code is the same as last time.' },
+  { id: 'hannah', who: 'Hannah Lindqvist-Abernathy', av: 3, at: '8:05 am', text: 'Thanks, the second quote works for us. When could you start?' },
+  { id: 'duc', who: 'Duc Tran', av: 4, at: 'Sunday', text: 'One box of order 4182 arrived open. Nothing is missing, I only wanted you to know.' },
+  { id: 'rosa', who: 'Rosa Delgado', av: 5, at: 'Saturday', text: 'I booked the long table for twelve on Thursday.' }];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const front = (m, more = true) => `<div class="front"><span class="ui-avatar ui-avatar--lg ui-avatar--${m.av}" aria-hidden="true">${initials(m.who)}</span><button class="msg" aria-expanded="false"><b>${m.who}</b><span>${m.text}</span></button><time>${m.at}</time>${more ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more aria-label="Actions for ${m.who}"><i data-ui-icon="more"></i></button>` : ''}</div>`;
+const HOLD = 500, list = document.getElementById('list'), pick = document.getElementById('pick'), menu = document.getElementById('acts');
+/* Calls fn after half a second of standing still. Moving 10 px, scrolling or letting go stops it. */
+function holdable(el, fn) {
+  let t, at;
+  const stop = () => { clearTimeout(t); el.classList.remove('hold'); at = null; };
+  el.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary || e.target.closest('[data-more]')) return; at = [e.clientX, e.clientY]; el.classList.add('hold');
+    t = setTimeout(() => { stop(); el.dataset.held = '1'; navigator.vibrate?.(12); fn(e.clientX, e.clientY); }, HOLD); });
+  el.addEventListener('pointermove', (e) => { if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 10) stop(); });
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, stop);
+  addEventListener('pointerup', () => setTimeout(() => delete el.dataset.held, 60));
+  el.addEventListener('click', (e) => { if (el.dataset.held) { e.preventDefault(); e.stopPropagation(); delete el.dataset.held; } }, true);
+}
+let current = null, from = null;
+function openMenu(li, x, y, by) {
+  closeMenu(); current = li; from = by; li.querySelector('.front').classList.add('up'); menu.querySelector('[data-w]').textContent = li.m.isNew ? 'Mark as read' : 'Mark as unread';
+  ui.show(menu, by, x == null ? { align: 'end', manual: true } : { at: { x, y }, manual: true }); if (menu.getAttribute('popover') !== 'manual') menu.setAttribute('popover', 'manual'); if (!menu.matches(':popover-open')) menu.showPopover();
+  menu.querySelector('.ui-menu__item').focus({ focusVisible: x == null });
+}
+function closeMenu(back) { if (!current) return; current.querySelector('.front').classList.remove('up'); if (menu.matches(':popover-open')) menu.hidePopover(); if (back) from?.focus(); current = null; }
+document.addEventListener('pointerdown', (e) => { if (current && !menu.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', (e) => { if (current && (e.key === 'Escape' || e.key === 'Tab')) { e.preventDefault(); closeMenu(true); } });
+addEventListener('scroll', () => closeMenu(), { passive: true });
+function remove(li) { const p = li.parentNode, next = li.nextElementSibling; li.remove(); (next || p.lastElementChild)?.querySelector('.msg').focus(); return () => p.insertBefore(li, next?.parentNode === p ? next : null); }
+menu.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'), li = current; if (!b) return; const w = b.dataset.do; closeMenu(true);
+  if (w === 'archive') { const back = remove(li); ui.toast(`${li.m.who} archived`, { action: 'Undo', onAction: back }); }
+  if (w === 'unread') { li.m.isNew = !li.m.isNew; li.classList.toggle('is-new', li.m.isNew); }
+  if (w === 'copy') { navigator.clipboard?.writeText(li.m.text).catch(() => {}); ui.toast('Text copied'); }
+  if (w === 'reply') ui.toast(`Reply to ${li.m.who} opens`); });
+for (const m of MAIL) {
+  const li = document.createElement('li'); li.className = 'sw' + (m.isNew ? ' is-new' : ''); li.m = m; li.innerHTML = front(m); list.append(li);
+  const f = li.querySelector('.front'), b = li.querySelector('.msg');
+  b.setAttribute('aria-haspopup', 'menu'); b.removeAttribute('aria-expanded'); let wide = false;
+  b.onclick = () => { wide = !wide; b.classList.toggle('wide', wide); m.isNew = false; li.classList.remove('is-new'); };
+  holdable(f, (x, y) => openMenu(li, x, y, b));
+  li.addEventListener('keydown', (e) => { if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { e.preventDefault(); const r = b.getBoundingClientRect(); openMenu(li, r.left + 24, r.bottom, b); } });
+  li.addEventListener('contextmenu', (e) => { e.preventDefault(); if (current === li) return; const r = b.getBoundingClientRect(); e.button === 2 ? openMenu(li, e.clientX, e.clientY, b) : openMenu(li, r.left + 24, r.bottom, b); });
+  li.querySelector('[data-more]').onclick = (e) => openMenu(li, null, null, e.currentTarget);
+}
+/* ---- select several ---- */
+const on = new Set(), bulk = document.getElementById('bulk');
+function paint() { const live = on.size > 0; bulk.hidden = !live; document.getElementById('head').hidden = live; document.getElementById('head').style.display = live ? 'none' : ''; document.getElementById('n').textContent = live ? `${on.size} selected` : '';
+  for (const li of pick.children) { const y = on.has(li); li.classList.toggle('on', y); li.querySelector('.ui-avatar').innerHTML = y ? ui.icon('check') : initials(li.m.who); const b = li.querySelector('.msg'); live ? b.setAttribute('aria-pressed', y) : b.removeAttribute('aria-pressed'); } }
+const flip = (li) => { on.has(li) ? on.delete(li) : on.add(li); paint(); };
+for (const m of MAIL.slice(0, 4)) {
+  const li = document.createElement('li'); li.className = 'sw'; li.m = { ...m }; li.innerHTML = front(m, false); pick.append(li); const b = li.querySelector('.msg'); b.removeAttribute('aria-expanded');
+  holdable(li.querySelector('.front'), () => { if (!on.has(li)) flip(li); b.focus({ focusVisible: false }); });
+  b.addEventListener('click', (e) => e.stopPropagation()); let wide = false;
+  li.querySelector('.front').onclick = () => { if (on.size) flip(li); }; b.onclick = () => { if (on.size) flip(li); else { wide = !wide; b.classList.toggle('wide', wide); } };
+  li.addEventListener('contextmenu', (e) => { e.preventDefault(); if (e.pointerType !== 'touch') flip(li); });
+  b.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'x' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); flip(li); } if (e.key === 'Escape') { on.clear(); paint(); } });
+}
+document.getElementById('stop').onclick = () => { on.clear(); paint(); pick.querySelector('.msg')?.focus(); };
+document.getElementById('arch').onclick = () => { const all = [...pick.children], gone = all.filter((l) => on.has(l)); gone.forEach((l) => l.remove()); on.clear(); paint(); pick.querySelector('.msg')?.focus();
+  ui.toast(`${gone.length} archived`, { action: 'Undo', onAction() { pick.replaceChildren(...all); } }); };
+if (ui.state === 'default' || ui.state === 'selecting') { on.add(pick.children[1]); if (ui.state === 'selecting') on.add(pick.children[2]); paint(); }
+if (ui.state === 'default') { on.clear(); paint(); if (hf.preview) { on.add(pick.children[1]); on.add(pick.children[2]); paint(); } }
+if (ui.state === 'menu-open' || hf.preview) requestAnimationFrame(() => { const li = list.children[1], r = li.getBoundingClientRect(); openMenu(li, r.left + Math.min(180, r.width * .3), r.top + 44, li.querySelector('.msg')); });
+</script>
+</body>
+</html>

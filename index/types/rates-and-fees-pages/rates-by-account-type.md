@@ -69,3 +69,4 @@ Account names become a choice at the top, starting with the own one, and the lis
 
 - [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Fee schedule by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-and-fees-pages/fee-schedule-by-category.md): Every fee in one list under its kind, with the price at the right and a search.
+- Alternative to [Interest rates table with conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-and-insurance-websites/interest-rates-table.md) in Bank and insurance websites: All rates in one table by kind, each with what you must do to get it, dated.

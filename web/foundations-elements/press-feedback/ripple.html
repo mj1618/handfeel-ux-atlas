@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, h3, p { margin: 0; }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; } }
+
+  .frames { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .frames li { display: grid; gap: 8px; min-width: 0; }
+  .b { position: relative; overflow: hidden; isolation: isolate; width: 100%; min-height: 72px; padding: 12px 20px; border: 0; border-radius: var(--r-lg); background: var(--primary); color: var(--on-primary); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-medium); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .frames .b { display: grid; place-items: center; cursor: default; text-align: center; }
+  .ink, .frames i { position: absolute; border-radius: 50%; background: var(--primary-mix); opacity: .32; pointer-events: none; } .frames i { width: var(--d); height: var(--d); left: 28%; top: 62%; translate: -50% -50%; } .frames .gone i { opacity: .1; }
+  .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; align-items: center; } .try > .cap { grid-column: 1 / -1; margin-bottom: -8px; }
+  .wide { min-height: 120px; font-size: var(--fs-20); } .rows { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .rows .b { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; border-radius: 0; background: var(--surface); color: var(--text); font-weight: var(--fw-regular); font-size: var(--fs-14); text-align: start; border-top: 1px solid var(--line); } .rows .b:first-child { border-top: 0; } .rows .b:focus-visible { outline-offset: -3px; } .rows .ink { background: var(--text); opacity: .14; }
+  .b .t { position: relative; z-index: 1; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .frames { grid-template-columns: 1fr 1fr; margin-bottom: 28px; } .try { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Ripple</h1>
+<ol class="frames" aria-label="How the ripple grows"><li><span class="b" style="--d:44px"><i></i><span class="t">Send invoice</span></span><span class="cap">Finger down</span></li><li><span class="b" style="--d:190px"><i></i><span class="t">Send invoice</span></span><span class="cap">0.15 s</span></li><li><span class="b" style="--d:800px"><i></i><span class="t">Send invoice</span></span><span class="cap">0.45 s, while held</span></li><li><span class="b gone" style="--d:800px"><i></i><span class="t">Send invoice</span></span><span class="cap">Let go: it fades</span></li></ol>
+<div class="try"><p class="cap">Press anywhere on these</p>
+<button class="b wide" data-r><span class="t">Send invoice</span></button>
+<div class="rows"><button class="b" data-r><span class="t">Harbour Bakery</span><span class="t ui-num">$420.00</span></button><button class="b" data-r><span class="t">Northgate Veterinary Clinic</span><span class="t ui-num">$1,284.50</span></button><button class="b" data-r><span class="t">Little Fern Café</span><span class="t ui-num">$63.20</span></button></div></div>
+<p class="ui-sr" role="status" id="say"></p>
+</main>
+<script>
+const GROW = 450, FADE = 220, calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* The circle starts under the finger and grows until it has reached the farthest corner. With reduced motion the whole surface tints at once. */
+function ink(b, x, y) { const r = b.getBoundingClientRect(), far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)), i = document.createElement('span'); i.className = 'ink'; i.setAttribute('aria-hidden', 'true');
+  Object.assign(i.style, { width: far * 2 + 'px', height: far * 2 + 'px', left: x - far + 'px', top: y - far + 'px' }); b.prepend(i); const born = performance.now();
+  if (!calm.matches) i.animate([{ transform: 'scale(' + Math.min(.2, 20 / far) + ')' }, { transform: 'none' }], { duration: GROW, easing: 'cubic-bezier(.2,0,0,1)' });
+  /* A quick tap still shows it: at least 0.225 s before it fades. */
+  let gone = false; return () => { if (gone) return; gone = true; setTimeout(() => { const o = getComputedStyle(i).opacity; i.animate([{ opacity: o }, { opacity: 0 }], { duration: FADE, fill: 'forwards' }).finished.then(() => i.remove()); }, Math.max(0, 225 - (performance.now() - born))); }; }
+for (const b of document.querySelectorAll('[data-r]')) { let end, wait, at;
+  const off = () => { clearTimeout(wait); wait = 0; end?.(); end = null; };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; off(); const r = b.getBoundingClientRect(); at = [e.clientX - r.left, e.clientY - r.top];
+    /* A finger may only want to scroll: wait 0.1 s. A mouse gets it at once. */
+    if (e.pointerType === 'touch') wait = setTimeout(() => { wait = 0; end = ink(b, ...at); }, 100); else end = ink(b, ...at); });
+  b.addEventListener('pointerup', () => { if (wait) end = ink(b, ...at); off(); });
+  ['pointercancel', 'pointerleave'].forEach((n) => b.addEventListener(n, off));
+  b.addEventListener('keydown', (e) => { if (e.repeat || end || (e.key !== 'Enter' && e.key !== ' ')) return; end = ink(b, b.offsetWidth / 2, b.offsetHeight / 2); if (e.key === 'Enter') off(); });
+  b.addEventListener('keyup', off); b.addEventListener('blur', off);
+  b.addEventListener('click', () => { document.getElementById('say').textContent = b.querySelector('.t').textContent + ' pressed'; });
+}
+/* A state holds the ripple still, halfway, so it can be looked at. */
+document.addEventListener('ui:state', () => { document.querySelectorAll('.ink').forEach((x) => x.remove()); const s = ui.state, b = document.querySelectorAll('[data-r]')[s === 'on-a-row' ? 2 : 0]; if (s === 'default') return; const i = document.createElement('span'), d = s === 'from-the-keyboard' ? 200 : 260; i.className = 'ink'; const x = s === 'from-the-keyboard' ? b.offsetWidth / 2 : b.offsetWidth * .3, y = b.offsetHeight / 2; Object.assign(i.style, { width: d + 'px', height: d + 'px', left: x - d / 2 + 'px', top: y - d / 2 + 'px' }); b.prepend(i); if (s === 'from-the-keyboard') b.style.cssText = 'outline: 2px solid var(--accent); outline-offset: 3px'; b.addEventListener('pointerdown', () => { i.remove(); b.style.cssText = ''; }, { once: true }); b.addEventListener('keydown', () => { i.remove(); b.style.cssText = ''; }, { once: true }); });
+</script>
+</body>
+</html>

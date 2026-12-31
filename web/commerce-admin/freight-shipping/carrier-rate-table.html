@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrier rate comparison table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .lane { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-8); align-items: end; justify-content: space-between; } .lane :is(h1, p) { margin: 0; } .lane h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; }
+  .ui-table td { height: 60px; } .arr { font-weight: 600; } .late td { color: var(--text-muted); } .late .arr { font-weight: 400; } .cost { font-size: var(--fs-16); font-weight: 600; } .ui-table .cost { color: var(--text); } .ui-table .late .cost { font-weight: 400; color: var(--text-muted); } .ph { display: none; }
+  .top, .ui-table tbody tr.top:hover { background: var(--wash-accent); } .why { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--accent); font-weight: 600; } td.is-act { width: 1%; white-space: nowrap; text-align: right; }
+  .ok { max-width: 560px; margin: 8vh auto 0; display: grid; gap: var(--sp-5); } .ok :is(h1, p, dl, dd) { margin: 0; } .ok h1:focus { outline: 0; } .ok h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .wait { display: flex; align-items: center; gap: var(--sp-2); margin: 0; }
+  @media (max-width: 640px) { .lane .ui-segment { width: 100%; } .lane .ui-segment button { flex: 1; padding-inline: 4px; } .ctl { width: 100%; } .ph { display: inline; } td.is-act { width: auto; } .late .arr { color: var(--text-muted); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="lane"><div><h1>Dandenong South to Wetherill Park</h1><p class="ui-muted">4 pallets, 1,480 kg, ready today at 2 pm</p></div>
+    <div class="ui-field ctl"><span class="ui-label" id="byL">Needed by</span><span class="ui-segment" role="group" aria-labelledby="byL" id="by"></span></div></header>
+  <div class="ui-spread"><p class="wait ui-small ui-muted" id="count" role="status"></p><span class="ui-select ui-select--sm"><select id="sort" aria-label="Sort by"><option value="p">Cheapest first</option><option value="d">Earliest first</option><option value="s">Most often on time first</option></select></span></div>
+  <div id="none" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Nobody gets there today</p><p>The earliest is Tue 29 Dec, by noon, with Marlowe Linehaul.</p></div></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Carrier</th><th>Arrives</th><th>On time, last 50 loads</th><th class="is-num">Price incl. GST</th><th><span class="ui-sr">Book</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<div class="ui-popover" id="parts" popover><dl class="ui-totals" id="partsL"></dl></div>
+<main class="ui-page" id="done" hidden><div class="ok"><h1 id="doneH" tabindex="-1"></h1><dl class="ui-dl ui-dl--rows" id="doneL"></dl><div><button class="ui-btn" type="button" id="undo">Cancel booking</button></div><p class="ui-small ui-muted">Free to cancel until 1 pm.</p></div></main>
+<script>
+const $ = (s) => document.querySelector(s), DAYS = { 28: 'Today', 29: 'Tue 29 Dec', 30: 'Wed 30 Dec', 31: 'Thu 31 Dec' };
+const ALL = [{ n: 'Tandem Road Freight', d: 29, s: 96, p: 612.4 }, { n: 'Oakline Transport', d: 29, s: 81, p: 655.9 }, { n: 'Kestrel Express', d: 29, s: 98, p: 842 }, { n: 'Marlowe Linehaul', d: 29, noon: 1, s: 94, p: 918.5 }, { n: 'Brightwater Freight', d: 30, s: 97, p: 488 }, { n: 'Dunmore and Sons Refrigerated Transport', d: 30, s: null, p: 574.2 }, { n: 'Ferro Logistics', d: 31, s: 88, p: 431.2 }];
+let by = ui.state === 'none-in-time' ? 28 : 29, list = ui.state === 'loading' ? ALL.slice(2, 5) : ALL, sort = 'p', chosen = null;
+$('#by').innerHTML = [28, 29, 30, 31].map((d) => `<button type="button" data-value="${d}" aria-pressed="${d === by}">${d === 28 ? 'Today' : DAYS[d].slice(0, 6)}</button>`).join('');
+const SORT = { p: (a, b) => a.p - b.p, d: (a, b) => a.d - b.d || (b.noon || 0) - (a.noon || 0) || a.p - b.p, s: (a, b) => (b.s ?? -1) - (a.s ?? -1) || a.p - b.p };
+const row = (c, late, top) => `<tr class="${late ? 'late' : ''} ${top ? 'top' : ''}"><td data-m="title"><span class="ui-two ui-two--wrap"><span>${c.n}</span></span>${top ? `<span class="why">${{ p: 'Cheapest that is in time', d: 'First to arrive', s: 'Most reliable that is in time' }[sort]}</span>` : ''}</td><td data-m="meta"><span class="arr">${DAYS[c.d]}${c.noon ? ', by noon' : ''}</span></td><td data-m="status">${c.s == null ? 'No loads with them yet' : `${c.s}%<span class="ph"> on time</span>${c.s < 85 ? ' <span class="ui-badge ui-badge--warn">Often late</span>' : ''}`}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--ghost cost ui-num" type="button" data-ui-popover="parts" data-parts="${c.n}" data-ui-align="end" aria-label="${ui.money(c.p)}, what is in this price">${ui.money(c.p)}</button></td><td class="is-act" data-m="status-end"><button class="ui-btn ${top ? 'ui-btn--primary' : ''}" type="button" data-book="${c.n}" aria-label="Book ${c.n}">Book</button></td></tr>`;
+function draw() {
+  const s = [...list].sort(SORT[sort]), ok = s.filter((c) => c.d <= by), late = s.filter((c) => c.d > by);
+  $('#rows').innerHTML = ok.map((c, i) => row(c, false, !i)).join('') + (late.length ? `<tr class="ui-table__group"><td colspan="5"><b>${by === 28 ? 'Later than today' : `Later than ${DAYS[by]}`}</b></td></tr>` + late.map((c) => row(c, true)).join('') : '');
+  $('#none').hidden = ok.length > 0; const wait = ALL.length - list.length;
+  $('#count').innerHTML = wait ? `<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Loading"></span>${list.length} prices, ${wait} still to answer` : ok.length ? `${ok.length} of ${ALL.length} carriers are in time` : `${ALL.length} carriers answered`;
+}
+$('#by').addEventListener('ui:change', (e) => { by = +e.detail.value; draw(); }); $('#sort').onchange = (e) => { sort = e.target.value; draw(); };
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-parts]'); if (p) { const c = ALL.find((x) => x.n === p.dataset.parts), net = Math.round(c.p / 1.1 * 100) / 100, fuel = c.n.startsWith('Tandem') ? 67.73 : Math.round(net * .12 * 100) / 100; $('#partsL').innerHTML = [['Freight, 4 pallets', net - fuel], ['Fuel', fuel], ['GST', c.p - net]].map((r) => `<dt>${r[0]}</dt><dd>${ui.money(r[1], '')}</dd>`).join('') + `<div class="ui-totals__sum"><dt>Total</dt><dd>${ui.money(c.p, '')}</dd></div>`; }
+  const b = e.target.closest('[data-book]'); if (b) book(b.dataset.book); }, true);
+function book(n) { const c = chosen = ALL.find((x) => x.n === n); $('#page').hidden = true; $('#done').hidden = false; $('#doneH').textContent = `Booked with ${c.n}`; $('#doneL').innerHTML = [['Pick-up', 'Today, 2 to 4 pm'], ['Arrives', DAYS[c.d] + (c.noon ? ', by noon' : '')], ['Price', ui.money(c.p)], ['Load', '48213']].map((r) => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join(''); $('#doneH').focus(); ui.settle($('#done')); scrollTo(0, 0); }
+$('#undo').onclick = () => { $('#done').hidden = true; $('#page').hidden = false; draw(); [...document.querySelectorAll('[data-book]')].find((b) => b.dataset.book === chosen.n)?.focus(); ui.toast('Booking cancelled. Nothing is charged.'); };
+draw(); if (ui.state === 'loading') { const add = () => { const next = ALL.find((c) => !list.includes(c)); if (!next) return; list = [...list, next]; const f = document.activeElement?.dataset?.book; draw(); if (f) [...document.querySelectorAll('[data-book]')].find((b) => b.dataset.book === f)?.focus(); setTimeout(add, 2500); }; setTimeout(add, 6000); }
+if (ui.state === 'booked') book('Tandem Road Freight');
+</script>
+</body>
+</html>

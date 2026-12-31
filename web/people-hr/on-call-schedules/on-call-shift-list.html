@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-call shift list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pc1{--p:var(--c1)}.pc2{--p:var(--c2)}.pc3{--p:var(--c3)}.pc4{--p:var(--c4)}.pc5{--p:var(--c5)}.pc6{--p:var(--c6)}
+.end-note{margin-top:var(--sp-6)}
+.mine { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: center; justify-content: space-between; }
+.mine p { margin: 0; }
+.mine b { display: block; font-size: var(--fs-24); line-height: 1.25; font-weight: 600; }
+.ask { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.ask > div { flex: 1 1 260px; min-width: 0; }
+.ask p { margin: 0; }
+.grp { font-size: var(--fs-13); font-weight: 600; color: var(--text-muted); margin: var(--sp-6) 0 var(--sp-1); }
+.shifts { list-style: none; margin: 0; padding: 0; }
+.shift { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); align-items: center; min-height: 60px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.shift .who { display: flex; gap: var(--sp-2); align-items: center; min-width: 0; }
+.shift.is-me .who b { font-weight: 600; }
+.shift .who b { font-weight: 400; }
+.free { list-style: none; margin: 0; padding: 0; }
+@media (max-width: 640px) { .shift { grid-template-columns: minmax(0, 1fr) auto; } .shift > :nth-child(1) { grid-column: 1; } .shift > :nth-child(2) { grid-column: 1; grid-row: 2; } .shift > :nth-child(3) { grid-column: 2; grid-row: 1 / 3; } .shift .ui-avatar { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>On-call shifts</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="cal"><i data-ui-icon="calendar"></i>Add to my calendar</button></div></header>
+  <section class="mine" id="mine" aria-label="Your next shift"></section>
+  <section class="ask" id="ask" aria-label="A request for you" hidden></section>
+  <div>
+    <span class="ui-segment" role="group" aria-label="Whose shifts" id="seg"><button aria-pressed="true" data-value="all">Everyone</button><button aria-pressed="false" data-value="me">My shifts</button></span>
+    <div id="list"></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="find" aria-labelledby="find-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="find-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who to ask" id="who"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send"></button></div>
+</dialog>
+<script>
+/* Shared by all options: the people, and time as hours since Monday 28 December 2026, 0:00 */
+const P = {
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, tel: '0491 570 006' },
+  tom: { n: 'Tom Whitfield', i: 'TW', c: 1, tel: '0491 570 156' },
+  aisha: { n: 'Aisha Karim', i: 'AK', c: 3, tel: '0491 570 157' },
+  lukas: { n: 'Lukas Brandt', i: 'LB', c: 2, tel: '0491 570 158' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 4, tel: '0491 570 159' },
+  ravi: { n: 'Ravi Menon', i: 'RM', c: 6, tel: '0491 570 110' }
+};
+const first = id => P[id].n.split(' ')[0];
+const $ = id => document.getElementById(id);
+const NOW = 14 + 10 / 60, DAY = 24, WEEK = 168;
+const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateOf = h => new Date(2026, 11, 28 + Math.floor(h / 24));
+const dow = h => DN[((Math.floor(h / 24) % 7) + 7) % 7];
+const dayText = h => { const d = dateOf(h); return `${dow(h)} ${d.getDate()} ${MN[d.getMonth()]}`; };
+const timeText = h => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440, H = Math.floor(m / 60), M = m % 60; return `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const when = h => `${dayText(h)}, ${timeText(h)}`;
+const avatar = (id, size = '') => `<span class="ui-avatar ui-avatar--${P[id].c} ${size}" aria-hidden="true">${P[id].i}</span>`;
+/* people take turns: one after the other, len hours each */
+const turns = (people, start, len, from, to) => { const out = []; for (let k = Math.floor((from - start) / len); start + k * len < to; k++) out.push({ a: start + k * len, b: start + (k + 1) * len, who: people[((k % people.length) + people.length) % people.length] }); return out; };
+/* what counts: the first list that has somebody wins; gaps come out with who: null */
+function resolve(lists, from, to) {
+  const cuts = [...new Set([from, to, ...lists.flat().flatMap(s => [s.a, s.b])])].filter(x => x >= from && x <= to).sort((x, y) => x - y), out = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const a = cuts[i], b = cuts[i + 1]; let hit = null, src = -1;
+    lists.some((l, n) => { const s = l.find(s => s.a <= a && s.b >= b); if (s) { hit = s; src = n; } return !!s; });
+    const last = out[out.length - 1];
+    if (last && last.who === (hit ? hit.who : null) && last.src === src) last.b = b; else out.push({ a, b, who: hit ? hit.who : null, src });
+  }
+  return out;
+}
+const ME = 'tom', D = 24;
+let S = [
+  { id: 1, a: 9, b: 3 * D + 9, who: 'priya' }, { id: 2, a: 3 * D + 9, b: 4 * D + 9, who: 'aisha', was: 'priya' }, { id: 3, a: 4 * D + 9, b: 5 * D + 9, who: 'priya' }, { id: 4, a: 5 * D + 9, b: 7 * D + 9, who: 'lukas' },
+  { id: 5, a: 7 * D + 9, b: 12 * D + 9, who: 'tom' }, { id: 6, a: 12 * D + 9, b: 14 * D + 9, who: 'mei' }, { id: 7, a: 14 * D + 9, b: 19 * D + 9, who: 'aisha' }, { id: 8, a: 19 * D + 9, b: 21 * D + 9, who: 'lukas' },
+  { id: 9, a: 21 * D + 9, b: 26 * D + 9, who: 'lukas' }, { id: 10, a: 26 * D + 9, b: 28 * D + 9, who: 'mei' }, { id: 11, a: 28 * D + 9, b: 33 * D + 9, who: 'priya' }, { id: 12, a: 33 * D + 9, b: 35 * D + 9, who: 'tom' }
+];
+const AWAY = [{ who: 'lukas', a: 7 * D, b: 12 * D, why: 'On leave until 8 Jan' }];
+let req = { from: 'mei', id: 6 }, only = 'all', cur = null;
+const range = s => `${dayText(s.a)} to ${dayText(s.b)}`;
+const len = s => { const d = Math.round((s.b - s.a) / 24); return d === 1 ? '1 day' : d + ' days'; };
+const same = (x, y) => x.a < y.b && y.a < x.b;
+function draw() {
+  const mine = S.filter(s => s.who === ME && s.b > NOW), nx = mine[0];
+  $('mine').innerHTML = nx ? `<div><p class="ui-muted">${nx.a <= NOW ? 'You are on call until' : 'You are on call from'}</p><b>${when(nx.a <= NOW ? nx.b : nx.a)}</b><p class="ui-muted">${nx.a <= NOW ? '' : `Until ${when(nx.b)}. You take over from ${first((S.find(s => s.b === nx.a) || { who: 'priya' }).who)}.`}</p></div>` : `<div><p class="ui-muted">You are not on call</p><b>No shifts until February</b></div>`;
+  const r = req && S.find(s => s.id === req.id);
+  $('ask').hidden = !r; if (r) $('ask').innerHTML = `${avatar(req.from)}<div><p class="ui-strong">${first(req.from)} asks you to cover ${dayText(r.a)} to ${dayText(r.b)}</p><p class="ui-small ui-muted">${S.some(s => s.who === ME && s.b === r.a) ? 'Straight after your own shift, so 7 days in a row.' : 'You are free then.'}</p></div><div class="ui-row" style="flex:0 0 auto"><button class="ui-btn" id="no">I can’t</button><button class="ui-btn" id="yes">Take it</button></div>`;
+  const L = S.filter(s => s.b > NOW && (only === 'all' || s.who === ME)), G = [['On call now', s => s.a <= NOW], ['This week', s => s.a > NOW && s.a < 7 * D], ['Next week', s => s.a >= 7 * D && s.a < 14 * D], ['Later in January', s => s.a >= 14 * D]];
+  $('list').innerHTML = G.map(([t, f]) => { const l = L.filter(f); return l.length ? `<h2 class="grp">${t}</h2><ul class="shifts">${l.map(row).join('')}</ul>` : ''; }).join('') || `<div class="ui-empty"><i data-ui-art="calendar"></i><h3>Nothing for you</h3><p>You have no on-call shifts before February.</p></div>`;
+}
+function row(s) {
+  const me = s.who === ME, now = s.a <= NOW;
+  const note = s.ask ? `Asked ${first(s.ask)}. Yours until ${first(s.ask)} says yes` : s.was ? `Covers for ${s.was === ME ? 'you' : first(s.was)}` : '';
+  return `<li class="shift ${me ? 'is-me' : ''}"><span class="ui-num" style="white-space:normal">${now ? `Until ${when(s.b)}` : range(s)}</span><span class="who">${avatar(s.who)}<span class="ui-two ui-two--wrap"><b>${me ? 'You' : P[s.who].n}</b>${note ? `<small>${note}</small>` : ''}</span></span>${s.ask ? `<button class="ui-btn ui-btn--sm" data-back="${s.id}">Take back</button>` : me ? `<button class="ui-btn ui-btn--sm" data-find="${s.id}">Get cover</button>` : `<span class="ui-small ui-muted">${len(s)}</span>`}</li>`;
+}
+function openFind(id) {
+  cur = S.find(s => s.id === id); $('find-t').textContent = `Who can cover ${dayText(cur.a)} to ${dayText(cur.b)}?`;
+  const rank = Object.keys(P).filter(p => p !== ME && p !== 'ravi').map(p => { const away = AWAY.find(x => x.who === p && same(x, cur)), on = S.find(s => s.who === p && same(s, cur)), next = S.find(s => s.who === p && (s.b === cur.a || s.a === cur.b)); return { p, bad: !!(away || on), late: !!next, why: away ? away.why : on ? 'On call then' : next ? `Free, but on call ${next.b === cur.a ? 'just before' : 'just after'}` : 'Free' }; }).sort((x, y) => x.bad - y.bad || x.late - y.late);
+  $('who').innerHTML = rank.map((r, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${r.p}" ${i ? '' : 'checked'} ${r.bad ? 'disabled' : ''}><span class="ui-choice__text"><span>${P[r.p].n}</span><span class="ui-small ui-muted">${r.why}</span></span></label>`).join('');
+  say(); ui.open('find');
+}
+const chosen = () => document.querySelector('[name=w]:checked')?.value;
+const say = () => { $('send').textContent = `Ask ${first(chosen())}`; };
+$('who').addEventListener('change', say);
+$('send').addEventListener('click', () => { const s = cur; s.ask = chosen(); ui.close('find'); draw(); ui.toast(`${first(s.ask)} was asked. The shift stays yours until then.`, { action: 'Undo', onAction() { delete s.ask; draw(); } }); });
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.find) openFind(+b.dataset.find); if (b.dataset.back) { const s = S.find(s => s.id === +b.dataset.back), who = s.ask; delete s.ask; draw(); document.querySelector(`[data-find="${s.id}"]`)?.focus(); ui.toast(`${first(who)} no longer needs to answer`); } });
+$('ask').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = S.find(s => s.id === req.id), old = { ...req }, was = s.who;
+  if (b.id === 'yes') { s.was = was; s.who = ME; } req = null; draw(); $('seg').querySelector('button').focus();
+  ui.toast(b.id === 'yes' ? `You cover for ${first(was)}. ${first(was)} was told.` : `${first(was)} was told that you can’t`, { kind: b.id === 'yes' ? 'good' : 'info', action: 'Undo', onAction() { s.who = was; delete s.was; req = old; draw(); } }); });
+$('seg').addEventListener('ui:change', e => { only = e.detail.value; draw(); });
+$('cal').addEventListener('click', () => ui.toast('Your shifts now show in your calendar, and follow every change', { kind: 'good' }));
+if (ui.state === 'asked') S[4].ask = 'aisha';
+if (ui.state === 'my-shifts') { only = 'me'; [...$('seg').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'me')); }
+if (ui.state === 'none') { S = S.filter(s => s.who !== ME); req = null; only = 'me'; [...$('seg').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'me')); }
+draw();
+if (ui.state === 'get-cover') queueMicrotask(() => openFind(5));
+</script>
+</body>
+</html>

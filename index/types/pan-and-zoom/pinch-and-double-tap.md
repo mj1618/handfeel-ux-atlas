@@ -75,3 +75,4 @@ This is the phone form. Give the picture the whole screen, and keep 24 px at the
 - [Zoom buttons and drag](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-buttons.md): Minus, percentage and plus in a corner. Drag to move, or use the wheel, a pinch or keys.
 - [Full-screen zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/full-screen-zoom.md) in Product image zoom and size views: Press the picture and it fills the screen; pinch, scroll or press to go closer.
 - [Image lightbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
+- Alternative to [Pinch to zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/pinch-to-zoom.md) in Touch gestures: Two fingers apart make it larger, a double tap jumps to a spot, one finger moves it.

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-call timeline by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pc1{--p:var(--c1)}.pc2{--p:var(--c2)}.pc3{--p:var(--c3)}.pc4{--p:var(--c4)}.pc5{--p:var(--c5)}.pc6{--p:var(--c6)}
+.end-note{margin-top:var(--sp-6)}
+.grid { --label: 190px; --sum: 150px; position: relative; }
+.r { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) var(--sum); align-items: stretch; border-top: 1px solid var(--line); }
+.r.head { border-top: 0; font-size: var(--fs-13); color: var(--text-muted); }
+.r.head > span:last-child, .sum { padding-left: var(--sp-4); }
+.wk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.wk span { padding: var(--sp-1) 0 var(--sp-2) 6px; border-left: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.name { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; padding: var(--sp-2) var(--sp-2) var(--sp-2) 0; }
+.sum { display: grid; align-content: center; font-size: var(--fs-13); }
+.track { position: relative; height: 60px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6)); }
+.r.is-over .track { background-color: var(--wash-accent); }
+.bar { position: absolute; top: 10px; bottom: 10px; border: 1px solid var(--p); border-radius: var(--r-md); background: color-mix(in oklab, var(--p) 24%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: 600; cursor: grab; padding: 0 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; touch-action: pan-y; }
+.bar.is-bad { --p: var(--bad); }
+.bar.is-drag { cursor: grabbing; box-shadow: var(--shadow); z-index: 3; pointer-events: none; }
+.leave { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; font-size: var(--fs-12); color: var(--text-muted); overflow: hidden; background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); }
+.leave b { font-weight: 400; background: var(--surface); padding: 0 4px; border-radius: var(--r-sm); }
+.now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+@media (min-width: 641px) { #move { width: 320px; } }
+.fix { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.fix p { margin: 0; flex: 1 1 280px; }
+@media (max-width: 760px) { .r { grid-template-columns: minmax(0, 1fr) auto; } .r > .wk, .r > .track { grid-column: 1 / -1; grid-row: 2; } .r.head > span { display: none; } .sum { align-content: center; justify-items: end; text-align: right; } .bar { font-size: var(--fs-12); } .wk span { font-size: var(--fs-12); padding-left: 3px; } .track { height: 56px; } .bar { top: 6px; bottom: 6px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who takes which week</h1></div>
+    <p class="ui-pagehead__lead">Online shop on call, 28 December to 7 February.</p></header>
+  <div class="ui-alert ui-alert--bad" id="fix"></div>
+  <section class="grid" id="grid" aria-label="On-call weeks per person"></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="move" popover aria-labelledby="mv-t"></div>
+<script>
+/* Shared by all options: the people, and time as hours since Monday 28 December 2026, 0:00 */
+const P = {
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, tel: '0491 570 006' },
+  tom: { n: 'Tom Whitfield', i: 'TW', c: 1, tel: '0491 570 156' },
+  aisha: { n: 'Aisha Karim', i: 'AK', c: 3, tel: '0491 570 157' },
+  lukas: { n: 'Lukas Brandt', i: 'LB', c: 2, tel: '0491 570 158' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 4, tel: '0491 570 159' },
+  ravi: { n: 'Ravi Menon', i: 'RM', c: 6, tel: '0491 570 110' }
+};
+const first = id => P[id].n.split(' ')[0];
+const $ = id => document.getElementById(id);
+const NOW = 14 + 10 / 60, DAY = 24, WEEK = 168;
+const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateOf = h => new Date(2026, 11, 28 + Math.floor(h / 24));
+const dow = h => DN[((Math.floor(h / 24) % 7) + 7) % 7];
+const dayText = h => { const d = dateOf(h); return `${dow(h)} ${d.getDate()} ${MN[d.getMonth()]}`; };
+const timeText = h => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440, H = Math.floor(m / 60), M = m % 60; return `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const when = h => `${dayText(h)}, ${timeText(h)}`;
+const avatar = (id, size = '') => `<span class="ui-avatar ui-avatar--${P[id].c} ${size}" aria-hidden="true">${P[id].i}</span>`;
+/* people take turns: one after the other, len hours each */
+const turns = (people, start, len, from, to) => { const out = []; for (let k = Math.floor((from - start) / len); start + k * len < to; k++) out.push({ a: start + k * len, b: start + (k + 1) * len, who: people[((k % people.length) + people.length) % people.length] }); return out; };
+/* what counts: the first list that has somebody wins; gaps come out with who: null */
+function resolve(lists, from, to) {
+  const cuts = [...new Set([from, to, ...lists.flat().flatMap(s => [s.a, s.b])])].filter(x => x >= from && x <= to).sort((x, y) => x - y), out = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const a = cuts[i], b = cuts[i + 1]; let hit = null, src = -1;
+    lists.some((l, n) => { const s = l.find(s => s.a <= a && s.b >= b); if (s) { hit = s; src = n; } return !!s; });
+    const last = out[out.length - 1];
+    if (last && last.who === (hit ? hit.who : null) && last.src === src) last.b = b; else out.push({ a, b, who: hit ? hit.who : null, src });
+  }
+  return out;
+}
+const IDS = ['priya', 'tom', 'aisha', 'lukas', 'mei'];
+/* w = week number; a week runs from Monday 9 am to Monday 9 am */
+let W = ['priya', 'tom', 'aisha', 'lukas', 'mei', 'priya'];
+const LEAVE = [{ who: 'aisha', a: 14, b: 19, t: 'Leave' }, { who: 'lukas', a: 7, b: 12, t: 'Leave' }], HOL = { 0: 'New Year’s Day', 4: 'Australia Day' };
+const clash = (w, p) => LEAVE.some(l => l.who === p && l.a < w * 7 + 7 && l.b > w * 7), wkText = w => { const a = w * WEEK, x = dateOf(a), y = dateOf(a + WEEK); return `${x.getDate()} ${MN[x.getMonth()]} to ${y.getDate()} ${MN[y.getMonth()]}`; };
+const X = d => d / 42 * 100;
+let cur = 0;
+function draw() {
+  const bad = W.map((p, w) => clash(w, p) ? w : -1).filter(w => w >= 0);
+  $('fix').hidden = !bad.length;
+  if (bad.length) { const w = bad[0], p = W[w]; $('fix').innerHTML = `${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${first(p)} is on call while on leave</p><p>${wkText(w)}</p></div><button class="ui-btn ui-btn--sm" data-w="${w}">Give it to somebody</button>`; }
+  $('grid').innerHTML = `<div class="r head"><span></span><div class="wk">${W.map((_, w) => { const d = dateOf(w * WEEK); return `<span>${d.getDate()} ${MN[d.getMonth()]}</span>`; }).join('')}</div><span>In these 6 weeks</span></div>` + IDS.map(p => {
+    const mine = W.map((q, w) => q === p ? w : -1).filter(w => w >= 0), hol = mine.filter(w => HOL[w]).length;
+    return `<div class="r" data-p="${p}"><div class="name">${avatar(p)}<span class="ui-truncate">${P[p].n}</span></div><div class="track">${LEAVE.filter(l => l.who === p).map(l => `<span class="leave" style="left:${X(l.a)}%;width:${X(l.b - l.a)}%"><b>${l.t}</b></span>`).join('')}${mine.map(w => `<button class="bar pc${P[p].c} ${clash(w, p) ? 'is-bad' : ''}" data-w="${w}" aria-label="${P[p].n}, ${wkText(w)}${clash(w, p) ? ', on leave then' : ''}. Move" style="left:calc(${X(w * 7 + .375)}% + 1px);width:calc(${X(7)}% - 2px)">${clash(w, p) ? 'On leave' : 'On call'}</button>`).join('')}<i class="now" style="left:${X(NOW / 24)}%"></i></div><div class="sum"><span>${mine.length === 1 ? '1 week' : mine.length ? mine.length + ' weeks' : 'None'}</span>${hol ? `<span class="ui-muted">${hol === 1 ? '1 public holiday' : hol + ' public holidays'}</span>` : ''}</div></div>`; }).join('');
+}
+function give(w, p, swap = null) {
+  const old = W.slice(), was = W[w]; if (p === was) return; W[w] = p; if (swap !== null) W[swap] = was; draw();
+  document.querySelector(`.bar[data-w="${w}"]`)?.focus();
+  ui.toast(swap !== null ? `${first(p)} and ${first(was)} swapped weeks` : `${first(p)} takes ${wkText(w)}`, { kind: clash(w, p) ? 'warn' : 'good', action: 'Undo', onAction() { W = old; draw(); } });
+}
+function openMove(w, by) {
+  cur = w; const was = W[w];
+  $('move').innerHTML = `<h2 class="ui-heading" id="mv-t" style="margin:0 0 4px">${wkText(w)}</h2><p class="ui-small ui-muted" style="margin:0 0 12px">${P[was].n} is on call</p><ul class="ui-list ui-list--flush">${IDS.filter(p => p !== was).map(p => { const s = W.findIndex((q, i) => q === p && i > 0 && i !== w && !clash(i, was)), off = clash(w, p);
+    return `<li class="ui-list__row" style="flex-wrap:wrap"><span class="ui-two ui-list__main"><span>${P[p].n}</span><small>${off ? 'On leave then' : s >= 0 ? 'Has ' + wkText(s) : W.includes(p) ? 'On call this week' : 'Has no week yet'}</small></span><span class="ui-row">${off ? '' : `${s > 0 && w > 0 ? `<button class="ui-btn ui-btn--sm" data-give="${p}" data-swap="${s}" aria-label="Swap weeks with ${first(p)}">Swap</button>` : ''}<button class="ui-btn ui-btn--sm" data-give="${p}" aria-label="Give the week to ${first(p)}">Give</button>`}</span></li>`; }).join('')}</ul>`;
+  ui.open('move', by);
+}
+$('move').addEventListener('click', e => { const b = e.target.closest('[data-give]'); if (!b) return; ui.hide($('move')); give(cur, b.dataset.give, b.dataset.swap === undefined ? null : +b.dataset.swap); });
+let dragged = false;
+document.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; if (dragged) { dragged = false; return; } openMove(+b.dataset.w, b); });
+$('grid').addEventListener('keydown', e => { const b = e.target.closest('.bar'); if (!b || !e.altKey || !/Arrow(Up|Down)/.test(e.key)) return; e.preventDefault(); const w = +b.dataset.w, i = IDS.indexOf(W[w]) + (e.key === 'ArrowDown' ? 1 : -1); if (IDS[i]) give(w, IDS[i]); });
+$('grid').addEventListener('pointerdown', e => { const b = e.target.closest('.bar'); dragged = false; if (!b || e.button) return; const y0 = e.clientY, x0 = e.clientX; let on = false, over = null;
+  const mv = ev => { if (!on && Math.hypot(ev.clientY - y0, ev.clientX - x0) < 6) return; if (!on) { on = true; b.classList.add('is-drag'); } b.style.transform = `translateY(${ev.clientY - y0}px)`; const r = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.r[data-p]') || null; if (r !== over) { over?.classList.remove('is-over'); r?.classList.add('is-over'); over = r; } };
+  const up = ev => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); over?.classList.remove('is-over'); b.classList.remove('is-drag'); b.style.transform = ''; if (on) { dragged = true; setTimeout(() => dragged = false, 0); if (over && ev.type === 'pointerup') give(+b.dataset.w, over.dataset.p); } };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+if (ui.state === 'no-conflict') W = ['priya', 'tom', 'mei', 'lukas', 'aisha', 'priya'];
+if (ui.state === 'uneven') W = ['priya', 'tom', 'priya', 'lukas', 'priya', 'priya'];
+draw();
+if (ui.state === 'move-a-week') queueMicrotask(() => openMove(2, document.querySelector('.bar[data-w="2"]')));
+</script>
+</body>
+</html>

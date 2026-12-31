@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tint and shade scale maker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.ed { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; }
+.canvas { background: var(--surface-2); display: grid; place-items: center; padding: 32px; min-width: 0; box-sizing: border-box; }
+.panel { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; box-sizing: border-box; min-width: 0; }
+.panel h1 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.swt { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 5px; background: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); }
+@media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .canvas { padding: 20px 16px; } .panel { border-left: 0; border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 2; max-height: 50dvh; overflow: auto; padding: 16px; box-shadow: var(--shadow); border-radius: 16px 16px 0 0; } }
+.t { max-width: 1160px; margin: 0 auto; padding: 32px; box-sizing: border-box; display: grid; gap: 28px; } .top { display: flex; align-items: end; gap: 16px 24px; flex-wrap: wrap; } .top .ui-field { width: 230px; } .top .r { width: 170px; } .top #copy { margin-left: auto; }
+.hexr { display: flex; gap: 8px; } .hexr input[type=color] { width: 52px; height: var(--h-lg); padding: 2px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); flex: none; } .hexr .ui-input { min-width: 0; }
+.ramp { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); } .ramp button { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 12px 8px; border: 0; background: var(--k); color: var(--f); font: 400 12px var(--font-ui); text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .ramp button b { font-size: 16px; font-weight: 600; } .ramp button:focus-visible { outline: 3px solid var(--f); outline-offset: -6px; } .ramp .tag { position: absolute; left: 8px; top: 12px; font-weight: 600; }
+.key { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); margin-top: 10px; font-size: 13px; color: var(--text-muted); } .key span { border-top: 3px solid var(--line-press); padding: 6px 4px 0 0; margin-right: 6px; } .err { min-height: 0; }
+.ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; } .ex > div { padding: 24px; border-radius: 14px; display: grid; gap: 14px; justify-items: start; font-size: 15px; } .ex b { font-size: 18px; } .ex i { font-style: normal; padding: 10px 16px; border-radius: 8px; font-weight: 500; }
+.pop { width: 260px; display: grid; gap: 14px; }
+@media (max-width: 640px) { .pop { width: 100%; } }
+@media (max-width: 760px) { .t { padding: 16px; gap: 20px; } .top .ui-field { width: 100%; } .top .r { width: calc(50% - 12px); } .top #copy { width: 100%; } .ramp { grid-template-columns: minmax(0, 1fr); height: auto; } .ramp button { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 0 14px; font-size: 14px; } .ramp button b { width: 40px; } .ramp .tag { position: static; margin-left: auto; order: 9; } .key { display: none; } }
+</style>
+</head>
+<body>
+<main class="t"><h1 class="ui-sr">Tint and shade scale maker</h1>
+<div class="top"><div class="ui-field"><label class="ui-label" for="hex">Your colour</label><div class="hexr"><input type="color" id="pc" aria-label="Pick a colour"><input class="ui-input" id="hex" spellcheck="false" aria-describedby="er"></div></div>
+<div class="ui-field r"><label class="ui-label" for="lo">Lightest</label><input class="ui-range" type="range" id="lo" min="88" max="99" value="97"></div><div class="ui-field r"><label class="ui-label" for="hi">Darkest</label><input class="ui-range" type="range" id="hi" min="12" max="34" value="24"></div>
+<button class="ui-btn ui-btn--primary ui-btn--lg" id="copy">Copy as CSS</button><p class="ui-error" id="er" style="width:100%;margin:0" hidden>Write the colour with 6 letters or digits, like 1D5FBF</p></div>
+<div><div class="ramp" id="ramp"></div><div class="key" id="key"></div></div><div class="ex" id="ex"></div></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="One step"><div class="pop" id="popin"></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const okHex = s => { s = s.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(s)) s = '#' + [...s.slice(1)].map(c => c + c).join(''); return /^#[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : null; };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const lum = h => { const [r, g, b] = rgb(h).map(lin); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const N = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950], EVEN = [0, .045, .125, .235, .36, .49, .6, .71, .81, .9, 1];
+/* OKLCH: equal steps of L look equally far apart, whatever the hue. */
+function toLch(h) { const [r, g, b] = rgb(h).map(lin), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b), A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s; return [.2104542553 * l + .793617785 * m - .0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)]; }
+function raw(L, C, H) { const a = C * Math.cos(H), b = C * Math.sin(H), l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s]; }
+function toHex(L, C, H) { let c = C, v = raw(L, c, H); while (c > 0 && v.some(x => x < -.0005 || x > 1.0005)) { c = Math.max(0, c - .003); v = raw(L, c, H); } return '#' + v.map(x => { x = Math.min(1, Math.max(0, x)); x = x <= .0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055; return Math.round(x * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase(); }
+let base = '#1D5FBF', hand = {}, steps = [], at = 0;
+function make() { const [L, C, H] = toLch(base), a = +$('lo').value / 100, z = +$('hi').value / 100, T = EVEN.map(e => a + (z - a) * e); at = T.reduce((m, t, i) => Math.abs(t - L) < Math.abs(T[m] - L) ? i : m, 0);
+  steps = T.map((t, i) => { if (hand[i]) return hand[i]; if (i === at) return base; const l = i < at ? a + (L - a) * EVEN[i] / EVEN[at] : L + (z - L) * (EVEN[i] - EVEN[at]) / (1 - EVEN[at]), far = i < at ? (l - L) / (1.02 - L) : (L - l) / L; return toHex(l, C * (1 - .92 * Math.pow(Math.max(0, far), i < at ? 1.15 : 2)), H); }); }
+const ink = h => ratio(h, '#FFFFFF') >= 4.5 ? '#FFFFFF' : ratio(h, '#000000') >= 4.5 ? '#000000' : '#FFFFFF';
+function draw() { make(); const el = $('ramp'); if (el.children.length !== 11) { el.innerHTML = N.map((n, i) => `<button data-i="${i}" id="r${i}"></button>`).join(''); }
+  steps.forEach((h, i) => { const b = el.children[i], r = ratio(h, '#FFFFFF'); b.style.cssText = `--k:${h};--f:${ink(h)}`; b.innerHTML = `${i === at && !hand[i] ? '<span class="tag">Yours</span>' : hand[i] ? '<span class="tag">By hand</span>' : ''}<b>${N[i]}</b><span>${h}</span>`; b.setAttribute('aria-label', `${N[i]}, ${h}${i === at ? ', your colour' : ''}, contrast with white ${r.toFixed(1)}`); });
+  const w = steps.findIndex(h => ratio(h, '#FFFFFF') >= 4.5), k = w < 0 ? 11 : w; $('key').innerHTML = `${k ? `<span style="grid-column:span ${k}">Black text is easy to read</span>` : ''}${w >= 0 ? `<span style="grid-column:span ${11 - k}">White text is easy to read</span>` : ''}`;
+  const b = Math.max(at, 5), f = steps[b], dark = steps[Math.min(10, Math.max(8, 8))]; $('ex').innerHTML = [[steps[0], steps[9], f], [steps[10], steps[1], steps[3]]].map(([bg, tx, bt]) => `<div style="background:${bg};color:${tx}"><b>Your order is on its way</b><span>Order 4179, arrives Thursday.</span><i style="background:${bt};color:${ink(bt)}">Follow it</i></div>`).join(''); }
+$('hex').oninput = () => { const v = okHex($('hex').value); if (v) { base = v; hand = {}; $('pc').value = v.toLowerCase(); $('er').hidden = true; $('hex').removeAttribute('aria-invalid'); draw(); } };
+$('hex').onchange = () => { const ok = okHex($('hex').value); $('er').hidden = !!ok; if (ok) $('hex').value = ok; else $('hex').setAttribute('aria-invalid', 'true'); };
+$('pc').oninput = () => { base = $('pc').value.toUpperCase(); $('hex').value = base; hand = {}; $('er').hidden = true; $('hex').removeAttribute('aria-invalid'); draw(); }; $('lo').oninput = $('hi').oninput = draw;
+$('ramp').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; const fill = () => { const h = steps[i]; $('cw').textContent = ratio(h, '#FFFFFF').toFixed(1); $('ck').textContent = ratio(h, '#000000').toFixed(1); $('hb').hidden = !hand[i]; };
+  $('popin').innerHTML = `<div class="ui-field"><label class="ui-label" for="sh">Step ${N[i]}</label><div class="hexr"><input type="color" id="sc" aria-label="Pick a colour" value="${steps[i].toLowerCase()}"><input class="ui-input" id="sh" value="${steps[i]}" spellcheck="false"></div></div><dl class="ui-dl"><dt>Contrast with white</dt><dd class="ui-num" id="cw"></dd><dt>Contrast with black</dt><dd class="ui-num" id="ck"></dd></dl><div class="ui-row"><button class="ui-btn" id="cp">Copy colour</button><button class="ui-btn ui-btn--ghost" id="hb">Even again</button></div>`; fill();
+  $('cp').onclick = () => { ui.hide($('pop')); b.focus(); ui.toast(steps[i] + ' copied'); }; $('hb').onclick = () => { delete hand[i]; draw(); $('sh').value = steps[i]; $('sc').value = steps[i].toLowerCase(); fill(); $('sh').focus(); };
+  const put = v => { hand[i] = v; draw(); fill(); }; $('sc').oninput = () => { $('sh').value = $('sc').value.toUpperCase(); put($('sh').value); }; $('sh').oninput = () => { const v = okHex($('sh').value); if (v) { $('sc').value = v.toLowerCase(); put(v); } }; ui.show($('pop'), b); $('sh').focus(); };
+$('copy').onclick = () => { const css = steps.map((h, i) => `--brand-${N[i]}: ${h};`).join('\n'); navigator.clipboard?.writeText(css).catch(() => {}); ui.toast('11 steps copied as --brand-50 to --brand-950'); };
+document.addEventListener('ui:state', () => { base = { 'light-colour': '#F2B807', grey: '#6B7280' }[ui.state] || base; if (ui.state === 'one-step-by-hand') hand = { 1: '#D6E8FF' }; $('hex').value = base; $('pc').value = base.toLowerCase(); if (ui.state === 'wrong-code') { $('hex').value = '1D5F'; $('hex').setAttribute('aria-invalid', 'true'); $('er').hidden = false; } draw(); });
+</script>
+</body>
+</html>

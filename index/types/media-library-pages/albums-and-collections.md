@@ -118,6 +118,7 @@ Album covers in two columns, and the tabs scroll sideways. Inside an album the n
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Portfolio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages.md): Judge somebody’s work in a minute, and get in touch.
 - Alternative to [Photo timeline by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/photo-timeline-by-date.md): All pictures in the order they were taken, day by day, with a year rail to jump along.
+- Alternative to [Album cover grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/album-cover-grid.md) in Music libraries and playlists: Your albums as large covers. Press one to open it, or its round button to play it.
 
 ## Tested by agents, not by people
 

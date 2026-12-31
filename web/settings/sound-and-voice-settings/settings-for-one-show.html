@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playback settings for one show</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+/* this option */
+main { max-width: 920px; } .panes { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; } .show { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; } .show:hover { background: var(--wash-1); } .show[aria-current="true"] { background: var(--wash-accent); } .show:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cover { flex: none; width: 48px; height: 48px; border-radius: 10px; background: color-mix(in oklab, var(--c) 26%, var(--surface)); display: grid; place-items: center; color: var(--text); font-weight: var(--fw-strong); } .top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; } .top .cover { width: 72px; height: 72px; font-size: 20px; } .top h2 { font-size: 20px; line-height: 28px; }
+.set .ui-stepper { flex: none; } .own { color: var(--accent); font-weight: var(--fw-medium); } .mini { display: inline-block; min-height: 24px; padding: 3px 4px; margin: -3px -4px; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; } .foot { margin-top: 20px; } #back { margin: 0 0 12px -8px; }
+.set__t small { min-height: 18px; }
+@media (min-width: 761px) { #back { display: none; } }
+@media (max-width: 760px) { .panes { grid-template-columns: minmax(0, 1fr); } .panes.is-one .shows, .panes:not(.is-one) .one { display: none; } .set .ui-segment { display: flex; } .set .ui-segment button { flex: 1; } main:has(.is-one) > h1 { display: none; } }
+@media (max-width: 640px) { .set:has(.ui-segment) { flex-wrap: wrap; } .set:has(.ui-segment) > .set__t { flex: 1 1 100%; } .set > .ui-segment { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">Your shows</h1>
+  <div class="panes is-one" id="panes"><nav class="shows" aria-label="Shows"><ul id="shows"></ul></nav><section class="one" id="one" aria-live="off" tabindex="-1"></section></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* ---- this option ---- */
+const ALL = { speed: 1, intro: 0, silence: false, next: true }, SPEEDS = [1, 1.2, 1.5, 2];
+let shows, at = 0; const own = (s) => Object.keys(s.own);
+const words = { speed: (v) => v + '×', intro: (v) => v ? `skips ${v} s` : 'no skipping', silence: (v) => v ? 'cuts silence' : 'keeps silence', next: (v) => v ? 'plays the next' : 'stops at the end' };
+const sum = (s) => own(s).length ? own(s).map((k) => words[k](s.own[k])).join(', ') : 'As all shows';
+const val = (k) => shows[at].own[k] ?? ALL[k];
+const cover = (s) => `<span class="cover" style="--c:var(--c${s.c})" aria-hidden="true">${s.name.match(/\b[A-Z]/g).slice(-2).join('')}</span>`;
+const list = () => { $('#shows').innerHTML = shows.map((s, i) => `<li><button class="show" type="button" data-i="${i}" aria-current="${i === at}">${cover(s)}<span class="ui-two"><span>${s.name}</span><small class="${own(s).length ? 'own' : ''}">${sum(s)}</small></span></button></li>`).join(''); };
+const line = (k, all) => k in shows[at].own ? `Only this show. All others: ${all}. <button class="mini" type="button" data-reset="${k}">Use that</button>` : 'As all shows';
+const lines = () => { $('[data-l="speed"]').innerHTML = line('speed', '1×'); $('[data-l="intro"]').innerHTML = line('intro', '0 s'); $('[data-l="silence"]').innerHTML = line('silence', 'off'); $('[data-l="next"]').innerHTML = line('next', 'on'); $('#clear').hidden = !own(shows[at]).length; list(); };
+const draw = () => { const s = shows[at]; $('#one').innerHTML = `<button class="ui-btn ui-btn--ghost" type="button" id="back">${icon('chevron-left')}Your shows</button><div class="top">${cover(s)}<div><h2>${s.name}</h2><p class="ui-muted">These settings are for this show only</p></div></div>
+  <div class="set"><span class="set__t"><span id="l1">Speed</span><small data-l="speed"></small></span><span class="ui-segment" role="group" aria-labelledby="l1" id="speed">${SPEEDS.map((v) => `<button type="button" data-value="${v}" aria-pressed="${val('speed') === v}">${v}×</button>`).join('')}</span></div>
+  <div class="set"><span class="set__t"><label for="intro">Skip the first seconds</label><small data-l="intro"></small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="5 seconds less">${icon('minus', 'sm')}</button><input class="ui-input" id="intro" type="number" min="0" max="180" step="5" value="${val('intro')}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="5 seconds more">${icon('plus', 'sm')}</button></div></div>
+  <div class="set"><span class="set__t"><label for="silence">Cut out silence</label><small data-l="silence"></small></span><input class="ui-switch" type="checkbox" role="switch" id="silence" ${val('silence') ? 'checked' : ''}></div>
+  <div class="set"><span class="set__t"><label for="next">Play the next episode</label><small data-l="next"></small></span><input class="ui-switch" type="checkbox" role="switch" id="next" ${val('next') ? 'checked' : ''}></div>
+  <div class="foot"><button class="ui-btn" type="button" id="clear">Use the settings for all shows</button></div>`; lines(); };
+const change = (k, v) => { if (v === ALL[k]) delete shows[at].own[k]; else shows[at].own[k] = v; lines(); };
+$('#one').addEventListener('ui:change', (e) => { if (e.target.closest('#speed')) change('speed', +e.detail.value); });
+$('#one').addEventListener('input', (e) => { if (e.target.id === 'intro' && e.target.value !== '') change('intro', Math.max(0, Math.min(180, Math.round(+e.target.value) || 0))); }); $('#one').addEventListener('change', (e) => { if (e.target.id === 'intro') { const v = Math.max(0, Math.min(180, Math.round(+e.target.value) || 0)); e.target.value = v; change('intro', v); } if (['silence', 'next'].includes(e.target.id)) change(e.target.id, e.target.checked); });
+const undoable = (text, before) => ui.toast(text, { action: 'Undo', onAction: () => { shows[before.at].own = before.own; at = before.at; draw(); } });
+$('#one').addEventListener('click', (e) => { const r = e.target.closest('[data-reset]'), before = { at, own: { ...shows[at].own } }; if (r) { const k = r.dataset.reset; delete shows[at].own[k]; draw(); (k === 'speed' ? $('#speed [aria-pressed="true"]') : $('#' + k)).focus(); undoable('Same as all shows again', before); } if (e.target.closest('#clear')) { shows[at].own = {}; draw(); $('#one').focus(); undoable(`${shows[at].name} plays like all shows again`, before); } if (e.target.closest('#back')) { $('#panes').classList.remove('is-one'); $(`[data-i="${at}"]`).focus(); } });
+$('#shows').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; at = +b.dataset.i; $('#panes').classList.add('is-one'); draw(); (matchMedia('(max-width: 760px)').matches ? $('#back') : $(`[data-i="${at}"]`)).focus(); });
+onState((st) => { shows = [{ name: 'The Morning Ledger', c: 1, own: { speed: 1.5, intro: 35 } }, { name: 'Small Shop Stories', c: 2, own: {} }, { name: 'Slow Italian for Work', c: 3, own: { speed: 1.2, silence: true, next: false } }, { name: 'Customers First, with Priya Raghunathan', c: 4, own: {} }]; at = st === 'as-all-shows' ? 1 : 0; $('#panes').classList.toggle('is-one', st !== 'list-of-shows'); draw(); });
+</script>
+</body>
+</html>

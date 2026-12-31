@@ -93,6 +93,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
 - Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
 - Alternative to [Reminder with snooze](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/comes-up-with-snooze.md) in Reminders and appointment reminders: When it is due, a card says what it is: open it, mark it done, or get it again in an hour.
+- Alternative to [Urgent announcement (alert)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/urgent-announcement.md) in Text for screen readers: Cuts the reader off in the middle of a sentence and says the message at once.
 
 ## Tested by agents, not by people
 

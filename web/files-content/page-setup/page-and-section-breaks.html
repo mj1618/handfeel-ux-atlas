@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page and section breaks in the text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+.bar { box-sizing: border-box; min-height: 60px; padding: var(--sp-3) var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 6; }
+.bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+.desk { min-width: 0; padding: var(--sp-6); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-6); align-content: flex-start; }
+.side { box-sizing: border-box; min-height: calc(100vh - 61px); padding: var(--sp-6); background: var(--surface); border-left: 1px solid var(--line); display: grid; gap: var(--sp-5); align-content: start; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+/* paper is always light: bright colours of a dark theme get dark enough to read on it */
+body { --raw-a: var(--accent); --raw-g: var(--good); --raw-b: var(--bad); } .ui-paper.sheet { --accent: oklch(from var(--raw-a) min(l, .45) c h); --good: oklch(from var(--raw-g) min(l, .45) c h); --bad: oklch(from var(--raw-b) min(l, .48) c h); --wash-accent: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+/* A sheet has the real size of the paper. On the screen it is only scaled with zoom, so what you see is what prints. */
+.ui-paper.sheet { zoom: var(--z, .5); transition: none !important; box-sizing: border-box; flex: none; position: relative; max-width: none; margin: 0; padding: 0; width: var(--w); height: var(--h); border-radius: 0; overflow: hidden; font-size: 10pt; line-height: 1.5; }
+.sheet .body { position: absolute; }
+.ui-paper.measure { zoom: 1; position: absolute; left: 0; top: 0; visibility: hidden; height: auto; pointer-events: none; overflow: visible; }
+.sheet .b { display: flow-root; } .sheet h2 { font-size: 20pt; line-height: 1.2; padding: 0 0 5mm; letter-spacing: -.02em; } .sheet h3 { font-size: 13pt; line-height: 1.3; padding: 4mm 0 2mm; } .sheet .b p { padding: 0 0 3mm; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9pt; line-height: 1.4; } .sheet :is(th, td) { padding: 1.5mm 1.5mm 1.5mm 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .sheet th { font-weight: 600; border-bottom: 1px solid var(--text); } .sheet .n { text-align: right; padding-right: 0; padding-left: 2mm; font-variant-numeric: tabular-nums; } .sheet .grp td { font-weight: 600; padding-top: 3.5mm; }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } .side { min-height: 0; border: 0; border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .desk { padding: var(--sp-5) var(--sp-4); gap: var(--sp-4); } .bar { padding: var(--sp-3) var(--sp-4); } }
+@media print { @page { size: A4; margin: 0; } @page wide { size: A4 landscape; margin: 0; } .sheet.is-wide { page: wide; } body { background: none; } .bar, .side, .ui-dialog, .screen { display: none !important; } .bench { display: block; } .desk { display: block; padding: 0; } .ui-paper.sheet { zoom: 1; box-shadow: none; break-after: page; height: calc(var(--h) - .4mm); } }
+/* ---- this option ---- */
+.desk { padding-bottom: 96px; }
+.desk .sheet { overflow: visible; } .sheet .body { overflow: visible; }
+.sheet [data-i] { position: relative; } .sheet .b { cursor: text; } .sheet .b:hover { background: color-mix(in oklab, var(--accent) 6%, transparent); }
+.sheet .is-here::before { content: ''; position: absolute; left: -4mm; right: -4mm; top: -1px; height: 3px; background: var(--accent); }
+.sheet table.is-here { position: relative; }
+.mark { display: flex; align-items: center; gap: 3mm; padding: 3mm 0; font-size: 12pt; color: var(--accent); } .mark::before, .mark::after { content: ''; flex: 1; border-top: 2px dashed currentColor; } .mark > span { display: inline-flex; align-items: center; border: 1.5px solid currentColor; border-radius: 99px; background: var(--surface); } .mark button { min-width: 42px; min-height: 42px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; padding: 0 12px; border-radius: 99px; } .mark button + button { padding: 0 10px 0 4px; } .mark button:hover { background: var(--wash-accent); } .mark .ui-icon { width: 16px; height: 16px; vertical-align: middle; }
+.no-marks .mark { display: none; }
+.pn { position: absolute; bottom: 8mm; left: 0; right: 0; text-align: center; font-size: 9pt; color: var(--text-muted); }
+@media screen and (max-width: 860px) { .mark { font-size: 20pt; } .mark button { min-height: 72px; padding: 0 24px; } .mark button + button { padding: 0 24px 0 8px; } .mark .ui-icon { width: 32px; height: 32px; } .bar h1 { flex-basis: 100%; } }
+@media print { .mark { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Office fit-out for Greenhill Dental</h1>
+  <button class="ui-btn" id="brk" data-ui-key="mod+enter" data-ui-tip="Start a new page here" data-ui-tip-key="mod+enter"><i data-ui-icon="file"></i>Page break</button>
+  <button class="ui-btn" id="lan"><i data-ui-icon="refresh"></i><span id="lant">Landscape page</span></button>
+  <button class="ui-btn ui-btn--toggle" id="show" aria-pressed="true">Marks</button></header>
+<main class="desk" id="desk" aria-label="Document"></main>
+<div class="ui-menu" id="mm" popover role="menu" aria-label="Break"><button class="ui-menu__item" id="mup"><span>Move up one paragraph</span></button><button class="ui-menu__item" id="mdown"><span>Move down one paragraph</span></button><button class="ui-menu__item" id="mswap"><span></span></button><button class="ui-menu__item" id="moff"><span>Remove</span></button></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), MM = 96 / 25.4, PAPER = { A5: [148, 210], A4: [210, 297], A3: [297, 420], Letter: [216, 279], Legal: [216, 356] };
+const phone = matchMedia('(max-width: 860px)');
+/* the document: a quote for fitting out a practice */
+const ROOMS = { Reception: [['Counter in oak veneer, 3.2 m', 1, 4850], ['Seating for eight', 1, 2960], ['Acoustic ceiling panels', 24, 85], ['Paint, two coats', 62, 18.5], ['Vinyl floor, welded seams', 38, 74]], 'Treatment room 1': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 18, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 44, 18.5], ['Power and data points', 8, 145]], 'Treatment room 2': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 17, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 43, 18.5], ['Power and data points', 8, 145]], 'Treatment room 3': [['Cabinets with stone top', 1, 6900], ['Basin and sensor tap', 1, 1240], ['Vinyl floor, welded seams', 21, 74], ['Glazed door, 920 mm', 1, 1680], ['Paint, two coats', 48, 18.5], ['Power and data points', 10, 145]], 'Cleaning room': [['Stainless steel bench, 2.4 m', 1, 3150], ['Double sink', 1, 980], ['Extractor fan', 1, 760], ['Wall tiles to 2.1 m', 26, 112]], 'Staff kitchen': [['Kitchen units, 3 m', 1, 5200], ['Dishwasher and fridge', 1, 2380], ['Splashback tiles', 4, 128], ['Paint, two coats', 31, 18.5]], 'Whole site': [['Site set-up and protection', 1, 2400], ['Removal of old fittings', 1, 3850], ['Electrical certificate', 1, 620], ['Final clean', 1, 890], ['Project management, weeks', 6, 1450]] };
+const cash = (n) => ui.money(n, ''), COST = { t: 'table', cols: [46, 12, 20, 22], head: ['<tr><th>Item</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Amount</th></tr>'], rows: Object.entries(ROOMS).flatMap(([g, r]) => [{ g, h: `<tr class="grp"><td colspan="4">${g}</td></tr>` }, ...r.map(([a, q, p]) => ({ g, v: q * p, h: `<tr><td>${a}</td><td class="n">${q}</td><td class="n">${cash(p)}</td><td class="n">${cash(q * p)}</td></tr>` }))]) };
+const PLAN = { t: 'table', wide: true, cols: [17, 10, 10, 10, 10, 10, 10, 10, 13], head: ['<tr><th>Work</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5</th><th>Week 6</th><th>Week 7</th><th>Who</th></tr>'], rows: [['Protection and removal', 'All rooms', '', '', '', '', '', '', 'Site team'], ['Electrical and data', '', 'Rooms 1, 2', 'Room 3', '', '', 'Testing', '', 'Marlow Electrical'], ['Plumbing', '', 'Rooms 1, 2', 'Room 3, cleaning', 'Kitchen', '', '', '', 'Okafor Plumbing'], ['Floors', '', '', 'Rooms 1, 2', 'Room 3', 'Reception', '', '', 'Site team'], ['Cabinets and counter', '', '', '', 'Rooms 1, 2', 'Room 3', 'Reception', '', 'Lindqvist Joinery'], ['Paint', '', '', '', '', 'Rooms', 'Reception', '', 'Site team'], ['Clean and hand over', '', '', '', '', '', '', 'All rooms', 'Imogen Kerr']].map((r) => ({ h: `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>` })) };
+const para = (s) => ({ t: 'p', h: `<p>${s}</p>` }), head = (s) => ({ t: 'h', h: `<h3>${s}</h3>` });
+const DOC = [{ t: 'h', h: '<h2>Office fit-out for Greenhill Dental</h2>' }, para('Quote Q-1048, 28 December 2026, valid until 27 January 2027.'), para('Thank you for showing us the rooms at 14 Alder Street. This quote covers the full fit-out: reception, three treatment rooms, a cleaning room and a staff kitchen. The practice can stay open in the old rooms until the last week.'),
+  head('What you get'), para('We take out the old fittings, renew floors, walls, power and water, and build in new cabinets and counters. Everything is ready to use when we hand over. You deal with one person, Imogen Kerr, from the first day to the last.'), para('Dental chairs, X-ray equipment and compressors are not part of this quote. We prepare their connections to the drawings of your supplier, and check them together before the walls are closed.'),
+  head('Materials'), para('Floors are welded vinyl that can be cleaned with every common disinfectant. Cabinet fronts are laminate with sealed edges. Counter tops in the treatment rooms are stone, 20 mm thick, with a raised edge at the back.'), para('We bring samples of all colours before we order. Choices made by 15 January do not change the price or the dates.'),
+  head('Noise and dust'), para('Drilling happens before 8:30 in the morning and after 5:30 in the afternoon. Dust walls with zip doors stand between the work and your patients. The site is cleaned every evening.'), para('Two days are loud: Tuesday of week 1 and Thursday of week 2. We tell you a week ahead, so that you can plan appointments around them.'),
+  head('Timetable'), para('Work starts on Monday 1 February and takes seven weeks. The table shows who works where.'), PLAN,
+  head('Payment'), para('A third is due when you accept, a third when the floors are in, and the rest after we have walked through the finished rooms together. Small things that are still open are written down and done within ten working days.'),
+  head('Costs'), para('All amounts are in dollars without tax.'), COST, para('Total without tax: <b>$' + cash(COST.rows.reduce((s, r) => s + (r.v || 0), 0)) + '</b>')];
+/* fills page after page with whole blocks and whole rows, measured at real size */
+function table(b, rows, first, o) { const heads = first ? b.head : b.head.slice(0, o.repeat ?? 1); return `<table data-i="${b.i}"><colgroup>${b.cols.map((c) => `<col style="width:${c}%">`).join('')}</colgroup>${heads.length ? `<thead>${heads.join('')}</thead>` : ''}<tbody>${rows.map((r) => r.h).join('')}</tbody></table>`; }
+function paginate(blocks, o = {}) {
+  const pages = [], box = document.createElement('div'); box.className = 'ui-paper sheet measure'; box.setAttribute('aria-hidden', 'true'); document.body.append(box);
+  let land = !!o.land, page = null, room = 0;
+  const open = () => { let [w, h] = o.size || PAPER[o.paper || 'A4']; if (land) [w, h] = [h, w]; const m = o.margins ? o.margins(pages.length + 1) : [20, 20, 20, 20]; page = { w, h, m, land, html: '', from: null }; room = (h - m[0] - m[2]) * MM; pages.push(page); box.style.setProperty('--w', w - m[1] - m[3] + 'mm'); };
+  const size = (html) => { box.innerHTML = html; return box.scrollHeight; }, wrap = (b) => `<div class="b" data-i="${b.i}">${b.h}</div>`; open();
+  blocks.forEach((b, i) => {
+    b = { ...b, i }; if (b.t === 'break' || b.t === 'land' || b.t === 'port') { if (b.t !== 'break') land = b.t === 'land'; if (b.mark) page.html += b.mark(i); if (page.html || b.t === 'break') open(); else { pages.pop(); open(); } return; }
+    if (b.t !== 'table') { const html = wrap(b), h = size(html), nx = blocks[i + 1]; let need = h; if (b.t === 'h' && nx?.h) need += Math.min(size(wrap(nx)), 90); else if (b.t === 'h') need += 90; if (need > room && page.html) open(); page.html += html; room -= h; return; }
+    box.innerHTML = table(b, b.rows, true, o); const hh = [...box.querySelectorAll('thead tr')].map((r) => r.offsetHeight), rh = [...box.querySelectorAll('tbody tr')].map((r) => r.offsetHeight), all = hh.reduce((s, x) => s + x, 0), again = hh.slice(0, o.repeat ?? 1).reduce((s, x) => s + x, 0);
+    let rows = [], first = true; if (room < all + rh[0] + (rh[1] || 0)) open(); room -= all; const flush = () => { page.html += table(b, rows, first, o); first = false; rows = []; };
+    b.rows.forEach((r, k) => { const last = b.rows[k + 1], alone = r.g && !('v' in r) && last ? rh[k + 1] : 0; if (rh[k] + alone > room && rows.length) { flush(); open(); room -= again; if (o.cont && r.g && 'v' in r) { const c = { h: `<tr class="grp"><td colspan="${b.cols.length}">${r.g}, continued</td></tr>` }; rows.push(c); room -= rh[0]; } } rows.push(r); room -= rh[k]; }); flush();
+  });
+  box.remove(); if (pages.length > 1 && !pages.at(-1).html) pages.pop(); return pages;
+}
+const sheet = (p, n, all, extra = '') => `<article class="ui-paper sheet${p.land ? ' is-wide' : ''}" data-n="${n}" aria-label="Page ${n} of ${all}" style="--w:${p.w}mm;--h:${p.h}mm"><div class="body" style="inset:${p.m.map((x) => x + 'mm').join(' ')}">${p.html}</div>${extra}</article>`;
+/* ---- this option ---- */
+let doc = [], here = 0, past = [];
+const isMark = (b) => ['break', 'land', 'port'].includes(b.t), NAME = { break: 'Page break', land: 'Landscape from here', port: 'Portrait from here' };
+const mark = (t) => ({ t, mark: (i) => `<div class="mark" data-m="${i}"><span><button type="button" data-menu="${i}" aria-haspopup="menu">${NAME[t]}</button><button type="button" data-off="${i}" aria-label="Remove: ${NAME[t]}">${ui.icon('x')}</button></span></div>` });
+function draw() {
+  const p = paginate(doc, {}); $('desk').innerHTML = p.map((x, i) => sheet(x, i + 1, p.length, `<span class="pn">${i + 1}</span>`)).join('');
+  for (const el of document.querySelectorAll('.sheet .b, .sheet table')) { el.tabIndex = -1; } at(); fit();
+}
+/* a page and a landscape page side by side, one on a phone; a landscape page never gets wider than the desk */
+const fit = () => { const room = $('desk').clientWidth - (phone.matches ? 32 : 48), z = Math.min(.8, phone.matches ? room / 794 : (room - 25) / (794 + 1123)); for (const s of document.querySelectorAll('.desk .sheet')) s.style.setProperty('--z', Math.min(z, room / (parseFloat(s.style.getPropertyValue('--w')) * MM))); };
+const el = (i) => document.querySelector(`.sheet [data-i="${i}"]`);
+function at() { document.querySelectorAll('.is-here').forEach((e) => e.classList.remove('is-here')); document.querySelectorAll('.sheet [data-i]').forEach((e) => { e.tabIndex = -1; }); const e = el(here); if (e) { e.classList.add('is-here'); e.tabIndex = 0; } $('lant').textContent = inLand(here) ? 'Portrait again' : 'Landscape page'; }
+const inLand = (i) => { for (let k = i; k >= 0; k--) { if (doc[k]?.t === 'land') return true; if (doc[k]?.t === 'port') return false; } return false; };
+const pages = () => document.querySelectorAll('.sheet').length, say = (t) => ui.toast(`${t}. ${pages()} pages`, { action: 'Undo', onAction: undo });
+function change(fn, text) { past.push({ doc: [...doc], here }); fn(); draw(); el(here)?.focus({ preventScroll: true }); el(here)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (text) say(text); }
+function undo() { const p = past.pop(); if (!p) return; doc = p.doc; here = p.here; draw(); el(here)?.focus({ preventScroll: true }); }
+$('brk').onclick = () => { if (here === 0) { ui.toast('This is already the top of a page'); return; } if (isMark(doc[here - 1])) { ui.toast('A new page starts here already'); return; } change(() => { doc.splice(here, 0, mark('break')); here++; }, 'New page starts here'); };
+/* one press turns the part under the line: its heading, its text and its table, and goes back to portrait after it */
+$('lan').onclick = () => {
+  if (inLand(here)) { change(() => { let a = here; while (doc[a].t !== 'land') a--; let z = here; while (doc[z] && doc[z].t !== 'port') z++; if (doc[z]) doc.splice(z, 1); doc.splice(a, 1); here--; }, 'Portrait again'); return; }
+  change(() => { let a = here; while (a > 0 && doc[a].t !== 'h') a--; let z = here + 1; while (z < doc.length && doc[z].t !== 'h' && !isMark(doc[z])) z++; if (doc[a - 1]?.t === 'break') { doc.splice(a - 1, 1); a--; z--; here--; } if (z < doc.length) { if (isMark(doc[z])) doc.splice(z, 1); doc.splice(z, 0, mark('port')); } doc.splice(a, 0, mark('land')); here++; }, 'This part is landscape');
+};
+function off(i) { const t = doc[i].t; change(() => { if (t === 'land') { let z = i + 1; while (doc[z] && doc[z].t !== 'port') z++; if (doc[z]) doc.splice(z, 1); } if (t === 'port') { let a = i - 1; while (a >= 0 && doc[a].t !== 'land') a--; doc.splice(i, 1); if (a >= 0) doc.splice(a, 1); here = Math.max(0, i - 2); return; } doc.splice(i, 1); here = Math.min(i, doc.length - 1); }, `${NAME[t]} removed`); }
+function move(i, d) { const j = i + d; if (j < 1 || j >= doc.length - 1 || isMark(doc[j])) { ui.toast('It cannot go further'); return; } change(() => { [doc[i], doc[j]] = [doc[j], doc[i]]; here = j + 1; }); setTimeout(() => document.querySelector(`[data-menu="${j}"]`)?.focus({ preventScroll: true }), 0); }
+$('desk').addEventListener('click', (e) => { const x = e.target.closest('[data-off]'), m = e.target.closest('[data-menu]'); if (x) { off(+x.dataset.off); return; } if (m) { const i = +m.dataset.menu; for (const [id, fn] of [['mup', () => move(i, -1)], ['mdown', () => move(i, 1)], ['mswap', () => { here = i + 1; const t = doc[i].t; if (t === 'break') { change(() => { doc.splice(i, 1); here = i; }); past.pop(); $('lan').click(); } else off(i); }], ['moff', () => off(i)]]) $(id).onclick = () => { ui.hide($('mm')); fn(); }; $('mswap').firstElementChild.textContent = doc[i].t === 'break' ? 'Make this part landscape' : 'Make all portrait'; ui.show($('mm'), m, { align: 'center' }); return; } const b = e.target.closest('[data-i]'); if (b) { here = +b.dataset.i; at(); b.focus({ preventScroll: true }); } });
+$('desk').addEventListener('keydown', (e) => {
+  const m = e.target.closest('[data-menu]'); if (m && e.altKey && /Arrow(Up|Down)/.test(e.key)) { e.preventDefault(); move(+m.dataset.menu, e.key === 'ArrowUp' ? -1 : 1); return; } if (m && /Backspace|Delete/.test(e.key)) { e.preventDefault(); off(+m.dataset.menu); return; }
+  if (!e.target.dataset.i) return; if (/Arrow(Up|Down)/.test(e.key) && !e.altKey) { e.preventDefault(); const d = e.key === 'ArrowUp' ? -1 : 1; let i = here + d; while (doc[i] && isMark(doc[i])) i += d; if (doc[i]) { here = i; at(); el(here).focus(); } } else if (e.key === 'Backspace' && here > 0 && isMark(doc[here - 1])) { e.preventDefault(); off(here - 1); }
+});
+addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && past.length) { e.preventDefault(); undo(); } });
+$('show').onclick = () => { const on = $('show').getAttribute('aria-pressed') !== 'true'; $('show').setAttribute('aria-pressed', on); document.body.classList.toggle('no-marks', !on); };
+addEventListener('resize', fit);
+function start() {
+  const s = ui.state, plan = DOC.indexOf(PLAN) - 2, pay = DOC.findIndex((b) => b.h?.includes('Payment')); past = []; doc = [...DOC]; here = DOC.findIndex((b) => b.h?.includes('What you get'));
+  document.body.classList.toggle('no-marks', s === 'marks-hidden'); $('show').setAttribute('aria-pressed', s !== 'marks-hidden');
+  if (s !== 'no-breaks') { if (s === 'only-page-breaks') doc.splice(plan, 0, mark('break')); else { doc.splice(pay, 0, mark('port')); doc.splice(plan, 0, mark('land')); } doc.splice(doc.findIndex((b) => b.h?.includes('<h3>Costs')), 0, mark('break')); }
+  draw();
+}
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

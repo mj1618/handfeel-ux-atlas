@@ -301,13 +301,13 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Where to buy page `where-to-buy-page` | page | 32 | built | `store-finders` | 2 of 2 | Shops and sites that sell a maker's goods |
 | Annual report page `annual-report-site` | page | 31 | mapped |  | 1 of 6 | A year in words and figures |
 | Open for work badge `availability-status-badge` | element | 31 | mapped |  | 0 of 2 | Says if a person or studio takes new work, and from when |
-| Bank website `bank-website` | page | 31 | mapped |  | 0 of 3 | Products, rates, sign-in and help |
+| Bank website `bank-website` | page | 31 | built | `bank-and-insurance-websites` | 2 of 3 | Products, rates, sign-in and help |
 | Car rental website `car-rental-website` | page | 31 | mapped |  | 1 of 2 | Whole site: place, dates, cars, extras |
 | Cleaning service website `cleaning-website` | page | 31 | mapped |  | 1 of 2 | Whole site: home or office, price, booking |
 | Works with your device page `compatibility-page` | page | 31 | mapped |  | 1 of 2 | Checks if a product fits your device, car or system |
-| Emergency information page `emergency-hub` | page | 31 | mapped |  | 0 of 3 | All help for one emergency: what to do now, updates, numbers |
+| Emergency information page `emergency-hub` | page | 31 | built | `emergency-and-public-works-pages` | 4 of 4 | All help for one emergency: what to do now, updates, numbers |
 | Employer profile page `employer-profile-page` | page | 31 | mapped |  | 0 of 2 | A company as a workplace: score, pay, reviews, jobs |
-| Insurance website `insurance-website` | page | 31 | mapped |  | 1 of 2 | Whole site: kinds of cover, quote, claims |
+| Insurance website `insurance-website` | page | 31 | built | `bank-and-insurance-websites` | 2 of 2 | Whole site: kinds of cover, quote, claims |
 | News ticker `news-ticker` | component | 31 | built | `promotion-sections` | 1 of 8 | One line of current headlines or facts |
 | Podcast website `podcast-website` | page | 31 | reviewed | `video-pages` | 1 of 2 | Whole site: episodes, hosts, where to listen |
 | Recommendations about a person `recommendations-of-person` | component | 31 | reviewed | `proof-sections` | 1 of 1 | Words from people who worked with you |
@@ -322,16 +322,16 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Contest and giveaway page `contest-page` | page | 30 | mapped |  | 0 of 10 | Enter, get extra chances, read the rules |
 | Courier website `courier-website` | page | 30 | built | `delivery-and-moving-websites` | 2 of 2 | Whole site: send, track, prices, drop-off points |
 | Church, mosque or temple website `faith-community-website` | page | 30 | mapped |  | 0 of 4 | Whole site: service times, first visit, talks, giving |
-| Insurance landing page `insurance-quote-landing` | page | 30 | mapped |  | 1 of 2 | Cover in short and a price from few questions |
+| Insurance landing page `insurance-quote-landing` | page | 30 | built | `bank-and-insurance-websites` | 2 of 2 | Cover in short and a price from few questions |
 | Investors section `investors-section` | section | 30 | reviewed | `proof-sections` | 1 of 3 | Who has put money into a young firm |
-| IT services website `it-services-website` | page | 30 | mapped |  | 0 of 2 | Whole site: support, projects, cases, contact |
-| Manufacturer website `manufacturer-website` | page | 30 | mapped |  | 0 of 3 | Whole site: products, plants, quality, quote |
+| IT services website `it-services-website` | page | 30 | built | `manufacturer-and-it-firm-websites` | 2 of 2 | Whole site: support, projects, cases, contact |
+| Manufacturer website `manufacturer-website` | page | 30 | built | `manufacturer-and-it-firm-websites` | 3 of 3 | Whole site: products, plants, quality, quote |
 | Band and musician website `musician-website` | page | 30 | mapped |  | 0 of 4 | Whole site: listen, dates, merch, press kit |
 | Nursery and childcare website `nursery-website` | page | 30 | mapped |  | 1 of 3 | Whole site: groups, day plan, fees, visit |
 | Questions about a place `place-questions` | component | 30 | mapped |  | 0 of 2 | Public questions with answers from owner and visitors |
 | Plumber website `plumber-website` | page | 30 | built | `trades-websites` | 2 of 3 | Urgent help, prices, call |
 | Product video page `product-video-page` | page | 30 | reviewed | `video-pages` | 1 of 2 | One film of the product with the next step |
-| Public works project page `public-works-project-page` | page | 30 | mapped |  | 0 of 3 | What is being built in a place, why, the stage, and what it disrupts |
+| Public works project page `public-works-project-page` | page | 30 | built | `emergency-and-public-works-pages` | 3 of 3 | What is being built in a place, why, the stage, and what it disrupts |
 | Spa and massage website `spa-website` | page | 30 | mapped |  | 0 of 3 | Whole site: treatments, packages, vouchers, booking |
 | Sports club website `sports-club-website` | page | 30 | mapped |  | 0 of 3 | Whole site: teams, matches, results, join |
 | Theatre and concert hall website `theatre-website` | page | 30 | mapped |  | 1 of 2 | Whole site: programme, seats, tickets, visit |
@@ -345,7 +345,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Electrician website `electrician-website` | page | 29 | mapped |  | 1 of 2 | Services, emergency, certificates, call |
 | Electronics shop website `electronics-shop-website` | page | 29 | built | `shop-home-designs` | 1 of 2 | Whole site: specs, compare, deals |
 | Entry requirements by qualification `entry-requirements-by-qualification` | section | 29 | mapped |  | 0 of 3 | Shows which grades or papers a course asks for, for your country |
-| Food blog `food-blog` | page | 29 | mapped |  | 0 of 3 | Whole site: recipes by course, season and time |
+| Food blog `food-blog` | page | 29 | built | `meal-planners` | 2 of 3 | Whole site: recipes by course, season and time |
 | Furniture shop website `furniture-website` | page | 29 | built | `beauty-furniture-and-flower-shops` | 2 of 2 | Whole site: rooms, materials, delivery |
 | Hospital website `hospital-website` | page | 29 | mapped |  | 0 of 3 | Whole site: departments, find a doctor, visitors, emergency |
 | Personal trainer website `personal-trainer-website` | page | 29 | mapped |  | 1 of 2 | Whole site: plans, results, booking |
@@ -380,7 +380,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Pharmacy website `pharmacy-website` | page | 28 | mapped |  | 0 of 3 | Whole site: refill, products, advice, branches |
 | Popular times `popular-times` | component | 28 | mapped |  | 1 of 8 | How busy a place is by hour, and now |
 | Department page `public-body-page` | page | 28 | built | `council-websites` | 1 of 3 | What a public body does, news, people, contacts |
-| Rates page `rate-comparison-page` | page | 28 | mapped |  | 0 of 2 | Interest or exchange rates with terms and date |
+| Rates page `rate-comparison-page` | page | 28 | built | `bank-and-insurance-websites` | 2 of 2 | Interest or exchange rates with terms and date |
 | Stock page `stock-quote-page` | page | 28 | mapped |  | 0 of 3 | Price, chart, key numbers, news and filings of one share |
 | Taxi and chauffeur website `taxi-website` | page | 28 | mapped |  | 1 of 2 | Whole site: price, booking, cars, airport trips |
 | Phone and internet provider website `telecom-website` | page | 28 | mapped |  | 1 of 2 | Plans, coverage, devices, help |

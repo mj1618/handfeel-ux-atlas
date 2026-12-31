@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking speed with a test sentence</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+/* this option */
+.stage { display: grid; gap: 20px; padding: 28px; border-radius: 20px; background: var(--surface-2); } .text { min-height: 108px; font-size: 24px; line-height: 36px; } .text mark { background: var(--strong); color: var(--on-strong); border-radius: 4px; box-shadow: 0 0 0 3px var(--strong); } .stage__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; } .stage .ui-textarea { font-size: 20px; line-height: 30px; min-height: 108px; }
+.knob { display: grid; gap: 8px; margin-top: 28px; } .knob__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .knob__top :is(output, .val) { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .knob--sm .knob__top :is(output, .val) { font-size: var(--fs-16); } .ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .stage { padding: 18px 16px; margin-inline: -4px; } .text { font-size: 20px; line-height: 30px; min-height: 120px; } .stage__foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">Speaking speed</h1>
+  <div class="stage"><p class="text" id="text"></p><div id="own" hidden><label class="ui-sr" for="mine">Your own text</label><textarea class="ui-textarea" id="mine" maxlength="300" placeholder="Type or paste what you want to hear"></textarea></div>
+    <div class="stage__foot"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button><button class="ui-btn ui-btn--link" type="button" id="swap"></button></div></div>
+  <div class="knob"><div class="knob__top"><label for="speed">Speed</label><output for="speed" id="speed-o" data-text="{}×"></output></div><input class="ui-range" type="range" id="speed" min="0.5" max="3" step="0.1" value="1"><div class="ends" aria-hidden="true"><span>Slow</span><span id="wpm"></span><span>Fast</span></div></div>
+  <div class="knob knob--sm"><div class="knob__top"><label for="pitch">Pitch</label><span class="val" id="pitch-o"></span></div><input class="ui-range" type="range" id="pitch" min="0.6" max="1.4" step="0.1" value="1"></div>
+  <p style="margin-top:20px"><button class="ui-btn" type="button" id="reset">Back to normal</button></p>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* Speaks with a voice that is on this computer. Where there is none, the words still move along at the right speed. */
+const words = (t) => [...t.matchAll(/\S+/g)].map((m) => [m.index, m[0].length]);
+let run = null; const quiet = () => { if (!run) return; clearTimeout(run.timer); const r = run; run = null; globalThis.speechSynthesis?.cancel(); r.end?.(); };
+const speak = (text, { rate = 1, pitch = 1, lang = 'en-AU', from = 0, word, end } = {}) => {
+  quiet(); const list = words(text), r = run = { end, i: from }; let heard = false;
+  const step = () => { if (run !== r) return; if (r.i >= list.length) { run = null; return end?.(); } word?.(r.i); const w = text.substr(...list[r.i]); r.i++; r.timer = setTimeout(step, (150 + w.length * 42 + (/[.,?!]$/.test(w) ? 220 : 0)) / rate); };
+  const v = globalThis.speechSynthesis?.getVoices().filter((x) => x.localService), voice = v?.find((x) => x.lang.replace('_', '-') === lang) || v?.find((x) => x.lang.startsWith(lang.slice(0, 2)));
+  if (voice && list[from]) { const u = new SpeechSynthesisUtterance(text.slice(list[from][0])), off = list[from][0]; u.voice = voice; u.lang = voice.lang; u.rate = rate; u.pitch = pitch; u.onboundary = (e) => { if (run !== r || e.name === 'sentence') return; heard = true; clearTimeout(r.timer); r.i = Math.max(0, list.findLastIndex(([at]) => at <= e.charIndex + off)); word?.(r.i); }; u.onend = () => { if (run === r && (heard || r.i >= list.length)) { clearTimeout(r.timer); run = null; end?.(); } }; speechSynthesis.speak(u); }
+  step(); return r; };
+addEventListener('pagehide', () => globalThis.speechSynthesis?.cancel()); globalThis.speechSynthesis?.getVoices();
+/* ---- this option ---- */
+const LINE = 'Your parcel leaves today. It arrives on Thursday between nine and eleven, and you do not have to sign for it.'; let on = false, at = 0, mine = false, timer;
+const text = () => mine ? $('#mine').value.trim() : LINE;
+const show = (i = -1) => { const t = text(), w = words(t)[i]; $('#text').innerHTML = w ? esc(t.slice(0, w[0])) + '<mark>' + esc(t.substr(...w)) + '</mark>' + esc(t.slice(w[0] + w[1])) : esc(t); };
+const button = () => { $('#go').innerHTML = on ? `${STOP}Stop` : `${icon('play')}Hear it`; $('#swap').textContent = mine ? 'Use the test sentence' : 'Use my own text'; $('#swap').hidden = on; $('#own').hidden = !mine || on; $('#text').hidden = mine && !on; };
+const nums = () => { const s = +$('#speed').value, p = +$('#pitch').value; $('#speed-o').textContent = s + '×'; $('#speed').setAttribute('aria-valuetext', `${s.toFixed(1)} times, about ${Math.round(s * 160)} words a minute`); $('#wpm').textContent = `about ${Math.round(s * 160)} words a minute`; $('#pitch-o').textContent = p < .95 ? 'Lower' : p > 1.05 ? 'Higher' : 'Normal'; $('#pitch').setAttribute('aria-valuetext', $('#pitch-o').textContent); $('#reset').disabled = s === 1 && p === 1; };
+const play = (from = 0) => { if (!text()) return $('#mine').focus(); on = true; at = from; button(); speak(text(), { rate: +$('#speed').value, pitch: +$('#pitch').value, from, word: (i) => { at = i; show(i); }, end: () => { on = false; at = 0; show(); button(); } }); };
+$('#go').addEventListener('click', () => { if (on) quiet(); else play(); });
+/* Moved while it speaks: it goes on from the word it is at, at the new speed. */
+const moved = () => { nums(); if (!on) return; clearTimeout(timer); timer = setTimeout(() => { if (!on) return; const w = at; run.end = null; play(w); }, 120); };
+$('#speed').addEventListener('input', moved); $('#pitch').addEventListener('input', moved);
+/* Let go while it is silent: hear the result without another press. */
+for (const id of ['speed', 'pitch']) $('#' + id).addEventListener('change', () => { if (!on && text()) play(); });
+$('#swap').addEventListener('click', () => { mine = !mine; button(); if (mine) $('#mine').focus(); else show(); }); $('#reset').addEventListener('click', () => { quiet(); $('#speed').value = 1; $('#pitch').value = 1; nums(); $('#speed').focus(); });
+onState((st) => { quiet(); mine = st === 'own-text'; $('#mine').value = mine ? 'Harbour Bakery ordered twelve boxes for Monday.' : ''; $('#speed').value = st === 'fast' ? 2 : 1; $('#pitch').value = 1; on = st === 'speaking'; nums(); button(); show(on ? 6 : -1); });
+</script>
+</body>
+</html>

@@ -91,3 +91,4 @@ No grid. A list of lines with their yearly sum; one opens as a sheet with a fiel
 - [Budget vs actual table](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/plan-and-real.md): Each line shows budget, spent so far and where it ends in June; the worst gaps come first.
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md): Share out the money you have into named envelopes; cover one that is over from another.
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
+- Alternative to [Line-by-line estimate](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/line-by-line-estimate.md) in Job costing and estimates: Type item, quantity, unit cost and markup per line, grouped by trade or by room.

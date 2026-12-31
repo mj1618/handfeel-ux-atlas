@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All my parcels, by arrival</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; } legend { padding: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); } b { font-weight: var(--fw-strong); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > *, main > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .acts .ui-btn { flex: none; }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 24px; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+/* this option */
+.top { display: flex; gap: 12px 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; } .top h1 { flex: 1 1 200px; }
+#list { display: grid; gap: 24px; } .grp h2 { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); padding-bottom: 6px; }
+.p { border: 1px solid var(--line); border-top-width: 0; } .p:first-child { border-top-width: 1px; border-radius: var(--r-lg) var(--r-lg) 0 0; } .p:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); } .p:first-child:last-child { border-radius: var(--r-lg); }
+.p > button { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 2px 16px; align-items: center; width: 100%; padding: 14px 16px; border: 0; border-radius: inherit; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; } .p > button:hover { background: var(--wash-1); } .p > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .p > button svg { color: var(--text-muted); transition: rotate var(--dur-2); } .p > button[aria-expanded=true] svg { rotate: 180deg; }
+.nm { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .wh { font-weight: var(--fw-strong); text-align: end; font-variant-numeric: tabular-nums; } .is-done .nm, .is-done .wh { font-weight: 400; }
+.in { padding: 4px 16px 16px; display: grid; gap: 16px; } .in .ui-timeline { margin: 0; } .meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+@media (max-width: 420px) { .p > button { grid-template-columns: minmax(0, 1fr) fit-content(120px) 16px; gap: 2px 12px; } #list { gap: 20px; } }
+</style>
+</head>
+<body>
+<main><header class="top"><h1 id="sum" tabindex="-1"></h1><button class="ui-btn" data-demo><i data-ui-icon="plus"></i>Add a parcel</button></header>
+<div id="old" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">No news from Swiftline since 7:30 am</p><p>Their system does not answer. The other parcels are up to date.</p></div></div>
+<div id="list"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const show = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+// Six parcels on their way to 14 Albert Street, from three invented carriers. It is 1:05 pm.
+const PARCELS = [
+  { id: 'lamp', name: 'Desk lamp', shop: 'Harrow Street', by: 'Northway', no: 'NW4827193605', group: 'Waiting for you', when: 'Until Tue 5 Jan', now: 'At Corner News, 118 Albert Street', log: [['Today, 12:50 pm', 'Handed to Corner News'], ['Today, 11:42 am', 'Nobody was home'], ['Sat 26 Dec', 'Sent by Harrow Street']] },
+  { id: 'shoes', name: 'Running shoes', shop: 'Fernhill Sports', by: 'Swiftline', no: 'SL771204583', group: 'Today', when: '2 to 4 pm', now: 'On the van, 6 stops before you', log: [['Today, 7:30 am', 'On the van'], ['Yesterday', 'Reached the Brunel depot'], ['Thu 24 Dec', 'Sent by Fernhill Sports']] },
+  { id: 'coffee', name: 'Coffee beans, 1 kg', shop: 'Ondine Roasters', by: 'City Post', no: 'CP302118846AU', group: 'Tomorrow', when: 'By 5 pm', now: 'At the Ansley sorting centre', log: [['Today, 4:10 am', 'Reached the Ansley sorting centre'], ['Yesterday', 'Sent by Ondine Roasters']] },
+  { id: 'coat', name: 'Winter coat', shop: 'Marlow and Finch', by: 'Swiftline', no: 'SL771198420', group: 'This week', when: 'Wed 30 Dec', late: '2 days late', now: 'At the Brunel depot, waiting for a van', log: [['Today, 8:02 am', 'Not on a van today, planned for Wednesday'], ['Sat 26 Dec', 'Reached the Brunel depot'], ['Wed 23 Dec', 'Sent by Marlow and Finch']] },
+  { id: 'case', name: 'Phone case', shop: 'Kitlane', by: 'City Post', no: 'CP884016235AU', group: 'Next week', when: '6 to 9 Jan', now: 'At customs, Port Ansley', log: [['Wed 23 Dec', 'Reached customs at Port Ansley'], ['Mon 14 Dec', 'Sent by Kitlane']] },
+  { id: 'book', name: 'Cookbook', shop: 'Pellrowe Books', by: 'Northway', no: 'NW4827190011', group: 'Delivered', when: 'Today, 9:20 am', now: 'Left at the front door', done: true, log: [['Today, 9:20 am', 'Left at the front door'], ['Yesterday', 'Reached the Brunel depot'], ['Wed 23 Dec', 'Sent by Pellrowe Books']] },
+];
+/* this option */
+let all = [], open = '';
+const n = (k) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][k] || k, low = (s) => s.toLowerCase();
+function sum() {
+  const c = all.filter((p) => p.group === 'Waiting for you').length, t = all.filter((p) => p.group === 'Today').length, on = all.filter((p) => !p.done).length;
+  if (!all.length) return 'My parcels'; if (!on) return 'Everything has arrived';
+  return c && t ? `${n(c)} to collect, ${low(n(t))} coming today` : c ? `${n(c)} to collect` : t ? `${n(t)} coming today` : `Nothing today, ${low(n(on))} on the way`;
+}
+const act = (p) => p.group === 'Waiting for you' ? '<button class="ui-btn ui-btn--sm" data-demo>Show pick-up code</button>' : p.done ? '<button class="ui-btn ui-btn--sm" data-demo>It is not here</button>' : '';
+function draw() {
+  $('#sum').textContent = sum(); $('#old').hidden = ui.state !== 'carrier-down';
+  const groups = [...new Set(all.map((p) => p.group))];
+  $('#list').innerHTML = all.length ? groups.map((g) => `<section class="grp"><h2>${g}</h2><ul>${all.filter((p) => p.group === g).map((p) => `<li class="p${p.done ? ' is-done' : ''}"><button aria-expanded="${open === p.id}" aria-controls="in-${p.id}" data-id="${p.id}"><span class="t"><span class="nm">${h(p.name)}</span><span class="q">${h(p.now)}</span></span><span class="wh">${p.when}${p.late ? `<span class="q bad" style="display:block">${p.late}</span>` : ''}</span>${icon('chevron-down', 'sm')}</button>
+    <div class="in" id="in-${p.id}" ${open === p.id ? '' : 'hidden'}><ol class="ui-timeline">${p.log.map(([w, t], i) => `<li class="${i ? 'is-done' : 'is-now'}">${i ? `<span>${t}</span>` : `<b>${t}</b>`}<time>${w}</time></li>`).join('')}</ol><p class="q">${p.shop}. ${p.by} ${p.no}</p><div class="acts">${act(p)}<button class="ui-btn ui-btn--sm" data-ui-copy="${p.no}">Copy number</button><button class="ui-btn ui-btn--sm" data-name="${p.id}">Rename</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-off="${p.id}">Remove</button></div></div></li>`).join('')}</ul></section>`).join('')
+    : `<div class="ui-empty"><i data-ui-art="box"></i>${''}<h3>No parcels yet</h3><p>Paste a tracking number, or let your mail find them.</p></div>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.p > button'), off = e.target.closest('[data-off]')?.dataset.off, nm = e.target.closest('[data-name]')?.dataset.name;
+  if (b) { const was = open; open = open === b.dataset.id ? '' : b.dataset.id; $$('.p > button').forEach((x) => { const on = x.dataset.id === open; x.setAttribute('aria-expanded', on); x.nextElementSibling.hidden = !on; }); if (was && open) { const r = b.getBoundingClientRect(); if (r.top < 0) b.scrollIntoView({ block: 'nearest' }); } }
+  if (off) { const was = all.slice(), p = all.find((x) => x.id === off); all = all.filter((x) => x.id !== off); draw(); $('#sum').focus(); ui.toast(`${p.name} removed`, { action: 'Undo', onAction: () => { all = was; draw(); } }); }
+  if (nm) rename(nm, e.target.closest('button'));
+});
+function rename(id, b) {
+  const p = all.find((x) => x.id === id), f = document.createElement('form'); f.className = 'ui-row'; f.innerHTML = `<input class="ui-input" aria-label="Name for this parcel" maxlength="60" value="${h(p.name)}"><button class="ui-btn ui-btn--primary">Save</button>`; b.closest('.acts').replaceWith(f); f.firstChild.select();
+  const end = (ok) => { if (ok && f.firstChild.value.trim()) p.name = f.firstChild.value.trim(); draw(); $(`[data-name=${id}]`)?.focus(); };
+  f.onsubmit = (e) => { e.preventDefault(); end(true); }; f.onkeydown = (e) => { if (e.key === 'Escape') end(); };
+}
+document.addEventListener('ui:state', () => {
+  const s = ui.state; open = ''; all = PARCELS.map((p) => ({ ...p })); if (s === 'empty') all = []; if (s === 'all-delivered') all = all.map((p, i) => ({ ...p, group: 'Delivered', done: true, late: '', now: 'Left at the front door', when: ['Today, 9:20 am', 'Sat 26 Dec', 'Thu 24 Dec', 'Wed 23 Dec', 'Mon 21 Dec', 'Fri 18 Dec'][i] }));
+  if (s === 'carrier-down') all.forEach((p) => { if (p.id === 'shoes') { p.now = 'On the van at 7:30 am, no news since'; p.when = 'Today'; } }); if (s === 'opened') open = 'coat'; if (s === 'nothing-today') all = all.filter((p) => !/Wait|Today/.test(p.group)); draw();
+});
+</script>
+</body>
+</html>

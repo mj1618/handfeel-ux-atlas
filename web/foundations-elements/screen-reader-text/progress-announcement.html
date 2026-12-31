@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress announcement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 32px; align-items: start; }
+  main > * { min-width: 0; } h2, p { margin: 0; }
+  /* The dark panel: what is heard, word by word. Quiet lines are what the person asked for, bright ones are messages. */
+  .reader { --_dim: color-mix(in oklab, var(--on-strong) 74%, var(--strong)); position: sticky; top: 24px; display: flex; flex-direction: column; padding: 16px 20px 20px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); }
+  .reader__head { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--_dim); font-size: var(--fs-13); } .reader__head h2 { flex: 1; font-size: inherit; font-weight: var(--fw-regular); }
+  .reader .ui-btn { background: transparent; border-color: transparent; color: var(--on-strong); } .reader .ui-btn:hover { background: color-mix(in srgb, var(--on-strong) 16%, transparent); } .reader :focus-visible { outline-color: var(--on-strong); }
+  .said { list-style: none; margin: 0; padding: 0; height: 232px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+  .said li { flex: none; color: var(--_dim); font-size: var(--fs-14); line-height: 20px; overflow-wrap: anywhere; }
+  .said li:last-child { margin-bottom: auto; }
+  .said .is-live { color: var(--on-strong); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .said .is-cut::after { content: " (cut off)"; font-style: italic; }
+  .next { min-height: 20px; margin-top: 10px; color: var(--_dim); font-size: var(--fs-13); line-height: 20px; } .next:empty { visibility: hidden; }
+  @media (max-width: 860px) { html { --bar-bottom: 208px; }
+    main { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 0; }
+    .reader { bottom: 0; top: auto; margin-inline: -16px; padding: 8px 16px 12px; border-radius: var(--r-lg) var(--r-lg) 0 0; } .said { height: 128px; gap: 6px; } .next { margin-top: 4px; }
+  }
+
+  .job { padding: 24px; display: grid; gap: 20px; } .job h2 { font-size: var(--fs-20); line-height: 28px; } .job__foot { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; } .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--primary); } .is-bad .bar i { background: var(--bad); }
+  .marks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 2fr 2fr 2fr 1fr; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; } .marks li { display: grid; justify-items: center; gap: 2px; } .marks li:first-child { justify-items: start; } .marks li:last-child { justify-items: end; } .marks .ui-icon { visibility: hidden; color: var(--text); } .marks .is-said { color: var(--text); font-weight: var(--fw-strong); } .marks .is-said .ui-icon { visibility: visible; }
+  .key { display: flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Progress announcement</h1>
+<section class="ui-card job" id="job" aria-label="Import customers">
+<div><h2 id="head"></h2><p class="ui-muted ui-num" id="sub"></p></div>
+<div><div class="bar" role="progressbar" aria-label="Import" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="fill"></i></div>
+<ol class="marks" id="marks" aria-label="When it speaks"><li><i data-ui-icon="chat sm"></i>Start</li><li><i data-ui-icon="chat sm"></i>25%</li><li><i data-ui-icon="chat sm"></i>50%</li><li><i data-ui-icon="chat sm"></i>75%</li><li><i data-ui-icon="chat sm"></i>End</li></ol></div>
+<div class="job__foot"><button class="ui-btn ui-btn--primary" id="go"></button></div>
+<p class="ui-sr" role="status" id="status"></p><p class="ui-sr" role="alert" id="alert"></p>
+</section>
+<section class="reader" aria-labelledby="readerName"><div class="reader__head"><h2 id="readerName">What a screen reader says</h2><button class="ui-btn ui-btn--sm" id="sound" aria-pressed="false" hidden>Play sound</button></div><ol class="said" id="said"></ol><p class="next" id="next"></p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* What a screen reader makes of an element: its name without anything hidden from it, then what it is, its state and its description. */
+const words = (el) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('[aria-hidden="true"], svg, [hidden]').forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+const byIds = (el, a) => (el.getAttribute(a) || '').split(' ').filter(Boolean).map((i) => words($(i))).filter(Boolean).join(' ');
+function describe(el) {
+  const field = el.matches('input:not([type=radio])'), name = byIds(el, 'aria-labelledby') || el.getAttribute('aria-label') || words(el.labels?.[0]) || words(el), tag = el.tagName;
+  const what = field ? 'edit' : el.type === 'radio' ? 'radio button' : el.getAttribute('role') === 'group' ? 'group' : tag === 'BUTTON' ? 'button' : tag === 'A' ? 'link' : /^H[1-6]$/.test(tag) ? 'heading level ' + tag[1] : '';
+  return [name, what, el.checked && 'checked', el.getAttribute('aria-pressed') === 'true' && 'pressed', el.getAttribute('aria-current') === 'page' && 'current page', el.getAttribute('aria-disabled') === 'true' && 'unavailable', el.getAttribute('aria-invalid') === 'true' && 'invalid entry', field && (el.value || 'blank'), byIds(el, 'aria-describedby')].filter(Boolean).join(', ');
+}
+/* One voice. A key or a press cuts what is being said. A polite message waits for its end, an urgent one cuts it off. */
+const reader = (() => {
+  let now = null, wait = [], timer, sound = false, voice = null;
+  const add = (text, kind) => { const li = document.createElement('li'); li.className = 'is-' + kind; li.textContent = text; $('said').append(li); while ($('said').children.length > 8) $('said').firstChild.remove(); return li; };
+  const showNext = () => { $('next').textContent = wait.length ? 'Waiting: ' + wait[0].text : ''; };
+  const done = () => { clearTimeout(timer); if (!now) return; now.li.textContent = now.text; now = null; const n = wait.shift(); showNext(); if (n) start(n.text, 'live'); };
+  function start(text, kind) {
+    const me = now = { text, kind, li: add('', kind), all: text.split(' '), n: 0 };
+    if (sound && voice) { const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.onboundary = (e) => { if (now === me) me.li.textContent = text.slice(0, e.charIndex + (e.charLength || 0)) || me.all[0]; }; u.onend = u.onerror = () => { if (now === me) done(); }; speechSynthesis.speak(u); me.li.textContent = me.all[0]; return; }
+    const step = () => { if (now !== me) return; me.n += 1; me.li.textContent = me.all.slice(0, me.n).join(' '); timer = setTimeout(me.n < me.all.length ? step : done, me.n < me.all.length ? 170 : 450); };
+    step();
+  }
+  const cut = (mark) => { clearTimeout(timer); if (voice) speechSynthesis.cancel(); if (!now) return; if (mark && now.li.textContent !== now.text) now.li.classList.add('is-cut'); now = null; };
+  const pick = () => { voice = speechSynthesis.getVoices().find((v) => v.localService && v.lang.startsWith('en')) || null; $('sound').hidden = !voice; };
+  if ('speechSynthesis' in window) { pick(); speechSynthesis.addEventListener?.('voiceschanged', pick); addEventListener('pagehide', () => speechSynthesis.cancel()); }
+  $('sound').addEventListener('click', () => { sound = !sound; $('sound').setAttribute('aria-pressed', sound); $('sound').textContent = sound ? 'Stop sound' : 'Play sound'; if (!sound) { speechSynthesis.cancel(); done(); } });
+  return {
+    read(text, kind = 'read') { cut(); wait = []; showNext(); start(text, kind); },
+    typed(ch) { const last = $('said').lastElementChild; cut(); wait = []; showNext(); if (last?.classList.contains('is-typed')) last.textContent += ' ' + ch; else add(ch, 'read').classList.add('is-typed'); },
+    polite(text) { if (now) { wait = [{ text }]; showNext(); } else start(text, 'live'); },
+    urgent(text) { cut(true); wait = []; showNext(); start(text, 'live'); },
+    show(lines, next = '') { cut(); wait = []; $('said').replaceChildren(); lines.forEach(([kind, text, was]) => { const li = add(text, kind); if (was) li.classList.add('is-cut'); }); $('next').textContent = next && 'Waiting: ' + next; },
+  };
+})();
+/* A live region is watched, as a screen reader does it: a change of its text is said. */
+let mute = false;
+const watch = (el) => new MutationObserver(() => { const t = words(el); if (t && !mute) reader[el.getAttribute('role') === 'alert' ? 'urgent' : 'polite'](t); }).observe(el, { childList: true, characterData: true, subtree: true });
+const put = (el, text) => { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 60); };
+document.addEventListener('focusin', (e) => { if (e.target.id !== 'sound' && e.target !== document.body) reader.read(describe(e.target), e.target.tabIndex < 0 ? 'live' : 'read'); }); /* Script put the focus here: that is the message. */
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (b && b.id !== 'sound' && document.activeElement !== b && b.isConnected && document.activeElement === document.body) b.focus({ preventScroll: true }); });
+
+const ALL = 240, LAST = 149, TIME = 14000; let n = 0, said = 0, mode = 'ready', tick, from = 0, base = 0, broke = false;
+const TEXT = ['Import started, 240 customers', '25 percent', '50 percent', '75 percent', 'Import done. 240 customers added.'];
+const HEAD = { ready: 'Import 240 customers', running: 'Importing customers', done: '240 customers added', failed: 'Import stopped at row 149', cancelled: 'Import cancelled' }, GO = { ready: 'Start import', running: 'Cancel', done: 'Import again', failed: 'Continue from row 149', cancelled: 'Start again' };
+function draw() { const p = Math.floor(n / ALL * 100); $('fill').style.width = p + '%'; $('bar').setAttribute('aria-valuenow', p); $('head').textContent = HEAD[mode]; $('go').textContent = GO[mode]; $('go').classList.toggle('ui-btn--primary', mode === 'ready' || mode === 'failed'); $('job').classList.toggle('is-bad', mode === 'failed');
+  $('sub').textContent = { ready: 'customers.csv', failed: '148 were added. Row 149 has no name.', cancelled: n + ' were added before you cancelled.', done: 'It took 14 seconds.' }[mode] || `${n} of ${ALL}`; [...$('marks').children].forEach((li, i) => li.classList.toggle('is-said', i < said)); }
+const say = (i) => { said = i + 1; put($('status'), TEXT[i]); };
+function step() { n = Math.min(ALL, base + Math.floor((performance.now() - from) / TIME * ALL)); if (broke && n >= LAST) { n = LAST - 1; broke = false; halt('failed'); put($('alert'), 'Import stopped at row 149. 148 customers were added.'); return draw(); }
+  /* Only the newest quarter is said. If two have passed at once, the older one is skipped. */
+  const q = Math.floor(n / ALL * 4); if (n >= ALL) { halt('done'); say(4); } else if (q > said - 1) say(q); draw(); }
+const halt = (m) => { clearInterval(tick); mode = m; }, run = () => { mode = 'running'; base = n; from = performance.now(); clearInterval(tick); tick = setInterval(step, 100); draw(); };
+$('go').addEventListener('click', () => { if (mode === 'running') { halt('cancelled'); put($('status'), `Import cancelled. ${n} customers were added.`); return draw(); } if (mode === 'failed') { put($('status'), 'Import goes on from row 149'); return run(); } n = 0; said = 0; say(0); run(); });
+[$('status'), $('alert')].forEach(watch);
+function set() { const s = ui.state; clearInterval(tick); n = { ready: 0, running: 75, failed: 148 }[s] ?? ALL; said = { ready: 0, running: 2, failed: 3 }[s] ?? 5; mode = s === 'default' ? 'done' : s; /* The first import meets a row without a name. */ broke = s === 'ready'; if (s === 'running') run();
+  const start = ['read', 'Start import, button'], live = (a, b) => TEXT.slice(a, b).map((t) => ['live', t]); reader.show({ ready: [['read', 'Start import, button']], running: [start, ...live(0, 2)], failed: [start, ...live(0, 3), ['live', 'Import stopped at row 149. 148 customers were added.']] }[s] || [start, ...live(0, 5)]); draw(); }
+document.addEventListener('ui:state', set); set();
+</script>
+</body>
+</html>

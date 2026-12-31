@@ -84,6 +84,7 @@ The result is a low strip that sticks to the top: band, amount, button. The drop
 - [Set up from your website](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.
 - [Brand colour with contrast check](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
 - Alternative to [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+- Alternative to [Tint and shade scale maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles/tint-and-shade-scale-maker.md) in Design tokens, shared styles and components: Give one colour and get eleven even steps from light to dark, with readable text marked.
 
 ## Tested by agents, not by people
 

@@ -77,3 +77,4 @@ The photo fills the width and opens the camera. Field and Save follow below. The
 
 - [Safe place and door code](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/safe-place-instructions.md) in Pick-up points and drop-off: Pick one of six places, add a door code, and see the sentence the driver will read.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+- Alternative to [Missed delivery: pick a new day](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/missed-delivery-new-day.md) in Parcel tracking and missing parcels: “We missed you”: choose day, time and what to do if nobody opens again.

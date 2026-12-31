@@ -286,7 +286,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Calendar in another system `non-gregorian-calendar` | component | 28 | mapped |  | 0 of 3 | Pick dates in the Hijri, Persian, Hebrew or Buddhist calendar |
 | Name your price field `pay-what-you-want` | component | 28 | mapped |  | 0 of 1 | The buyer says what to pay |
 | Portion size picker `portion-field` | component | 28 | mapped |  | 0 of 3 | Say how much you ate |
-| Two at a time `this-or-that` | component | 28 | mapped |  | 0 of 2 | Compare pairs until an order appears |
+| Two at a time `this-or-that` | component | 28 | built | `prioritise-ideas` | 1 of 2 | Compare pairs until an order appears |
 | Watermark `watermark` | element | 28 | mapped |  | 0 of 2 | Repeats a name across content against leaks |
 | Point at the picture question `hotspot-question` | component | 27 | mapped |  | 0 of 6 | Answer by pressing a place on a picture |
 | Dose field `dose-field` | component | 26 | reviewed | `insulin-dose-calculator` | 0 of 2 | An amount, unit and how often, inside safe limits |

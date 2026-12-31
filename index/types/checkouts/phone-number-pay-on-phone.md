@@ -79,6 +79,7 @@ On the phone itself no number is needed: Open the payment app is the main button
 - watch: Amount and shop with Approve, when the phone is locked in the bag.
 - kiosk: Type the number at the till, or scan a code.
 - tv: Type the number with the remote, approve on the phone: far better than a card number.
+- Equivalent to [QR code on a screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/qr-code-on-screen.md) in Paying in person with a phone: The till shows a code with the amount inside. Scan it, pay in your bank app, and the till says Paid.
 
 ## Also consider
 

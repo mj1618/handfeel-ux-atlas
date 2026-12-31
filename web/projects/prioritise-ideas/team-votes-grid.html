@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team votes decide the place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .grip { cursor: grab; touch-action: none; color: var(--text-muted); } .is-lift { position: relative; z-index: 3; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); } .is-lift .grip { cursor: grabbing; }
+  .t { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .field { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px; } .plot { position: relative; height: min(620px, 74vh); min-height: 420px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: linear-gradient(var(--line-press), var(--line-press)) 50% 0/1px 100% no-repeat, linear-gradient(var(--line-press), var(--line-press)) 0 50%/100% 1px no-repeat; }
+  .q { position: absolute; width: 50%; height: 50%; padding: 10px 14px; box-sizing: border-box; font-size: var(--fs-13); font-weight: 600; color: var(--text-muted); pointer-events: none; display: flex; } .q0 { inset: 0 auto auto 0; background: var(--wash-accent); color: var(--accent); border-radius: var(--r-lg) 0 0; } .q1 { inset: 0 0 auto auto; justify-content: flex-end; } .q2 { inset: auto auto 0 0; align-items: flex-end; } .q3 { inset: auto 0 0 auto; align-items: flex-end; justify-content: flex-end; }
+  .plot.is-right .q0 { background: none; color: var(--text-muted); } .plot.is-right .q1 { background: var(--wash-accent); color: var(--accent); border-radius: 0 var(--r-lg) 0 0; }
+  .axis { font-size: var(--fs-13); font-weight: 600; } .axis-y { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; } .axis-x { grid-column: 2; text-align: center; }
+  .dot { position: absolute; z-index: 1; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--strong); color: var(--on-strong); font: 600 var(--fs-13)/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: grab; touch-action: none; } .dot::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; } .dot:hover, .dot:focus-visible { z-index: 3; }
+  .dot > span { position: absolute; left: 34px; width: max-content; max-width: 132px; color: var(--text); font-size: var(--fs-13); font-weight: 500; line-height: 16px; text-align: left; pointer-events: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .dot.is-end > span { left: auto; right: 34px; text-align: right; }
+  .dot.is-on { background: var(--primary); color: var(--on-primary); z-index: 4; } .dot.is-drag { cursor: grabbing; box-shadow: var(--shadow); z-index: 5; } .num { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (max-width: 859px) { .plot { height: 96vw; max-height: 560px; min-height: 0; } .field { grid-template-columns: 18px minmax(0, 1fr); } } @media (max-width: 640px) { .dot > span { display: none; } }
+  h1:focus { outline: none; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .dot { cursor: pointer; touch-action: auto; } .dot.is-open { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--strong); } .dot.is-open.is-on { box-shadow: inset 0 0 0 2px var(--primary); }
+  .plot.is-votes .dot:not(.is-on) { visibility: hidden; } .plot.is-votes .dot > span { display: none; } .spread { position: absolute; border: 2px dashed var(--accent); border-radius: var(--r-md); box-sizing: border-box; pointer-events: none; } .vote { position: absolute; z-index: 5; margin: -12px 0 0 -12px; pointer-events: none; }
+  .talk { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .talk > li { border-radius: var(--r-md); margin-inline: -12px; } .talk .is-on { background: var(--wash-1); } .see { width: 100%; display: flex; gap: 12px; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .see:hover { background: var(--wash-1); } .see .num { margin-top: -2px; } .see > span:last-child { min-width: 0; } .see small { display: block; color: var(--text-muted); font-size: var(--fs-13); margin-top: 2px; } .see b { font-weight: 600; } .num.is-open { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--strong); }
+  .settle { padding: 0 12px 12px 48px; } #tabs { margin-bottom: 12px; }
+  #vote { max-width: 620px; width: 100%; margin-inline: auto; gap: 28px; } #vote h1 { margin: 0; font: 600 var(--fs-24)/1.250 var(--font-display); min-height: 60px; } fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: var(--fs-16); } .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .five label { position: relative; display: grid; place-items: center; min-height: 52px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-16); font-weight: 600; cursor: pointer; } .five input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; } .five label:hover { background: var(--wash-1); } .five label:has(:checked) { background: var(--primary); color: var(--on-primary); border-color: transparent; } .five label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .ends { display: flex; justify-content: space-between; margin-top: 6px; }
+  #res[hidden], #vote[hidden] { display: none; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <section class="ui-stack" id="vote" hidden><div class="ui-spread"><span class="ui-muted" id="step"></span><span class="ui-small ui-muted">Nobody sees single votes before all are in</span></div><h1 id="vname" tabindex="-1"></h1>
+    <fieldset><legend>How much does it help?</legend><div class="five" id="v0"></div><div class="ends ui-small ui-muted"><span>Hardly</span><span>Enormously</span></div></fieldset><fieldset><legend>How much work is it?</legend><div class="five" id="v1"></div><div class="ends ui-small ui-muted"><span>Days</span><span>Months</span></div></fieldset>
+    <div class="ui-row"><button class="ui-btn ui-btn--lg" id="vback">Back</button><button class="ui-btn ui-btn--lg" id="vskip">I do not know</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="vnext"></button></div></section>
+  <section id="res" class="ui-stack ui-stack--lg"><header class="head"><h1 class="ui-title" id="h" tabindex="-1"></h1><button class="ui-btn" id="mine">Change my votes</button></header>
+    <div class="two"><div class="field"><div class="axis axis-y">More effect →</div><div class="plot" id="plot" role="group" aria-label="Grid, each idea at the average of all votes"></div><div class="axis axis-x">More work →</div></div>
+      <div><div class="ui-tabs" role="tablist" aria-label="List" id="tabs"><button class="ui-tab" role="tab" aria-controls="list" data-value="talk">Talk about <span class="ui-tab__n" id="n"></span></button><button class="ui-tab" role="tab" aria-controls="list" data-value="order">Order</button></div><ol class="talk" id="list"></ol></div></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* rows glide to their new place: measure, change, measure again */
+const flip = (rows, change) => {
+  const was = new Map(rows().map((r) => [r.dataset.id, r.getBoundingClientRect().top])); change(); if (calm.matches) return;
+  rows().forEach((r) => { const a = was.get(r.dataset.id); if (a === undefined) return; const d = a - r.getBoundingClientRect().top; if (Math.abs(d) > 1) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+};
+/* drag a row by its handle (.grip), or focus the handle and use the arrow keys. `moved(row, done)` runs after every step and at the end */
+const sortable = (list, moved) => {
+  const rows = () => [...list.children].filter((x) => x.dataset.id), say = (li) => ui.say(`${li.dataset.name}, place ${rows().indexOf(li) + 1} of ${rows().length}`);
+  const step = (li, by) => { const all = rows(), o = all[all.indexOf(li) + by]; if (!o) return false; by < 0 ? o.before(li) : o.after(li); return true; };
+  list.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault();
+    const li = g.closest('[data-id]'); let ok; flip(rows, () => { ok = step(li, e.key === 'ArrowUp' ? -1 : 1); if (ok) moved(li, true); }); g.focus(); if (ok) say(li);
+  });
+  list.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true });
+    const li = g.closest('[data-id]'), first = rows().indexOf(li); let y0 = e.clientY, y = y0, live = true; li.classList.add('is-lift');
+    const swap = (o, by) => { const a = li.offsetTop; step(li, by); moved(li, false); y0 += li.offsetTop - a; };
+    const place = () => { for (let n = 0; n < 40; n++) { const all = rows(), i = all.indexOf(li), up = all[i - 1], dn = all[i + 1], d = y - y0; if (dn && li.offsetTop + d + li.offsetHeight > dn.offsetTop + dn.offsetHeight / 2 && d > 0) swap(dn, 1); else if (up && li.offsetTop + d < up.offsetTop + up.offsetHeight / 2 && d < 0) swap(up, -1); else break; } li.style.transform = `translateY(${y - y0}px)`; };
+    const move = (v) => { if (v.pointerId === e.pointerId) { y = v.clientY; place(); } };
+    const roll = () => { if (!live) return; const by = y < 56 ? -8 : y > innerHeight - 72 ? 8 : 0; if (by) { const a = scrollY; scrollBy(0, by); y0 -= scrollY - a; place(); } requestAnimationFrame(roll); };
+    const stop = (v) => { if (v.pointerId !== e.pointerId) return; live = false; li.classList.remove('is-lift'); li.style.transform = ''; for (const [t, f] of [['pointermove', move], ['pointerup', stop], ['pointercancel', stop]]) document.removeEventListener(t, f); if (rows().indexOf(li) !== first) { moved(li, true); say(li); } };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop); requestAnimationFrame(roll);
+  });
+};
+
+/* the same twelve ideas of a booking product in every option: name, customers reached in three months, effect (0.25 to 3), certainty in %, weeks of work, place on the grid (work, effect) */
+const IDEAS = [
+  ['remind', 'Text reminder before each booking', 2400, 2, 100, 2, 18, 88], ['deposit', 'Take a deposit when booking', 1600, 2, 80, 4, 40, 76], ['move', 'Let customers move or cancel a booking themselves, without calling the front desk', 1900, 2, 80, 5, 60, 90],
+  ['repeat', 'Repeat bookings', 900, 2, 100, 3, 30, 64], ['sync', 'Two-way calendar sync', 800, 3, 80, 6, 74, 74], ['logo', 'Own logo on invoices', 500, 0.5, 100, 0.5, 8, 34], ['search', 'Faster customer search', 1000, 1, 80, 2, 24, 44], ['import', 'Import customers from a spreadsheet', 300, 1, 100, 1, 14, 58],
+  ['wait', 'Waiting list for full days', 600, 1, 80, 2, 34, 28], ['dark', 'Dark mode', 1200, 0.25, 80, 3, 42, 12], ['voucher', 'Gift vouchers', 700, 0.5, 50, 4, 60, 32], ['app', 'Phone app for staff', 400, 2, 50, 12, 88, 40],
+].map(([id, name, reach, impact, sure, weeks, x, y]) => ({ id, name, reach, impact, sure, weeks, x, y }));
+const idea = (id) => IDEAS.find((i) => i.id === id), weeks = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`;
+const FOLK = [['You', 'IK', 3], ['Malik', 'MO', 2], ['Tess', 'TV', 5], ['Jonas', 'JB', 4], ['Amara', 'AN', 6]];
+/* effect votes, then work votes, in the order of FOLK; null is "I do not know" */
+const V = { remind: [[5, 5, 4, 5, 4], [1, 2, 2, 1, 2]], deposit: [[4, 5, 2, 4, 4], [2, 3, 3, 2, 3]], move: [[5, 4, 5, 5, 4], [4, 2, 5, 4, 3]], repeat: [[4, 3, 4, 3, 3], [1, 2, 2, 2, 2]], sync: [[4, 4, 3, 5, 4], [4, 5, 2, 5, 5]], logo: [[2, 1, 2, 2, 2], [1, 1, 1, 1, 1]], wait: [[2, 2, 3, 2, 2], [2, 2, 1, 2, 3]], app: [[1, 2, 5, 2, 1], [5, 5, 4, 5, 5]] };
+const ids = Object.keys(V), agreed = new Set(); let on = '', tab = 'talk', at = 0, mine = ids.map((id) => [V[id][0][0], V[id][1][0]]), first = false;
+const avg = (l) => { const k = l.filter((n) => n); return k.reduce((a, b) => a + b, 0) / (k.length || 1); }, pct = (n) => 7 + (n - 1) / 4 * 86, gap = (l) => { const k = l.filter((n) => n); return Math.max(...k) - Math.min(...k); }, open = (id) => !agreed.has(id) && Math.max(gap(V[id][0]), gap(V[id][1])) >= 3;
+const pos = (id) => ({ x: pct(avg(V[id][1])), y: pct(avg(V[id][0])) }), NAMES = ['Quick wins', 'Big projects', 'Fill-ins', 'Not worth it'], boxOf = (p) => (p.y >= 50 ? 0 : 2) + (p.x >= 50 ? 1 : 0);
+const order = () => [...ids].sort((a, b) => { const p = pos(a), q = pos(b); return boxOf(p) - boxOf(q) || (q.y - q.x) - (p.y - p.x); }), who = (l, n) => { const w = FOLK.filter((_, i) => l[i] === n).map((f) => f[0]); return w.length > 2 ? `${w.length} people` : w.join(' and '); };
+/* the sentence names who stands at each end, because that is who should speak first */
+const say = (id) => { const k = gap(V[id][0]) >= gap(V[id][1]) ? 0 : 1, l = V[id][k], have = l.filter((n) => n), lo = Math.min(...have), hi = Math.max(...have); return `${k ? 'Work' : 'Effect'}: ${who(l, lo)} said ${lo}, ${who(l, hi)} said ${hi}`; };
+const draw = () => { const o = order(), P = $('#plot'), left = o.filter(open).sort((a, b) => Math.max(gap(V[b][0]), gap(V[b][1])) - Math.max(gap(V[a][0]), gap(V[a][1]))); if (!$('.q', P)) P.innerHTML = NAMES.map((n, k) => `<div class="q q${k}">${n}</div>`).join('') + o.map((id) => `<button class="dot" data-id="${id}" data-see="${id}"><b></b><span>${esc(idea(id).name)}</span></button>`).join('');
+  const taken = []; o.forEach((id, i) => { const d = $(`.dot[data-id="${id}"]`, P), p = pos(id); /* two at the same average: the second one steps down */ while (taken.some((t) => Math.abs(t.x - p.x) < 5 && Math.abs(t.y - p.y) < 6)) p.y -= 7; taken.push(p); d.firstChild.textContent = i + 1; d.style.left = `${p.x}%`; d.style.top = `${100 - p.y}%`; d.classList.toggle('is-end', p.x > 74); d.classList.toggle('is-on', on === id); d.classList.toggle('is-open', open(id)); d.setAttribute('aria-pressed', on === id); d.setAttribute('aria-label', `${idea(id).name}, number ${i + 1}, ${NAMES[boxOf(p)]}${open(id) ? ', votes far apart' : ''}. Show the votes`); });
+  $$('.vote, .spread', P).forEach((x) => x.remove()); P.classList.toggle('is-votes', !!on); if (on) { const [e, w] = V[on], x = w.filter((n) => n).map(pct), y = e.filter((n) => n).map(pct), here = {}; P.insertAdjacentHTML('beforeend', `<i class="spread" style="left:calc(${Math.min(...x)}% - 18px);width:calc(${Math.max(...x) - Math.min(...x)}% + 36px);top:calc(${100 - Math.max(...y)}% - 18px);height:calc(${Math.max(...y) - Math.min(...y)}% + 36px)"></i>` + FOLK.map((f, i) => { if (!e[i] || !w[i]) return ''; const k = `${e[i]}${w[i]}`, n = here[k] = (here[k] ?? -1) + 1; return `<span class="vote ui-avatar ui-avatar--xs ui-avatar--${f[2]}" style="left:calc(${pct(w[i])}% + ${n * 16}px);top:${100 - pct(e[i])}%" title="${f[0]}">${f[1]}</span>`; }).join('')); }
+  $('#h').textContent = left.length ? `${plural(left.length, 'idea')} to talk about, ${ids.length - left.length} agreed` : `Agreed: ${idea(o[0]).name} comes first`; $('#n').textContent = left.length || '';
+  const l = tab === 'talk' ? left : o; $('#list').innerHTML = l.map((id) => `<li class="${on === id ? 'is-on' : ''}"><button class="see" data-see="${id}" aria-pressed="${on === id}"><span class="num ${open(id) ? 'is-open' : ''}">${o.indexOf(id) + 1}</span><span><b>${esc(idea(id).name)}</b>${tab === 'talk' ? `<small>${say(id)}</small>` : ''}</span></button>${tab === 'talk' && on === id ? `<div class="settle"><button class="ui-btn ui-btn--sm" data-ok="${id}">Agreed, keep the average</button></div>` : ''}</li>`).join('') || `<li class="ui-muted" style="padding:8px 12px">The votes are close together everywhere. The order stands.</li>`; };
+const five = (el, name, v) => { el.innerHTML = [1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${name}" value="${n}" ${v === n ? 'checked' : ''}><span>${n}</span></label>`).join(''); };
+const ask = (focus) => { $('#res').hidden = true; $('#vote').hidden = false; $('#step').textContent = `Idea ${at + 1} of ${ids.length}`; $('#vname').textContent = idea(ids[at]).name; five($('#v0'), 'e', mine[at][0]); five($('#v1'), 'w', mine[at][1]); $('#vback').textContent = at ? 'Back' : 'Cancel'; $('#vback').hidden = first && !at; ready(); if (focus) { $('#vname').focus({ preventScroll: true }); scrollTo(0, 0); } };
+const ready = () => { const ok = mine[at][0] && mine[at][1]; $('#vnext').textContent = at === ids.length - 1 ? 'Show the result' : 'Next idea'; $('#vnext').disabled = !ok; }, go = () => { if (at < ids.length - 1) { at++; ask(true); ui.settle($('#vote')); } else finish(); };
+const finish = () => { ids.forEach((id, i) => { if (V[id][0][0] !== mine[i][0] || V[id][1][0] !== mine[i][1]) agreed.delete(id); V[id][0][0] = mine[i][0]; V[id][1][0] = mine[i][1]; }); at = 0; first = false; on = ''; leave(); }, leave = () => { $('#vote').hidden = true; $('#res').hidden = false; draw(); $('#h').focus({ preventScroll: true }); scrollTo(0, 0); };
+$('#vote').addEventListener('change', (e) => { mine[at] = [...mine[at]]; mine[at][e.target.name === 'e' ? 0 : 1] = +e.target.value; ready(); });
+/* 1 to 5: the first number is the effect, the second the work */
+let second = false; document.addEventListener('keydown', (e) => { if ($('#vote').hidden || e.ctrlKey || e.metaKey || e.altKey || !/^[1-5]$/.test(e.key)) return; e.preventDefault(); const r = document.activeElement?.name === 'w' || second ? 'w' : 'e', i = $(`[name="${r}"][value="${e.key}"]`); second = r === 'e'; i.checked = true; i.focus(); i.dispatchEvent(new Event('change', { bubbles: true })); if (r === 'w') $('#vnext').focus(); });
+$('#vnext').onclick = () => { second = false; go(); }; $('#vskip').onclick = () => { second = false; mine[at] = [null, null]; go(); }; $('#vback').onclick = () => { second = false; if (at) { at--; ask(true); } else { mine = ids.map((id) => [V[id][0][0], V[id][1][0]]); leave(); } }; $('#mine').onclick = () => { at = 0; ask(true); };
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); }); $('#plot').addEventListener('click', (e) => { if (!e.target.closest('.dot') && on) { on = ''; draw(); } });
+document.addEventListener('click', (e) => { const s = e.target.closest('[data-see]'), k = e.target.closest('[data-ok]'); if (s) { const id = s.dataset.see, dot = s.matches('.dot'); on = on === id ? '' : id; draw(); $(`${dot ? '.dot' : '.see'}[data-see="${id}"]`)?.focus({ preventScroll: true }); } if (k) { const id = k.dataset.ok; agreed.add(id); on = ''; draw(); ($('.see') ?? $('#tabs .ui-tab')).focus({ preventScroll: true }); ui.settle($('#list')); ui.toast(`Agreed on ${idea(id).name}`, { action: 'Undo', onAction: () => { agreed.delete(id); draw(); } }); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) { on = ''; draw(); } });
+document.addEventListener('ui:state', () => { if (ui.state === 'agreed') ids.forEach((id) => agreed.add(id)); if (ui.state === 'one-idea') on = 'sync'; draw(); if (ui.state === 'voting') { first = true; mine = mine.map(() => [0, 0]); ask(); } });
+</script>
+</body>
+</html>

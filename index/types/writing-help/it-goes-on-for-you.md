@@ -86,6 +86,7 @@ No Tab key there, so Take it and One word are buttons under the text, and a swip
 - [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Write with AI button](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/write-with-ai-button.md): Press a button in an empty field, give a few words, and get a draft to use or discard.
 - Alternative to [Your notes, completed by AI](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/your-notes-completed-by-ai.md) in Meeting notes and action items: You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
+- Alternative to [Code completion list](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors/code-completion-list.md) in Code hints and errors: A list of names that fit opens at the cursor as you type, with a line of help beside it.
 
 ## Tested by agents, not by people
 

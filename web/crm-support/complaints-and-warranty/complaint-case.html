@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint case with a reply that writes itself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p, blockquote { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .end { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+  /* this option */
+  body { background: var(--surface); } .case { max-width: 1240px; margin: 0 auto; padding: 28px 32px 48px; } .hd { margin-bottom: 24px; } .hd h1 { font-size: var(--fs-24); line-height: 32px; } .hd p { margin-top: 2px; color: var(--text-muted); } .hd b { color: var(--text); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; align-items: start; } section + section { margin-top: 32px; } h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; }
+  .quote { line-height: 24px; } .kind { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 12px; } .kind .ui-select { width: 180px; } .kind label { display: flex; align-items: center; gap: 8px; }
+  .pt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .pt b { font-weight: var(--fw-medium); } .pt small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .pt.is-miss b::after { content: "Decide this one"; display: block; font-size: var(--fs-13); color: var(--bad); font-weight: var(--fw-medium); }
+  .fix { display: grid; gap: 4px; } .fix .ui-choice { min-height: 40px; align-items: center; } .fix .line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .fix .ui-control { width: 160px; }
+  .mail { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .mail__h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--line); min-height: 56px; } .mail__h h2 { margin: 0; }
+  .mail textarea { display: block; width: 100%; box-sizing: border-box; min-height: 420px; padding: 20px; border: 0; background: none; color: var(--text); font: inherit; line-height: 22px; resize: vertical; field-sizing: content; } .mail textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mail__f { padding: 14px 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; } .mail__f p { font-size: var(--fs-13); color: var(--text-muted); } .mail__f p.is-bad { color: var(--bad); }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .mail { position: static; } } @media (max-width: 640px) { .case { padding: 16px 16px 40px; } .pt { grid-template-columns: minmax(0, 1fr); gap: 10px; } .pt .ui-segment { justify-self: start; } .mail textarea { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="case">
+  <header class="hd"><h1>Leaking espresso machine</h1><p id="sub"><b>Answer by Tuesday 5 January.</b> Complaint by Hanna Lindqvist, order #4182, came in on 21 December</p></header>
+  <div class="two"><div id="work">
+    <section><h2>What she says</h2><blockquote class="quote">“My new machine leaks since the 18th. The seller took five days to answer and then told me leaks are not covered. I want my money back.”</blockquote>
+      <div class="kind"><label>Kind <span class="ui-select ui-select--sm"><select id="kind"><option>Product fault</option><option>Delivery</option><option>Service</option><option>Price or payment</option></select></span></label></div></section>
+    <section><h2>Is she right?</h2><div id="pts"></div></section>
+    <section><h2>What we do</h2><div class="fix" id="fix">
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="sorry" checked><span>Say sorry</span></label>
+      <div class="line"><label class="ui-choice"><input class="ui-check" type="checkbox" id="money"><span>Pay money back</span></label><div class="ui-control" id="amtbox" hidden><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="640.00" aria-label="Amount to pay back"></div></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="repair"><span>Repair it free of charge</span></label>
+      <div class="line"><label class="ui-choice"><input class="ui-check" type="checkbox" id="learn"><span>Stop it from happening again</span></label><span class="ui-select" id="whybox" hidden><select id="why" aria-label="What we change"><option value="We have explained the warranty rules to the seller again.">Train the seller on warranty</option><option value="We now step in when a seller does not answer within 2 days.">Remind sellers after 2 days</option></select></span></div></div></section>
+  </div>
+  <section class="mail" aria-label="Reply"><div class="mail__h"><h2 id="mh" tabindex="-1">Reply to Hanna</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" id="again" hidden>Write it again from the case</button></div><textarea id="text" aria-label="Reply to Hanna" spellcheck="false"></textarea><div class="mail__f"><button class="ui-btn ui-btn--primary ui-btn--block" id="go">Send reply</button><p id="tell" role="status"></p></div></section></div>
+</main>
+<script>
+/* messages stand at the left, so they never cover Send reply */
+document.documentElement.dataset.uiToasts = 'left';
+const $ = id => document.getElementById(id), E = ui.escape;
+const PTS = [['The machine leaks', 'Her video of 18 December shows water under the tank.', 'your video of 18 December shows the water'], ['The seller took five days to answer', 'She wrote on 21 December, the answer came on 26 December.', 'you wrote on 21 December and heard back on the 26th'], ['She was told leaks are not covered', 'Chat of 26 December: “Leaks are wear.” The warranty terms cover them.', 'the warranty terms do cover leaks']];
+let find = ['yes', 'yes', ''], own = false, ok = 'no', sent = false;
+$('pts').innerHTML = PTS.map((p, i) => `<div class="pt" id="pt${i}"><div><b>${p[0]}</b><small>${E(p[1])}</small></div><span class="ui-segment" role="group" aria-label="${p[0]}">${[['yes', 'Yes'], ['part', 'Partly'], ['no', 'No']].map(([v, t]) => `<button aria-pressed="false" data-value="${v}" data-pt="${i}">${t}</button>`).join('')}</span></div>`).join('');
+const amount = () => parseFloat($('amt').value.replace(/[^\d.]/g, '')) || 0, need = () => $('money').checked && amount() > 500;
+const paid = () => $('money').checked, result = () => find.every(f => f === 'yes') ? 'Upheld' : find.every(f => f === 'no') ? 'Not upheld' : 'Partly upheld';
+function letter() {
+  const say = { yes: 'You are right', part: 'You are partly right', no: 'We do not agree' }, YOU = ['The machine leaks.', 'The seller took five days to answer.', 'You were told that leaks are not covered.'], no = ['We tested the machine and could not find a leak.', 'The answer came within the time we allow.', 'The chat does not say so.'];
+  const acts = [paid() && `We pay ${ui.money(amount())} back to the card you paid with, within 5 days.${amount() >= 640 ? ' Please send the machine back with the free label in this email.' : ''}`, $('repair').checked && 'We repair the machine free of charge. A courier picks it up on the day you choose.', $('learn').checked && $('why').value].filter(Boolean);
+  return `Dear Hanna,\n\nThank you for writing to us on 21 December about your Fennick E3 espresso machine. We looked at your video, your messages with Alder Kitchen Supply and the warranty terms.\n\n${PTS.map((p, i) => `${i + 1}. ${YOU[i]} ${!find[i] ? '[not decided yet]' : find[i] === 'no' ? `${say.no}. ${no[i]}` : `${say[find[i]]}: ${p[2]}.`}`).join('\n')}\n\n${$('sorry').checked && find.some(f => f && f !== 'no') ? 'We are sorry. This should not have happened.\n\n' : ''}${acts.length ? acts.join('\n') : result() === 'Not upheld' ? 'So we cannot pay your money back. The warranty still covers the machine until 14 December 2028.' : '[What we do is not decided yet]'}\n\nIf you do not agree, answer this email by 26 January. Somebody who has not worked on your case will look at it again.\n\nNadia Rahman\nLarkfield Market`;
+}
+function missing() { const i = find.indexOf(''); if (i >= 0) return ['pt' + i, `Decide first: ${PTS[i][0].toLowerCase()}`]; if (!paid() && !$('repair').checked && result() !== 'Not upheld') return ['fix', 'Choose what we do: money back or a repair']; return null; }
+function paint() {
+  document.querySelectorAll('[data-pt]').forEach(b => b.setAttribute('aria-pressed', find[b.dataset.pt] === b.dataset.value)); $('amtbox').hidden = !paid(); $('whybox').hidden = !$('learn').checked;
+  if (!own && !sent) $('text').value = letter(); $('again').hidden = !own || sent;
+  $('go').hidden = sent; if (sent) return; const m = missing(); $('tell').className = '';
+  $('go').textContent = need() && ok === 'no' ? 'Ask Priya to approve' : need() && ok === 'asked' ? 'Priya is asked' : 'Send reply'; if (need() && ok === 'asked') $('go').setAttribute('aria-disabled', 'true'); else $('go').removeAttribute('aria-disabled');
+  $('tell').textContent = m ? m[1] : need() ? { no: 'Amounts over $500 need a second person.', asked: 'She usually answers within an hour.', yes: `Priya approved ${ui.money(amount())}. Result: ${result().toLowerCase()}.` }[ok] : `Result: ${result().toLowerCase()}.`;
+}
+const change = () => { if (ok === 'yes' || ok === 'asked') { if (need()) ok = 'no'; } paint(); };
+$('pts').addEventListener('ui:change', e => { const b = e.target.closest('[data-pt]'); if (b) { find[b.dataset.pt] = b.dataset.value; $('pt' + b.dataset.pt).classList.remove('is-miss'); paint(); } });
+$('fix').addEventListener('change', e => { if (e.target === $('amt')) ui.write($('amt'), Math.min(640, amount()).toFixed(2)); change(); if (e.target === $('money') && paid()) $('amt').focus(); });
+$('text').oninput = () => { own = true; $('again').hidden = false; }; $('again').onclick = () => { const old = $('text').value; own = false; paint(); $('text').focus(); ui.toast('Written again from the case', { action: 'Undo', onAction() { own = true; $('text').value = old; paint(); } }); };
+function done(on) { sent = on; $('text').readOnly = on; $('work').inert = on; $('mh').textContent = on ? 'Sent to Hanna' : 'Reply to Hanna'; $('sub').innerHTML = on ? `<b>${result()}, answered after 7 days.</b> Hanna can object until 26 January` : '<b>Answer by Tuesday 5 January.</b> Complaint by Hanna Lindqvist, order #4182, came in on 21 December'; paint(); if (on) $('tell').innerHTML = 'Sent today to hanna@lindqvist.example. <button class="ui-link" id="open">Open the case again</button>'; }
+$('go').onclick = () => { if ($('go').getAttribute('aria-disabled')) return; const m = missing(); if (m) { $('tell').className = 'is-bad'; const el = $(m[0]); if (m[0] !== 'fix') el.classList.add('is-miss'); (el.querySelector('button') || $('money')).focus(); el.scrollIntoView({ block: 'nearest' }); return; }
+  if (need() && ok === 'no') { ok = 'asked'; paint(); setTimeout(() => { if (ok === 'asked') { ok = 'yes'; paint(); ui.toast('Priya approved the amount', { kind: 'good' }); } }, 3500); return; }
+  done(true); $('mh').focus(); ui.toast('Reply sent', { ms: 10000, action: 'Undo', onAction() { done(false); } }); };
+$('tell').onclick = e => { if (e.target.id === 'open') { done(false); $('mh').focus(); } };
+const S = ui.state; if (S === 'new') find = ['', '', '']; if (['ready-to-send', 'waiting-for-approval', 'sent'].includes(S)) { find = ['yes', 'part', 'yes']; $('money').checked = $('learn').checked = true; ok = S === 'waiting-for-approval' ? 'asked' : 'yes'; } if (S === 'not-upheld') find = ['no', 'no', 'no'];
+paint(); if (S === 'sent') done(true);
+</script>
+</body>
+</html>

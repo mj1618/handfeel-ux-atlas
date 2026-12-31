@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit by job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; }
+  .page { width: 100%; max-width: 1240px; margin-inline: auto; gap: var(--sp-6); } .ui-num { white-space: nowrap; }
+  .answer { font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin-top: 4px; }
+  .bad { color: var(--bad); font-weight: var(--fw-medium); } .end-note { color: var(--text-muted); font-size: var(--fs-13); }
+  .fold { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  @media (max-width: 640px) { .fold { min-height: 44px; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+  .t { width: 100%; } .t td, .t th { height: 52px; } .t thead th { height: 40px; } .t .main { cursor: pointer; } .t .grp { cursor: default; } .bar { width: 26%; } .tr { position: relative; height: 12px; } .tr i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: color-mix(in oklab, var(--text-muted) 70%, var(--surface)); } .tr i.neg { background: var(--bad); } .tr::after { content: ''; position: absolute; top: -8px; bottom: -8px; left: var(--z); width: 1px; background: var(--line-press); }
+  .pf { font-weight: var(--fw-strong); } .t small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); } .nm { display: block; } .t .fold { gap: 10px; } .t .is-num small { white-space: nowrap; }
+  .t .more > td { height: auto; padding: 0 12px 24px 38px; } .t tbody tr.more:hover { background: none; } .walk { max-width: 560px; margin: 0; } .walk div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); } .walk dt, .walk dd { margin: 0; } .walk .end { border-bottom: 0; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); margin-top: -1px; }
+  .plain { padding-left: 0; } .bar2 { justify-content: space-between; }
+  @media (max-width: 860px) { .t, .t tbody { display: block; } .t thead, .t .c { display: none; } .t tr.main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0 14px; border-bottom: 1px solid var(--line); align-items: center; } .t .main > * { height: auto; padding: 0; border: 0 !important; } .t .pf { grid-column: 2; grid-row: 1; } .t .bar { width: auto; grid-column: 1 / -1; grid-row: 2; padding: 6px 0 0 !important; } .t .more { display: block; } .t .more[hidden] { display: none; } .t .more > td { display: block; padding: 4px 0 20px; } .ui-toolbar .ui-segment { width: 100%; } .ui-toolbar .ui-segment button { flex: 1; padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Profit by job</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="exp"><i data-ui-icon="download"></i>Export</button></div><p class="ui-pagehead__lead">Jobs since September, without GST</p></header>
+  <div id="has" class="ui-stack ui-stack--lg"><div><p class="answer" id="answer" aria-live="polite"></p><p class="ui-muted" id="why"></p></div>
+  <div class="ui-toolbar bar2"><span class="ui-segment" role="group" aria-label="Show" id="by"><button data-value="job" aria-pressed="true">Each job</button><button data-value="kind" aria-pressed="false">Kind of work</button><button data-value="month" aria-pressed="false">Month</button></span>
+    <span class="ui-select" style="width:auto"><select id="which" aria-label="Which jobs"><option value="all">All jobs</option><option value="done">Finished</option><option value="run">Still running</option></select></span></div>
+  <figure class="ui-chart" id="chart" style="margin:0" hidden></figure>
+  <table class="ui-table t" aria-label="Profit"><thead><tr><th id="h1">Job</th><th class="is-num c">Price</th><th class="is-num c">Cost</th><th class="bar">Profit</th><th class="is-num"><span class="ui-sr">Profit in dollars</span></th><th class="is-num c">Margin</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="money"></i><h3>No jobs with costs yet</h3><p>As soon as a job has a price and its first bill or hours, its profit shows here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="new">New job</button></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), whole = (n) => (n < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), sum = (a, f = (x) => x) => a.reduce((t, x) => t + f(x), 0), esc = ui.escape;
+/* ---------- The scenario: eleven jobs of one builder. est = margin in the estimate, in %. why = what changed the profit. ---------- */
+const JOBS = [
+  ['Hargreave Street townhouses, roof and gutters', 'Roofing', 'Nov', 84200, 61900, 24, [['Metal sheets bought early, below the estimate', 3400]]],
+  ['Bellbird Primary School, covered walkway', 'Commercial', '', 126000, 109600, 17, [['Steel cost more than planned', -6900], ['Change approved by the school', 2100]]],
+  ['Delgado cafe fit-out', 'Commercial', 'Sep', 67800, 52100, 20, [['Second-hand kitchen units', 2900]]],
+  ['Zhao rear extension', 'Extension', '', 212000, 196700, 16, [['Deeper footings after the soil test', -14200], ['Crane two days longer', -4300]]],
+  ['Papadakis bathroom', 'Kitchen and bathroom', 'Oct', 38900, 29400, 21, []],
+  ['Okafor kitchen and bathroom', 'Kitchen and bathroom', '', 50157, 42690, 18, [['Burst pipe behind the shower', -1650]]],
+  ['Tran laundry', 'Kitchen and bathroom', 'Dec', 21400, 15900, 22, [['One day less than planned', 620]]],
+  ['Rowe roof repair', 'Roofing', 'Sep', 12800, 8900, 25, []],
+  ['Osei deck and pergola', 'Outdoor', 'Nov', 32600, 30900, 19, [['Rain, four days without work', -3100], ['Hardwood price', -1240]]],
+  ['Hollis carport', 'Outdoor', 'Dec', 18300, 19050, 18, [['Concrete poured twice', -2850]]],
+  ['Lindqvist-Abernathy attic conversion with two dormer windows', 'Extension', 'Oct', 148500, 153900, 15, [['Rotten beams, not in the price', -16800], ['Scaffold five weeks longer', -7400]]]
+].map(([name, kind, month, price, cost, est, why]) => ({ name, kind, month, price, cost, est, why, profit: price - cost }));
+const MONTHS = ['Sep', 'Oct', 'Nov', 'Dec'], FULL = { Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December', '': 'Still running' }, pct = (p, of) => (p < 0 ? '\u2212' : '') + Math.abs(p / of * 100).toFixed(1) + '%', plus = (n) => (n > 0 ? '+' : '') + whole(n);
+let by = { 'by-kind': 'kind', 'by-month': 'month' }[ui.state] || 'job', which = 'all'; const open = new Set(ui.state === 'job-open' ? [10] : []);
+const pool = () => JOBS.filter((j) => which === 'all' || (which === 'done') === !!j.month);
+function bar(p, lo, hi) { const w = hi - lo, z = -lo / w * 100; return `<div class="tr" style="--z:${z}%"><i class="${p < 0 ? 'neg' : ''}" style="left:${p < 0 ? z + p / w * 100 : z}%;width:${Math.abs(p) / w * 100}%"></i></div>`; }
+const group = (list, key, keys) => keys.map((k) => { const own = list.filter((j) => j[key] === k); return { name: k, jobs: own, price: sum(own, (j) => j.price), cost: sum(own, (j) => j.cost), profit: sum(own, (j) => j.profit), est: 0 }; }).filter((g) => g.jobs.length);
+function draw() {
+  const list = pool(), P = sum(list, (j) => j.price), G = sum(list, (j) => j.profit), lost = list.filter((j) => j.profit < 0).sort((a, b) => a.profit - b.profit);
+  $('by').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); $('h1').textContent = { job: 'Job', kind: 'Kind of work', month: 'Finished in' }[by];
+  let rows;
+  if (by === 'job') { rows = [...list].sort((a, b) => b.profit - a.profit); $('answer').textContent = `${list.length - lost.length} of ${list.length} jobs make money`; $('why').textContent = `${whole(G)} profit together, ${pct(G, P)} of the price.${lost.length ? ` ${lost.map((j) => j.name.split(' ').slice(0, 2).join(' ')).join(' and ')} lost money.` : ''}`; }
+  else if (by === 'kind') { rows = group(list, 'kind', [...new Set(JOBS.map((j) => j.kind))]).sort((a, b) => b.profit / b.price - a.profit / a.price); const a = rows[0], z = rows.at(-1); $('answer').textContent = `${a.name} makes the most: ${pct(a.profit, a.price)} of the price`; $('why').textContent = rows.length > 1 ? `${z.name} makes the least, ${pct(z.profit, z.price)}.` : ''; }
+  else { rows = group(list, 'month', [...MONTHS, '']); const done = rows.filter((r) => r.name); const l = done.at(-1), b = [...done].sort((x, y) => y.profit / y.price - x.profit / x.price)[0]; $('answer').textContent = l ? `Jobs finished in ${FULL[l.name]} made ${pct(l.profit, l.price)} of the price` : 'No finished jobs in this list'; $('why').textContent = l && b !== l ? `The best month was ${FULL[b.name]} with ${pct(b.profit, b.price)}.` : ''; }
+  const done = by === 'month' ? rows.filter((r) => r.name) : [], f = $('chart'); f.hidden = done.length < 2; if (done.length > 1) { f.innerHTML = '<figcaption>Margin of finished jobs</figcaption>'; ui.chart(f, { type: 'line', format: 'percent', height: 200, labels: done.map((r) => FULL[r.name]), series: [{ name: 'Margin', values: done.map((r) => Math.round(r.profit / r.price * 1000) / 10) }] }); }
+  const lo = Math.min(0, ...rows.map((r) => r.profit)), hi = Math.max(1, ...rows.map((r) => r.profit));
+  $('rows').innerHTML = rows.map((r) => { const i = JOBS.indexOf(r), job = i >= 0, on = open.has(i), m = pct(r.profit, r.price), sub = job ? (r.month ? `Finished in ${FULL[r.month]}` : 'Still running, forecast') : `${r.jobs.length} ${r.jobs.length === 1 ? 'job' : 'jobs'}`, n = `<span><span class="nm">${by === 'month' ? FULL[r.name] : r.name}</span><small>${sub}</small></span>`;
+    return `<tr class="main ${job ? '' : 'grp'}" data-i="${i}"><th scope="row">${job ? `<button class="fold" aria-expanded="${on}"><i data-ui-icon="chevron-right sm"></i>${n}</button>` : n}</th><td class="is-num c">${whole(r.price)}</td><td class="is-num c">${whole(r.cost)}</td><td class="bar" aria-hidden="true">${bar(r.profit, lo, hi)}</td><td class="is-num pf ${r.profit < 0 ? 'bad' : ''}">${whole(r.profit)}</td><td class="is-num c">${m}${job ? `<small>${r.est}% in the estimate</small>` : ''}</td></tr>${job ? `<tr class="more" ${on ? '' : 'hidden'}><td colspan="6">${walk(r)}</td></tr>` : ''}`; }).join('');
+}
+function walk(j) { const plan = j.price * j.est / 100, rest = j.profit - plan - sum(j.why, (w) => w[1]); return `<dl class="walk"><div><dt>Profit in the estimate, ${j.est}%</dt><dd class="ui-num">${whole(plan)}</dd></div>${j.why.map((w) => `<div><dt>${w[0]}</dt><dd class="ui-num">${plus(w[1])}</dd></div>`).join('')}${Math.abs(rest) >= .5 ? `<div><dt>Everything else</dt><dd class="ui-num">${plus(rest)}</dd></div>` : ''}<div class="end"><dt>${j.month ? 'Profit' : 'Profit expected'}, ${pct(j.profit, j.price)}</dt><dd class="ui-num ${j.profit < 0 ? 'bad' : ''}">${whole(j.profit)}</dd></div></dl>`; }
+$('rows').addEventListener('click', (e) => { const r = e.target.closest('tr.main:not(.grp)'); if (!r) return; const i = +r.dataset.i, on = !open.has(i); on ? open.add(i) : open.delete(i); r.querySelector('.fold').setAttribute('aria-expanded', on); r.nextElementSibling.hidden = !on; });
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); }); $('which').onchange = (e) => { which = e.target.value; draw(); };
+$('exp').onclick = () => ui.toast('Profit by job saved as a spreadsheet'); $('new').onclick = () => ui.toast('A new job opens');
+if (ui.state === 'no-jobs') { $('has').hidden = true; $('none').hidden = false; $('exp').disabled = true; } else draw();
+</script>
+</body>
+</html>

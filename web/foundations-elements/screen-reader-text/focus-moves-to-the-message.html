@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus moves to the message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 32px; align-items: start; }
+  main > * { min-width: 0; } h2, p { margin: 0; }
+  /* The dark panel: what is heard, word by word. Quiet lines are what the person asked for, bright ones are messages. */
+  .reader { --_dim: color-mix(in oklab, var(--on-strong) 74%, var(--strong)); position: sticky; top: 24px; display: flex; flex-direction: column; padding: 16px 20px 20px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); }
+  .reader__head { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--_dim); font-size: var(--fs-13); } .reader__head h2 { flex: 1; font-size: inherit; font-weight: var(--fw-regular); }
+  .reader .ui-btn { background: transparent; border-color: transparent; color: var(--on-strong); } .reader .ui-btn:hover { background: color-mix(in srgb, var(--on-strong) 16%, transparent); } .reader :focus-visible { outline-color: var(--on-strong); }
+  .said { list-style: none; margin: 0; padding: 0; height: 232px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+  .said li { flex: none; color: var(--_dim); font-size: var(--fs-14); line-height: 20px; overflow-wrap: anywhere; }
+  .said li:last-child { margin-bottom: auto; }
+  .said .is-live { color: var(--on-strong); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .said .is-cut::after { content: " (cut off)"; font-style: italic; }
+  .next { min-height: 20px; margin-top: 10px; color: var(--_dim); font-size: var(--fs-13); line-height: 20px; } .next:empty { visibility: hidden; }
+  @media (max-width: 860px) { html { --bar-bottom: 208px; }
+    main { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 0; }
+    .reader { bottom: 0; top: auto; margin-inline: -16px; padding: 8px 16px 12px; border-radius: var(--r-lg) var(--r-lg) 0 0; } .said { height: 128px; gap: 6px; } .next { margin-top: 4px; }
+  }
+
+  .form { display: grid; gap: 20px; } .box { padding: 16px 20px; border: 2px solid var(--bad); border-radius: var(--r-lg); } .box:is(:focus, .is-focus), .done:is(:focus, .is-focus) { outline: 2px solid var(--accent); outline-offset: 3px; } .box h2, .done h2 { font-size: var(--fs-20); line-height: 28px; } .box ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; } .box a { color: var(--bad); display: inline-block; padding: 4px 0; }
+  .done { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: 12px; justify-items: start; }
+  @media (max-width: 640px) { .box a { padding: 11px 0; } .box ul { gap: 0; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Focus moves to the message</h1>
+<section aria-label="Add customer">
+<form class="form" id="form" novalidate>
+<div class="box" id="box" role="group" tabindex="-1" aria-labelledby="boxT boxN" hidden><h2 id="boxT">There is a problem.</h2><span class="ui-sr" id="boxN"></span><ul id="list"></ul></div>
+<div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" autocomplete="off"><p class="ui-error" id="nameE" hidden></p></div>
+<div class="ui-field"><label class="ui-label" for="email">Email</label><input class="ui-input" id="email" type="text" inputmode="email" autocomplete="off"><p class="ui-error" id="emailE" hidden></p></div>
+<div class="ui-field"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" inputmode="tel" autocomplete="off"><p class="ui-error" id="phoneE" hidden></p></div>
+<div><button class="ui-btn ui-btn--primary ui-btn--lg">Add customer</button></div>
+</form>
+<div class="done" id="done" role="group" tabindex="-1" aria-labelledby="doneT doneP" hidden><h2 id="doneT">Customer added.</h2><p id="doneP"></p><button class="ui-btn" id="again">Add another customer</button></div>
+</section>
+<section class="reader" aria-labelledby="readerName"><div class="reader__head"><h2 id="readerName">What a screen reader says</h2><button class="ui-btn ui-btn--sm" id="sound" aria-pressed="false" hidden>Play sound</button></div><ol class="said" id="said"></ol><p class="next" id="next"></p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* What a screen reader makes of an element: its name without anything hidden from it, then what it is, its state and its description. */
+const words = (el) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('[aria-hidden="true"], svg, [hidden]').forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+const byIds = (el, a) => (el.getAttribute(a) || '').split(' ').filter(Boolean).map((i) => words($(i))).filter(Boolean).join(' ');
+function describe(el) {
+  const field = el.matches('input:not([type=radio])'), name = byIds(el, 'aria-labelledby') || el.getAttribute('aria-label') || words(el.labels?.[0]) || words(el), tag = el.tagName;
+  const what = field ? 'edit' : el.type === 'radio' ? 'radio button' : el.getAttribute('role') === 'group' ? 'group' : tag === 'BUTTON' ? 'button' : tag === 'A' ? 'link' : /^H[1-6]$/.test(tag) ? 'heading level ' + tag[1] : '';
+  return [name, what, el.checked && 'checked', el.getAttribute('aria-pressed') === 'true' && 'pressed', el.getAttribute('aria-current') === 'page' && 'current page', el.getAttribute('aria-disabled') === 'true' && 'unavailable', el.getAttribute('aria-invalid') === 'true' && 'invalid entry', field && (el.value || 'blank'), byIds(el, 'aria-describedby')].filter(Boolean).join(', ');
+}
+/* One voice. A key or a press cuts what is being said. A polite message waits for its end, an urgent one cuts it off. */
+const reader = (() => {
+  let now = null, wait = [], timer, sound = false, voice = null;
+  const add = (text, kind) => { const li = document.createElement('li'); li.className = 'is-' + kind; li.textContent = text; $('said').append(li); while ($('said').children.length > 8) $('said').firstChild.remove(); return li; };
+  const showNext = () => { $('next').textContent = wait.length ? 'Waiting: ' + wait[0].text : ''; };
+  const done = () => { clearTimeout(timer); if (!now) return; now.li.textContent = now.text; now = null; const n = wait.shift(); showNext(); if (n) start(n.text, 'live'); };
+  function start(text, kind) {
+    const me = now = { text, kind, li: add('', kind), all: text.split(' '), n: 0 };
+    if (sound && voice) { const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.onboundary = (e) => { if (now === me) me.li.textContent = text.slice(0, e.charIndex + (e.charLength || 0)) || me.all[0]; }; u.onend = u.onerror = () => { if (now === me) done(); }; speechSynthesis.speak(u); me.li.textContent = me.all[0]; return; }
+    const step = () => { if (now !== me) return; me.n += 1; me.li.textContent = me.all.slice(0, me.n).join(' '); timer = setTimeout(me.n < me.all.length ? step : done, me.n < me.all.length ? 170 : 450); };
+    step();
+  }
+  const cut = (mark) => { clearTimeout(timer); if (voice) speechSynthesis.cancel(); if (!now) return; if (mark && now.li.textContent !== now.text) now.li.classList.add('is-cut'); now = null; };
+  const pick = () => { voice = speechSynthesis.getVoices().find((v) => v.localService && v.lang.startsWith('en')) || null; $('sound').hidden = !voice; };
+  if ('speechSynthesis' in window) { pick(); speechSynthesis.addEventListener?.('voiceschanged', pick); addEventListener('pagehide', () => speechSynthesis.cancel()); }
+  $('sound').addEventListener('click', () => { sound = !sound; $('sound').setAttribute('aria-pressed', sound); $('sound').textContent = sound ? 'Stop sound' : 'Play sound'; if (!sound) { speechSynthesis.cancel(); done(); } });
+  return {
+    read(text, kind = 'read') { cut(); wait = []; showNext(); start(text, kind); },
+    typed(ch) { const last = $('said').lastElementChild; cut(); wait = []; showNext(); if (last?.classList.contains('is-typed')) last.textContent += ' ' + ch; else add(ch, 'read').classList.add('is-typed'); },
+    polite(text) { if (now) { wait = [{ text }]; showNext(); } else start(text, 'live'); },
+    urgent(text) { cut(true); wait = []; showNext(); start(text, 'live'); },
+    show(lines, next = '') { cut(); wait = []; $('said').replaceChildren(); lines.forEach(([kind, text, was]) => { const li = add(text, kind); if (was) li.classList.add('is-cut'); }); $('next').textContent = next && 'Waiting: ' + next; },
+  };
+})();
+/* A live region is watched, as a screen reader does it: a change of its text is said. */
+let mute = false;
+const watch = (el) => new MutationObserver(() => { const t = words(el); if (t && !mute) reader[el.getAttribute('role') === 'alert' ? 'urgent' : 'polite'](t); }).observe(el, { childList: true, characterData: true, subtree: true });
+const put = (el, text) => { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 60); };
+document.addEventListener('focusin', (e) => { if (e.target.id !== 'sound' && e.target !== document.body) reader.read(describe(e.target), e.target.tabIndex < 0 ? 'live' : 'read'); }); /* Script put the focus here: that is the message. */
+document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (b && b.id !== 'sound' && document.activeElement !== b && b.isConnected && document.activeElement === document.body) b.focus({ preventScroll: true }); });
+
+const RULE = { name: (v) => !v.trim() && 'Enter a name', email: (v) => (!v.trim() ? 'Enter an email address' : !/^\S+@\S+\.\S+$/.test(v) && 'Enter an email address with an @, like name@company.example'), phone: (v) => v.replace(/\D/g, '').length < 8 && 'Enter a phone number with at least 8 digits' };
+const IDS = Object.keys(RULE), error = (id, text) => { $(id + 'E').textContent = text || ''; $(id + 'E').hidden = !text; if (text) { $(id).setAttribute('aria-invalid', 'true'); $(id).setAttribute('aria-describedby', id + 'E'); } else { $(id).removeAttribute('aria-invalid'); $(id).removeAttribute('aria-describedby'); } };
+function check() { const bad = IDS.map((id) => [id, RULE[id]($(id).value)]).filter((x) => x[1]); IDS.forEach((id) => error(id, bad.find((x) => x[0] === id)?.[1])); $('box').hidden = !bad.length; $('boxN').textContent = bad.length + (bad.length === 1 ? ' answer to fix' : ' answers to fix'); $('list').innerHTML = bad.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join(''); return bad.length; }
+const ok = () => { $('form').hidden = true; $('done').hidden = false; $('doneP').textContent = $('name').value.trim() + ' can now place orders.'; };
+$('form').addEventListener('submit', (e) => { e.preventDefault(); if (check()) { $('box').classList.remove('is-focus'); $('box').focus(); $('box').scrollIntoView({ block: 'nearest' }); } else { ok(); $('done').focus(); } });
+$('list').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $(a.hash.slice(1)).focus(); $(a.hash.slice(1)).scrollIntoView({ block: 'center' }); });
+IDS.forEach((id) => $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') && !RULE[id]($(id).value)) error(id, ''); }));
+$('again').addEventListener('click', () => { fill('', '', ''); $('form').hidden = false; $('done').hidden = true; $('name').focus(); });
+document.addEventListener('focusin', () => document.querySelectorAll('.is-focus').forEach((x) => x.classList.remove('is-focus')));
+function fill(a, b, c) { $('name').value = a; $('email').value = b; $('phone').value = c; IDS.forEach((id) => error(id, '')); $('box').hidden = true; }
+function set() { const s = ui.state; $('form').hidden = s === 'added'; $('done').hidden = s !== 'added'; $('box').classList.remove('is-focus'); $('done').classList.remove('is-focus');
+  if (s === 'before') fill('Harbour Bakery', 'orders.harbourbakery.example', ''); else if (s === 'added') { fill('Harbour Bakery', 'orders@harbourbakery.example', '03 5550 0142'); ok(); $('done').classList.add('is-focus'); } else { fill('Harbour Bakery', 'orders.harbourbakery.example', ''); check(); $('box').classList.add('is-focus'); }
+  const press = ['read', 'Add customer, button']; reader.show({ before: [['read', 'Phone, edit, blank']], added: [press, ['live', 'Customer added. Harbour Bakery can now place orders.']] }[s] || [press, ['live', 'There is a problem. 2 answers to fix, group']]); }
+document.addEventListener('ui:state', set); set();
+</script>
+</body>
+</html>

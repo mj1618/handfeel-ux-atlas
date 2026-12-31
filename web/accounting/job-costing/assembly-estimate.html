@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate from room sizes and assemblies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } p { margin: 0; }
+  .page { width: 100%; max-width: 1240px; margin-inline: auto; gap: var(--sp-6); } .ui-num { white-space: nowrap; }
+  .answer { font-size: var(--fs-20); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .answer + p { margin-top: 4px; }
+  .bad { color: var(--bad); font-weight: var(--fw-medium); } .end-note { color: var(--text-muted); font-size: var(--fs-13); }
+  .fold { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  @media (max-width: 640px) { .fold { min-height: 44px; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+  .room { border: 1px solid var(--line); border-radius: var(--r-lg); } .rh { display: flex; align-items: center; gap: 12px; padding: 16px 16px 0; } .rh h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; } .rh b { font-size: var(--fs-16); }
+  .dims { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 16px 16px; } .dims .ui-field { width: 112px; } .dims .open { width: 150px; } .dims p { flex-basis: 100%; color: var(--text-muted); font-size: var(--fs-13); }
+  .asm { margin: 0; padding: 0; list-style: none; } .asm > li { border-top: 1px solid var(--line); } .a { display: grid; grid-template-columns: minmax(0, 1fr) 148px 96px 40px; gap: 8px 12px; align-items: center; min-height: 56px; padding: 6px 8px 6px 16px; } .a .ui-num { text-align: right; } .fold small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .fold { padding-block: 4px; }
+  .q { display: flex; align-items: center; gap: 6px; } .q .ui-control { width: 116px; } .a.is-own .ui-control { border-color: var(--accent); }
+  .parts { padding: 0 16px 16px 40px; } .parts table { width: 100%; max-width: 560px; border-collapse: collapse; font-size: var(--fs-13); } .parts :is(td, th) { padding: 6px 0; text-align: left; font-weight: var(--fw-regular); border-bottom: 1px solid var(--line); } .parts th { color: var(--text-muted); } .parts :is(td, th):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; padding-left: 12px; } .parts p { margin-top: 10px; font-size: var(--fs-13); color: var(--text-muted); }
+  .addrow { padding: 8px; border-top: 1px solid var(--line); } .side { position: sticky; top: 24px; } .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .buy { margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .buy li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); } .buy li:first-child { border-top: 0; }
+  @media (max-width: 860px) { .side { position: static; order: -1; } .side .list { display: none; } .big { line-height: 36px; } .dims .ui-field { flex: 1 1 84px; width: auto; } .dims .open { flex-basis: 100%; } .a { grid-template-columns: minmax(0, 1fr) auto 40px; padding-right: 4px; } .a .fold { grid-column: 1 / 3; } .a .del { grid-column: 3; grid-row: 1; } .a .q { grid-row: 2; grid-column: 1; } .a > .ui-num { grid-row: 2; grid-column: 2 / 4; padding-right: 10px; } .parts { padding-left: 16px; } }
+  .buyphone { display: none; } @media (max-width: 860px) { .buyphone { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#top">Jobs</a></li><li><a href="#top">Okafor kitchen and bathroom</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="top">Estimate</h1><span class="ui-badge">Draft</span></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="send">Send to customer</button></div></header>
+  <div class="ui-with-aside" id="work"><div class="ui-stack ui-stack--lg"><div class="ui-stack ui-stack--lg" id="rooms"></div><div><button class="ui-btn" id="room"><i data-ui-icon="plus"></i>Add a room</button></div></div>
+    <aside class="ui-aside side" aria-label="Total"><div><p class="ui-muted">Price without GST</p><p class="big ui-num" id="big" aria-live="polite"></p><p class="ui-small ui-muted" id="split"></p></div><div class="list"><div class="ui-heading"><h2>To buy</h2></div><ul class="buy" id="buy"></ul></div></aside></div>
+  <details class="buyphone"><summary>To buy</summary><ul class="buy" id="buy2"></ul></details>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Measure the first room</h3><p>Length, width and height are enough. Then choose what is to be done in it.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add a room</button></div></div>
+  <p class="end-note">Example quantities and prices, not a guide to what work costs. Prices have 22% markup.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pick" popover aria-label="Add work"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="new" aria-labelledby="nt"><form method="dialog" id="nf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nt">Add a room</h2></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="n1">Name</label><input class="ui-input" id="n1" required placeholder="Laundry" autofocus></div><div class="ui-field is-third is-keep"><label class="ui-label" for="n2">Length, m</label><input class="ui-input ui-input--num" id="n2" inputmode="decimal" value="3"></div><div class="ui-field is-third is-keep"><label class="ui-label" for="n3">Width, m</label><input class="ui-input ui-input--num" id="n3" inputmode="decimal" value="2"></div><div class="ui-field is-third is-keep"><label class="ui-label" for="n4">Height, m</label><input class="ui-input ui-input--num" id="n4" inputmode="decimal" value="2.7"></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add room</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), whole = (n) => (n < 0 ? '\u2212' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), sum = (a, f = (x) => x) => a.reduce((t, x) => t + f(x), 0), esc = ui.escape;
+/* ---------- Assemblies: what one unit of finished work needs. Costs without GST. ---------- */
+const PART = { labour: ['Labour', 'h', 62], tiler: ['Tiler', 'h', 74], elec: ['Electrician', 'h', 95], plumb: ['Plumber', 'h', 95], painter: ['Painter', 'h', 58], bin: ['Skip bin', 'each', 420], board: ['Plasterboard, sheets', 'm\u00b2', 9.5], comp: ['Screws and compound', 'm\u00b2', 2.2], wt: ['Wall tiles', 'm\u00b2', 42], ft: ['Floor tiles', 'm\u00b2', 48], glue: ['Tile adhesive', 'kg', 1.6], mem: ['Waterproof membrane', 'L', 14], paint: ['Paint', 'L', 21], skirt: ['Skirting timber', 'm', 8.5], down: ['Downlights', 'each', 38], cable: ['Cable', 'm', 1.9], pipe: ['Pipe kits', 'each', 64], cab: ['Cabinets, made to size', 'each', 14200] };
+const WORK = { cab: ['Kitchen cabinets, fitted', 'each', { cab: 1 }], strip: ['Strip out', 'floor', { labour: 1.4, bin: .05 }], board: ['New plasterboard walls', 'walls', { board: 1.1, comp: 1, labour: .35 }], wtile: ['Tiled walls, waterproofed', 'walls', { wt: 1.1, glue: 4, mem: .6, tiler: .9 }], ftile: ['Tiled floor, waterproofed', 'floor', { ft: 1.1, glue: 5, mem: .8, tiler: 1 }], paint: ['Painted walls and ceiling', 'both', { paint: .25, painter: .18 }], ceil: ['Painted ceiling', 'ceiling', { paint: .25, painter: .2 }], skirt: ['Skirting', 'edge', { skirt: 1.05, labour: .15 }], light: ['Downlight, wired', 'each', { down: 1, cable: 6, elec: .8 }], water: ['Water point', 'each', { pipe: 1, plumb: 3 }] };
+const FROM = { floor: 'floor', walls: 'walls', both: 'walls and ceiling', ceiling: 'ceiling', edge: 'length of the walls', each: 'counted' }, MARK = 1.22;
+let rid = 0; const room = (name, l, w, h, open, works) => ({ id: ++rid, name, l: String(l), w: String(w), h: String(h), open: String(open), works: works.map(([k, own]) => ({ k, own: own == null ? '' : String(own) })) });
+let rooms = ui.state === 'empty' ? [] : [room('Kitchen', 4.2, 3.6, 2.7, 5.2, [['strip'], ['cab', 1], ['board', 18], ['paint'], ['skirt'], ['light', 8], ['water', 2]]), room('Bathroom', 2.8, 2.2, 2.7, 2.4, [['strip'], ['wtile'], ['ftile'], ['ceil'], ['light', 4], ['water', 4]])];
+const n = (t) => { const v = parseFloat(String(t).replace(',', '.')); return v > 0 ? v : 0; }, one = (x) => (Math.round(x * 10) / 10).toLocaleString('en-AU'), unit = (b) => b === 'each' ? '' : b === 'edge' ? 'm' : 'm\u00b2';
+const size = (r, b) => { const l = n(r.l), w = n(r.w), h = n(r.h), walls = Math.max(0, 2 * (l + w) * h - n(r.open)); return { floor: l * w, ceiling: l * w, walls, both: walls + l * w, edge: 2 * (l + w), each: 1 }[b]; };
+const qty = (r, a) => a.own !== '' ? n(a.own) : size(r, WORK[a.k][1]), rate = (k) => sum(Object.entries(WORK[k][2]), ([p, q]) => q * PART[p][2]), costOf = (r, a) => qty(r, a) * rate(a.k), roomPrice = (r) => sum(r.works, (a) => costOf(r, a)) * MARK;
+const open = new Set(), box = $('rooms');
+const dim = (r, k, label) => `<div class="ui-field ${k === 'open' ? 'open' : ''}"><label class="ui-label" for="${k}${r.id}">${label}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${k}${r.id}" data-dim="${k}" inputmode="decimal" value="${esc(r[k])}"><span class="ui-control__affix">${k === 'open' ? 'm\u00b2' : 'm'}</span></div></div>`;
+const work = (r, a, i) => { const [name, b] = WORK[a.k], key = r.id + a.k, on = open.has(key); return `<li data-i="${i}"><div class="a"><button class="fold" aria-expanded="${on}"><i data-ui-icon="chevron-right sm"></i><span>${name}<small></small></span></button><div class="q"><div class="ui-control ui-control--sm"><input class="ui-input ui-input--num ui-input--sm" data-own inputmode="decimal" aria-label="Quantity of ${name.toLowerCase()}, ${esc(r.name)}"><span class="ui-control__affix">${unit(b) || 'pcs'}</span></div></div><span class="ui-num"></span><button class="ui-btn ui-btn--ghost ui-btn--icon del" aria-label="Remove ${name.toLowerCase()} from ${esc(r.name)}"><i data-ui-icon="x sm"></i></button></div><div class="parts" ${on ? '' : 'hidden'}></div></li>`; };
+function draw() { $('work').hidden = !rooms.length; $('none').hidden = !!rooms.length; document.querySelector('.buyphone').hidden = !rooms.length; $('send').disabled = !rooms.length;
+  box.innerHTML = rooms.map((r) => `<section class="room" data-r="${r.id}" aria-label="${esc(r.name)}"><div class="rh"><h2>${esc(r.name)}</h2><b class="ui-num"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" data-gone aria-label="Remove ${esc(r.name)}"><i data-ui-icon="trash"></i></button></div><div class="dims">${dim(r, 'l', 'Length')}${dim(r, 'w', 'Width')}${dim(r, 'h', 'Height')}${dim(r, 'open', 'Doors and windows')}<p></p></div><ul class="asm">${r.works.map((a, i) => work(r, a, i)).join('')}</ul><div class="addrow"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add aria-haspopup="menu"><i data-ui-icon="plus sm"></i>Add work</button></div></section>`).join(''); fill(true); }
+/* Written only when it is different, so a button is not taken away in the middle of a press. */
+const put = (el, html) => { if (el.was !== html) el.innerHTML = el.was = html; };
+/* Figures only. The field somebody types in is left alone. */
+function fill(all) { const buy = {};
+  for (const r of rooms) { const s = box.querySelector(`[data-r="${r.id}"]`); s.querySelector('.rh b').textContent = whole(roomPrice(r)); s.querySelector('.dims p').textContent = `Floor ${one(size(r, 'floor'))} m\u00b2, walls ${one(size(r, 'walls'))} m\u00b2 without doors and windows`;
+    r.works.forEach((a, i) => { const li = s.querySelector(`[data-i="${i}"]`), [, b, parts] = WORK[a.k], q = qty(r, a), auto = size(r, b), f = li.querySelector('[data-own]'); const own = a.own !== '' && b !== 'each';
+      if (all || f !== document.activeElement) f.value = a.own !== '' ? a.own : one(auto); li.querySelector('.a').classList.toggle('is-own', own);
+      li.querySelector('small').textContent = b === 'each' ? 'Counted' : own ? `Your figure. The ${FROM[b]} ${b === 'walls' || b === 'both' ? 'are' : 'is'} ${one(auto)} ${unit(b)}` : `From the ${FROM[b]}`; li.querySelector('.a > .ui-num').textContent = whole(q * rate(a.k) * MARK);
+      const p = li.querySelector('.parts'); if (!p.hidden) put(p, `<table><thead><tr><th>What goes in</th><th>Per ${unit(b) || 'piece'}</th><th>Here</th><th>Cost</th></tr></thead><tbody>${Object.entries(parts).map(([k, x]) => `<tr><td>${PART[k][0]}</td><td>${x} ${PART[k][1] === 'each' ? '' : PART[k][1]}</td><td>${one(x * q)} ${PART[k][1] === 'each' ? '' : PART[k][1]}</td><td>${ui.money(x * q * PART[k][2], '')}</td></tr>`).join('')}</tbody></table>${own ? `<p><button class="ui-btn ui-btn--sm" data-auto>Use ${one(auto)} ${unit(b)} from the room again</button></p>` : ''}`);
+      for (const [k, x] of Object.entries(parts)) buy[k] = (buy[k] || 0) + x * q; }); }
+  const cost = sum(rooms, (r) => sum(r.works, (a) => costOf(r, a))); $('big').textContent = whole(cost * MARK); const hours = sum(Object.entries(buy), ([k, q]) => PART[k][1] === 'h' ? q : 0); $('split').textContent = `Cost ${whole(cost)}, about ${Math.round(hours)} hours of work`;
+  $('buy').innerHTML = $('buy2').innerHTML = Object.entries(buy).filter(([k, q]) => PART[k][1] !== 'h' && q).map(([k, q]) => `<li><span>${PART[k][0]}</span><span class="ui-num">${k === 'bin' || PART[k][1] === 'each' ? Math.ceil(q - .001) : Math.ceil(q - .001).toLocaleString('en-AU') + ' ' + PART[k][1]}</span></li>`).join(''); }
+const at = (e) => { const s = e.target.closest('[data-r]'), r = rooms.find((x) => x.id === +s?.dataset.r), i = e.target.closest('[data-i]')?.dataset.i; return { s, r, a: r?.works[i], i: +i }; };
+box.addEventListener('input', (e) => { const { r, a } = at(e), k = e.target.dataset.dim; if (k) r[k] = e.target.value; else if (a) a.own = e.target.value.trim(); fill(); });
+box.addEventListener('focusin', (e) => { if (e.target.matches('.ui-input--num')) e.target.select(); });
+box.addEventListener('focusout', (e) => { if (e.target.matches('[data-own]')) { const { r, a } = at(e); if (a && a.own !== '' && WORK[a.k][1] !== 'each' && a.own === one(size(r, WORK[a.k][1]))) a.own = ''; queueMicrotask(() => fill()); } });
+const undo = (text, was) => ui.toast(text, { action: 'Undo', onAction() { rooms = was; draw(); } }), copyRooms = () => rooms.map((r) => ({ ...r, works: r.works.map((a) => ({ ...a })) }));
+let target; box.addEventListener('click', (e) => { const { s, r, a, i } = at(e); if (!r) return;
+  if (e.target.closest('.fold')) { const p = e.target.closest('li').querySelector('.parts'), k = r.id + a.k; p.hidden = !p.hidden; p.hidden ? open.delete(k) : open.add(k); e.target.closest('.fold').setAttribute('aria-expanded', !p.hidden); fill(); }
+  if (e.target.closest('[data-auto]')) { a.own = ''; const li = e.target.closest('li'); fill(true); li.querySelector('.fold').focus(); }
+  if (e.target.closest('.del')) { const was = copyRooms(); r.works.splice(i, 1); draw(); box.querySelector(`[data-r="${r.id}"] [data-add]`).focus(); undo(`${WORK[a.k][0]} removed`, was); }
+  if (e.target.closest('[data-gone]')) { const was = copyRooms(); rooms = rooms.filter((x) => x !== r); draw(); $('room').focus(); undo(`${r.name} removed`, was); }
+  const b = e.target.closest('[data-add]'); if (b) { target = r; $('pick').innerHTML = Object.entries(WORK).filter(([k]) => !r.works.some((x) => x.k === k)).map(([k, w]) => `<button class="ui-menu__item" data-k="${k}"><span>${w[0]}</span><span class="ui-menu__end">${whole(rate(k) * MARK)} per ${unit(w[1]) || 'piece'}</span></button>`).join('') || '<p class="ui-menu__none">All work is in this room</p>'; ui.show($('pick'), b); } });
+$('pick').addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; ui.hide($('pick')); target.works.push({ k, own: WORK[k][1] === 'each' ? '1' : '' }); draw(); const f = [...box.querySelectorAll(`[data-r="${target.id}"] [data-own]`)].at(-1); f.focus(); });
+$('room').onclick = $('first').onclick = () => { $('nf').reset(); ui.open('new'); };
+$('nf').addEventListener('submit', (e) => { e.preventDefault(); const r = room($('n1').value.trim(), $('n2').value, $('n3').value, $('n4').value, 1.8, [['strip'], ['paint']]); rooms.push(r); ui.close('new'); draw(); setTimeout(() => { const s = box.querySelector(`[data-r="${r.id}"]`); s.scrollIntoView({ block: 'nearest' }); s.querySelector('[data-add]').focus(); }, 60); });
+$('send').onclick = () => ui.toast(`Estimate for ${$('big').textContent} is ready to send`);
+if (ui.state === 'parts') open.add('2wtile'); draw();
+</script>
+</body>
+</html>

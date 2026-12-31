@@ -76,3 +76,4 @@ Seven narrow day tiles in one row, times in two by two. Bars and hours keep the 
 
 - [Store stock and pickup](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-delivery-messages/in-shops-near-you.md) in Stock and delivery date messages: Lists nearby shops with stock and hours, and keeps one for you to collect.
 - [Delivery and pickup options](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- Alternative to [Missed delivery: collect it with a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/missed-delivery-collect-with-code.md) in Parcel tracking and missing parcels: The last day, a large code to show, opening hours and the way there on one screen.

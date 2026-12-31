@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warnings for your address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; } ol, ul { padding: 0; list-style: none; }
+h1 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(1080px, 100% - 64px); margin-inline: auto; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 8px 20px; min-height: 60px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: var(--fs-16); min-width: 0; } .brand svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+.site .end { margin-left: auto; display: flex; gap: 20px; } .site .end > * { padding-block: 10px; }
+main { padding-block: 32px 72px; } .note { color: var(--text-muted); font-size: var(--fs-13); margin-top: 48px; }
+.lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+.rows > li { border-top: 1px solid var(--line); padding-block: 14px; } .rows > li:last-child { border-bottom: 1px solid var(--line); }
+.lvl { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .lvl svg { width: 20px; height: 20px; flex: none; }
+.lvl--3 { color: var(--bad); } .lvl--2 { color: var(--warn); } .lvl--1 { color: var(--text); } .lvl--0 { color: var(--good); }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 30px; line-height: 36px; } main { padding-block: 20px 56px; } }
+.m-park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .m-road { stroke: var(--surface); stroke-width: 11; fill: none; stroke-linejoin: round; } .m-water { stroke: color-mix(in oklab, var(--info) 34%, var(--surface-2)); stroke-width: 34; fill: none; } .m-name { fill: var(--text-muted); font-size: 12px; } .m-river { fill: var(--text); font-size: 12px; font-style: italic; }
+.map svg.town { display: block; width: 100%; height: auto; background: color-mix(in oklab, var(--text) 7%, var(--surface)); border-radius: var(--r-lg); }
+@media (max-width: 640px) { .m-name, .m-river { font-size: 19px; } }
+main { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 32px 48px; align-items: start; } .wrap { width: min(1200px, 100% - 64px); }
+.find { margin-bottom: 24px; } .ans h1 { margin-top: 8px; } .ans .why { margin-top: 10px; font-size: var(--fs-16); line-height: 24px; }
+.facts { margin-top: 20px; } .facts > div { border-top: 1px solid var(--line); padding-block: 12px; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { font-weight: var(--fw-medium); }
+.zone { stroke-width: 2; stroke-linejoin: round; } .z3 { fill: color-mix(in oklab, var(--bad) 30%, transparent); stroke: var(--bad); } .z2 { fill: color-mix(in oklab, var(--warn) 24%, transparent); stroke: var(--warn); stroke-dasharray: 7 5; } .town { cursor: crosshair; touch-action: manipulation; }
+.route { fill: none; stroke: var(--text); stroke-width: 4; stroke-dasharray: 1 8; stroke-linecap: round; } .pin { fill: var(--text); stroke: var(--surface); stroke-width: 2; } .pt { font-size: 19px; font-weight: 600; fill: var(--text); stroke: var(--surface); stroke-width: 4; paint-order: stroke; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: var(--fs-13); } .key .lvl { font-weight: var(--fw-regular); color: var(--text); } .key .lvl--3 svg { color: var(--bad); } .key .lvl--2 svg { color: var(--warn); } .hint { color: var(--text-muted); font-size: var(--fs-13); margin-top: 4px; }
+.ans > .lvl { color: var(--text); } .ans > .lvl--3 svg { color: var(--bad); } .ans > .lvl--2 svg { color: var(--warn); } .ans > .lvl--0 svg { color: var(--good); } .saved { margin-top: 24px; } .saved h2 { font-size: var(--fs-16); }
+@media (max-width: 960px) { main { grid-template-columns: minmax(0, 1fr); gap: 24px; } .wrap { width: calc(100% - 32px); } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c4-7 18-7 22 0M2 12v4m22-4v4M8 8.5V16m5-9v9m5-7.5V16M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>Tarrow Bridge Council</span>
+<div class="end"><a class="ui-link" href="#call"><b>In danger: 000</b></a></div></div></header>
+<main class="wrap"><div>
+<div class="ui-field find"><label class="ui-label" for="addr">Your address</label>
+<div class="ui-combo" data-ui-combo id="combo"><div class="ui-control ui-control--xl"><i data-ui-icon="map-pin"></i><input class="ui-input" id="addr" placeholder="Street and number" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="Addresses" id="opts"></div></div></div>
+<div class="ans" id="ans" aria-live="polite"></div>
+</div><figure class="map"><svg class="town" id="map" viewBox="0 0 720 440" role="img" aria-label="Map of Tarrow Bridge with the warning areas. Everything on it is also in the text.">
+<path class="m-park" d="M30 40h84v44H30zM600 340h92v70h-92z"/>
+<g class="m-road"><path d="M20 104H700M60 340H700M150 24v80M160 262v158M300 24v396M430 24v80M560 24v80q0 60 60 96M520 262v158M40 262q240-6 480 60 90 20 180 18M160 392H700M150 24H600"/></g>
+<path class="m-water" d="M-10 170C150 130 210 226 360 222S600 292 740 262"/>
+<path class="m-road m-bridge" d="M300 180v80"/>
+<g class="m-name"><text x="60" y="97">Bank Road</text><text x="600" y="334">Station Street</text><text x="308" y="60">High Street</text><text x="568" y="60">Hill Road</text><text x="158" y="60">Orchard Street</text><text x="50" y="280">River Street</text><text x="168" y="372">Church Street</text><text x="528" y="414">Mill Lane</text><text x="438" y="60">Quarry Street</text><text x="610" y="29">Top Lane</text><text x="318" y="414">Back Lane</text></g><text class="m-river" x="610" y="258">River Tarrow</text>
+<path class="zone z2" d="M24 312 430 344 440 428 24 428z"/><path class="zone z3" d="M24 212C180 190 230 262 360 262S560 316 704 300V376H448L430 336 24 304z"/>
+<g id="here"></g></svg>
+<figcaption><div class="key" id="key"></div><p class="hint">Press a place on the map to ask about it. Written 2:40 pm, next at 4 pm.</p></figcaption></figure></main>
+<p class="note wrap" style="margin-block:0 40px">Example data. In a real emergency follow your local emergency services.</p>
+<script>
+/* The three warning levels: shape and word as well as colour */
+const LV = { 3: 'Leave now', 2: 'Get ready to leave', 1: 'Stay informed', 0: 'No warning' };
+const mark = (n) => `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">${n === 3 ? '<path d="M10 1.5 19.5 18h-19z"/>' : n === 2 ? '<path d="M10 1 19 10l-9 9-9-9z"/>' : '<circle cx="10" cy="10" r="8"/>'}${n ? '<path d="M10 7.5v5m0 2.3v.2" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>' : '<path d="m6.5 10.2 2.4 2.4 4.6-5" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>`;
+const lvl = (n, words) => `<span class="lvl lvl--${n}">${mark(n)}${words || LV[n]}</span>`;
+const $ = (id) => document.getElementById(id);
+const A = [['Mill Lane 12', 'Mill Flats', 520, 320, 3], ['Mill Lane 40', 'Old Town', 520, 398, 2], ['River Street 7', 'Old Town', 90, 264, 3], ['Church Street 31', 'Old Town', 160, 334, 2], ['Station Street 88', 'Mill Flats', 640, 340, 3], ['High Street 15', 'North Bank', 300, 66, 1], ['Bank Road 120', 'North Bank', 470, 104, 1], ['Hill Road 6', 'Hillside', 590, 176, 1], ['Quarry Street 3', 'North Bank', 430, 44, 1]];
+const TXT = { 3: { why: 'Water reaches this street by about 6 pm.', f: [['Way out', 'South to Back Lane, away from the river. River Street is under water.'], ['Go to', 'Tarrow High School, Church Street 8. About 140 places, pets welcome.'], ['Take', 'Medicine, phone and charger, papers.']] },
+  2: { why: 'Water could reach this street overnight.', f: [['Now', 'Pack a bag and move your car to Back Lane.'], ['If we say leave', 'Tarrow High School, Church Street 8.'], ['Next news', '4 pm. Leave the phone on tonight.']] },
+  1: { why: 'You are above the flood. Stay home.', f: [['Bridge', 'Closed. Cross at Kerrin, 14 km north.'], ['Power and water', 'Working. Tap water is safe.'], ['Next news', '4 pm']] },
+  0: { h: 'Outside our town', why: 'We cannot say if there is a warning here.', f: [['Your warnings', 'Ask your own council, or the state flood line 1300 975 707.']] } };
+let cur = null, seen = ['Church Street 31'];
+$('key').innerHTML = [3, 2].map((n) => lvl(n)).join('') + '<span class="lvl">No colour: stay informed</span>';
+$('opts').innerHTML = A.map(([a, b]) => `<div class="ui-option" role="option" data-value="${a}"><span class="ui-two"><span>${a}</span><small>${b}</small></span></div>`).join('') + '<div class="ui-option" role="option" data-value="out"><span class="ui-two"><span>Mill Road 2, Kerrin</span><small>Another council</small></span></div>';
+const draw = (x, y, n, name) => { $('here').innerHTML = x == null ? '' : `${n === 3 ? `<path class="route" d="M${x} ${y}${x < 300 ? "H160V392" : x > 520 ? 'H520V392H172' : 'V392H172'}"/>` : ''}${n > 1 ? '<circle class="pin" cx="160" cy="392" r="7"/><text class="pt" x="172" y="428">Shelter</text>' : ''}<circle class="pin" cx="${x}" cy="${y}" r="10"/><circle cx="${x}" cy="${y}" r="4" style="fill:var(--surface)"/><text class="pt" x="${x > 560 ? x - 14 : x + 16}" y="${y - 12}"${x > 560 ? ' text-anchor="end"' : ''}>${ui.escape(name)}</text>`; };
+const show = (name, x, y, n) => { cur = name; const t = TXT[n]; draw(x, y, n, name);
+  $('ans').innerHTML = `${lvl(n || 1, name)}<h1 id="h" tabindex="-1">${t.h || LV[n]}</h1><p class="why">${t.why}</p><dl class="facts">${t.f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${n === 3 ? '<button class="ui-btn ui-btn--primary ui-btn--lg" id="lift">I need help to leave</button>' : ''}
+  <div class="saved"><h2>Also watch</h2><ul>${seen.filter((s) => s !== name).map((s) => { const a = A.find((r) => r[0] === s); return `<li><button class="ui-list__row ui-list__row--link" data-go="${s}" style="width:100%;padding-inline:0"><span class="ui-two"><span>${s}</span></span><span class="ui-list__end">${lvl(a[4])}</span></button></li>`; }).join('')}</ul></div>`;
+  if (!seen.some((s) => s !== name)) $('ans').querySelector('.saved').remove(); };
+const go = (v) => { if (v === 'out') return show('Mill Road 2, Kerrin', null, 0, 0); const a = A.find((r) => r[0] === v); if (!a) return; if (!seen.includes(v)) seen.push(v); show(a[0], a[2], a[3], a[4]); };
+const first = () => { $('ans').innerHTML = `<h1 style="font-size:28px;line-height:34px">${lvl(3, 'Flood')}<br>Some streets must leave now</h1><p class="why">Type your address, or press your street on the map. You get what to do for that one place.</p>`; draw(); };
+$('combo').addEventListener('ui:change', (e) => e.detail.value && go(e.detail.value));
+const zone = (x, y) => { const p = $('map').createSVGPoint(); p.x = x; p.y = y; const z = [...document.querySelectorAll('.zone:not([hidden])')].filter((q) => q.isPointInFill(p)); return z.some((q) => q.classList.contains('z3')) ? 3 : z.length ? 2 : 1; };
+$('map').onclick = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('map').getScreenCTM().inverse()); $('combo').uiSet(''); show('This place', p.x, p.y, zone(p.x, p.y)); };
+$('ans').onclick = (e) => { const g = e.target.closest('[data-go]'); if (g) { $('combo').uiSet(g.dataset.go); go(g.dataset.go); $('h').focus(); } if (e.target.closest('#lift')) { const b = $('lift'); b.outerHTML = '<p id="lift" tabindex="-1"><b>Someone calls you within 10 minutes.</b> No call? Ring 1300 975 707.</p>'; $('lift').focus(); } };
+document.querySelector('a[href="#call"]').onclick = (e) => { e.preventDefault(); ui.toast('Your phone would now call 000'); };
+document.addEventListener('ui:state', () => queueMicrotask(() => { const v = { default: 'Mill Lane 12', 'first-visit': '', 'no-warning': 'Hill Road 6', 'other-council': 'out' }[ui.state]; if (!v) { seen = []; $('combo').uiSet(''); return first(); } $('combo').uiSet(v); go(v); }));
+</script>
+</body>
+</html>

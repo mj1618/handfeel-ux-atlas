@@ -80,3 +80,4 @@ One column: the picture first, the text right below. Letters in the picture stay
 - [Image with caption and credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/image-with-caption.md): A line below or beside the picture explains it, and a quieter one names who made it.
 - [Whole image, never cropped](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/whole-image.md): The picture gets smaller until all of it fits in the box. Nothing is cut off.
 - [Text over an image](https://mj1618.github.io/handfeel-ux-atlas/index/types/images/text-over-image.md): A few words stand on the photo, with a dark fade or a box behind them.
+- Alternative to [Visually hidden text (sr-only)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/visually-hidden-text.md) in Text for screen readers: Extra words stand in the page, but only a screen reader reads them.

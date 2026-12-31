@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RICE score table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .grip { cursor: grab; touch-action: none; color: var(--text-muted); } .is-lift { position: relative; z-index: 3; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); } .is-lift .grip { cursor: grabbing; }
+  .t { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .head p { margin: 2px 0 0; } .g { display: grid; grid-template-columns: 32px minmax(180px, 1fr) 104px 148px 100px 88px 132px; gap: 0 14px; align-items: center; } .is-ice .g { grid-template-columns: 32px minmax(180px, 1fr) 148px 100px 104px 132px; } .is-ice .c-reach { display: none; }
+  .hd { padding: 0 0 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); font-weight: 600; color: var(--text-muted); } .hd .r { text-align: right; } #rows { list-style: none; margin: 0; padding: 0; } .row { min-height: 52px; border-bottom: 1px solid var(--line); background: var(--surface); } .row .n { font-weight: 600; font-variant-numeric: tabular-nums; } .row .name { padding: 8px 0; overflow-wrap: anywhere; }
+  .row label { display: block; } .row label > span:first-child { display: none; } .row .ui-input { width: 100%; box-sizing: border-box; } .score { position: relative; display: grid; gap: 4px; text-align: right; } .score b { font-variant-numeric: tabular-nums; font-size: var(--fs-16); } .score i { display: block; height: 4px; border-radius: 2px; background: var(--wash-2); } .score i::before { content: ''; display: block; height: 100%; width: var(--v, 0%); border-radius: 2px; background: var(--accent); transition: width var(--dur-2); } .row.is-moved { animation: lit 1.800s; } @keyframes lit { 0%, 60% { background: var(--wash-accent); } }
+  .score .ui-muted { font-size: var(--fs-13); } .new { display: flex; gap: 8px; max-width: 480px; } .new .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 940px) { .hd { display: none; } .g.row, .is-ice .g.row { grid-template-columns: 28px repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 14px 0; } .row .n { grid-column: 1; grid-row: 1; } .row .name { grid-column: 2 / 4; grid-row: 1; padding: 0; font-weight: 600; } .row label { grid-row: auto; } .row label > span:first-child { display: block; font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 2px; } .c-reach, .c-sure, .is-ice .c-impact { grid-column: 2; } .c-impact, .c-weeks, .is-ice .c-sure { grid-column: 3; } .is-ice .c-weeks { grid-column: 2; } .score { grid-column: 2 / 4; grid-template-columns: 1fr auto; align-items: center; } .score i { grid-row: 1; } .score .ui-muted { grid-column: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="p">
+  <header class="head"><div><h1 class="ui-title">Which idea first</h1><p class="ui-muted" id="how"></p></div><span class="ui-segment" role="group" aria-label="Way of scoring" id="way"><button aria-pressed="true" data-value="rice">RICE</button><button aria-pressed="false" data-value="ice">ICE</button></span></header>
+  <div><div class="g hd" aria-hidden="true"><span></span><span>Idea</span><span class="r c-reach">Customers reached</span><span>Effect on each</span><span>How sure</span><span class="r c-weeks" id="wh">Weeks</span><span class="r">Score</span></div><ol id="rows"></ol></div>
+  <form class="new" id="new"><input class="ui-input" id="what" placeholder="Add an idea" aria-label="Add an idea" maxlength="120"><button class="ui-btn ui-btn--lg">Add</button></form>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* rows glide to their new place: measure, change, measure again */
+const flip = (rows, change) => {
+  const was = new Map(rows().map((r) => [r.dataset.id, r.getBoundingClientRect().top])); change(); if (calm.matches) return;
+  rows().forEach((r) => { const a = was.get(r.dataset.id); if (a === undefined) return; const d = a - r.getBoundingClientRect().top; if (Math.abs(d) > 1) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+};
+/* drag a row by its handle (.grip), or focus the handle and use the arrow keys. `moved(row, done)` runs after every step and at the end */
+const sortable = (list, moved) => {
+  const rows = () => [...list.children].filter((x) => x.dataset.id), say = (li) => ui.say(`${li.dataset.name}, place ${rows().indexOf(li) + 1} of ${rows().length}`);
+  const step = (li, by) => { const all = rows(), o = all[all.indexOf(li) + by]; if (!o) return false; by < 0 ? o.before(li) : o.after(li); return true; };
+  list.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault();
+    const li = g.closest('[data-id]'); let ok; flip(rows, () => { ok = step(li, e.key === 'ArrowUp' ? -1 : 1); if (ok) moved(li, true); }); g.focus(); if (ok) say(li);
+  });
+  list.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true });
+    const li = g.closest('[data-id]'), first = rows().indexOf(li); let y0 = e.clientY, y = y0, live = true; li.classList.add('is-lift');
+    const swap = (o, by) => { const a = li.offsetTop; step(li, by); moved(li, false); y0 += li.offsetTop - a; };
+    const place = () => { for (let n = 0; n < 40; n++) { const all = rows(), i = all.indexOf(li), up = all[i - 1], dn = all[i + 1], d = y - y0; if (dn && li.offsetTop + d + li.offsetHeight > dn.offsetTop + dn.offsetHeight / 2 && d > 0) swap(dn, 1); else if (up && li.offsetTop + d < up.offsetTop + up.offsetHeight / 2 && d < 0) swap(up, -1); else break; } li.style.transform = `translateY(${y - y0}px)`; };
+    const move = (v) => { if (v.pointerId === e.pointerId) { y = v.clientY; place(); } };
+    const roll = () => { if (!live) return; const by = y < 56 ? -8 : y > innerHeight - 72 ? 8 : 0; if (by) { const a = scrollY; scrollBy(0, by); y0 -= scrollY - a; place(); } requestAnimationFrame(roll); };
+    const stop = (v) => { if (v.pointerId !== e.pointerId) return; live = false; li.classList.remove('is-lift'); li.style.transform = ''; for (const [t, f] of [['pointermove', move], ['pointerup', stop], ['pointercancel', stop]]) document.removeEventListener(t, f); if (rows().indexOf(li) !== first) { moved(li, true); say(li); } };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop); requestAnimationFrame(roll);
+  });
+};
+
+/* the same twelve ideas of a booking product in every option: name, customers reached in three months, effect (0.25 to 3), certainty in %, weeks of work, place on the grid (work, effect) */
+const IDEAS = [
+  ['remind', 'Text reminder before each booking', 2400, 2, 100, 2, 18, 88], ['deposit', 'Take a deposit when booking', 1600, 2, 80, 4, 40, 76], ['move', 'Let customers move or cancel a booking themselves, without calling the front desk', 1900, 2, 80, 5, 60, 90],
+  ['repeat', 'Repeat bookings', 900, 2, 100, 3, 30, 64], ['sync', 'Two-way calendar sync', 800, 3, 80, 6, 74, 74], ['logo', 'Own logo on invoices', 500, 0.5, 100, 0.5, 8, 34], ['search', 'Faster customer search', 1000, 1, 80, 2, 24, 44], ['import', 'Import customers from a spreadsheet', 300, 1, 100, 1, 14, 58],
+  ['wait', 'Waiting list for full days', 600, 1, 80, 2, 34, 28], ['dark', 'Dark mode', 1200, 0.25, 80, 3, 42, 12], ['voucher', 'Gift vouchers', 700, 0.5, 50, 4, 60, 32], ['app', 'Phone app for staff', 400, 2, 50, 12, 88, 40],
+].map(([id, name, reach, impact, sure, weeks, x, y]) => ({ id, name, reach, impact, sure, weeks, x, y }));
+const idea = (id) => IDEAS.find((i) => i.id === id), weeks = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`;
+const EFFECT = [[3, 'Massive, 3'], [2, 'High, 2'], [1, 'Medium, 1'], [0.5, 'Low, 0.5'], [0.25, 'Minimal, 0.25']], SURE = [[100, '100%'], [80, '80%'], [50, '50%']], EASE = (w) => Math.max(1, Math.round(11 - w * 1.2));
+let list = IDEAS.map((x) => ({ ...x, was: 0 })), way = 'rice', timer;
+/* RICE: reach times effect times certainty, divided by work. ICE leaves reach out and multiplies by ease, 1 to 10 */
+const score = (x) => way === 'rice' ? (x.reach > 0 && x.weeks > 0 ? x.reach * x.impact * x.sure / 100 / x.weeks : null) : (x.weeks > 0 ? x.impact * x.sure / 100 * EASE(x.weeks) : null), show = (s) => s === null ? '' : s >= 10 ? Math.round(s).toLocaleString('en-AU') : s.toFixed(1), miss = (x) => !(x.reach > 0) && way === 'rice' ? 'Add the reach' : 'Add the weeks';
+const pick = (x, key, opts, name) => `<label class="c-${key}"><span>${name}</span><span class="ui-select ui-select--sm"><select data-k="${key}" aria-label="${name}, ${esc(x.name)}">${opts.map(([v, t]) => `<option value="${v}" ${x[key] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
+const row = (x) => `<li class="g row" data-id="${x.id}" data-name="${esc(x.name)}"><span class="n"></span><span class="name">${esc(x.name)}</span><label class="c-reach"><span>Customers reached</span><input class="ui-input ui-input--sm ui-input--num" data-k="reach" inputmode="numeric" value="${x.reach ? x.reach.toLocaleString('en-AU') : ''}" aria-label="Customers reached, ${esc(x.name)}"></label>${pick(x, 'impact', EFFECT, 'Effect on each')}${pick(x, 'sure', SURE, 'How sure')}<label class="c-weeks"><span>Weeks</span><input class="ui-input ui-input--sm ui-input--num" data-k="weeks" inputmode="decimal" value="${x.weeks || ''}" aria-label="Weeks, ${esc(x.name)}"></label><span class="score"></span></li>`;
+const R = $('#rows'), sorted = () => [...list].sort((a, b) => (score(b) ?? -1) - (score(a) ?? -1));
+const fill = () => { const max = Math.max(1, ...list.map((x) => score(x) ?? 0)); $$('.row', R).forEach((r) => { const x = list.find((y) => y.id === r.dataset.id), s = score(x), el = $('.score', r), html = s === null ? `<span class="ui-muted">${miss(x)}</span>` : `<b>${show(s)}</b><i></i>`; if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } $('i', el)?.style.setProperty('--v', `${(s ?? 0) / max * 100}%`); }); };
+const number = () => $$('.row', R).forEach((r, i) => { const x = list.find((y) => y.id === r.dataset.id); $('.n', r).textContent = score(x) === null ? '' : i + 1; });
+/* the score changes at once; the rows change places when you have left the row, so nothing moves while you type */
+const settle = () => { const o = sorted(), now = $$('.row', R).map((r) => r.dataset.id), next = o.map((x) => x.id); if (now.join() === next.join()) return number(); const f = document.activeElement, moved = last && now.indexOf(last) !== next.indexOf(last) ? last : ''; flip(() => $$('.row', R), () => { o.forEach((x) => R.append($(`[data-id="${x.id}"]`, R))); number(); }); if (R.contains(f)) f.focus({ preventScroll: true }); if (moved) { const r = $(`[data-id="${moved}"]`, R), from = now.indexOf(moved) + 1, to = next.indexOf(moved) + 1; r.classList.remove('is-moved'); void r.offsetWidth; r.classList.add('is-moved'); ui.say(`${r.dataset.name} moved from ${from} to ${to}`); } last = ''; };
+let last = '';
+const read = (t) => { const x = list.find((y) => y.id === t.closest('.row').dataset.id), k = t.dataset.k, v = k === 'reach' ? parseInt(t.value.replace(/\D/g, ''), 10) : parseFloat(t.value.replace(',', '.')); x[k] = v > 0 ? v : 0; last = x.id; fill(); };
+R.addEventListener('input', (e) => { if (e.target.dataset.k) read(e.target); });
+R.addEventListener('change', (e) => { const t = e.target; if (!t.dataset.k) return; const x = list.find((y) => y.id === t.closest('.row').dataset.id); if (t.dataset.k === 'reach') ui.write(t, x.reach ? x.reach.toLocaleString('en-AU') : ''); if (t.dataset.k === 'weeks') ui.write(t, x.weeks || ''); });
+R.addEventListener('focusout', (e) => { const r = e.target.closest('.row'); clearTimeout(timer); timer = setTimeout(() => { if (!r.contains(document.activeElement)) settle(); }, 120); });
+R.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { const t = e.target, id = t.closest('.row').dataset.id, k = t.dataset.k; t.blur(); setTimeout(() => { settle(); $(`[data-id="${id}"] [data-k="${k}"]`)?.focus(); }, 0); } });
+const head = () => { $('#p').classList.toggle('is-ice', way === 'ice'); $('#how').textContent = way === 'rice' ? 'Customers × effect × how sure ÷ weeks' : 'Effect × how sure × ease (10 is easy, from the weeks)'; };
+const draw = () => { head(); R.innerHTML = sorted().map(row).join(''); fill(); number(); };
+$('#way').addEventListener('ui:change', (e) => { way = e.detail.value.toLowerCase(); head(); fill(); last = ''; settle(); });
+$('#new').addEventListener('submit', (e) => { e.preventDefault(); const name = $('#what').value.trim(); if (!name) return $('#what').focus(); const x = { id: `n${Date.now()}`, name, reach: 0, impact: 1, sure: 50, weeks: 0 }; list.push(x); R.insertAdjacentHTML('beforeend', row(x)); fill(); number(); $('#what').value = ''; const f = $(`[data-id="${x.id}"] [data-k="${way === 'rice' ? 'reach' : 'weeks'}"]`, R); f.focus(); ui.say(`${name} added. It has no score yet`); });
+document.addEventListener('ui:state', () => { if (ui.state === 'missing') { list[2].reach = 0; list[10].weeks = 0; } if (ui.state === 'ice') queueMicrotask(() => $('[data-value="ice"]').click()); if (ui.state === 'few') list = list.slice(0, 2); draw(); });
+</script>
+</body>
+</html>

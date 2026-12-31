@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheaper carrier alert</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .hd { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; justify-content: space-between; } .hd :is(h1, p) { margin: 0; } .hd h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; }
+  .ls { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .ls > li { border-bottom: 1px solid var(--line); padding: var(--sp-4) 0; }
+  .ld { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 120px; gap: var(--sp-1) var(--sp-6); align-items: center; } .ld .ui-num { text-align: right; font-weight: 600; font-size: var(--fs-16); } .ld s { display: block; color: var(--text-muted); font-weight: 400; font-size: var(--fs-13); }
+  .tip { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; margin-top: var(--sp-4); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--wash-accent); } .tip p { margin: 0; flex: 1 1 280px; } .tip b { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; display: block; }
+  .ft { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+  @media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .hd .ui-btn { width: 100%; } .ld { grid-template-columns: minmax(0, 1fr) auto; } .ld > :nth-child(2) { grid-row: 2; } .ld > :nth-child(3) { grid-row: 1 / 3; grid-column: 2; } .tip { padding: var(--sp-4); } .tip .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:940px;margin-inline:auto">
+  <header class="hd"><div><h1 id="h">5 loads to book today</h1><p class="ui-muted" id="sub">Each goes with the carrier you used last time.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="book"></button></header>
+  <ul class="ls" id="ls"></ul>
+  <footer class="ft"><p class="ui-small ui-muted" style="margin:0" id="rule"></p><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="when">Change</button></footer>
+</main>
+<div class="ui-popover ui-popover--sheet" id="when" popover><div class="ui-field"><label class="ui-label" for="min">Tell me when I save at least</label><span class="ui-select"><select id="min"><option value="10">$10 a load</option><option value="25" selected>$25 a load</option><option value="100">$100 a load</option><option value="300">$300 a load</option></select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="later"><span>Also when it arrives later, but still in time</span></label><button class="ui-btn" type="button" data-ui-close>Done</button></div>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, st = ui.state;
+const L = [{ id: 48213, to: 'Wetherill Park NSW', g: '4 pallets, 1,480 kg', c: 'Kestrel Express', p: 842, d: 'Tue 29 Dec', o: { c: 'Tandem Road Freight', p: 612.4, d: 'Tue 29 Dec' } }, { id: 48214, to: 'Fyshwick ACT', g: '2 pallets, 610 kg', c: 'Tandem Road Freight', p: 338.6, d: 'Tue 29 Dec', o: { c: 'Ferro Logistics', p: 324.1, d: 'Tue 29 Dec' } }, { id: 48215, to: 'Acacia Ridge QLD', g: '6 pallets, 2,120 kg', c: 'Brightwater Freight', p: 1386, d: 'Wed 30 Dec', o: { c: 'Ferro Logistics', p: 1204.5, d: 'Thu 31 Dec', later: 'a day later, still in time' } }, { id: 48216, to: 'Geelong North VIC', g: '1 pallet, 290 kg', c: 'Oakline Transport', p: 96.8, d: 'Tue 29 Dec' }, { id: 48217, to: 'Regency Park SA', g: '3 crates, 940 kg', c: 'Tandem Road Freight', p: 551.2, d: 'Wed 30 Dec' }];
+let min = 25, later = st === 'arrives-later', kept = new Set(), took = new Set(), booked = false; if (st === 'nothing-cheaper') { L[0].c = 'Tandem Road Freight'; L[0].p = 612.4; delete L[0].o; } if (st === 'arrives-later') took.add(48213); $('#later').checked = later;
+const cheaper = (l) => l.o && !took.has(l.id) && !kept.has(l.id) && l.p - l.o.p >= min && (!l.o.later || later) && !booked, now = (l) => (took.has(l.id) ? l.o : l);
+function draw() {
+  $('#ls').innerHTML = L.map((l) => { const n = now(l), t = cheaper(l), save = l.o ? l.p - l.o.p : 0;
+    return `<li><div class="ld"><span class="ui-two"><b>${l.to}</b><small>${l.id}, ${l.g}</small></span><span class="ui-two"><span>${n.c}</span><small>Arrives ${n.d}</small></span><span class="ui-num">${took.has(l.id) ? `<s>${ui.money(l.p)}</s>` : ''}${ui.money(n.p)}</span></div>
+    ${t ? `<div class="tip" role="note"><p><b>Save ${ui.money(save)} with ${l.o.c}</b>${l.o.later ? `Arrives ${l.o.d}, ${l.o.later}.` : 'Arrives the same day, and is on time as often.'}</p><button class="ui-btn" type="button" data-take="${l.id}">Change carrier</button><button class="ui-btn ui-btn--ghost" type="button" data-keep="${l.id}">Keep ${l.c}</button></div>` : ''}</li>`; }).join('');
+  const sum = L.reduce((s, l) => s + now(l).p, 0), b = $('#book'); b.hidden = booked; b.textContent = `Book 5 loads for ${ui.money(sum)}`; $('#h').textContent = booked ? '5 loads booked' : '5 loads to book today'; $('#sub').textContent = booked ? `${ui.money(sum)}. Pick-ups are today, 2 to 4 pm.` : 'Each goes with the carrier you used last time.';
+  $('#rule').textContent = `You hear about it when another carrier saves ${ui.money(min).replace('.00', '')} or more and ${later ? 'is still in time' : 'arrives no later'}.`;
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-take]'), k = e.target.closest('[data-keep]');
+  if (a) { const id = +a.dataset.take, l = L.find((x) => x.id === id); took.add(id); draw(); $('#book').focus({ preventScroll: true }); ui.toast(`${l.to} goes with ${l.o.c}`, { action: 'Undo', onAction() { took.delete(id); draw(); } }); }
+  if (k) { const id = +k.dataset.keep, l = L.find((x) => x.id === id); kept.add(id); draw(); $('#book').focus({ preventScroll: true }); ui.toast(`Keeping ${l.c}. No more tips for ${l.to} this month.`, { action: 'Undo', onAction() { kept.delete(id); draw(); } }); } });
+$('#min').onchange = (e) => { min = +e.target.value; draw(); }; $('#later').onchange = (e) => { later = e.target.checked; draw(); };
+$('#book').onclick = () => { booked = true; draw(); ui.toast('5 loads booked', { kind: 'good', ms: 10000, action: 'Undo', onAction() { booked = false; draw(); } }); };
+if (st === 'changed') took.add(48213); if (st === 'booked') { took.add(48213); booked = true; } draw();
+</script>
+</body>
+</html>

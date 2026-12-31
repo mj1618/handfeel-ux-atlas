@@ -85,3 +85,4 @@ The badge sits on the icon in the tab bar at the bottom, for at most two of the 
 - [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Count in the browser tab](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges/count-in-the-browser-tab.md): The page title starts with the number, and the icon gets a dot.
 - Alternative to [Cart icon with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons/cart-icon-with-count.md) in Add to cart, buy now and pay buttons: The number on the icon says how much is inside. Press it for a short look.
+- Alternative to [Visually hidden text (sr-only)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/visually-hidden-text.md) in Text for screen readers: Extra words stand in the page, but only a screen reader reads them.

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take or decline a new enquiry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+/* this option */
+.panes { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 40px; align-items: start; } .side { display: grid; gap: 12px; border-right: 1px solid var(--line); padding-right: 20px; min-height: 520px; align-content: start; } .side .ui-list__row { width: 100%; text-align: start; } .side .ui-list small.bad { color: var(--bad); }
+.enq { display: grid; gap: 28px; max-width: 680px; padding-top: 4px; } .checks { display: grid; border-top: 1px solid var(--line); } .checks li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .checks svg { margin-top: 2px; } .checks .ok svg { color: var(--good); } .checks .no svg, .checks .no b { color: var(--bad); } .checks .ask svg { color: var(--warn); } .checks b { font-weight: var(--fw-strong); }
+blockquote { font-size: var(--fs-16); line-height: 26px; } .bar { display: flex; flex-wrap: wrap; gap: 8px; } .letter { min-height: 220px; } #back { display: none; }
+@media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } .side { border: 0; padding: 0; min-height: 0; } .panes.open .side, .panes:not(.open) .enq { display: none; } .ui-page { padding-bottom: 0; } .enq { display: flex; flex-direction: column; min-height: calc(100dvh - 24px); } #back { display: inline-flex; align-self: flex-start; margin-left: -12px; } .bar { position: sticky; bottom: 0; background: var(--surface); margin: auto -16px 0; padding: 12px 16px; border-top: 1px solid var(--line); } .bar .ui-btn { flex: 1; } html { --bar-bottom: 76px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="panes" id="panes"><section class="side" aria-labelledby="sh"><h1 id="sh" tabindex="-1">New enquiries</h1><ul class="ui-list" id="list"></ul></section><article class="enq" id="enq"></article></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="take" aria-labelledby="t-h"><form id="tform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg"><fieldset class="ui-choices ui-choices--list"><legend>Who takes it</legend><div id="loads"></div></fieldset><div class="ui-field"><label class="ui-label" for="first">First date in the case</label><input class="ui-input" id="first" autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Take the case</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--lg" id="decline" data-ui-strict aria-labelledby="d-h"><form id="dform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" autofocus></select></span></div><div class="ui-field"><label class="ui-label" for="letter">Email they get</label><textarea class="ui-textarea letter" id="letter"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Decline and send</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict aria-labelledby="a-h"><form id="aform"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-h"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Text message</label><textarea class="ui-textarea" id="msg"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send text</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+const left = (iso) => { const n = away(iso); return n < 0 ? (n === -1 ? '1 day late' : -n + ' days late') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* this option */
+// k: ok, no (a reason to decline) or ask (not known yet)
+const ENQ = [
+  { id: 1, name: 'Elena Petrov', other: 'Juniper Cafe', about: 'Unfair dismissal', by: '2027-01-01', act: 'Lodge the claim', when: 'Today, 9:12 am', said: 'I ran the kitchen for two years. On 11 December the owner said not to come back, because I asked for my breaks.', head: 'Looks like a case for you',
+    c: [['ok', 'In time until Friday 1 January', '21 days after the dismissal on 11 December'], ['ok', 'Worked there long enough', '2 years. 9 people work there, so 1 year is needed'], ['ok', 'No conflict', 'Juniper Cafe is not in your records']] },
+  { id: 2, name: 'Lucia Marin', other: 'Lakeside Rentals', about: 'Notice to leave', by: '2027-01-08', act: 'Answer the notice', when: 'Today, 8:40 am', said: 'We got a letter to be out by 8 January. We always paid. I think it is because I asked about the mould.', head: 'One thing to find out first',
+    c: [['ok', 'In time until Friday 8 January', 'The day the letter says'], ['ask', 'Rental agreement not seen yet', 'Fixed term or month to month decides what the letter is worth'], ['ok', 'No conflict', 'You act against Lakeside Rentals in 2 other cases']], ask: 'Hello Lucia, Carrow Legal here. Can you send a photo of your rental agreement? We need to see if it has an end date.' },
+  { id: 3, name: 'Dana Holt', other: 'Nadia Ferreira', about: 'Dismissal, for the employer', by: '', when: 'Yesterday', said: 'I work for Brightline Cleaning. A former cleaner says she was dismissed unfairly and we need advice this week.', head: 'You cannot take this one', why: 1,
+    c: [['no', 'Conflict: you act for the other side', 'Nadia Ferreira v Brightline Cleaning, C-2291, Imogen Kerr'], ['no', 'Not your kind of case', 'You act for workers and renters']] },
+  { id: 4, name: 'Owen Blake', other: 'Kestrel Property', about: 'Unfair dismissal', by: '2026-12-11', act: 'Lodge the claim', when: 'Sat 26 Dec', said: 'They let me go on 20 November. I was in hospital until last week so I could not do anything about it.', head: 'Late, but he was in hospital', why: 2,
+    c: [['no', 'The 21 days ended on Friday 11 December', 'Late claims are accepted only in rare cases'], ['ok', 'Worked there long enough', '4 years, about 40 people'], ['ok', 'No conflict', 'Kestrel Property: you act against them in 1 other case']], ask: 'Hello Owen, Carrow Legal here. Can you send us a letter from the hospital with the dates? It may help with a late claim.' }];
+const TEAM = [['Imogen Kerr', 4], ['Malik Osei', 3], ['Priya Raghunathan', 3], ['Tom Albrecht', 2]];
+const WHY = ['We have no room for it now', 'Conflict of interest', 'Too late for this claim', 'Not the kind of case we do', 'The claim is unlikely to work'];
+const LINE = ['We are not able to take your case at the moment.', 'We are not able to act for you, because of our duties to somebody else. We cannot say more about that.', 'The time for an unfair dismissal claim has passed, and we do not think a late claim would be accepted.', 'We only act for workers and renters, so we are not the right firm for this.', 'From what you told us, we do not think this claim would succeed.'];
+let list, cur; const small = matchMedia('(max-width: 860px)'), mark = { ok: ['check', 'Fine'], no: ['x', 'Problem'], ask: ['help', 'Not known'] };
+const e1 = () => list.find((x) => x.id === cur), first = (x) => x.name.split(' ')[0];
+const due = (x) => !x.by ? 'No last day' : away(x.by) < 0 ? 'Last day has passed' : `Last day ${day(x.by)}`;
+function draw(focus) {
+  const x = e1();
+  $('#list').innerHTML = list.map((y) => `<li><button class="ui-list__row" data-id="${y.id}" ${y.id === cur ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${y.name}</span><small>${y.about}</small><small class="${y.by && away(y.by) >= 0 && away(y.by) < 7 ? 'bad' : ''}">${y.asked ? 'Waiting for an answer. ' : ''}${due(y)}</small></span></button></li>`).join('');
+  $('#enq').innerHTML = !x ? `<div class="ui-empty">${ui.art('inbox') || ui.art('done')}<h3 tabindex="-1">All enquiries answered</h3><p>New ones from the website and the phone turn up here.</p></div>` : `<button class="ui-btn ui-btn--ghost" id="back">${icon('arrow-left', 'sm')}Enquiries</button>
+    <header class="t"><p class="ui-muted">${x.name} v ${x.other}. ${x.about}</p><h2 tabindex="-1" id="eh" style="font-size:var(--fs-24);line-height:32px">${x.head}</h2></header>
+    <ul class="checks">${x.c.map(([k, a, b]) => `<li class="${k}">${icon(mark[k][0])}<div class="t"><b><span class="ui-sr">${mark[k][1]}: </span>${a}</b><p class="ui-muted">${b}</p></div></li>`).join('')}</ul>
+    <div class="t"><p class="q">${x.when}, through the website</p><blockquote>${x.said}</blockquote>${x.asked ? `<p class="q" style="padding-top:12px">You asked today: ${h(x.asked)}</p>` : ''}</div>
+    <div class="bar"><button class="ui-btn ${x.why ? '' : 'ui-btn--primary'}" data-do="take" ${x.id === 3 ? 'hidden' : ''}>Take the case</button><button class="ui-btn ${x.why ? 'ui-btn--primary' : ''}" data-do="decline">Decline</button>${x.ask && !x.asked ? `<button class="ui-btn" data-do="ask">Ask ${first(x)}</button>` : ''}</div>`;
+  if (!list.length) $('#list').innerHTML = '';
+  if (focus) { $('#enq [tabindex="-1"]')?.focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#enq')); }
+}
+const open = (on) => $('#panes').classList.toggle('open', on);
+function done(text) { const was = [list.slice(), cur], i = list.findIndex((x) => x.id === cur); list = list.filter((x) => x.id !== cur); cur = (list[i] || list[0])?.id; open(!list.length); draw(!small.matches || !list.length); if (small.matches && list.length) $('#sh').focus(); ui.toast(text, { action: 'Undo', ms: 10000, onAction: () => { [list, cur] = was; open(true); draw(true); } }); }
+const letter = (i) => { const x = e1(); $('#letter').value = `Dear ${first(x)},\n\nThank you for writing to us. ${LINE[i]}\n\n${x.by && away(x.by) >= 0 ? `Please note: the last day to ${x.act.toLowerCase()} is ${longDay(x.by)}. You can still do it yourself or with another lawyer.\n\n` : ''}A community legal centre near you gives free advice.\n\nCarrow Legal`; };
+document.addEventListener('click', (e) => {
+  const r = e.target.closest('[data-id]'), d = e.target.closest('[data-do]')?.dataset.do, x = e1();
+  if (r) { cur = +r.dataset.id; open(true); draw(true); } if (e.target.closest('#back')) { open(false); $('#sh').focus(); }
+  if (d === 'take') { $('#t-h').textContent = `Take ${x.name}’s case`; $('#loads').innerHTML = TEAM.slice().sort((a, b) => a[1] - b[1]).map(([n, c], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="${n}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${n}</span><span class="q">${c} open cases</span></span></label>`).join(''); $('#first').value = x.by && away(x.by) >= 0 ? `${x.act} by ${longDay(x.by)}` : 'Call the client tomorrow'; ui.open('take'); }
+  if (d === 'decline') { $('#d-h').textContent = `Decline ${x.name}’s case`; const w = x.why ?? 0; $('#why').innerHTML = WHY.map((t, i) => `<option value="${i}" ${i === w ? 'selected' : ''}>${t}</option>`).join(''); letter(w); ui.open('decline'); }
+  if (d === 'ask') { $('#a-h').textContent = `Ask ${first(x)}`; $('#msg').value = x.ask; ui.open('ask'); }
+});
+let mine = false; $('#letter').addEventListener('input', () => { mine = true; }); $('#decline').addEventListener('ui:open', () => { mine = false; });
+$('#why').addEventListener('change', (e) => { const old = $('#letter').value, was = mine; letter(e.target.value); mine = false; if (was) ui.toast('The email was written anew for this reason', { action: 'Keep mine', onAction: () => { $('#letter').value = old; mine = true; } }); });
+$('#tform').addEventListener('submit', (e) => { e.preventDefault(); const n = e1().name, w = $('[name=who]:checked').value; ui.close('take'); done(`${n} is now a case for ${w}`); });
+$('#dform').addEventListener('submit', (e) => { e.preventDefault(); const n = e1().name; ui.close('decline'); done(`Declined. The email to ${n} goes out in 10 seconds`); });
+$('#aform').addEventListener('submit', (e) => { e.preventDefault(); const x = e1(); if (!$('#msg').value.trim()) return $('#msg').focus(); x.asked = $('#msg').value.trim(); ui.close('ask'); draw(true); ui.toast(`Sent to ${x.name}`); });
+$('#list').addEventListener('keydown', (e) => { if (!/Arrow(Up|Down)/.test(e.key)) return; const l = $$('#list button'), n = l[l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) n.focus(); e.preventDefault(); });
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'all-answered' ? [] : ENQ.map((x) => ({ ...x })); cur = { conflict: 3, 'too-late': 4, 'something-missing': 2 }[s] || list[0]?.id; open(!!s && s !== 'default'); draw(); if (s === 'decline-email') $('[data-do=decline]').click(); });
+</script>
+</body>
+</html>

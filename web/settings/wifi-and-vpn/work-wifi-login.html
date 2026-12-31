@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Wi-Fi login</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+main { width: min(var(--w, 680px), 100% - 48px); margin-inline: auto; padding-block: 32px 56px; } .try { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+.sig { width: 22px; height: 22px; flex: none; } .sig path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .sig .o { stroke: var(--line-press); } .sig circle { fill: currentColor; }
+@media (max-width: 640px) { main { width: calc(100% - 32px); padding-block: 20px 40px; } }
+main { --w: 440px; } .top { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; } .top .sig { width: 32px; height: 32px; } .top h1 { overflow-wrap: anywhere; } .cert { margin-top: 16px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; } details { margin-top: 4px; } details summary { cursor: pointer; padding-block: 8px; font-weight: var(--fw-medium); } details .ui-stack { padding-top: 8px; } .fp { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; } .ok { color: var(--good); } .ok .ui-icon { width: 40px; height: 40px; } .bad { color: var(--bad); } .was { text-decoration: line-through; color: var(--text-muted); display: block; }
+.ui-dl dd { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+/* Signal: 0 to 3 arcs filled, always with a word for screen readers */
+const sig = (n) => `<svg class="sig" viewBox="0 0 22 22" role="img" aria-label="${['No', 'Weak', 'Fair', 'Strong'][n]} signal"><circle cx="11" cy="17" r="1.7"/>${['M8 13.5a4.3 4.3 0 0 1 6 0', 'M5.2 10.5a8.3 8.3 0 0 1 11.6 0', 'M2.4 7.5a12.3 12.3 0 0 1 17.2 0'].map((d, i) => `<path d="${d}"${i < n ? '' : ' class="o"'}/>`).join('')}</svg>`;
+const $ = (id) => document.getElementById(id), m = $('m'); let step, err, user = '', open = false;
+const title = (s) => `<div class="top">${sig(3)}<div><h1 id="h" tabindex="-1">Pellrowe-Office</h1><p class="ui-muted">${s}</p></div></div>`;
+const V = {
+  form: () => `${title('Sign in with your work login')}<form class="ui-stack" novalidate id="f">${err ? `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Pellrowe did not accept this login</p><p>Two more tries before your login is locked for 15 minutes.</p></div></div>` : ''}<div class="ui-field"><label class="ui-label" for="u">Username</label><input class="ui-input" id="u" autocomplete="username" spellcheck="false" autocapitalize="none" value="${ui.escape(user)}" aria-describedby="uh"><p class="ui-help" id="uh">Your work email, such as priya@pellrowe.example</p><p class="ui-error" id="ue" hidden>${ui.icon('alert', 'sm')}<span>Use your whole work email, with @pellrowe.example</span></p></div><div class="ui-field"><label class="ui-label" for="p">Password</label><div class="ui-control"><input class="ui-input" id="p" type="password" autocomplete="current-password"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="p" aria-label="Show password">${ui.icon('eye')}</button></div><p class="ui-error" id="pe" hidden>${ui.icon('alert', 'sm')}<span>Type your work password</span></p></div>
+<div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Join</button></div><details${open ? ' open' : ''}><summary>IT gave me other settings</summary><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="eap">Sign-in method</label><span class="ui-select"><select id="eap"><option>Automatic</option><option>PEAP with MSCHAPv2</option><option>TTLS with PAP</option><option>TLS with a certificate</option></select></span></div><div class="ui-field"><label class="ui-label" for="dom">Server name must end in</label><input class="ui-input" id="dom" value="pellrowe.example" spellcheck="false"></div><div class="ui-field"><label class="ui-label" for="anon">Name shown to others <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="anon" placeholder="anonymous@pellrowe.example"></div></div></details></form><p class="try">Example data. Any password works, except the word “wrong”.</p>`,
+  cert: () => `${title('One check before we send your password')}<h2>Is this your company’s network?</h2><p style="margin-top:4px">Anyone can call a network Pellrowe-Office. This is who answered.</p><dl class="ui-dl ui-dl--rows cert"><div><dt>Server</dt><dd><b>wifi.pellrowe.example</b></dd></div><div><dt>Vouched for by</dt><dd>Pellrowe IT</dd></div><div><dt>Valid until</dt><dd>14 March 2028</dd></div></dl><details><summary>Compare the fingerprint</summary><p class="fp">3F:A9:0C:71:D2:5E:88:14:B6:47:9A:E0:2D:63:F1:8B</p><p class="ui-small ui-muted">IT has the same one on the intranet and on the sign at reception.</p></details><div class="acts"><button class="ui-btn ui-btn--primary" id="trust">Yes, join</button><button class="ui-btn" id="no">No, do not join</button></div>`,
+  changed: () => `${title('Not connected')}<h2 class="bad">This is not the server you trusted before</h2><p style="margin-top:4px">Someone may have copied the name of your network. We did not send your password.</p><dl class="ui-dl ui-dl--rows cert"><div><dt>Server</dt><dd><span class="was">wifi.pellrowe.example</span><b>pellrowe-wifi.example</b></dd></div><div><dt>Vouched for by</dt><dd><span class="was">Pellrowe IT</span><b>Nobody we know</b></dd></div></dl><div class="acts"><button class="ui-btn ui-btn--primary" id="stay">Stay off this network</button><button class="ui-btn" id="askit">Ask IT</button></div>`,
+  joining: () => `${title('Joining...')}<p class="ui-row" role="status"><span class="ui-spinner"></span>Checking your login with Pellrowe</p>`,
+  on: () => `${title('Work network')}<div class="ok">${ui.icon('check-circle')}</div><h2 style="margin-top:8px">You are connected</h2><p style="margin-top:4px">This laptop joins by itself from now on. When you change your work password, it asks for the new one.</p><div class="acts"><button class="ui-btn" id="forget">Forget this network</button></div>`,
+  off: () => `${title('Not connected')}<p>Nothing was sent. Pellrowe-Guest is there for you in the meantime.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="again">Back to sign-in</button></div>` };
+const go = (s, f) => { step = s; m.innerHTML = V[s](); if (f) $(f === true ? 'h' : f).focus(); };
+const finish = () => { go('joining', true); setTimeout(() => { if (step !== 'joining') return; if (pass === 'wrong') { err = true; go('form', 'p'); } else { err = false; go('on', true); } }, 1200); };
+let pass = '', trusted = false;
+m.addEventListener('submit', (e) => { e.preventDefault(); user = $('u').value.trim(); pass = $('p').value; const a = !/@pellrowe\.example$/i.test(user), b = !pass; $('ue').hidden = !a; $('pe').hidden = !b; $('u').setAttribute('aria-invalid', a); $('p').setAttribute('aria-invalid', b); if (a) return $('u').focus(); if (b) return $('p').focus(); if (trusted) return finish(); go('cert', true); ui.settle(document.querySelector('.acts')); });
+m.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'trust') { trusted = true; finish(); } if (id === 'no' || id === 'stay') go('off', true); if (id === 'again' || id === 'forget') { trusted = false; err = false; go('form', 'u'); } if (id === 'askit') ui.toast('Opens a message to Pellrowe IT with both server names in it'); });
+document.addEventListener('ui:state', () => { err = ui.state === 'wrong-login'; user = err ? 'priya@pellrowe.example' : ''; trusted = err; open = ui.state === 'more-settings'; go({ 'check-the-server': 'cert', 'server-changed': 'changed', connected: 'on' }[ui.state] || 'form'); });
+</script>
+</body>
+</html>

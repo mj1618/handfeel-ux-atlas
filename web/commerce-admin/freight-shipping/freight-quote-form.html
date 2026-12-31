@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight quote form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .fq { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-12); align-items: start; } .fq :is(h1, h2, p, dl, dd) { margin: 0; }
+  .grp { display: grid; gap: var(--sp-4); } .grp + .grp { margin-top: var(--sp-8); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-4); } .goods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); }
+  .kind { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: end; }
+  .out { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-5); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .out__price { font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; } .out.is-old .out__price { color: var(--text-muted); } .out__when { font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+  .spd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; align-items: center; } .spd .ui-num { text-align: right; }
+  .bar { display: none; }
+  .fix { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; margin: 0; font-size: var(--fs-13); line-height: 20px; }
+  .ok { max-width: 560px; margin: 8vh auto 0; display: grid; gap: var(--sp-5); } .ok h1:focus { outline: 0; } .ok h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+  @media (max-width: 899px) { .fq { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .out { position: static; padding: var(--sp-4); } .out .buy { display: none; } .goods { grid-template-columns: 1fr 1fr; }
+    html { --bar-bottom: 84px; } .ui-page { padding-bottom: 110px; } .bar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .bar[hidden] { display: none; } .bar > div { flex: 1; min-width: 0; } .bar b { display: block; font-size: var(--fs-20); line-height: 26px; } }
+  @media (max-width: 480px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Freight quote</h1></div></header>
+  <div class="fq">
+    <form id="f" onsubmit="return false" novalidate>
+      <section class="grp" aria-label="Where and when">
+        <div class="pair">
+          <div class="ui-field"><label class="ui-label" for="from">From</label><div class="ui-combo" data-ui-combo id="cFrom"><div class="ui-control"><input class="ui-input" id="from" placeholder="Suburb or postcode"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show places"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Places"></div></div></div>
+          <div class="ui-field"><label class="ui-label" for="to">To</label><div class="ui-combo" data-ui-combo id="cTo"><div class="ui-control"><input class="ui-input" id="to" placeholder="Suburb or postcode"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show places"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Places"></div></div></div>
+        </div>
+        <div class="pair"><div class="ui-field"><label class="ui-label" for="day">Ready to pick up</label><div class="ui-control" data-ui-date id="dBox"><input class="ui-input" id="day" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+      </section>
+      <section class="grp"><div class="ui-heading ui-heading--rule"><h2>What you are sending</h2></div>
+        <div class="kind"><span class="ui-segment" role="group" aria-label="Packed as" id="kind"><button type="button" aria-pressed="true" data-value="pallet">Pallets</button><button type="button" aria-pressed="false" data-value="crate">Crates</button><button type="button" aria-pressed="false" data-value="carton">Cartons</button></span>
+          <div class="ui-field"><label class="ui-label" for="qty">How many</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="40" value="4"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+        <div class="goods" id="size">
+          <div class="ui-field"><label class="ui-label" for="l">Length</label><div class="ui-control"><input class="ui-input ui-input--num" id="l" inputmode="decimal" value="120"><span class="ui-control__affix">cm</span></div></div>
+          <div class="ui-field"><label class="ui-label" for="w">Width</label><div class="ui-control"><input class="ui-input ui-input--num" id="w" inputmode="decimal" value="120"><span class="ui-control__affix">cm</span></div></div>
+          <div class="ui-field"><label class="ui-label" for="h">Height</label><div class="ui-control"><input class="ui-input ui-input--num" id="h" inputmode="decimal" value="150" aria-describedby="sizeHelp"><span class="ui-control__affix">cm</span></div></div>
+          <div class="ui-field"><label class="ui-label" for="kg">Weight of one</label><div class="ui-control"><input class="ui-input ui-input--num" id="kg" inputmode="decimal" value="370"><span class="ui-control__affix">kg</span></div></div>
+        </div>
+        <div id="fix" role="status" hidden><p class="fix"><span class="ui-error" id="fixT"></span><button class="ui-btn ui-btn--sm" type="button" id="fixB"></button></p></div>
+        <p class="ui-help" id="sizeHelp">Measure one, with its pallet and wrapping.</p>
+      </section>
+      <fieldset class="ui-choices grp" id="extra" style="border:0;padding:0"><legend class="ui-label">No forklift or loading dock?</legend>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" value="45" id="x1"><span>Truck with a tail lift at pick-up, $45</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" value="45" id="x2"><span>Truck with a tail lift at delivery, $45</span></label></fieldset>
+    </form>
+    <aside class="out" id="out" aria-label="Your price">
+      <div id="has"><p class="out__price" id="price"></p><p class="out__when" id="when"></p><p class="ui-small ui-muted" id="what"></p></div>
+      <div id="none" hidden><h2 class="ui-title" id="noneH">Your price appears here</h2><p class="ui-muted" id="noneP"></p></div>
+      <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Speed" id="speeds">
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="economy"><span class="spd" style="grid-template-columns:minmax(0,1fr) auto"><span class="ui-two"><span>Economy</span><small data-d></small></span><span class="ui-num" data-p></span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="standard" checked><span class="spd" style="grid-template-columns:minmax(0,1fr) auto"><span class="ui-two"><span>Standard</span><small data-d></small></span><span class="ui-num" data-p></span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="express"><span class="spd" style="grid-template-columns:minmax(0,1fr) auto"><span class="ui-two"><span>Express</span><small data-d></small></span><span class="ui-num" data-p></span></span></label></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block buy" type="button" data-book></button>
+      <p class="ui-small ui-muted" id="held">Held until 5 pm today. It changes only if the size or weight does.</p>
+    </aside>
+  </div>
+</main>
+<div class="bar" id="bar"><div><b class="ui-num" id="barP"></b><span class="ui-small ui-muted" id="barW"></span></div><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-book></button></div>
+<main class="ui-page" id="done" hidden><div class="ok"><h1 id="doneH" tabindex="-1"></h1><dl class="ui-dl ui-dl--rows" id="doneL"></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" id="labels"><i data-ui-icon="printer"></i><span></span></button><button class="ui-btn" type="button" id="undo">Cancel the pick-up</button></div><p class="ui-small ui-muted">Free to cancel until 1 pm.</p></div></main>
+<script>
+const $ = (s) => document.querySelector(s), D = ui.date, PLACES = [['Dandenong South VIC 3175', 145.21, -38.02], ['Wetherill Park NSW 2164', 150.9, -33.85], ['Fyshwick ACT 2609', 149.17, -35.33], ['Acacia Ridge QLD 4110', 153.03, -27.58], ['Regency Park SA 5010', 138.57, -34.86], ['Beresfield NSW 2322', 151.63, -32.8], ['Albury NSW 2640', 146.92, -36.08], ['Geelong North VIC 3215', 144.35, -38.1]];
+[$('#cFrom'), $('#cTo')].forEach((c, n) => { c.querySelector('.ui-listbox').innerHTML = PLACES.map((p, i) => `<div class="ui-option" role="option" data-value="${i}" ${ui.state !== 'empty' && i === n ? 'aria-selected="true"' : ''}><span class="ui-option__text">${p[0]}</span></div>`).join(''); });
+if (ui.state === 'empty') ['l', 'w', 'h', 'kg'].forEach((i) => { $('#' + i).value = ''; });
+if (ui.state === 'check-size') { $('#h').value = '1.5'; } if (ui.state === 'too-big') { $('#h').value = '310'; }
+let place = ui.state === 'empty' ? [null, null] : [0, 1], day = D.today(), kind = 'pallet', now = null;
+const road = (a, b) => { const x = (a[1] - b[1]) * 90, y = (a[2] - b[2]) * 111; return Math.max(20, Math.round(Math.hypot(x, y) * 1.22 / 10) * 10); }, RATE = 528.4 / 4 / road(PLACES[0], PLACES[1]);
+const num = (id) => parseFloat($('#' + id).value.replace(/[^\d.]/g, '')) || 0;
+const plus = (d, n) => { while (n > 0) { d = D.addDays(d, 1); if (d.getDay() % 6 && !(d.getMonth() === 0 && d.getDate() === 1)) n--; } return d; };
+const short = (d) => `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, cash = (n) => ui.money(n);
+function work() {
+  const [a, b] = place, l = num('l'), w = num('w'), h = num('h'), kg = num('kg'), q = +$('#qty').value || 0, miss = [];
+  const small = ['l', 'w', 'h'].find((i) => num(i) > 0 && num(i) < 4); let fix = null;
+  if (small) { const n = num(small), t = { l: 'Length', w: 'Width', h: 'Height' }[small]; fix = { id: small, text: `${t} is ${n} cm. Did you mean ${n} m?`, to: Math.round(n * 100) }; }
+  $('#fix').hidden = !fix; if (fix) { put('#fixT', fix.text); put('#fixB', `Use ${fix.to} cm`); $('#fixB').onclick = () => { ui.write($('#' + fix.id), String(fix.to)); work(); $('#' + fix.id).focus(); }; }
+  ['l', 'w', 'h'].forEach((i) => $('#' + i).toggleAttribute('aria-invalid', false)); if (fix) $('#' + fix.id).setAttribute('aria-invalid', 'true');
+  if (a == null) miss.push('where it leaves from'); if (b == null) miss.push('where it goes'); if (!l || !w || !h) miss.push('the size'); if (!kg) miss.push('the weight');
+  const spaces = q * Math.max(l * w / 14400, kg / 500), hand = !miss.length && !fix && (h > 240 || kg > 1500 || spaces > 22);
+  now = null; const same = a != null && a === b;
+  if (!miss.length && !fix && !hand && !same) {
+    const km = road(PLACES[a], PLACES[b]), days = km < 1000 ? 1 : km < 1900 ? 2 : 4, base = 84 + spaces * km * RATE, more = [...document.querySelectorAll('#extra input:checked')].reduce((s, e) => s + +e.value, 0);
+    now = { economy: { p: base * .79687 + more, d: plus(day, days + (km < 400 ? 1 : 2)) }, standard: { p: base + more, d: plus(day, days) }, express: { p: base * 1.374918 + more, d: plus(day, Math.max(1, days - 1)), noon: days === 1 } };
+    for (const [k, v] of Object.entries(now)) { const r = $(`#speeds input[value=${k}]`).closest('label'); r.querySelector('[data-p]').textContent = cash(v.p); r.querySelector('[data-d]').textContent = short(v.d) + (v.noon ? ', by noon' : ''); }
+    now.text = `${q} ${kind}${q === 1 ? '' : 's'}, ${(q * kg).toLocaleString('en-AU')} kg, ${km.toLocaleString('en-AU')} km. Includes fuel and GST.`;
+  }
+  $('#has').hidden = $('#speeds').hidden = $('#held').hidden = !now; $('#none').hidden = !!now; document.querySelectorAll('[data-book]').forEach((e) => { e.hidden = !now && !hand; });
+  if (now) { const s = now[document.querySelector('[name=s]:checked').value], t = `Arrives ${short(s.d)}${s.noon ? ', by noon' : ''}`; $('#price').textContent = $('#barP').textContent = cash(s.p); $('#when').textContent = $('#barW').textContent = t; $('#what').textContent = now.text; document.querySelectorAll('[data-book]').forEach((e) => { if (e.textContent !== 'Book the pick-up') e.textContent = 'Book the pick-up'; }); }
+  else if (hand) { $('#noneH').textContent = 'We price this one by hand'; $('#noneP').textContent = h > 240 ? 'Taller than 240 cm needs an open truck. Send it and you have a price by 2 pm today.' : spaces > 22 ? 'This fills a whole truck. Send it and you have a price by 2 pm today.' : 'One piece over 1,500 kg needs a forklift at both ends. Send it and you have a price by 2 pm today.'; $('#barP').textContent = 'Priced by hand'; $('#barW').textContent = 'By 2 pm today'; document.querySelectorAll('[data-book]').forEach((e) => { e.textContent = 'Ask for a price'; }); }
+  else { $('#noneH').textContent = same ? 'From and to are the same' : fix ? 'One size to check' : 'Your price appears here'; $('#noneP').textContent = same ? 'Choose another place to deliver to.' : fix ? fix.text : `Still needed: ${miss.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`; $('#barP').textContent = '$ ...'; $('#barW').textContent = fix ? 'One size to check' : same ? 'From and to are the same' : `Still needed: ${miss[0]}`; }
+  $('#bar').hidden = false; $('#out').classList.remove('is-old');
+}
+let t; const soon = () => { $('#out').classList.add('is-old'); clearTimeout(t); t = setTimeout(() => { work(); if (now) ui.say(`${$('#price').textContent}. ${$('#when').textContent}`); }, 450); };
+function put(q, v) { const e = $(q); if (e.textContent !== v) e.textContent = v; } // a press must survive the redraw that leaving a field causes
+$('#cFrom').addEventListener('ui:change', (e) => { place[0] = e.detail.value ? +e.detail.value : null; work(); }); $('#cTo').addEventListener('ui:change', (e) => { place[1] = e.detail.value ? +e.detail.value : null; work(); });
+$('#dBox').addEventListener('ui:change', (e) => { if (e.detail.value) { day = D.fromIso(e.detail.value); work(); } }); $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; work(); });
+$('#f').addEventListener('input', (e) => { if (e.target.closest('.goods, .ui-stepper')) soon(); }); $('#f').addEventListener('change', (e) => { if (!e.target.closest('.ui-combo, [data-ui-date]')) work(); }); $('#speeds').addEventListener('change', work);
+function book() {
+  const hand = !now, s = now?.[document.querySelector('[name=s]:checked').value]; $('#page').hidden = true; $('#bar').hidden = true; $('#done').hidden = false; const q = $('#qty').value;
+  $('#doneH').textContent = hand ? 'Sent. Your price comes by 2 pm.' : `Pick-up booked for ${D.iso(day) === D.iso(D.today()) ? 'today, 2 to 4 pm' : `${short(day)}, 2 to 4 pm`}`;
+  const rows = hand ? [['Load', '48213'], ['Answer to', 'dispatch@harrowsupply.example']] : [['Load', '48213'], ['From', PLACES[place[0]][0]], ['To', PLACES[place[1]][0]], ['Arrives', $('#when').textContent.replace('Arrives ', '')], ['Price', cash(s.p)]];
+  $('#doneL').innerHTML = rows.map((r) => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join(''); $('#labels').hidden = hand; $('#labels span').textContent = q === '1' ? 'Print 1 label' : `Print ${q} labels`; $('#undo').textContent = hand ? 'Take it back' : 'Cancel the pick-up'; $('#done .ui-small').hidden = hand; $('#doneH').focus(); ui.settle($('#done')); scrollTo(0, 0);
+}
+document.querySelectorAll('[data-book]').forEach((e) => e.addEventListener('click', book)); $('#labels').onclick = () => ui.toast('Labels sent to the printer');
+$('#undo').onclick = () => { $('#done').hidden = true; $('#page').hidden = false; work(); ui.toast('Cancelled. Nothing is charged.'); };
+work(); if (ui.state === 'booked') book();
+</script>
+</body>
+</html>

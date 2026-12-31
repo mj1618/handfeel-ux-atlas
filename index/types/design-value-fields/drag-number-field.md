@@ -87,4 +87,5 @@ Fields are 44 px high, two in a row, under the drawing, so the finger never cove
 - [Number stepper](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
 - [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
 - [Opacity slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/opacity-slider.md): Slide from see-through to solid; a checkerboard shows what will be transparent.
+- Alternative to [Position and size fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/position-and-size-fields.md) in Rulers, guides, snapping and exact sizes: X, Y, width, height and angle as numbers: type them, or a sum such as 320 / 2.
 - Alternative to [Angle dial with number](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/angle-dial.md): Turn a small dial to point in a direction, or type the degrees beside it.

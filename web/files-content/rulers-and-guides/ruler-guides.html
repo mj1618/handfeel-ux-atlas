@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruler guides</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { margin: 0; background: var(--surface); }
+.frame { height: 100vh; height: 100dvh; min-height: 520px; display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.bar p { margin: 0; flex: 1 1 220px; min-width: 0; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.work { flex: 1; display: flex; min-height: 0; min-width: 0; }
+.panel { flex: 0 0 312px; min-width: 0; border-left: 1px solid var(--line); padding: 20px; overflow: auto; display: flex; flex-direction: column; gap: 20px; }
+.panel h2 { margin: 0; font-size: 16px; line-height: 24px; }
+.ab { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); user-select: none; -webkit-user-select: none; touch-action: pan-y; outline: none; }
+.ab.is-draw { cursor: crosshair; touch-action: none; }
+.ab-page { position: absolute; left: 0; top: 0; width: 800px; height: 500px; transform-origin: 0 0; background: color-mix(in oklab, var(--accent) 11%, var(--surface)); box-shadow: 0 0 0 1px var(--line); }
+.ab-over { position: absolute; inset: 0; pointer-events: none; }
+.ob { position: absolute; left: 0; top: 0; touch-action: none; cursor: move; outline: none; line-height: 1.12; } .is-draw .ob { cursor: crosshair; pointer-events: none; }
+.ob svg { display: block; width: 100%; height: 100%; }
+.ob-title { font-weight: 700; letter-spacing: -.03em; } .ob-text { line-height: 1.4; }
+.ob-button, .ob-new { display: grid; place-items: center; border-radius: 8px; font-weight: 600; } .ob-button { background: var(--primary); color: var(--on-primary); }
+.ob-new { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); border: 1px solid var(--accent); } .ob-line::before { content: ''; position: absolute; inset: -10px 0; } .ob-line { background: var(--text); border-radius: 2px; }
+.sel { position: absolute; left: 0; top: 0; border: 1.5px solid var(--accent); } .sel.is-key { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); } .sel.is-locked { border-style: dashed; }
+.hd { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; pointer-events: auto; touch-action: none; } .hd::after { content: ''; position: absolute; inset: 11px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 2px; }
+.hd[data-h=nw], .hd[data-h=se] { cursor: nwse-resize; } .hd[data-h=ne], .hd[data-h=sw] { cursor: nesw-resize; } .hd[data-h=turn] { cursor: grab; } .hd[data-h=turn]::after, .hd[data-h=a]::after, .hd[data-h=b]::after { border-radius: 50%; }
+.stick { position: absolute; background: var(--bad); } .tag { position: absolute; padding: 2px 7px; border-radius: 5px; background: var(--strong); color: var(--on-strong); font-size: 13px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag.is-stick { background: var(--bad); color: var(--surface); }
+.hand { position: absolute; width: 26px; height: 26px; margin: -3px 0 0 -4px; pointer-events: none; } .hand path { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; }
+@media (max-width: 760px) { .frame { height: auto; min-height: 100dvh; } .bar { padding: 12px 16px; } .work { flex-direction: column; } .ab { flex: none; height: min(64vw, 420px); } .panel { flex: none; border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 32px; overflow: visible; } }
+/* ---- this option ---- */
+.ab { --r: 28px; } .ob { z-index: 0; }
+.rul { position: absolute; background: var(--surface); overflow: hidden; touch-action: none; z-index: 2; } .rul-x { left: 0; right: 0; top: 0; height: var(--r); border-bottom: 1px solid var(--line-press); cursor: ns-resize; } .rul-y { top: 0; bottom: 0; left: 0; width: var(--r); border-right: 1px solid var(--line-press); cursor: ew-resize; }
+.rul svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .rul path { stroke: var(--line-field); stroke-width: 1; fill: none; } .rul text { fill: var(--text); font: 12px var(--font-ui); font-variant-numeric: tabular-nums; } .rul rect { fill: color-mix(in oklab, var(--accent) 22%, var(--surface)); }
+.corner { position: absolute; left: 0; top: 0; width: var(--r); height: var(--r); background: var(--surface); border-right: 1px solid var(--line-press); border-bottom: 1px solid var(--line-press); z-index: 3; }
+.guides { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.g { position: absolute; padding: 0; border: 0; background: none; pointer-events: auto; touch-action: none; outline: none; } .g::before { content: ''; position: absolute; background: var(--info); } .g-x { top: 0; bottom: 0; width: 15px; margin-left: -7px; cursor: ew-resize; } .g-x::before { left: 7px; top: 0; bottom: 0; width: 1px; } .g-y { left: 0; right: 0; height: 15px; margin-top: -7px; cursor: ns-resize; } .g-y::before { top: 7px; left: 0; right: 0; height: 1px; }
+.g.is-on::before, .g:hover::before { box-shadow: 0 0 0 1px var(--info); } .g:focus-visible::before { box-shadow: 0 0 0 1px var(--info), 0 0 0 4px color-mix(in srgb, var(--info) 35%, transparent); } .g.is-out::before { opacity: .35; } .is-locked .g { cursor: default; pointer-events: none; }
+.at { position: absolute; z-index: 5; pointer-events: auto; padding: 0 6px; min-width: 32px; height: 24px; border: 0; border-radius: 5px; background: var(--info); color: var(--surface); font: 600 12px/24px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; touch-action: none; white-space: nowrap; } .at-x { top: 2px; transform: translateX(-50%); } .at-y { left: 3px; transform: translateY(-50%); } .at.is-out { background: var(--bad); }
+.ask { position: absolute; z-index: 6; pointer-events: auto; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); } .ask .ui-control { width: 116px; }
+.bar p { text-align: right; }
+@media (max-width: 760px) { .frame { height: 100dvh; } .ab { --r: 34px; flex: 1; min-height: 360px; } .g-x { width: 33px; margin-left: -16px; } .g-x::before { left: 16px; } .g-y { height: 33px; margin-top: -16px; } .g-y::before { top: 16px; } .at { height: 28px; line-height: 28px; } .bar p { text-align: left; flex-basis: 100%; order: 5; } .bar { justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main class="frame"><div class="bar"><button class="ui-btn" data-ui-menu="new" id="addb"><i data-ui-icon="plus sm"></i>Add guide</button><div class="ui-menu" id="new" popover><button class="ui-menu__item" data-new="x"><span>Upright line</span></button><button class="ui-menu__item" data-new="y"><span>Level line</span></button></div>
+    <button class="ui-btn ui-btn--toggle" id="lock" aria-pressed="false"><i data-ui-icon="lock"></i>Lock</button><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="show" checked><span>Show</span></label><p id="tip"></p></div>
+  <div class="work"><div id="ab" role="group" aria-label="Picture with rulers"></div></div></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), r1 = (n) => Math.round(n * 10) / 10, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const PAGE = { w: 800, h: 500 }, HAND = '<path d="M5 3l14 7-6 2-3 6z"/>';
+const LAMP = '<svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="380" style="fill:color-mix(in oklab, var(--accent-2) 24%, var(--surface))"/><path d="M0 306h300v74H0z" style="fill:color-mix(in oklab, var(--accent-2) 52%, var(--surface))"/><path d="M128 146 40 306h176z" style="fill:color-mix(in oklab, var(--accent-2) 10%, var(--surface))"/><path d="M196 300V176l-62-62" style="fill:none;stroke:var(--text);stroke-width:9;stroke-linejoin:round;stroke-linecap:round"/><path d="M150 82l34 34-64 58-50-50z" style="fill:var(--accent)"/><circle cx="196" cy="176" r="10" style="fill:var(--text)"/><path d="M152 306c0-14 20-20 44-20s44 6 44 20z" style="fill:var(--text)"/></svg>';
+const ART = () => [
+  { id: 'photo', name: 'Photo', x: 440, y: 60, w: 300, h: 380, r: 0 }, { id: 'title', name: 'Heading', x: 60, y: 96, w: 330, h: 112, r: 0 },
+  { id: 'text', name: 'Text', x: 60, y: 224, w: 300, h: 56, r: 0 }, { id: 'button', name: 'Button', x: 60, y: 312, w: 160, h: 52, r: 0 }];
+/* a point turned around 0,0 */
+const turn = (x, y, deg) => { const a = deg * Math.PI / 180; return { x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) }; };
+/* "320 / 2", "+10", "50%", "1,5": gives a number, or null when it cannot be read. `now` is the value that was there. */
+function calc(text, now, minusTakesOff) {
+  let s = String(text).toLowerCase().replace(/px|°|\s/g, '').replace(/,/g, '.').replace(/×|x/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-'), i = 0; if (!s) return null;
+  if (now !== null && (/^[+*/]/.test(s) || (minusTakesOff && s[0] === '-'))) s = now + s;
+  const num = () => { if (s[i] === '-') { i++; const v = num(); return v === null ? null : -v; } if (s[i] === '(') { i++; const v = sum(); if (s[i++] !== ')') return null; return v; } const m = /^\d*\.?\d+|^\d+\.?/.exec(s.slice(i)); if (!m) return null; i += m[0].length; let v = +m[0]; if (s[i] === '%') { i++; v = v / 100 * (now ?? NaN); } return v; };
+  const mul = () => { let v = num(); while (v !== null && /[*/]/.test(s[i] || '')) { const op = s[i++], b = num(); if (b === null) return null; v = op === '*' ? v * b : v / b; } return v; };
+  const sum = () => { let v = mul(); while (v !== null && /[+-]/.test(s[i] || '')) { const op = s[i++], b = mul(); if (b === null) return null; v = op === '+' ? v + b : v - b; } return v; };
+  const v = sum(); return v === null || i < s.length || !Number.isFinite(v) ? null : r1(v);
+}
+/* the picture: choose, move, size, turn, undo. o.over draws on top, o.snap may correct a move, o.pad is the room around the page */
+function artboard(root, o = {}) {
+  root.classList.add('ab'); root.innerHTML = '<div class="ab-page"></div><div class="ab-over"></div>'; const page = root.children[0], over = root.children[1], els = new Map();
+  const A = { objs: o.objs || ART(), sel: new Set(o.sel || []), k: 1, x: 0, y: 0, root, over, act: null, undo: [], redo: [], extra: o.extra || null }; let keyed = false, hold;
+  A.get = (id) => A.objs.find((q) => q.id === id); A.chosen = () => A.objs.filter((q) => A.sel.has(q.id));
+  A.point = (e) => { const b = root.getBoundingClientRect(); return { x: (e.clientX - b.left - A.x) / A.k, y: (e.clientY - b.top - A.y) / A.k }; };
+  A.sx = (x) => x * A.k + A.x; A.sy = (y) => y * A.k + A.y;
+  A.add = (cls, css, html = '', tag = 'div') => { const e = tag === 'svg' ? document.createElementNS('http://www.w3.org/2000/svg', 'svg') : document.createElement(tag); e.setAttribute('class', cls); for (const k in css) e.style[k] = typeof css[k] === 'number' ? css[k] + 'px' : css[k]; e.innerHTML = html; over.append(e); return e; };
+  A.hand = (x, y) => { const e = A.add('hand', { left: A.sx(x), top: A.sy(y) }, HAND, 'svg'); e.setAttribute('viewBox', '0 0 24 24'); return e; };
+  A.fit = () => { const p = typeof o.pad === 'function' ? o.pad() : o.pad || [32, 32, 32, 32], b = root.getBoundingClientRect(); A.k = Math.max(.2, Math.min(1.5, (b.width - p[1] - p[3]) / PAGE.w, (b.height - p[0] - p[2]) / PAGE.h)); A.x = Math.round(p[3] + (b.width - p[1] - p[3] - PAGE.w * A.k) / 2); A.y = Math.round(p[0] + (b.height - p[0] - p[2] - PAGE.h * A.k) / 2); page.style.transform = `translate(${A.x}px,${A.y}px) scale(${A.k})`; A.draw(); };
+  A.draw = () => {
+    for (const q of A.objs) { let e = els.get(q.id); if (!e) { e = document.createElement('div'); e.className = `ob ob-${q.kind || q.id}`; e.dataset.id = q.id; e.tabIndex = 0; e.setAttribute('role', 'button'); els.set(q.id, e); e.innerHTML = q.id === 'photo' ? LAMP : q.id === 'title' ? 'New year sale' : q.id === 'text' ? '20% off every desk lamp until 10 January' : q.id === 'button' ? 'Shop lamps' : ''; page.append(e); }
+      Object.assign(e.style, { width: q.w + 'px', height: q.h + 'px', transform: `translate(${q.x}px,${q.y}px) rotate(${q.r}deg)`, fontSize: (q.id === 'title' ? Math.min(q.h * .47, q.w * .17) : q.id === 'text' ? Math.min(20, q.h * .36) : 18) + 'px' }); e.setAttribute('aria-pressed', A.sel.has(q.id)); e.setAttribute('aria-label', `${q.name}, ${r1(q.w)} by ${r1(q.h)}, at ${r1(q.x)}, ${r1(q.y)}${q.locked ? ', locked' : ''}`); }
+    for (const [id, e] of els) if (!A.get(id)) { e.remove(); els.delete(id); A.sel.delete(id); }
+    over.replaceChildren(); const c = A.chosen();
+    for (const q of c) A.add('sel' + (keyed ? ' is-key' : '') + (q.locked ? ' is-locked' : ''), { width: q.w * A.k, height: q.h * A.k, transform: `translate(${A.sx(q.x)}px,${A.sy(q.y)}px) rotate(${q.r}deg)` });
+    if (c.length === 1 && !c[0].locked && !A.still && !A.act?.moved) { const q = c[0], at = (h, dx, dy, up = 0) => { const p = turn(dx * q.w * A.k, dy * q.h * A.k + up, q.r); A.add('hd', { left: A.sx(q.x + q.w / 2) + p.x, top: A.sy(q.y + q.h / 2) + p.y }).dataset.h = h; }; if (q.kind === 'line') { at('a', -.5, 0); at('b', .5, 0); } else { at('nw', -.5, -.5); at('ne', .5, -.5); at('sw', -.5, .5); at('se', .5, .5); if (o.turns) at('turn', 0, -.5, -26); } }
+    o.over && o.over(A);
+  };
+  A.focus = (id) => els.get(id)?.focus({ preventScroll: true });
+  A.snapshot = () => JSON.stringify([A.objs, A.extra]); A.mark = (was) => { A.undo.push(was || A.snapshot()); A.redo.length = 0; };
+  const step = (a, b) => { if (!a.length) return; b.push(A.snapshot()); [A.objs, A.extra] = JSON.parse(a.pop()); A.draw(); o.change && o.change(A); }; A.back = () => step(A.undo, A.redo); A.forth = () => step(A.redo, A.undo);
+  A.choose = (ids, more) => { if (!more) A.sel.clear(); for (const id of ids) more && A.sel.has(id) ? A.sel.delete(id) : A.sel.add(id); A.draw(); o.choose && o.choose(A); };
+  const changed = () => { A.draw(); o.change && o.change(A); };
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('input, button, .no-act')) return; A.touch = e.pointerType === 'touch'; keyed = false; const h = e.target.closest('.hd'), el = e.target.closest('.ob'), p = A.point(e);
+    if (!h && o.down && o.down(A, e, p)) return; if (!h && !el) { if (A.sel.size) A.choose([]); return; }
+    if (el) { const id = el.dataset.id; if (e.shiftKey) { A.choose([id], true); return e.preventDefault(); } if (!A.sel.has(id)) A.choose([id]); el.focus({ preventScroll: true }); clearTimeout(hold); if (A.touch) hold = setTimeout(() => { if (A.act && !A.act.moved) { A.act = null; A.held = A.held || new Set(); A.sel = new Set([...(A.before || []), id]); A.draw(); o.choose && o.choose(A); } }, 480); }
+    A.act = { how: h ? h.dataset.h : 'move', p, cx: e.clientX, cy: e.clientY, was: A.snapshot(), from: A.chosen().map((q) => ({ ...q })), moved: false, id: e.pointerId }; root.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  root.addEventListener('pointerdown', () => { A.before = [...A.sel]; }, true);
+  root.addEventListener('pointermove', (e) => {
+    const a = A.act; if (!a || a.id !== e.pointerId) return; A.at = A.point(e); if (a.move) return a.move(e, A.at); if (!a.moved && Math.hypot(e.clientX - a.cx, e.clientY - a.cy) < 4) return; a.moved = true; clearTimeout(hold); const p = A.at;
+    if (a.how === 'move') { let dx = Math.round(p.x - a.p.x), dy = Math.round(p.y - a.p.y); const f = a.from.filter((q) => !q.locked); if (!f.length) return; if (e.shiftKey) Math.abs(dx) > Math.abs(dy) ? dy = 0 : dx = 0; const x = Math.min(...f.map((q) => q.x)), y = Math.min(...f.map((q) => q.y)), box = { x: x + dx, y: y + dy, w: Math.max(...f.map((q) => q.x + q.w)) - x, h: Math.max(...f.map((q) => q.y + q.h)) - y }; if (o.snap) { const s = o.snap(box, e, A); dx += s.dx; dy += s.dy; } for (const q of f) Object.assign(A.get(q.id), { x: r1(q.x + dx), y: r1(q.y + dy) }); }
+    else A.size(a.from[0], a.how, p, e.shiftKey);
+    A.draw(); o.live && o.live(A, e);
+  });
+  /* size or turn one thing; the opposite corner stays where it is */
+  A.size = (f, how, p, even) => {
+    const q = A.get(f.id), c = { x: f.x + f.w / 2, y: f.y + f.h / 2 };
+    if (how === 'turn') { let d = Math.atan2(p.y - c.y, p.x - c.x) * 180 / Math.PI + 90; d = even ? Math.round(d / 15) * 15 : Math.round(d); for (const g of [0, 90, 180, -90]) if (Math.abs(d - g) < 3) d = g; q.r = d > 180 ? d - 360 : d; return; }
+    if (how === 'a' || how === 'b') { const s = how === 'b' ? 1 : -1, e = turn(-s * f.w / 2, 0, f.r), P = { x: c.x + e.x, y: c.y + e.y }; return A.line(q, s > 0 ? P : p, s > 0 ? p : P, even); }
+    const sx = how[1] === 'e' ? 1 : -1, sy = how[0] === 's' ? 1 : -1, e = turn(-sx * f.w / 2, -sy * f.h / 2, f.r), P = { x: c.x + e.x, y: c.y + e.y }, d = turn(p.x - P.x, p.y - P.y, -f.r); let w = Math.max(8, Math.round(d.x * sx)), h = Math.max(8, Math.round(d.y * sy));
+    if (even || q.ratio) { const t = f.w / f.h; w / f.w > h / f.h ? h = r1(w / t) : w = r1(h * t); } const m = turn(sx * w / 2, sy * h / 2, f.r); Object.assign(q, { w, h, x: r1(P.x + m.x - w / 2), y: r1(P.y + m.y - h / 2) });
+  };
+  A.line = (q, a, b, even) => { let d = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, l = Math.hypot(b.x - a.x, b.y - a.y); d = even ? Math.round(d / 15) * 15 : Math.round(d); l = Math.max(1, Math.round(l)); const m = turn(l / 2, 0, d); Object.assign(q, { w: l, h: 4, r: d, x: a.x + m.x - l / 2, y: a.y + m.y - 2 }); };
+  const end = (e) => { clearTimeout(hold); const a = A.act; if (!a || a.id !== e.pointerId) return; A.act = null; if (a.end) return a.end(e); if (a.moved) { if (e.type === 'pointercancel') { [A.objs, A.extra] = JSON.parse(a.was); } else A.mark(a.was); } o.drop && o.drop(A, a); changed(); };
+  root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+  root.addEventListener('focusin', (e) => { const el = e.target.closest('.ob'); if (el && el.matches(':focus-visible') && !A.act) { keyed = true; if (!A.sel.has(el.dataset.id)) A.choose([el.dataset.id]); else A.draw(); } });
+  root.addEventListener('focusout', () => { if (keyed) { keyed = false; A.draw(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest?.('input, textarea, select')) return;
+    if (ui.isKey(e, 'mod+z')) { e.preventDefault(); return A.back(); } if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); return A.forth(); }
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || !e.target.closest?.('.ob')) return; const l = A.chosen().filter((q) => !q.locked); if (!l.length) return; e.preventDefault(); A.mark(); const n = e.shiftKey ? 10 : 1;
+    for (const q of l) if (e.altKey) { q.w = Math.max(8, q.w + d[0] * n); if (q.kind !== 'line') q.h = Math.max(8, q.h + d[1] * n); } else { q.x += d[0] * n; q.y += d[1] * n; } keyed = true; changed(); o.keyed && o.keyed(A);
+  });
+  new ResizeObserver(() => A.fit()).observe(root); A.fit(); return A;
+}
+/* the places of other things a moved box can stick to. want: { page, things } */
+function places(A, want, skip) {
+  const out = [], six = (n, q) => { out.push({ way: 'x', at: q.x, name: `Left edge of ${n}`, q }, { way: 'x', at: q.x + q.w / 2, name: `Middle of ${n}`, q }, { way: 'x', at: q.x + q.w, name: `Right edge of ${n}`, q }, { way: 'y', at: q.y, name: `Top of ${n}`, q }, { way: 'y', at: q.y + q.h / 2, name: `Middle of ${n}`, q }, { way: 'y', at: q.y + q.h, name: `Bottom of ${n}`, q }); };
+  if (want.things) for (const q of A.objs) if (!skip.has(q.id) && !q.r) six(q.name.toLowerCase(), q); if (want.page) six('page', { x: 0, y: 0, w: PAGE.w, h: PAGE.h }); return out;
+}
+/* the nearest place for the left, middle or right (top, middle, bottom) of a box */
+function nearest(box, list, reach) {
+  const pick = (way, a, n) => { let best = null; for (const t of list) if (t.way === way) for (const f of [0, .5, 1]) { const d = t.at - (a + n * f); if (Math.abs(d) <= reach && (!best || Math.abs(d) < Math.abs(best.d) - .01)) best = { d, t }; } return best; };
+  return { x: pick('x', box.x, box.w), y: pick('y', box.y, box.h) };
+}
+/* ---- this option ---- */
+const START = [{ id: 'g1', way: 'x', at: 60 }, { id: 'g2', way: 'x', at: 400 }, { id: 'g3', way: 'y', at: 96 }]; let on = null, pull = null, seq = 9, asking = null, lines = [], ready = false;
+const root = $('ab'), rx = document.createElement('div'), ry = document.createElement('div'), corner = document.createElement('div'), layer = document.createElement('div'); rx.className = 'rul rul-x'; ry.className = 'rul rul-y'; corner.className = 'corner'; layer.className = 'guides';
+const A = artboard(root, { extra: ui.state === 'empty' ? [] : START, pad: () => innerWidth <= 760 ? [62, 16, 28, 50] : [64, 36, 36, 64], snap, over, drop: () => { lines = []; }, change: () => { on = A.extra.some((g) => g.id === on) ? on : null; paint(); } });
+root.append(rx, ry, corner, layer); ready = true; const hidden = () => !$('show').checked, locked = () => $('lock').getAttribute('aria-pressed') === 'true', guide = (id) => A.extra.find((g) => g.id === id), max = (g) => g.way === 'x' ? PAGE.w : PAGE.h;
+function snap(b, e) { lines = []; if (hidden() || e.ctrlKey || e.metaKey) return { dx: 0, dy: 0 }; const n = nearest(b, A.extra, 8 / A.k); lines = [n.x?.t.id, n.y?.t.id].filter(Boolean); return { dx: n.x?.d || 0, dy: n.y?.d || 0 }; }
+function over() { if (ready) paint(); }
+/* rulers: a number every 100 px, or 200 when there is little room; the chosen thing is shaded */
+function rulers() {
+  const gap = A.k < .55 ? 200 : 100, small = A.k < .55 ? 50 : 10, W = root.clientWidth, H = root.clientHeight, R = rx.offsetHeight, c = A.chosen()[0]; const one = (len, s, o, flat) => { let p = '', t = ''; for (let v = Math.ceil((R - o) / s / small) * small; v * s + o < len; v += small) { const x = Math.round(v * s + o) + .5, l = v % gap === 0 ? R : v % 50 === 0 ? 10 : 5; p += flat ? `M${x} ${R}v${-l}` : `M${R} ${x}h${-l}`; if (v % gap === 0) { const n = String(v).replace('-', '−'); t += flat ? `<text x="${x + 4}" y="12">${n}</text>` : `<text transform="translate(12 ${x - 4}) rotate(-90)">${n}</text>`; } } return `<path d="${p}"/>${t}`; };
+  rx.innerHTML = `<svg aria-hidden="true">${c ? `<rect x="${A.sx(c.x)}" y="0" width="${c.w * A.k}" height="${R}"/>` : ''}${one(W, A.k, A.x, true)}</svg>`; ry.innerHTML = `<svg aria-hidden="true">${c ? `<rect y="${A.sy(c.y)}" x="0" height="${c.h * A.k}" width="${R}"/>` : ''}${one(H, A.k, A.y, false)}</svg>`;
+}
+const els = new Map();
+function paint() {
+  if (!ready) return; rulers(); root.classList.toggle('is-locked', locked()); layer.hidden = hidden(); const keep = new Set();
+  for (const g of A.extra) { keep.add(g.id); let e = els.get(g.id); if (!e) { const l = document.createElement('div'), t = document.createElement('button'); l.className = `g g-${g.way}`; l.tabIndex = 0; l.setAttribute('role', 'slider'); t.className = `at at-${g.way}`; t.type = 'button'; t.tabIndex = -1; layer.append(l, t); e = { l, t }; els.set(g.id, e); l.dataset.g = t.dataset.g = g.id; }
+    const p = g.way === 'x' ? A.sx(g.at) : A.sy(g.at), s = g.way === 'x' ? 'left' : 'top'; e.l.style[s] = e.t.style[s] = Math.round(p) + 'px'; const hot = on === g.id || lines.includes(g.id); e.l.classList.toggle('is-on', hot); const out = pull?.id === g.id && pull.out; e.l.classList.toggle('is-out', !!out); e.t.classList.toggle('is-out', !!out); e.t.textContent = out ? 'Remove' : String(r1(g.at)).replace('-', '−'); e.t.setAttribute('aria-label', `${g.at}, type another place`); e.t.disabled = locked(); e.l.tabIndex = locked() ? -1 : 0;
+    for (const [k, v] of [['aria-label', g.way === 'x' ? 'Upright guide' : 'Level guide'], ['aria-valuenow', g.at], ['aria-valuemin', 0], ['aria-valuemax', max(g)], ['aria-valuetext', `${g.at} px`], ['aria-orientation', g.way === 'x' ? 'horizontal' : 'vertical']]) e.l.setAttribute(k, v); }
+  for (const [id, e] of els) if (!keep.has(id)) { els.delete(id); e.l.remove(); e.t.remove(); }
+  $('tip').textContent = hidden() ? 'Guides are hidden, and nothing sticks to them.' : locked() ? 'Guides are locked. Things still stick to them.' : A.extra.length ? 'Drag a guide back to its ruler to remove it.' : 'Drag from a ruler into the picture to add a guide.'; $('lock').disabled = !A.extra.length;
+}
+/* pulling a guide: out of a ruler, or one that is already there */
+function start(e, g, was, fresh) {
+  pull = { id: g.id, g, was, fresh, moved: false, x: e.clientX, y: e.clientY, tag: !!e.target.closest?.('.at') }; on = g.id; root.setPointerCapture(e.pointerId); closeAsk(); e.preventDefault(); e.stopPropagation();
+  const move = (ev) => { if (!pull.moved && Math.hypot(ev.clientX - pull.x, ev.clientY - pull.y) < 4) return; pull.moved = true; const p = A.point(ev), b = root.getBoundingClientRect(), R = rx.offsetHeight; let v = Math.round(p[g.way]); if (!ev.ctrlKey && !ev.metaKey) { let best = 6 / A.k; for (const t of places(A, { page: true, things: true }, new Set())) if (t.way === g.way && Math.abs(t.at - p[g.way]) < best) { best = Math.abs(t.at - p[g.way]); v = r1(t.at); } } g.at = v; pull.out = g.way === 'x' ? ev.clientX - b.left < R || ev.clientX > b.right - 4 : ev.clientY - b.top < R || ev.clientY > b.bottom - 4; paint(); };
+  const end = (ev) => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerup', end); root.removeEventListener('pointercancel', end); const q = pull; pull = null; if (ev.type === 'pointercancel' || (q.fresh && (!q.moved || q.out))) { A.extra = JSON.parse(q.was)[1]; paint(); return; } if (q.out) return remove(g, q.was); if (q.moved) { A.mark(q.was); els.get(g.id).l.focus({ preventScroll: true }); ui.say(`Guide at ${g.at}`); } else if (q.tag) ask(g); else els.get(g.id).l.focus({ preventScroll: true }); paint(); };
+  root.addEventListener('pointermove', move); root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end); paint();
+}
+const make = (way, at) => { const g = { id: 'g' + ++seq, way, at }; A.extra.push(g); return g; };
+for (const [el, way] of [[rx, 'y'], [ry, 'x']]) el.addEventListener('pointerdown', (e) => { if (e.button) return; if (hidden()) { $('show').checked = true; } if (locked()) { e.stopPropagation(); return ui.toast('Guides are locked', { action: 'Unlock', onAction: () => $('lock').click() }); } const was = A.snapshot(); start(e, make(way, Math.round(A.point(e)[way])), was, true); });
+layer.addEventListener('pointerdown', (e) => { const t = e.target.closest('[data-g]'); if (e.target.closest('.ask')) return e.stopPropagation(); if (!t || e.button) return; if (locked()) return; start(e, guide(t.dataset.g), A.snapshot()); });
+function remove(g, was) { A.mark(was); A.extra = A.extra.filter((q) => q.id !== g.id); on = null; paint(); $('addb').focus({ preventScroll: true }); ui.toast('Guide removed', { action: 'Undo', onAction: () => { A.back(); } }); }
+layer.addEventListener('keydown', (e) => { const l = e.target.closest('.g'); if (!l) return; const g = guide(l.dataset.g), n = e.shiftKey ? 10 : 1, d = { ArrowLeft: -n, ArrowUp: -n, ArrowRight: n, ArrowDown: n }[e.key]; if (d) { e.preventDefault(); A.mark(); g.at = r1(g.at + d); on = g.id; paint(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(g, A.snapshot()); } else if (e.key === 'Enter') { e.preventDefault(); ask(g); } });
+layer.addEventListener('focusin', (e) => { const l = e.target.closest('.g'); if (l) { on = l.dataset.g; paint(); } }); layer.addEventListener('focusout', (e) => { if (e.target.closest('.g') && !pull && !asking) { on = null; paint(); } });
+function closeAsk() { asking?.el.remove(); asking = null; }
+/* the exact place, typed. 50% is the middle of the page */
+function ask(g) {
+  closeAsk(); on = g.id; const f = document.createElement('form'); f.className = 'ask no-act'; f.noValidate = true; f.innerHTML = `<div class="ui-control"><span class="ui-control__affix">${g.way === 'x' ? 'X' : 'Y'}</span><input class="ui-input ui-input--num" aria-label="Place of the guide, or a part such as 50%" value="${g.at}" autocomplete="off"><span class="ui-control__affix">px</span></div><button class="ui-btn ui-btn--primary ui-btn--lg">Set</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Remove this guide"><i data-ui-icon="trash"></i></button>`; layer.append(f); asking = { el: f, g };
+  const R = rx.offsetHeight + 8, i = f.querySelector('input'); f.style.left = (g.way === 'x' ? clamp(A.sx(g.at) - 60, R, root.clientWidth - f.offsetWidth - 8) : R) + 'px'; f.style.top = (g.way === 'x' ? R : clamp(A.sy(g.at) - 24, R, root.clientHeight - f.offsetHeight - 8)) + 'px'; i.focus(); i.select(); paint(); const back = () => { closeAsk(); els.get(g.id)?.l.focus({ preventScroll: true }); paint(); };
+  f.onsubmit = (e) => { e.preventDefault(); const v = calc(i.value.trim(), /%/.test(i.value) ? max(g) : g.at); if (v === null || Math.abs(v) > 5000) { i.setAttribute('aria-invalid', 'true'); i.select(); return ui.say('Write a number, or a part such as 50%'); } if (v !== g.at) { A.mark(); guide(g.id).at = v; } back(); };
+  f.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); back(); } }; f.querySelector('.ui-btn--icon').onclick = () => { closeAsk(); remove(g, A.snapshot()); };
+}
+document.addEventListener('pointerdown', (e) => { if (asking && !e.target.closest('.ask')) { closeAsk(); on = null; paint(); } });
+$('new').addEventListener('click', (e) => { const b = e.target.closest('[data-new]'); if (!b) return; $('show').checked = true; $('lock').setAttribute('aria-pressed', 'false'); A.mark(); const g = make(b.dataset.new, b.dataset.new === 'x' ? 400 : 250); ui.hide($('new')); paint(); setTimeout(() => ask(g)); });
+$('lock').onclick = () => { $('lock').setAttribute('aria-pressed', !locked()); closeAsk(); paint(); }; $('show').onchange = () => { closeAsk(); paint(); };
+if (ui.state === 'locked') $('lock').setAttribute('aria-pressed', 'true'); if (ui.state === 'hidden') $('show').checked = false; on = ui.state === 'default' ? 'g2' : null; paint(); if (ui.state === 'typing') requestAnimationFrame(() => ask(guide('g2')));
+if (ui.state === 'sticking') { Object.assign(A.get('button'), { x: 240 }); A.sel.add('button'); lines = ['g2']; A.draw(); }
+</script>
+</body>
+</html>

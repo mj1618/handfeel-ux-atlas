@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add text to a photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .hd h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: 600; margin: 0 auto 0 0; }
+  .ph { position: relative; container-type: inline-size; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); user-select: none; -webkit-user-select: none; }
+  .ph > img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .sw { display: flex; gap: 2px; } .sw button { width: 32px; height: 32px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; } .sw i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); border: 1px solid var(--line-field); }
+  .sw [aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+  @media (max-width: 639px) { .sw button { width: 44px; height: 44px; } .sw i { width: 28px; height: 28px; } }
+  .ed { max-width: 1000px; margin: 0 auto; padding: 24px; display: grid; gap: 12px; } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 36px; }
+  .bar .ui-stepper { width: 116px; } .bar .ui-select { width: 132px; }
+  .ph { touch-action: none; } .tb { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%) rotate(calc(var(--r) * 1deg)); font-size: calc(var(--s) * 1cqw); line-height: 1.12; color: var(--ink); cursor: move; padding: .12em .22em; border-radius: .1em; outline-offset: 3px; }
+  .tb__t { display: block; white-space: pre-wrap; overflow-wrap: anywhere; outline: 0; } .tb.is-free .tb__t { white-space: pre; } .tb.is-box { background: var(--back); } .tb.is-shadow { text-shadow: 0 .03em .18em var(--back), 0 0 .5em var(--back); }
+  .tb.is-on { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--accent); border-radius: 0; } .tb.is-edit { cursor: text; user-select: text; -webkit-user-select: text; }
+  .h { position: absolute; width: 14px; height: 14px; margin: -7px; padding: 0; background: var(--surface); border: 2px solid var(--accent); border-radius: 3px; touch-action: none; } .h::after { content: ''; position: absolute; inset: -15px; }
+  .h--nw { left: 0; top: 0; cursor: nwse-resize; } .h--ne { left: 100%; top: 0; cursor: nesw-resize; } .h--sw { left: 0; top: 100%; cursor: nesw-resize; } .h--se { left: 100%; top: 100%; cursor: nwse-resize; } .h--w { left: 100%; top: 50%; height: 24px; margin-top: -12px; width: 10px; margin-left: -5px; border-radius: 5px; cursor: ew-resize; }
+  .h--r { left: 50%; top: calc(100% + 30px); width: 26px; height: 26px; margin: -13px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); cursor: grab; } .h--r svg { width: 14px; height: 14px; }
+  .is-top .h--r { top: -30px; } .tb:not(.is-on) .h, .tb.is-edit .h { display: none; } .guide { position: absolute; background: var(--accent); pointer-events: none; } .guide--v { width: 2px; top: 0; bottom: 0; margin-left: -1px; } .guide--h { height: 2px; left: 0; right: 0; margin-top: -1px; }
+  .note { min-height: 36px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .note .ui-icon { color: var(--warn); }
+  @media (max-width: 639px) { .ed { padding: 16px; } .ph { order: 1; margin: 0 -16px; border-radius: 0; } .note { order: 2; } .bar { order: 3; } .bar .ui-select { flex: 1; } .h { width: 18px; height: 18px; margin: -9px; } .h--w { width: 12px; height: 28px; margin: -14px -6px; } .h--r { width: 32px; height: 32px; margin: -16px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="hd"><h1>Add text</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-key="mod+shift+z" disabled><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary" id="save">Save copy</button></header>
+  <div class="bar" id="bar" role="toolbar" aria-label="Text">
+    <button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add text</button>
+    <span class="ui-select"><select id="font" aria-label="Font"></select></span>
+    <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Smaller"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="size" type="number" min="10" max="240" value="72" aria-label="Size"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Larger"><i data-ui-icon="plus sm"></i></button></div>
+    <div class="sw" id="cols" role="group" aria-label="Colour"></div>
+    <span class="ui-segment" role="group" aria-label="Behind the text" id="back"><button data-value="none">Plain</button><button data-value="shadow">Shadow</button><button data-value="box">Box</button></span>
+    <span class="ui-segment" role="group" aria-label="Lines" id="al"><button data-value="left">Left</button><button data-value="center">Centre</button></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="del" data-ui-tip="Delete text"><i data-ui-icon="trash"></i></button>
+  </div>
+  <div class="ph" id="ph"></div>
+  <div class="note" id="note"></div>
+</main>
+<script>
+/* The sample photos are drawn here. A photo keeps its colours in every theme, so they do not come from the theme. */
+const tone = (v, a = 1) => `rgba(${v},${a})`;
+const ROOM = { sand: ['236,228,214', '206,193,172', '176,130,90', '139,98,64'], sage: ['206,214,200', '168,180,163', '190,160,124', '148,118,84'], night: ['74,84,96', '44,52,62', '92,72,58', '60,46,38'], clay: ['222,186,164', '188,144,120', '120,84,66', '88,60,48'], sky: ['216,226,232', '176,192,204', '206,196,180', '168,156,138'] };
+const legs = (a) => a.map(([x, y, w, h, t]) => `<path d="M${x} ${y}h${w}l${t} ${h}h${-w * .55}z" fill="${tone('104,70,42')}"/>`).join('');
+const shadow = (x, y, rx, ry = 20) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#sh)"/>`;
+const THING = {
+  chair: (c = '42,96,98', d = '26,66,70') => shadow(760, 792, 330, 30) + legs([[560, 690, 30, 100, -14], [930, 690, 30, 100, 26]]) + `<path d="M560 330q0-90 90-92h220q90 2 90 92v300H560z" fill="${tone(c)}"/><path d="M560 330q0-90 90-92h220q90 2 90 92v300H560z" fill="url(#rd)"/><path d="M760 250v300M600 300q8-34 50-38M920 300q-8-34-50-38" stroke="${tone(d)}" stroke-width="4" fill="none" opacity=".55"/><rect x="588" y="520" width="344" height="100" rx="34" fill="${tone(c)}"/><rect x="588" y="520" width="344" height="100" rx="34" fill="url(#tp)"/><path d="M540 612h440v64q0 24-24 24H564q-24 0-24-24z" fill="${tone(d)}"/><rect x="500" y="428" width="104" height="270" rx="48" fill="${tone(c)}"/><rect x="500" y="428" width="104" height="270" rx="48" fill="url(#rd)"/><rect x="916" y="428" width="104" height="270" rx="48" fill="${tone(c)}"/><rect x="916" y="428" width="104" height="270" rx="48" fill="url(#rd)"/>`,
+  cushion: () => `<rect x="640" y="400" width="170" height="150" rx="30" transform="rotate(-9 725 475)" fill="${tone('226,176,92')}"/><rect x="640" y="400" width="170" height="150" rx="30" transform="rotate(-9 725 475)" fill="url(#rd)"/>`,
+  plant: () => shadow(1090, 792, 90, 14) + `<g fill="none" stroke="${tone('70,104,66')}" stroke-width="7"><path d="M1090 690q-10-160-70-260M1090 690q4-190 40-330M1090 690q30-120 80-170"/></g><g fill="${tone('88,128,82')}"><path d="M1022 432q-60-10-84-66 74-2 84 66zM1048 500q-70 6-104-40 78-22 104 40zM1130 362q-32-60 6-112 36 58-6 112zM1118 450q50-60 100-46-28 62-100 46zM1170 522q22-54 70-52-12 58-70 52zM1070 580q-62 14-100-22 66-30 100 22z"/></g><path d="M1036 684h112l-16 108h-80z" fill="${tone('206,120,84')}"/><path d="M1036 684h112l-16 108h-80z" fill="url(#rd)"/>`,
+  lamp: () => shadow(600, 790, 170) + `<path d="M592 430h16v340h-16z" fill="${tone('178,140,74')}"/><path d="M500 786q0-36 100-38 100 2 100 38z" fill="${tone('178,140,74')}"/><path d="M500 170h200l80 270q-180 26-360 0z" fill="${tone('190,82,58')}"/><path d="M500 170h200l80 270q-180 26-360 0z" fill="url(#rd)"/><path d="M420 440q180 26 360 0l-3-12q-177 24-354 0z" fill="${tone('255,226,160')}"/>`,
+  vase: () => shadow(600, 790, 150) + `<g stroke="${tone('120,92,60')}" stroke-width="7" fill="none"><path d="M596 480q-20-160-120-280M604 480q10-190 90-330M600 480q0-140-20-340"/></g><g fill="${tone('250,238,226')}"><circle cx="478" cy="206" r="24"/><circle cx="520" cy="262" r="19"/><circle cx="576" cy="140" r="26"/><circle cx="588" cy="220" r="18"/><circle cx="694" cy="150" r="25"/><circle cx="660" cy="226" r="20"/><circle cx="634" cy="308" r="17"/><circle cx="556" cy="330" r="18"/></g><path d="M560 470h80q-6 60 50 120 40 60 0 140-14 60-50 60h-80q-36 0-50-60-40-80 0-140 56-60 50-120z" fill="${tone('74,102,140')}"/><path d="M560 470h80q-6 60 50 120 40 60 0 140-14 60-50 60h-80q-36 0-50-60-40-80 0-140 56-60 50-120z" fill="url(#rd)"/>`,
+  stool: () => shadow(600, 806, 240) + legs([[470, 520, 34, 280, -50], [696, 520, 34, 280, 66], [582, 520, 34, 250, 4]]) + `<rect x="420" y="462" width="360" height="66" rx="30" fill="${tone('214,172,120')}"/><rect x="420" y="462" width="360" height="66" rx="30" fill="url(#tp)"/>`,
+  mug: () => shadow(600, 780, 210) + `<path d="M740 520q120-6 112 90-10 90-130 92" fill="none" stroke="${tone('240,236,228')}" stroke-width="34"/><path d="M430 440h330v250q0 90-90 90H520q-90 0-90-90z" fill="${tone('246,242,234')}"/><path d="M430 440h330v250q0 90-90 90H520q-90 0-90-90z" fill="url(#rd)"/><ellipse cx="595" cy="440" rx="165" ry="34" fill="${tone('226,220,208')}"/><ellipse cx="595" cy="446" rx="146" ry="26" fill="${tone('92,58,36')}"/>`,
+  cat: () => `<path d="M690 540q-30-130 40-170 10-6 20-6 30 0 44 14 90 40 70 162z" fill="${tone('222,146,84')}"/><path d="M640 350q-6-90 14-126l44 34h64l44-34q20 36 14 126-8 66-90 66t-90-66z" fill="${tone('232,158,94')}"/><path d="M666 262l22 6-18 26zM794 262l-22 6 18 26z" fill="${tone('250,206,182')}"/><g stroke="${tone('176,100,48')}" stroke-width="9" stroke-linecap="round"><path d="M730 262v30M708 266l3 20M752 266l-3 20"/></g><path d="M676 330q14-10 30 0M754 330q16-10 30 0" stroke="${tone('48,34,26')}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M720 362h20l-10 12z" fill="${tone('150,74,60')}"/><path d="M706 390q12-2 24-14 12 12 24 14" stroke="${tone('90,54,36')}" stroke-width="5" fill="none"/><path d="M850 540q90 6 84-60-4-22-24-14" stroke="${tone('222,146,84')}" stroke-width="30" fill="none" stroke-linecap="round"/>`,
+  laptop: () => shadow(640, 800, 400, 24) + `<path d="M330 300q0-24 24-24h572q24 0 24 24v390H330z" fill="${tone('54,58,64')}"/><path d="M354 300h572v366H354z" fill="${tone('238,242,246')}"/><path d="M380 330h300v22H380zM380 372h220v14H380z" fill="${tone('74,88,104')}"/><g fill="${tone('214,86,66')}"><rect x="380" y="420" width="240" height="34" rx="6"/><rect x="400" y="466" width="240" height="34" rx="6"/><rect x="420" y="512" width="240" height="34" rx="6"/><rect x="440" y="558" width="240" height="34" rx="6"/></g><path d="M260 690h760l36 60q6 26-24 26H248q-30 0-24-26z" fill="${tone('176,182,190')}"/><path d="M260 690h760l8 14H252z" fill="${tone('120,126,134')}"/>`,
+  boxes: () => shadow(620, 800, 380, 24) + [[330, 560, 300, 230, '204,160,112'], [640, 600, 270, 190, '190,146,98'], [400, 350, 260, 210, '216,176,128'], [690, 420, 200, 180, '208,164,114'], [470, 190, 180, 160, '196,152,104']].map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${tone(c)}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#rd)"/><path d="M${x + w * .42} ${y}h${w * .16}v${h * .4}h${-w * .16}z" fill="${tone('232,214,180')}"/>`).join(''),
+};
+/** One photo as a picture address. view cuts it: [x, y, w, h] out of 1200 by 900. */
+function photo(room, things, view = [0, 0, 1200, 900]) { const [w1, w2, f1, f2] = ROOM[room];
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${view[2]}" height="${view[3]}" viewBox="${view.join(' ')}"><defs><linearGradient id="wl" x2="1" y2=".7"><stop stop-color="${tone(w1)}"/><stop offset="1" stop-color="${tone(w2)}"/></linearGradient><linearGradient id="fl" x2="0" y2="1"><stop stop-color="${tone(f1)}"/><stop offset="1" stop-color="${tone(f2)}"/></linearGradient><linearGradient id="rd" x2="1" y2=".25"><stop stop-color="${tone('255,255,255', .22)}"/><stop offset=".4" stop-color="${tone('255,255,255', 0)}"/><stop offset="1" stop-color="${tone('20,14,10', .38)}"/></linearGradient><linearGradient id="tp" x2="0" y2="1"><stop stop-color="${tone('255,255,255', .2)}"/><stop offset="1" stop-color="${tone('20,14,10', .28)}"/></linearGradient><radialGradient id="sh"><stop stop-color="${tone('30,18,8', .55)}"/><stop offset="1" stop-color="${tone('30,18,8', 0)}"/></radialGradient></defs><path d="M-400-300h2000v1000H-400z" fill="url(#wl)"/><path d="M60-20h230L60 700h-250zM340-20h110L200 700H90z" fill="${tone('255,250,236', room === 'night' ? .06 : .3)}"/><path d="M-400 690h2000v700H-400z" fill="url(#fl)"/><path d="M-400 676h2000v15H-400z" fill="${tone('255,252,244', room === 'night' ? .14 : .5)}"/><path d="M-400 760h2000M-400 838h2000" stroke="${tone(f2)}" stroke-width="3" opacity=".45"/>${things.map((t) => (Array.isArray(t) ? THING[t[0]](...t.slice(1)) : THING[t]())).join('')}</svg>`); }
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)], clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+/** Press and move with mouse, pen or finger. move(dx, dy, e) in pixels from the start. */
+function drag(el, start) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const h = start(e); if (!h) return; const x = e.clientX, y = e.clientY; let moved = false;
+  const mv = (v) => { if (v.pointerId !== e.pointerId) return; if (!moved && Math.hypot(v.clientX - x, v.clientY - y) < 3) return; moved = true; h.move?.(v.clientX - x, v.clientY - y, v); };
+  const up = (v) => { if (v.pointerId !== e.pointerId) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); h.end?.(moved, v); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); }); }
+/** Undo and redo as whole pictures of the state. */
+function history(get, set) { let at = 0; const all = [JSON.stringify(get())], paint = () => { const u = $('#undo'), r = $('#redo'); if (!u) return; u.disabled = !at; r.disabled = at === all.length - 1; };
+  const go = (d) => { if (!all[at + d]) return; at += d; set(JSON.parse(all[at])); paint(); }; $('#undo')?.addEventListener('click', () => go(-1)); $('#redo')?.addEventListener('click', () => go(1)); paint();
+  return { keep() { const s = JSON.stringify(get()); if (s === all[at]) return; all.splice(at + 1); all.push(s); at++; paint(); unsaved(); }, back: () => go(-1) }; }
+function unsaved() { const b = $('#save'); if (b?.classList.contains('ui-btn--done')) { b.innerHTML = b.dataset.words; b.className = 'ui-btn ui-btn--primary'; b.removeAttribute('aria-disabled'); } }
+$('#save')?.addEventListener('click', (e) => { const b = e.currentTarget; if (b.getAttribute('aria-disabled')) return; b.dataset.words = b.innerHTML; b.innerHTML = `${ui.icon('check')}Saved a copy`; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); ui.say('Saved a copy. The original photo is unchanged.'); });
+/* How light the photo is: 0 black to 1 white, read from a small copy. */
+const lin = (c) => (c /= 255, c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4), lum = (r, g, b) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b), contrast = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+function readLight(src, W = 96, H = 72) { return new Promise((ok) => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(i, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data, g = Array.from({ length: W * H }, (_, n) => lum(d[n * 4], d[n * 4 + 1], d[n * 4 + 2]));
+  ok((x0, y0, x1, y1) => { const l = []; for (let y = clamp(Math.floor(y0 * H), 0, H - 1); y <= clamp(Math.ceil(y1 * H) - 1, 0, H - 1); y++) for (let u = clamp(Math.floor(x0 * W), 0, W - 1); u <= clamp(Math.ceil(x1 * W) - 1, 0, W - 1); u++) l.push(g[y * W + u]); l.sort((a, b) => a - b); return { lo: l[Math.floor(l.length * .08)], mid: l[l.length >> 1], hi: l[Math.floor(l.length * .92)] }; }); }; i.src = src; }); }
+const SRC = photo('sand', ['plant', 'chair', 'cushion'], [0, 60, 1200, 780]), ph = $('#ph'), RATIO = 1200 / 780;
+const FONTS = { Sans: 'var(--font-ui)', Serif: 'Georgia, "Times New Roman", serif', Condensed: 'Impact, "Arial Narrow", sans-serif', Typewriter: '"Courier New", monospace', Script: '"Snell Roundhand", "Segoe Script", cursive' };
+const COLS = { White: [255, 255, 255], Black: [24, 22, 20], Teal: [20, 84, 88], Red: [168, 48, 32], Yellow: [255, 214, 92] };
+ph.innerHTML = `<img src="${SRC}" alt="A green armchair with a yellow cushion beside a plant. The wall on the left is empty.">`;
+$('#font').innerHTML = Object.keys(FONTS).map((f) => `<option>${f}</option>`).join(''); $('#cols').innerHTML = Object.entries(COLS).map(([n, c]) => `<button type="button" data-c="${n}" aria-label="${n}" aria-pressed="false" style="--c:${tone(c)}"><i></i></button>`).join('');
+let n = 0, on = null, light; const els = new Map(), two = { long: 'New season armchairs, made to order in nine fabrics and delivered to your room' };
+const box = (t, o) => ({ id: ++n, t, x: 50, y: 50, s: 6, r: 0, w: 0, font: 'Sans', bold: true, col: 'Black', al: 'left', back: 'none', ...o });
+let all = ui.state === 'empty' ? [] : [box(two[ui.state] || 'New season\narmchairs', { x: 23, y: 31, w: ui.state === 'long' ? 40 : 0, s: ui.state === 'long' ? 5 : 6.6 }), box('From $489', { x: 14.6, y: 57, s: 3.4, bold: false })];
+if (ui.state === 'unreadable') Object.assign(all[0], { x: 62, y: 46, col: 'White' });
+const it = () => all.find((b) => b.id === on), px = (b) => Math.round(b.s * 12);
+function make(b) { const e = document.createElement('div'); e.className = 'tb'; e.tabIndex = 0; e.setAttribute('role', 'group'); e.dataset.id = b.id; e.innerHTML = `<span class="tb__t"></span>${['nw', 'ne', 'sw', 'se', 'w'].map((k) => `<span class="h h--${k}" data-h="${k}"></span>`).join('')}<span class="h h--r" data-h="r">${ui.icon('refresh', 'sm')}</span>`; ph.append(e); els.set(b.id, e); return e; }
+function draw() { els.forEach((e, id) => { if (!all.some((b) => b.id === id)) { e.remove(); els.delete(id); } });
+  all.forEach((b) => { const e = els.get(b.id) || make(b), t = $('.tb__t', e); if (t.textContent !== b.t && !e.classList.contains('is-edit')) t.textContent = b.t; e.setAttribute('aria-label', `Text: ${b.t.replace(/\n/g, ' ') || 'empty'}`);
+    ['x', 'y', 's', 'r'].forEach((k) => e.style.setProperty(`--${k}`, b[k])); const c = COLS[b.col], dark = lum(...c) > .4; e.style.setProperty('--ink', tone(c)); e.style.setProperty('--back', dark ? tone('20,18,16', .78) : tone('255,255,255', .86));
+    e.style.fontFamily = FONTS[b.font]; e.style.fontWeight = b.bold && b.font !== 'Condensed' ? 700 : 400; e.style.textAlign = b.al; e.style.width = b.w ? `${b.w}cqw` : 'max-content'; e.classList.toggle('is-free', !b.w); e.classList.toggle('is-box', b.back === 'box'); e.classList.toggle('is-shadow', b.back === 'shadow'); e.classList.toggle('is-on', b.id === on); e.classList.toggle('is-top', b.y / 100 * ph.clientHeight - e.offsetHeight / 2 > 46); });
+  const b = it(); $$('#bar button:not(#add), #bar select, #bar input').forEach((x) => { x.disabled = !b; }); if (b) { $('#font').value = b.font; if (document.activeElement !== $('#size')) $('#size').value = px(b); }
+  $$('#cols button').forEach((x) => x.setAttribute('aria-pressed', b?.col === x.dataset.c)); $$('#back button').forEach((x) => x.setAttribute('aria-pressed', b?.back === x.dataset.value)); $$('#al button').forEach((x) => x.setAttribute('aria-pressed', b?.al === x.dataset.value)); check(); }
+/* Is it readable? The darkest and the lightest part of the photo behind the words count. */
+function check() { const b = it() || all.find(bad), e = b && els.get(b.id), note = $('#note'); let html = all.length ? '<span class="ui-small ui-muted">Double-click a text to change its words.</span>' : '<span class="ui-small ui-muted">No text yet. Press Add text, or double-click the photo where it should go.</span>';
+  if (e && bad(b)) html = `${ui.icon('alert')}<span>Hard to read on this part of the photo</span><button class="ui-btn ui-btn--sm" id="fix">Put a box behind it</button>`;
+  if (note.dataset.h !== html) { note.innerHTML = html; note.dataset.h = html; $('#fix')?.addEventListener('click', () => { on = b.id; b.back = 'box'; draw(); past.keep(); els.get(b.id).focus({ preventScroll: true }); }); } }
+function bad(b) { const e = els.get(b.id); if (!light || !e || b.back !== 'none') return false; const p = ph.getBoundingClientRect(), r = e.getBoundingClientRect(), l = light((r.left - p.left) / p.width, (r.top - p.top) / p.height, (r.right - p.left) / p.width, (r.bottom - p.top) / p.height), c = lum(...COLS[b.col]); return Math.min(contrast(c, l.lo), contrast(c, l.hi)) < 3; }
+const past = history(() => all, (s) => { all = s; if (!it()) on = null; draw(); });
+const select = (id) => { if (on === id) return; stop(); on = id; draw(); };
+function edit(b) { on = b.id; draw(); const e = els.get(b.id), t = $('.tb__t', e); e.classList.add('is-edit'); t.contentEditable = 'plaintext-only'; if (t.contentEditable !== 'plaintext-only') t.contentEditable = 'true'; t.setAttribute('role', 'textbox'); t.setAttribute('aria-label', 'Words'); t.focus(); getSelection().selectAllChildren(t); }
+function stop() { const e = $('.tb.is-edit'); if (!e) return; const b = all.find((x) => x.id === +e.dataset.id), t = $('.tb__t', e); e.classList.remove('is-edit'); t.removeAttribute('contenteditable'); t.removeAttribute('role'); t.removeAttribute('aria-label'); getSelection().removeAllRanges(); if (b) { b.t = t.innerText.replace(/\n$/, ''); if (!b.t.trim()) { all = all.filter((x) => x !== b); on = null; } draw(); past.keep(); } }
+const guides = (v, h) => { $$('.guide').forEach((g) => g.remove()); if (v != null) ph.insertAdjacentHTML('beforeend', `<span class="guide guide--v" style="left:${v}%"></span>`); if (h != null) ph.insertAdjacentHTML('beforeend', `<span class="guide guide--h" style="top:${h}%"></span>`); };
+function place(b, x, y, snap) { let v = null, h = null; const W = ph.clientWidth, half = (e) => els.get(e.id).offsetWidth / W * 50; b.x = x; b.y = y;
+  if (snap) { if (Math.abs(x - 50) < 1.2) { b.x = v = 50; } else if (!b.r) { const o = all.find((q) => q !== b && !q.r && Math.abs(q.x - half(q) - (x - half(b))) < 1.2); if (o) { v = o.x - half(o); b.x = v + half(b); } } if (Math.abs(y - 50) < 1.6) b.y = h = 50; guides(v, h); }
+  b.x = clamp(b.x, 2, 98); b.y = clamp(b.y, 3, 97); }
+drag(ph, (e) => { const el = e.target.closest('.tb'); if (!el) { stop(); on = null; draw(); return; } if (el.classList.contains('is-edit')) return; const b = all.find((q) => q.id === +el.dataset.id), k = e.target.closest('[data-h]')?.dataset.h; e.preventDefault(); el.focus({ preventScroll: true }); select(b.id);
+  const s = { ...b }, r = ph.getBoundingClientRect(), cx = r.left + b.x / 100 * r.width, cy = r.top + b.y / 100 * r.height, d0 = Math.hypot(e.clientX - cx, e.clientY - cy), a0 = Math.atan2(e.clientY - cy, e.clientX - cx);
+  return { move(dx, dy, v) { const X = v.clientX - cx, Y = v.clientY - cy;
+    if (!k) place(b, s.x + dx / r.width * 100, s.y + dy / r.height * 100, !v.altKey);
+    else if (k === 'r') { let a = Math.round(s.r + (Math.atan2(Y, X) - a0) * 57.296); a = ((a + 900) % 360) - 180; b.r = Math.abs(a) < 4 ? 0 : a; }
+    else if (k === 'w') { const a = b.r / 57.296; b.w = clamp(2 * (X * Math.cos(a) + Y * Math.sin(a)) / r.width * 100, 8, 100); }
+    else { const f = clamp(Math.hypot(X, Y) / d0, 1 / s.s, 20 / s.s); b.s = s.s * f; if (s.w) b.w = Math.min(100, s.w * f); } draw(); },
+  end(m) { guides(); if (m) past.keep(); } }; });
+ph.addEventListener('dblclick', (e) => { const el = e.target.closest('.tb'); if (el?.classList.contains('is-edit')) return; if (el) return edit(all.find((b) => b.id === +el.dataset.id)); const r = ph.getBoundingClientRect(); fresh((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); });
+function fresh(x, y) { stop(); const b = box('Your text', { x, y, s: 5 }); all.push(b); draw(); if (light) { const l = light(x / 100 - .1, y / 100 - .06, x / 100 + .1, y / 100 + .06); if (l.mid < .22) b.col = 'White'; } edit(b); }
+$('#add').onclick = () => fresh(all.length ? 26 : 24, all.length ? 72 : 34);
+ph.addEventListener('focusin', (e) => { const el = e.target.closest('.tb'); if (el && !el.classList.contains('is-edit')) select(+el.dataset.id); });
+ph.addEventListener('focusout', (e) => { if (e.target.closest('.is-edit') && !e.relatedTarget?.closest?.('#bar')) setTimeout(() => { if (!document.activeElement.closest('.is-edit')) stop(); }); });
+const drop = () => { const i = all.findIndex((b) => b.id === on); if (i < 0) return; all.splice(i, 1); on = null; draw(); past.keep(); ui.toast('Text deleted', { action: 'Undo', onAction: past.back }); $('#add').focus({ preventScroll: true }); };
+ph.addEventListener('keydown', (e) => { const b = it(); if (!b) return; if ($('.is-edit')) { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); const el = els.get(b.id); stop(); el.focus({ preventScroll: true }); } return; }
+  const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], k = e.shiftKey ? 5 : .5; if (v) { e.preventDefault(); place(b, b.x + v[0] * k, b.y + v[1] * k * RATIO); draw(); past.keep(); }
+  if (e.key === 'Enter') { e.preventDefault(); edit(b); } if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); drop(); } if (e.key === 'Escape') { on = null; draw(); } if (e.key === '+' || e.key === '=') { b.s = Math.min(20, b.s * 1.08); draw(); past.keep(); } if (e.key === '-') { b.s = Math.max(1, b.s / 1.08); draw(); past.keep(); } });
+const put = (o) => { stop(); const b = it(); if (!b) return; Object.assign(b, o); draw(); past.keep(); };
+$('#bar').addEventListener('pointerdown', (e) => { if ($('.is-edit') && e.target.closest('button')) e.preventDefault(); });
+$('#font').onchange = (e) => put({ font: e.target.value }); $('#size').addEventListener('input', (e) => { if (+e.target.value >= 10) put({ s: clamp(e.target.value / 12, .8, 20) }); }); $('#size').addEventListener('blur', draw);
+$('#cols').onclick = (e) => { const c = e.target.closest('button'); if (c) put({ col: c.dataset.c }); }; $('#back').addEventListener('ui:change', (e) => put({ back: e.detail.value })); $('#al').addEventListener('ui:change', (e) => put({ al: e.detail.value })); $('#del').onclick = drop;
+readLight(SRC).then((f) => { light = f; draw(); }); if (all.length) on = all[0].id; draw(); const flush = () => { all.forEach((b) => { const e = els.get(b.id), W = ph.clientWidth; if (ui.state !== 'unreadable' || b !== all[0]) b.x = 5 + (e.offsetWidth / 2 - b.s * W / 100 * .22) / W * 100; }); draw(); }; if (all.length) flush(); new ResizeObserver(check).observe(ph);
+</script>
+</body>
+</html>

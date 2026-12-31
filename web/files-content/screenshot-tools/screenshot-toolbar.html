@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot toolbar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; overflow: hidden; }
+.stage { position: relative; height: 100dvh; min-height: 520px; overflow: hidden; background: var(--surface-2); }
+.desk { position: absolute; inset: 0; container-type: size; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.win--app { left: 5cqw; top: 5cqh; width: min(780px, 62cqw); height: 68cqh; }
+.win--chat { right: 5cqw; top: 15cqh; width: min(300px, 25cqw); height: 46cqh; }
+.win__bar { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+.win__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-press); }
+.win__bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { flex: 1; min-height: 0; padding: 20px 24px; overflow: hidden; }
+.app__t { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+.app__r { display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1.5fr) 76px 78px; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.app__r > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app__r--h { min-height: 32px; font-size: 12px; color: var(--text-muted); }
+.app__r .n { text-align: right; font-variant-numeric: tabular-nums; }
+.app__r .m { color: var(--text-muted); font-size: 13px; }
+.app__r .late { color: var(--bad); font-weight: 500; }
+.chat { padding: 14px; font-size: 13px; display: grid; gap: 8px; align-content: start; }
+.chat p { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.chat small { color: var(--text-muted); font-size: 12px; }
+@container (max-width: 700px) {
+  .win--app { left: 12px; right: 12px; top: 12px; width: auto; height: 62cqh; }
+  .win--chat { display: none; }
+  .app { padding: 16px 14px; }
+  .app__r { grid-template-columns: 40px minmax(0, 1fr) 66px 62px; gap: 8px; font-size: 13px; }
+  .app__r .m { grid-column: 2 / -1; grid-row: 2; margin-top: -8px; padding-bottom: 6px; font-size: 12px; }
+  .app__r--h .m { display: none; }
+}
+.shot { position: relative; text-align: left; overflow: hidden; background: var(--surface-2); flex: none; max-width: 100%; }
+.shot > .desk { inset: auto; left: 0; top: 0; transform-origin: 0 0; }
+.veil { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; }
+.sel { position: absolute; box-shadow: 0 0 0 9999px var(--scrim); outline: 2px solid var(--surface); cursor: move; }
+.sel:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
+.sel b { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: 12px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sel i { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.sel i::after { content: ""; position: absolute; inset: -14px; }
+.sel i[data-h=nw] { left: -7px; top: -7px; cursor: nwse-resize; } .sel i[data-h=ne] { right: -7px; top: -7px; cursor: nesw-resize; }
+.sel i[data-h=sw] { left: -7px; bottom: -7px; cursor: nesw-resize; } .sel i[data-h=se] { right: -7px; bottom: -7px; cursor: nwse-resize; }
+.pickwin { position: absolute; border: 0; padding: 0; border-radius: var(--r-lg); background: transparent; cursor: pointer; font: inherit; display: grid; place-items: center; }
+.pickwin:hover, .pickwin:focus-visible { background: color-mix(in oklab, var(--accent) 28%, transparent); outline: 3px solid var(--accent); }
+.pickwin span { padding: 8px 14px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: 14px; font-weight: 500; }
+.whole { position: absolute; inset: 0; border: 4px solid var(--accent); pointer-events: none; }
+.whole.is-rec { border-color: var(--bad); }
+.bar { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; background: var(--surface-float); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.what { display: flex; gap: 4px; }
+.what button { display: grid; justify-items: center; gap: 4px; min-width: 76px; padding: 8px 6px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text); font: 500 13px var(--font-ui); cursor: pointer; }
+.what button:hover { background: var(--wash-1); } .what button[aria-pressed=true] { background: var(--wash-accent); color: var(--accent); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+.count { position: absolute; inset: 0; display: grid; place-items: center; font-size: 120px; font-weight: 600; pointer-events: none; }
+.count span { display: grid; place-items: center; width: 200px; height: 200px; border-radius: 50%; background: var(--strong); color: var(--on-strong); }
+.flash { position: absolute; inset: 0; background: var(--surface); pointer-events: none; animation: fl .3s ease-out forwards; } @keyframes fl { to { opacity: 0; } }
+.done { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; background: var(--surface); text-align: center; }
+.done .shot { border: 1px solid var(--line-press); border-radius: var(--r-md); }
+.film { position: relative; max-width: 100%; } .film .tag { position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: 13px; }
+.off { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); }
+@media (max-width: 640px) {
+  .bar { flex-wrap: wrap; justify-content: center; width: calc(100% - 24px); bottom: 12px; gap: 10px; }
+  .what { width: 100%; } .what button { flex: 1; min-width: 0; }
+  .bar #go { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <h1 class="ui-sr">Screenshot toolbar</h1>
+  <div class="desk" id="desk"></div>
+  <div class="veil" id="veil"></div>
+  <div class="bar" id="bar" role="group" aria-label="Screenshot">
+    <div class="what" role="group" aria-label="What to capture">
+      <button aria-pressed="true" data-w="area"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7V4a1 1 0 0 1 1-1h3M13 3h3a1 1 0 0 1 1 1v3M17 13v3a1 1 0 0 1-1 1h-3M7 17H4a1 1 0 0 1-1-1v-3"/></svg>Area</button>
+      <button aria-pressed="false" data-w="window"><i data-ui-icon="apps"></i>Window</button>
+      <button aria-pressed="false" data-w="full"><i data-ui-icon="monitor"></i>Full screen</button>
+    </div>
+    <span class="ui-segment" role="group" aria-label="Picture or film" id="kind"><button aria-pressed="true" data-value="picture">Picture</button><button aria-pressed="false" data-value="film">Film</button></span>
+    <button class="ui-btn ui-btn--icon" data-ui-menu="wait" id="waitb" aria-label="Timer: no wait"><i data-ui-icon="clock"></i></button>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Capture</button>
+  </div>
+  <div class="bar" id="rec" hidden><span class="dot"></span><span class="ui-num ui-strong" id="clock">0:00</span><button class="ui-btn ui-btn--primary ui-btn--lg" id="stop"><i data-ui-icon="stop"></i>Stop</button></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg off" id="again" hidden>Take a screenshot</button>
+  <div class="done" id="done" hidden></div>
+</main>
+<div class="ui-menu" id="wait" popover><div class="ui-menu__label">Wait before capturing</div>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-s="0"><i data-ui-icon="check"></i><span>No wait</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-s="3"><i data-ui-icon="check"></i><span>3 seconds</span></button>
+  <button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-s="10"><i data-ui-icon="check"></i><span>10 seconds</span></button></div>
+<script>
+const $ = id => document.getElementById(id);
+const ORDERS = [
+  ['4182', 'Margaux Oyelaran', 'margaux.oyelaran@mailbox.example', '412.50', 'To pack'],
+  ['4181', 'Bellbird Primary School', 'office@bellbird.example', '1,290.00', 'To pack'],
+  ['4179', 'Tobias Lindqvist', 'tobias@lindqvist.example', '86.00', 'Late'],
+  ['4178', 'Okafor and Daughters', 'orders@okafor.example', '638.40', 'Sent'],
+  ['4175', 'Ailsa McKinnon', 'ailsa.mck@mailbox.example', '318.40', 'Sent'],
+  ['4174', 'Hana Petrov', 'hana.petrov@mailbox.example', '54.90', 'Sent']];
+const deskHTML = () => `<div class="win win--app" data-win="Orders"><div class="win__bar"><i></i><i></i><i></i><span>Harrow Street, shop admin</span></div>
+  <div class="app"><p class="app__t">Orders</p><div class="app__r app__r--h"><span>Order</span><span>Customer</span><span class="m">Email</span><span class="n">Total</span><span>State</span></div>
+  ${ORDERS.map(o => `<div class="app__r"><span>${o[0]}</span><span>${o[1]}</span><span class="m">${o[2]}</span><span class="n">$${o[3]}</span><span class="${o[4] === 'Late' ? 'late' : ''}">${o[4]}</span></div>`).join('')}</div></div>
+  <div class="win win--chat" data-win="Chat"><div class="win__bar"><i></i><i></i><i></i><span>Malik Osei</span></div><div class="chat"><p>Which order is late?</p><small>9:12 am</small></div></div>`;
+document.querySelectorAll('.desk').forEach(d => { if (!d.children.length) d.innerHTML = deskHTML(); });
+/* A picture of part of the desk: a copy of it, cut to r and drawn w pixels wide. */
+function shot(desk, r, w) {
+  const s = w / r.w, box = document.createElement('div'), c = desk.cloneNode(true);
+  box.className = 'shot'; box.style.width = w + 'px'; box.style.height = Math.round(r.h * s) + 'px';
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'Screenshot of the orders list');
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.inert = true;
+  c.style.cssText = `width:${desk.offsetWidth}px;height:${desk.offsetHeight}px;transform:scale(${s}) translate(${-r.x}px,${-r.y}px)`;
+  box.append(c); return box;
+}
+const rectIn = (el, root) => { const a = el.getBoundingClientRect(), b = root.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const stage = $('stage'), desk = $('desk'), veil = $('veil'), bar = $('bar');
+let what = 'area', film = false, wait = 0, sel = null, busy = 0, tick = 0, secs = 0;
+const W = () => stage.clientWidth, H = () => stage.clientHeight, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function firstArea() { const r = rectIn(desk.querySelector('.app'), desk); return { x: r.x + 8, y: r.y + 10, w: r.w - 16, h: Math.min(r.h - 20, 250) }; }
+function place() {
+  const el = $('sel'); if (!el) return;
+  sel.w = clamp(sel.w, 24, W()); sel.h = clamp(sel.h, 24, H()); sel.x = clamp(sel.x, 0, W() - sel.w); sel.y = clamp(sel.y, 0, H() - sel.h);
+  el.style.cssText = `left:${sel.x}px;top:${sel.y}px;width:${sel.w}px;height:${sel.h}px`;
+  const t = Math.round(sel.w) + ' × ' + Math.round(sel.h); el.querySelector('b').textContent = t;
+  el.setAttribute('aria-label', `Area ${Math.round(sel.w)} by ${Math.round(sel.h)}. Arrow keys move it, Shift and arrow keys change its size.`);
+}
+function draw() {
+  document.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === what));
+  $('go').textContent = film ? 'Record' : 'Capture'; $('go').hidden = what === 'window';
+  veil.style.cursor = what === 'area' ? '' : 'default';
+  if (what === 'area') { sel = sel || firstArea(); veil.innerHTML = '<div class="sel" id="sel" tabindex="0" role="group"><b></b><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>'; place(); }
+  else if (what === 'full') veil.innerHTML = '<div class="whole"></div>';
+  else {
+    veil.innerHTML = '';
+    desk.querySelectorAll('.win').forEach(w => { const r = rectIn(w, desk); if (!r.w) return; const b = document.createElement('button'); b.className = 'pickwin';
+      b.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; b.innerHTML = `<span>${film ? 'Record' : 'Capture'} ${w.dataset.win}</span>`; b.onclick = () => start(r); veil.append(b); });
+  }
+}
+document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { what = b.dataset.w; draw(); });
+$('kind').addEventListener('ui:change', e => { film = e.detail.value === 'film'; draw(); });
+$('wait').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; wait = +b.dataset.s;
+  $('wait').querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-checked', x === b));
+  $('waitb').setAttribute('aria-label', wait ? `Timer: ${wait} seconds` : 'Timer: no wait'); $('waitb').classList.toggle('ui-btn--icon', !wait);
+  $('waitb').innerHTML = ui.icon('clock') + (wait ? wait + ' s' : ''); };
+let drag = null;
+veil.addEventListener('pointerdown', e => {
+  if (what !== 'area' || busy || e.button) return; const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = e.target.dataset.h;
+  drag = { x, y, s: { ...sel }, mode: h || (e.target.closest('.sel') ? 'move' : 'new') }; veil.setPointerCapture(e.pointerId); });
+veil.addEventListener('pointermove', e => {
+  if (!drag) return; const r = stage.getBoundingClientRect(), x = clamp(e.clientX - r.left, 0, W()), y = clamp(e.clientY - r.top, 0, H()), s = drag.s;
+  if (drag.mode === 'move') { sel.x = s.x + x - drag.x; sel.y = s.y + y - drag.y; }
+  else { let ax, ay; if (drag.mode === 'new') { if (Math.hypot(x - drag.x, y - drag.y) < 5) return; ax = drag.x; ay = drag.y; } else { ax = /w/.test(drag.mode) ? s.x + s.w : s.x; ay = /n/.test(drag.mode) ? s.y + s.h : s.y; }
+    sel = { x: Math.min(ax, x), y: Math.min(ay, y), w: Math.abs(x - ax), h: Math.abs(y - ay) }; }
+  place(); });
+veil.addEventListener('pointerup', () => { drag = null; }); veil.addEventListener('pointercancel', () => { drag = null; });
+veil.addEventListener('dblclick', e => { if (e.target.closest('.sel')) $('go').click(); });
+document.addEventListener('keydown', e => {
+  if (document.querySelector('.ui-menu:popover-open')) return;
+  if (e.key === 'Escape') { if (busy) { clearInterval(tick); if (!$('rec').hidden) return finish(); open(); } else if (!$('done').hidden) open(); else if (!bar.hidden) close(); return; }
+  if (e.target.id !== 'sel') return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d) { e.preventDefault(); if (e.shiftKey) { sel.w += d[0] * 10; sel.h += d[1] * 10; } else { sel.x += d[0] * 10; sel.y += d[1] * 10; } place(); }
+  if (e.key === 'Enter') $('go').click(); });
+let area;
+function start(r) {
+  area = r; busy = 1; bar.hidden = true;
+  if (!wait) return shoot(); let n = wait; const c = document.createElement('div'); c.className = 'count'; c.innerHTML = `<span>${n}</span>`; veil.innerHTML = ''; veil.append(c); ui.say(n + ' seconds');
+  tick = setInterval(() => { if (--n) c.firstChild.textContent = n; else { clearInterval(tick); shoot(); } }, 1000);
+}
+$('go').onclick = () => start(what === 'area' ? { ...sel } : { x: 0, y: 0, w: W(), h: H() });
+function shoot() {
+  if (film) { veil.innerHTML = '<div class="whole is-rec"></div>'; veil.firstChild.style.cssText = `inset:auto;left:${Math.max(0, area.x - 4)}px;top:${Math.max(0, area.y - 4)}px;width:${Math.min(area.w + 8, W() - Math.max(0, area.x - 4))}px;height:${Math.min(area.h + 8, H() - Math.max(0, area.y - 4))}px;box-sizing:border-box`;
+    secs = 0; $('clock').textContent = '0:00'; $('rec').hidden = false; $('stop').focus(); ui.say('Recording'); tick = setInterval(() => { $('clock').textContent = mmss(++secs); }, 1000); return; }
+  const f = document.createElement('div'); f.className = 'flash'; veil.innerHTML = ''; stage.append(f); setTimeout(() => { f.remove(); finish(); }, 260);
+}
+$('stop').onclick = () => finish();
+function finish() {
+  clearInterval(tick); busy = 0; $('rec').hidden = true; veil.innerHTML = ''; bar.hidden = true;
+  const w = Math.min(W() - 40, 640, area.w, (H() - 220) * area.w / area.h), p = shot(desk, area, w), d = $('done'); d.innerHTML = ''; d.hidden = false;
+  const box = document.createElement('div'); box.className = 'film'; box.append(p); if (film) box.insertAdjacentHTML('beforeend', `<span class="tag">Film, ${mmss(secs)}</span>`);
+  d.append(box); d.insertAdjacentHTML('beforeend', `<h2 class="ui-title" style="margin:0">${film ? 'Film saved' : 'Copied, ready to paste'}</h2><div class="ui-row ui-row--wrap" style="justify-content:center"><button class="ui-btn ui-btn--primary" id="save">${film ? 'Copy film' : 'Save as file'}</button><button class="ui-btn" id="more">Take another</button></div>`);
+  $('save').onclick = () => ui.toast(film ? 'Film copied' : 'Saved as Orders 28 Dec.png'); $('more').onclick = open; ui.settle(d); $('save').focus({ preventScroll: true }); ui.say(film ? 'Film saved' : 'Screenshot copied');
+}
+function open() { busy = 0; $('done').hidden = true; $('again').hidden = true; $('rec').hidden = true; bar.hidden = false; draw(); ($('sel') || document.querySelector('[data-w][aria-pressed=true]')).focus({ preventScroll: true }); }
+function close() { bar.hidden = true; veil.innerHTML = ''; $('again').hidden = false; $('again').focus(); }
+$('again').onclick = open;
+addEventListener('resize', () => { if (!bar.hidden) { if (sel) place(); if (what === 'window') draw(); } });
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'window') what = 'window'; if (ui.state === 'film') { film = true; $('kind').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'film')); }
+  draw(); if (ui.state === 'recording') { film = true; area = { ...sel }; busy = 1; bar.hidden = true; shoot(); } if (ui.state === 'taken') { area = { ...sel }; finish(); } });
+</script>
+</body>
+</html>

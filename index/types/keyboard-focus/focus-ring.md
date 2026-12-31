@@ -76,4 +76,5 @@ Fingers do not need it, but keyboards on phones and tablets do. Keep the same ri
 - [Two-colour ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/two-colour-ring.md): A light and a dark line together, seen on any colour or picture.
 - [Focused row or cell](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-on-a-row.md): One Tab stop for the whole list. Arrow keys move a tinted row or cell.
 - [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md): Let someone press to do something, and see that it worked.
+- Alternative to [Hover, pressed and focus states](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-feedback/hover-pressed-and-focus-states.md) in Press, hover and vibration feedback: Things get a little darker when pointed at, more when pressed, and a ring with the keyboard.
 - Alternative to [TV focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/tv-focus.md): The tile you are on grows, lifts and gets a thick frame.

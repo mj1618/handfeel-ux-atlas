@@ -78,8 +78,11 @@ The same panel, at the bottom over the player, as wide as the screen. Every butt
 - car: One button that goes through 1x, 1.2x, 1.5x and 2x; no slider.
 - watch: The crown changes the speed in steps of 0.1. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/crown-value-scrubber/)
 - voice: “Play faster” goes up one usual speed and says the new one.
+- Equivalent to [Playback settings for one show](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/settings-for-one-show.md) in Sound, voice and playback settings: Speed, skipped intro and silence for this show only. The way back is beside each.
 
 ## Also consider
 
 - [Slow down and repeat a part](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/slow-down-and-loop.md): Hold a button to hear a hard passage at half speed. Let go and that part is kept to repeat.
 - [Audio player](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/audio-player.md) in Audio and video players: Play button, time line and time. In a page, on one line in a list, or as a voice message.
+- Alternative to [Playback settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/playback-settings.md) in Sound, voice and playback settings: Quality for each network, autoplay, crossfade, volume and speed on one page.
+- Alternative to [Speaking speed with a test sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/speaking-speed.md) in Sound, voice and playback settings: Move the slider while a sentence is read. The word being said is marked.

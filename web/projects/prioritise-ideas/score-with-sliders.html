@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score one idea with sliders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .grip { cursor: grab; touch-action: none; color: var(--text-muted); } .is-lift { position: relative; z-index: 3; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); } .is-lift .grip { cursor: grabbing; }
+  .t { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; } .card { display: grid; gap: 26px; } .card h1 { margin: 0; font: 600 var(--fs-24)/1.250 var(--font-display); min-height: 60px; } .step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .q { display: grid; gap: 4px; } .q > div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; } .q label { font-weight: 600; } h1:focus { outline: none; } .q b { font-weight: 600; text-align: right; color: var(--accent); } .q small { color: var(--text-muted); font-size: var(--fs-13); min-height: 18px; }
+  .sum { display: flex; align-items: baseline; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); } .sum b { font: 600 var(--fs-32)/1 var(--font-display); font-variant-numeric: tabular-nums; } .do { display: flex; gap: 8px; }
+  .side h2 { margin: 0 0 8px; font-size: var(--fs-16); } #rank { list-style: none; margin: 0; padding: 0; } #rank li { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 8px; margin-inline: -8px; border-radius: var(--r-md); } #rank .n { width: 20px; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; } #rank .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #rank .is-me { background: var(--wash-accent); font-weight: 600; } #rank .is-me .n { color: inherit; }
+  @media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .card { gap: 18px; } .card h1 { font-size: 20px; min-height: 50px; } .foot { position: sticky; bottom: 0; z-index: 2; padding: 10px 0; background: var(--surface); border-top: 1px solid var(--line); display: grid; gap: 10px; } .sum { border: 0; padding: 0; } .sum b { font-size: var(--fs-24); } .do .ui-btn--primary { flex: 1; } }
+  @media (min-width: 860px) { .foot { display: grid; gap: 18px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1040px;margin-inline:auto">
+  <div class="two" id="work"><section class="card" aria-labelledby="name"><div><div class="step"><span class="ui-muted" id="step"></span></div><h1 id="name" tabindex="-1"></h1></div><div id="qs" class="card"></div>
+    <div class="foot"><div class="sum" role="status"><b id="score"></b><span id="place"></span></div><div class="do"><button class="ui-btn ui-btn--lg" id="back">Back</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="next"></button></div></div></section>
+    <aside class="side"><h2>The order so far</h2><ol id="rank"></ol></aside></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+/* rows glide to their new place: measure, change, measure again */
+const flip = (rows, change) => {
+  const was = new Map(rows().map((r) => [r.dataset.id, r.getBoundingClientRect().top])); change(); if (calm.matches) return;
+  rows().forEach((r) => { const a = was.get(r.dataset.id); if (a === undefined) return; const d = a - r.getBoundingClientRect().top; if (Math.abs(d) > 1) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+};
+/* drag a row by its handle (.grip), or focus the handle and use the arrow keys. `moved(row, done)` runs after every step and at the end */
+const sortable = (list, moved) => {
+  const rows = () => [...list.children].filter((x) => x.dataset.id), say = (li) => ui.say(`${li.dataset.name}, place ${rows().indexOf(li) + 1} of ${rows().length}`);
+  const step = (li, by) => { const all = rows(), o = all[all.indexOf(li) + by]; if (!o) return false; by < 0 ? o.before(li) : o.after(li); return true; };
+  list.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault();
+    const li = g.closest('[data-id]'); let ok; flip(rows, () => { ok = step(li, e.key === 'ArrowUp' ? -1 : 1); if (ok) moved(li, true); }); g.focus(); if (ok) say(li);
+  });
+  list.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true });
+    const li = g.closest('[data-id]'), first = rows().indexOf(li); let y0 = e.clientY, y = y0, live = true; li.classList.add('is-lift');
+    const swap = (o, by) => { const a = li.offsetTop; step(li, by); moved(li, false); y0 += li.offsetTop - a; };
+    const place = () => { for (let n = 0; n < 40; n++) { const all = rows(), i = all.indexOf(li), up = all[i - 1], dn = all[i + 1], d = y - y0; if (dn && li.offsetTop + d + li.offsetHeight > dn.offsetTop + dn.offsetHeight / 2 && d > 0) swap(dn, 1); else if (up && li.offsetTop + d < up.offsetTop + up.offsetHeight / 2 && d < 0) swap(up, -1); else break; } li.style.transform = `translateY(${y - y0}px)`; };
+    const move = (v) => { if (v.pointerId === e.pointerId) { y = v.clientY; place(); } };
+    const roll = () => { if (!live) return; const by = y < 56 ? -8 : y > innerHeight - 72 ? 8 : 0; if (by) { const a = scrollY; scrollBy(0, by); y0 -= scrollY - a; place(); } requestAnimationFrame(roll); };
+    const stop = (v) => { if (v.pointerId !== e.pointerId) return; live = false; li.classList.remove('is-lift'); li.style.transform = ''; for (const [t, f] of [['pointermove', move], ['pointerup', stop], ['pointercancel', stop]]) document.removeEventListener(t, f); if (rows().indexOf(li) !== first) { moved(li, true); say(li); } };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop); requestAnimationFrame(roll);
+  });
+};
+
+/* the same twelve ideas of a booking product in every option: name, customers reached in three months, effect (0.25 to 3), certainty in %, weeks of work, place on the grid (work, effect) */
+const IDEAS = [
+  ['remind', 'Text reminder before each booking', 2400, 2, 100, 2, 18, 88], ['deposit', 'Take a deposit when booking', 1600, 2, 80, 4, 40, 76], ['move', 'Let customers move or cancel a booking themselves, without calling the front desk', 1900, 2, 80, 5, 60, 90],
+  ['repeat', 'Repeat bookings', 900, 2, 100, 3, 30, 64], ['sync', 'Two-way calendar sync', 800, 3, 80, 6, 74, 74], ['logo', 'Own logo on invoices', 500, 0.5, 100, 0.5, 8, 34], ['search', 'Faster customer search', 1000, 1, 80, 2, 24, 44], ['import', 'Import customers from a spreadsheet', 300, 1, 100, 1, 14, 58],
+  ['wait', 'Waiting list for full days', 600, 1, 80, 2, 34, 28], ['dark', 'Dark mode', 1200, 0.25, 80, 3, 42, 12], ['voucher', 'Gift vouchers', 700, 0.5, 50, 4, 60, 32], ['app', 'Phone app for staff', 400, 2, 50, 12, 88, 40],
+].map(([id, name, reach, impact, sure, weeks, x, y]) => ({ id, name, reach, impact, sure, weeks, x, y }));
+const idea = (id) => IDEAS.find((i) => i.id === id), weeks = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`;
+/* four questions; every step of a slider has a word and a sentence, so nobody has to know what "2" means */
+const REACH = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1900, 2400, 3000], WORK = [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16];
+const Q = [['reach', 'How many customers will notice?', REACH, (v) => `${v.toLocaleString('en-AU')} in three months`, (v) => v < 400 ? 'Fewer than one in eight.' : v < 1200 ? 'Up to about a third.' : v < 2400 ? 'About half of them.' : 'Everybody who books.'],
+  ['impact', 'How much does it help each one?', [0.25, 0.5, 1, 2, 3], (v) => ({ 0.25: 'Hardly', 0.5: 'A little', 1: 'Some', 2: 'A lot', 3: 'Enormously' })[v], (v) => ({ 0.25: 'Nice to have, nobody would leave without it.', 0.5: 'Saves a click now and then.', 1: 'Saves a few minutes a week.', 2: 'Solves something they complain about.', 3: 'The reason to stay, or to come.' })[v]],
+  ['sure', 'How sure are you?', [50, 80, 100], (v) => ({ 50: 'A guess', 80: 'Fairly sure', 100: 'We have figures' })[v], (v) => ({ 50: 'Nobody has asked customers yet. Counts half.', 80: 'Some customers asked for it. Counts 80%.', 100: 'Tested or measured. Counts in full.' })[v]],
+  ['weeks', 'How much work is it?', WORK, (v) => weeks(v), (v) => v <= 1 ? 'One person, done this week.' : v <= 4 ? 'Fits in one month.' : v <= 8 ? 'Most of the quarter for one person.' : 'More than a quarter for one person.']];
+let list = IDEAS.map((x) => ({ ...x, done: true })), at = 0; const score = (x) => Math.round(x.reach * x.impact * x.sure / 100 / x.weeks), sorted = () => list.filter((x) => x.done || x === list[at]).sort((a, b) => score(b) - score(a)), near = (a, v) => a.reduce((n, x, i) => Math.abs(x - v) < Math.abs(a[n] - v) ? i : n, 0);
+$('#qs').innerHTML = Q.map(([k, t, a]) => `<div class="q"><div><label for="r-${k}">${t}</label><b id="o-${k}"></b></div><input class="ui-range" type="range" id="r-${k}" min="0" max="${a.length - 1}" step="1"><small id="s-${k}"></small></div>`).join('');
+const words = () => Q.forEach(([k, , a, w, s]) => { const v = list[at][k]; $(`#o-${k}`).textContent = w(v); $(`#s-${k}`).textContent = s(v); $(`#r-${k}`).setAttribute('aria-valuetext', w(v)); });
+const rank = (move) => { const o = sorted(), me = list[at], paint = () => { $('#rank').innerHTML = o.map((x, i) => `<li data-id="${x.id}" class="${x === me ? 'is-me' : ''}" title="${esc(x.name)}"><span class="n">${i + 1}</span><span class="name">${esc(x.name)}</span><span class="t">${score(x).toLocaleString('en-AU')}</span></li>`).join(''); }; move ? flip(() => $$('#rank li'), paint) : paint(); $('#score').textContent = score(me).toLocaleString('en-AU'); $('#place').textContent = `points, number ${o.indexOf(me) + 1} of ${o.length}`; };
+const show = (focus) => { const x = list[at]; $('#step').textContent = `Idea ${at + 1} of ${list.length}`; $('#name').textContent = x.name; Q.forEach(([k, , a]) => { const r = $(`#r-${k}`); r.value = near(a, x[k]); x[k] = a[r.value]; }); words(); rank(); $('#back').disabled = at === 0; $('#next').textContent = at === list.length - 1 ? 'Finish' : 'Next idea'; if (focus) { $('#name').focus({ preventScroll: true }); scrollTo(0, 0); } };
+$('#qs').addEventListener('input', (e) => { const q = Q.find(([k]) => `r-${k}` === e.target.id); list[at][q[0]] = q[2][e.target.value]; words(); rank(true); });
+$('#next').onclick = () => { list[at].done = true; if (at === list.length - 1) return done(); at++; show(true); }; $('#back').onclick = () => { at--; show(true); };
+const done = () => { const o = sorted(); $('#work').className = 'ui-stack'; $('#work').style.cssText = 'max-width:640px;margin-inline:auto;width:100%'; $('#work').innerHTML = `<h1 class="ui-title" tabindex="-1" id="end">${esc(o[0].name)} comes first</h1><ol class="ui-list" id="rank" style="margin:0;padding:0">${o.map((x, i) => `<li data-id="${x.id}"><span class="n">${i + 1}</span><span class="name" style="white-space:normal">${esc(x.name)}</span><span class="t">${score(x).toLocaleString('en-AU')}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-again="${x.id}" aria-label="Change ${esc(x.name)}">Change</button></li>`).join('')}</ol>`; $('#end').focus(); scrollTo(0, 0); $('#work').onclick = (e) => { const b = e.target.closest('[data-again]'); if (b) { const u = new URL(location); try { sessionStorage.setItem('sliders', JSON.stringify({ list, at: list.findIndex((x) => x.id === b.dataset.again) })); } catch {} u.searchParams.delete('state'); location.href = u; } }; };
+document.addEventListener('ui:state', () => { let kept; try { kept = JSON.parse(sessionStorage.getItem('sliders')); sessionStorage.removeItem('sliders'); } catch {} if (kept) ({ list, at } = kept); else if (ui.state === 'first') list.forEach((x) => Object.assign(x, { done: false, reach: 600, impact: 1, sure: 50, weeks: 4 })); else { at = 3; list.slice(4).forEach((x) => { x.done = false; }); } show(); if (ui.state === 'finished') { list.forEach((x) => { x.done = true; }); done(); } });
+</script>
+</body>
+</html>

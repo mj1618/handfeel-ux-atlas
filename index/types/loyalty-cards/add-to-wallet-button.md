@@ -69,6 +69,7 @@ Buttons run the full width. The confirmation is the sheet of the phone itself.
 
 - phone: Where the pass goes: a card in the stack of the wallet. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - watch: A pass added on the phone shows up on the watch by itself.
+- Equivalent to [Ticket with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/ticket-with-code.md) in Tickets on the phone: The code fills the ticket, with gate, row and seat below. Press it to fill the screen.
 
 ## Also consider
 

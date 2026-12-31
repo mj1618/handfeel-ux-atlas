@@ -16,17 +16,17 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: pipelines, automation-builders, campaigns, funnel-retention-charts, lead-handling, sales-targets, customer-paths, automation-steps
+- Parts: pipelines, campaigns, funnel-retention-charts, lead-handling, sales-targets, customer-paths, call-centre, complaints-and-warranty
 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages, community-groups
-- Parts: kanban, triage-queues, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes, linked-tasks
+- Parts: kanban, returns-refunds, automation-builders, content-moderation, payment-disputes, call-centre, complaints-and-warranty, on-call-schedules
 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: kanban, text-editors, gantt, project-settings, hours-reports, inspections, sales-targets, transcription
+- Parts: kanban, gantt, project-settings, hours-reports, sales-targets, prioritise-ideas, job-costing, transcription
 
 ## Booking: appointments, reservations, calendars
 
@@ -50,13 +50,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, streaming-homes, recipe-pages, quiz-and-campaign-pages
-- Parts: text-editors, share-dialogs, campaigns, gantt, image-editors, video-galleries, design-editors, music-podcast-players
+- Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, streaming-homes, quiz-and-campaign-pages, music-libraries
+- Parts: text-editors, share-dialogs, gantt, video-galleries, design-editors, music-podcast-players, rulers-and-guides, meal-planners
 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, booking-screen, local-business-pages, patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages
-- Parts: patient-records, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers, vital-signs, diagnosis-lists
+- Parts: patient-records, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers, vital-signs, medical-calculators
 
 ## Education: courses, lessons, students
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
-- Parts: address-fields, stock-control, purchase-requests, order-entry, inspections, repeat-deliveries, working-with-suppliers, sending-parcels
+- Parts: address-fields, stock-control, purchase-requests, order-entry, inspections, parcel-tracking, sending-parcels, freight-shipping

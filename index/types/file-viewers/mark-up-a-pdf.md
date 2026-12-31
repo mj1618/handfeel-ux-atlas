@@ -90,6 +90,7 @@ Pages fit the width, two fingers zoom. The tools are a row of icons at the botto
 - phone: Tools at the bottom, and the form as a full screen of its own.
 - tablet: The best place for it: a pen draws, a finger scrolls.
 - desktop: Drag files in, and print the marked copy.
+- Equivalent to [Watermark across the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/watermark.md) in Page setup and print layout: One pale word behind the text of each page: Draft, Copy, Confidential or your own.
 
 ## Also consider
 

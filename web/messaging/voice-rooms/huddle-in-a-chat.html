@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huddle in a chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.face { position: relative; display: inline-grid; flex: none; }
+.face .ui-avatar { --_s: var(--s, 72px); font-size: calc(var(--s, 72px) * .32); font-weight: 600; }
+.face.is-talking::after { content: ''; position: absolute; inset: -5px; border: 3px solid var(--accent); border-radius: 50%; }
+.face .off { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--bad); }
+.talks { color: var(--accent); font-weight: 600; }
+.chat { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; max-width: 880px; margin: 0 auto; border-inline: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line); } .head h1 { flex: 1; min-width: 0; margin: 0; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; } .head h1 small { display: block; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 24px; background: var(--wash-accent); border-bottom: 1px solid var(--line); } .hud[hidden] { display: none; } .hud .faces { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; } .hud .face { --s: 48px; } .hud .off { width: 22px; height: 22px; } .hud .off .ui-icon { width: 14px; height: 14px; } .hud .face.is-talking::after { inset: -4px; }
+.hud p { flex: 1 1 200px; min-width: 0; margin: 0; } .hud p small { display: block; color: var(--text-muted); font-size: 14px; line-height: 20px; } .hud .ui-row { flex: none; }
+.msgs { flex: 1; overflow: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 18px; } .msgs > :first-child { margin-top: auto; }
+.msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 12px; } .msg .face { --s: 36px; grid-row: span 2; } .msg .face .ui-avatar { font-size: 13px; } .msg time { margin-left: 8px; color: var(--text-muted); font-size: 13px; font-weight: 400; } .msg p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.note { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 14px; line-height: 20px; } .note .ui-icon { flex: none; width: 36px; }
+.box { display: flex; gap: 8px; padding: 12px 24px 20px; } .box input { flex: 1; }
+@media (max-width: 640px) { .chat { border: 0; } .head { padding: 10px 16px; } .hud { padding: 14px 16px; } .hud .faces { width: 100%; } .hud .ui-row { width: 100%; } .hud .ui-row .ui-btn { flex: 1; } .msgs { padding: 16px; } .box { padding: 10px 16px 14px; } }
+</style>
+</head>
+<body>
+<main class="chat">
+  <header class="head"><h1>Returns<small>8 people</small></h1><button class="ui-btn" id="talk"></button></header>
+  <section class="hud" id="hud" aria-label="Huddle"></section>
+  <div class="msgs" id="msgs" role="log" aria-label="Messages" tabindex="0"></div>
+  <form class="box" id="box" data-ui-foot><input class="ui-input ui-input--xl" id="in" aria-label="Message to Returns" placeholder="Write to Returns" autocomplete="off"><button class="ui-btn ui-btn--xl ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const svg = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const MICOFF = svg('<path d="M7.5 7.5V10a2.5 2.5 0 0 0 4.2 1.8M12.5 9V5.5a2.5 2.5 0 0 0-4.7-1.2M4.75 9.5v.5a5.25 5.25 0 0 0 8.6 4.05M15.2 11a5.2 5.2 0 0 0 .05-1v-.5M10 15.25V17.5M3.5 3.5l13 13"/>');
+const HAND = svg('<path d="M6.5 10.5V5.25a1.25 1.25 0 0 1 2.5 0V9M9 9V3.75a1.25 1.25 0 0 1 2.5 0V9M11.500 9V4.75a1.250 1.250 0 0 1 2.500 0V11.500c0 3.500-1.750 6-4.750 6-2.250 0-3.500-1.200-4.500-3l-1.600-2.900a1.150 1.150 0 0 1 1.900-1.250L6.500 12"/>');
+const EARS = svg('<path d="M3.750 12.500V10a6.250 6.250 0 0 1 12.500 0v2.500"/><rect x="3" y="11.500" width="3.250" height="5" rx="1.400"/><rect x="13.750" y="11.500" width="3.250" height="5" rx="1.400"/>');
+const MIC = ui.icon('mic');
+const NAMES = ['Imogen Kerr', 'Malik Osei', 'Priya Raghunathan', 'Tomasz Zielinski', 'Aroha Ngata', 'Ben Whitlock', 'Chiara Donati', 'Dewi Lestari', 'Farah Haddad', 'Gus Petrakis', 'Hana Sato', 'Isla McKinnon', 'Jonah Adeyemi', 'Katya Morozova', 'Liam O’Rourke', 'Mei-Ling Chau', 'Nadia El-Masri', 'Oscar Lindqvist'];
+const ME = NAMES[0];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const tone = (n) => (Math.max(0, NAMES.indexOf(n)) % 6) + 1;
+const pic = (n, cls = '') => `<span class="ui-avatar ui-avatar--${tone(n)} ${cls}" aria-hidden="true">${initials(n)}</span>`;
+const first = (n) => (n === ME ? 'You' : n.split(' ')[0]);
+/* pretends that people take turns in talking: every few seconds somebody else, sometimes nobody */
+const turns = (list, tell, every = 2600) => { let i = 0; const t = () => { if (!hf.paused) { const l = list(); i++; tell(l.length && i % 4 !== 3 ? l[i % l.length] : ''); } }; tell(list()[0] || ''); return setInterval(t, every); };
+const st = ui.state, off = new Set([NAMES[3]]);
+let who = ['nobody-talking', 'ended', 'alone'].includes(st) ? [] : [NAMES[1], NAMES[2], NAMES[3]], min = 12, muted = true, talking = '', most = 3;
+let msgs = [[1, '1:40 pm', 'The blue bowls came back again, 6 this week. All chipped at the rim.'], [3, '1:43 pm', 'Same box size as the big ones. They can move around in it.'], [2, '1:47 pm', 'That is $312 in refunds since the first of December.']];
+const EAR = (t) => ({ note: t });
+if (who.length) msgs.push(EAR('Malik started a huddle at 2:02 pm'), [2, '2:06 pm', 'Photo of the damage: order 4182, bowl in the corner of the box.']);
+if (st === 'ended') msgs.push(EAR('Huddle with Malik, Priya and Tomasz, 24 minutes'), [2, '2:27 pm', 'So: new inner box from Monday, Tomasz orders 200.']);
+const inn = () => who.includes(ME), isOff = (n) => (n === ME ? muted : off.has(n));
+const list = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1));
+const drawMsgs = () => { $('msgs').innerHTML = msgs.map((m) => (m.note ? `<div class="note">${EARS}<span>${m.note}</span></div>` : `<div class="msg"><span class="face">${pic(NAMES[m[0]])}</span><b>${m[0] ? NAMES[m[0]] : 'You'}<time>${m[1]}</time></b><p>${ui.escape(m[2])}</p></div>`)).join(''); $('msgs').scrollTop = 1e6; };
+const drawHud = () => {
+  const f = document.activeElement?.dataset?.do, me = inn(); $('hud').hidden = !who.length; $('talk').hidden = !!who.length; $('talk').innerHTML = `${EARS}Start a huddle`;
+  $('hud').innerHTML = `<ul class="faces">${who.map((n) => `<li class="face" data-p="${n}">${pic(n)}<span class="ui-sr">${n === ME ? 'You' : n}${isOff(n) ? ', microphone off' : ''}</span>${isOff(n) ? `<span class="off">${MICOFF}</span>` : ''}</li>`).join('')}</ul>
+  <p><b>${me && who.length === 1 ? 'Nobody else is here yet' : me ? `You are in, with ${list(who.filter((n) => n !== ME).map(first))}` : `${list(who.map(first))} are in a huddle`}</b><small id="say"></small></p>
+  <div class="ui-row">${me ? `<button class="ui-btn ui-btn--lg" data-do="mute">${muted ? MICOFF : MIC}${muted ? 'Turn microphone on' : 'Turn microphone off'}</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-do="leave">Leave</button>` : `<button class="ui-btn ui-btn--lg ui-btn--primary" data-do="join">${EARS}Join</button>`}</div>`;
+  if (f) ($('hud').querySelector(`[data-do="${f}"]`) || $('hud').querySelector('button'))?.focus(); rings();
+};
+const rings = () => { $('hud').querySelectorAll('[data-p]').forEach((e) => e.classList.toggle('is-talking', e.dataset.p === talking)); const s = $('say'); if (s) s.textContent = inn() && who.length === 1 ? 'The chat shows that you are here. Nobody is called.' : talking ? `${first(talking)} ${talking === ME ? 'are' : 'is'} talking` : `For ${min} minutes. You come in with your microphone off`; if (s && inn() && who.length > 1 && !talking) s.textContent = muted ? 'Your microphone is off' : 'They can hear you'; };
+const act = {
+  join() { who.push(ME); muted = true; most = Math.max(most, who.length); drawHud(); ui.settle($('hud')); ui.say('You are in. Your microphone is off.'); $('hud').querySelector('[data-do=mute]').focus(); },
+  mute() { muted = !muted; drawHud(); ui.say(muted ? 'Microphone off' : 'They can hear you'); },
+  leave() { const alone = who.length === 1; who = who.filter((n) => n !== ME); if (alone) { msgs.push(EAR('Huddle ended after 2 minutes')); drawMsgs(); } drawHud(); ui.settle($('hud')); if (alone) $('talk').focus(); else ui.toast('You left. The others go on talking'); }
+};
+const come = () => setTimeout(() => { if (inn() && who.length === 1) { who.push(NAMES[2]); drawHud(); ui.say('Priya came in'); } }, 3500);
+$('talk').addEventListener('click', () => { who = [ME]; muted = false; msgs.push(EAR('You started a huddle at 2:30 pm')); drawMsgs(); drawHud(); $('hud').querySelector('[data-do=mute]').focus(); ui.say('You are in. Your microphone is on. Nobody is called.'); come(); });
+$('hud').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) act[b.dataset.do](); });
+$('box').addEventListener('submit', (e) => { e.preventDefault(); const t = $('in').value.trim(); if (!t) return; msgs.push([0, '2:31 pm', t]); $('in').value = ''; drawMsgs(); });
+if (st === 'you-are-in') who.push(ME); if (st === 'alone') { who = [ME]; muted = false; msgs.push(EAR('You started a huddle at 2:30 pm')); }
+drawMsgs(); drawHud();
+turns(() => who.filter((n) => !isOff(n) && (who.length > 1)), (n) => { talking = n; rings(); });
+</script>
+</body>
+</html>

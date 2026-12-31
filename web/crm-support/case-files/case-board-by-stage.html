@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case board by stage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-page { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+@media (max-width: 860px) { h1 { font-size: 22px; line-height: 28px; } .ui-page { padding-top: var(--sp-5); } }
+/* this option */
+.ui-page { max-width: 1440px; } .top { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; } #stages { display: none; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; } .col { background: var(--surface-2); border-radius: var(--r-lg); padding: 8px; display: grid; grid-template-rows: auto 1fr; gap: 8px; min-width: 0; min-height: 420px; }
+.col h2 { font-size: var(--fs-14); line-height: 20px; padding: 6px 6px 2px; display: flex; justify-content: space-between; gap: 8px; } .col h2 span { color: var(--text-muted); font-weight: 400; } .col.over { outline: 2px solid var(--accent); outline-offset: -2px; } .col ul { display: grid; gap: 8px; align-content: start; }
+.c { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; display: grid; gap: 8px; cursor: grab; user-select: none; -webkit-user-select: none; } .c:hover { border-color: var(--line-press); } .c b { font-weight: var(--fw-strong); overflow-wrap: anywhere; padding-right: 28px; } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.c__foot { display: flex; justify-content: space-between; gap: 8px; align-items: end; } .c__foot > .t { flex: 1; } .c .ui-btn { position: absolute; top: 4px; right: 4px; } .other { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.c.lift { position: fixed; z-index: 10; box-shadow: var(--shadow); cursor: grabbing; pointer-events: none; } .gap { border: 1px dashed var(--line-field); border-radius: var(--r-md); } .nothing { padding: 6px; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 860px) { #stages { display: flex; overflow-x: auto; } .board { grid-template-columns: minmax(0, 1fr); } .col { background: none; padding: 0; min-height: 0; } .col h2 { display: none; } .col:not(.on) { display: none; } .c { cursor: default; padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Cases by stage</h1><button class="ui-btn" data-ui-menu="m-who"><span data-ui-label>Every lawyer</span><i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="ui-tabs" id="stages" role="tablist" aria-label="Stage"></div>
+  <div class="board" id="board"></div>
+</main>
+<div class="ui-menu" id="m-who" popover></div><div class="ui-menu ui-menu--sheet" id="move" popover></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="dlg" aria-labelledby="dlg-h"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-h"></h2></div><div class="ui-dialog__body ui-stack">
+  <div class="ui-field"><label class="ui-label" for="what">What happens next</label><input class="ui-input" id="what" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="when">When</label><div class="ui-control" data-ui-date id="when-box"><input class="ui-input" id="when" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close="skip">No date yet</button><button class="ui-btn ui-btn--primary">Save date</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const away = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+const left = (iso) => { const n = away(iso); return n < 0 ? (n === -1 ? '1 day late' : -n + ' days late') : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'; };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+// Carrow Legal, a small firm for work and housing cases. Everybody here is invented.
+const TEAM = { IK: 'Imogen Kerr', MO: 'Malik Osei', PR: 'Priya Raghunathan', TA: 'Tom Albrecht' }, TONE = { IK: 1, MO: 2, PR: 5, TA: 3 };
+const STAGES = { new: 'New', papers: 'Getting papers', lodged: 'Lodged', talks: 'Settlement talks', hearing: 'Hearing' };
+const CASES = [
+  ['C-2291', 'Nadia Ferreira', 'Brightline Cleaning', 'Unfair dismissal', 'papers', 'IK', '2026-12-31', 'Lodge the claim'],
+  ['C-2284', 'Tomasz Wierzbicki', 'Corrigan Freight', 'Unpaid wages', 'lodged', 'MO', '2026-12-22', 'Send the payslips'],
+  ['C-2270', 'Grace Adeyemi', 'Lakeside Rentals', 'Notice to leave', 'hearing', 'IK', '2027-01-05', 'Hearing, 10:00 am'],
+  ['C-2266', 'Samir Haddad', 'Pellrowe Hotels', 'Unfair dismissal', 'talks', 'PR', '2027-01-07', 'Phone conference, 2:00 pm'],
+  ['C-2288', 'Ailsa McKinnon', 'Kestrel Property', 'Bond not returned', 'papers', 'TA', '2026-12-30', 'Photos from the client'],
+  ['C-2259', 'Marguerite Oyelaran-Whitfield', 'Department of Community Services and Public Housing', 'Repairs', 'lodged', 'MO', '2027-01-12', 'Answer from the landlord'],
+  ['C-2245', 'Joel Santos', 'Harbour Bakery', 'Unpaid wages', 'talks', 'PR', '', ''],
+  ['C-2293', 'Rosa Lindqvist', 'Ondine Cafe', 'Unfair dismissal', 'new', 'IK', '2026-12-29', 'First meeting, 11:30 am'],
+  ['C-2240', 'Dev Patel', 'Corrigan Freight', 'Unfair dismissal', 'hearing', 'MO', '2027-01-19', 'Hearing, 9:30 am'],
+  ['C-2292', 'Hana Suzuki', 'Fernhill Sports', 'Unpaid wages', 'new', 'TA', '', ''],
+  ['C-2233', 'Bellbird Tenants Group', 'Lakeside Rentals', 'Rent increase', 'talks', 'IK', '2027-01-14', 'Reply to the offer'],
+  ['C-2251', 'Callum Reid', 'Northgate Motors', 'Unfair dismissal', 'lodged', 'PR', '2027-01-08', 'Answer from the employer'],
+].map(([id, client, other, type, stage, who, next, what]) => ({ id, client, other, type, stage, who, next, what }));
+const face = (w, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TONE[w]}" aria-hidden="true">${w}</span>`;
+/* this option */
+let all = [], who = '', tab = 'papers', cur, was; const S = Object.keys(STAGES);
+const NEXT = { new: 'First meeting', papers: 'Papers from the client', lodged: 'Answer from the other side', talks: 'Conference', hearing: 'Hearing' };
+const inCol = (s) => all.filter((c) => c.stage === s && (!who || c.who === who)).sort((a, b) => (a.next || '0') < (b.next || '0') ? -1 : 1);
+const date = (c) => !c.next ? '<span class="t"><span class="ui-strong">No next date</span></span>' : `<span class="t"><span class="ui-strong${c.next < TODAY ? ' bad' : ''}">${day(c.next)}${c.next < TODAY ? ', late' : ''}</span><span class="q">${h(c.what)}</span></span>`;
+function draw(focus) {
+  $('#board').innerHTML = S.map((s) => { const l = inCol(s); return `<section class="col${s === tab ? ' on' : ''}" data-s="${s}" aria-labelledby="h-${s}"><h2 id="h-${s}">${STAGES[s]} <span>${l.length}</span></h2><ul>${l.map((c) => `<li class="c" tabindex="0" data-id="${c.id}" aria-label="${h(c.client)}, ${STAGES[s]}, ${c.next ? 'next date ' + day(c.next) : 'no next date'}"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="move" data-for="${c.id}" aria-label="Move ${h(c.client)}">${icon('more', 'sm')}</button><span class="t"><b>${h(c.client)}</b><span class="q other">${h(c.other)}</span></span><span class="c__foot">${date(c)}${face(c.who, 'xs')}</span></li>`).join('') || '<li class="nothing">No cases</li>'}</ul></section>`; }).join('');
+  $('#stages').innerHTML = S.map((s) => `<button class="ui-tab" role="tab" data-s="${s}" aria-selected="${s === tab}" tabindex="${s === tab ? 0 : -1}">${STAGES[s]} <span class="ui-tab__n">${inCol(s).length}</span></button>`).join('');
+  if (focus) $(`.c[data-id="${focus}"]`)?.focus();
+}
+const get = (id) => all.find((c) => c.id === id);
+function move(id, to) {
+  cur = get(id); if (!cur || cur.stage === to) return; was = { ...cur, tab }; cur.stage = to; cur.next = ''; cur.what = ''; if (matchMedia('(max-width: 860px)').matches) tab = to; draw(id);
+  $('#dlg-h').textContent = `${cur.client}: next date in ${STAGES[to].toLowerCase()}`; $('#what').value = NEXT[to]; $('#when-box').uiSet(plus(TODAY, to === 'hearing' ? 28 : 14)); $('#dlg').returnValue = ''; ui.open('dlg', $(`.c[data-id="${id}"]`));
+}
+const said = () => { const c = cur, o = was; ui.toast(`${c.client} is in ${STAGES[c.stage].toLowerCase()}${c.next ? ', ' + day(c.next) : ''}`, { action: 'Undo', onAction: () => { const { tab: t, ...x } = o; Object.assign(c, x); tab = t; draw(c.id); } }); };
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); if ($('#when').getAttribute('aria-invalid') === 'true') return $('#when').focus(); cur.next = $('#when-box').uiValue || ''; cur.what = $('#what').value.trim(); ui.close('dlg', 'save'); });
+$('#dlg').addEventListener('close', () => { const id = cur.id; if (!$('#dlg').returnValue) { const { tab: t, ...x } = was; Object.assign(cur, x); tab = t; draw(id); return; } draw(id); said(); });
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-for]'), to = e.target.closest('[data-to]'), t = e.target.closest('#stages [data-s]'), w = e.target.closest('#m-who [data-k]');
+  if (to) { ui.hide($('#move')); move(cur.id, to.dataset.to); }
+  if (t) { tab = t.dataset.s; draw(); $(`#stages [data-s=${tab}]`).focus({ preventScroll: true }); }
+  if (w) { who = w.dataset.k; draw(); }
+});
+document.addEventListener('pointerdown', (e) => { const m = e.target.closest('[data-for]'); if (m) fill(m.dataset.for); }, true); document.addEventListener('focusin', (e) => { const m = e.target.closest?.('[data-for]'); if (m) fill(m.dataset.for); });
+function fill(id) { cur = get(id); $('#move').innerHTML = `<div class="ui-menu__label">Move to</div>${S.filter((s) => s !== cur.stage).map((s) => `<button class="ui-menu__item" data-to="${s}"><span>${STAGES[s]}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-demo>${icon('arrow-right')}<span>Open case</span></button>`; }
+document.addEventListener('keydown', (e) => {
+  const c = e.target.closest?.('.c'), t = e.target.closest?.('#stages'); if (t && /Arrow(Left|Right)/.test(e.key)) { const i = S.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1); if (S[i]) { tab = S[i]; draw(); $(`#stages [data-s=${tab}]`).focus(); } e.preventDefault(); return; }
+  if (!c || e.target !== c) return; const s = get(c.dataset.id).stage, i = S.indexOf(s);
+  if (e.shiftKey && /Arrow(Left|Right)/.test(e.key)) { const to = S[i + (e.key === 'ArrowRight' ? 1 : -1)]; e.preventDefault(); if (to) move(c.dataset.id, to); }
+  else if (/Arrow(Up|Down)/.test(e.key)) { const l = $$('.c', c.parentNode); l[l.indexOf(c) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); e.preventDefault(); }
+  else if (/Arrow(Left|Right)/.test(e.key)) { for (let j = i + (e.key === 'ArrowRight' ? 1 : -1); S[j]; j += e.key === 'ArrowRight' ? 1 : -1) { const n = $(`.col[data-s=${S[j]}] .c`); if (n) { n.focus(); break; } } e.preventDefault(); }
+  else if (e.key === 'Enter') c.querySelector('button').click();
+});
+// Drag with a mouse. A finger scrolls and uses the button on the card.
+let d; document.addEventListener('pointerdown', (e) => { const c = e.target.closest('.c'); if (c && e.pointerType === 'mouse' && !e.button && !e.target.closest('button') && innerWidth > 860) d = { c, x: e.clientX, y: e.clientY }; });
+document.addEventListener('pointermove', (e) => {
+  if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (!d.on) { if (Math.hypot(dx, dy) < 6) return; const r = d.c.getBoundingClientRect(); d.on = true; d.r = r; d.gap = document.createElement('li'); d.gap.className = 'gap'; d.gap.style.height = r.height + 'px'; d.c.after(d.gap); d.c.style.cssText = `width:${r.width}px;left:${r.left}px;top:${r.top}px;box-sizing:border-box`; d.c.classList.add('lift'); }
+  d.c.style.translate = `${dx}px ${dy}px`; const o = document.elementFromPoint(e.clientX, e.clientY)?.closest('.col'); $$('.col').forEach((c) => c.classList.toggle('over', c === o)); d.to = o?.dataset.s;
+});
+const drop = (ok) => { if (!d) return; const { on, to, c } = d; d = null; if (!on) return; draw(); if (ok && to) move(c.dataset.id, to); };
+document.addEventListener('pointerup', () => drop(true)); document.addEventListener('pointercancel', () => drop()); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drop(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; all = s === 'empty' ? [] : CASES.map((c) => ({ ...c })); who = s === 'one-lawyer' ? 'MO' : ''; tab = 'papers';
+  $('#m-who').innerHTML = [['', 'Every lawyer'], ...Object.entries(TEAM)].map(([k, v]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === who}" data-k="${k}">${icon('check')}<span>${v}</span></button>`).join(''); $('[data-ui-menu=m-who] [data-ui-label]').textContent = TEAM[who] || 'Every lawyer'; draw();
+  if (s === 'after-a-move') setTimeout(() => move('C-2291', 'lodged'), 0);
+});
+</script>
+</body>
+</html>

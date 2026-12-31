@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road closure map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); color: var(--text); }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; } ol, ul { padding: 0; list-style: none; }
+h1 { font-size: 40px; line-height: 46px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(1080px, 100% - 64px); margin-inline: auto; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 8px 20px; min-height: 60px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); font-size: var(--fs-16); min-width: 0; } .brand svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+.site .end { margin-left: auto; display: flex; gap: 20px; } .site .end > * { padding-block: 10px; }
+main { padding-block: 32px 72px; } .note { color: var(--text-muted); font-size: var(--fs-13); margin-top: 48px; }
+.lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+.rows > li { border-top: 1px solid var(--line); padding-block: 14px; } .rows > li:last-child { border-bottom: 1px solid var(--line); }
+.lvl { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .lvl svg { width: 20px; height: 20px; flex: none; }
+.lvl--3 { color: var(--bad); } .lvl--2 { color: var(--warn); } .lvl--1 { color: var(--text); } .lvl--0 { color: var(--good); }
+@media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 30px; line-height: 36px; } main { padding-block: 20px 56px; } }
+.m-park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .m-road { stroke: var(--surface); stroke-width: 11; fill: none; stroke-linejoin: round; } .m-water { stroke: color-mix(in oklab, var(--info) 34%, var(--surface-2)); stroke-width: 34; fill: none; } .m-name { fill: var(--text-muted); font-size: 12px; } .m-river { fill: var(--text); font-size: 12px; font-style: italic; }
+.map svg.town { display: block; width: 100%; height: auto; background: color-mix(in oklab, var(--text) 7%, var(--surface)); border-radius: var(--r-lg); }
+@media (max-width: 640px) { .m-name, .m-river { font-size: 19px; } }
+.wrap { width: min(1240px, 100% - 64px); } main { padding-top: 24px; } h1 { font-size: 32px; line-height: 38px; }
+.days { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; margin-top: 20px; } .days button { border: 1px solid transparent; background: none; color: var(--text); font: inherit; border-radius: var(--r-md); padding: 6px 2px 8px; cursor: pointer; text-align: center; min-height: 60px; } .days button:hover { background: var(--wash-1); } .days small { display: block; font-size: var(--fs-12); color: var(--text-muted); } .days b { font-size: var(--fs-16); } .days i { display: block; height: 4px; margin: 4px auto 0; border-radius: 2px; background: var(--bad); width: calc(var(--n) * 7px); }
+.days button[aria-checked="true"] { background: var(--strong); color: var(--on-strong); } .days button[aria-checked="true"] small { color: inherit; }
+.two { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 32px; margin-top: 16px; align-items: start; } .cl button { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; width: 100%; padding: 12px 8px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .cl li:last-child button { border-bottom: 1px solid var(--line); } .cl button:hover { background: var(--wash-1); } .cl button[aria-expanded="true"] { background: var(--wash-accent); } .cl b { display: block; } .cl small { font-size: var(--fs-13); color: var(--text-muted); display: block; } .cl .det { font-size: var(--fs-14); display: block; margin-top: 8px; }
+.no { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: var(--fs-13); background: var(--bad); color: var(--surface); } .no.part { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--warn); }
+.c { stroke: var(--bad); stroke-width: 9; fill: none; } .c.part { stroke: var(--warn); stroke-dasharray: 10 6; } .c-hit { stroke: transparent; stroke-width: 34; fill: none; cursor: pointer; } .det-l { stroke: var(--info); stroke-width: 5; fill: none; stroke-dasharray: 10 6; stroke-linejoin: round; } .num { font-size: 14px; font-weight: 600; text-anchor: middle; pointer-events: none; } .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: var(--fs-13); } .key span::before { content: ''; display: inline-block; width: 22px; height: 0; border-top: 5px solid var(--bad); vertical-align: middle; margin-right: 8px; } .key .p::before { border-top: 5px dashed var(--warn); } .key .d::before { border-top: 4px dashed var(--info); } .none { padding-block: 24px; }
+@media (max-width: 960px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } .days { grid-template-columns: repeat(14, 52px); overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; } .days button { scroll-snap-align: start; } .two { grid-template-columns: minmax(0, 1fr); gap: 16px; } .two .map { order: -1; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<span class="brand"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c4-7 18-7 22 0M2 12v4m22-4v4M8 8.5V16m5-9v9m5-7.5V16M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>Tarrow Bridge Council</span>
+</div></header>
+<main class="wrap"><div class="ui-spread"><h1 id="head" aria-live="polite"></h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="only"><span>Fully closed only</span></label></div>
+<div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+<div class="two"><ul class="cl" id="cl"></ul><figure class="map"><svg class="town" viewBox="0 0 720 440" role="img" aria-label="Map of the closures. The list says the same in words.">
+<path class="m-park" d="M30 40h84v44H30zM600 340h92v70h-92z"/>
+<g class="m-road"><path d="M20 104H700M60 340H700M150 24v80M160 262v158M300 24v396M430 24v80M560 24v80q0 60 60 96M520 262v158M40 262q240-6 480 60 90 20 180 18M160 392H700M150 24H600"/></g>
+<path class="m-water" d="M-10 170C150 130 210 226 360 222S600 292 740 262"/>
+<path class="m-road m-bridge" d="M300 180v80"/>
+<g class="m-name"><text x="60" y="97">Bank Road</text><text x="600" y="334">Station Street</text><text x="308" y="60">High Street</text><text x="568" y="60">Hill Road</text><text x="158" y="60">Orchard Street</text><text x="50" y="280">River Street</text><text x="168" y="372">Church Street</text><text x="528" y="414">Mill Lane</text><text x="438" y="60">Quarry Street</text><text x="610" y="29">Top Lane</text><text x="318" y="414">Back Lane</text></g><text class="m-river" x="610" y="258">River Tarrow</text>
+<g id="shut"></g></svg><figcaption class="key"><span>Closed</span><span class="p">One lane or part of the day</span><span class="d">Way around</span></figcaption></figure></div>
+<p class="note">Example data. Checked today at 2:40 pm.</p></main>
+<script>
+const $ = (id) => document.getElementById(id), t0 = ui.date.today();
+/* from and to: days from today */
+const C = [
+  { id: 'bridge', n: 'High Street bridge', from: 0, to: 2, full: 1, why: 'Flood', d: 'M300 178V262', at: [300, 220], way: '', det: 'No way across in town. Cross at Kerrin, 14 km north.', on: 'Nobody can cross, also not on foot.', cont: '1300 975 707' },
+  { id: 'river', n: 'River Street, all of it', from: 0, to: 4, full: 1, why: 'Flood', d: 'M40 262q240-6 480 60', at: [200, 268], way: 'M40 262V392H160V340H520', det: 'Use Station Street.', on: 'Residents on foot from Friday 1 January.', cont: '1300 975 707' },
+  { id: 'bank', n: 'Bank Road, High Street to Quarry Street', from: 0, to: 60, full: 1, why: 'New drains', d: 'M300 104H430', at: [365, 104], way: 'M300 104V24H430V104', det: 'Go around by Top Lane, 3 minutes longer.', on: 'Walking and bikes: south side open. Bus 6 stops at High Street 15.', cont: '1300 975 710' },
+  { id: 'mill', n: 'Mill Lane', from: 7, to: 9, full: 0, why: 'New power poles', d: 'M520 340V414', at: [520, 380], way: '', det: 'One lane, 9 am to 3 pm. Expect to wait up to 5 minutes.', on: 'Footpath open.', cont: '1300 975 711' },
+  { id: 'station', n: 'Station Street, Church Street to High Street', from: 5, to: 5, full: 1, why: 'Saturday market', d: 'M160 340H300', at: [230, 340], way: 'M160 340V392H300V340', det: 'Go around by Back Lane.', on: 'Closed 6 am to 2 pm. Open on foot.', cont: '1300 975 712' },
+  { id: 'hill', n: 'Hill Road at the corner', from: 3, to: 10, full: 0, why: 'Tree work', d: 'M560 104q0 60 60 96', at: [585, 165], way: '', det: 'One lane with traffic lights.', on: 'Footpath closed. Cross at Bank Road.', cont: '1300 975 711' }];
+let day = 0, open = '';
+const date = (i) => ui.date.addDays(t0, i), name = (i) => ui.date.text(date(i)), DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const short = (i) => { const d = date(i); return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`; };
+const data = () => (ui.state === 'nothing-closed' ? [] : C), on = (i) => data().filter((c) => c.from <= i && c.to >= i && (c.full || !$('only').checked)).sort((a, b) => b.full - a.full);
+const draw = () => { const l = on(day), full = l.filter((c) => c.full).length; if (!l.some((c) => c.id === open)) open = '';
+  const w = day === 0 ? 'today' : day === 1 ? 'tomorrow' : `on ${short(day)}`; $('head').textContent = full ? `${full} ${full === 1 ? 'road' : 'roads'} closed ${w}` : `No road is closed ${w}`;
+  $('cl').innerHTML = l.map((c, i) => `<li><button data-c="${c.id}" aria-expanded="${open === c.id}"><span class="no${c.full ? '' : ' part'}">${i + 1}</span><span><b>${c.n}</b><small>${c.full ? (c.id === 'station' ? 'Closed 6 am to 2 pm' : 'Closed') : 'One lane'}, ${c.from === c.to ? 'this day only' : `until ${short(c.to)}`}. ${c.why}.</small>${open === c.id ? `<span class="det">${c.det}<br>${c.on}<br>Questions: ${c.cont}</span>` : ''}</span></button></li>`).join('') || `<li class="none"><h2>All roads are open</h2><p class="ui-muted">${data().length ? 'Try another day above.' : 'Nothing is planned for the next two weeks.'}</p></li>`;
+  const sel = l.find((c) => c.id === open);
+  $('shut').innerHTML = (sel?.way ? `<path class="det-l" d="${sel.way}"/>` : '') + l.map((c, i) => `<g data-c="${c.id}"><path class="c${c.full ? '' : ' part'}" d="${c.d}"${sel && sel !== c ? ' style="stroke-opacity:.45"' : ''}/><path class="c-hit" d="${c.d}"/><circle cx="${c.at[0]}" cy="${c.at[1]}" r="${sel === c ? 16 : 13}" style="fill:${c.full ? 'var(--bad)' : 'var(--surface)'};stroke:${c.full ? 'var(--surface)' : 'var(--warn)'};stroke-width:2;cursor:pointer"/><text class="num" x="${c.at[0]}" y="${c.at[1] + 5}" style="fill:${c.full ? 'var(--surface)' : 'var(--text)'}">${i + 1}</text></g>`).join('');
+  [...$('days').children].forEach((b, i) => { b.setAttribute('aria-checked', i === day); b.tabIndex = i === day ? 0 : -1; const n = on(i).filter((c) => c.full).length; b.querySelector('i').style.setProperty('--n', n); b.setAttribute('aria-label', `${name(i)}, ${n} closed`); }); };
+$('days').innerHTML = Array.from({ length: 14 }, (_, i) => { const d = date(i); return `<button role="radio"><small>${i ? DN[d.getDay()] : 'Today'}</small><b>${d.getDate()}</b><i></i></button>`; }).join('');
+const set = (i, f) => { day = i; draw(); const b = $('days').children[i]; if (f) b.focus(); const s = $('days'); if (s.scrollWidth > s.clientWidth) s.scrollLeft = b.offsetLeft - s.offsetLeft - s.clientWidth / 2 + 26; };
+$('days').onclick = (e) => { const b = e.target.closest('button'); if (b) set([...$('days').children].indexOf(b)); };
+$('days').onkeydown = (e) => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); set(Math.max(0, Math.min(13, day + k)), 1); } };
+const pick = (id, f) => { open = open === id ? '' : id; draw(); if (f) $('cl').querySelector(`[data-c="${id}"]`).focus(); };
+$('cl').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) pick(b.dataset.c, 1); }; $('shut').onclick = (e) => { const g = e.target.closest('[data-c]'); if (g) pick(g.dataset.c); };
+$('only').onchange = draw;
+document.addEventListener('ui:state', () => { open = ui.state === 'way-around' ? 'bank' : ''; set(ui.state === 'another-day' ? 5 : 0); });
+</script>
+</body>
+</html>

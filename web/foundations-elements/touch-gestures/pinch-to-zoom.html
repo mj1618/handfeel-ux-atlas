@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinch to zoom</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 1080px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 36px; align-items: start; }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 12px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c12 { grid-column: 1 / -1; } .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .note { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { main { padding: 16px 16px 48px; gap: 28px; } .c4, .c5, .c7 { grid-column: 1 / -1; } }
+  .view { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); touch-action: pan-y; cursor: zoom-in; } .view.zoomed { touch-action: none; cursor: grab; } .view.zoomed:active { cursor: grabbing; }
+  .sheet { position: absolute; left: 0; top: 0; width: 420px; height: 540px; padding: 36px 32px; transform-origin: 0 0; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); user-select: none; -webkit-user-select: none; font-size: 11px; line-height: 16px; } .sheet.glide { transition: transform var(--dur-2) var(--ease-out); }
+  .sheet h3 { margin: 0 0 2px; font-size: 20px; line-height: 26px; } .sheet p { margin: 0; } .sheet table { width: 100%; margin: 24px 0 12px; border-collapse: collapse; } .sheet :is(td, th) { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .sheet :is(td, th):last-child { text-align: right; } .sheet .sum td { border: 0; font-size: 14px; font-weight: var(--fw-strong); } .two { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; }
+  .view { height: 560px; } .bar { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); cursor: default; } .bar .pct { min-width: 64px; }
+  .moves { margin: 0; padding: 0; list-style: none; display: grid; gap: 20px; } .moves li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; align-items: center; } .moves b { display: block; font-weight: var(--fw-medium); } .moves span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; display: block; }
+  .pic { width: 100%; height: auto; } .scr { fill: var(--surface-2); stroke: var(--line); } .dot { fill: var(--accent); } .ring { fill: none; stroke: var(--accent); stroke-width: 2; } .arw { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 640px) { .view { height: 460px; } .moves li { grid-template-columns: 112px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Pinch to zoom</h1>
+<section class="cell c7"><h2 id="h">Attachment: INV-2046.pdf</h2>
+  <div class="view" id="view" tabindex="0" role="group" aria-labelledby="h" aria-describedby="how"><div class="sheet"><h3>Tax invoice</h3><p>INV-2046, 14 December 2026</p><div class="two"><p><b>Harrow Street Homewares</b><br>18 Kerr Street, Fitzroy<br>ABN 00 000 000 000</p><p>For<br><b>Pell and Rowe</b><br>Level 2, 40 Lygon Street</p></div>
+<table><tbody><tr><th>Dinner set, stone, 12 places</th><td>1,140.00</td></tr><tr><th>Serving bowl, large, 6 pieces</th><td>354.00</td></tr><tr><th>Linen napkins, 48 pieces</th><td>528.00</td></tr><tr><th>Delivery, two people, before 9 am</th><td>85.00</td></tr><tr><th>GST 10%</th><td>210.70</td></tr><tr class="sum"><td>Total AUD</td><td>2,317.70</td></tr></tbody></table><p>Pay within 30 days. Please write INV-2046 with the payment.</p></div>
+    <div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="out" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--ghost pct ui-num" id="pct" aria-label="Zoom 100%, back to the whole page">100%</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button></div></div>
+  <p class="ui-sr" id="how">Plus and minus zoom, arrow keys move, 0 shows the whole page.</p>
+</section>
+<section class="cell c5"><h2>Ways to zoom</h2><ul class="moves">
+  <li><svg class="pic" viewBox="0 0 160 96" aria-hidden="true"><rect class="scr" x="1" y="1" width="158" height="94" rx="8"/><circle class="dot" cx="56" cy="62" r="9"/><circle class="dot" cx="104" cy="34" r="9"/><path class="arw" d="M44 70 30 78m0 0 2-8m-2 8 8 2"/><path class="arw" d="M116 26 130 18m0 0-8-2m8 2-2 8"/></svg><div><b>Pinch</b><span>Two fingers apart or together. The spot between them stays in place.</span></div></li>
+  <li><svg class="pic" viewBox="0 0 160 96" aria-hidden="true"><rect class="scr" x="1" y="1" width="158" height="94" rx="8"/><circle class="dot" cx="80" cy="48" r="9"/><circle class="ring" cx="80" cy="48" r="17"/><circle class="ring" cx="80" cy="48" r="26"/></svg><div><b>Double tap</b><span>Goes to 250% at that spot. Again: back to the whole page.</span></div></li>
+  <li><svg class="pic" viewBox="0 0 160 96" aria-hidden="true"><rect class="scr" x="1" y="1" width="158" height="94" rx="8"/><circle class="dot" cx="58" cy="58" r="9"/><path class="arw" d="M74 52 112 36m0 0-10-1m10 1-6 8"/></svg><div><b>Drag</b><span>Once zoomed in, one finger moves the page. It stops at the edges.</span></div></li>
+  <li><svg class="pic" viewBox="0 0 160 96" aria-hidden="true"><rect class="scr" x="1" y="1" width="158" height="94" rx="8"/><rect class="scr" x="36" y="32" width="88" height="32" rx="8" style="fill:var(--surface)"/><path class="arw" d="M50 48h12M98 48h12M104 42v12"/><path class="arw" d="M80 40v16" style="stroke:var(--line-press)"/></svg><div><b>Buttons</b><span>Minus, percentage and plus, for one finger, a mouse or keys.</span></div></li>
+</ul></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+/* A sheet that is moved and scaled by one transform. scale 1 = the whole sheet fits. */
+function zoomer(view, changed) {
+  const el = view.querySelector('.sheet'), W = 420, H = 540, MAX = 5; let s = 1, x = 0, y = 0, base = 1; const pts = new Map(); let g = null, tap = null;
+  const put = (glide) => { el.classList.toggle('glide', !!glide && !hf.reducedMotion); el.style.transform = `translate(${x}px, ${y}px) scale(${base * s})`; view.classList.toggle('zoomed', s > 1.01); changed?.(s); };
+  const clamp = () => { const w = W * base * s, h = H * base * s, bw = view.clientWidth, bh = view.clientHeight; x = w <= bw ? (bw - w) / 2 : Math.min(0, Math.max(bw - w, x)); y = h <= bh ? (bh - h) / 2 : Math.min(0, Math.max(bh - h, y)); };
+  const fit = () => { base = Math.min((view.clientWidth - 32) / W, (view.clientHeight - 32) / H); clamp(); put(); };
+  const to = (n, px = view.clientWidth / 2, py = view.clientHeight / 2, glide = true) => { n = Math.min(MAX, Math.max(1, n)); x = px - (px - x) * n / s; y = py - (py - y) * n / s; s = n; clamp(); put(glide); };
+  const pos = (e) => { const r = view.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const start = () => { const [a, b] = [...pts.values()]; g = b ? { d: Math.hypot(a.x - b.x, a.y - b.y), s, x, y, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 } : { one: true, x, y, mx: a.x, my: a.y }; };
+  view.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button')) return; pts.set(e.pointerId, pos(e)); view.setPointerCapture(e.pointerId); if (pts.size < 3) start(); if (pts.size > 1) tap = null; else e.downAt = pos(e), view.down = { ...pos(e), t: e.timeStamp }; });
+  view.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, pos(e)); const [a, b] = [...pts.values()]; if (!g) return;
+    if (b && g.d) { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, n = Math.min(MAX * 1.1, Math.max(.8, g.s * Math.hypot(a.x - b.x, a.y - b.y) / g.d)); x = mx - (g.mx - g.x) * n / g.s; y = my - (g.my - g.y) * n / g.s; s = n; view.pinched = true; put(); }
+    else if (s > 1.01) { x = g.x + a.x - g.mx; y = g.y + a.y - g.my; clamp(); put(); } });
+  const end = (e) => { if (!pts.delete(e.pointerId)) return; if (pts.size) { start(); return; } g = null;
+    if (s < 1 || s > MAX) to(s); else { clamp(); put(true); }
+    const p = pos(e), d = view.down; if (view.pinched) { view.pinched = false; tap = null; view.dispatchEvent(new CustomEvent('zoomed')); return; }
+    if (e.type === 'pointerup' && d && Math.hypot(p.x - d.x, p.y - d.y) < 10 && e.timeStamp - d.t < 300) { if (tap && e.timeStamp - tap.t < 320 && Math.hypot(p.x - tap.x, p.y - tap.y) < 30) { tap = null; to(s > 1.01 ? 1 : 2.5, p.x, p.y); view.dispatchEvent(new CustomEvent('zoomed')); } else tap = { ...p, t: e.timeStamp }; } };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  view.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const p = pos(e); to(s * Math.exp(-e.deltaY / 200), p.x, p.y, false); clearTimeout(view.wt); view.wt = setTimeout(() => view.dispatchEvent(new CustomEvent('zoomed')), 250); }, { passive: false });
+  const STEP = [1, 1.5, 2, 3, 4, 5];
+  const api = { to, fit, get s() { return s; }, in: () => to(STEP.find((n) => n > s + .01) ?? MAX), out: () => to([...STEP].reverse().find((n) => n < s - .01) ?? 1), pan: (dx, dy) => { x += dx; y += dy; clamp(); put(true); } };
+  view.addEventListener('keydown', (e) => { if (e.target !== view || e.ctrlKey || e.metaKey) return; const k = { '+': api.in, '=': api.in, '-': api.out, '0': () => to(1) }[e.key], a = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (k) { e.preventDefault(); k(); } else if (a && s > 1.01) { e.preventDefault(); api.pan(...a); } });
+  addEventListener('resize', fit); fit(); return api;
+}
+const pct = document.getElementById('pct'); let last;
+const z = zoomer(document.getElementById('view'), (s) => { const t = Math.round(s * 100) + '%'; pct.textContent = t; pct.setAttribute('aria-label', `Zoom ${t}, back to the whole page`); document.getElementById('out').setAttribute('aria-disabled', s <= 1.001); document.getElementById('in').setAttribute('aria-disabled', s >= 4.999); clearTimeout(last); if (s !== 1 || pct.dataset.moved) { pct.dataset.moved = 1; last = setTimeout(() => ui.say('Zoom ' + t), 500); } });
+document.getElementById('in').onclick = () => z.in(); document.getElementById('out').onclick = () => z.out(); pct.onclick = () => z.to(1);
+if (ui.state === 'zoomed') z.to(2.5, 260, 300, false);
+</script>
+</body>
+</html>

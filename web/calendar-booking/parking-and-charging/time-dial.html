@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking time dial</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pk { min-height: 100dvh; display: grid; align-content: center; justify-items: center; padding: var(--sp-8) var(--sp-4); box-sizing: border-box; } .pk :is(h1, h2, p, dl, dd, ul, ol) { margin: 0; } .pk > section { width: 100%; max-width: 560px; display: grid; gap: var(--sp-6); } .pk [hidden] { display: none !important; }
+  .plate { display: inline-block; padding: 1px 8px; border: 1.5px solid var(--text); border-radius: var(--r-sm); font: 600 var(--fs-14)/22px var(--font-mono); letter-spacing: .04em; white-space: nowrap; } .huge { font-size: 64px; line-height: 70px; font-weight: 600; letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .huge small { display: block; font-size: var(--fs-20); line-height: 30px; letter-spacing: -.01em; }
+  h1:focus { outline: 0; } .skip { position: fixed; left: var(--sp-4); bottom: var(--sp-4); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .pk { align-content: start; padding: var(--sp-5) var(--sp-4) 72px; } .huge { font-size: 56px; line-height: 62px; } }
+  .pk > section { max-width: 480px; gap: var(--sp-4); } .dial { position: relative; width: 100%; max-width: 480px; justify-self: center; } .dial svg { display: block; width: 100%; height: auto; touch-action: none; overflow: visible; } .dial path { fill: none; stroke-linecap: round; } .trk { stroke: var(--line-press); stroke-width: 22; } .lft { stroke: var(--accent); stroke-width: 22; } .new { stroke: color-mix(in oklab, var(--accent) 45%, var(--surface)); stroke-width: 22; } .is-low .lft { stroke: var(--bad); } .is-low .mid b { color: var(--bad); }
+  .dial text { font: 500 14px var(--font-ui); fill: var(--text-muted); text-anchor: middle; dominant-baseline: central; } .knob { cursor: grab; } .knob circle { fill: var(--surface-float); stroke: var(--text); stroke-width: 3; } .knob .hit { fill: transparent; stroke: none; } .knob:focus { outline: 0; } .knob:focus-visible circle:not(.hit) { stroke: var(--accent); stroke-width: 6; }
+  .mid { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; pointer-events: none; } .mid b { font-size: 44px; line-height: 52px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .mid span { font-size: var(--fs-16); line-height: 24px; } .mid .ui-num { color: var(--text-muted); }
+  .who { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--sp-1) var(--sp-3); } .low { display: flex; justify-content: center; gap: var(--sp-2); min-height: 40px; }
+</style>
+</head>
+<body>
+<main class="pk"><section aria-label="Parking"><div class="who"><b id="zoneT">Church Street, zone 4120</b><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="cars" aria-label="Car, change"><span class="plate" data-ui-label id="plate">1QK 7TD</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="dial" id="dial"><svg viewBox="0 0 400 372" aria-hidden="false"><path class="trk" id="trk"/><path class="new" id="add"/><path class="lft" id="lft"/><g id="ticks" aria-hidden="true"></g><g class="knob" id="knob" tabindex="0" role="slider" aria-label="How long" aria-valuemin="0" aria-valuemax="180"><circle class="hit" r="34"/><circle r="17"/></g></svg><div class="mid"><b id="big"></b><span id="sub"></span><span class="ui-num" id="price"></span></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" id="go"></button><div class="low" id="low"></div></section></main>
+<div class="ui-menu" id="cars" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>1QK 7TD</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>1MC 4RP</span></button></div>
+<button class="ui-btn ui-btn--ghost ui-btn--sm skip ui-muted" type="button" id="skip" hidden>Demo: skip 15 min</button>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, st = ui.state;
+const T = (m) => { const n = Math.round(612 + m), h = Math.floor(n / 60) % 24, x = n % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')}\u00a0${h < 12 ? 'am' : 'pm'}`; }; /* minutes after 10:12 am */
+const span = (m) => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; }, RATE = 4.2 / 60, cost = (m) => ui.money(Math.round(m * RATE * 100) / 100);
+const MAX = 180, A0 = 225, SW = 270, R = 150, CX = 200, CY = 192; let on = false, want = 60, end = 60, now = 0, cancelled = false;
+if (['parked', 'adding', 'ending', 'longest-stay', 'time-up'].includes(st)) { on = true; end = 90; now = { parked: 16, adding: 40, ending: 82, 'time-up': 90 }[st] || 0; if (st === 'longest-stay') { end = 180; now = 130; } want = end - now + (st === 'adding' ? 45 : 0); }
+const pt = (m, r = R) => { const a = (A0 + SW * m / MAX - 90) * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }, arc = (a, b) => { if (b - a < .3) return ''; const p = pt(a), q = pt(b); return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${R} ${R} 0 ${(b - a) / MAX * SW > 180 ? 1 : 0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; };
+$('#ticks').innerHTML = [0, 30, 60, 90, 120, 150, 180].map((m) => { const p = pt(m, R + 37); return `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}">${m === 0 ? 'Now' : m % 60 ? '' : `${m / 60} h`}</text>`; }).join('');
+const left = () => Math.max(0, end - now), cap = () => (on ? MAX - now : MAX), extra = () => (on ? Math.max(0, want - left()) : want);
+function draw() {
+  const l = left(), x = extra(), over = on && l < .02, full = on && cap() - l < 5, low = on && l <= 10; $('#dial').classList.toggle('is-low', low && !x); $('#trk').setAttribute('d', arc(0, cap())); $('#lft').setAttribute('d', arc(0, on ? Math.min(l, want) : want)); $('#add').setAttribute('d', on && x > .5 ? arc(l, want) : '');
+  const k = pt(on ? Math.max(l, want) : want); $('#knob').setAttribute('transform', `translate(${k[0].toFixed(1)} ${k[1].toFixed(1)})`); $('#knob').style.display = full || over ? 'none' : '';
+  const v = Math.round(on ? now + Math.max(l, want) : want), txt = on ? (x > .5 ? `${span(x)} more, until ${T(end + x)}, ${cost(x)}` : `${span(l)} left, until ${T(end)}`) : `${span(want)}, until ${T(want)}, ${cost(want)}`; $('#knob').setAttribute('aria-valuenow', v); $('#knob').setAttribute('aria-valuetext', txt); $('#knob').setAttribute('aria-label', on ? 'Add time' : 'How long');
+  $('#big').textContent = over ? 'Time is up' : on ? (x > .5 ? `+${span(x)}` : l < 1 ? 'Under 1 min' : span(l)) : span(want); $('#sub').textContent = over ? `Ended at ${T(end)}` : on && x <= .5 ? `left, until ${T(end)}` : `until ${T(on ? end + x : want)}`; $('#price').textContent = on ? (x > .5 ? `${cost(x)} more` : over ? '' : full ? 'The longest stay here' : 'Turn to add time') : cost(want);
+  const g = $('#go'); g.hidden = on && x <= .5 && !over; g.textContent = over ? 'Pay for a new stay' : on ? `Add ${span(x)} for ${cost(x)}` : `Pay ${cost(want)}`; g.disabled = !on && want < 5; $('#skip').hidden = !on || over;
+}
+function low() { $('#low').innerHTML = !on ? '<span class="ui-small ui-muted">Visa ending 4471. You can add time later.</span>' : left() ? '<button class="ui-btn" type="button" id="leave">I am leaving now</button>' : ''; }
+const set = (m) => { const l = left(); want = on ? Math.max(l, Math.min(cap(), l + Math.round((m - l) / 5) * 5)) : Math.max(5, Math.min(MAX, Math.round(m / 5) * 5)); draw(); };
+let drag = false; const svg = $('#dial svg'), from = (e) => { const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 400 - CX, y = (e.clientY - b.top) / b.width * 400 - CY; let a = Math.atan2(y, x) * 180 / Math.PI + 90 - A0; a = (a + 720) % 360; const cur = (on ? Math.max(left(), want) : want) / MAX * SW; if (a > SW) a = drag ? (cur > SW / 2 ? SW : 0) : a > SW + 45 ? 0 : SW; if (drag && Math.abs(a - cur) > 180) a = cur > SW / 2 ? SW : 0; return [a / SW * MAX, Math.hypot(x, y)]; };
+svg.addEventListener('pointerdown', (e) => { if (e.button || $('#knob').style.display === 'none') return; const [m, r] = from(e); if (r < R - 36 || r > R + 44) return; svg.setPointerCapture(e.pointerId); drag = true; set(m); $('#knob').focus({ preventScroll: true }); e.preventDefault(); }); svg.addEventListener('pointermove', (e) => { if (drag) set(from(e)[0]); }); ['pointerup', 'pointercancel'].forEach((n) => svg.addEventListener(n, () => { drag = false; }));
+$('#knob').addEventListener('keydown', (e) => { const cur = on ? Math.max(left(), want) : want, d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30 }[e.key]; if (d) set(cur + d); else if (e.key === 'Home') set(0); else if (e.key === 'End') set(MAX); else return; e.preventDefault(); });
+$('#go').onclick = () => { const over = on && !left(); if (over) { on = false; want = 60; now = 0; draw(); low(); $('#knob').focus(); return; } const x = extra(); if (on) { end += x; want = left(); ui.toast(`Paid ${cost(x)}. Parked until ${T(end)}.`, { kind: 'good' }); } else { on = true; end = want; now = 0; want = left(); ui.toast(`Paid ${cost(end)}. Parked until ${T(end)}.`, { kind: 'good' }); } draw(); low(); ($('#knob').style.display === 'none' ? $('#leave') : $('#knob')).focus({ preventScroll: true }); };
+$('#low').addEventListener('click', (e) => { if (!e.target.closest('#leave')) return; const l = left(), was = { end, want }; on = false; want = 60; draw(); low(); $('#knob').focus({ preventScroll: true }); ui.toast(l >= 1 ? `Parking ended. ${cost(Math.floor(l))} goes back to your card.` : 'Parking ended', { action: 'Undo', onAction() { on = true; end = was.end; want = was.want; draw(); low(); } }); });
+const pass = (m) => { if (!on || !left()) return; const x = extra(), l0 = left(); now = Math.min(end, now + m); want = Math.min(cap(), left() + x); draw(); if (l0 > 10 && left() <= 10) ui.toast(`Your parking ends in ${span(left())}`, { kind: 'warn' }); if (!left()) low(); }; setInterval(() => { if (!window.hf?.paused && !drag) pass(1 / 60); }, 1000); $('#skip').onclick = () => pass(15);
+draw(); low();
+</script>
+</body>
+</html>

@@ -76,3 +76,4 @@ The panel stands below the table, with the switches in two columns. In an app wi
 
 - [Table style gallery](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles/table-style-gallery.md): Small previews of whole looks. Point at one to try it on your table, press to keep it.
 - [Table with row and column handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/table-in-the-text.md) in Text and block editors: Choose the size on a small grid, then press or drag a handle on a row or column.
+- Alternative to [Repeating table header](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/repeating-table-header.md) in Page setup and print layout: Column names come back on top of each new page. Drag the line to choose which rows repeat.

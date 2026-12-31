@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record your own vibration</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+.strip { display: inline-flex; align-items: center; height: 14px; } .strip i { height: 100%; } .strip .on { border-radius: 3px; background: currentColor; }
+/* this option */
+main { max-width: 560px; } .pad { display: grid; place-content: center; justify-items: center; gap: 6px; width: 100%; height: 260px; border: 2px solid var(--line-press); border-radius: 24px; background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .pad b { font-size: 24px; line-height: 32px; } .pad.is-down { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .pad:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .pad:disabled { cursor: default; } .pad.is-buzz { animation: shake .08s linear infinite; background: var(--primary); border-color: var(--primary); color: var(--on-primary); } @keyframes shake { 0% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+.time { position: relative; height: 40px; margin: 16px 0 4px; border-radius: 10px; background: var(--surface-2); overflow: hidden; } .time i { position: absolute; inset: 8px auto 8px 0; min-width: 4px; border-radius: 4px; background: var(--accent); } .time u { position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--text); } .do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .save { display: grid; gap: 12px; margin-top: 24px; } .save .ui-row { align-items: stretch; } .save .ui-input { flex: 1; min-width: 0; } .strip { color: var(--accent); }
+@media (max-width: 640px) { .pad { height: 240px; } .do .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">Your own buzz for new orders</h1>
+  <button class="pad" type="button" id="pad"></button>
+  <div class="time" id="time" role="img"></div>
+  <p class="sub" id="len" aria-live="polite"></p>
+  <div id="after" hidden>
+    <div class="do"><button class="ui-btn ui-btn--lg" type="button" id="play"><i data-ui-icon="play"></i>Feel it</button><button class="ui-btn ui-btn--lg" type="button" id="redo"><i data-ui-icon="undo"></i>Start again</button></div>
+    <form class="save" id="save" novalidate><div class="ui-field"><label class="ui-label" for="nm">Name</label><div class="ui-row"><input class="ui-input" id="nm" maxlength="30" value="My buzz" autocomplete="off" aria-describedby="nm-e"><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button></div><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Give it a name</span></p></div></form>
+  </div>
+  <div id="saved" hidden style="margin-top:16px"><div class="set"><span class="set__t"><b id="saved-n"></b><small>Buzzes for every new order</small></span><span id="saved-s"></span></div><div class="do"><button class="ui-btn" type="button" id="play2"><i data-ui-icon="play"></i>Feel it</button><button class="ui-btn" type="button" id="new">Record another</button></div></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* Sounds are made here, so nothing is loaded. In a product they are short files. */
+let ctx, bus; const sound = () => { ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+const hush = () => { if (bus) { bus.gain.cancelScheduledValues(ctx.currentTime); bus.gain.setTargetAtTime(0, ctx.currentTime, .02); bus = null; } };
+const note = (f, at, len, { type = 'sine', vol = .3, to = bus } = {}) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(to); o.start(t); o.stop(t + len + .02); };
+const start = (vol = .8) => { sound(); hush(); bus = ctx.createGain(); bus.gain.value = vol; bus.connect(ctx.destination); return bus; };
+const TUNES = { Chime: [[880, 0, .7], [1175, .14, .9]], Bell: [[1319, 0, 1.4], [2637, 0, .5, .1]], Drop: [[1400, 0, .09], [700, .07, .22]], Marimba: [[523, 0, .3], [659, .12, .3], [784, .24, .5]], Knock: [[190, 0, .1, .7], [190, .16, .1, .7]], Harp: [[392, 0, .9], [494, .09, .9], [587, .18, .9], [784, .27, 1.2]], Alarm: [[988, 0, .18], [740, .22, .18], [988, .44, .18], [740, .66, .3]], Horn: [[294, 0, .5, .4], [370, .04, .5, .3]] };
+const lasts = (name) => Math.max(0, ...(TUNES[name] || []).map((n) => n[1] + n[2])) * 1000;
+const ring = (name, vol = .8) => { if (!TUNES[name]) return 0; start(vol); TUNES[name].forEach(([f, at, len, v = .3]) => note(f, at, len, { vol: v, type: ['Marimba', 'Knock', 'Horn'].includes(name) ? 'triangle' : 'sine' })); return lasts(name); };
+/* A buzz: [on, off, on ...] in ms. Phones without vibration, and computers, hear a low hum. */
+const buzz = (p, hum = true) => { if (!p.length) return 0; navigator.vibrate?.(p); if (hum) { if (!bus) start(.8); let at = 0; p.forEach((ms, i) => { if (i % 2 === 0) { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at / 1000; o.type = 'square'; o.frequency.value = 75; g.gain.setValueAtTime(.12, t); g.gain.setValueAtTime(0, t + ms / 1000); o.connect(g).connect(bus); o.start(t); o.stop(t + ms / 1000 + .02); } at += ms; }); } return p.reduce((a, b) => a + b, 0); };
+const strip = (p) => `<span class="strip" aria-hidden="true">${p.map((ms, i) => `<i class="${i % 2 ? '' : 'on'}" style="width:${Math.round(ms / 14)}px"></i>`).join('')}</span>`;
+/* ---- this option ---- */
+const MAX = 5000, IDLE = 1500; let taps, t0, down, mode, frame, idle;   /* taps: [start, end] in ms. mode: empty, rec, done, play, saved */
+const pattern = () => taps.flatMap(([a, b], i) => i ? [a - taps[i - 1][1], b - a] : [b - a]).map(Math.round);
+const bars = (head) => { $('#time').innerHTML = taps.map(([a, b]) => `<i style="left:${a / MAX * 100}%;width:${((b ?? performance.now() - t0) - a) / MAX * 100}%"></i>`).join('') + (head === undefined ? '' : `<u style="left:${head / MAX * 100}%"></u>`); };
+const say = () => { const n = taps.length; $('#pad').innerHTML = { empty: '<b>Tap a rhythm here</b><span>Short taps buzz short, long ones buzz long</span>', rec: '<b>Keep going</b><span>It stops when you pause</span>', done: `<b>${n} ${n === 1 ? 'buzz' : 'buzzes'}</b><span>Tap to start again</span>`, play: '<b>Buzzing</b>', saved: '<b>Saved</b><span>Tap to record another</span>' }[mode]; $('#len').textContent = mode === 'empty' ? 'Up to 5 seconds. With the keyboard: hold the space bar.' + ('vibrate' in navigator ? '' : ' This device cannot buzz, so you hear a hum.') : mode === 'rec' ? '' : n ? `${(taps.at(-1)[1] / 1000).toFixed(1)} seconds` : ''; $('#time').setAttribute('aria-label', n && mode !== 'rec' ? `Rhythm: ${taps.map(([a, b]) => b - a > 280 ? 'long' : 'short').join(', ')}` : 'Rhythm: nothing yet'); $('#after').hidden = !['done', 'play'].includes(mode); $('#saved').hidden = mode !== 'saved'; };
+const loop = () => { if (mode !== 'rec') return; const p = performance.now() - t0; if (p >= MAX) return finish(); bars(p); frame = requestAnimationFrame(loop); };
+const press = () => { if (down || mode === 'play') return; clearTimeout(idle); if (mode !== 'rec') { taps = []; t0 = performance.now(); mode = 'rec'; say(); loop(); } down = true; taps.push([performance.now() - t0, undefined]); $('#pad').classList.add('is-down'); navigator.vibrate?.(MAX); start(.8); const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 75; const g = ctx.createGain(); g.gain.value = .12; o.connect(g).connect(bus); o.start(); o.stop(ctx.currentTime + 5); };
+const lift = () => { if (!down) return; down = false; if (mode === 'rec') taps.at(-1)[1] = Math.max(taps.at(-1)[0] + 40, performance.now() - t0); $('#pad').classList.remove('is-down'); navigator.vibrate?.(0); hush(); if (mode === 'rec') idle = setTimeout(finish, IDLE); };
+const finish = () => { if (mode !== 'rec') return; cancelAnimationFrame(frame); clearTimeout(idle); if (down) { taps.at(-1)[1] = Math.min(MAX, performance.now() - t0); down = false; $('#pad').classList.remove('is-down'); navigator.vibrate?.(0); hush(); } mode = 'done'; bars(); say(); ui.settle($('#after')); };
+const pad = $('#pad'); pad.addEventListener('pointerdown', (e) => { if (e.button) return; pad.setPointerCapture?.(e.pointerId); press(); }); for (const t of ['pointerup', 'pointercancel']) pad.addEventListener(t, lift); pad.addEventListener('contextmenu', (e) => e.preventDefault());
+pad.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) press(); } }); pad.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); lift(); } }); pad.addEventListener('blur', lift);
+const feel = () => { if (mode === 'play') return; const was = mode, first = taps[0][0], s = performance.now(), all = taps.at(-1)[1] - first; mode = 'play'; start(.8); buzz(pattern()); $('#pad').innerHTML = '<b>Buzzing</b>'; const go = () => { const p = performance.now() - s; if (p > all + 80) { pad.classList.remove('is-buzz'); mode = was; bars(); return say(); } const now = p + first; pad.classList.toggle('is-buzz', taps.some(([a, b]) => now >= a && now < b)); bars(now); requestAnimationFrame(go); }; go(); };
+$('#play').addEventListener('click', feel); $('#play2').addEventListener('click', feel);
+const fresh = () => { if (mode === 'play') return; taps = []; mode = 'empty'; bars(); say(); pad.focus(); }; $('#redo').addEventListener('click', fresh); $('#new').addEventListener('click', fresh);
+$('#nm').addEventListener('input', () => { $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); });
+const saved = () => { $('#saved-n').textContent = $('#nm').value.trim(); $('#saved-s').innerHTML = strip(pattern()); mode = 'saved'; say(); };
+$('#save').addEventListener('submit', (e) => { e.preventDefault(); if (mode !== 'done') return; if (!$('#nm').value.trim()) { $('#nm-e').hidden = false; $('#nm').setAttribute('aria-invalid', 'true'); return $('#nm').focus(); } saved(); $('#play2').focus(); });
+onState((st) => { down = false; taps = st === 'default' ? [] : [[0, 120], [260, 380], [560, 1160]]; mode = st === 'default' ? 'empty' : 'done'; bars(); say(); if (st === 'saved') saved(); });
+</script>
+</body>
+</html>

@@ -84,6 +84,7 @@ The button is as wide as the screen and the menu comes up from the bottom with r
 - watch: No adding there: the entry arrives with the calendar of the phone.
 - voice: "Put it in my calendar", answered with day and hour.
 - tv: A code to scan, which opens the same menu on the phone.
+- Equivalent to [Artist page with tour dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/tour-dates.md) in Music libraries and playlists: The concert nearest to you comes first, then all dates with tickets, then the news.
 
 ## Also consider
 

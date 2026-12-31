@@ -84,6 +84,7 @@ The same list. Explanations wrap under the name, amounts keep their column. Copy
 - [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
 - [Calculator field](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/sums-in-the-field.md) in Number, money and slider fields: Type a sum such as 12*45+20 and the field works it out.
 - Alternative to [Calculator page with explanation](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/calculator-page.md) in Free tool pages: The answer changes as you type; below it stands how it was worked out, with your numbers.
+- Alternative to [Weight-based dose calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/weight-based-dose.md) in Medical calculators and triage: Type the weight; see how many millilitres to draw up, on a syringe.
 
 ## Tested by agents, not by people
 

@@ -72,4 +72,6 @@ The same, for people with a keyboard or a switch. Screen readers on phones reach
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md): Arrange what is on a page so that the main thing comes first, also on a phone.
 - [Focus after a change](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-after-a-change.md): After delete, errors, load more or a new page, focus goes to the next thing.
+- Alternative to [Visually hidden text (sr-only)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/visually-hidden-text.md) in Text for screen readers: Extra words stand in the page, but only a screen reader reads them.
 - Alternative to [Page regions for screen readers (landmarks)](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/page-regions.md): The menu, search and content each have a name, so people can jump between them.
+- Alternative to [Page change announcement (route announcer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/page-change-announcement.md) in Text for screen readers: Says the name of the new page when the app changes it without loading.

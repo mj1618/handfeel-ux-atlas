@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escalation policy editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pc1{--p:var(--c1)}.pc2{--p:var(--c2)}.pc3{--p:var(--c3)}.pc4{--p:var(--c4)}.pc5{--p:var(--c5)}.pc6{--p:var(--c6)}
+.end-note{margin-top:var(--sp-6)}
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--sp-4); }
+.wait { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-4) 0; }
+.wait .ui-input { width: 72px; }
+.line { width: 2px; background: var(--line-press); justify-self: center; }
+.num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--strong); color: var(--on-strong); font-weight: 600; margin-top: 2px; }
+.rail { display: grid; grid-template-rows: auto 1fr; }
+.step h2 { font-size: var(--fs-16); line-height: 36px; margin: 0; flex: 1; }
+.step .ui-fields { margin-top: var(--sp-2); }
+.try { border-left: 1px solid var(--line); padding-left: var(--sp-8); position: sticky; top: var(--sp-6); }
+.try h2 { font-size: var(--fs-16); margin: 0 0 var(--sp-3); }
+.path { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: var(--sp-4); }
+.path li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--sp-2); }
+.path time { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.path b { display: block; font-weight: 400; }
+.path li:first-child b { font-size: var(--fs-20); line-height: 1.2; font-weight: 600; }
+.path .bad { color: var(--bad); }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .try { position: static; border-left: 0; padding-left: 0; border-top: 1px solid var(--line-press); padding-top: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>If the online shop goes down</h1></div><p class="ui-pagehead__lead">Who is called, and who is next when nobody answers.</p></header>
+  <form class="cols" id="form" novalidate>
+    <div><ol class="steps" id="steps"></ol>
+      <button class="ui-btn" type="button" id="add" style="margin:var(--sp-4) 0 0 48px"><i data-ui-icon="plus"></i>Add a step</button>
+      <div class="ui-field" style="margin:var(--sp-8) 0 0 48px;max-width:320px"><label class="ui-label" for="rep">If still nobody answers</label><span class="ui-select"><select id="rep"><option value="0">Stop and email the whole team</option><option value="1">Start again once</option><option value="2">Start again twice</option><option value="3">Start again 3 times</option></select></span></div></div>
+    <aside class="try" aria-label="Try it"><h2>Who would be called?</h2>
+      <div class="ui-row"><span class="ui-select" style="flex:1"><select id="t-d" aria-label="Day"></select></span><span class="ui-select"><select id="t-h" aria-label="Time"></select></span></div>
+      <ol class="path" id="path" aria-live="polite"></ol></aside>
+  </form>
+  <div class="ui-savebar" id="bar" hidden><p>You have changes that are not saved</p><button class="ui-btn" id="discard">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+</main>
+<script>
+/* Shared by all options: the people, and time as hours since Monday 28 December 2026, 0:00 */
+const P = {
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, tel: '0491 570 006' },
+  tom: { n: 'Tom Whitfield', i: 'TW', c: 1, tel: '0491 570 156' },
+  aisha: { n: 'Aisha Karim', i: 'AK', c: 3, tel: '0491 570 157' },
+  lukas: { n: 'Lukas Brandt', i: 'LB', c: 2, tel: '0491 570 158' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 4, tel: '0491 570 159' },
+  ravi: { n: 'Ravi Menon', i: 'RM', c: 6, tel: '0491 570 110' }
+};
+const first = id => P[id].n.split(' ')[0];
+const $ = id => document.getElementById(id);
+const NOW = 14 + 10 / 60, DAY = 24, WEEK = 168;
+const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateOf = h => new Date(2026, 11, 28 + Math.floor(h / 24));
+const dow = h => DN[((Math.floor(h / 24) % 7) + 7) % 7];
+const dayText = h => { const d = dateOf(h); return `${dow(h)} ${d.getDate()} ${MN[d.getMonth()]}`; };
+const timeText = h => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440, H = Math.floor(m / 60), M = m % 60; return `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const when = h => `${dayText(h)}, ${timeText(h)}`;
+const avatar = (id, size = '') => `<span class="ui-avatar ui-avatar--${P[id].c} ${size}" aria-hidden="true">${P[id].i}</span>`;
+/* people take turns: one after the other, len hours each */
+const turns = (people, start, len, from, to) => { const out = []; for (let k = Math.floor((from - start) / len); start + k * len < to; k++) out.push({ a: start + k * len, b: start + (k + 1) * len, who: people[((k % people.length) + people.length) % people.length] }); return out; };
+/* what counts: the first list that has somebody wins; gaps come out with who: null */
+function resolve(lists, from, to) {
+  const cuts = [...new Set([from, to, ...lists.flat().flatMap(s => [s.a, s.b])])].filter(x => x >= from && x <= to).sort((x, y) => x - y), out = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const a = cuts[i], b = cuts[i + 1]; let hit = null, src = -1;
+    lists.some((l, n) => { const s = l.find(s => s.a <= a && s.b >= b); if (s) { hit = s; src = n; } return !!s; });
+    const last = out[out.length - 1];
+    if (last && last.who === (hit ? hit.who : null) && last.src === src) last.b = b; else out.push({ a, b, who: hit ? hit.who : null, src });
+  }
+  return out;
+}
+const MAIN = (f, t) => resolve([[{ a: 3 * 24 + 9, b: 4 * 24 + 9, who: 'aisha' }], turns(['lukas', 'mei'], 5 * 24 + 9, WEEK, f, t).map(s => ({ ...s, b: s.a + 48 })), turns(['priya', 'tom', 'aisha', 'lukas'], 9, WEEK, f, t)], f, t);
+const BACK = (f, t) => turns(['lukas', 'mei', 'priya', 'tom'], 9, WEEK, f, t).map(s => ui.state === 'nobody-then' ? { ...s, b: s.a + 104 } : s);
+const at = (list, h) => list(h - WEEK, h + WEEK).find(s => s.a <= h && s.b > h)?.who || null;
+const WHO = { main: 'On call: online shop', back: 'On call: backup', all: 'Everyone in the team', mei: 'Mei Tanaka, IT manager', tom: 'Tom Whitfield', ravi: 'Ravi Menon' };
+const HOW = { call: 'Phone call', text: 'Text message', app: 'App alert' }, HOWT = { call: 'by phone', text: 'by text', app: 'in the app' };
+const START = () => ({ steps: [{ id: 1, who: 'main', how: 'call', wait: 0 }, { id: 2, who: 'back', how: 'call', wait: 5 }, { id: 3, who: 'mei', how: 'call', wait: 10 }], rep: 1 });
+let saved = START(), M = structuredClone(saved), uid = 10;
+if (ui.state === 'one-step') { saved.steps.length = 1; saved.rep = 0; M = structuredClone(saved); }
+const opts = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${t}</option>`).join('');
+function drawSteps() {
+  const L = M.steps;
+  $('steps').innerHTML = L.map((s, i) => `${i ? `<li data-id="${s.id}"><span class="line"></span><div class="wait"><label for="w${s.id}">If nobody answers in</label><input class="ui-input ui-input--num" id="w${s.id}" data-f="wait" inputmode="numeric" value="${s.wait}" aria-describedby="we${s.id}"><span>min</span><p class="ui-error" id="we${s.id}" hidden style="margin:0;flex-basis:100%"><span>Use 1 to 1,440 minutes</span></p></div></li>` : ''}
+    <li data-id="${s.id}" class="step"><div class="rail"><span class="num">${i + 1}</span>${i < L.length - 1 ? '<span class="line"></span>' : ''}</div><div><div class="ui-row"><h2>${i ? 'Then call' : 'Call straight away'}</h2>${L.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="m" data-step="${s.id}" aria-label="Step ${i + 1}: move or remove">${ui.icon('more')}</button>` : ''}</div>
+      <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="p${s.id}">Who</label><span class="ui-select"><select id="p${s.id}" data-f="who">${opts(WHO, s.who)}</select></span></div><div class="ui-field is-half"><label class="ui-label" for="h${s.id}">How</label><span class="ui-select"><select id="h${s.id}" data-f="how">${opts(HOW, s.how)}</select></span></div></div></div></li>`).join('');
+  $('rep').value = M.rep; $('add').hidden = L.length >= 10; drawPath();
+}
+function drawPath() {
+  let t = +$('t-d').value + +$('t-h').value; const seen = {}, out = [];
+  M.steps.forEach((s, i) => { t += i ? (s.wait || 0) / 60 : 0; const p = s.who === 'main' ? at(MAIN, t) : s.who === 'back' ? at(BACK, t) : s.who; const name = p === 'all' ? 'Everyone in the team' : p ? P[p].n : '';
+    out.push(`<li><time>${timeText(t)}</time><div>${name ? `<b>${name}</b><span class="ui-small ui-muted">${HOWT[s.how]}</span>${seen[p] ? `<br><span class="ui-badge ui-badge--warn">Same person again</span>` : ''}` : '<b class="bad">Nobody</b><span class="ui-small ui-muted">The backup has a gap here. This step is skipped.</span>'}</div></li>`); seen[p] = 1; });
+  t += 10 / 60; out.push(`<li><time>${timeText(t)}</time><div><b class="ui-muted">${M.rep ? `Starts again, ${M.rep === 1 ? 'once' : M.rep === 2 ? 'twice' : M.rep + ' times'}` : 'Stops. The team gets an email.'}</b></div></li>`);
+  $('path').innerHTML = out.join(''); $('bar').hidden = JSON.stringify(M) === JSON.stringify(saved);
+}
+const menu = document.createElement('div'); menu.className = 'ui-menu'; menu.id = 'm'; menu.popover = 'auto';
+menu.innerHTML = `<button class="ui-menu__item" data-do="up">${ui.icon('arrow-up')}<span>Move up</span></button><button class="ui-menu__item" data-do="down">${ui.icon('arrow-down')}<span>Move down</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del">${ui.icon('trash')}<span>Remove step</span></button>`; document.body.append(menu);
+let cur = 0;
+$('steps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (!b) return; cur = M.steps.findIndex(s => s.id === +b.dataset.step); menu.querySelector('[data-do=up]').disabled = !cur; menu.querySelector('[data-do=down]').disabled = cur === M.steps.length - 1; }, true);
+menu.addEventListener('click', e => { const d = e.target.closest('button')?.dataset.do; if (!d) return; ui.hide(menu); const old = structuredClone(M), L = M.steps, w = L.map(s => s.wait); let to = cur;
+  if (d === 'del') L.splice(cur, 1); else { to = cur + (d === 'up' ? -1 : 1); [L[cur], L[to]] = [L[to], L[cur]]; L.forEach((s, i) => s.wait = w[i]); }
+  if (L[0]) L[0].wait = 0; L.forEach((s, i) => { if (i && !s.wait) s.wait = 5; }); drawSteps(); (document.querySelector(`[data-step="${L[Math.min(to, L.length - 1)].id}"]`) || $('add')).focus();
+  if (d === 'del') ui.toast('Step removed', { action: 'Undo', onAction() { M = old; drawSteps(); } }); });
+$('steps').addEventListener('input', e => { const f = e.target.dataset.f, s = M.steps.find(s => s.id === +e.target.closest('li').dataset.id); if (!f) return;
+  if (f === 'wait') { const v = Number(e.target.value), ok = /^\d+$/.test(e.target.value.trim()) && v >= 1 && v <= 1440; if (ok) { s.wait = v; e.target.removeAttribute('aria-invalid'); $('we' + s.id).hidden = true; } } else s[f] = e.target.value; drawPath(); });
+$('steps').addEventListener('focusout', e => { if (e.target.dataset.f !== 'wait') return; const v = e.target.value.trim(), ok = /^\d+$/.test(v) && +v >= 1 && +v <= 1440; e.target.toggleAttribute('aria-invalid', false); if (!ok) e.target.setAttribute('aria-invalid', 'true'); $('we' + e.target.id.slice(1)).hidden = ok; });
+$('add').addEventListener('click', () => { const s = { id: ++uid, who: 'all', how: 'text', wait: 10 }; M.steps.push(s); drawSteps(); $('p' + s.id).focus(); });
+$('rep').addEventListener('change', e => { M.rep = +e.target.value; drawPath(); });
+$('form').addEventListener('submit', e => e.preventDefault());
+$('discard').addEventListener('click', () => { M = structuredClone(saved); drawSteps(); ui.toast('Changes discarded'); });
+$('save').addEventListener('click', () => { const bad = document.querySelector('#steps [aria-invalid=true]'); if (bad) { bad.focus(); return; } saved = structuredClone(M); drawPath(); ui.toast('Saved. It counts from the next problem on.', { kind: 'good' }); });
+$('t-d').innerHTML = [...Array(28)].map((_, i) => `<option value="${i * 24}" ${i === 6 ? 'selected' : ''}>${dayText(i * 24)}</option>`).join('');
+$('t-h').innerHTML = [...Array(24)].map((_, h) => `<option value="${h}" ${h === 3 ? 'selected' : ''}>${timeText(h)}</option>`).join('');
+$('t-d').addEventListener('change', drawPath); $('t-h').addEventListener('change', drawPath);
+drawSteps();
+if (ui.state === 'unsaved') { M.steps[1].wait = 15; drawSteps(); }
+</script>
+</body>
+</html>

@@ -231,7 +231,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Subscription refund request `subscription-refund` | flow | 33 | built | `subscription-changes` | 1 of 2 | Ask for money back for a plan, and know the answer |
 | Text shortcuts `text-shortcuts` | page | 33 | built | `text-snippets` | 1 of 3 | Short typing that becomes a longer text |
 | Trial timeline `trial-timeline` | component | 33 | built | `plan-pickers` | 0 of 2 | What happens on which day of a trial |
-| Wi-Fi settings `wifi-settings` | page | 33 | mapped |  | 0 of 7 | Nearby networks, join one and manage saved ones |
+| Wi-Fi settings `wifi-settings` | page | 33 | built | `wifi-and-vpn` | 4 of 9 | Nearby networks, join one and manage saved ones |
 | Colour filters and contrast `colour-vision-settings` | component | 32 | mapped |  | 0 of 2 | Change colours so they can be told apart |
 | Compliance checklist `compliance-checklist` | screen | 32 | built | `risk-and-compliance` | 3 of 3 | Rules with pass, fail and proof |
 | Custom code settings `custom-code` | page | 32 | built | `site-settings` | 1 of 5 | Add own CSS or scripts to a site or portal |
@@ -248,9 +248,9 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Consent record `consent-record` | page | 31 | mapped |  | 0 of 3 | Prove who agreed to what and when |
 | Find my device `find-my-device` | screen | 31 | mapped |  | 0 of 2 | See where a lost device is, make it ring, lock or wipe it |
 | Introductory offer `introductory-offer` | component | 31 | mapped |  | 0 of 1 | A lower first price, with the later price and date clear |
-| Playback settings `playback-settings` | component | 31 | mapped |  | 0 of 3 | Quality, autoplay, speed and joining of songs |
+| Playback settings `playback-settings` | component | 31 | built | `sound-and-voice-settings` | 2 of 3 | Quality, autoplay, speed and joining of songs |
 | Text message and phone number settings `sender-numbers` | page | 31 | mapped |  | 0 of 3 | Which number or service sends texts and calls |
-| Alert sound settings `sound-alert-settings` | component | 31 | mapped |  | 0 of 3 | Which sound or buzz means what |
+| Alert sound settings `sound-alert-settings` | component | 31 | built | `sound-and-voice-settings` | 3 of 3 | Which sound or buzz means what |
 | Staff notes on an account `staff-notes` | component | 31 | mapped |  | 0 of 2 | Notes about a customer that only staff see |
 | Win-back offer when cancelling `win-back-offer-when-cancelling` | flow | 31 | reviewed | `billing-pages` | 1 of 1 | A pause or lower price before leaving |
 | User profiles on one device `browser-profiles` | component | 30 | reviewed | `switchers` | 1 of 2 | Keep people, or work and home, apart |
@@ -262,7 +262,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Referral and partner settings `referral-setup` | page | 30 | built | `rewards-referrals` | 1 of 4 | Set rewards for people who bring customers |
 | Bundle of changes released together `release-bundle` | screen | 30 | mapped |  | 0 of 2 | Collect edits to several linked settings or texts, test them as one, then put all live at once |
 | Simple and advanced mode `simple-advanced-mode` | element | 30 | mapped |  | 0 of 3 | One switch for the whole product: fewer controls with safe values, or everything |
-| Voice and speech settings `speech-settings` | component | 30 | mapped |  | 0 of 5 | Which voice reads or answers, and how fast |
+| Voice and speech settings `speech-settings` | component | 30 | built | `sound-and-voice-settings` | 3 of 5 | Which voice reads or answers, and how fast |
 | App install requests `app-install-requests` | page | 29 | built | `app-authorisation` | 0 of 2 | Members ask for an add-on, an admin says yes or no |
 | Article limit meter `article-limit-meter` | component | 29 | mapped |  | 0 of 3 | Free reads left before paying |
 | Personal or shared connection `connection-owner` | component | 29 | mapped |  | 0 of 2 | Whose sign-in a connection uses, and what happens when they leave |
@@ -283,7 +283,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Self-set limits and breaks `self-limits` | flow | 28 | mapped |  | 0 of 4 | Cap my own spending or time, or shut myself out |
 | Settings as text `settings-as-text` | screen | 28 | built | `code-editors` | 1 of 3 | Edit all settings as one file, with hints |
 | Site permissions panel `site-permissions` | component | 28 | mapped |  | 0 of 2 | What one site may do, changed from the address bar |
-| VPN connect screen `vpn-screen` | screen | 28 | mapped |  | 0 of 6 | Protection on or off, place and speed |
+| VPN connect screen `vpn-screen` | screen | 28 | built | `wifi-and-vpn` | 4 of 8 | Protection on or off, place and speed |
 | Remote device actions `device-remote-actions` | screen | 27 | mapped |  | 0 of 2 | Lock, locate, wipe or restart a device from afar |
 | Discount eligibility proof `discount-eligibility` | flow | 27 | mapped |  | 0 of 3 | Prove to be a student, charity or young firm for a lower price |
 | Give a subscription `gift-subscription` | flow | 27 | mapped |  | 0 of 2 | Pay for someone else's plan |

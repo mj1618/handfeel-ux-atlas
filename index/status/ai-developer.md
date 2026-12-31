@@ -192,18 +192,18 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | API request builder `api-request-builder` | screen | 30 | built | `api-explorers` | 1 of 4 | Put a call together and send it |
 | Branch in a flow `branch-step` | component | 30 | built | `automation-steps` | 3 of 3 | Go one way or the other by a rule |
 | Recognition result `classification-result` | component | 30 | mapped |  | 0 of 3 | Likely matches with how sure each is |
-| Code completion list `code-completion-list` | component | 30 | mapped |  | 0 of 2 | Offer names that fit here, with a word of help |
+| Code completion list `code-completion-list` | component | 30 | built | `code-hints-and-errors` | 2 of 2 | Offer names that fit here, with a word of help |
 | Commit history `commit-list` | screen | 30 | built | `code-history-and-branches` | 5 of 5 | What changed, by whom and when |
 | Data table explorer for analysis `data-table-explorer-for-analysis` | component | 30 | built | `file-viewers` | 1 of 1 | Sort, filter and summarise with charts on heads |
 | Database connection form `database-connection-form` | flow | 30 | mapped |  | 0 of 2 | Choose kind, enter host and test |
-| Error underline in code `error-squiggle` | element | 30 | mapped |  | 0 of 3 | Mark the exact wrong place and say why |
+| Error underline in code `error-squiggle` | element | 30 | built | `code-hints-and-errors` | 3 of 3 | Mark the exact wrong place and say why |
 | Resolve, ignore or assign `error-triage-bar` | component | 30 | reviewed | `triage-queues` | 2 of 3 | Decide what happens with a fault, and until when |
 | Form and code switch `form-code-switch` | component | 30 | built | `code-editors` | 2 of 4 | Edit the same settings as fields or as text |
 | Generation queue `generation-queue` | component | 30 | mapped |  | 1 of 2 | Waiting, running and finished media jobs, to use again |
 | Node graph editor `node-graph-editor` | screen | 30 | reviewed | `automation-builders` | 2 of 7 | Connect boxes with lines to say how things flow |
 | Open in an AI app `open-in-ai-app` | element | 30 | mapped |  | 0 of 2 | Send this page to the assistant someone already uses |
 | Preview link `preview-link` | component | 30 | built | `error-tracking` | 1 of 3 | See a change on its own address before it is live |
-| Code problems panel `problems-panel` | component | 30 | mapped |  | 0 of 2 | All faults in one list; press one to go there |
+| Code problems panel `problems-panel` | component | 30 | built | `code-hints-and-errors` | 1 of 2 | All faults in one list; press one to go there |
 | Pull request list `pull-request-list` | screen | 30 | built | `pull-requests` | 2 of 2 | Which changes wait, for whom, and since when |
 | Fields and types view `schema-display` | component | 30 | built | `database-schema` | 2 of 3 | Which fields data has, of what kind, and which are needed |
 | Server page `server-details` | page | 30 | mapped |  | 0 of 2 | Load, state and actions of one machine |

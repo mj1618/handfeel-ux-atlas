@@ -93,6 +93,7 @@ Each row becomes a card: name with the arrow, the bar at full width, then the st
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md) in Progress and long jobs: Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 - Alternative to [Checklist grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/checklist-grid.md) in Task lists and task pages: Customers down the side, the same steps across the top. Tick where they meet.
+- Alternative to [All my parcels, by arrival](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/all-my-parcels.md) in Parcel tracking and missing parcels: Parcels from every carrier in one list, in the order you get them.
 
 ## Tested by agents, not by people
 

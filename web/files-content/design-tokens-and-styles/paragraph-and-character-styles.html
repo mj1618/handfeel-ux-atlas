@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paragraph and character styles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.ed { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100dvh; }
+.canvas { background: var(--surface-2); display: grid; place-items: center; padding: 32px; min-width: 0; box-sizing: border-box; }
+.panel { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; box-sizing: border-box; min-width: 0; }
+.panel h1 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.swt { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 5px; background: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); }
+@media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .canvas { padding: 20px 16px; } .panel { border-left: 0; border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 2; max-height: 50dvh; overflow: auto; padding: 16px; box-shadow: var(--shadow); border-radius: 16px 16px 0 0; } }
+.doc { width: min(620px, 100%); background: var(--surface); border: 1px solid var(--line); padding: 40px 44px; box-sizing: border-box; align-self: start; } .canvas { place-items: start center; }
+.doc p { margin: 0 0 12px; padding: 1px 0; border-radius: 4px; cursor: text; overflow-wrap: anywhere; } .doc p:focus { outline: none; } .doc p.is-on { box-shadow: 0 0 0 6px var(--wash-accent); background: var(--wash-accent); } .doc p:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.local { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; } .local .ui-stepper { width: 128px; }
+.sl { list-style: none; margin: 0 -8px 20px; padding: 0; } .sl li { display: flex; align-items: center; border-radius: var(--r-md); padding-left: calc(var(--d) * 20px); } .sl li:has([aria-pressed=true]) { background: var(--wash-accent); }
+.sl .pick { flex: 1; min-width: 0; min-height: 44px; padding: 4px 8px; border: 0; background: none; color: var(--text); cursor: pointer; text-align: left; font-family: var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plus { color: var(--accent); font-weight: 700; font-size: 18px; } .panel h2 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.chg { padding: 14px; margin: 0 0 20px; border: 1px solid var(--line-press); border-radius: var(--r-md); display: grid; gap: 10px; } .chg p { margin: 0; }
+.fm { display: grid; gap: 16px; } .fr { display: grid; grid-template-columns: 90px minmax(0, 1fr) 40px; gap: 10px; align-items: center; min-height: 40px; } .fr > .ui-btn { justify-self: end; }
+@media (max-width: 860px) { .doc { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<main class="ed"><section class="canvas" aria-label="Text"><article class="doc" id="doc"></article></section>
+<section class="panel"><h1>Text styles</h1><div class="local" id="local" role="group" aria-label="Change only this paragraph"></div><div class="chg" id="chg" hidden></div><h2>Paragraph</h2><ul class="sl" id="ps"></ul><h2>Character</h2><ul class="sl" id="cs"></ul></section></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body fm" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close="ok">Done</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const okHex = s => { s = s.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(s)) s = '#' + [...s.slice(1)].map(c => c + c).join(''); return /^#[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : null; };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const lum = h => { const [r, g, b] = rgb(h).map(lin); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+/* A style keeps only what differs from the style it is based on. */
+const COL = { Black: 'var(--text)', Grey: 'var(--text-muted)', Blue: 'var(--accent)' };
+let ST = { body: { n: 'Body', v: { size: 16, bold: false, italic: false, colour: 'Black' } }, lead: { n: 'Lead', on: 'body', v: { size: 19 } }, quote: { n: 'Quote', on: 'body', v: { italic: true, colour: 'Grey' } }, h1: { n: 'Heading 1', on: 'body', v: { size: 30, bold: true } }, h2: { n: 'Heading 2', on: 'h1', v: { size: 21 } } };
+let CH = { strong: { n: 'Strong', v: { bold: true } }, term: { n: 'Term', v: { italic: true, colour: 'Blue' } } };
+let P = [['h1', 'Sending orders back'], ['lead', 'You have 30 days to change your mind.'], ['h2', 'How it works'], ['body', 'Print the label from your account and stick it on the box. Your money is back within <c>five working days</c>.'], ['h2', 'What it costs', { colour: 'Blue', size: 24 }], ['body', 'Nothing within Australia. From other countries you pay the postage.'], ['quote', 'Fast and without a single question. Margaux, Melbourne']].map(([s, t, o]) => ({ s, t, o: o || {}, c: 'strong' }));
+let on = 4, ed = null;
+const get = id => ({ ...(ST[id].on ? get(ST[id].on) : {}), ...ST[id].v }), depth = id => ST[id].on ? 1 + depth(ST[id].on) : 0, css = v => `font-size:${v.size}px;line-height:1.4;font-weight:${v.bold ? 650 : 400};font-style:${v.italic ? 'italic' : 'normal'};color:${COL[v.colour]}`;
+const ccss = v => [v.bold ? 'font-weight:650' : '', v.italic ? 'font-style:italic' : '', v.colour ? 'color:' + COL[v.colour] : ''].join(';');
+const LAB = { size: 'Size', bold: 'Bold', italic: 'Italic', colour: 'Colour' }, say = (k, v) => k === 'size' ? v + ' px' : k === 'colour' ? v.toLowerCase() : v ? k : 'not ' + k;
+const order = () => { const out = [], add = p => Object.keys(ST).filter(k => ST[k].on === p).forEach(k => { out.push(k); add(k); }); add(undefined); return out; };
+function set(k, v) { const p = P[on]; if (get(p.s)[k] === v) delete p.o[k]; else p.o[k] = v; draw(); }
+function draw() { const f = document.activeElement?.id, p = P[on], v = { ...get(p.s), ...p.o }, ch = Object.keys(p.o);
+  $('doc').innerHTML = P.map((q, i) => `<p id="d${i}" tabindex="0" role="button" aria-pressed="${i === on}" aria-label="${ui.escape(ST[q.s].n + (Object.keys(q.o).length ? ', changed here' : '') + ': ' + q.t.replace(/<.?c>/g, ''))}" class="${i === on ? 'is-on' : ''}" style="${css({ ...get(q.s), ...q.o })}">${q.t.replace('<c>', q.c ? `<span style="${ccss(CH[q.c].v)}">` : '<span>').replace('</c>', '</span>')}</p>`).join('');
+  $('local').innerHTML = `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="l-" aria-label="Smaller">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="lz" inputmode="numeric" aria-label="Size of this paragraph" value="${v.size}"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="l+" aria-label="Larger">${ui.icon('plus', 'sm')}</button></div><button class="ui-btn ui-btn--icon ui-btn--toggle" id="lb" aria-label="Bold" aria-pressed="${!!v.bold}">${ui.icon('bold')}</button><button class="ui-btn ui-btn--icon ui-btn--toggle" id="li" aria-label="Italic" aria-pressed="${!!v.italic}">${ui.icon('italic')}</button><span class="ui-select" style="width:92px"><select id="lc" aria-label="Colour of this paragraph">${Object.keys(COL).map(c => `<option ${c === v.colour ? 'selected' : ''}>${c}</option>`).join('')}</select></span>`;
+  $('l-').onclick = () => set('size', Math.max(8, v.size - 1)); $('l+').onclick = () => set('size', Math.min(72, v.size + 1)); $('lz').onchange = e => { const n = +e.target.value; set('size', n >= 8 && n <= 72 ? Math.round(n) : v.size); }; $('lb').onclick = () => set('bold', !v.bold); $('li').onclick = () => set('italic', !v.italic); $('lc').onchange = e => set('colour', e.target.value);
+  const same = P.filter(q => q.s === p.s).length - 1; $('chg').hidden = !ch.length; $('chg').innerHTML = ch.length ? `<p><b style="font-weight:600">Not as in ${ST[p.s].n}:</b> ${ch.map(k => say(k, p.o[k])).join(', ')}</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" id="back">Back to ${ST[p.s].n}</button><button class="ui-btn ui-btn--sm" id="into">Change ${ST[p.s].n} for all</button></div>` : '';
+  if (ch.length) { $('back').onclick = () => { const o = p.o; p.o = {}; draw(); $('s-' + p.s).focus(); ui.toast('Back to ' + ST[p.s].n, { action: 'Undo', onAction() { p.o = o; draw(); } }); }; $('into').onclick = () => { const o = p.o, w = { ...ST[p.s].v }; Object.assign(ST[p.s].v, o); p.o = {}; draw(); $('s-' + p.s).focus(); ui.toast(`${ST[p.s].n} changed${same ? `, ${same} more ${same > 1 ? 'paragraphs follow' : 'paragraph follows'}` : ''}`, { action: 'Undo', onAction() { ST[p.s].v = w; p.o = o; draw(); } }); }; }
+  $('ps').innerHTML = order().map(k => { const s = get(k), me = p.s === k; return `<li style="--d:${depth(k)}"><button class="pick" id="s-${k}" aria-pressed="${me}" aria-label="${ST[k].n}${me && ch.length ? ', changed here' : ''}" style="${css({ ...s, size: Math.min(20, Math.max(14, s.size * .8)) })}">${ST[k].n}${me && ch.length ? '<span class="plus"> +</span>' : ''}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="e-${k}" aria-label="Edit ${ST[k].n}">${ui.icon('edit', 'sm')}</button></li>`; }).join('');
+  const has = p.t.includes('<c>'); $('cs').innerHTML = Object.keys(CH).map(k => `<li style="--d:0"><button class="pick" id="c-${k}" aria-pressed="${has && p.c === k}" style="font-size:14px;${ccss(CH[k].v)}">${CH[k].n}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="f-${k}" aria-label="Edit ${CH[k].n}">${ui.icon('edit', 'sm')}</button></li>`).join('');
+  if (f && document.activeElement?.id !== f) $(f)?.focus({ preventScroll: true }); }
+$('doc').onclick = e => { const p = e.target.closest('p'); if (p) { on = +p.id.slice(1); draw(); $(p.id).focus({ preventScroll: true }); } };
+$('doc').onkeydown = e => { if (e.target.tagName !== 'P') return; const d = { ArrowDown: 1, ArrowUp: -1, Enter: 0, ' ': 0 }[e.key]; if (d === undefined) return; e.preventDefault(); on = Math.max(0, Math.min(P.length - 1, +e.target.id.slice(1) + d)); draw(); $('d' + on).focus(); };
+$('ps').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.id.slice(2); if (b.id[0] === 'e') return open(k, b); P[on].s = k; P[on].o = {}; draw(); ui.say(ST[k].n + ' applied'); };
+$('cs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.id.slice(2); if (b.id[0] === 'f') return open(k, b, true); const p = P[on]; if (!p.t.includes('<c>')) return ui.toast('Character styles go on a few words. Choose the paragraph “Print the label” to try it.'); p.c = p.c === k ? '' : k; draw(); };
+function open(k, by, ch) { const T = ch ? CH : ST, was = JSON.stringify(T[k]); ed = k;
+  const body = () => { const s = T[k], v = ch ? { bold: false, italic: false, colour: '', ...s.v } : get(k), base = s.on && get(s.on), kids = ch ? [] : Object.keys(ST).filter(x => { let y = ST[x].on; while (y) { if (y === k) return true; y = ST[y].on; } }); $('dt').textContent = s.n;
+    const row = (key, ctl) => `<div class="fr"><span id="lab-${key}">${LAB[key]}</span><div>${ctl}</div>${s.on && key in s.v ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-back="${key}" aria-label="${LAB[key]} as in ${ST[s.on].n}" data-ui-tip="As in ${ST[s.on].n}">${ui.icon('undo', 'sm')}</button>` : '<span></span>'}</div>`;
+    $('db').innerHTML = (ch ? '' : k === 'body' ? '' : `<div class="ui-field"><label class="ui-label" for="on">Based on</label><span class="ui-select"><select id="on">${Object.keys(ST).filter(x => x !== k && !kids.includes(x)).map(x => `<option value="${x}" ${x === s.on ? 'selected' : ''}>${ST[x].n}</option>`).join('')}</select></span></div>`) + `<div>${ch ? '' : row('size', `<input class="ui-input" type="number" min="8" max="72" id="z" aria-labelledby="lab-size" value="${v.size}" style="width:96px">`)}${row('bold', `<input class="ui-switch" role="switch" type="checkbox" id="b" aria-labelledby="lab-bold" ${v.bold ? 'checked' : ''}>`)}${row('italic', `<input class="ui-switch" role="switch" type="checkbox" id="i" aria-labelledby="lab-italic" ${v.italic ? 'checked' : ''}>`)}${row('colour', `<span class="ui-select"><select id="c" aria-labelledby="lab-colour">${ch ? '<option value="">As the paragraph</option>' : ''}${Object.keys(COL).map(c => `<option ${c === v.colour ? 'selected' : ''}>${c}</option>`).join('')}</select></span>`)}</div>${kids.length ? `<p class="ui-small ui-muted" style="margin:0">${kids.map(x => ST[x].n).join(', ')} ${kids.length > 1 ? 'follow' : 'follows'} this style.</p>` : ''}`;
+    const put = (key, val, id) => { if (base && base[key] === val || ch && !val) delete s.v[key]; else s.v[key] = val; draw(); body(); $(id)?.focus(); };
+    if ($('z')) $('z').onchange = e => put('size', Math.max(8, Math.min(72, +e.target.value || v.size)), 'z'); $('b').onchange = e => put('bold', e.target.checked, 'b'); $('i').onchange = e => put('italic', e.target.checked, 'i'); $('c').onchange = e => put('colour', e.target.value, 'c'); if ($('on')) $('on').onchange = e => { s.on = e.target.value; draw(); body(); $('on').focus(); };
+    $('db').querySelectorAll('[data-back]').forEach(b => { b.onclick = () => { delete s.v[b.dataset.back]; draw(); body(); $({ size: 'z', bold: 'b', italic: 'i', colour: 'c' }[b.dataset.back]).focus(); }; }); };
+  body(); ui.open('dlg', by); $('dlg').onclose = () => { draw(); $(by.id)?.focus(); if (JSON.stringify(T[k]) !== was) ui.toast(T[k].n + ' changed', { action: 'Undo', onAction() { T[k] = JSON.parse(was); draw(); } }); }; }
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'nothing-changed') on = 3; draw(); if (s === 'edit-a-style') setTimeout(() => $('e-quote').click(), 60); });
+</script>
+</body>
+</html>

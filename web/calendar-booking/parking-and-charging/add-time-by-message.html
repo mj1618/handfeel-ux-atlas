@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add time from a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pk { min-height: 100dvh; display: grid; align-content: center; justify-items: center; padding: var(--sp-8) var(--sp-4); box-sizing: border-box; } .pk :is(h1, h2, p, dl, dd, ul, ol) { margin: 0; } .pk > section { width: 100%; max-width: 560px; display: grid; gap: var(--sp-6); } .pk [hidden] { display: none !important; }
+  .plate { display: inline-block; padding: 1px 8px; border: 1.5px solid var(--text); border-radius: var(--r-sm); font: 600 var(--fs-14)/22px var(--font-mono); letter-spacing: .04em; white-space: nowrap; } .huge { font-size: 64px; line-height: 70px; font-weight: 600; letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .huge small { display: block; font-size: var(--fs-20); line-height: 30px; letter-spacing: -.01em; }
+  h1:focus { outline: 0; } .skip { position: fixed; left: var(--sp-4); bottom: var(--sp-4); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .pk { align-content: start; padding: var(--sp-5) var(--sp-4) 72px; } .huge { font-size: 56px; line-height: 62px; } }
+  .pk > section { max-width: 460px; gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; grid-template-rows: auto minmax(0, 1fr) auto; height: min(680px, calc(100dvh - 64px)); background: var(--surface); } .mh { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .log { overflow: auto; padding: var(--sp-5) var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); } .log::before { content: ""; margin-top: auto; }
+  .m { max-width: 86%; padding: 10px 14px; border-radius: 18px 18px 18px 5px; background: var(--surface-2); font-size: var(--fs-16); line-height: 23px; align-self: flex-start; } .m b { font-weight: 600; } .m--me { align-self: flex-end; border-radius: 18px 18px 5px 18px; background: var(--primary); color: var(--on-primary); } .day { align-self: center; font-size: var(--fs-12); color: var(--text-muted); }
+  .rep { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); width: 86%; margin-top: var(--sp-1); } .rep .ui-btn { height: auto; min-height: 60px; display: grid; gap: 0; align-content: center; border-radius: 14px; } .rep .ui-btn b { font-size: var(--fs-16); } .rep .ui-btn span { font-size: var(--fs-13); font-weight: 400; } .rep .is-wide { grid-column: 1 / -1; min-height: 44px; } .box { display: flex; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+  .box .ui-input { flex: 1; min-width: 0; border-radius: 18px; padding-inline: 14px; }
+  @media (max-width: 640px) { .pk { padding: 0; } .pk > section { height: 100dvh; border: 0; border-radius: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="pk"><section aria-label="Messages"><header class="mh"><span class="ui-avatar ui-avatar--square ui-avatar--mark">P</span><h1 class="ui-two" style="font-size:inherit"><span>Church Street Parking</span><small style="font-weight:400">Text message</small></h1></header><div class="log" id="log" role="log" aria-label="Messages" tabindex="0"></div><form class="box" id="f"><input class="ui-input ui-input--xl" id="in" aria-label="Answer" placeholder="Minutes, such as 45" autocomplete="off"><button class="ui-btn ui-btn--xl ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></form></section></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, st = ui.state;
+const T = (m) => { const n = Math.round(612 + m), h = Math.floor(n / 60) % 24, x = n % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')}\u00a0${h < 12 ? 'am' : 'pm'}`; }; /* minutes after 10:12 am */
+const span = (m) => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; }, RATE = 4.2 / 60, cost = (m) => ui.money(Math.round(m * RATE * 100) / 100);
+let end = 60, now = 50, open = true, last = 0; const MAX = 180, log = $('#log');
+const put = (html, me) => { const e = document.createElement('div'); e.className = `m ${me ? 'm--me' : ''}`; if (me) e.textContent = html; else e.innerHTML = html; log.append(e); log.scrollTop = 1e6; return e; };
+const day = (t) => { const e = document.createElement('span'); e.className = 'day'; e.textContent = t; log.append(e); };
+function offer() { $$('.rep').forEach((e) => e.remove()); const o = [30, 60, 90].filter((n) => end + n <= MAX).slice(0, 2); if (!o.length && MAX - end >= 5) o.push(MAX - end); const e = document.createElement('div'); e.className = 'rep'; e.innerHTML = o.map((n) => `<button class="ui-btn" type="button" data-say="${n}"><b>+${span(n)}</b><span>until ${T(end + n)}, ${cost(n)}</span></button>`).join('') + '<button class="ui-btn ui-btn--ghost is-wide" type="button" data-say="No">No, I am leaving</button>'; log.append(e); log.scrollTop = 1e6; }
+const read = (s) => { s = s.toLowerCase().trim(); if (/^(cancel|undo)/.test(s)) return 'cancel'; if (/^(no|stop|leaving)\b/.test(s)) return 'no'; if (/^max/.test(s)) return MAX - end; let m = s.match(/(?:until|till)\s*(\d{1,2})(?::(\d\d))?/); if (m) { let h = +m[1]; if (h < 8) h += 12; return h * 60 + +(m[2] || 0) - 612 - end; } if (/half an? hour/.test(s)) return 30; if (/^an? hour/.test(s)) return 60; m = s.match(/(\d+(?:\.\d+)?)\s*h[a-z]*\s*(\d+)?/); if (m) return Math.round(m[1] * 60) + +(m[2] || 0); m = s.match(/^\+?(\d+)/); return m ? +m[1] : null; };
+function answer(s) { const n = read(s), rep = $('.rep'); let t;
+  if (!open) t = n === 'cancel' || n === 'no' ? 'Your parking has already ended.' : `Your parking ended at <b>${T(end)}</b>. A message cannot add time after that. Start a new stay in the app or at the meter.`;
+  else if (n === 'cancel') { if (last) { end -= last; t = `Cancelled. ${cost(last)} goes back to your card. You are parked until <b>${T(end)}</b>.`; last = 0; } else t = `Nothing to cancel. You are parked until <b>${T(end)}</b>.`; }
+  else if (n === 'no') { rep?.remove(); t = `Fine. Your parking ends at <b>${T(end)}</b> and nothing more is charged.`; }
+  else if (n == null || n < 5) t = n == null ? 'Sorry, I only understand minutes. Answer <b>30</b> for 30 more minutes, or <b>NO</b>.' : 'The shortest is 5 minutes. Answer with a number, such as <b>30</b>.';
+  else if (end + n > MAX) { const m = MAX - end; t = m < 5 ? `You have reached the longest stay. Please move the car by <b>${T(MAX)}</b>.` : `That is too long. The longest stay here ends at ${T(MAX)}. Answer <b>MAX</b> to stay until then, for ${cost(m)}.`; }
+  else { rep?.remove(); end += n; last = n; t = `Done. You are parked until <b>${T(end)}</b>.<br>${cost(n)} paid with Visa 4471. Wrong? Answer <b>CANCEL</b>.`; }
+  put(t); if ($('.rep')) { log.append($('.rep')); log.scrollTop = 1e6; } }
+function send(s) { if (!s.trim()) return; put(/^\d+$/.test(s) && +s >= 5 ? `${s}` : s, true); ui.settle(log, 500); setTimeout(() => answer(s), window.hf?.reducedMotion ? 0 : 500); }
+log.addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (b) { $$('.rep button').forEach((x) => { x.disabled = true; }); send(b.dataset.say); $('#in').focus({ preventScroll: true }); } }); $('#f').onsubmit = (e) => { e.preventDefault(); const s = $('#in').value; $('#in').value = ''; send(s); };
+day('Today, 10:12 am'); put(`1QK 7TD is parked in zone 4120 until <b>${T(60)}</b>. ${cost(60)} paid.`); day(`Today, ${T(now)}`);
+if (st === 'too-late') { put(`Your parking ends at <b>${T(60)}</b>, in 10 minutes. Stay longer?`); day('Today, 11:20 am'); put('30', true); open = false; answer('30'); } else { put(`Your parking ends at <b>${T(60)}</b>, in 10 minutes. Stay longer?`); offer(); }
+if (st === 'added') { put('30', true); answer('30'); } if (st === 'too-long') { put('4 hours', true); answer('4 hours'); } if (st === 'not-understood') { put('yes please', true); answer('yes please'); }
+</script>
+</body>
+</html>

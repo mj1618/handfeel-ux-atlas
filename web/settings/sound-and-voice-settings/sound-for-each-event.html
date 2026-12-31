@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sound for each event</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+.strip { display: inline-flex; align-items: center; height: 14px; } .strip i { height: 100%; } .strip .on { border-radius: 3px; background: currentColor; }
+/* this option */
+main { max-width: 860px; } .ev { display: grid; grid-template-columns: 44px minmax(0, 1fr) 150px 190px; align-items: center; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line); } .ev:last-child { border-bottom: 1px solid var(--line); } .ev.is-head { padding: 0 0 8px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .ev .ui-btn { justify-content: space-between; width: 100%; } .ev .ui-btn > span:first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; } .same { grid-column: 2 / -1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .same .ui-icon { color: var(--warn); }
+.ui-menu .strip { margin-left: auto; padding-left: 12px; } .ui-menu__item .strip { color: var(--text-muted); } .hush { margin-bottom: 20px; }
+@media (max-width: 700px) { .ev { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); } .ev.is-head { display: none; } .ev__n { grid-column: 2 / -1; } .ev .b1 { grid-column: 2; } .ev .strip { display: none; } .ui-menu .strip { display: inline-flex; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">Which sound means what</h1>
+  <div class="ev is-head" aria-hidden="true"><span></span><span>When</span><span>Sound</span><span>Buzz</span></div>
+  <ul id="list"></ul>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-sound" popover></div>
+<div class="ui-menu ui-menu--sheet" id="m-buzz" popover></div>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* Sounds are made here, so nothing is loaded. In a product they are short files. */
+let ctx, bus; const sound = () => { ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+const hush = () => { if (bus) { bus.gain.cancelScheduledValues(ctx.currentTime); bus.gain.setTargetAtTime(0, ctx.currentTime, .02); bus = null; } };
+const note = (f, at, len, { type = 'sine', vol = .3, to = bus } = {}) => { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(to); o.start(t); o.stop(t + len + .02); };
+const start = (vol = .8) => { sound(); hush(); bus = ctx.createGain(); bus.gain.value = vol; bus.connect(ctx.destination); return bus; };
+const TUNES = { Chime: [[880, 0, .7], [1175, .14, .9]], Bell: [[1319, 0, 1.4], [2637, 0, .5, .1]], Drop: [[1400, 0, .09], [700, .07, .22]], Marimba: [[523, 0, .3], [659, .12, .3], [784, .24, .5]], Knock: [[190, 0, .1, .7], [190, .16, .1, .7]], Harp: [[392, 0, .9], [494, .09, .9], [587, .18, .9], [784, .27, 1.2]], Alarm: [[988, 0, .18], [740, .22, .18], [988, .44, .18], [740, .66, .3]], Horn: [[294, 0, .5, .4], [370, .04, .5, .3]] };
+const lasts = (name) => Math.max(0, ...(TUNES[name] || []).map((n) => n[1] + n[2])) * 1000;
+const ring = (name, vol = .8) => { if (!TUNES[name]) return 0; start(vol); TUNES[name].forEach(([f, at, len, v = .3]) => note(f, at, len, { vol: v, type: ['Marimba', 'Knock', 'Horn'].includes(name) ? 'triangle' : 'sine' })); return lasts(name); };
+/* A buzz: [on, off, on ...] in ms. Phones without vibration, and computers, hear a low hum. */
+const buzz = (p, hum = true) => { if (!p.length) return 0; navigator.vibrate?.(p); if (hum) { if (!bus) start(.8); let at = 0; p.forEach((ms, i) => { if (i % 2 === 0) { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at / 1000; o.type = 'square'; o.frequency.value = 75; g.gain.setValueAtTime(.12, t); g.gain.setValueAtTime(0, t + ms / 1000); o.connect(g).connect(bus); o.start(t); o.stop(t + ms / 1000 + .02); } at += ms; }); } return p.reduce((a, b) => a + b, 0); };
+const strip = (p) => `<span class="strip" aria-hidden="true">${p.map((ms, i) => `<i class="${i % 2 ? '' : 'on'}" style="width:${Math.round(ms / 14)}px"></i>`).join('')}</span>`;
+/* ---- this option ---- */
+const BUZZ = { 'No buzz': [], Short: [120], Double: [120, 90, 120], Long: [600], 'Long, short': [500, 110, 120], Triple: [90, 80, 90, 80, 90] }; let E, open = 0, timer, on = -1;
+const twin = (i) => { const a = E[i]; return a.s === 'No sound' ? -1 : E.findIndex((b, k) => k < i && b.s === a.s && b.b === a.b); };
+const free = (i) => Object.keys(TUNES).find((n) => !E.some((x) => x.s === n));
+const draw = () => { $('#list').innerHTML = E.map((x, i) => { const t = twin(i); return `<li class="ev"><button class="play ${on === i ? 'is-on' : ''}" type="button" data-play="${i}" aria-label="Play ${x.n}">${icon('play')}</button><span class="ev__n"><b>${x.n}</b></span><button class="ui-btn b1" type="button" data-ui-menu="m-sound" data-e="${i}" id="s${i}" aria-label="Sound for ${x.n}: ${x.s}"><span>${x.s}</span>${icon('chevron-down', 'sm')}</button><button class="ui-btn b2" type="button" data-ui-menu="m-buzz" data-e="${i}" id="b${i}" aria-label="Buzz for ${x.n}: ${x.b}"><span>${x.b}${strip(BUZZ[x.b])}</span>${icon('chevron-down', 'sm')}</button>${t >= 0 ? `<p class="same">${icon('alert', 'sm')}Sounds the same as ${E[t].n}. <button class="ui-link" type="button" data-fix="${i}">Use ${free(i)}</button></p>` : ''}</li>`; }).join(''); };
+const play = (i) => { const x = E[i]; clearTimeout(timer); hush(); on = i; $$('[data-play]').forEach((b, k) => b.classList.toggle('is-on', k === i)); const ms = Math.max(ring(x.s), BUZZ[x.b].length ? buzz(BUZZ[x.b], x.s === 'No sound') : 0); timer = setTimeout(() => { on = -1; $$('.play.is-on').forEach((b) => b.classList.remove('is-on')); }, ms || 200); if (!ms) ui.toast(`${x.n} makes no sound and no buzz`); };
+const fill = (i) => { open = i; const x = E[i]; $('#m-sound').innerHTML = `<div class="ui-menu__label">${x.n}</div>` + ['No sound', ...Object.keys(TUNES)].map((n) => { const u = E.find((o, k) => k !== i && o.s === n && n !== 'No sound'); return `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === x.s}" data-s="${n}">${icon('check')}<span>${n}</span>${u ? `<span class="ui-menu__end">${u.n}</span>` : ''}</button>`; }).join(''); $('#m-buzz').innerHTML = `<div class="ui-menu__label">${x.n}</div>` + Object.entries(BUZZ).map(([n, p]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === x.b}" data-b="${n}">${icon('check')}<span>${n}</span>${strip(p)}</button>`).join(''); };
+document.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-e]'); if (b) fill(+b.dataset.e); }, true); document.addEventListener('click', (e) => { const b = e.target.closest('[data-e]'); if (b && !e.detail) fill(+b.dataset.e); }, true); document.addEventListener('focusin', (e) => { const b = e.target.closest?.('[data-e]'); if (b) fill(+b.dataset.e); });
+const chose = (key, v, id) => { E[open][key] = v; ui.hide($(key === 's' ? '#m-sound' : '#m-buzz')); draw(); $('#' + id + open).focus(); play(open); };
+$('#m-sound').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) chose('s', b.dataset.s, 's'); }); $('#m-buzz').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) chose('b', b.dataset.b, 'b'); });
+$('#list').addEventListener('click', (e) => { const p = e.target.closest('[data-play]'), f = e.target.closest('[data-fix]'); if (p) play(+p.dataset.play); if (f) { const i = +f.dataset.fix; E[i].s = free(i); draw(); $('#s' + i).focus(); play(i); } });
+onState((st) => { E = [['New order', 'Marimba', 'Double'], ['Payment failed', 'Alarm', 'Long'], ['Message from a customer', 'Drop', 'Short'], ['Almost sold out', 'Knock', 'No buzz'], ['Daily summary', 'No sound', 'No buzz']].map(([n, s, b]) => ({ n, s, b })); if (st === 'two-sound-the-same') Object.assign(E[2], { s: 'Marimba', b: 'Double' }); if (st === 'buzz-only') E.forEach((x) => { x.s = 'No sound'; }); on = -1; draw(); fill(0); });
+</script>
+</body>
+</html>

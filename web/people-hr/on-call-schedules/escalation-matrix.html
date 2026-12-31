@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escalation matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pc1{--p:var(--c1)}.pc2{--p:var(--c2)}.pc3{--p:var(--c3)}.pc4{--p:var(--c4)}.pc5{--p:var(--c5)}.pc6{--p:var(--c6)}
+.end-note{margin-top:var(--sp-6)}
+.mx { width: 100%; border-collapse: collapse; }
+.mx th { text-align: left; font-weight: 400; vertical-align: bottom; }
+.mx thead th { padding: 0 var(--sp-3) var(--sp-3); }
+.mx thead b { display: block; font-size: var(--fs-14); }
+.mx thead span { font-size: var(--fs-13); color: var(--text-muted); }
+.mx tbody th { padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; width: 32%; vertical-align: middle; }
+.mx tbody th b { display: block; font-size: var(--fs-16); }
+.mx tbody tr { border-top: 1px solid var(--line); }
+.mx td { padding: var(--sp-2) var(--sp-1); }
+.cell { width: 100%; min-height: 52px; display: flex; align-items: center; padding: 0 var(--sp-3); border: 1px solid transparent; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) var(--heat), var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; text-align: left; cursor: pointer; }
+.cell:hover { border-color: var(--line-field); }
+.cell.is-now { font-weight: 600; }
+.cell.is-off { color: var(--text-muted); font-size: var(--fs-14); }
+.cell .lv { display: none; }
+tr.is-on th b { color: var(--accent); }
+.sel { all: unset; cursor: pointer; display: block; width: 100%; border-radius: var(--r-sm); }
+.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sel:hover b { text-decoration: underline; }
+.when { display: grid; gap: var(--sp-3); }
+.when h2 { font-size: var(--fs-16); margin: 0; }
+.when ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+.when time { display: block; font-size: var(--fs-20); font-weight: 600; }
+@media (max-width: 760px) {
+  .mx, .mx tbody { display: block; } .mx thead { display: none; }
+  .mx tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: var(--sp-4) 0; gap: var(--sp-1); }
+  .mx tbody th { grid-column: 1 / -1; width: auto; padding: 0 0 var(--sp-2); } .mx td { padding: 0; }
+  .cell { display: grid; align-content: center; min-height: 60px; } .cell .lv { display: block; font-size: var(--fs-12); font-weight: 400; color: var(--text-muted); }
+  .when ol { grid-template-columns: minmax(0, 1fr); } .when li { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Escalation matrix</h1></div>
+    <p class="ui-pagehead__lead">When a problem is still open, this is who hears about it, and after how long.</p></header>
+  <table class="mx"><thead><tr><th scope="col"><span class="ui-sr">Priority</span></th></tr></thead><tbody id="rows"></tbody></table>
+  <section class="when" id="when" aria-live="polite"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="times" popover aria-label="After how long"></div>
+<script>
+/* Shared by all options: the people, and time as hours since Monday 28 December 2026, 0:00 */
+const P = {
+  priya: { n: 'Priya Raghunathan', i: 'PR', c: 5, tel: '0491 570 006' },
+  tom: { n: 'Tom Whitfield', i: 'TW', c: 1, tel: '0491 570 156' },
+  aisha: { n: 'Aisha Karim', i: 'AK', c: 3, tel: '0491 570 157' },
+  lukas: { n: 'Lukas Brandt', i: 'LB', c: 2, tel: '0491 570 158' },
+  mei: { n: 'Mei Tanaka', i: 'MT', c: 4, tel: '0491 570 159' },
+  ravi: { n: 'Ravi Menon', i: 'RM', c: 6, tel: '0491 570 110' }
+};
+const first = id => P[id].n.split(' ')[0];
+const $ = id => document.getElementById(id);
+const NOW = 14 + 10 / 60, DAY = 24, WEEK = 168;
+const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dateOf = h => new Date(2026, 11, 28 + Math.floor(h / 24));
+const dow = h => DN[((Math.floor(h / 24) % 7) + 7) % 7];
+const dayText = h => { const d = dateOf(h); return `${dow(h)} ${d.getDate()} ${MN[d.getMonth()]}`; };
+const timeText = h => { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440, H = Math.floor(m / 60), M = m % 60; return `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const when = h => `${dayText(h)}, ${timeText(h)}`;
+const avatar = (id, size = '') => `<span class="ui-avatar ui-avatar--${P[id].c} ${size}" aria-hidden="true">${P[id].i}</span>`;
+/* people take turns: one after the other, len hours each */
+const turns = (people, start, len, from, to) => { const out = []; for (let k = Math.floor((from - start) / len); start + k * len < to; k++) out.push({ a: start + k * len, b: start + (k + 1) * len, who: people[((k % people.length) + people.length) % people.length] }); return out; };
+/* what counts: the first list that has somebody wins; gaps come out with who: null */
+function resolve(lists, from, to) {
+  const cuts = [...new Set([from, to, ...lists.flat().flatMap(s => [s.a, s.b])])].filter(x => x >= from && x <= to).sort((x, y) => x - y), out = [];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const a = cuts[i], b = cuts[i + 1]; let hit = null, src = -1;
+    lists.some((l, n) => { const s = l.find(s => s.a <= a && s.b >= b); if (s) { hit = s; src = n; } return !!s; });
+    const last = out[out.length - 1];
+    if (last && last.who === (hit ? hit.who : null) && last.src === src) last.b = b; else out.push({ a, b, who: hit ? hit.who : null, src });
+  }
+  return out;
+}
+const LV = [['Service desk', 'Ravi Menon'], ['On-call specialist', 'Priya Raghunathan'], ['IT manager', 'Mei Tanaka'], ['Director', 'Helena Marsh']];
+const TIMES = [[0, 'At once'], [5, '5 min'], [15, '15 min'], [30, '30 min'], [60, '1 hour'], [120, '2 hours'], [240, '4 hours'], [480, '8 hours'], [1440, '1 day'], [2880, '2 days'], [null, 'Not told']];
+let R = [
+  { id: 'p1', n: 'Critical', d: 'Nobody can order or pay', t: [0, 0, 30, 60] },
+  { id: 'p2', n: 'High', d: 'Part of the shop is down, or very slow', t: [0, 30, 120, 480] },
+  { id: 'p3', n: 'Normal', d: 'One person or one order is stuck', t: [0, 480, 1440, null] },
+  { id: 'p4', n: 'Low', d: 'A question or a wish', t: [0, 2880, null, null] }
+];
+let on = ui.state === 'normal-problem' ? 2 : 0, cur = [0, 0];
+if (ui.state === 'long-names') { R[0].d = 'Nobody in any country can order, pay, or see an order that was already placed'; LV[1][1] = 'Alexandria Montgomery-Vandenberghe'; }
+const text = m => TIMES.find(t => t[0] === m)[1];
+document.querySelector('.mx thead tr').insertAdjacentHTML('beforeend', LV.map(([a, b]) => `<th scope="col"><b>${a}</b><span>${b}</span></th>`).join(''));
+function draw() {
+  $('rows').innerHTML = R.map((r, i) => `<tr class="${i === on ? 'is-on' : ''}"><th scope="row"><button class="sel" data-row="${i}" aria-pressed="${i === on}"><b>${r.n}</b><span class="ui-small ui-muted">${r.d}</span></button></th>${r.t.map((m, k) => `<td><button class="cell ${m === 0 ? 'is-now' : m === null ? 'is-off' : ''}" style="--heat:${m === null ? 0 : m === 0 ? 25 : m <= 30 ? 20 : m <= 120 ? 12 : 6}%" data-cell="${i},${k}" aria-haspopup="menu" aria-label="${r.n}, ${LV[k][0]}: ${text(m)}. Change"><span class="lv">${LV[k][0]}</span>${text(m)}</button></td>`).join('')}</tr>`).join('');
+  const r = R[on]; $('when').innerHTML = `<h2>${r.n} problem reported now, at 2:10 pm</h2><ol>${LV.map(([a, b], k) => r.t[k] === null ? '' : `<li><time>${clock(r.t[k])}</time><span><span class="ui-strong">${b}</span><br><span class="ui-small ui-muted">${a}</span></span></li>`).join('')}</ol>`;
+}
+const clock = m => { const h = NOW + m / 60; return h < 24 ? timeText(h) : `${dow(h)} ${timeText(h)}`; };
+function openCell(b) {
+  const [i, k] = cur = b.dataset.cell.split(',').map(Number), t = R[i].t, lo = Math.max(0, ...t.slice(0, k).filter(x => x !== null)), hi = Math.min(Infinity, ...t.slice(k + 1).filter(x => x !== null));
+  $('times').innerHTML = `<div class="ui-menu__label">${R[i].n}: ${LV[k][0]}</div>` + TIMES.filter(([m]) => m === null ? k > 0 && t.slice(k + 1).every(x => x === null) : m >= lo && m <= hi).map(([m, x]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${m === t[k]}" data-m="${m}">${ui.icon('check')}<span>${m === null || m === 0 ? x : 'After ' + x}</span></button>`).join('');
+  ui.open('times', b);
+}
+$('rows').addEventListener('click', e => { const c = e.target.closest('[data-cell]'), r = e.target.closest('[data-row]'); if (c) openCell(c); if (r) { on = +r.dataset.row; draw(); document.querySelector(`[data-row="${on}"]`).focus(); } });
+$('times').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; const [i, k] = cur, old = R[i].t.slice(), m = b.dataset.m === 'null' ? null : +b.dataset.m; ui.hide($('times')); if (m === old[k]) return; R[i].t[k] = m; on = i; draw(); document.querySelector(`[data-cell="${i},${k}"]`).focus();
+  ui.toast(`${R[i].n}: ${LV[k][0]} ${m === null ? 'is not told' : m === 0 ? 'is told at once' : 'is told after ' + text(m)}`, { kind: 'good', action: 'Undo', onAction() { R[i].t = old; draw(); } }); });
+draw();
+if (ui.state === 'change-a-time') queueMicrotask(() => openCell(document.querySelector('[data-cell="1,1"]')));
+</script>
+</body>
+</html>

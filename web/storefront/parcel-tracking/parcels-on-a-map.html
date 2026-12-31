@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcels on a map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; } legend { padding: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); } b { font-weight: var(--fw-strong); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > *, main > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .acts .ui-btn { flex: none; }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 24px; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+/* this option */
+main { max-width: 1240px; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 24px; align-items: start; } header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.row { border-bottom: 1px solid var(--line); } .row:first-child { border-top: 1px solid var(--line); } .row > button { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; min-height: 64px; padding: 10px 12px; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; } .row > button:hover { background: var(--wash-1); } .row > button[aria-pressed=true] { background: var(--wash-accent); } .row > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row b { overflow-wrap: anywhere; } .row .wh { font-size: var(--fs-13); text-align: end; max-width: 92px; } .far { padding: 20px 12px 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .more { padding: 4px 12px 14px 52px; background: var(--wash-accent); }
+.no { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-field); font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } [aria-pressed=true] > .no { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+#map { position: relative; height: 600px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } #map > svg { position: absolute; inset: 0; width: 100%; height: 100%; } #pins button { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; } #pins .no { width: 32px; height: 32px; background: var(--surface-float); box-shadow: var(--shadow); color: var(--text); } #pins [aria-pressed=true] { z-index: 2; } #pins [aria-pressed=true] .no { width: 40px; height: 40px; background: var(--primary); color: var(--on-primary); } #pins button:hover .no { outline: 2px solid var(--accent); } #pins button:focus-visible { outline: 0; } #pins button:focus-visible .no { outline: 2px solid var(--accent); outline-offset: 3px; }
+#home { position: absolute; left: 0; top: 0; margin: -16px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--strong); color: var(--on-strong); pointer-events: none; }
+.land { fill: color-mix(in oklab, var(--text) 5%, var(--surface)); } .park { fill: color-mix(in oklab, var(--good) 16%, var(--surface)); } .sea { fill: color-mix(in oklab, var(--info) 18%, var(--surface)); } .rd { stroke: var(--surface); fill: none; stroke-linecap: round; } .town { fill: color-mix(in oklab, var(--text) 13%, var(--surface)); } #map text { fill: var(--text); font: 500 11px var(--font-ui); stroke: color-mix(in oklab, var(--text) 5%, var(--surface)); stroke-width: 3; paint-order: stroke; } .way { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; fill: none; }
+.age { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } #map { height: 320px; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main><header><h1 id="sum"></h1><span class="ui-segment" id="seg" role="group" aria-label="Part of the map"><button data-value="near" aria-pressed="true">Near you</button><button data-value="all" aria-pressed="false">Everywhere</button></span></header>
+<ul id="list"></ul><div id="map" role="group" aria-label="Map of your parcels"><svg id="svg" aria-hidden="true"></svg><span id="home" role="img" aria-label="Home"><i data-ui-icon="home sm"></i></span><div id="pins"></div><p class="age" id="age" hidden></p></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const show = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+// Six parcels on their way to 14 Albert Street, from three invented carriers. It is 1:05 pm.
+const PARCELS = [
+  { id: 'lamp', name: 'Desk lamp', shop: 'Harrow Street', by: 'Northway', no: 'NW4827193605', group: 'Waiting for you', when: 'Until Tue 5 Jan', now: 'At Corner News, 118 Albert Street', log: [['Today, 12:50 pm', 'Handed to Corner News'], ['Today, 11:42 am', 'Nobody was home'], ['Sat 26 Dec', 'Sent by Harrow Street']] },
+  { id: 'shoes', name: 'Running shoes', shop: 'Fernhill Sports', by: 'Swiftline', no: 'SL771204583', group: 'Today', when: '2 to 4 pm', now: 'On the van, 6 stops before you', log: [['Today, 7:30 am', 'On the van'], ['Yesterday', 'Reached the Brunel depot'], ['Thu 24 Dec', 'Sent by Fernhill Sports']] },
+  { id: 'coffee', name: 'Coffee beans, 1 kg', shop: 'Ondine Roasters', by: 'City Post', no: 'CP302118846AU', group: 'Tomorrow', when: 'By 5 pm', now: 'At the Ansley sorting centre', log: [['Today, 4:10 am', 'Reached the Ansley sorting centre'], ['Yesterday', 'Sent by Ondine Roasters']] },
+  { id: 'coat', name: 'Winter coat', shop: 'Marlow and Finch', by: 'Swiftline', no: 'SL771198420', group: 'This week', when: 'Wed 30 Dec', late: '2 days late', now: 'At the Brunel depot, waiting for a van', log: [['Today, 8:02 am', 'Not on a van today, planned for Wednesday'], ['Sat 26 Dec', 'Reached the Brunel depot'], ['Wed 23 Dec', 'Sent by Marlow and Finch']] },
+  { id: 'case', name: 'Phone case', shop: 'Kitlane', by: 'City Post', no: 'CP884016235AU', group: 'Next week', when: '6 to 9 Jan', now: 'At customs, Port Ansley', log: [['Wed 23 Dec', 'Reached customs at Port Ansley'], ['Mon 14 Dec', 'Sent by Kitlane']] },
+  { id: 'book', name: 'Cookbook', shop: 'Pellrowe Books', by: 'Northway', no: 'NW4827190011', group: 'Delivered', when: 'Today, 9:20 am', now: 'Left at the front door', done: true, log: [['Today, 9:20 am', 'Left at the front door'], ['Yesterday', 'Reached the Brunel depot'], ['Wed 23 Dec', 'Sent by Pellrowe Books']] },
+];
+/* this option */
+// Two drawn maps, each with its own places
+const VIEW = { near: { w: 620, h: 460, home: [330, 262] }, all: { w: 620, h: 460, home: [214, 300] } };
+const AT = { lamp: { near: [262, 286], all: [196, 318] }, shoes: { near: [470, 176], all: [262, 282] }, coat: { near: [118, 120], all: [170, 256] }, coffee: { all: [372, 176] }, case: { all: [512, 262] } };
+const MORE = { lamp: ['600 m from home, 8 minutes on foot. Open until 6 pm.', 'Directions'], shoes: ['Van seen at 1:02 pm. It has 6 stops before yours.', ''], coat: ['3 km from home. You cannot collect here.', ''], coffee: ['40 km away. It leaves tonight.', ''], case: ['90 km away. It has waited at customs since Wed 23 Dec.', ''] };
+const MAPS = {
+  near: `<path class="land" d="M-400-400H1100V900H-400z"/><path class="park" d="M360 40l150-10 10 90-152 14zM150 330l90-4-4 92-90 0z"/><path class="sea" d="M-400 440Q100 400 330 436T1100 420V900H-400z"/><g class="rd"><path stroke-width="14" d="M-400 306L1100 240M-400 190L1100 90M300-400L286 430"/><path stroke-width="9" d="M-400 372L1100 350M120-400L104 400M470-400L462 420M590-400V420"/><path stroke-width="5" d="M200-100L190 380M390 60L380 420M-400 60H300M120 250H470"/></g><text x="372" y="276" transform="rotate(-2 372 276)">Albert Street</text><text x="146" y="172" transform="rotate(-4 146 172)">High Street</text><text x="400" y="80">Mill Park</text><text x="136" y="104">Brunel depot</text>`,
+  all: `<path class="land" d="M-400-400H1100V900H-400z"/><path class="sea" d="M540-400C500-100 590 60 540 170S470 330 560 470 480 700 520 900H1100V-400z"/><path class="park" d="M40 40q90-30 140 40t-60 90-120-20zM330 350q60-30 90 20t-50 60-70-30z"/><g class="town"><path d="M160 240h100v90H160zM340 150h60v50h-60zM490 240h34v46h-34zM80 390h50v40H80z"/></g><g class="rd"><path stroke-width="8" d="M-400 420L105 410 214 300 372 176 512 262M372 176L330-400M214 300L-400 200"/></g><text x="168" y="346">Brunel</text><text x="346" y="216">Ansley</text><text x="446" y="304">Port Ansley</text><text x="80" y="446">Westmere</text>` };
+let view = 'near', sel = ''; const list = PARCELS.filter((p) => !p.done).sort((a, b) => !AT[a.id].near - !AT[b.id].near), num = (id) => list.findIndex((p) => p.id === id) + 1;
+function place() {
+  const m = $('#map').getBoundingClientRect(), v = VIEW[view]; if (!m.width) return; const s = Math.max(m.width / v.w, m.height / v.h), W = m.width / s, H = m.height / s;
+  const xs = [v.home, ...Object.values(AT).map((a) => a[view]).filter(Boolean)].map((p) => p[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2, x0 = Math.max(0, Math.min(v.w - W, mid - W / 2)), y0 = (v.h - H) / 2 - (H < v.h ? 20 : 0);
+  $('#svg').setAttribute('viewBox', `${x0} ${y0} ${W} ${H}`); const at = ([x, y]) => `translate(${(x - x0) * s}px, ${(y - y0) * s}px)`;
+  $('#home').style.transform = at(v.home); $$('#pins button').forEach((b) => { const p = AT[b.dataset.id][view]; b.hidden = !p; if (p) b.style.transform = at(p); });
+}
+function draw() {
+  const here = list.filter((p) => AT[p.id][view]);
+  $('#sum').textContent = view === 'near' ? `${here.length} parcels near you` : `${list.length} parcels on the way`;
+  $('#svg').innerHTML = MAPS[view] + (sel === 'lamp' && view === 'near' ? '<path class="way" d="M330 262L332 277 262 281"/>' : sel === 'shoes' && view === 'near' ? '<path class="way" d="M470 176L466 268 332 274"/>' : '');
+  $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
+  $$('.row').forEach((r) => { const on = r.dataset.row === sel; r.firstChild.setAttribute('aria-pressed', on); r.lastChild.hidden = !on; }); $$('#pins button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === sel));
+  $('#age').hidden = ui.state !== 'old-position'; $('#age').textContent = 'Van last seen at 11:20 am'; place();
+}
+$('#list').innerHTML = list.map((p, i) => `${i && !AT[p.id].near && AT[list[i - 1].id].near ? '<li class="far">Further away</li>' : ''}<li class="row" data-row="${p.id}"><button data-id="${p.id}" aria-pressed="false"><span class="no">${num(p.id)}</span><span class="t"><b>${p.name}</b><span class="q">${p.now}</span></span><span class="wh">${/Today|Tomorrow/.test(p.group) ? p.group + '<br>' + p.when.toLowerCase() : p.when}</span></button><div class="more g" hidden><p>${MORE[p.id][0]}</p>${MORE[p.id][1] ? `<div class="acts"><button class="ui-btn ui-btn--sm" data-demo>${MORE[p.id][1]}</button><button class="ui-btn ui-btn--sm" data-demo>Show pick-up code</button></div>` : ''}</div></li>`).join('');
+$('#pins').innerHTML = list.map((p) => `<button data-id="${p.id}" aria-label="${num(p.id)}, ${p.name}, ${p.now}"><span class="no">${num(p.id)}</span></button>`).join('');
+const pick = (id, from) => { sel = sel === id ? '' : id; if (sel && !AT[sel][view]) view = 'all'; draw(); if (from === 'pin' && sel) { const r = $(`[data-row=${sel}]`), b = r.getBoundingClientRect(); if (b.bottom > innerHeight) r.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id, b.closest('#pins') ? 'pin' : 'row'); });
+$('#seg').addEventListener('ui:change', (e) => { view = e.detail.value; if (sel && !AT[sel][view]) sel = ''; draw(); });
+addEventListener('resize', place);
+document.addEventListener('ui:state', () => { const s = ui.state; view = s === 'everywhere' ? 'all' : 'near'; sel = { chosen: 'lamp', 'old-position': 'shoes' }[s] || ''; $('[data-row=shoes] .more p').textContent = s === 'old-position' ? 'The van has not sent its place since 11:20 am. It may be somewhere else now.' : MORE.shoes[0]; draw(); });
+</script>
+</body>
+</html>

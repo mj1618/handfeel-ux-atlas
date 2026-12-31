@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing parcel: ask the sender to open the search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol, fieldset { padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; } legend { padding: 0; }
+p, li { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bad { color: var(--bad); } b { font-weight: var(--fw-strong); }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 2px; } .g > *, .t > *, main > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .acts .ui-btn { flex: none; }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 24px; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+/* this option */
+main { max-width: 640px; } .lead { font-size: var(--fs-16); line-height: 26px; } .msg { min-height: 236px; field-sizing: content; } #view { display: grid; gap: 28px; } .go { display: grid; gap: 8px; } .who { display: grid; gap: 0; border-top: 1px solid var(--line); } .who li { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; } .who li > :first-child { font-weight: var(--fw-strong); } .who .is-next, .who .is-next > :first-child { color: var(--text-muted); font-weight: 400; } .who time { font-size: var(--fs-13); color: var(--text-muted); text-align: end; }
+@media (max-width: 480px) { .who li { grid-template-columns: minmax(0, 1fr) auto; } .who li > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main><div id="view"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date, icon = ui.icon;
+const TODAY = D.iso(D.today()), plus = (iso, n) => D.iso(D.addDays(D.fromIso(iso), n));
+const day = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const longDay = (iso) => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; };
+const show = (el) => { scrollTo(0, 0); el?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-demo]')) { e.preventDefault(); ui.toast('That page is not part of this demo', { kind: 'info' }); } });
+/* this option */
+let V; const TEXT = `Hello,
+
+my cookbook (order 4176, $46.00) is marked as delivered on Monday 28 December at 9:20 am, but it did not reach me.
+
+Tracking number: NW4827190011, Northway
+Left at: front door, says the driver
+I looked: side gate, mailbox, neighbours at 12 and 16
+
+Please ask Northway to search for it. If it is not found, please send it again.
+
+Nadia Ferreira, 14 Albert Street, Brunel 3056`;
+const row = (w, t, d, k) => `<li class="${k ? 'is-' + k : ''}"${k === 'now' ? ' aria-current="step"' : ''}><span>${w}</span><span>${t}</span><time>${d}</time></li>`;
+function draw(focus) {
+  const v = $('#view'), a = V.at;
+  if (a === 'write') v.innerHTML = `<header class="g"><h1 tabindex="-1">Only the shop can start the search</h1><p class="lead">Northway takes a missing parcel from whoever paid for sending it. That is Pellrowe Books. The message is ready.</p></header>
+    <form class="g" id="f"><div class="ui-field"><label class="ui-label" for="want">If it is not found</label><span class="ui-select"><select id="want"><option value="again">Send it again</option><option value="money">Pay me back</option></select></span></div><div class="ui-field"><label class="ui-label" for="msg">Message to Pellrowe Books</label><textarea class="ui-textarea msg" id="msg">${h(V.text)}</textarea></div><div class="go"><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send to Pellrowe Books</button></div><p class="q">Goes to help@pellrowe.example. They usually answer within a day.</p></div></form>`;
+  if (a !== 'write') {
+    const H = { sent: ['Pellrowe Books has your message', 'They ask Northway to search. If you hear nothing by Wednesday 30 December, we remind you.'], silent: ['No answer from Pellrowe Books yet', 'Two days have gone by. You bought from the shop, not from Northway, so remind them.'], searching: ['Northway is searching', 'Pellrowe Books started the search yesterday. Northway has until Tuesday 5 January to answer.'], solved: ['Pellrowe Books sends it again', 'Northway did not find the first parcel. The new one comes on Monday 11 January, at no cost to you.'] }[a];
+    const L = { sent: [['You', 'Sent the message', 'Today', 'done'], ['Pellrowe Books', 'Has to start the search', 'By Wed 30 Dec', 'now'], ['Northway', 'Searches, then answers the shop', 'About 5 days', 'next'], ['Pellrowe Books', V.want === 'money' ? 'Pays you back if it is not found' : 'Sends it again if it is not found', '', 'next']], silent: [['You', 'Sent the message', 'Mon 28 Dec', 'done'], ['Pellrowe Books', 'Has not answered', '2 days', 'now'], ['Northway', 'Cannot start without the shop', '', 'next']], searching: [['You', 'Sent the message', 'Mon 28 Dec', 'done'], ['Pellrowe Books', 'Started the search', 'Tue 29 Dec', 'done'], ['Northway', 'Asks the driver and looks in the depot', 'By Tue 5 Jan', 'now'], ['Pellrowe Books', 'Sends it again if it is not found', '', 'next']], solved: [['Pellrowe Books', 'Started the search', 'Tue 29 Dec', 'done'], ['Northway', 'Did not find it', 'Tue 5 Jan', 'done'], ['Pellrowe Books', 'Sent it again', 'Thu 7 Jan', 'now']] }[a];
+    v.innerHTML = `<header class="g"><h1 tabindex="-1">${H[0]}</h1><p class="lead">${H[1]}</p></header><section class="g"><h2>Whose turn it is</h2><ol class="who">${L.map((l) => row(...l)).join('')}</ol></section><div class="acts">${a === 'silent' ? '<button class="ui-btn ui-btn--primary" id="nudge">Remind them</button><button class="ui-btn" id="bank">Ask your bank for the money</button>' : a === 'solved' ? '<button class="ui-btn" data-demo>Follow the new parcel</button>' : '<button class="ui-btn" id="here">It turned up</button><button class="ui-btn ui-btn--ghost" id="read">Read the message</button>'}</div>`;
+  }
+  if (focus) { show($('h1', v)); ui.settle(v); }
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'msg') V.text = e.target.value; });
+document.addEventListener('change', (e) => { if (e.target.id === 'want') { V.want = e.target.value; const m = $('#msg'), a = 'please send it again', b = 'please pay me back'; const t = V.want === 'money' ? m.value.replace(a, b) : m.value.replace(b, a); if (t !== m.value) { ui.write(m, t); V.text = t; } } });
+document.addEventListener('submit', (e) => { e.preventDefault(); if (!$('#msg').value.trim()) return $('#msg').focus(); $('#go').setAttribute('aria-busy', 'true'); setTimeout(() => { V.at = 'sent'; draw(true); ui.toast('Sent to Pellrowe Books', { action: 'Undo', onAction: () => { V.at = 'write'; draw(true); } }); }, 600); });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#nudge')) { V.at = 'sent'; draw(true); ui.toast('Reminder sent, with your first message'); }
+  if (e.target.closest('#bank')) ui.toast('Card payments can often be disputed when goods never came. Your bank tells you how.', { ms: 10000 });
+  if (e.target.closest('#here')) { ui.toast('Good. We told Pellrowe Books to stop the search.', { kind: 'good' }); e.target.closest('#here').disabled = true; }
+  if (e.target.closest('#read')) { $('#mt').textContent = V.text; ui.open('md', e.target); }
+});
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--sheet" id="md" aria-labelledby="md-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="md-h">Your message</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="mt" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></div></dialog>');
+document.addEventListener('ui:state', () => { const s = ui.state; V = { at: { sent: 'sent', 'no-answer': 'silent', searching: 'searching', 'sent-again': 'solved' }[s] || 'write', text: TEXT, want: 'again' }; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe actions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 1080px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 36px; align-items: start; }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 12px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c12 { grid-column: 1 / -1; } .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .note { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { main { padding: 16px 16px 48px; gap: 28px; } .c4, .c5, .c7 { grid-column: 1 / -1; } }
+  .list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .sw { position: relative; overflow: hidden; } .sw + .sw { border-top: 1px solid var(--line); }
+  .front { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 76px; padding: 14px 8px 14px 16px; background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default; }
+  .front.glide { transition: transform var(--dur-2) var(--ease-out); }
+  .msg { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-sm); cursor: pointer; }
+  .msg > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .msg b { font-weight: var(--fw-regular); } .is-new .msg b { font-weight: var(--fw-strong); } .msg b::before { content: ''; display: none; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px; } .is-new .msg b::before { display: inline-block; }
+  .msg span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .msg[aria-expanded="true"] span { white-space: normal; }
+  .front time { flex: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 22px; white-space: nowrap; } .front .ui-btn--icon { flex: none; margin-top: -4px; }
+  .back { position: absolute; inset: 0 0 0 auto; display: flex; visibility: hidden; } .back--l { inset: 0 auto 0 0; } .shows-r .back--r, .shows-l .back--l { visibility: visible; }
+  .back button, .back span { flex: 1 1 76px; min-width: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0 4px; border: 0; background: var(--strong); color: var(--on-strong); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); overflow: hidden; cursor: pointer; }
+  .back .arch { background: var(--primary); color: var(--on-primary); } .back :focus-visible { outline-offset: -4px; outline-color: currentColor; } .will .back--r .other { flex: 0 0 0; padding: 0; }
+  .empty { margin: 0; padding: 40px 16px; text-align: center; color: var(--text-muted); }
+  .still { pointer-events: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Swipe actions</h1>
+<section class="cell c7"><h2 id="h">Inbox</h2>
+  <ul class="list" id="list" aria-labelledby="h"></ul>
+  <p class="note">Swipe a message, or drag it with the mouse. The three dots do the same.</p>
+</section>
+<div class="c5 side" id="stages"></div>
+<div class="ui-menu ui-menu--sheet" id="acts" popover aria-label="Message">
+  <button class="ui-menu__item" data-do="unread"><i data-ui-icon="mail"></i><span data-w>Mark as unread</span><kbd>U</kbd></button>
+  <button class="ui-menu__item" data-do="flag"><i data-ui-icon="flag"></i><span data-f>Flag</span><kbd>F</kbd></button>
+  <button class="ui-menu__item" data-do="archive"><i data-ui-icon="archive"></i><span>Archive</span><kbd>E</kbd></button></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const MAIL = [
+  { id: 'priya', who: 'Priya Raghunathan', av: 1, at: '9:12 am', isNew: true, text: 'Could you send invoice INV-2046 to our accounts team as well? They did not get the first one.' },
+  { id: 'malik', who: 'Malik Osei', av: 2, at: '8:47 am', isNew: true, text: 'We can take the delivery on Friday from 7 am. The gate code is the same as last time.' },
+  { id: 'hannah', who: 'Hannah Lindqvist-Abernathy', av: 3, at: '8:05 am', text: 'Thanks, the second quote works for us. When could you start?' },
+  { id: 'duc', who: 'Duc Tran', av: 4, at: 'Sunday', text: 'One box of order 4182 arrived open. Nothing is missing, I only wanted you to know.' },
+  { id: 'rosa', who: 'Rosa Delgado', av: 5, at: 'Saturday', text: 'I booked the long table for twelve on Thursday.' }];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const front = (m, more = true) => `<div class="front"><span class="ui-avatar ui-avatar--lg ui-avatar--${m.av}" aria-hidden="true">${initials(m.who)}</span><button class="msg" aria-expanded="false"><b>${m.who}</b><span>${m.text}</span></button><time>${m.at}</time>${more ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more aria-label="Actions for ${m.who}"><i data-ui-icon="more"></i></button>` : ''}</div>`;
+/* One row that slides. Right edge: two buttons. Left edge: unread. Past the middle, letting go archives. */
+const R = 152, L = 96, still = () => hf.reducedMotion;
+let openRow = null;
+const backs = `<div class="back back--l"><span aria-hidden="true">${ui.icon('mail')}Unread</span></div><div class="back back--r"><button class="other" tabindex="-1" data-do="flag">${ui.icon('flag')}Flag</button><button class="arch" tabindex="-1" data-do="archive">${ui.icon('archive')}Archive</button></div>`;
+function slide(li, x, glide) {
+  const f = li.querySelector('.front'), r = li.querySelector('.back--r'), l = li.querySelector('.back--l');
+  f.classList.toggle('glide', !!glide); f.style.transform = x ? `translateX(${x}px)` : '';
+  if (x) { li.classList.toggle('shows-r', x < 0); li.classList.toggle('shows-l', x > 0); r.style.width = Math.max(R, -x) + 'px'; l.style.width = Math.max(L, x) + 'px'; }
+  else setTimeout(() => { if (!f.style.transform) li.classList.remove('shows-r', 'shows-l'); }, glide ? 190 : 0);
+  li.x = x; for (const b of r.querySelectorAll('button')) b.tabIndex = x === -R ? 0 : -1;
+}
+const shut = () => { if (openRow) { slide(openRow, 0, true); openRow = null; } };
+function swipeable(li, act) {
+  const f = li.querySelector('.front'); let s = null;
+  f.addEventListener('pointerdown', (e) => {
+    if (e.button || !e.isPrimary || (e.pointerType === 'touch' && e.clientX < 24)) return;
+    if (openRow && openRow !== li) shut();
+    s = { x: e.clientX, y: e.clientY, from: li.x || 0, t: e.timeStamp, lock: false }; li.touched?.();
+  });
+  f.addEventListener('pointermove', (e) => {
+    if (!s) return; const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (!s.lock) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (Math.abs(dx) < 10 || Math.abs(dx) < 1.5 * Math.abs(dy)) return; s.lock = true; f.setPointerCapture(e.pointerId); }
+    let x = s.from + dx; if (x > L) x = L + (x - L) * .2; x = Math.max(-li.offsetWidth, x);
+    const will = x < -li.offsetWidth * .55; if (will !== li.classList.contains('will')) { li.classList.toggle('will', will); navigator.vibrate?.(8); }
+    slide(li, x); s.v = (x - (s.last ?? x)) / Math.max(1, e.timeStamp - (s.lt ?? e.timeStamp)); s.last = x; s.lt = e.timeStamp;
+  });
+  const end = (e) => {
+    if (!s) return; const d = s; s = null; if (!d.lock) return;
+    f.dataset.slid = '1'; setTimeout(() => delete f.dataset.slid, 60);
+    const x = li.x; if (e.type === 'pointercancel') { li.classList.remove('will'); slide(li, 0, true); return; }
+    if (li.classList.contains('will')) return act(li, 'archive');
+    if (x > L * .6) { slide(li, 0, true); return act(li, 'unread'); }
+    if (x < -50 || (d.v < -.5 && x < 0)) { slide(li, -R, true); openRow = li; act(li, 'open'); } else { slide(li, 0, true); if (openRow === li) openRow = null; }
+  };
+  f.addEventListener('pointerup', end); f.addEventListener('pointercancel', end);
+  f.addEventListener('click', (e) => { if (f.dataset.slid || (openRow === li && !e.target.closest('[data-more]'))) { e.stopPropagation(); e.preventDefault(); if (!f.dataset.slid) shut(); } }, true);
+  li.querySelector('.back--r').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) act(li, b.dataset.do); });
+}
+document.addEventListener('pointerdown', (e) => { if (openRow && !openRow.contains(e.target)) shut(); });
+/* Takes a row out of the list; the function that comes back puts it in again. */
+async function takeOut(li) {
+  const list = li.parentNode, next = li.nextElementSibling, to = next || li.previousElementSibling, had = li.contains(document.activeElement);
+  if (openRow === li) openRow = null; li.inert = true; li.classList.add('will'); slide(li, -li.offsetWidth, true); li.classList.add('shows-r');
+  if (!still()) { await new Promise((r) => setTimeout(r, 180)); await li.animate([{ height: li.offsetHeight + 'px' }, { height: 0 }], { duration: 160, easing: 'ease-out' }).finished; }
+  li.remove(); li.inert = false; li.classList.remove('will'); slide(li, 0); if (had) to?.querySelector('.msg').focus();
+  return () => { list.insertBefore(li, next?.parentNode === list ? next : null); li.querySelector('.msg').focus(); };
+}
+const list = document.getElementById('list'), menu = document.getElementById('acts');
+let current = null;
+const empty = () => { let e = document.getElementById('none'); if (!list.children.length) { list.insertAdjacentHTML('beforeend', '<li id="none"><p class="empty">All done. New messages arrive here.</p></li>'); } else if (e && list.children.length > 1) e.remove(); };
+async function act(li, what) {
+  const m = li.m;
+  if (what === 'open') return;
+  if (what === 'archive') { const back = await takeOut(li); empty(); ui.toast(`${m.who} archived`, { action: 'Undo', onAction() { back(); empty(); } }); return; }
+  shut();
+  if (what === 'unread') { m.isNew = !m.isNew; li.classList.toggle('is-new', m.isNew); ui.say(m.isNew ? 'Marked as unread' : 'Marked as read'); }
+  if (what === 'flag') { m.flag = !m.flag; flagged(li); ui.say(m.flag ? 'Flagged' : 'Flag removed'); }
+}
+function flagged(li) { const t = li.querySelector('time'); t.innerHTML = (li.m.flag ? `<span class="ui-sr">Flagged, </span>${ui.icon('flag', 'sm')} ` : '') + li.m.at; li.querySelector('.other').lastChild.textContent = li.m.flag ? 'Unflag' : 'Flag'; }
+for (const m of MAIL) {
+  const li = document.createElement('li'); li.className = 'sw' + (m.isNew ? ' is-new' : ''); li.m = m; li.innerHTML = backs + front(m); list.append(li); swipeable(li, act);
+  li.querySelector('.msg').onclick = (e) => { const b = e.currentTarget, on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); m.isNew = false; li.classList.remove('is-new'); };
+  li.querySelector('[data-more]').onclick = (e) => { shut(); current = li; menu.querySelector('[data-w]').textContent = m.isNew ? 'Mark as read' : 'Mark as unread'; menu.querySelector('[data-f]').textContent = m.flag ? 'Remove flag' : 'Flag'; ui.show(menu, e.currentTarget, { align: 'end' }); };
+  li.addEventListener('keydown', (e) => { const w = { e: 'archive', u: 'unread', f: 'flag' }[e.key.toLowerCase()]; if (w && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); act(li, w); } if (e.key === 'Escape') shut(); });
+}
+menu.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) { ui.hide(menu); act(current, b.dataset.do); } });
+/* The three stages, drawn with the same row. */
+const W = [['A short swipe left: two buttons stay', -R], ['Past the middle: let go and it is archived', '-62%'], ['Swipe right: read or unread', L]];
+document.getElementById('stages').innerHTML = W.map(([t], i) => `<section class="cell"><h2>${t}</h2><div class="list still" inert><div class="sw">${backs}${front(MAIL[i], false)}</div></div></section>`).join('');
+document.querySelectorAll('.still .sw').forEach((el, i) => { const go = () => { const x = i === 1 ? -el.offsetWidth * .62 : W[i][1]; el.classList.toggle('will', i === 1); slide(el, x); }; go(); addEventListener('resize', go); });
+if (ui.state === 'open') { slide(list.children[1], -R); openRow = list.children[1]; }
+if (ui.state === 'empty') { list.replaceChildren(); empty(); }
+</script>
+</body>
+</html>

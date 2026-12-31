@@ -80,3 +80,4 @@ Target of 44 px with 8 px between. There is no tooltip, so keep only the icons e
 - [Tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/name-of-the-icon.md) in Tooltips and popovers: Point at an icon or focus it, and a small label says its name and shortcut.
 - [Basic toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
 - [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
+- Alternative to [Visually hidden text (sr-only)](https://mj1618.github.io/handfeel-ux-atlas/index/types/screen-reader-text/visually-hidden-text.md) in Text for screen readers: Extra words stand in the page, but only a screen reader reads them.

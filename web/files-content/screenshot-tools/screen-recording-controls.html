@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen recording controls</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; overflow: hidden; }
+.stage { position: relative; height: 100dvh; min-height: 520px; overflow: hidden; background: var(--surface-2); }
+.desk { position: absolute; inset: 0; container-type: size; background: color-mix(in oklab, var(--accent) 16%, var(--surface-2)); }
+.win { position: absolute; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.win--app { left: 5cqw; top: 5cqh; width: min(780px, 62cqw); height: 68cqh; }
+.win--chat { right: 5cqw; top: 15cqh; width: min(300px, 25cqw); height: 46cqh; }
+.win__bar { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-muted); }
+.win__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-press); }
+.win__bar span { margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app { flex: 1; min-height: 0; padding: 20px 24px; overflow: hidden; }
+.app__t { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+.app__r { display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1.5fr) 76px 78px; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.app__r > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app__r--h { min-height: 32px; font-size: 12px; color: var(--text-muted); }
+.app__r .n { text-align: right; font-variant-numeric: tabular-nums; }
+.app__r .m { color: var(--text-muted); font-size: 13px; }
+.app__r .late { color: var(--bad); font-weight: 500; }
+.chat { padding: 14px; font-size: 13px; display: grid; gap: 8px; align-content: start; }
+.chat p { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.chat small { color: var(--text-muted); font-size: 12px; }
+@container (max-width: 700px) {
+  .win--app { left: 12px; right: 12px; top: 12px; width: auto; height: 62cqh; }
+  .win--chat { display: none; }
+  .app { padding: 16px 14px; }
+  .app__r { grid-template-columns: 40px minmax(0, 1fr) 66px 62px; gap: 8px; font-size: 13px; }
+  .app__r .m { grid-column: 2 / -1; grid-row: 2; margin-top: -8px; padding-bottom: 6px; font-size: 12px; }
+  .app__r--h .m { display: none; }
+}
+.shot { position: relative; text-align: left; overflow: hidden; background: var(--surface-2); flex: none; max-width: 100%; }
+.shot > .desk { inset: auto; left: 0; top: 0; transform-origin: 0 0; }
+.frame { position: absolute; border: 4px solid var(--bad); border-radius: 14px; pointer-events: none; } .frame.is-paused { border-style: dashed; border-color: var(--text-muted); }
+.rb { position: absolute; left: 50%; bottom: 28px; margin-left: -230px; width: 460px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface-float); box-shadow: var(--shadow); }
+.grip { cursor: grab; touch-action: none; }
+.time { display: flex; align-items: center; gap: 8px; min-width: 92px; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.time i { width: 12px; height: 12px; border-radius: 50%; background: var(--bad); flex: none; } .is-paused .time i { background: var(--text-muted); border-radius: 2px; }
+.lvl { display: inline-block; width: 6px; height: 18px; border-radius: 2px; background: linear-gradient(to top, var(--good) var(--l, 40%), var(--line) var(--l, 40%)); }
+.rb .stop { margin-left: auto; } #mic { width: auto; padding: 0 10px; gap: 4px; }
+.face { position: absolute; left: 32px; bottom: 28px; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; border: 4px solid var(--surface); box-shadow: var(--shadow); background: color-mix(in oklab, var(--accent-2) 30%, var(--surface)); } .face svg { width: 100%; height: 100%; }
+.setup { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(380px, calc(100% - 32px)); box-sizing: border-box; padding: 24px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); display: grid; gap: 16px; }
+.setup h2 { margin: 0; } .setup label { justify-content: space-between; display: flex; align-items: center; gap: 12px; min-height: 32px; }
+.count { position: absolute; inset: 0; display: grid; place-items: center; } .count span { display: grid; place-items: center; width: 180px; height: 180px; border-radius: 50%; background: var(--strong); color: var(--on-strong); font-size: 96px; font-weight: 600; }
+.res { position: absolute; inset: 0; overflow: auto; background: var(--surface); padding: 24px 20px; display: grid; justify-items: center; align-content: center; gap: 16px; }
+.res > * { width: min(640px, 100%); box-sizing: border-box; } .player { position: relative; height: 330px; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+.player .shot { max-width: none; } .player button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; }
+.alert { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; background: var(--strong); color: var(--on-strong); border-radius: var(--r-md); font-weight: 500; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; }
+@media (max-width: 640px) { .rb { left: 12px; right: 12px; width: auto; margin-left: 0; bottom: 12px; padding: 8px; gap: 2px; } .grip { display: none; } .time { min-width: 76px; font-size: 18px; } .face { width: 96px; height: 96px; left: 16px; bottom: 90px; } .player { height: 230px; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <h1 class="ui-sr">Screen recording controls</h1>
+  <div class="desk" id="desk"></div>
+  <div class="setup" id="setup" hidden><h2 class="ui-title">Record the Orders window</h2><label><span>Microphone</span><input class="ui-switch" type="checkbox" role="switch" id="s-mic" checked></label><label><span>Camera</span><input class="ui-switch" type="checkbox" role="switch" id="s-cam" checked></label><button class="ui-btn ui-btn--primary ui-btn--lg" id="start">Start recording</button></div>
+  <div id="live" hidden>
+    <div class="frame" id="frame"></div>
+    <div class="face" id="face" role="img" aria-label="You, on camera"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 122c2-30 20-40 42-40s40 10 42 40" fill="var(--accent-2)"/><circle cx="60" cy="54" r="25" fill="var(--surface)"/><path d="M34 52c0-24 14-32 28-31 16 1 25 12 24 30-8-2-14-8-18-14-8 8-20 13-34 15z" fill="var(--text)"/><path d="M52 63c4 4 12 4 16 0" stroke="var(--text)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="alert" id="mute" hidden><span>Nobody hears you: the microphone is off</span><button class="ui-btn ui-btn--sm" id="unmute">Turn on</button></div>
+    <div class="rb" id="rb" role="group" aria-label="Recording controls">
+      <button class="ui-btn ui-btn--ghost ui-btn--icon grip" id="grip" aria-label="Move the bar with the arrow keys"><i data-ui-icon="grip"></i></button>
+      <span class="time" role="timer"><i></i><span id="clock">0:42</span></span>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="pause" data-ui-key="p"></button>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="mic" data-ui-key="m"></button>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="cam" data-ui-key="c"></button>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="bin" data-ui-tip="Throw away and start again"><i data-ui-icon="trash"></i></button>
+      <button class="ui-btn ui-btn--primary ui-btn--lg stop" id="stop"><i data-ui-icon="stop"></i>Stop</button>
+    </div>
+  </div>
+  <div class="count" id="count" hidden><span></span></div>
+  <section class="res" id="res" hidden><div class="player" id="player"></div><h2 class="ui-title" style="margin:0"><span id="len"></span></h2>
+    <div><div class="ui-spread ui-small ui-muted" style="margin-bottom:8px"><span>Cut the start and end</span><span id="cut" class="ui-num"></span></div><div class="ui-range2" data-ui-range2 id="trim"><input class="ui-range" type="range" id="lo" aria-label="Start" value="0"><input class="ui-range" type="range" id="hi" aria-label="End" value="42"></div></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="link">Copy link</button><button class="ui-btn" id="anew">Record another</button></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ORDERS = [
+  ['4182', 'Margaux Oyelaran', 'margaux.oyelaran@mailbox.example', '412.50', 'To pack'],
+  ['4181', 'Bellbird Primary School', 'office@bellbird.example', '1,290.00', 'To pack'],
+  ['4179', 'Tobias Lindqvist', 'tobias@lindqvist.example', '86.00', 'Late'],
+  ['4178', 'Okafor and Daughters', 'orders@okafor.example', '638.40', 'Sent'],
+  ['4175', 'Ailsa McKinnon', 'ailsa.mck@mailbox.example', '318.40', 'Sent'],
+  ['4174', 'Hana Petrov', 'hana.petrov@mailbox.example', '54.90', 'Sent']];
+const deskHTML = () => `<div class="win win--app" data-win="Orders"><div class="win__bar"><i></i><i></i><i></i><span>Harrow Street, shop admin</span></div>
+  <div class="app"><p class="app__t">Orders</p><div class="app__r app__r--h"><span>Order</span><span>Customer</span><span class="m">Email</span><span class="n">Total</span><span>State</span></div>
+  ${ORDERS.map(o => `<div class="app__r"><span>${o[0]}</span><span>${o[1]}</span><span class="m">${o[2]}</span><span class="n">$${o[3]}</span><span class="${o[4] === 'Late' ? 'late' : ''}">${o[4]}</span></div>`).join('')}</div></div>
+  <div class="win win--chat" data-win="Chat"><div class="win__bar"><i></i><i></i><i></i><span>Malik Osei</span></div><div class="chat"><p>Which order is late?</p><small>9:12 am</small></div></div>`;
+document.querySelectorAll('.desk').forEach(d => { if (!d.children.length) d.innerHTML = deskHTML(); });
+/* A picture of part of the desk: a copy of it, cut to r and drawn w pixels wide. */
+function shot(desk, r, w) {
+  const s = w / r.w, box = document.createElement('div'), c = desk.cloneNode(true);
+  box.className = 'shot'; box.style.width = w + 'px'; box.style.height = Math.round(r.h * s) + 'px';
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'Screenshot of the orders list');
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.inert = true;
+  c.style.cssText = `width:${desk.offsetWidth}px;height:${desk.offsetHeight}px;transform:scale(${s}) translate(${-r.x}px,${-r.y}px)`;
+  box.append(c); return box;
+}
+const rectIn = (el, root) => { const a = el.getBoundingClientRect(), b = root.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const stage = $('stage'), desk = $('desk'), rb = $('rb'); let secs = 42, paused = false, mic = true, cam = true, tick = 0, play = 0;
+const show = id => ['setup', 'live', 'count', 'res'].forEach(x => { $(x).hidden = x !== id; });
+const MICOFF = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 5a2.5 2.5 0 0 1 5 0v5M7.5 8v2a2.5 2.5 0 0 0 3.7 2.2M5 9.5a5 5 0 0 0 8.4 3.7M15 9.5c0 .6 0 1-.2 1.500M10 14.500V17M3.500 3.500l13 13"/></svg>';
+const CAMOFF = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.500 12.500V7a1 1 0 0 0-1-1H8M12.500 9l4-2.500v7l-2-1.200M4 6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h7M3 3l14 14"/></svg>';
+function set(b, icon, label, tip) { b.innerHTML = icon; b.setAttribute('aria-label', label); b.dataset.uiTip = tip || label; }
+function draw() {
+  $('clock').textContent = mmss(secs); $('live').classList.toggle('is-paused', paused); $('frame').classList.toggle('is-paused', paused);
+  set($('pause'), ui.icon(paused ? 'play' : 'pause'), paused ? 'Go on recording' : 'Pause'); set($('mic'), mic ? ui.icon('mic') + '<i class="lvl" id="lvl"></i>' : MICOFF, mic ? 'Turn microphone off' : 'Turn microphone on'); set($('cam'), cam ? ui.icon('video') : CAMOFF, cam ? 'Turn camera off' : 'Turn camera on');
+  $('face').hidden = !cam; $('mute').hidden = mic; const w = desk.querySelector('.win--app'), r = rectIn(w, stage); $('frame').style.cssText = `left:${r.x - 7}px;top:${r.y - 7}px;width:${r.w + 6}px;height:${r.h + 6}px`; }
+function run() { clearInterval(tick); let n = 0; tick = setInterval(() => { if (paused || hf.paused || $('live').hidden) return; const l = $('lvl'); if (l) l.style.setProperty('--l', [35, 70, 50, 85, 25, 60][n % 6] + '%'); if (++n % 4 === 0) { secs++; $('clock').textContent = mmss(secs); } }, 250); }
+$('pause').onclick = () => { paused = !paused; draw(); ui.say(paused ? 'Paused' : 'Recording'); };
+$('mic').onclick = () => { mic = !mic; draw(); }; $('unmute').onclick = () => { mic = true; draw(); $('mic').focus(); }; $('cam').onclick = () => { cam = !cam; draw(); };
+$('bin').onclick = () => { const old = secs; paused = true; clearInterval(tick); setup(); ui.toast(`Recording of ${mmss(old)} thrown away`, { action: 'Undo', ms: 10000, onAction() { secs = old; paused = true; live(); } }); };
+function setup() { $('s-mic').checked = mic; $('s-cam').checked = cam; show('setup'); $('start').focus({ preventScroll: true }); }
+function live() { show('live'); draw(); run(); $('pause').focus({ preventScroll: true }); }
+$('start').onclick = () => { mic = $('s-mic').checked; cam = $('s-cam').checked; secs = 0; paused = false; let n = 3; const c = $('count').firstChild; c.textContent = n; show('count'); ui.say('Recording in 3 seconds'); const t = setInterval(() => { if (--n) c.textContent = n; else { clearInterval(t); document.removeEventListener('keydown', esc); live(); ui.say('Recording'); } }, 1000);
+  const esc = e => { if (e.key === 'Escape') { clearInterval(t); document.removeEventListener('keydown', esc); setup(); } }; document.addEventListener('keydown', esc); };
+const cut = () => { const a = +$('lo').value, b = +$('hi').value; $('cut').textContent = `${mmss(a)} to ${mmss(b)}`; $('len').textContent = `Your film, ${mmss(b - a)}`; };
+function result() { clearInterval(tick); secs = Math.max(1, secs); show('res'); const p = $('player'), w = p.clientWidth; const r = rectIn(desk.querySelector('.win--app'), desk); p.replaceChildren(shot(desk, r, w)); const b = document.createElement('button'); b.className = 'ui-btn ui-btn--icon'; b.setAttribute('aria-label', 'Play'); b.innerHTML = ui.icon('play'); b.onclick = () => { const on = b.getAttribute('aria-label') === 'Play'; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); b.innerHTML = ui.icon(on ? 'pause' : 'play'); }; p.append(b);
+  ['lo', 'hi'].forEach(i => { $(i).max = secs; }); $('lo').value = 0; $('hi').value = secs; cut(); ui.settle($('res')); $('link').focus({ preventScroll: true }); ui.say('Recording finished'); }
+$('trim').addEventListener('input', cut); $('stop').onclick = result; $('link').onclick = () => ui.toast('Link copied. Anyone at Harrow Street can watch.'); $('anew').onclick = setup;
+let d = null, px = 0, py = 0; const move = () => { const m = 8, r = rb.getBoundingClientRect(), s = stage.getBoundingClientRect(); const bx = r.left - px0, by = r.top - py0; px = Math.max(s.left + m - bx, Math.min(s.right - m - r.width - bx, px)); py = Math.max(s.top + m - by, Math.min(s.bottom - m - r.height - by, py)); rb.style.transform = `translate(${px}px,${py}px)`; px0 = px; py0 = py; }; let px0 = 0, py0 = 0;
+$('grip').addEventListener('pointerdown', e => { d = { x: e.clientX - px, y: e.clientY - py }; $('grip').setPointerCapture(e.pointerId); }); $('grip').addEventListener('pointermove', e => { if (d) { px = e.clientX - d.x; py = e.clientY - d.y; move(); } }); ['pointerup', 'pointercancel'].forEach(t => $('grip').addEventListener(t, () => { d = null; }));
+$('grip').addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (k) { e.preventDefault(); px += k[0] * 24; py += k[1] * 24; move(); } });
+addEventListener('resize', () => { if (!$('live').hidden) { px = py = 0; move(); draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'before') return setup(); if (s === 'finished') return setTimeout(result); show('live'); if (s === 'paused') paused = true; if (s === 'muted') mic = false; draw(); run(); });
+</script>
+</body>
+</html>

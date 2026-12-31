@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage by four questions (ESI)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); height: auto; min-height: 100%; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: 32px 32px 40px; display: grid; gap: 24px; align-items: start; }
+.wrap > *, .stack > * { min-width: 0; } .stack { display: grid; gap: 20px; }
+.cols { display: grid; grid-template-columns: var(--cols, minmax(0, 1fr) 360px); gap: 24px 56px; align-items: start; } .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; } .quiet { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+.big { margin: 0; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big small { font-size: 20px; line-height: 28px; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
+.ui-segment { display: flex; } .ui-segment button { flex: 1; min-width: 0; justify-content: center; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.fine { max-width: var(--w, 1040px); margin: 0 auto; padding: 8px 32px 32px; color: var(--text-muted); font-size: 13px; line-height: 20px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .h1 { font-size: 22px; line-height: 29px; } .fine { padding: 8px 16px 32px; } .big { font-size: 44px; line-height: 48px; } }
+/* the five levels. These colours are a fixed code on real tags and boards, so they are the same in every theme: a black tag may never turn white.
+   Always with a number or a word as well */
+.l1 { --lv: #b3202c; --on: #ffffff; } .l2 { --lv: #c2480f; --on: #ffffff; } .l3 { --lv: #f5cc1b; --on: #12181b; } .l4 { --lv: #1f7a34; --on: #ffffff; } .l5 { --lv: #1769aa; --on: #ffffff; } .l0 { --lv: #12181b; --on: #ffffff; }
+.lv { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--lv); color: var(--on); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.l0.is-tag, .l0 .lv { box-shadow: 0 0 0 1px var(--line-press); }
+/* ---- this option ---- */
+.cols { --cols: minmax(0, 1fr) 300px; } .st { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .st .no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-press); font-weight: 600; font-size: 13px; color: var(--text-muted); } .st h2 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; } .st.is-later h2 { color: var(--text-muted); font-weight: 400; } .st.is-now { padding: 24px 0; } .st.is-now h2 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.018em; } .st.is-now .no { background: var(--primary); color: var(--on-primary); border-color: transparent; } .st .body { grid-column: 2 / -1; display: grid; gap: 16px; } .body ul { margin: 0; padding-left: 20px; line-height: 24px; } .body .row .ui-btn { min-width: 96px; }
+.lad { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; position: sticky; top: 32px; } .lad li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-md); min-height: 52px; } .lad li.is-out { color: var(--text-muted); } .lad li.is-out small { visibility: hidden; } .lad li.is-out .lv { background: var(--surface-2); color: var(--text-muted); } .lad li.is-it { background: var(--lv); color: var(--on); padding: 18px 12px; font-size: 20px; line-height: 26px; font-weight: 600; } .lad li.is-it .lv { background: none; font-size: 36px; color: inherit; width: 36px; } .lad small { display: block; font-size: 13px; line-height: 18px; font-weight: 400; }
+.tk .ui-choice { min-height: 36px; align-items: center; } .tk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; } .vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0 0 4px; }
+@media (max-width: 860px) { .lad { grid-template-columns: repeat(5, 1fr); order: -1; position: static; } .lad li { padding: 4px; justify-content: center; min-height: 44px; } .lad li span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lad li.is-it { grid-column: 1 / -1; order: -1; justify-content: start; padding: 14px; } .lad li.is-it span:last-child { position: static; width: auto; height: auto; clip-path: none; } .tk { grid-template-columns: 1fr; } .body .row .ui-btn { flex: 1; } .st.is-now h2 { font-size: 20px; line-height: 27px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="row" style="justify-content:space-between"><div><h1 class="h1">Triage: Daniel Whitlock</h1><p class="quiet">58 years, chest pain, arrived 2:38 pm</p></div><button class="ui-btn" id="again" hidden>Start again</button></header>
+  <div class="cols"><div id="steps"></div><ol class="lad" id="lad" aria-label="Levels that are still possible"></ol></div><p class="ui-sr" role="status" id="live"></p></main>
+<footer class="fine">Example data, not medical advice. Questions and limits follow the Emergency Severity Index handbook, fifth edition, in our own words. For adults.</footer>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+/* "16,4 kg" is 16.4. null when it cannot be read */
+const read = (t) => { const s = String(t).trim().replace(',', '.').replace(/[^\d.]+$/, ''); return /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? +s : null; };
+const ROSA = { name: 'Rosa Delgado-Whitcombe', age: 76, sex: 'female', weight: 62, line: '76 years, atrial fibrillation' };
+const say = (t) => ui.say(t);
+const DAN = { name: 'Daniel Whitlock', line: '58 years, arrived 2:38 pm' }, ARRIVED = 14 * 60 + 38;
+const clock = (m) => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+/* ---- this option ---- */
+const NAME = [null, ['Resuscitation', 'Now'], ['Emergent', 'The next free bed'], ['Urgent', 'Stable, needs two or more kinds of help'], ['Less urgent', 'Stable, needs one kind of help'], ['Not urgent', 'Needs none of it']];
+const Q = { a: ['Does he need something done right now to stay alive?', 'Life-saving help'], b: ['Should he not wait?', 'High risk'], c: ['What will he need here?', 'Kinds of help'], d: ['Are the vital signs safe?', 'Vital signs'] };
+const NEED = [['Blood or urine test', 1], ['ECG or X-ray', 1], ['CT, MRI or ultrasound', 1], ['Fluids into a vein', 1], ['Medicine into a vein, muscle or by mist', 1], ['Specialist comes', 1], ['Stitches or a catheter', 1], ['Tablets or a prescription', 0], ['Bandage, splint or crutches', 0]];
+const A = { a: null, b: null, c: null, d: null }, T = new Set(), V = { hr: '', rr: '', ox: '' }; const kinds = () => NEED.filter(([n, c]) => c && T.has(n)).length;
+const over = () => { const h = read(V.hr), r = read(V.rr), o = read(V.ox); return [h > 100 && `pulse ${h}`, r > 20 && `${r} breaths`, o !== null && o < 92 && `oxygen ${o}%`].filter(Boolean); };
+const level = () => A.a === 'yes' ? 1 : A.b === 'yes' ? 2 : A.c === null ? 0 : A.c === 0 ? 5 : A.c === 1 ? 4 : A.d || 0, now = () => level() ? '' : A.a === null ? 'a' : A.b === null ? 'b' : A.c === null ? 'c' : 'd';
+const could = () => level() ? [level()] : { a: [1, 2, 3, 4, 5], b: [2, 3, 4, 5], c: [3, 4, 5, 2], d: [2, 3] }[now()];
+const yes = (y, n) => `<div class="row"><button class="ui-btn ui-btn--xl" data-a="yes">${y}</button><button class="ui-btn ui-btn--xl" data-a="no">${n}</button></div>`;
+const BODY = {
+  a: () => `<ul><li>Does not breathe, or can hardly breathe</li><li>No pulse</li><li>Does not respond</li></ul>${yes('Yes', 'No')}`, b: () => `<ul><li>Could get much worse soon</li><li>Newly confused, or very sleepy</li><li>Severe pain, 7 or more out of 10</li></ul>${yes('Yes', 'No')}`,
+  c: () => `<fieldset class="tk"><legend class="quiet">Tick what you expect. Two blood tests are one kind.</legend>${NEED.map(([n, c], i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${i}"${T.has(n) ? ' checked' : ''}><span>${n}${c ? '' : ' <span class="ui-muted">(does not count)</span>'}</span></label>`).join('')}</fieldset><div class="row"><button class="ui-btn ui-btn--primary ui-btn--xl" data-a="c"></button></div>`,
+  d: () => `<div class="vs">${[['hr', 'Pulse', 'over 100'], ['rr', 'Breaths', 'over 20'], ['ox', 'Oxygen, %', 'under 92']].map(([k, n, h]) => `<div class="ui-field"><label class="ui-label" for="${k}">${n}</label><input class="ui-input ui-input--num" id="${k}" value="${V[k]}" inputmode="numeric" autocomplete="off" aria-describedby="${k}h"><p class="ui-help" id="${k}h">High risk ${h}</p></div>`).join('')}</div><div id="dd"></div>` };
+const said = (k) => k === 'a' || k === 'b' ? (A[k] === 'yes' ? 'Yes' : 'No') : k === 'c' ? `${A.c === 1 ? '1 kind' : A.c > 1 ? `${A.c} kinds` : 'Nothing that counts'}` : over().length ? `High: ${over().join(', ')}` : 'Safe';
+function draw(focus) {
+  const n = now(), l = level(), done = { a: A.a !== null, b: A.b !== null, c: A.c !== null, d: !!A.d }; $('steps').innerHTML = Object.keys(Q).map((k, i) => k === n ? `<section class="st is-now"><span class="no">${i + 1}</span><h2 tabindex="-1">${Q[k][0]}</h2><div class="body">${BODY[k]()}</div></section>` : done[k] ? `<div class="st"><span class="no">${ui.icon('check', 'sm')}</span><h2>${Q[k][1]}: ${said(k)}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-back="${k}" aria-label="Change ${Q[k][1].toLowerCase()}">Change</button></div>` : l ? '' : `<div class="st is-later"><span class="no">${i + 1}</span><h2>${Q[k][1]}</h2></div>`).join('') + (l ? `<div class="row" style="padding-top:20px"><button class="ui-btn ui-btn--primary ui-btn--xl" id="save">Save level ${l}</button></div>` : '');
+  const c = could(); $('lad').innerHTML = [1, 2, 3, 4, 5].map((i) => `<li class="l${i} ${l === i ? 'is-it' : c.includes(i) ? '' : 'is-out'}"><span class="lv">${i}</span><span>${NAME[i][0]}<small>${NAME[i][1]}</small></span></li>`).join(''); $('again').hidden = A.a === null; if (n === 'c') count(); if (n === 'd') vitals();
+  if (focus) { ($('save') || document.querySelector('.is-now h2')).focus(); $('live').textContent = l ? `Level ${l}, ${NAME[l][0]}` : ''; ui.settle($('steps')); }
+}
+function count() { const k = kinds(); document.querySelector('[data-a=c]').textContent = T.size ? (k > 1 ? `Go on with ${k} kinds` : k ? 'Go on with 1 kind' : 'Go on with none') : 'He needs none of it'; }
+function vitals() { const o = over(), full = Object.values(V).every((v) => read(v) !== null); $('dd').innerHTML = !full ? '<button class="ui-btn ui-btn--xl" aria-disabled="true">Type all three</button>' : o.length ? `<p class="p" style="margin-bottom:12px"><b>High risk: ${o.join(', ')}.</b> Look at him again. You decide.</p><div class="row"><button class="ui-btn ui-btn--primary ui-btn--xl" data-d="2">Move up to 2</button><button class="ui-btn ui-btn--xl" data-d="3">Stay at 3</button></div>` : '<button class="ui-btn ui-btn--primary ui-btn--xl" data-d="3">Safe, level 3</button>'; }
+document.querySelector('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'c') A.c = kinds(); else if (b.dataset.a) A[now()] = b.dataset.a; else if (b.dataset.d) A.d = +b.dataset.d; else if (b.dataset.back) { const k = Object.keys(Q); k.slice(k.indexOf(b.dataset.back)).forEach((x) => { A[x] = null; }); } else if (b.id === 'again') { for (const k in A) A[k] = null; T.clear(); for (const k in V) V[k] = ''; } else if (b.id === 'save') { if (b.classList.contains('ui-btn--done')) return; b.className = 'ui-btn ui-btn--xl ui-btn--done'; b.innerHTML = `${ui.icon('check')}Saved as level ${level()}`; return ui.toast(`${DAN.name} is level ${level()}`, { action: 'Undo', onAction: () => draw(true) }); } else return; draw(true); });
+$('steps').addEventListener('change', (e) => { const i = e.target.dataset.t; if (i === undefined) return; const n = NEED[i][0]; e.target.checked ? T.add(n) : T.delete(n); count(); }); $('steps').addEventListener('input', (e) => { if (e.target.id in V) { V[e.target.id] = e.target.value; vitals(); } });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input')) return; const b = { y: 'yes', n: 'no' }[e.key.toLowerCase()], el = b && document.querySelector(`[data-a=${b}]`); if (el && !e.repeat) { e.preventDefault(); el.click(); } });
+if (['needs', 'vital-signs', 'result'].includes(ui.state)) A.a = A.b = 'no'; if (ui.state === 'needs') T.add('Blood or urine test').add('ECG or X-ray'); if (ui.state === 'vital-signs' || ui.state === 'result') { T.add('Blood or urine test').add('ECG or X-ray'); A.c = 2; Object.assign(V, { hr: '112', rr: '18', ox: '96' }); } if (ui.state === 'result') A.d = 2; draw();
+</script>
+</body>
+</html>

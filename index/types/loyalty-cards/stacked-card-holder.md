@@ -72,3 +72,4 @@ The stack fills the screen. A card opens in its place, with All cards to go back
 
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md): Your card on the screen; press it and the code fills the phone for the till.
 - [Add to wallet button](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/add-to-wallet-button.md): One button on the ticket, after buying or in the email puts the pass in the phone.
+- Alternative to [Tap to pay at a reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/pay-at-reader.md) in Paying in person with a phone: Pick a card, confirm with face or PIN, and hold the phone to the reader until the tick.

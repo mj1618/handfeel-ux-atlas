@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask carriers for bids</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { max-width: 860px; margin-inline: auto; width: 100%; } .wrap :is(h1, h2, p, dl, dd) { margin: 0; } .hd { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: space-between; align-items: end; } .hd h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; }
+  .left { text-align: right; } .left b { display: block; font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; }
+  .bids { list-style: none; margin: 0; padding: 0; } .bids > li { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-5); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .bids > li:first-child { border-top: 1px solid var(--line); }
+  .amt { font-size: var(--fs-20); font-weight: 600; font-variant-numeric: tabular-nums; } .amt s { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: 400; color: var(--text-muted); } .is-best .amt { font-size: 32px; line-height: 38px; letter-spacing: -.02em; } .acts { display: flex; gap: var(--sp-2); }
+  .less { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; padding-top: var(--sp-3); } .less .ui-field { width: 170px; }
+  .quiet { display: grid; gap: var(--sp-2); } .quiet p { display: flex; justify-content: space-between; gap: var(--sp-4); } .ask { max-width: 560px; margin-inline: auto; width: 100%; display: grid; gap: var(--sp-6); }
+  .ok { max-width: 560px; margin: 8vh auto 0; display: grid; gap: var(--sp-5); } .ok :is(h1, p, dl, dd) { margin: 0; } .ok h1:focus { outline: 0; } .ok h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+  @media (max-width: 640px) { .left { text-align: left; } .bids > li { grid-template-columns: minmax(0, 1fr) auto; } .bids .who { grid-column: 1 / -1; order: 2; } .acts { grid-column: 1 / -1; order: 3; padding-top: var(--sp-2); } .acts .ui-btn { flex: 1; } .less { order: 4; } .less .ui-field { flex: 1 1 140px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="ask" hidden><div class="ask"><header><h1 style="margin:0;font-size:var(--fs-24);line-height:32px">Ask carriers for a price</h1><p class="ui-muted" style="margin:0">Dandenong South to Wetherill Park, 4 pallets, 1,480 kg. At 260 cm they are too tall for a listed price.</p></header>
+  <div class="ui-field"><span class="ui-label" id="whoL">Send to</span><div class="ui-choices ui-choices--list" id="who" role="group" aria-labelledby="whoL"></div></div>
+  <div class="ui-field"><label class="ui-label" for="end">Answer by</label><span class="ui-select"><select id="end"><option>Today, 2 pm</option><option>Today, 5 pm</option><option>Tomorrow, 10 am</option></select></span></div>
+  <div class="ui-field"><label class="ui-label" for="note">What they should know <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">Forklift at both ends. Must not lie on its side.</textarea></div>
+  <div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send"></button></div></div></main>
+<main class="ui-page" id="page"><div class="wrap ui-stack ui-stack--lg">
+  <header class="hd"><div><h1 id="h"></h1><p class="ui-muted">Dandenong South to Wetherill Park, 4 pallets of 260 cm, 1,480 kg</p></div><div class="left"><b id="left"></b><span class="ui-small ui-muted" id="leftT">to answer, until 2 pm</span></div></header>
+  <ul class="bids" id="bids"></ul>
+  <section class="quiet ui-small" id="quiet" aria-label="No price"></section>
+</div></main>
+<main class="ui-page" id="done" hidden><div class="ok"><h1 id="doneH" tabindex="-1"></h1><dl class="ui-dl ui-dl--rows" id="doneL"></dl><p class="ui-muted" id="doneP"></p><div><button class="ui-btn" type="button" id="undo">Take it back</button></div></div></main>
+<script>
+const $ = (s) => document.querySelector(s), st = ui.state;
+const C = [{ n: 'Tandem Road Freight', p: 1180, d: 'Wed 30 Dec, morning', t: '11:52 am', q: 'Open truck. Pick-up from 3 pm.' }, { n: 'Marlowe Linehaul', p: 1240, d: 'Tue 29 Dec, by noon', t: '12:05 pm', q: 'Goes tonight if booked by 1 pm.' }, { n: 'Oakline Transport', p: 1395, d: 'Wed 30 Dec', t: '12:31 pm', q: '' }, { n: 'Kestrel Express', no: 'Cannot do it: no open truck this week' }, { n: 'Dunmore and Sons Refrigerated Transport' }];
+C.forEach((c) => { c.on = st !== 'waiting' && st !== 'over' && (c.p || c.no); }); let secs = 72 * 60, less = null, over = st === 'over', got = null, asked = C.map((c) => c.n);
+$('#who').insertAdjacentHTML('beforeend', C.map((c, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" checked value="${i}"><span class="ui-choice__text"><span>${c.n}</span><span class="ui-small ui-muted">${['Answers in about 20 min', 'Answers in about 30 min', 'Answers in about an hour', 'Answers in about 15 min', 'New: you have not used them'][i]}</span></span></label>`).join(''));
+const lab = () => { const n = document.querySelectorAll('#who input:checked').length; $('#send').textContent = n ? `Send to ${n} carrier${n > 1 ? 's' : ''}` : 'Choose a carrier'; $('#send').disabled = !n; }; $('#who').onchange = lab; lab();
+function draw() {
+  const mine = C.filter((c) => asked.includes(c.n)), b = mine.filter((c) => c.on && c.p).sort((x, y) => x.p - y.p), no = mine.filter((c) => c.on && c.no), wait = mine.filter((c) => !c.on || (!c.p && !c.no));
+  $('#h').textContent = b.length ? `${b.length} price${b.length > 1 ? 's' : ''}, from ${ui.money(b[0].p).replace('.00', '')}` : over ? 'Nobody gave a price' : 'Waiting for the first price';
+  $('#bids').innerHTML = b.length ? b.map((c, i) => `<li class="${i ? '' : 'is-best'}"><span class="amt">${c.was ? `<s>${ui.money(c.was)}</s>` : ''}${ui.money(c.p)}</span><span class="ui-two ui-two--wrap who"><b>${c.n}</b><small>Arrives ${c.d}. ${c.asking ? `You offered ${ui.money(c.asking)}. Waiting for their answer.` : c.q}</small></span><span class="acts">${c.asking || c.was ? '' : `<button class="ui-btn ui-btn--ghost" type="button" data-less="${c.n}" aria-expanded="${less === c.n}">Offer less</button>`}<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" type="button" data-take="${c.n}" aria-label="Accept ${c.n} for ${ui.money(c.p)}">Accept</button></span>${less === c.n ? `<form class="less"><div class="ui-field"><label class="ui-label" for="off">Your offer</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="off" inputmode="decimal" value="${Math.round(c.p * .93 / 10) * 10}"></div></div><button class="ui-btn ui-btn--lg">Send offer</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-less="">Cancel</button><p class="ui-error" id="offE" role="status" hidden></p></form>` : ''}</li>`).join('') : `<li style="display:block"><p class="ui-muted">${over ? 'The time is up. Give them longer, or ask other carriers.' : 'Prices appear here as they come in. You can close this page: we email you at the first one.'}</p>${over ? '<div class="ui-row" style="margin-top:var(--sp-4)"><button class="ui-btn ui-btn--primary" type="button" data-longer>Give them until 5 pm</button><button class="ui-btn" type="button" data-again>Ask others</button></div>' : ''}</li>`;
+  $('#quiet').innerHTML = no.map((c) => `<p><span>${c.n}</span><span class="ui-muted">${c.no}</span></p>`).join('') + wait.map((c) => `<p><span>${c.n}</span><span class="ui-muted">${over ? 'Did not answer' : 'No answer yet'}</span></p>`).join('');
+}
+const tick = () => { $('#left').textContent = over ? 'Time is up' : `${Math.floor(secs / 3600)} h ${String(Math.floor(secs % 3600 / 60)).padStart(2, '0')} min`; $('#leftT').hidden = over; }; setInterval(() => { if (!over && secs) { secs--; tick(); } }, 1000);
+const show = (id) => { ['ask', 'page', 'done'].forEach((i) => { $('#' + i).hidden = i !== id; }); scrollTo(0, 0); };
+function take(n) { got = C.find((c) => c.n === n); show('done'); $('#doneH').textContent = `${got.n} has the load`; $('#doneL').innerHTML = [['Price', ui.money(got.p)], ['Arrives', got.d], ['Load', '48213']].map((r) => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join(''); $('#doneP').textContent = 'The other carriers were told that the load has gone.'; $('#doneH').focus(); ui.settle($('#done')); }
+document.addEventListener('click', (e) => { const l = e.target.closest('[data-less]'), t = e.target.closest('[data-take]');
+  if (l) { const was = less; less = l.dataset.less && l.dataset.less !== less ? l.dataset.less : null; draw(); if (less) { $('#off').focus(); $('#off').select(); } else document.querySelector(`[data-less="${was}"]`)?.focus(); }
+  if (t) take(t.dataset.take); if (e.target.closest('[data-longer]')) { over = false; secs = 3 * 3600 + 720; $('#leftT').textContent = 'to answer, until 5 pm'; tick(); draw(); } if (e.target.closest('[data-again]')) show('ask'); });
+document.addEventListener('submit', (e) => { e.preventDefault(); const c = C.find((x) => x.n === less), v = parseFloat($('#off').value.replace(/[^\d.]/g, '')); if (!(v > 0) || v >= c.p) { $('#offE').hidden = false; $('#offE').textContent = `Write less than ${ui.money(c.p)}`; $('#off').focus(); return; }
+  c.asking = v; less = null; draw(); ui.toast(`Offer sent to ${c.n}`); setTimeout(() => { if (got) return; c.asking = null; c.was = c.p; c.p = v >= c.was * .92 ? v : Math.round(c.was * .97 / 5) * 5; if (!less) draw(); ui.toast(c.p === v ? `${c.n} accepts ${ui.money(v)}` : `${c.n} answers with ${ui.money(c.p)}`); }, 4000); });
+$('#send').onclick = () => { asked = [...document.querySelectorAll('#who input:checked')].map((i) => C[+i.value].n); over = false; C.forEach((c) => { c.on = false; }); draw(); tick(); show('page'); ui.settle($('#page')); C.filter((c) => asked.includes(c.n) && (c.p || c.no)).forEach((c, i) => setTimeout(() => { c.on = true; if (!less) draw(); if (c.p) ui.say(`${c.n}: ${ui.money(c.p)}`); }, 2500 + i * 1800)); };
+$('#undo').onclick = () => { const n = got.n; got = null; show('page'); draw(); document.querySelector(`[data-take="${n}"]`)?.focus(); ui.toast('Taken back'); };
+draw(); tick(); if (st === 'asking') show('ask'); if (st === 'accepted') take('Tandem Road Freight');
+</script>
+</body>
+</html>

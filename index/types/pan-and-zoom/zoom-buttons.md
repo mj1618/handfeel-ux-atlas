@@ -80,4 +80,5 @@ One finger moves, two zoom. The bar stays at the bottom right with 44 px buttons
 - [Minimap](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/overview-map.md): A small map in the corner shows all of it. Drag its frame to go somewhere else.
 - [Ctrl and wheel zoom in a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/wheel-zoom-in-a-page.md): The wheel scrolls the page past the plan. With Ctrl it zooms where the pointer is.
 - [Zoom control](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/zoom-control.md) in Row density and display settings: Minus, slider and plus under the sheet make everything in it smaller or larger.
+- Alternative to [Pinch to zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures/pinch-to-zoom.md) in Touch gestures: Two fingers apart make it larger, a double tap jumps to a spot, one finger moves it.
 - Alternative to [Press an area to zoom to it](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-to-area.md): Press a room, on the plan or in the list, and it fills the view. One button leads back.

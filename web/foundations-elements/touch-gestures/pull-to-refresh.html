@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull to refresh</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { margin-inline: auto; padding: 32px 24px; max-width: 1080px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 36px; align-items: start; }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 12px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c7 { grid-column: span 7; } .c12 { grid-column: 1 / -1; } .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .note { margin: 10px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 860px) { main { padding: 16px 16px 48px; gap: 28px; } .c4, .c5, .c7 { grid-column: 1 / -1; } }
+  .list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .sw { position: relative; overflow: hidden; } .sw + .sw { border-top: 1px solid var(--line); }
+  .front { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 76px; padding: 14px 8px 14px 16px; background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default; }
+  .front.glide { transition: transform var(--dur-2) var(--ease-out); }
+  .msg { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-sm); cursor: pointer; }
+  .msg > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .msg b { font-weight: var(--fw-regular); } .is-new .msg b { font-weight: var(--fw-strong); } .msg b::before { content: ''; display: none; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px; } .is-new .msg b::before { display: inline-block; }
+  .msg span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .msg[aria-expanded="true"] span { white-space: normal; }
+  .front time { flex: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 22px; white-space: nowrap; } .front .ui-btn--icon { flex: none; margin-top: -4px; }
+  .back { position: absolute; inset: 0 0 0 auto; display: flex; visibility: hidden; } .back--l { inset: 0 auto 0 0; } .shows-r .back--r, .shows-l .back--l { visibility: visible; }
+  .back button, .back span { flex: 1 1 76px; min-width: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0 4px; border: 0; background: var(--strong); color: var(--on-strong); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); overflow: hidden; cursor: pointer; }
+  .back .arch { background: var(--primary); color: var(--on-primary); } .back :focus-visible { outline-offset: -4px; outline-color: currentColor; } .will .back--r .other { flex: 0 0 0; padding: 0; }
+  .empty { margin: 0; padding: 40px 16px; text-align: center; color: var(--text-muted); }
+  .frame { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 4px 8px 4px 16px; border-bottom: 1px solid var(--line); } .top small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .scroll { position: relative; height: 420px; overflow-y: auto; overscroll-behavior-y: contain; background: var(--surface-2); } .scroll .list, .fake .list { border: 0; border-radius: 0; background: var(--surface); } .front { touch-action: auto; }
+  .pull { position: absolute; inset: 0 0 auto; height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); visibility: hidden; } .pulling .pull, .busy .pull, .fake .pull { visibility: visible; } .pull .ui-icon { transition: rotate var(--dur-2); } .ready .pull .ui-icon { rotate: 180deg; } .ready .pull { color: var(--text); }
+  .move { position: relative; } .move.glide { transition: transform var(--dur-3) var(--ease-out); }
+  .fake { position: relative; height: 142px; overflow: hidden; background: var(--surface-2); } .fake .move { transform: translateY(var(--y)); }
+  .fresh .front { background: var(--wash-accent); } .front { transition: background 1.2s; } .fail { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 8px 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .fail p { flex: 1; min-width: 180px; margin: 0; color: var(--bad); } .fail[hidden] { display: none; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+<h1 class="ui-sr">Pull to refresh</h1>
+<section class="cell c7"><h2 class="ui-sr">Messages</h2>
+  <div class="frame"><div class="top"><div><b id="h">Inbox</b><small id="when" aria-live="polite">Updated 9:15 am</small></div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="re" data-ui-tip="Refresh" data-ui-tip-key="r" aria-label="Refresh"><i data-ui-icon="refresh"></i></button></div>
+    <div class="fail" id="fail" role="alert" hidden></div>
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-labelledby="h"><div class="pull" id="pull" aria-hidden="true"></div><div class="move" id="move"><ul class="list" id="list" aria-labelledby="h"></ul></div></div></div>
+  <p class="note">At the top of the list, pull down and let go. The round arrow does the same.</p>
+</section>
+<div class="c5 side" id="stages"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const MAIL = [
+  { id: 'priya', who: 'Priya Raghunathan', av: 1, at: '9:12 am', isNew: true, text: 'Could you send invoice INV-2046 to our accounts team as well? They did not get the first one.' },
+  { id: 'malik', who: 'Malik Osei', av: 2, at: '8:47 am', isNew: true, text: 'We can take the delivery on Friday from 7 am. The gate code is the same as last time.' },
+  { id: 'hannah', who: 'Hannah Lindqvist-Abernathy', av: 3, at: '8:05 am', text: 'Thanks, the second quote works for us. When could you start?' },
+  { id: 'duc', who: 'Duc Tran', av: 4, at: 'Sunday', text: 'One box of order 4182 arrived open. Nothing is missing, I only wanted you to know.' },
+  { id: 'rosa', who: 'Rosa Delgado', av: 5, at: 'Saturday', text: 'I booked the long table for twelve on Thursday.' }];
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const front = (m, more = true) => `<div class="front"><span class="ui-avatar ui-avatar--lg ui-avatar--${m.av}" aria-hidden="true">${initials(m.who)}</span><button class="msg" aria-expanded="false"><b>${m.who}</b><span>${m.text}</span></button><time>${m.at}</time>${more ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-more aria-label="Actions for ${m.who}"><i data-ui-icon="more"></i></button>` : ''}</div>`;
+const NEW = [{ id: 'sam', who: 'Samoa Leota', av: 6, at: '9:24 am', isNew: true, text: 'Payment for INV-2039 went out this morning.' }, { id: 'greta', who: 'Greta Hollis', av: 3, at: '9:21 am', isNew: true, text: 'Can we move Tuesday to 2 pm? The room is taken until then.' }];
+MAIL.push({ id: 'ines', who: 'Ines Carvalho', av: 2, at: 'Friday', text: 'The new price list is in the shared folder.' }, { id: 'theo', who: 'Theo Papadakis', av: 1, at: 'Friday', text: 'All 14 chairs are back from repair.' }, { id: 'wen', who: 'Wen Zhao', av: 4, at: 'Thursday', text: 'Thank you for the quick help with the return.' });
+const NEED = 64, $ = (id) => document.getElementById(id), box = $('scroll'), move = $('move'), pull = $('pull'), list = $('list');
+let y = 0, busy = false, round = 0, offline = ui.state === 'offline';
+const row = (m) => { const li = document.createElement('li'); li.className = 'sw' + (m.isNew ? ' is-new' : ''); li.innerHTML = front(m, false); const b = li.querySelector('.msg'); b.onclick = () => { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); li.classList.remove('is-new'); }; return li; };
+list.append(...MAIL.map(row));
+const words = (icon, text) => icon + `<span>${text}</span>`;
+function set(n, glide) { y = n; move.classList.toggle('glide', !!glide && !hf.reducedMotion); move.style.transform = n ? `translateY(${n}px)` : '';
+  if (busy) return; const ready = n >= NEED; box.classList.toggle('pulling', n > 0); if (ready !== box.classList.contains('ready')) { box.classList.toggle('ready', ready); navigator.vibrate?.(8); }
+  if (n > 0 && pull.dataset.r !== String(ready)) { pull.dataset.r = ready; if (!pull.querySelector('.ui-icon')) pull.innerHTML = words(ui.icon('arrow-down'), ''); pull.lastChild.textContent = ready ? 'Let go to refresh' : 'Pull to refresh'; } }
+async function refresh() {
+  if (busy) return; busy = true; $('fail').hidden = true; box.classList.add('busy'); box.classList.remove('pulling', 'ready'); pull.innerHTML = words('<span class="ui-spinner"></span>', 'Looking for new messages'); $('when').textContent = 'Refreshing'; $('re').setAttribute('aria-busy', 'true'); if (y || !box.scrollTop) set(NEED, true);
+  await new Promise((r) => setTimeout(r, 1100));
+  busy = false; box.classList.remove('busy'); pull.innerHTML = ''; delete pull.dataset.r; $('re').removeAttribute('aria-busy'); set(0, true);
+  if (offline) { $('when').textContent = 'Updated 9:15 am'; $('fail').innerHTML = '<p>Could not refresh. You are offline.</p><button class="ui-btn ui-btn--sm" id="again">Try again</button>'; $('fail').hidden = false; $('again').onclick = () => { offline = false; $('re').focus(); refresh(); }; return; }
+  const got = round++ === 0 ? NEW : []; $('when').textContent = got.length ? 'Updated 9:25 am, 2 new messages' : 'Updated 9:26 am, nothing new';
+  if (got.length) { const at = box.scrollTop, h = list.offsetHeight, rows = got.map(row); rows.forEach((r) => r.classList.add('fresh')); list.prepend(...rows); if (at > 0) box.scrollTop = at + list.offsetHeight - h; setTimeout(() => rows.forEach((r) => r.classList.remove('fresh')), 1600); }
+}
+/* Fingers: touch events, because a scrolling list takes the pointer away. Mouse: pointer events. */
+let s = null; const begin = (cx, cy) => { s = busy ? null : { x: cx, y: cy, on: false }; };
+const go = (cx, cy) => { if (!s) return false; const dy = cy - s.y; if (!s.on) { if (box.scrollTop > 0 || dy < 8 || Math.abs(cx - s.x) > dy) { if (dy < -8 || Math.abs(cx - s.x) > 12) s = null; return false; } s.on = true; s.y = cy; return true; } set(Math.max(0, Math.min(120, (cy - s.y) * .5))); return true; };
+const done = () => { if (!s) return; const was = s.on; s = null; if (was) { box.dataset.pulled = 1; setTimeout(() => delete box.dataset.pulled, 60); y >= NEED ? refresh() : set(0, true); } };
+box.addEventListener('touchstart', (e) => begin(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+box.addEventListener('touchmove', (e) => { if (go(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false });
+box.addEventListener('touchend', done); box.addEventListener('touchcancel', () => { if (s?.on) set(0, true); s = null; });
+box.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button) begin(e.clientX, e.clientY); });
+addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') go(e.clientX, e.clientY); }); addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') done(); });
+box.addEventListener('click', (e) => { if (box.dataset.pulled) { e.stopPropagation(); e.preventDefault(); } }, true);
+$('re').onclick = refresh; document.addEventListener('keydown', (e) => { if (e.key === 'r' && !e.metaKey && !e.ctrlKey && !e.altKey) refresh(); });
+$('stages').innerHTML = [['Pull: an arrow shows it is possible', 38, words(ui.icon('arrow-down'), 'Pull to refresh'), ''], ['Far enough: the words change', 84, words(ui.icon('arrow-down'), 'Let go to refresh'), 'ready'], ['Let go: the list waits open until it is done', 64, words('<span class="ui-spinner"></span>', 'Looking for new messages'), '']]
+  .map(([t, n, w, c]) => `<section class="cell"><h2>${t}</h2><div class="frame" inert><div class="fake ${c}" style="--y:${n}px"><div class="pull" style="height:${n}px">${w}</div><div class="move"><div class="list"><div class="sw is-new">${front(MAIL[0], false)}</div></div></div></div></div></section>`).join('');
+if (ui.state === 'offline') refresh();
+</script>
+</body>
+</html>

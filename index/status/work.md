@@ -226,12 +226,12 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Homework planner `homework-planner` | screen | 31 | reviewed | `course-home-pages` `education-screen` | 2 of 2 | Work due by day and subject, with handing in |
 | Merge or split log entries `merge-or-split-log-entries` | component | 31 | mapped |  | 0 of 3 | Joins two records of one activity, or cuts one into parts |
 | Parts and hours used on a job `parts-used` | component | 31 | mapped |  | 0 of 2 | Add materials and time to a job from the van |
-| Two by two grid `two-axis-grid` | component | 31 | mapped |  | 0 of 3 | Place items by two measures to decide what comes first |
+| Two by two grid `two-axis-grid` | component | 31 | built | `prioritise-ideas` | 3 of 3 | Place items by two measures to decide what comes first |
 | Away days in planning `away-calendar-overlay` | component | 30 | mapped |  | 0 of 2 | Shows leave and holidays while work is given out |
 | Close or archive a project `close-project` | flow | 30 | built | `project-settings` | 1 of 3 | End a project, deal with open work and keep what was learned |
 | Many homes in one calendar `multi-property-calendar` | screen | 30 | built | `holiday-rental-hosting` | 1 of 3 | All holiday homes by day with bookings and price |
 | Pass an approval to someone else `pass-on-approval` | component | 30 | mapped |  | 0 of 3 | This is not mine to decide: hand it on, or ask another opinion first |
-| Priority score table `priority-score` | component | 30 | mapped |  | 0 of 2 | Rank ideas by reach, effect, certainty and effort |
+| Priority score table `priority-score` | component | 30 | built | `prioritise-ideas` | 2 of 2 | Rank ideas by reach, effect, certainty and effort |
 | Procedure checklist `procedure-checklist` | component | 30 | built | `inspections` | 1 of 1 | Step through a procedure and tick |
 | Hire calendar by item `rental-stock-calendar` | screen | 30 | mapped |  | 0 of 3 | How many of each item are free on each day |
 | Gantt with people or machines `resource-gantt` | component | 30 | built | `gantt` | 1 of 2 | Bars by the person or machine that does them, with load below |

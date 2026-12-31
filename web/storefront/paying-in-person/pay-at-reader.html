@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap to pay at a reader</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--bg); }
+h1, h2, p { margin: 0; } h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.stage { box-sizing: border-box; max-width: 1080px; min-height: 100vh; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6) 72px; align-items: center; }
+.stage > * { min-width: 0; }
+.who { margin: 0 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; }
+.phone { box-sizing: border-box; position: relative; width: 352px; height: 664px; margin: 0 auto; padding: 28px 24px 24px; border-radius: 40px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press), 0 0 0 9px var(--surface-2), 0 0 0 10px var(--line-press); overflow: hidden; display: flex; flex-direction: column; }
+.view { flex: 1; display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; } .view[hidden] { display: none; }
+.mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); text-align: center; } .mid > * { max-width: 100%; }
+.amount { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; }
+.quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.foot { display: grid; gap: var(--sp-2); }
+.ok, .no { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .no { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--bad); } .ok .ui-icon, .no .ui-icon { width: 36px; height: 36px; }
+.qr { box-sizing: border-box; max-width: 100%; margin: 0; padding: 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); line-height: 0; } .qr svg { display: block; width: 100%; height: auto; }
+.pin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .pin button { height: 52px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-20); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; } .pin button:hover { background: var(--wash-3); } .pin button.bare { background: none; }
+.dots { display: flex; gap: 14px; justify-content: center; } .dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-field); } .dots i.on { background: var(--text); box-shadow: none; }
+.bank { box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 16px 18px; border: 0; border-radius: 14px; background: var(--strong); color: var(--on-strong); font: inherit; text-align: left; display: flex; flex-direction: column; justify-content: space-between; } .bank b { font-weight: var(--fw-strong); } .bank span { display: flex; justify-content: space-between; gap: 8px; }
+.bank.is-2 { background: var(--primary); color: var(--on-primary); } .bank.is-3 { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+.waves { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.held { touch-action: none; cursor: grab; transition: translate .32s var(--ease-out); } .held.is-moving { cursor: grabbing; transition: none; z-index: 5; }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 0 0 var(--sp-6); gap: var(--sp-5); align-content: start; }
+  .main .phone, .phone.main { width: auto; height: auto; min-height: 560px; margin: 0; padding: var(--sp-6) var(--sp-4); border-radius: 0; box-shadow: 0 1px 0 var(--line-press); }
+  .main > .who { display: none; } .other { padding: 0 var(--sp-4); }
+}
+@media (prefers-reduced-motion: reduce) { .held { transition: none; } }
+/* ---- this option ---- */
+.stack { position: relative; display: grid; gap: 0; } .stack .bank { transition: translate .28s var(--ease-out); }
+.rest { display: grid; margin-top: auto; } .rest .bank { aspect-ratio: auto; height: 58px; justify-content: flex-start; padding-top: 12px; border-radius: 14px 14px 0 0; cursor: pointer; } .rest .bank + .bank { margin-top: -10px; height: 72px; padding-bottom: 0; } .rest { margin-bottom: -24px; } .rest .bank:hover { translate: 0 -6px; }
+.face .ui-icon { width: 40px; height: 40px; } .face { width: 64px; height: 64px; border-radius: 18px; border: 3px solid var(--text); display: grid; place-items: center; } .face.is-on { animation: pulse .7s ease-in-out infinite alternate; } @keyframes pulse { to { border-color: var(--accent); color: var(--accent); scale: 1.06; } }
+.near { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: var(--wash-accent); color: var(--accent); } .near .waves { width: 44px; height: 44px; rotate: -90deg; } .is-touch .near { animation: pulse .4s ease-in-out infinite alternate; }
+.reader { box-sizing: border-box; width: 300px; max-width: 100%; min-height: 380px; margin: 0 auto; border: 0; border-radius: 28px; background: var(--strong); color: var(--on-strong); font: inherit; padding: var(--sp-6); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--sp-4); text-align: center; cursor: pointer; }
+.reader .pad { width: 100%; flex: 1; border-radius: 16px; border: 2px solid color-mix(in oklab, var(--on-strong) 45%, transparent); display: grid; place-content: center; justify-items: center; gap: 10px; } .reader .pad .waves { width: 64px; height: 64px; rotate: -90deg; } .reader .pad .ui-icon { width: 64px; height: 64px; } .reader:hover .pad { border-color: var(--on-strong); }
+.acts { margin: var(--sp-4) auto 0; display: flex; justify-content: center; }
+.phone { cursor: grab; }
+@media (max-width: 860px) { .main { order: 2; } .other { padding: 0; } .other .who { display: none; } .reader { width: 100%; min-height: 0; flex-direction: row; border-radius: 0; padding: var(--sp-4); } .reader .pad { flex: 0 0 72px; height: 72px; } .reader .pad .waves, .reader .pad .ui-icon { width: 40px; height: 40px; } .reader .pad .word { display: none; } .reader .amount { font-size: 32px; line-height: 40px; } .reader .txt { text-align: left; } .stage { gap: 0; padding: 0; } .main .phone { min-height: calc(min(100vh, 844px) - 104px); box-shadow: none; } .rest { margin-bottom: -24px; } .held { touch-action: auto; } }
+@media (prefers-reduced-motion: reduce) { .face.is-on, .is-touch .near { animation: none; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="main" aria-label="Your phone"><p class="who">Your phone</p>
+    <div class="phone" id="phone">
+      <div class="view" data-s="locked checking ready early moved" style="gap:20px"><h1 class="ui-sr" id="h" tabindex="-1">Pay with your phone</h1><div class="stack" id="front"></div>
+        <div class="mid" style="gap:12px">
+          <span class="face" id="face" data-s="locked checking early"><i data-ui-icon="smile"></i></span><span class="near" data-s="ready moved" hidden data-waves></span>
+          <p class="lead" id="say" role="status"></p><p class="quiet" id="sub"></p>
+          <div class="ui-row" data-s="locked early"><button class="ui-btn ui-btn--primary ui-btn--lg" id="face-go">Confirm with your face</button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="use-pin">Use PIN</button></div></div>
+        <div class="rest" id="rest" role="group" aria-label="Other cards"></div></div>
+      <div class="view" data-s="pin" id="pv" hidden><div class="mid" style="gap:20px"><h2 class="lead" id="pinh" tabindex="-1">Type your phone's PIN</h2><div id="pin" style="width:100%;display:grid;gap:20px"></div></div><div class="foot"><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" id="pback">Back</button></div></div>
+      <div class="view" data-s="done" hidden><div class="mid"><span class="ok"><i data-ui-icon="check"></i></span><h2 class="amount" id="dh" tabindex="-1">$24.50</h2><p class="lead">Harrow Street Coffee</p><p class="quiet" id="with"></p></div><div class="foot"><button class="ui-btn ui-btn--xl ui-btn--block" data-again>Done</button></div></div>
+      <div class="view" data-s="declined" hidden><div class="mid"><span class="no"><i data-ui-icon="x"></i></span><h2 class="lead" id="nh" tabindex="-1">Your bank said no</h2><p class="quiet" id="nq"></p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="swap">Use Everyday ••4821</button><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--block" data-again>Cancel</button></div></div>
+    </div></section>
+  <section class="other" aria-label="Reader in the shop"><p class="who">Reader in the shop</p>
+    <button class="reader" id="reader" aria-label="Hold the phone to the reader"><span class="txt"><span class="amount" style="display:block">$24.50</span><span id="rt">Hold phone here</span></span><span class="pad" id="pad"></span></button></section>
+</main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let step = '';
+/* every part with data-s="a b" is shown in the steps it names */
+function show(name) { step = name; document.body.dataset.step = name; for (const el of document.querySelectorAll('[data-s]')) el.hidden = !el.dataset.s.split(' ').includes(name); }
+/* after a press took its own button away, the focus goes to what came instead */
+function land(id) { const el = $(id); if (el) { el.focus({ preventScroll: true }); if (el.closest('button')) ui.settle(el); } }
+const WAVES = '<svg class="waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a7 7 0 0 1 0 6M10 6.500a12 12 0 0 1 0 11M14 4a17 17 0 0 1 0 16"/></svg>';
+for (const el of document.querySelectorAll('[data-waves]')) el.innerHTML = WAVES;
+/* four digits by finger, mouse or number keys; done(digits) after the fourth */
+function pinPad(box, done) {
+  let v = ''; const dots = document.createElement('div'), pad = document.createElement('div');
+  dots.className = 'dots'; dots.setAttribute('role', 'img'); pad.className = 'pin'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'PIN'); box.append(dots, pad);
+  const draw = () => { dots.innerHTML = [0, 1, 2, 3].map((i) => `<i class="${i < v.length ? 'on' : ''}"></i>`).join(''); dots.setAttribute('aria-label', `${v.length} of 4 digits`); };
+  const add = (k) => { if (k === 'x') v = v.slice(0, -1); else if (v.length < 4) { v += k; if (v.length === 4) { const full = v; setTimeout(() => { v = ''; draw(); done(full); }, 220); } } draw(); };
+  pad.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, 'x'].map((k) => k === '' ? '<span></span>' : k === 'x' ? `<button type="button" class="bare" data-k="x" aria-label="Delete last digit">${ui.icon('arrow-left')}</button>` : `<button type="button" data-k="${k}">${k}</button>`).join('');
+  pad.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) add(b.dataset.k); });
+  addEventListener('keydown', (e) => { if (box.closest('[hidden]') || e.metaKey || e.ctrlKey) return; if (/^\d$/.test(e.key)) { e.preventDefault(); add(e.key); } else if (e.key === 'Backspace') { e.preventDefault(); add('x'); } });
+  draw(); return { clear() { v = ''; draw(); } };
+}
+/* pick something up and hold it to a target: drag it there, or press it and it goes by itself */
+function carry(el, target, { touch, leave, auto = true, buttons = false }) {
+  let from = null, moved = false, on = false, busy = false; el.classList.add('held');
+  const near = () => { const a = el.getBoundingClientRect(), b = target().getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 24 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 24; };
+  const home = () => { el.classList.remove('is-moving'); el.style.translate = ''; if (on) { on = false; leave?.(); } };
+  el.addEventListener('pointerdown', (e) => { if (busy || e.button || (buttons && e.target.closest('button, select, input, a'))) return; from = [e.clientX, e.clientY]; moved = false; });
+  addEventListener('pointermove', (e) => { if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (!moved && Math.hypot(x, y) < 6) return; moved = true; el.classList.add('is-moving'); el.style.translate = `${x}px ${y}px`; const n = near(); if (n && !on) { on = true; touch(); } else if (!n && on) { on = false; leave?.(); } });
+  const up = () => { if (!from) return; from = null; if (moved) { home(); setTimeout(() => { moved = false; }, 0); } }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  async function go() { if (busy || moved) return; busy = true; const a = el.getBoundingClientRect(), b = target().getBoundingClientRect(), side = b.left > a.right - 40; if (a.width < innerWidth - 40) el.style.translate = side ? `${Math.round(b.left - a.right + 48)}px 0` : `${Math.round(b.left + b.width / 2 - a.left - a.width / 2)}px ${Math.round(b.top + b.height * .3 - a.top - a.height / 2)}px`; await wait(340); on = true; await touch(); await wait(260); el.style.translate = ''; on = false; busy = false; }
+  if (auto) el.addEventListener('click', go); return { go, get on() { return on; } };
+}
+/* ---- this option ---- */
+const CARDS = [{ id: 'e', name: 'Everyday', no: '4821', k: 'Debit' }, { id: 'c', name: 'Business', no: '0937', k: 'Credit', cls: ' is-2' }, { id: 't', name: 'Travel', no: '5518', k: 'Prepaid', cls: ' is-3', empty: true }]; let cur = 'e', timer = 0, held = 0;
+const card = () => CARDS.find((c) => c.id === cur), pin = pinPad($('pin'), () => ready());
+function cards() { const c = card(); $('front').innerHTML = `<div class="bank${c.cls || ''}"><span><b>${c.name}</b>${WAVES}</span><span><span>••${c.no}</span><span>${c.k}</span></span></div>`; $('rest').innerHTML = CARDS.filter((x) => x.id !== cur).map((x) => `<button class="bank${x.cls || ''}" data-c="${x.id}" aria-label="Pay with ${x.name} ending ${x.no}"><span><b>${x.name}</b><span>••${x.no}</span></span></button>`).join(''); }
+const TXT = { locked: ['Confirm it is you', 'Then hold the phone to the reader'], early: ['Confirm it is you first', 'Then hold it there again'], checking: ['Looking for your face', ''], ready: ['Hold near the reader', ''], moved: ['Hold it a little longer', 'The reader needs about a second'] }, READER = { locked: 'Hold phone here', early: 'See your phone', ready: 'Hold phone here', checking: 'Hold phone here', pin: 'Hold phone here', moved: 'Try again', done: 'Approved', declined: 'Declined' };
+function go(s, f) { show(s); const t = TXT[s]; if (t) { $('say').textContent = t[0]; $('sub').textContent = t[1]; } $('face').classList.toggle('is-on', s === 'checking'); $('rt').textContent = READER[s]; $('pad').innerHTML = s === 'done' ? ui.icon('check') : s === 'declined' ? ui.icon('x') : WAVES; clearTimeout(timer); if (s === 'ready' || s === 'moved') timer = setTimeout(() => { if (step === s) go('locked'); }, 60000); if (f) land(f); }
+const ready = () => { go('ready'); $(matchMedia('(max-width: 860px)').matches ? 'reader' : 'h').focus({ preventScroll: true }); };
+$('face-go').onclick = async () => { go('checking', 'h'); await wait(800); if (step === 'checking') ready(); }; $('use-pin').onclick = () => { pin.clear(); go('pin', 'pinh'); }; $('pback').onclick = () => go('locked', 'use-pin');
+$('rest').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; cur = b.dataset.c; cards(); $('rest').querySelector('button').focus({ preventScroll: true }); ui.say(`${card().name} is in front`); };
+async function touch() { const me = ++held; if (step === 'locked' || step === 'checking') { go('early'); return; } if (step !== 'ready' && step !== 'moved') return; document.body.classList.add('is-touch'); $('rt').textContent = 'Reading'; await wait(700); document.body.classList.remove('is-touch'); if (me !== held) return; navigator.vibrate?.(30); card().empty ? no() : done(); }
+function leave() { if (document.body.classList.contains('is-touch')) { held++; document.body.classList.remove('is-touch'); go('moved'); } }
+function done(f = 'dh') { $('with').textContent = `${card().name} ••${card().no}. Today, 9:41 am`; go('done', f); ui.say('Paid $24.50'); } function no(f = 'nh') { $('nq').textContent = `${card().name} ••${card().no} was not charged. Another card may work.`; go('declined', f); ui.say('Declined'); }
+const c = carry($('phone'), () => $('reader'), { touch, leave, auto: false, buttons: true }); $('reader').onclick = () => { if (step === 'done') { cur = 'e'; cards(); go('locked'); } else if (innerWidth <= 860) touch(); else c.go(); };
+$('swap').onclick = () => { cur = 'e'; cards(); ready(); }; for (const b of document.querySelectorAll('[data-again]')) b.onclick = () => { cur = 'e'; cards(); go('locked', 'face-go'); };
+function start() { const s = ui.state; cur = s === 'declined' ? 't' : 'e'; cards(); if (s === 'ready') go('ready'); else if (s === 'pin') go('pin'); else if (s === 'tapped-too-early') go('early'); else if (s === 'moved-too-soon') go('moved'); else if (s === 'done') done(''); else if (s === 'declined') no(''); else go('locked'); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reacts before the pointer arrives</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h2, h3, p { margin: 0; }
+  main { margin-inline: auto; max-width: 1040px; padding: 32px 24px; }
+  .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  @media (max-width: 640px) { main { padding: 16px 16px 32px; } }
+
+  .field { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 24px 0; }
+  .g { --near: 0; position: relative; display: grid; align-content: space-between; gap: 24px; min-height: 148px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none; background: var(--surface); }
+  .g::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; background: radial-gradient(180px circle at var(--x, -400px) var(--y, -400px), var(--accent) 0%, color-mix(in oklab, var(--accent) 45%, transparent) 45%, transparent 100%); mask: linear-gradient(var(--text) 0 0) content-box exclude, linear-gradient(var(--text) 0 0); pointer-events: none; }
+  .g.is-on { background: var(--wash-1); } .g:active { background: var(--wash-3); } .g b { font-size: var(--fs-20); line-height: 28px; } .g .top { display: flex; justify-content: space-between; gap: 8px; } .g .go { translate: calc(var(--near) * 6px) 0; color: color-mix(in oklab, var(--accent) calc(var(--near) * 100%), var(--text-muted)); }
+  .ghost { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; } .ghost svg { position: absolute; left: -4px; top: -3px; width: 30px; height: 30px; fill: var(--text); stroke: var(--surface); stroke-width: 1.500; stroke-linejoin: round; } .ghost::before { content: ""; position: absolute; width: 280px; height: 280px; margin: -140px; border-radius: 50%; border: 1px dashed var(--line-field); }
+  @media (max-width: 760px) { .field { grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; } .g { min-height: 124px; padding: 14px; gap: 12px; } .g b { font-size: var(--fs-16); } .ghost::before { width: 200px; height: 200px; margin: -100px; } }
+  @media (prefers-reduced-motion: reduce) { .g .go { translate: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="ui-sr">Reacts before the pointer arrives</h1>
+<p class="cap" id="hint">Move the pointer slowly between the cards</p>
+<div class="field" id="field">
+<a class="g" href="#orders"><span class="top"><b>Orders</b><span class="go"><i data-ui-icon="arrow-right"></i></span></span><span class="ui-muted">12 to pack</span></a>
+<a class="g" href="#invoices"><span class="top"><b>Invoices</b><span class="go"><i data-ui-icon="arrow-right"></i></span></span><span class="ui-muted">4 overdue</span></a>
+<a class="g" href="#customers"><span class="top"><b>Customers</b><span class="go"><i data-ui-icon="arrow-right"></i></span></span><span class="ui-muted">5 new this week</span></a>
+<a class="g" href="#products"><span class="top"><b>Products</b><span class="go"><i data-ui-icon="arrow-right"></i></span></span><span class="ui-muted">3 nearly sold out</span></a>
+<a class="g" href="#payouts"><span class="top"><b>Payouts</b><span class="go"><i data-ui-icon="arrow-right"></i></span></span><span class="ui-muted">$2,063.70 on Friday</span></a>
+<a class="g" href="#reports"><span class="top"><b>Reports</b><span class="go"><i data-ui-icon="arrow-right"></i></span></span><span class="ui-muted">December is ready</span></a>
+<span class="ghost" id="ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.500v17l4.600-4.300 2.900 6.500 2.900-1.300-2.900-6.300h6.200z"/></svg></span>
+</div>
+<p class="ui-sr" role="status" id="say"></p>
+</main>
+<script>
+const field = document.getElementById('field'), ghost = document.getElementById('ghost'), cards = [...document.querySelectorAll('.g')], REACH = 140; let raf = 0, last = null;
+/* Each card knows where the pointer is. The nearer, the brighter its edge; nothing moves its place, and nothing is pressed until it is pressed. */
+function light(x, y) { cards.forEach((c) => { const r = c.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); c.style.setProperty('--x', x - r.left + 'px'); c.style.setProperty('--y', y - r.top + 'px'); c.style.setProperty('--near', Math.max(0, 1 - d / REACH).toFixed(2)); c.classList.toggle('is-on', d === 0); }); }
+const dark = () => cards.forEach((c) => { c.style.setProperty('--x', '-400px'); c.style.setProperty('--y', '-400px'); c.style.setProperty('--near', 0); c.classList.remove('is-on'); });
+const move = (e) => { ghost.hidden = true; last = [e.clientX, e.clientY]; raf ||= requestAnimationFrame(() => { raf = 0; if (last) light(...last); }); };
+addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e); }); document.documentElement.addEventListener('pointerleave', () => { last = null; dark(); });
+/* A finger has no "before": the card lights up from where it is touched, and goes dark again. */
+field.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') { ghost.hidden = true; light(e.clientX, e.clientY); cards.forEach((c) => { if (!c.contains(e.target)) { c.style.setProperty('--x', '-400px'); c.style.setProperty('--near', 0); } }); } }); ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, (e) => { if (e.pointerType === 'touch') setTimeout(dark, 250); }));
+cards.forEach((c) => { c.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('say').textContent = c.querySelector('b').textContent + ' opened'; cards.forEach((x) => x.removeAttribute('aria-current')); c.setAttribute('aria-current', 'true'); }); c.addEventListener('focus', () => { if (c.matches(':focus-visible')) { ghost.hidden = true; dark(); c.style.setProperty('--near', 1); } }); c.addEventListener('blur', () => { if (!last) dark(); }); });
+if (matchMedia('(hover: none)').matches) document.getElementById('hint').textContent = 'Touch a card: it lights up under your finger';
+function set() { const s = ui.state, r = field.getBoundingClientRect(); last = null; if (s === 'far-away') { dark(); ghost.hidden = true; return; } const a = cards[s === 'on-a-card' ? 1 : 0].getBoundingClientRect(), x = s === 'on-a-card' ? a.left + a.width * .45 : a.right + 10, y = s === 'on-a-card' ? a.top + a.height * .6 : a.bottom - 14; ghost.hidden = false; ghost.style.left = x - r.left + 'px'; ghost.style.top = y - r.top + 'px'; light(x, y); }
+document.addEventListener('ui:state', set); addEventListener('resize', () => { if (!ghost.hidden) set(); }); requestAnimationFrame(set);
+</script>
+</body>
+</html>

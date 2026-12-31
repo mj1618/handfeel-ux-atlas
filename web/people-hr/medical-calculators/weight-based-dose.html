@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight-based dose calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); height: auto; min-height: 100%; }
+h1:focus, h2:focus { outline: 0; }
+.wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: 32px 32px 40px; display: grid; gap: 24px; align-items: start; }
+.wrap > *, .stack > * { min-width: 0; } .stack { display: grid; gap: 20px; }
+.cols { display: grid; grid-template-columns: var(--cols, minmax(0, 1fr) 360px); gap: 24px 56px; align-items: start; } .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; } .quiet { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+.big { margin: 0; font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big small { font-size: 20px; line-height: 28px; letter-spacing: 0; font-weight: 400; color: var(--text-muted); }
+.ui-segment { display: flex; } .ui-segment button { flex: 1; min-width: 0; justify-content: center; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.fine { max-width: var(--w, 1040px); margin: 0 auto; padding: 8px 32px 32px; color: var(--text-muted); font-size: 13px; line-height: 20px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .h1 { font-size: 22px; line-height: 29px; } .fine { padding: 8px 16px 32px; } .big { font-size: 44px; line-height: 48px; } }
+/* ---- this option ---- */
+body { --w: 1000px; } .cols { --cols: minmax(0, 360px) minmax(0, 1fr); }
+.in .ui-input { font-size: 20px; } .in .ui-choices--list .ui-choice { align-items: center; }
+.ans { display: grid; gap: 16px; } .ans .big { font-size: 64px; line-height: 68px; } .ans .lead { font-size: 16px; line-height: 24px; margin: 0; }
+.syr { display: block; width: 100%; height: auto; } .syr text { font: 14px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .syr .body { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; } .syr .tick { stroke: var(--line-field); stroke-width: 1; } .syr .liq { fill: color-mix(in oklab, var(--accent) 30%, var(--surface)); } .syr .plug { fill: var(--text); } .syr .rod { fill: var(--surface-2); stroke: var(--line-field); } .syr .mark { stroke: var(--accent); stroke-width: 2; } .syr .now { fill: var(--text); font-weight: 600; font-size: 16px; }
+.sum { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; line-height: 20px; } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+@media (max-width: 860px) { .cols { gap: 24px; } } @media (max-width: 640px) { .ans .big { font-size: 48px; line-height: 52px; } .ans { gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1">Paracetamol for Tilly Marsh-Okafor</h1><p class="quiet" id="who"></p></header>
+  <div class="cols"><form class="stack in" id="f" novalidate>
+      <div class="ui-field"><label class="ui-label" for="kg">Weight</label><div class="ui-control ui-control--xl"><input class="ui-input ui-input--num" id="kg" inputmode="decimal" autocomplete="off" aria-describedby="kg-h"><span class="ui-control__affix">kg</span></div><p class="ui-help" id="kg-h">Weighed today, 2:10 pm</p><p class="ui-error" id="kg-e" hidden></p></div>
+      <div class="ui-field"><span class="ui-label" id="bl">Strength on the bottle</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="bl" id="bot"><label class="ui-choice"><input class="ui-radio" type="radio" name="b" value="24"><span class="ui-choice__text"><span>120 mg in 5 mL</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="b" value="50" checked><span class="ui-choice__text"><span>250 mg in 5 mL</span></span></label></div></div></form>
+    <section class="ans" aria-label="Dose"><div role="status" id="out"></div><div id="syr"></div><dl class="sum" id="sum"></dl><div class="row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="use">Use this dose</button></div></section></div></main>
+<footer class="fine">Example data, not medical advice. Dose: 15 mg for each kilogram, at most 1,000 mg, as in the paracetamol monograph of Perth Children’s Hospital. The marks of the syringes are made up.</footer>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+/* "16,4 kg" is 16.4. null when it cannot be read */
+const read = (t) => { const s = String(t).trim().replace(',', '.').replace(/[^\d.]+$/, ''); return /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? +s : null; };
+const ROSA = { name: 'Rosa Delgado-Whitcombe', age: 76, sex: 'female', weight: 62, line: '76 years, atrial fibrillation' };
+const say = (t) => ui.say(t);
+const DAN = { name: 'Daniel Whitlock', line: '58 years, arrived 2:38 pm' }, ARRIVED = 14 * 60 + 38;
+const clock = (m) => { m = (m + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+/* ---- this option ---- */
+const KID = { age: 7, last: 21.8, low: 14, high: 45 }, S = { kg: '22.6', bottle: 50, sure: false, used: false }, n1 = (n) => n.toLocaleString('en-AU', { maximumFractionDigits: 1 });
+/* syringes: size, small mark, numbered mark (made up for this demo) */
+const SYR = [[1, .05, .2], [5, .2, 1], [10, .2, 2], [20, .5, 5], [50, 1, 10]];
+function dose() { const kg = read($('kg').value); if (kg === null || kg <= 0) return { bad: $('kg').value.trim() ? 'Write the weight as a number, such as 22.6.' : '' , none: true }; if (kg < 2 || kg > 200) return { none: true, bad: 'Use the weight in kilograms, 2 to 200.' }; const odd = (kg < KID.low || kg > KID.high) && !S.sure, full = kg * 15, mg = Math.min(1000, full), ml = mg / S.bottle, s = SYR.find((x) => ml <= x[0]) || SYR[4], draw = Math.floor(ml / s[1] + 1e-6) * s[1]; return { kg, odd, full, mg, ml, s, draw: Math.round(draw * 100) / 100, gives: Math.round(draw * S.bottle), cap: full > 1000 }; }
+function syringe(d) {
+  const [size, small, big] = d ? d.s : SYR[2], L = 74, W = 400, x = (v) => L + v / size * W, v = d ? d.draw : 0; let t = ''; for (let i = 0; i <= Math.round(size / small); i++) { const m = i * small, l = Math.abs(m / big - Math.round(m / big)) < 1e-6; t += `<path class="tick" d="M${x(m)} 34v${l ? 22 : 11}"/>`; if (l) t += `<text x="${x(m)}" y="108" text-anchor="middle">${Math.round(m * 10) / 10}</text>`; }
+  const px = x(v); return `<svg class="syr" viewBox="0 0 640 114" role="img" aria-label="${d ? `A ${size} mL syringe filled to ${v} mL` : 'An empty syringe'}"><path class="rod" d="M${px + 14} 48h${W * 0 + 620 - px - 28}v28h-${620 - px - 28}z"/><rect class="rod" x="606" y="32" width="12" height="60" rx="3"/><rect class="body" x="${L}" y="34" width="${W + 8}" height="56" rx="4"/><rect class="liq" x="${L + 1}" y="35" width="${Math.max(0, px - L - 1)}" height="54"/><path class="liq" d="M40 56h34v12H40z" ${d ? '' : 'style="opacity:0"'}/><path class="body" d="M40 56h34v12H40z" style="fill:none"/><rect class="plug" x="${px}" y="36" width="14" height="52" rx="3"/>${t}${d ? `<path class="mark" d="M${px} 20v70"/><text class="now" x="${clamp(px, 60, 560)}" y="14" text-anchor="middle">${v} mL</text>` : ''}</svg>`;
+}
+function draw() {
+  const d = dose(), ok = !d.none && !d.odd; $('kg-e').hidden = !(d.bad || d.odd); $('kg').setAttribute('aria-invalid', !!(d.bad || d.odd)); if (d.bad) $('kg-e').innerHTML = `<span>${d.bad}</span>`; if (d.odd) $('kg-e').innerHTML = `<span>${n1(d.kg)} kg is unusual for ${KID.age} years. It was ${KID.last} kg in September. Weigh again, or <button type="button" class="ui-link" id="sure">it is right</button>.</span>`; $('sure')?.addEventListener('click', () => { S.sure = true; draw(); $('kg').focus(); });
+  $('out').innerHTML = ok ? `<p class="big">${d.draw} mL</p><p class="lead">by mouth, ${n1(d.gives)} mg. Not again for 4 hours, and at most 4 times in 24 hours.</p>${d.cap ? `<p class="p" style="margin-top:8px"><b>Held at 1,000 mg.</b> By weight it would be ${n1(d.full)} mg, but no dose is higher.</p>` : ''}` : `<p class="big">– mL</p><p class="lead">${d.odd ? 'No dose until the weight is checked.' : 'Type the weight to see how much to draw up.'}</p>`;
+  $('syr').innerHTML = syringe(ok ? d : null); $('sum').hidden = !ok; if (ok) $('sum').innerHTML = `<dt>${n1(d.kg)} kg × 15 mg</dt><dd>${n1(d.full)} mg</dd>${d.cap ? '<dt>Highest single dose</dt><dd>1,000 mg</dd>' : ''}<dt>${n1(d.mg)} mg ÷ ${S.bottle} mg in each mL</dt><dd>${d.ml.toLocaleString('en-AU', { maximumFractionDigits: 2 })} mL</dd><dt>Down to a mark on the ${d.s[0]} mL syringe</dt><dd>${d.draw} mL</dd>`;
+  $('use').setAttribute('aria-disabled', !ok || S.used); $('use').className = `ui-btn ui-btn--lg ${S.used ? 'ui-btn--done' : ok ? 'ui-btn--primary' : ''}`; $('use').innerHTML = S.used ? `${ui.icon('check')}Added to the chart` : 'Use this dose';
+}
+$('kg').addEventListener('input', () => { S.sure = S.used = false; draw(); }); $('bot').addEventListener('change', (e) => { S.bottle = +e.target.value; S.used = false; draw(); }); $('f').onsubmit = (e) => { e.preventDefault(); $('use').focus(); };
+$('use').onclick = () => { const d = dose(); if (d.none || d.odd) return $('kg').focus(); if (S.used) return; S.used = true; draw(); ui.toast(`${d.draw} mL added to the chart`, { action: 'Undo', onAction: () => { S.used = false; draw(); } }); };
+if (ui.state === 'no-weight') S.kg = ''; if (ui.state === 'odd-weight') S.kg = '2.26'; if (ui.state === 'highest-dose') { S.kg = '71'; S.sure = true; Object.assign(KID, { age: 15 }); } if (ui.state === 'weaker-bottle') { S.bottle = 24; document.querySelector('[name=b][value="24"]').checked = true; }
+$('who').textContent = `${KID.age} years, no allergies known`; $('kg').value = S.kg; draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided call script</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .callbar { display: flex; align-items: center; gap: 12px; padding: 12px 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .callbar > .ui-two { flex: 1; min-width: 0; } .callbar__t { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 8px; vertical-align: 1px; } .live.is-off { background: var(--text-muted); }
+  @media (max-width: 640px) { .callbar { padding: 8px 16px; gap: 8px; } }
+  /* this option */
+  .desk { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 69px); }
+  .path { border-right: 1px solid var(--line); background: var(--bg); padding: 24px; } .path ol { list-style: none; margin: 0; padding: 0; }
+  .path li { position: relative; padding: 0 0 18px 28px; line-height: 20px; color: var(--text-muted); } .path li::before { content: ""; position: absolute; left: 4px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--bg); box-sizing: border-box; z-index: 1; } .path li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 14px; bottom: -6px; width: 2px; background: var(--line); }
+  .path li.is-done::before { background: var(--text-muted); border-color: var(--text-muted); } .path li.is-now::before { border-color: var(--accent); background: var(--accent); } .path li.is-now { color: var(--text); font-weight: var(--fw-strong); }
+  .path button { display: block; width: 100%; min-height: 24px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .path button small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .path button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .say { padding: 48px 48px 40px; max-width: 800px; min-width: 0; } .say .cap { display: flex; gap: 8px; align-items: center; color: var(--text-muted); margin-bottom: 12px; min-height: 24px; }
+  .say h1 { font-size: 28px; line-height: 40px; font-weight: var(--fw-regular); text-wrap: pretty; } .ask { margin: 36px 0 10px; font-size: var(--fs-14); font-weight: var(--fw-medium); }
+  .ans { display: grid; gap: 8px; max-width: 480px; } .ans button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .ans button:hover { border-color: var(--accent); background: var(--wash-accent); }
+  .note { margin-top: 36px; max-width: 480px; } .note .ui-textarea { min-height: 72px; } .sum { margin-top: 20px; max-width: 560px; } .sum dd { text-align: left; } .back { margin-top: 16px; }
+  @media (max-width: 860px) { .desk { grid-template-columns: minmax(0, 1fr); min-height: 0; } .say { grid-row: 1; padding: 20px 16px; } .say h1 { font-size: var(--fs-20); line-height: 30px; } .ask { margin-top: 24px; } .ans, .note { max-width: none; } .path { border: 0; border-top: 1px solid var(--line); padding: 20px 16px 40px; } .path button { min-height: 44px; } .ans kbd { display: none; } }
+</style>
+</head>
+<body>
+<header class="callbar"><span class="ui-avatar ui-avatar--3">HL</span><span class="ui-two"><span><b>Hanna Lindqvist</b></span><small>Espresso machine, order #4182</small></span><span class="callbar__t"><span class="live" id="dot"></span><span id="clock">1:48</span></span></header>
+<main class="desk"><nav class="path" aria-label="This call"><ol id="path"></ol></nav>
+  <section class="say"><p class="cap" id="cap"></p><h1 id="say" tabindex="-1"></h1><div id="body"></div>
+    <div class="ui-field note"><label class="ui-label" for="note">Your note</label><textarea class="ui-textarea" id="note" placeholder="Anything the answers do not say"></textarea></div></section></main>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+const STAGES = ['Greeting', 'Who is calling', 'The problem', 'The solution', 'Goodbye'];
+const N = {
+  hello: { s: 0, word: 1, say: 'Larkfield Home, this is Nadia. We record this call to check our service. Is that all right?', a: [['Yes', 'who', 'Recording is fine'], ['No', 'who', 'Recording switched off']] },
+  who: { s: 1, say: 'May I have your order number and your postcode?', look: 'Order 4182, postcode 3068', a: [['Both match', 'what', 'Order and postcode match'], ['Something does not match', 'mail', 'Order or postcode differs']] },
+  mail: { s: 1, say: 'Which email address did you order with?', look: 'hanna@lindqvist.example', a: [['It matches', 'what', 'Email matches'], ['It does not match', 'stop', 'Could not check who is calling']] },
+  stop: { s: 4, word: 1, say: 'I am sorry, I can only talk about an order with the person who placed it. Please write to us from the address you ordered with.', a: [['Say goodbye', 'end', 'Asked to write to us']] },
+  what: { s: 2, say: 'What does the machine do, or not do?', a: [['It leaks', 'tank', 'The machine leaks'], ['It does not heat', 'plug', 'The machine does not heat'], ['Something else', 'solve', 'Other fault, see note']] },
+  tank: { s: 2, say: 'Please take the water tank out and press it back in until it clicks. Is there still water below?', a: [['Still leaks', 'solve', 'Tank pressed in, still leaks'], ['No more water', 'bye', 'Tank pressed in, leak stopped'], ['She cannot try it now', 'bye', 'Will try it and call again']] },
+  plug: { s: 2, say: 'Please pull the plug, wait ten seconds and plug it in again. Does the light turn green?', a: [['Still cold', 'solve', 'Restarted, still cold'], ['It works again', 'bye', 'Restarted, works again']] },
+  solve: { s: 3, say: 'Your machine is under warranty until December 2028. We pick it up tomorrow, and you have it back on Wednesday 6 January. Shall I book that?', a: [['Yes, book it', 'bye', 'Repair booked, pick-up tomorrow'], ['She wants her money back', 'money', 'Wants her money back']] },
+  money: { s: 3, word: 1, say: 'You can return it until 13 January. We send you a label, and pay $640 back when the machine has arrived.', a: [['She agrees', 'bye', 'Return and refund of $640.00'], ['She prefers a repair', 'solve', 'Prefers a repair']] },
+  bye: { s: 4, say: 'You will get a text message with what we agreed. Is there anything else I can do for you?', a: [['No, that is all', 'end', 'Nothing else'], ['Yes, another problem', 'what', 'Another problem']] } };
+let hist = [], now = 'hello', secs = 108, over = false;
+function draw(focus) {
+  const cur = N[now], stage = now === 'end' ? 5 : cur.s;
+  $('path').innerHTML = hist.map((h, i) => `<li class="is-done"><button data-to="${i}" aria-label="Change: ${E(h.note)}"><span>${E(h.note)}</span><small>${STAGES[N[h.id].s]}</small></button></li>`).join('') + STAGES.map((s, i) => i < stage ? '' : `<li class="${i === stage ? 'is-now' : ''}" ${i === stage ? 'aria-current="step"' : ''}>${s}</li>`).join('');
+  if (now === 'end') { $('cap').textContent = ''; $('say').textContent = over ? 'Call saved' : 'Script finished';
+    $('body').innerHTML = `<dl class="ui-dl ui-dl--rows sum">${hist.filter(h => h.note !== 'Nothing else').map(h => `<div><dt>${STAGES[N[h.id].s]}</dt><dd>${E(h.note)}</dd></div>`).join('')}</dl><div class="ui-row back">${over ? '' : '<button class="ui-btn ui-btn--primary" id="fin">End call and save</button><button class="ui-btn ui-btn--ghost" data-back>Back</button>'}</div>`; }
+  else { $('cap').innerHTML = cur.word ? '<span class="ui-badge">Say it word for word</span>' : 'Say'; $('say').textContent = `“${cur.say}”`;
+    $('body').innerHTML = `<p class="ask">${cur.look ? `On our side: ${E(cur.look)}` : 'What is the answer?'}</p><div class="ans">${cur.a.map((a, i) => `<button data-a="${i}"><span>${E(a[0])}</span><kbd class="ui-kbd">${i + 1}</kbd></button>`).join('')}</div>${hist.length ? '<button class="ui-btn ui-btn--ghost back" data-back><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>' : ''}`; }
+  if (focus) { $('say').focus({ preventScroll: true }); ui.settle($('body')); if (innerWidth < 860) scrollTo(0, 0); }
+}
+const answer = i => { const a = N[now]?.a[i]; if (!a) return; hist.push({ id: now, note: a[2] }); now = a[1]; draw(true); };
+function goTo(i) { if (over) return; const old = [hist, now]; const gone = hist.length - i - 1; now = hist[i].id; hist = hist.slice(0, i); draw(true); if (gone > 0) ui.toast(`${gone} later ${gone === 1 ? 'answer' : 'answers'} taken back`, { action: 'Undo', onAction() { [hist, now] = old; draw(true); } }); }
+$('body').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) answer(+b.dataset.a); if ('back' in b.dataset) goTo(hist.length - 1); if (b.id === 'fin') { over = true; $('dot').classList.add('is-off'); if ($('note').value.trim()) hist.push({ id: 'bye', note: $('note').value.trim() }); $('note').closest('.note').hidden = true; draw(true); } };
+$('path').onclick = e => { const b = e.target.closest('[data-to]'); if (b) goTo(+b.dataset.to); };
+document.addEventListener('keydown', e => { if (e.target.matches('textarea, input') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; if (/^[1-3]$/.test(e.key)) { const b = $('body').querySelectorAll('[data-a]')[e.key - 1]; if (b) b.click(); } });
+const S = ui.state, run = (...n) => n.forEach(i => { const a = N[now].a[i]; hist.push({ id: now, note: a[2] }); now = a[1]; });
+if (S === 'default') run(0, 0, 0); if (S === 'word-for-word') run(0, 0, 0, 0, 1); if (S === 'not-the-customer') run(0, 1, 1); if (S === 'finished') run(0, 0, 0, 0, 0, 0);
+draw(); setInterval(() => { if (over || window.hf?.paused) return; secs++; $('clock').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; }, 1000);
+</script>
+</body>
+</html>

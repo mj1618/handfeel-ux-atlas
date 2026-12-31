@@ -75,3 +75,4 @@ Signs look the same. The list of signs is left out, and the bar at the bottom ho
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - [Placeholder check before publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/placeholder-check.md): Mark what is still missing while you write. Publish then names every gap that is left.
 - [Basic rich text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
+- Alternative to [Page and section breaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/page-and-section-breaks.md) in Page setup and print layout: Put a break into the text to start a new page, or to turn one part to landscape.

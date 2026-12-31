@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice cards by mood</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:where(h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset, legend) { margin: 0; padding: 0; } :where(ul, ol) { list-style: none; } :where(fieldset) { border: 0; min-width: 0; } [tabindex="-1"]:focus { outline: none; }
+main { max-width: 720px; margin-inline: auto; padding: 40px 32px; } main > h1.ui-title { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .part { display: grid; margin-top: 32px; } .part:first-of-type { margin-top: 0; } .part > h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 60px; padding: 12px 0; border-top: 1px solid var(--line); min-width: 0; } .set__t { flex: 1; min-width: 0; } .set__t small, .sub { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .set > .ui-switch, .set > .ui-btn { flex: none; } label.set { cursor: pointer; }
+.play { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; } .play:hover { background: var(--wash-1); } .play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .play.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.note { margin-top: 24px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { main { padding: 20px 16px 32px; } main > h1.ui-title { font-size: 22px; line-height: 30px; margin-bottom: 16px; } .set--stack { flex-wrap: wrap; } .set--stack > .set__t { flex: 1 1 100%; } }
+/* this option */
+main { max-width: 920px; } .deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .c { position: relative; display: grid; justify-items: center; gap: 4px; padding: 24px 12px 18px; border: 1px solid var(--line-press); border-radius: 18px; cursor: pointer; text-align: center; min-width: 0; } .c:hover { border-color: var(--text-muted); } .c:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .c:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .c input { position: absolute; inset: 14px 14px auto auto; } .c b { margin-top: 10px; font-size: 20px; line-height: 28px; }
+.wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 56px; color: color-mix(in oklab, var(--c) 70%, var(--text)); } .wave i { width: 6px; border-radius: 3px; background: currentColor; height: calc(var(--h) * 1%); } .is-on .wave i { animation: talk .5s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -.13s); } @keyframes talk { from { transform: scaleY(.45); } to { transform: scaleY(1.15); } }
+.say { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); } .say p { flex: 1; min-width: 0; } .say mark { background: none; color: inherit; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .c { padding: 16px 8px 12px; } .c b { margin-top: 4px; font-size: 18px; } .c input { inset: 10px 10px auto auto; } .wave { height: 40px; } .say { position: sticky; bottom: 8px; margin-top: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-title">How should the assistant sound?</h1>
+  <div class="deck" role="radiogroup" aria-label="Voice" id="deck"></div>
+  <div class="say"><button class="play" type="button" id="again"></button><p id="says"></p></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui;
+const onState = (fn) => document.addEventListener('ui:state', () => queueMicrotask(() => fn(ui.state)));
+const STOP = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/></svg>';
+/* Speaks with a voice that is on this computer. Where there is none, the words still move along at the right speed. */
+const words = (t) => [...t.matchAll(/\S+/g)].map((m) => [m.index, m[0].length]);
+let run = null; const quiet = () => { if (!run) return; clearTimeout(run.timer); const r = run; run = null; globalThis.speechSynthesis?.cancel(); r.end?.(); };
+const speak = (text, { rate = 1, pitch = 1, lang = 'en-AU', from = 0, word, end } = {}) => {
+  quiet(); const list = words(text), r = run = { end, i: from }; let heard = false;
+  const step = () => { if (run !== r) return; if (r.i >= list.length) { run = null; return end?.(); } word?.(r.i); const w = text.substr(...list[r.i]); r.i++; r.timer = setTimeout(step, (150 + w.length * 42 + (/[.,?!]$/.test(w) ? 220 : 0)) / rate); };
+  const v = globalThis.speechSynthesis?.getVoices().filter((x) => x.localService), voice = v?.find((x) => x.lang.replace('_', '-') === lang) || v?.find((x) => x.lang.startsWith(lang.slice(0, 2)));
+  if (voice && list[from]) { const u = new SpeechSynthesisUtterance(text.slice(list[from][0])), off = list[from][0]; u.voice = voice; u.lang = voice.lang; u.rate = rate; u.pitch = pitch; u.onboundary = (e) => { if (run !== r || e.name === 'sentence') return; heard = true; clearTimeout(r.timer); r.i = Math.max(0, list.findLastIndex(([at]) => at <= e.charIndex + off)); word?.(r.i); }; u.onend = () => { if (run === r && (heard || r.i >= list.length)) { clearTimeout(r.timer); run = null; end?.(); } }; speechSynthesis.speak(u); }
+  step(); return r; };
+addEventListener('pagehide', () => globalThis.speechSynthesis?.cancel()); globalThis.speechSynthesis?.getVoices();
+/* ---- this option ---- */
+const M = [['Calm', 'Slow and soft', 1, [30, 45, 60, 70, 60, 45, 30], .85, .9], ['Cheerful', 'Bright, with a smile', 2, [50, 90, 40, 100, 45, 85, 55], 1.1, 1.3], ['Clear', 'Even, every word distinct', 3, [70, 70, 70, 70, 70, 70, 70], .95, 1], ['Warm', 'Like a good colleague', 4, [40, 60, 85, 95, 80, 60, 40], .95, .75], ['Brisk', 'Short and to the point', 5, [100, 50, 80, 30, 80, 50, 100], 1.35, 1], ['Serious', 'Deep and steady', 6, [85, 75, 90, 75, 90, 75, 85], .9, .5]];
+const TEXT = 'You have two meetings today. The first is at ten, with Malik. Shall I move the second one?'; let at = 0, on = false;
+const says = (i = -1) => { const w = words(TEXT)[i]; $('#says').innerHTML = w ? esc(TEXT.slice(0, w[0])) + '<mark>' + esc(TEXT.substr(...w)) + '</mark>' + esc(TEXT.slice(w[0] + w[1])) : esc(TEXT); };
+$('#deck').innerHTML = M.map(([n, t, c, bars], i) => `<label class="c" style="--c:var(--c${c})"><input class="ui-radio" type="radio" name="mood" value="${i}"><span class="wave" aria-hidden="true">${bars.map((h, k) => `<i style="--h:${h};--n:${k}"></i>`).join('')}</span><b>${n}</b><span class="ui-muted">${t}</span></label>`).join('');
+const mark = () => { $$('.c').forEach((c, i) => { c.classList.toggle('is-on', on && i === at); $('input', c).checked = i === at; }); $('#again').classList.toggle('is-on', on); $('#again').innerHTML = on ? STOP : icon('play'); $('#again').setAttribute('aria-label', on ? 'Stop' : `Hear ${M[at][0]} again`); };
+const play = () => { on = true; mark(); speak(TEXT, { rate: M[at][4], pitch: M[at][5], word: says, end: () => { on = false; says(); mark(); } }); };
+/* A press on the chosen card plays it again. The new voice starts at once and the old one stops. */
+$('#deck').addEventListener('click', (e) => { const i = e.target.closest('input'); if (i) { quiet(); at = +i.value; play(); } });
+$('#again').addEventListener('click', () => { if (on) quiet(); else play(); });
+onState((st) => { quiet(); at = st === 'another-chosen' ? 3 : 0; on = st === 'playing'; says(on ? 4 : -1); mark(); });
+</script>
+</body>
+</html>

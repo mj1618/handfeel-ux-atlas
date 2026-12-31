@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute decision page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the same in every option of this type */
+  h1, h2, h3, p, blockquote { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .end { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+  /* this option */
+  body { background: var(--surface); } .dec { max-width: 720px; margin: 0 auto; padding: 32px 32px 56px; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 28px; color: var(--text-muted); }
+  .dec h1 { font-size: 36px; line-height: 44px; letter-spacing: -.01em; text-wrap: balance; } .lead { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; } h2 { font-size: var(--fs-16); line-height: 24px; } section { margin-top: 36px; }
+  .todo { margin-top: 24px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; } .todo p { margin-top: 2px; color: var(--text-muted); } .todo > div { flex: 1 1 300px; }
+  .why { list-style: none; margin: 8px 0 0; padding: 0; } .why li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); } .why .ui-icon { margin-top: 1px; color: var(--text-muted); } .why b { display: block; font-weight: var(--fw-medium); } .why p { color: var(--text-muted); } .why button { min-height: 24px; }
+  .again p { margin: 4px 0 12px; } .again .ui-btn + .ui-btn { margin-left: 8px; } .again form { display: grid; gap: 14px; margin-top: 12px; } .sig { margin-top: 36px; color: var(--text-muted); font-size: var(--fs-13); } .shot { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2); }
+  @media (max-width: 640px) { .dec { padding: 16px 16px 40px; } .dec h1 { font-size: 28px; line-height: 36px; } .todo { padding: 16px; } .todo .ui-btn { width: 100%; } .why button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="dec"><div class="top"><span>Decision on order #4182, espresso machine</span><span class="ui-segment" role="group" aria-label="Seen by"><button data-value="buyer" aria-pressed="true">Buyer sees</button><button data-value="seller" aria-pressed="false">Seller sees</button></span></div>
+  <h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p><div class="todo" id="todo"><div><h2 id="th"></h2><p id="tp"></p></div><button class="ui-btn ui-btn--primary" id="tb"></button></div>
+  <section><h2>Why</h2><ul class="why" id="why"></ul></section>
+  <section class="again" id="again"></section><p class="sig">Decided on 28 December by Marta Osei, Larkfield Market. She has not worked for either side.</p></main>
+<dialog class="ui-dialog" id="proof"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pb"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape, S = ui.state; let who = S === 'seller' ? 'seller' : 'buyer', look = S === 'look-again-asked' ? 'sent' : S === 'too-late' ? 'late' : '', did = S === 'label-printed'; const half = S === 'half-each';
+const wet = '<svg class="shot" viewBox="0 0 160 110" role="img" aria-label="Espresso machine standing in water"><rect y="90" width="160" height="20" fill="var(--line-press)"/><rect x="52" y="24" width="56" height="16" rx="3" fill="var(--text)"/><rect x="58" y="40" width="44" height="42" fill="var(--text-muted)"/><rect x="71" y="62" width="18" height="14" rx="2" fill="var(--surface)"/><rect x="50" y="80" width="60" height="10" rx="2" fill="var(--text)"/><ellipse cx="84" cy="98" rx="58" ry="7" fill="color-mix(in oklab, var(--info) 55%, var(--surface))"/></svg>';
+const PROOF = [['Video of 18 December', wet + '<p style="margin-top:12px">Sent by Hanna Lindqvist. Water runs from below the tank while the machine is off.</p>'], ['Warranty terms, section 2', '<p>“Leaks, heating and the pump are covered for two years from the day of delivery.”</p>'], ['Message of 26 December', '<p>Alder Kitchen Supply: “Leaks like this come from limescale.”</p><p style="margin-top:8px" class="ui-muted">No photo or test came with it.</p>']];
+const V = {
+  buyer: half ? { h: 'You get $320.00 back and keep the machine', l: 'On your Visa ending 4471 by Thursday 31 December.', t: '' } : { h: 'You get $640.00 back', l: 'On your Visa ending 4471, within 3 days after the machine has arrived.', t: 'Send the machine back by 11 January', p: 'Postage is paid. Any parcel shop takes it.', b: 'Print the label', d: 'Label printed', x: 'Parcel LM 5520 814. We write to you when it arrives.' },
+  seller: half ? { h: 'You pay $320.00 back', l: 'We take it from your next payout on 4 January. Hanna keeps the machine.', t: '' } : { h: 'You pay $640.00 back', l: 'We take it from your payout after the machine has arrived.', t: 'Check the machine within 2 days of arrival', p: 'Tell us if something is missing. After 2 days we pay Hanna.', b: 'Remind me', d: 'Reminder set', x: 'You get a message on the day it arrives.' } };
+function paint() { const v = V[who]; $('h').textContent = v.h; $('lead').textContent = look === 'sent' ? 'This waits until we have looked at the case again.' : look === 'late' ? (who === 'buyer' ? 'Paid to your Visa ending 4471 on 15 January.' : 'Taken from your payout on 15 January.') : v.l; $('todo').hidden = !v.t || !!look && look !== 'form'; if (v.t) { $('th').textContent = v.t; $('tp').textContent = did ? v.x : v.p; $('tb').textContent = did ? v.d : v.b; $('tb').className = `ui-btn ${did ? 'ui-btn--done' : 'ui-btn--primary'}`; did ? $('tb').setAttribute('aria-disabled', 'true') : $('tb').removeAttribute('aria-disabled'); }
+  const you = who === 'buyer', W = half ? [['The machine leaks', 'The video shows it.', 0], ['Leaks are covered', 'The warranty says so.', 1], ['But it still makes coffee', `${you ? 'You want' : 'Hanna wants'} to keep it, so half the price is fair.`, 0]] : [['The machine leaked 4 days after delivery', `${you ? 'Your' : 'Hanna’s'} video shows it.`, 0], ['Leaks are covered', 'The warranty says so for two years.', 1], ['Limescale is not shown', `${you ? 'The seller' : 'You'} said it, but sent no proof.`, 2]];
+  $('why').innerHTML = W.map(([t, p, i], k) => `<li>${ui.icon(k === 2 ? (half ? 'info' : 'x') : 'check')}<div><b>${t}</b><p>${p} <button class="ui-link" data-p="${i}">${PROOF[i][0]}</button></p></div></li>`).join(''); again(); }
+function again() { $('again').innerHTML = look === 'sent' ? '<h2>We look again</h2><p class="ui-muted">Somebody else reads the case. You hear from us by 4 January, and until then nothing has to be sent or paid.</p><button class="ui-btn" id="stop">Take it back</button>' : look === 'late' ? '<h2>The decision stands</h2><p class="ui-muted">The time to ask for another look ended on 27 January.</p>' : `<h2>You do not agree?</h2><p class="ui-muted">Send us something we have not seen, by 27 January.</p><button class="ui-btn" id="ask" ${look === 'form' ? 'hidden' : ''}>Ask us to look again</button>${look === 'form' ? '<form id="f"><div class="ui-field"><label class="ui-label" for="new">What is new?</label><textarea class="ui-textarea" id="new" aria-describedby="ne"></textarea><p class="ui-error" id="ne" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-alert"/></svg><span>Write what we have not seen yet</span></p></div><label class="ui-drop ui-drop--sm"><svg class="ui-icon" aria-hidden="true"><use href="#i-upload"/></svg><b>Add a photo or paper</b><input type="file" multiple aria-label="Add a photo or paper"></label><div><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" id="no">Cancel</button></div></form>' : ''}`; }
+document.querySelector('.ui-segment').addEventListener('ui:change', e => { who = e.detail.value; did = false; look = S === 'too-late' ? 'late' : ''; paint(); });
+$('tb').onclick = () => { if (!did) { did = true; paint(); ui.say(V[who].d); } };
+$('why').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { const [t, x] = PROOF[b.dataset.p]; $('pt').textContent = t; $('pb').innerHTML = x; ui.open('proof', b); } };
+$('again').addEventListener('ui:files', e => { $('again').querySelector('.ui-drop b').textContent = `${e.detail.files.length} added`; });
+$('again').onclick = e => { const id = e.target.id; if (id === 'ask') { look = 'form'; again(); $('new').focus(); } if (id === 'no' || id === 'stop') { look = ''; paint(); $('ask').focus(); } };
+$('again').addEventListener('submit', e => { e.preventDefault(); if (!$('new').value.trim()) { $('ne').hidden = false; $('new').setAttribute('aria-invalid', 'true'); $('new').focus(); return; } look = 'sent'; paint(); $('stop').focus(); ui.settle($('again')); ui.toast('We look at your case again'); });
+document.querySelectorAll('.ui-segment button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === who)); paint();
+</script>
+</body>
+</html>
