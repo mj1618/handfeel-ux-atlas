@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview beside the code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.page { max-width: 1040px; margin: 0 auto; padding: var(--sp-8); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.frame { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.stage { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp-3); min-height: 200px; padding: var(--sp-8) var(--sp-5); background: var(--surface); }
+.src { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--bg); font: 400 var(--fs-13)/22px var(--font-mono); tab-size: 2; } .src code { font: inherit; padding: 0; background: none; } .src:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } h1 { font-size: 22px; } }
+
+/* ---- this option ---- */
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-4); } .head h1 { margin-right: auto; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .pair .stage { min-height: 420px; } .pair .src { border-left: 1px solid var(--line); padding: 14px 0; line-height: 24px; }
+.src > * { min-width: 100%; } .inner { display: inline-block; min-width: 100%; }
+.plain, .bit { display: block; width: 100%; padding: 0 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: pre; }
+.bit { cursor: pointer; } .bit.is-near { background: var(--wash-1); } .bit[aria-pressed="true"] { background: var(--wash-accent); } .bit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.card { width: 100%; max-width: 340px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .card__sum { margin: 12px 0 2px; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .card__due { margin: 0; color: var(--text-muted); } .card__do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+[data-bit] { border-radius: 4px; outline: 2px solid transparent; outline-offset: 4px; cursor: pointer; } [data-bit].is-near { outline: 1px dashed var(--line-field); } [data-bit].is-on { outline-color: var(--accent); } .ui-btn[data-bit] { border-radius: var(--r-md); outline-offset: 3px; }
+@media (max-width: 760px) { .head h1 { flex: 1 1 100%; } .pair { grid-template-columns: minmax(0, 1fr); } .pair .stage { position: sticky; top: 0; z-index: 2; min-height: 0; padding: var(--sp-5) var(--sp-4); border-bottom: 1px solid var(--line); } .frame { overflow: visible; } .pair .src { border-left: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); } .bit { padding-block: 11px; } }
+</style>
+</head>
+<body>
+<main class="page"><div class="head"><h1>Invoice card</h1><button class="ui-btn" id="one" hidden><i data-ui-icon="copy"></i><span></span></button><button class="ui-btn" data-ui-copy="#whole"><i data-ui-icon="copy"></i>Copy all</button></div>
+  <div class="frame pair"><div class="stage" id="stage"><article class="card"><div class="card__top"><h2 data-bit="title">INV-2046</h2><span class="ui-badge ui-badge--bad" data-bit="badge">Overdue</span></div><p class="card__sum"><span data-bit="amount">$1,816.40</span></p><p class="card__due"><span data-bit="due">Due 18 December</span></p><div class="card__do"><button class="ui-btn ui-btn--primary" data-bit="main" tabindex="-1">Send reminder</button><button class="ui-btn" data-bit="second" tabindex="-1">Mark as paid</button></div></article></div>
+    <pre class="src" id="src" aria-label="Code. Up and down move between the parts."><span class="inner" id="inner"></span></pre></div><span id="whole" hidden></span></main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+/** Colours for a piece of markup: names of parts, texts and comments. Nothing else. */
+const paint = (code) => { let out = '', at = 0; for (const m of code.matchAll(/(\/\/[^\n]*|<!--[\s\S]*?-->)|("[^"\n]*")|(<\/?[A-Za-z][\w.]*|\/?>|\b(?:import|from|const|return|await|async|function|export)\b)/g)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; } return out + ui.escape(code.slice(at)); };
+/** A box of code is a stop for the Tab key only when it scrolls. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1; if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else { p.removeAttribute('tabindex'); p.removeAttribute('role'); } }));
+/** Live examples answer: a button with data-try works for a second, says it is done, and is itself again. */
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (!b || b.dataset.on) return; const was = b.innerHTML; b.dataset.on = 1; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); b.innerHTML = `${ui.icon('check')}${b.dataset.try}`; ui.say(b.dataset.try); setTimeout(() => { b.innerHTML = was; delete b.dataset.on; }, 1600); }, 900); });
+
+/* ---- this option ---- */
+const BITS = [['', '<Card>\n  <Card.Head>'], ['title', '    <Card.Title>INV-2046</Card.Title>', 'title'], ['badge', '    <Badge tone="bad">Overdue</Badge>', 'badge'], ['', '  </Card.Head>'], ['amount', '  <Money size="large" value={1816.4} />', 'amount'], ['due', '  <Text tone="muted">Due 18 December</Text>', 'due date'], ['', '  <Card.Actions>'], ['main', '    <Button kind="primary" onPress={remind}>\n      Send reminder\n    </Button>', 'main button'], ['second', '    <Button onPress={markPaid}>\n      Mark as paid\n    </Button>', 'second button'], ['', '  </Card.Actions>\n</Card>']];
+$('#whole').textContent = BITS.map((b) => b[1]).join('\n');
+$('#inner').innerHTML = BITS.map(([id, code, name]) => id ? `<button class="bit" data-code="${id}" aria-pressed="false" aria-label="${ui.escape(name)}: ${ui.escape(code.trim().replace(/\s+/g, ' ')).replace(/"/g, '&quot;')}">${paint(code)}</button>` : `<span class="plain">${paint(code)}</span>`).join('');
+const codes = $$('[data-code]'); let on = ''; codes.forEach((c, i) => { c.tabIndex = i ? -1 : 0; });
+const near = (id) => $$('[data-bit], [data-code]').forEach((e) => e.classList.toggle('is-near', !!id && (e.dataset.bit ?? e.dataset.code) === id));
+function mark(id) {
+  on = id; $$('[data-bit]').forEach((e) => e.classList.toggle('is-on', e.dataset.bit === id)); codes.forEach((c) => { c.setAttribute('aria-pressed', c.dataset.code === id); if (id) c.tabIndex = c.dataset.code === id ? 0 : -1; });
+  const b = BITS.find((x) => x[0] && x[0] === id), one = $('#one'); one.hidden = !b; if (b) { $('span', one).textContent = `Copy ${b[2]}`; const min = Math.min(...b[1].split('\n').map((l) => l.search(/\S/))); one.dataset.uiCopy = b[1].split('\n').map((l) => l.slice(min)).join('\n'); }
+}
+addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') near(e.target.closest('[data-bit], [data-code]')?.dataset.bit ?? e.target.closest('[data-code]')?.dataset.code ?? ''); });
+$('.pair').addEventListener('click', (e) => { const p = e.target.closest('[data-bit]'), c = e.target.closest('[data-code]'), id = p?.dataset.bit ?? c?.dataset.code ?? ''; mark(id && id !== on ? id : ''); if (p && on) { const l = $(`[data-code="${on}"]`); l.scrollIntoView({ block: 'nearest', inline: 'nearest' }); ui.say(`Marked in the code: ${l.getAttribute('aria-label')}`); } });
+$('#src').addEventListener('keydown', (e) => { const i = codes.indexOf(document.activeElement); if (e.key === 'Escape' && on) mark(''); if (i < 0) return; const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: codes.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); const c = codes[Math.max(0, Math.min(codes.length - 1, to))]; mark(c.dataset.code); c.focus(); });
+mark({ marked: 'badge', 'button-marked': 'main' }[ui.state] ?? '');
+</script>
+</body>
+</html>

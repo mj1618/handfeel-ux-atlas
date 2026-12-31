@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full, with other dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; }
+.pl { margin-left: auto; white-space: nowrap; text-align: right; } .ui-choices--list > .ui-choice { padding-block: 14px; } .ui-choice:has(:disabled) { color: var(--text-muted); } .few { font-weight: var(--fw-medium); }
+@media (max-width: 640px) { .ui-choices--list > .ui-choice { flex-wrap: wrap; } .ui-choice__text { flex: 1 1 calc(100% - 40px); } .pl { margin-left: 32px; } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="pick" id="form" class="g" style="gap:24px"><div><h1 tabindex="-1" id="h">Tuesday evenings is full</h1><p class="lead" id="lead">These groups do the same free course and still have places.</p></div>
+  <p class="ui-error" id="gone" hidden role="alert"><i data-ui-icon="alert sm"></i><span></span></p>
+  <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Groups with places" id="groups"></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="take"></button></div><p class="q">Your answers go with you. You do not fill in anything again.</p></form>
+<form data-view="none" hidden id="none" class="g" style="gap:24px" novalidate><div><h1 tabindex="-1">Every group is full</h1><p class="lead">83 places are taken. We can email you if one comes free, in any group.</p></div><div style="max-width:400px"><div class="ui-field "><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" aria-describedby="mail-e" type="email" autocomplete="email"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Tell me about a free place</button></div></form>
+<div data-view="done" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="d-h"></h1><p class="lead" id="d-lead"></p></div><div class="acts" id="d-acts"><button class="ui-btn ui-btn--lg" type="button" id="back">Change the group</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+// The nearest to what they wanted comes first: same time of day, then the nearest start.
+const G = [{ id: 'thu', name: 'Thursday evenings', at: '6 to 8 pm, from 14 January, Fitzroy', n: 3 }, { id: 'wed', name: 'Wednesday evenings, online', at: '6 to 8 pm, from 13 January, by video', n: 14 }, { id: 'sat', name: 'Saturday mornings', at: '9:30 to 11:30 am, from 16 January, Brunswick', n: 8 }];
+let left = G, chosen = 'thu';
+const g = () => left.find(x => x.id === chosen);
+function draw() { if (!g()?.n) chosen = left.find(x => x.n).id; $('groups').innerHTML = left.map(x => `<label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="${x.id}" ${x.id === chosen ? 'checked' : ''} ${x.n ? '' : 'disabled'}><span class="ui-choice__text"><span>${x.name}</span><span class="ui-small ui-muted">${x.at}</span></span><span class="pl ${x.n && x.n < 5 ? 'few' : 'ui-muted'}">${x.n ? x.n < 10 ? `${x.n} left` : 'Places free' : 'Full'}</span></label>`).join(''); label(); }
+const label = () => { $('take').textContent = `Take ${g().name.replace(', online', '')}`; };
+$('groups').addEventListener('change', e => { chosen = e.target.value; label(); });
+function gone() { left = left.map(x => x.id === 'thu' ? { ...x, n: 0 } : x); $('gone').hidden = false; $('gone').lastElementChild.textContent = 'Somebody just took the last place on Thursday evenings. Choose another group.'; draw(); }
+function done(pressed) { $('d-h').textContent = `You have a place on ${g().name}`; $('d-lead').textContent = `${g().at}. The details are on their way to priya@northside.example.`; $('d-acts').hidden = false; view('done', pressed); }
+$('form').addEventListener('submit', e => { e.preventDefault(); const b = $('take'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); $('gone').hidden = true; done(true); }, 600); });
+$('back').onclick = () => { $('h').textContent = 'Choose another group'; $('lead').textContent = 'You keep your place until you take another one.'; view('pick', true); };
+$('none').addEventListener('submit', e => { e.preventDefault(); if (!wrong($('mail'), /^\S+@\S+\.\S+$/.test($('mail').value.trim()) ? '' : 'Write the whole address, such as priya@northside.example')) return $('mail').focus(); $('d-h').textContent = 'We email you when a place is free'; $('d-lead').textContent = `To ${$('mail').value.trim()}. You then have 24 hours to take it.`; $('d-acts').hidden = true; view('done', true); });
+document.addEventListener('ui:state', () => { const s = ui.state; left = G; chosen = 'thu'; $('gone').hidden = true; draw(); if (s === 'just-gone') gone(); if (s === 'every-group-full') view('none'); else if (s === 'place-taken') done(); else view('pick'); });
+</script>
+</body>
+</html>

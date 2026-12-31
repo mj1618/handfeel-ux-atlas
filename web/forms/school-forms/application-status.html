@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elmfield College: where your application stands</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.wrap { --w: 960px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 72px; align-items: start; margin-top: 40px; }
+.now { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; } .file { position: relative; } .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; } .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.place { display: flex; align-items: baseline; gap: 12px; margin-top: 24px; } .place b { font-size: 56px; line-height: 60px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.papers li { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); } .papers .ui-icon { color: var(--good); flex: none; } .papers .is-miss .ui-icon { color: var(--warn); } h2 { margin-bottom: 12px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; } } @media (max-width: 640px) { .now .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Elmfield College</a><span class="end ui-muted ui-small">EC-0417</span></div></header>
+<main class="wrap"><p class="ui-muted">Mila Novak, Year 7 in 2028</p><div id="now"></div><div class="two"><section><h2>Where it stands</h2><ol class="ui-timeline" id="line"></ol></section><section id="side"><h2>Papers</h2><ul class="papers" id="papers"></ul></section></div></main>
+<dialog class="ui-dialog" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="not"></h2></div><div class="ui-dialog__body"><p id="nob"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="noy"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const crest = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h22v11c0 6-5 10-11 12C8 24 3 20 3 14Z" fill="currentColor"/><path d="M14 20v-9m0 4c-4 0-5-2-5-5 3 0 5 1 5 5Zm0-2c0-3 2-5 5-5 0 4-2 5-5 5Z" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', crest));
+/* this option */
+let s = 'default', report = false;
+const NOW = {
+  default: () => ['We need Mila\'s latest school report', 'Add it by Friday 15 January. Everything else is here.', '<label class="ui-btn ui-btn--primary ui-btn--lg file"><i data-ui-icon="upload"></i>Add the report<input type="file" id="f" accept=".pdf,image/*" aria-label="Add the report"></label>', 1],
+  complete: () => ['We have everything for Mila', 'You hear from us on Friday 12 February. Nothing to do until then.', '', 1],
+  offer: () => ['Mila has a place in Year 7', 'Accept by Friday 26 February. After that the place goes to the next child.', '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="accepted">Accept the place</button><button class="ui-btn ui-btn--lg" data-ask="declined">Say no</button>', 2],
+  'waiting-list': () => ['Mila is on the waiting list', 'If a place comes free, we call you and you have 3 days to answer.', '<button class="ui-btn" data-ask="left">Leave the list</button>', 2],
+  accepted: () => ['Mila starts on Tuesday 1 February 2028', 'The place is accepted. The uniform list and class come by email in November.', '<button class="ui-btn" data-ask="declined">Give the place back</button>', 3],
+  declined: () => ['You said no to the place', 'It goes to the next child on the list. Did you press this by mistake? Call (03) 5550 1720 today.', '', 3],
+  left: () => ['Mila is off the waiting list', 'You can apply again for Year 8 from October 2028.', '', 3],
+};
+function draw(focus) { const [t, l, act, at] = NOW[s](), wait = s === 'waiting-list';
+  $('#now').innerHTML = `<h1>${t}</h1><p class="lead">${l}</p>${wait ? '<p class="place"><b>7</b><span>your number on the list<br><span class="ui-muted">Last year 12 children got a place this way</span></span></p>' : ''}${act ? `<div class="now">${act}</div>` : ''}`;
+  const has = s !== 'default';
+  const end = { offer: ['Your answer', 'By Fri 26 February 2027', 'is-now'], accepted: ['Place accepted', 'Mon 15 February 2027', 'is-done'], declined: ['Place declined', 'Mon 15 February 2027', 'is-done'], left: ['Left the waiting list', 'Mon 15 February 2027', 'is-done'], 'waiting-list': ['On the waiting list', 'Until Fri 30 April 2027', 'is-now'] }[s] || ['Your answer', 'By Fri 26 February 2027', 'is-next'];
+  $('#line').innerHTML = [['Application sent', 'Mon 14 December 2026', 'is-done'], [has ? 'All papers here' : 'Papers', has ? 'Mon 28 December 2026' : '2 of 3 here', has ? 'is-done' : 'is-now'], [at >= 2 ? (wait || s === 'left' ? 'All 48 places given' : 'Place offered') : 'We decide', (at >= 2 ? '' : 'By ') + 'Fri 12 February 2027', at >= 2 ? 'is-done' : s === 'complete' ? 'is-now' : 'is-next'], end].map(([a, b, c]) => `<li class="${c}">${c === 'is-now' ? `<b>${a}</b>` : `<span>${a}</span>`}<time>${b}</time></li>`).join('');
+  $('#papers').innerHTML = [['Birth certificate', 1], ['Proof of address', 1], ['Latest school report', has]].map(([n, ok]) => `<li class="${ok ? '' : 'is-miss'}">${ui.icon(ok ? 'check-circle' : 'alert')}<span>${n}${ok ? '' : '<br><span class="ui-muted">Missing</span>'}</span></li>`).join('');
+  if (focus) top1(); }
+document.addEventListener('change', (e) => { if (e.target.id !== 'f' || !e.target.files[0]) return; if (e.target.files[0].size > 10e6) return ui.toast('That file is over 10 MB. A photo of the page is enough.', { kind: 'bad' }); s = 'complete'; draw(1); ui.toast('Report added'); });
+let to; $('#now').addEventListener('click', (e) => { const b = e.target.closest('[data-do],[data-ask]'); if (!b) return; if (b.dataset.do) { s = b.dataset.do; draw(1); return ui.settle($('#now')); }
+  to = b.dataset.ask; const left = to === 'left'; $('#not').textContent = left ? 'Leave the waiting list?' : 'Give up Mila\'s place?'; $('#nob').textContent = left ? 'You lose number 7. If you join again, you start at the end.' : 'We offer it to the next child at once. You cannot get it back.'; $('#noy').textContent = left ? 'Leave the list' : 'Give up the place'; ui.open('no', b); });
+$('#no').addEventListener('close', () => { if ($('#no').returnValue === 'yes') { s = to; draw(1); } });
+document.addEventListener('ui:state', () => { s = NOW[ui.state] ? ui.state : 'default'; draw(); });
+</script>
+</body>
+</html>

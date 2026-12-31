@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show card details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 480px; margin: 0 auto; padding: var(--sp-10) var(--sp-5) 88px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin: 0; } .line > .ui-icon { flex: none; margin-top: 1px; } .line.is-good .ui-icon { color: var(--good); } .line.is-bad .ui-icon { color: var(--bad); }
+/* the card */
+.plastic { display: grid; align-content: space-between; gap: var(--sp-5); box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 22px 24px; border-radius: 16px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--sp-3); min-width: 0; } .plastic b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; min-width: 0; }
+.plastic .no { font-size: clamp(17px, 5.2vw, 22px); line-height: 30px; letter-spacing: .04em; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+/* number, date and code, in the order a shop asks for them */
+.det { margin: 0; border-top: 1px solid var(--line); }
+.det > div { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 56px; border-bottom: 1px solid var(--line); }
+.det dt { color: var(--text-muted); font-size: var(--fs-13); } .det dd { margin: 0; min-width: 0; font-variant-numeric: tabular-nums; } .det .val { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+/* what the shop does, so that the card can be tried */
+.shop { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .shop .ui-btn { min-width: 0; max-width: 100%; white-space: normal; height: auto; min-height: var(--h-sm); padding-block: 4px; text-align: left; } .shop p { margin: 0; flex: 1 1 100%; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 88px; gap: var(--sp-5); } .det > div { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 6px 0; } .det dt { grid-column: 1; } .det dd { grid-column: 1; } .det > div > :last-child:not(dd) { grid-column: 2; grid-row: 1 / 3; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 440px; } .plastic { aspect-ratio: 2.1; }
+.foot { display: grid; gap: var(--sp-3); } .foot .ui-progress { width: 100%; } .count { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 32px; font-variant-numeric: tabular-nums; }
+.val.is-hidden { color: var(--text-muted); letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Card for Northlight Design</h1>
+  <div class="plastic" id="card"><div><b>Northlight Design</b><span id="tag">Virtual card</span></div><div><span>Up to $60.00 a month</span><span class="ui-num">•••• 4417</span></div></div>
+  <div id="note" hidden></div>
+  <dl class="det" id="det"></dl>
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, S = ui.state;
+const OWNER = 'Pell and Rowe Studio', HIDE = 30;
+/* Invented numbers: none of them is a real card. */
+const NUMBERS = { 4417: ['4000 0621 7735 4417', '09/29', '318'], 2290: ['4000 0621 1048 2290', '02/29', '774'], 7731: ['4000 0621 9930 7731', '11/28', '205'], 5502: ['4000 0621 4486 5502', '06/29', '961'], '0846': ['4000 0621 2217 0846', '04/28', '430'], 6120: ['4000 0621 8054 6120', '12/27', '557'], 3384: ['4000 0621 5179 3384', '12/29', '082'], 9058: ['4000 0621 3362 9058', '12/29', '649'] };
+/* Copy, say so on the button itself, and be honest when it did not work. */
+async function copy(text, btn, what) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; (btn.closest('dialog') || document.body).append(t); t.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); btn.focus(); }
+  if (!ok) return ui.toast(`Could not copy the ${what}. Show it and type it in.`, { kind: 'bad' });
+  const was = btn.dataset.was ?? (btn.dataset.was = btn.innerHTML); clearTimeout(btn.t);
+  btn.innerHTML = btn.classList.contains('ui-btn--icon') ? icon('check') : `${icon('check')}Copied`; btn.classList.add('ui-btn--done'); ui.say(`Copied the ${what}`);
+  btn.t = setTimeout(() => { btn.innerHTML = was; btn.classList.remove('ui-btn--done'); }, 2000);
+}
+/* "Is it you?": asked once, then not again for five minutes. In this demo any four digits are right, 0000 is wrong. */
+let okUntil = 0, tries = 3;
+const known = () => Date.now() < okUntil;
+function readCode(input, { right, wrong, blocked }) {
+  const four = input.value.replace(/\D/g, ''); if (input.value !== four) input.value = four;
+  if (four.length < 4) return;
+  if (four !== '0000') { okUntil = Date.now() + 300000; tries = 3; input.value = ''; return right(); }
+  input.value = ''; tries -= 1; if (tries) wrong(`That is not it. ${tries === 1 ? 'One try' : `${tries} tries`} left`); else blocked();
+}
+function askCode(why, right, blocked) {
+  if (known()) return right();
+  $('pass')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="pass" aria-labelledby="pass-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pass-t">${esc(why)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="pass-i">Your 4-digit passcode</label><input class="ui-input ui-input--code" id="pass-i" type="password" inputmode="numeric" autocomplete="off" maxlength="4" autofocus aria-describedby="pass-e pass-h"><p class="ui-error" id="pass-e" role="alert" hidden>${icon('alert', 'sm')}<span></span></p><p class="ui-help" id="pass-h">Demo: any four digits work, 0000 is wrong.</p></div></div></dialog>`);
+  const i = $('pass-i'), e = $('pass-e');
+  i.addEventListener('input', () => { if (i.value) { e.hidden = true; i.removeAttribute('aria-invalid'); }
+    readCode(i, { right() { ui.close('pass'); right(); }, wrong(t) { e.hidden = false; e.lastElementChild.textContent = t; i.setAttribute('aria-invalid', 'true'); }, blocked() { ui.close('pass'); blocked?.(); } }); });
+  ui.open('pass');
+}
+/* Counts down, and stands still while the page is out of sight or in a picture. */
+function countdown(seconds, tick, end) { let left = seconds; tick(left); const t = setInterval(() => { if (hf.preview) return; left -= 1; tick(left); if (left <= 0) { clearInterval(t); end(); } }, 1000); return { stop: () => clearInterval(t), more() { left = seconds; tick(left); } }; }
+
+/* ---- this option ---- */
+const [NO, EXP, CVC] = NUMBERS[4417];
+const ROWS = [['no', 'Card number', NO, '•••• •••• •••• 4417'], ['exp', 'Expires', EXP, '••/••'], ['cvc', 'Security code', CVC, '•••'], ['name', 'Name on card', OWNER, OWNER]];
+let shown = false, clock = null, state = S === 'not-your-card' || S === 'blocked' ? S : '', paused = S === 'paused-card';
+const what = { no: 'card number', exp: 'expiry date', cvc: 'security code', name: 'name' };
+function draw() {
+  $('card').classList.toggle('is-off', paused); $('tag').textContent = paused ? 'Paused' : 'Virtual card';
+  $('note').hidden = !paused; $('note').innerHTML = paused ? `<p class="line">${icon('pause')}<span>Payments are declined until you turn the card on again.</span></p>` : '';
+  $('det').innerHTML = ROWS.map(([k, l, v, m]) => `<div><dt>${l}</dt><dd class="val ${shown || k === 'name' ? '' : 'is-hidden'}">${shown || k === 'name' ? v : `<span aria-hidden="true">${m}</span><span class="ui-sr">hidden${k === 'no' ? ', ends in 4417' : ''}</span>`}</dd>${state ? '<span></span>' : `<button class="ui-btn ui-btn--sm" data-copy="${k}" aria-label="Copy ${what[k]}">${icon('copy', 'sm')}Copy</button>`}</div>`).join('');
+  foot();
+}
+function foot() {
+  $('foot').innerHTML = state === 'not-your-card' ? `<p class="line">${icon('lock')}<span>Only Priya Raghunathan can see this number. You can still pause the card or change its limit.</span></p><button class="ui-btn ui-btn--block ui-btn--lg" id="ask">Ask Priya for a card of your own</button>`
+    : state === 'blocked' ? `<p class="line is-bad" role="alert">${icon('lock')}<span><b>Three wrong passcodes.</b> Try again in 5 minutes. The card itself still works.</span></p>`
+    : shown ? `<div class="count"><span id="left"></span><button class="ui-btn ui-btn--link" id="more">Keep showing</button></div><progress class="ui-progress" max="${HIDE}" value="${HIDE}" id="bar" aria-label="Time until the number hides"></progress><button class="ui-btn ui-btn--block ui-btn--lg" id="hide">${icon('eye-off')}Hide now</button>`
+    : `<button class="ui-btn ui-btn--primary ui-btn--block ui-btn--lg" id="show">${icon('eye')}Show details</button>`;
+}
+function hide(say) { const inside = $('foot').contains(document.activeElement) || $('det').contains(document.activeElement); clock?.stop(); shown = false; draw(); if (inside) $('show')?.focus(); ui.say(say); }
+function show() { if (shown) return; shown = true; draw(); $('hide').focus({ preventScroll: true }); ui.settle($('foot')); ui.say(`Card details are shown for ${HIDE} seconds`);
+  clock = countdown(HIDE, (n) => { $('left').textContent = `Hides in ${n} s`; $('bar').value = n; }, () => hide('Card details are hidden again')); }
+const block = () => { state = 'blocked'; draw(); const p = $('foot').querySelector('p'); p.tabIndex = -1; setTimeout(() => p.focus()); };
+$('foot').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'show') askCode('Show card details', show, block); if (b.id === 'hide') hide('Card details are hidden'); if (b.id === 'more') { clock.more(); ui.say(`${HIDE} more seconds`); }
+  if (b.id === 'ask') { b.className = 'ui-btn ui-btn--block ui-btn--lg ui-btn--done'; b.innerHTML = `${icon('check')}Priya has been asked`; b.setAttribute('aria-disabled', 'true'); } });
+$('det').addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (!b) return; const k = b.dataset.copy, row = ROWS.find((r) => r[0] === k), go = () => copy(k === 'no' ? row[2].replace(/ /g, '') : row[2], $('det').querySelector(`[data-copy=${k}]`), what[k]);
+  if (shown || k === 'name') go(); else askCode(`Copy the ${what[k]}`, go, block); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && shown && !hf.preview) hide('Card details are hidden'); });
+draw();
+if (S === 'shown') show();
+if (S === 'passcode' || S === 'wrong-passcode') addEventListener('load', () => { askCode('Show card details', show, block); if (S === 'wrong-passcode') { const i = $('pass-i'); i.value = '0000'; i.dispatchEvent(new Event('input')); } });
+</script>
+</body>
+</html>

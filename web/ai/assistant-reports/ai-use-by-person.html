@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who uses AI, and what it costs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .page { width: min(1200px, 100% - 64px); margin-inline: auto; padding-block: 28px 72px; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; } .head h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 860px) { .page { width: calc(100% - 32px); padding-top: 16px; } .head { margin-bottom: 16px; } .head > div:first-child { flex-basis: 100%; } .head h1 { font-size: 22px; line-height: 29px; } }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 8px; } .tools .ui-control { width: 240px; } .tools > .ui-btn { margin-left: auto; } .lim { display: grid; gap: 4px; justify-items: end; } .lim .m { width: 96px; height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--text) 10%, var(--surface)); overflow: clip; } .lim .m i { display: block; height: 100%; background: color-mix(in oklab, var(--text) 55%, var(--surface)); } .lim.is-near .m i { background: var(--warn); } td .ui-link { text-align: left; min-height: 24px; font-weight: 500; color: var(--text); } .nm { display: grid; line-height: 20px; } .nm small { font-size: 13px; color: var(--text-muted); } .near { color: var(--warn); font-weight: 600; }
+  .wk { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: end; height: 120px; } .wk > div { display: grid; gap: 4px; align-content: end; text-align: center; font-size: 13px; height: 100%; } .wk i { display: block; background: var(--c1); border-radius: 3px 3px 0 0; min-height: 2px; } #pd .ui-dialog__body { display: grid; gap: 24px; align-content: start; } .foot { margin-top: 16px; }
+  @media (max-width: 640px) { .tools .ui-control { width: 100%; } .tools .ui-segment { flex: 1; display: flex; } .tools .ui-segment button { flex: 1; } .tools > .ui-btn { margin: 0; } .lim .m { display: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><div><h1 id="h"></h1><p class="muted" id="sub"></p></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Who" id="figs"></div>
+  <div class="tools"><span class="ui-segment" role="group" aria-label="Show" id="by"><button aria-pressed="true" data-value="person">People</button><button aria-pressed="false" data-value="team">Teams</button></span><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a person or team" placeholder="Find a person or team"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Download</button></div>
+  <div class="ui-tablewrap" id="tw"><table class="ui-table ui-table--reflow" data-ui-sort><thead id="th"></thead><tbody id="tb"></tbody></table></div><div id="none" class="ui-empty" hidden></div>
+  <p class="muted foot">You see how much somebody used, never what they wrote.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="pd" aria-labelledby="pt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pb"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="ps">Save limit</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, whole = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => `${Math.round(a / b * 100)}%`;
+/* ---- this option ---- */
+/* Staff of Brightwell Supplies and what they did with AI in December. Nobody sees what a person wrote. */
+const FEATURES = { reply: 'Replies to customers', product: 'Product texts', sum: 'Summaries', inv: 'Reading invoices', ask: 'Questions about sales', image: 'Pictures' };
+const row = (name, team, days, uses, cost, limit, top, weeks) => ({ id: name.toLowerCase().replace(/[^a-z]+/g, '-'), name, team, days, uses, cost, limit, top, weeks });
+const STAFF = [
+  row('Sofia Marchetti', 'Marketing', 19, 412, 96.4, 100, 'product', [14, 22, 28, 32.4]), row('Malik Osei', 'Support', 20, 688, 61.8, 80, 'reply', [15, 16, 15, 15.8]), row('Imogen Kerr', 'Support', 18, 540, 48.2, 80, 'reply', [12, 12, 13, 11.2]),
+  row('Hugo Ferrante', 'Marketing', 14, 156, 44.9, 100, 'image', [5, 9, 12, 18.9]), row('Priya Raman', 'Support', 17, 431, 38.6, 80, 'reply', [9, 10, 10, 9.6]), row('Dieter Lang', 'Finance', 12, 203, 26.3, 40, 'inv', [8, 5, 7, 6.3]),
+  row('Annika Holm', 'Sales', 15, 174, 22.1, 60, 'sum', [5, 6, 5, 6.1]), row('Leonie Achterberg-Montgomery', 'Support', 11, 212, 19.4, 80, 'reply', [2, 4, 6, 7.4]), row('Kofi Mensah', 'Sales', 13, 141, 17.9, 60, 'sum', [4, 5, 4, 4.9]),
+  row('Grace Okoro', 'Finance', 9, 96, 12.7, 40, 'inv', [3, 3, 3, 3.7]), row('Tom Oakley', 'Sales', 6, 44, 6.2, 60, 'ask', [3, 2, 1, .2]), row('Amina Yusuf', 'Marketing', 5, 31, 5.8, 100, 'product', [1, 1, 2, 1.8]),
+  row('Ben Halloran', 'Warehouse', 4, 22, 2.1, 20, 'sum', [0, .4, .8, .9]), row('Oskar Brandt', 'Support', 2, 9, .8, 80, 'reply', [.8, 0, 0, 0]),
+  row('Marcus Lindgren', 'Sales', 0, 0, 0, 60, '', [0, 0, 0, 0]), row('Joanna Petrov', 'Finance', 0, 0, 0, 40, '', [0, 0, 0, 0]), row('Wei Zhang', 'Warehouse', 0, 0, 0, 20, '', [0, 0, 0, 0]), row('Carla Nunes', 'Warehouse', 0, 0, 0, 20, '', [0, 0, 0, 0]) ];
+let tab = 'all', by = ui.state === 'by-team' ? 'team' : 'person', now = null;
+if (ui.state === 'nobody-yet') STAFF.forEach((p) => Object.assign(p, { days: 0, uses: 0, cost: 0, top: '', weeks: [0, 0, 0, 0] })); if (ui.state === 'not-used-yet') tab = 'none';
+const near = (p) => p.cost >= p.limit * .8, total = () => STAFF.reduce((n, p) => n + p.cost, 0), used = () => STAFF.filter((p) => p.uses).length;
+const inTab = (p, k = tab) => k === 'all' || (k === 'near' ? near(p) : !p.uses);
+$('#h').textContent = used() ? `${used()} of ${STAFF.length} people used AI in December` : 'Nobody has used AI yet'; $('#sub').textContent = used() ? `${ui.money(total())} so far, of $900 for the month` : '$900 is set aside for the month';
+$('#figs').innerHTML = [['all', 'Everybody'], ['near', 'Close to their limit'], ['none', 'Not used yet']].map(([k, n]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="tw" aria-selected="${k === tab}"><b></b><span>${n}</span></button>`).join('');
+const lim = (c, l) => `<span class="lim ${c >= l * .8 ? 'is-near' : ''}"><span class="num ${c >= l * .8 ? 'near' : ''}">${c >= l * .8 ? ui.money(l - c) + ' left' : 'of ' + ui.money(l).replace('.00', '')}</span><span class="m"><i style="width:${Math.min(100, c / l * 100)}%"></i></span></span>`;
+const th = (n, num) => `<th aria-sort="none" class="${num ? 'is-num' : ''}"><button class="ui-sort">${n}${icon('arrow-down')}</button></th>`;
+function draw() {
+  const f = $('#find').value; $$('#figs .ui-fig').forEach((b) => { b.firstChild.textContent = STAFF.filter((p) => inTab(p, b.dataset.value)).length; });
+  const ppl = STAFF.filter((p) => inTab(p) && ui.matches(p.name + ' ' + p.team, f)).sort((a, b) => b.cost - a.cost); let rows;
+  if (by === 'person') { $('#th').innerHTML = `<tr>${th('Person')}${th('Mostly for')}${th('Days used', 1)}${th('Cost', 1)}${th('Limit', 1)}</tr>`;
+    rows = ppl.map((p) => `<tr><td data-m="title" data-value="${p.name}"><span class="nm"><button class="ui-link ui-link--quiet" type="button" data-p="${p.id}">${ui.mark(p.name, f)}</button><small>${p.team}</small></span></td><td data-m="meta">${FEATURES[p.top] || '<span class="muted">Not used yet</span>'}</td><td class="is-num" data-value="${p.days}">${p.days}</td><td class="is-num" data-m="end" data-value="${p.cost}"><b>${ui.money(p.cost)}</b></td><td class="is-num" data-m="meta-end" data-value="${p.cost / p.limit}">${lim(p.cost, p.limit)}</td></tr>`);
+  } else { $('#th').innerHTML = `<tr>${th('Team')}${th('Mostly for')}${th('People using it', 1)}${th('Cost', 1)}${th('Each', 1)}</tr>`; const g = Object.entries(Object.groupBy ? Object.groupBy(ppl, (p) => p.team) : ppl.reduce((o, p) => ({ ...o, [p.team]: [...(o[p.team] || []), p] }), {})).map(([t, l]) => ({ t, l, c: l.reduce((n, p) => n + p.cost, 0), u: l.filter((p) => p.uses).length })).sort((a, b) => b.c - a.c);
+    rows = g.map(({ t, l, c, u }) => { const m = [...l].sort((a, b) => b.cost - a.cost)[0].top; return `<tr><td data-m="title" data-value="${t}"><button class="ui-link ui-link--quiet" type="button" data-team="${t}">${t}</button></td><td data-m="meta">${FEATURES[m] || '<span class="muted">Not used yet</span>'}</td><td class="is-num" data-m="meta-end" data-value="${u / l.length}">${u} of ${l.length}</td><td class="is-num" data-m="end" data-value="${c}"><b>${ui.money(c)}</b></td><td class="is-num" data-value="${u ? c / u : 0}">${ui.money(u ? c / u : 0)}</td></tr>`; }); }
+  $('#tb').innerHTML = rows.join(''); $('#tw').hidden = !rows.length; const no = $('#none'); no.hidden = !!rows.length;
+  if (!rows.length) { no.innerHTML = f ? `<h3>Nobody called “${esc(f)}” here</h3><div class="ui-empty__actions"><button class="ui-btn" type="button">Show everybody</button></div>` : `<h3>${tab === 'near' ? 'Nobody is close to their limit' : 'Everybody has used it'}</h3>`; const b = $('button', no); if (b) b.onclick = () => { $('#find').value = ''; tab = 'all'; $$('#figs .ui-fig').forEach((x) => x.setAttribute('aria-selected', x.dataset.value === 'all')); draw(); $('#find').focus(); }; }
+}
+$('#tb').onclick = (e) => { const p = e.target.closest('[data-p]'), t = e.target.closest('[data-team]'); if (p) person(p.dataset.p, p); if (t) { by = 'person'; $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); $('#find').value = t.dataset.team; draw(); $('#find').focus(); } };
+function person(id, from) {
+  const p = now = STAFF.find((x) => x.id === id), m = Math.max(...p.weeks, 1); $('#pt').textContent = p.name;
+  $('#pb').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Team</dt><dd>${p.team}</dd></div><div><dt>Cost in December</dt><dd class="num">${ui.money(p.cost)}</dd></div><div><dt>Mostly for</dt><dd>${FEATURES[p.top] || 'Not used yet'}</dd></div><div><dt>Used</dt><dd class="num">${p.uses} times on ${p.days} days</dd></div></dl>${p.uses ? `<div><h3 style="font-size:14px;margin:0 0 12px">Cost by week</h3><div class="wk">${p.weeks.map((v, i) => `<div><span class="num">${ui.money(v)}</span><i style="height:${v / m * 64}px"></i><span class="muted">${['1 Dec', '8 Dec', '15 Dec', '22 Dec'][i]}</span></div>`).join('')}</div></div>` : `<p>${p.name.split(' ')[0]} has access and has not tried it. A short demo from a colleague helps more than a reminder.</p>`}<div class="ui-field"><label class="ui-label" for="pl">Limit a month</label><div class="ui-control" style="max-width:180px"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pl" inputmode="numeric" value="${p.limit}" aria-describedby="plh ple"></div><p class="ui-help" id="plh">At the limit, AI stops for this person until 1 January.</p><p class="ui-error" id="ple" hidden></p></div>`;
+  $('#pl').oninput = () => { $('#ple').hidden = true; $('#pl').removeAttribute('aria-invalid'); }; $('#pl').onkeydown = (e) => { if (e.key === 'Enter') $('#ps').click(); }; ui.open('pd', from);
+}
+$('#ps').onclick = () => { const v = +$('#pl').value.replace(/[$,\s]/g, ''), p = now, old = p.limit; if (!(v > 0)) { $('#ple').textContent = 'Write an amount, such as 80'; $('#ple').hidden = false; $('#pl').setAttribute('aria-invalid', 'true'); $('#pl').focus(); return; } p.limit = Math.round(v); ui.close('pd'); draw(); if (p.limit !== old) ui.toast(`${p.name.split(' ')[0]}’s limit is now $${p.limit}${p.limit <= p.cost ? ', already used up' : ''}`, { action: 'Undo', onAction() { p.limit = old; draw(); } }); };
+$('#csv').onclick = () => { const t = 'Name,Team,Days used,Uses,Cost,Limit,Mostly for\n' + STAFF.map((p) => [p.name, p.team, p.days, p.uses, p.cost.toFixed(2), p.limit, FEATURES[p.top] || ''].join(',')).join('\n'), l = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([t], { type: 'text/csv' })), download: 'ai-use-december-2026.csv' }); l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5000); ui.toast(`Saved a table with ${STAFF.length} people`); };
+$('#by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); }); $('#figs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); }); $('#find').addEventListener('input', draw);
+$$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); draw();
+if (ui.state === 'one-person') person('sofia-marchetti', $('[data-p]'));
+</script>
+</body>
+</html>

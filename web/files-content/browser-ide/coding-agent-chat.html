@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding agent chat with the changes beside it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ed { --lh: 20px; flex: 1; min-height: 0; background: var(--surface); font: 13px/var(--lh) var(--font-mono); overflow: auto; overscroll-behavior: contain; }
+.ed-row { display: flex; min-width: max-content; min-height: 100%; }
+.ed-gutter { position: sticky; left: 0; z-index: 2; flex: none; min-width: 40px; padding: 10px 12px 10px 8px; text-align: right; color: var(--text-muted); background: var(--surface); user-select: none; }
+.ed-gutter span { display: block; height: var(--lh); padding: 0 4px; margin: 0 -4px; border-radius: 4px; }
+.ed-gutter .is-now { color: var(--text); font-weight: 600; } .ed-gutter .is-bad { background: var(--bad); color: var(--surface); font-weight: 600; }
+.ed-in { position: relative; flex: 1; display: grid; }
+.ed-in > pre, .ed-in > textarea { grid-area: 1 / 1; margin: 0; padding: 10px 16px 10px 4px; border: 0; font: inherit; white-space: pre; tab-size: 2; letter-spacing: 0; }
+.ed-in > pre { position: relative; pointer-events: none; }
+.ed-in > textarea { position: relative; width: 100%; height: 100%; min-height: 0; resize: none; overflow: hidden; background: none; color: var(--text); -webkit-text-fill-color: transparent; caret-color: var(--text); outline: none; }
+.ed-in > textarea::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.ed-hit { position: absolute; left: 0; right: 0; height: var(--lh); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.ed-hit i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); }
+.ed:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.t-k { color: var(--info); font-weight: 600; } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); font-style: italic; } .t-f { color: var(--accent); }
+@media (max-width: 640px) { .ed { --lh: 24px; font-size: 16px; } }
+body { margin: 0; background: var(--surface); }
+.app { height: 100vh; height: 100dvh; min-height: 520px; display: grid; grid-template-columns: minmax(340px, 460px) minmax(0, 1fr); }
+.chat { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); } .chat > header { padding: 12px 16px; border-bottom: 1px solid var(--line); } .chat h1 { margin: 0; font-size: 16px; line-height: 24px; } .chat header p { margin: 0; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.log { flex: 1; min-height: 0; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; outline-offset: -3px; }
+.me { align-self: flex-end; max-width: 88%; padding: 8px 12px; border-radius: var(--r-lg); background: var(--surface-2); overflow-wrap: anywhere; } .say { margin: 0; max-width: 60ch; }
+.did { border: 0; } .did > button { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--text-muted); font: 13px/20px var(--font-ui); cursor: pointer; text-align: left; } .did > button:hover { color: var(--text); } .did .ui-icon { width: 16px; height: 16px; } .did ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 24px; } .did li { padding: 3px 0; font: 13px/20px var(--font-ui); } .did code { font: 12px/18px var(--font-mono); background: none; padding: 0; overflow-wrap: anywhere; } .did li.bad { color: var(--bad); }
+.ask { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 12px; display: grid; gap: 10px; } .ask p { margin: 0; } .ask code { display: block; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2); font: 13px/20px var(--font-mono); overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.work { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+.write { padding: 12px 16px 16px; border-top: 1px solid var(--line); } .note { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; line-height: 20px; } .note[hidden] { display: none; } .note span { min-width: 0; overflow-wrap: anywhere; } .box { display: flex; align-items: flex-end; gap: 8px; } .box textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 160px; resize: none; field-sizing: content; }
+.see { display: none; }
+.right { min-width: 0; min-height: 0; display: flex; flex-direction: column; } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); min-height: 52px; box-sizing: border-box; } .bar .t { margin-right: auto; display: flex; align-items: center; gap: 8px; } .bar p { margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; } .back { display: none !important; }
+.view { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; } .view[hidden] { display: none; }
+.tests { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 14px; } .tests.bad { color: var(--bad); } .tests .ui-icon { width: 16px; height: 16px; flex: none; }
+.df { border-bottom: 1px solid var(--line); } .df h2 { margin: 0; display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-size: 14px; line-height: 20px; font-weight: 600; } .df h2 span:last-child { margin-left: auto; font-weight: 400; color: var(--text-muted); font-size: 13px; }
+.ln { display: grid; grid-template-columns: 40px 28px minmax(0, 1fr); font: 13px/24px var(--font-mono); } .ln > span:first-child { text-align: right; color: var(--text-muted); padding-right: 8px; } .ln code { background: none; padding: 0 12px 0 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .ln.add { background: color-mix(in oklab, var(--good) 13%, var(--surface)); } .ln.del { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); }
+.ln button { width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: 600 13px/24px var(--font-mono); cursor: pointer; } .ln .ui-icon { width: 14px; height: 14px; display: none; margin: auto; } .ln:hover button, .ln button:focus-visible { background: var(--primary); color: var(--on-primary); } .ln:hover button b, .ln button:focus-visible b { display: none; } .ln:hover .ui-icon, .ln button:focus-visible .ui-icon { display: block; }
+.gap { padding: 2px 16px 2px 68px; font: 12px/20px var(--font-ui); color: var(--text-muted); background: var(--bg); } .none { margin: auto; padding: 32px; text-align: center; color: var(--text-muted); }
+.files { display: grid; grid-template-columns: 180px minmax(0, 1fr); flex: 1; min-height: 0; } .files nav { border-right: 1px solid var(--line); padding: 8px; overflow: auto; background: var(--bg); } .files nav button { display: block; width: 100%; padding: 4px 8px; min-height: 30px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: 13px/20px var(--font-ui); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .files nav button:hover { background: var(--wash-1); } .files nav button[aria-current=true] { background: var(--wash-accent); font-weight: 500; } #ed { display: flex; min-width: 0; min-height: 0; flex-direction: column; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); min-height: 0; } .chat { border: 0; } .app.is-open .chat, .app:not(.is-open) .right { display: none; } .back { display: inline-flex !important; } .see { display: flex; width: 100%; margin-bottom: 8px; } .see[hidden] { display: none; } .files { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .files nav { display: flex; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); } .files nav button { width: auto; flex: none; min-height: 40px; } .bar .t { flex: 1 1 100%; } .bar .ui-btn:not(.back) { flex: 1; } .ln { grid-template-columns: 28px 32px minmax(0, 1fr); font-size: 12px; } .ln button { width: 32px; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="chat" aria-label="Talk"><header><h1>Free shipping at exactly $100</h1><p>shop-orders, branch free-shipping</p></header>
+    <div class="log" id="log" role="log" aria-label="Messages" tabindex="0"></div>
+    <div class="write"><button class="ui-btn see" id="see"><i data-ui-icon="code"></i><span id="see-t"></span></button><p class="note" id="note" hidden><i data-ui-icon="chat sm"></i><span id="note-t"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="note-x" aria-label="Take the line away"><i data-ui-icon="x sm"></i></button></p>
+      <form class="box" id="f"><textarea class="ui-textarea" id="msg" rows="1" aria-label="Message" placeholder="What should change?"></textarea><button class="ui-btn ui-btn--lg ui-btn--icon" id="send" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></form></div></section>
+  <section class="right" aria-label="Changes and files"><div class="bar"><div class="t"><button class="ui-btn ui-btn--ghost ui-btn--icon back" id="back" aria-label="Back to the talk"><i data-ui-icon="arrow-left"></i></button><span class="ui-segment" role="group" aria-label="Show" id="what"><button aria-pressed="true" data-value="diff">Changes</button><button aria-pressed="false" data-value="files">All files</button></span></div><button class="ui-btn" id="drop">Undo all</button><button class="ui-btn ui-btn--primary" id="keep">Keep changes</button></div>
+    <div class="view" id="v-diff"></div><div class="view" id="v-files" hidden><div class="files"><nav id="names" aria-label="Files"></nav><div id="ed"></div></div></div></section>
+</div>
+<script>
+/* a small project that really runs: files, test runner, colours */
+const FILES = {
+'src/cart.js': `const { applyCoupon } = require('./coupons');
+const { shippingCost } = require('./shipping');
+
+function subtotal(items) {
+  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function cartTotal(items, { coupon, method } = {}) {
+  const goods = applyCoupon(subtotal(items), coupon);
+  return goods + shippingCost(goods, method);
+}
+
+module.exports = { subtotal, cartTotal };
+`,
+'src/coupons.js': `// Codes and what they take off, in percent
+const COUPONS = { WELCOME10: 10, TEAM25: 25 };
+
+function applyCoupon(total, code) {
+  if (!code) return total;
+  const percent = COUPONS[code.toUpperCase()];
+  if (!percent) throw new Error('Unknown coupon ' + code);
+  return total * (1 - percent / 100);
+}
+
+module.exports = { applyCoupon };
+`,
+'src/format.js': `function money(amount) {
+  return '$' + amount.toFixed(2);
+}
+
+function plural(count, word) {
+  return count === 1 ? '1 ' + word : count + ' ' + word + 's';
+}
+
+module.exports = { money, plural };
+`,
+'src/index.js': `const { cartTotal } = require('./cart');
+const { shippingCostText } = require('./shipping');
+const { money } = require('./format');
+
+const items = [
+  { name: 'Desk lamp', price: 45, quantity: 2 },
+  { name: 'Notebook', price: 5, quantity: 2 },
+];
+
+console.log('Order total ' + money(cartTotal(items)));
+console.log(shippingCostText(100));
+`,
+'src/invoice.js': `const { subtotal } = require('./cart');
+const { shippingCost } = require('./shipping');
+
+const round = (n) => Math.round(n * 100) / 100;
+
+function invoice(items, method) {
+  const goods = subtotal(items);
+  const shipping = shippingCost(goods, method);
+  const total = goods + shipping;
+  return { goods, shipping, gst: round(total / 11), total };
+}
+
+module.exports = { invoice };
+`,
+'src/shipping.js': `const { money } = require('./format');
+
+const FREE_FROM = 100;
+const RATES = { standard: 9.95, express: 18.5 };
+
+function shippingCost(total, method = 'standard') {
+  if (method === 'pickup') return 0;
+  if (total > FREE_FROM && method === 'standard') return 0;
+  return RATES[method];
+}
+
+function shippingCostText(total, method) {
+  const cost = shippingCost(total, method);
+  return cost === 0 ? 'Free shipping' : 'Shipping ' + money(cost);
+}
+
+module.exports = { shippingCost, shippingCostText };
+`,
+'test/cart.test.js': `const { subtotal, cartTotal } = require('../src/cart');
+
+const lamp = { price: 45, quantity: 2 };
+
+describe('cart', () => {
+  it('adds up price times quantity', () => {
+    expect(subtotal([lamp, { price: 5, quantity: 2 }])).toBe(100);
+  });
+  it('is zero for an empty cart', () => {
+    expect(subtotal([])).toBe(0);
+  });
+  it('adds shipping to a small order', () => {
+    expect(cartTotal([lamp])).toBe(99.95);
+  });
+});
+`,
+'test/coupons.test.js': `const { applyCoupon } = require('../src/coupons');
+
+describe('coupons', () => {
+  it('takes 10 percent off', () => {
+    expect(applyCoupon(50, 'WELCOME10')).toBe(45);
+  });
+  it('ignores upper and lower case', () => {
+    expect(applyCoupon(80, 'team25')).toBe(60);
+  });
+  it('rounds to whole cents', () => {
+    expect(applyCoupon(49.95, 'WELCOME10')).toBe(44.96);
+  });
+  it('refuses an unknown code', () => {
+    expect(() => applyCoupon(50, 'NOPE')).toThrow('Unknown coupon');
+  });
+});
+`,
+'test/format.test.js': `const { money, plural } = require('../src/format');
+
+describe('format', () => {
+  it('writes two decimals', () => {
+    expect(money(9.5)).toBe('$9.50');
+  });
+  it('writes one item without an s', () => {
+    expect(plural(1, 'item')).toBe('1 item');
+  });
+  it('writes several items with an s', () => {
+    expect(plural(3, 'item')).toBe('3 items');
+  });
+});
+`,
+'test/invoice.test.js': `const { invoice } = require('../src/invoice');
+
+describe('invoice', () => {
+  it('includes GST in the total', () => {
+    expect(invoice([{ price: 110, quantity: 1 }]).gst).toBe(10);
+  });
+  it('has no shipping from $100', () => {
+    const items = [{ price: 50, quantity: 2 }];
+    expect(invoice(items)).toEqual({ goods: 100, shipping: 0, gst: 9.09, total: 100 });
+  });
+});
+`,
+'test/shipping.test.js': `const { shippingCost, shippingCostText } = require('../src/shipping');
+
+describe('shipping', () => {
+  it('costs $9.95 below $100', () => {
+    expect(shippingCost(40)).toBe(9.95);
+  });
+  it('is free from $100', () => {
+    expect(shippingCost(100)).toBe(0);
+  });
+  it('always charges for express', () => {
+    expect(shippingCost(250, 'express')).toBe(18.5);
+  });
+  it('says free shipping in words', () => {
+    expect(shippingCostText(120)).toBe('Free shipping');
+  });
+});
+`,
+'package.json': `{
+  "name": "shop-orders",
+  "version": "2.4.0",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}
+`,
+'README.md': `# Shop orders
+
+Works out totals, coupons, shipping and invoices.
+
+- \`cartTotal(items)\` adds coupons and shipping
+- \`shippingCost(total)\` is 0 from $100
+
+Run the tests with \`npm test\`.
+`};
+function loader(files, extra, log) {
+  const cache = {};
+  const load = (path) => {
+    if (cache[path]) return cache[path].exports;
+    if (files[path] === undefined) throw new Error(`Cannot find ${path}`);
+    const mod = cache[path] = { exports: {} }, dir = path.split('/').slice(0, -1);
+    const req = (p) => { const a = [...dir]; for (const s of p.split('/')) { if (s === '..') a.pop(); else if (s !== '.') a.push(s); } const q = a.join('/'); return load(files[q] !== undefined ? q : q + '.js'); };
+    const names = Object.keys(extra || {});
+    try { new Function('module', 'exports', 'require', 'console', ...names, files[path])(mod, mod.exports, req, { log: (...x) => log && log.push(x.join(' ')) }, ...names.map((n) => extra[n])); } catch (e) { if (!e.where) e.where = path; throw e; }
+    return mod.exports;
+  };
+  return load;
+}
+const asText = (v, wide) => { if (typeof v === 'string') return `'${v}'`; if (v === undefined) return 'undefined'; if (typeof v === 'function') return 'function'; if (Array.isArray(v)) return '[' + v.map((x) => asText(x)).join(', ') + ']'; if (v && typeof v === 'object') { const e = Object.entries(v).map(([k, x]) => `${k}: ${asText(x)}`); return wide ? `{\n${e.map((x) => '  ' + x).join(',\n')}\n}` : `{ ${e.join(', ')} }`; } return String(v); };
+function runTests(files, pick) {
+  const out = [];
+  for (const file of Object.keys(files).filter((f) => /\.test\.js$/.test(f)).sort()) {
+    const tests = [], group = []; let seen = 0;
+    const need = (ok, exp, got, what) => { if (!ok) { const e = new Error(what || 'Expected and got differ'); Object.assign(e, { expected: exp, got, assert: true }); throw e; } };
+    const g = { describe: (n, f) => { group.push(n); f(); group.pop(); }, it: (n, f) => tests.push({ name: n, group: group.join(' '), f }),
+      expect: (got) => { seen++; return { toBe: (e) => need(Object.is(got, e), asText(e), asText(got)), toEqual: (e) => need(asText(got) === asText(e), asText(e, 1), asText(got, 1)),
+        toThrow: (t) => { let m = null; try { got(); } catch (e) { m = e.message; } need(m !== null && (!t || m.includes(t)), `an error with '${t || ''}'`, m === null ? 'no error' : `'${m}'`); } }; } };
+    try { loader(files, g)(file); } catch (e) { out.push({ id: file, file, name: 'File could not be loaded', group: '', ok: false, line: 1, message: `${e.message} (${e.where || file})`, broken: true, ms: 1 }); continue; }
+    for (const t of tests) {
+      const id = file + ' > ' + t.name; if (pick && !pick(id, file)) continue;
+      const r = { id, file, name: t.name, group: t.group, ok: true, ms: 1 + (id.length * 7) % 11 }; seen = 0;
+      const lines = files[file].split('\n'), at = lines.findIndex((l) => l.includes(`it('${t.name}'`)); r.line = at + 1;
+      try { t.f(); } catch (e) { r.ok = false; r.message = e.message; r.expected = e.expected; r.got = e.got; let n = Math.max(1, seen); for (let i = at; i < lines.length; i++) { if (lines[i].includes('expect(') && --n === 0) { r.line = i + 1; break; } } }
+      out.push(r);
+    }
+  }
+  return out;
+}
+const HL = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|var|function|return|if|else|throw|new|for|while|of|in|try|catch|typeof|null|undefined|true|false)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\()/g;
+function paint(text, path) {
+  if (/\.md$/.test(path || '')) return ui.escape(text).replace(/^(#.*)$/gm, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<span class="t-s">`$1`</span>');
+  let out = '', i = 0;
+  for (const m of text.matchAll(HL)) { out += ui.escape(text.slice(i, m.index)); const c = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="t-${c}">${ui.escape(m[0])}</span>`; i = m.index + m[0].length; }
+  return out + ui.escape(text.slice(i));
+}
+const base = (p) => p.split('/').pop();
+const SAVED_TIME = () => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+/* one editor per open file, so each keeps its own undo */
+function Editor(path, text, on) {
+  const el = document.createElement('div'); el.className = 'ed';
+  el.innerHTML = '<div class="ed-row"><div class="ed-gutter" aria-hidden="true"></div><div class="ed-in"><div class="ed-hit" hidden></div><pre aria-hidden="true"></pre><textarea spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div></div>';
+  const ta = el.querySelector('textarea'), pre = el.querySelector('pre'), gut = el.querySelector('.ed-gutter'), hit = el.querySelector('.ed-hit');
+  ta.setAttribute('aria-label', 'Code of ' + path); ta.value = text; let out = false, bad = [], lines = 0;
+  const api = { el, ta, path, get value() { return ta.value; }, set(v) { ta.value = v; draw(); }, mark(list) { bad = list || []; lines = 0; draw(); }, focus: () => ta.focus({ preventScroll: true }),
+    go(line, from, len, focus) { const l = ta.value.split('\n'), at = l.slice(0, line - 1).reduce((s, x) => s + x.length + 1, 0) + (from || 0); ta.setSelectionRange(at, at + (len || 0)); hit.hidden = false; hit.style.top = `calc(10px + ${line - 1} * var(--lh))`; hit.innerHTML = len ? `<i style="left:calc(4px + ${from || 0}ch);width:${len}ch"></i>` : ''; if (focus) api.focus(); requestAnimationFrame(() => { const h = parseFloat(getComputedStyle(el).lineHeight) || 20; el.scrollTop = Math.max(0, (line - 1) * h - el.clientHeight / 3); if (!el.closest('[hidden]')) el.scrollLeft = 0; cur(); }); }, unmark() { hit.hidden = true; } };
+  function draw() { pre.innerHTML = paint(ta.value, path) + '\n'; const n = ta.value.split('\n').length; if (n !== lines) { lines = n; gut.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${bad.includes(i + 1) ? 'is-bad' : ''}">${i + 1}</span>`).join(''); } cur(); }
+  function cur() { const b = ta.value.slice(0, ta.selectionStart).split('\n'), ln = b.length; [...gut.children].forEach((s, i) => s.classList.toggle('is-now', i === ln - 1)); if (on && on.move) on.move(ln, b[ln - 1].length + 1); }
+  ta.addEventListener('input', () => { hit.hidden = true; draw(); if (on && on.input) on.input(api); });
+  ['keyup', 'click'].forEach((t) => ta.addEventListener(t, cur));
+  ta.addEventListener('blur', () => { out = false; });
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { out = true; return; }
+    if (e.key === 'Tab' && !out && !e.shiftKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.execCommand('insertText', false, '  '); }
+    else if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) { const l = ta.value.slice(0, ta.selectionStart).split('\n').pop(), ind = l.match(/^\s*/)[0] + (/[{([]\s*$/.test(l) ? '  ' : ''); e.preventDefault(); document.execCommand('insertText', false, '\n' + ind); }
+    if (e.key !== 'Shift') out = false;
+  });
+  draw(); return api;
+}
+const $ = (s) => document.querySelector(s), esc = ui.escape, app = $('#app'), log = $('#log');
+let saved, disk, msgs, busy, note, timer, file, asked, always, after;
+const n = (c, w) => `${c} ${w}${c === 1 ? '' : 's'}`, changed = () => Object.keys(disk).filter((p) => disk[p] !== saved[p]);
+/* longest common lines, so a change shows as few lines as possible */
+function lines(a, b) { const A = a.split('\n'), B = b.split('\n'), L = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0)); for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); const o = []; let i = 0, j = 0; while (i < A.length || j < B.length) { if (i < A.length && j < B.length && A[i] === B[j]) { o.push([' ', A[i], j + 1]); i++; j++; } else if (i < A.length && (j >= B.length || L[i + 1][j] >= L[i][j + 1])) o.push(['-', A[i++], i]); else o.push(['+', B[j++], j]); } return o; }
+function diff() { const ch = changed(), r = ch.length ? runTests(disk) : [], bad = r.filter((x) => !x.ok).length;
+  $('#v-diff').innerHTML = !ch.length ? '<p class="none">Nothing has changed yet.<br>Changes appear here line by line.</p>' : `<p class="tests ${bad ? 'bad' : ''}">${ui.icon(bad ? 'alert' : 'check', 'sm')}${bad ? `${n(bad, 'test')} still ${bad === 1 ? 'fails' : 'fail'}, ${r.length - bad} pass` : `All ${r.length} tests pass`}</p>` + ch.map((p) => { const l = lines(saved[p], disk[p]), near = l.map((x, i) => l.slice(Math.max(0, i - 2), i + 3).some((y) => y[0] !== ' ')); let gap = 0, h = ''; l.forEach((x, i) => { if (!near[i]) { gap++; return; } if (gap) h += `<div class="gap">${n(gap, 'line')} not changed</div>`; gap = 0; h += `<div class="ln ${x[0] === '+' ? 'add' : x[0] === '-' ? 'del' : ''}"><span>${x[2]}</span><button data-note="${p}:${x[2]}" aria-label="Write about line ${x[2]}"><b>${x[0] === ' ' ? '' : x[0].replace('-', '−')}</b>${ui.icon('plus', 'sm')}</button><code>${paint(x[1], p) || ' '}</code></div>`; }); if (gap) h += `<div class="gap">${n(gap, 'line')} not changed</div>`; return `<section class="df"><h2><span>${p}</span><span>${l.filter((x) => x[0] === '+').length} added, ${l.filter((x) => x[0] === '-').length} removed</span></h2>${h}</section>`; }).join('');
+  $('#keep').disabled = $('#drop').disabled = !ch.length || !!busy; $('#keep').className = 'ui-btn ' + (ch.length && !busy ? 'ui-btn--primary' : ''); $('#see').hidden = !ch.length; $('#see-t').textContent = `See ${n(ch.length, 'changed file')}`; }
+function files() { $('#names').innerHTML = Object.keys(disk).map((p) => `<button data-p="${p}" aria-current="${p === file}">${p}</button>`).join(''); const e = Editor(file, disk[file], { input(x) { disk[file] = x.value; diff(); } }); $('#ed').replaceChildren(e.el); e.ta.readOnly = !!busy; }
+function talk() { log.innerHTML = msgs.map((m, i) => m.me ? `<div class="me">${m.on ? `<small class="ui-muted">${esc(m.on)}</small><br>` : ''}${esc(m.me)}</div>` : m.did ? `<div class="did"><button data-more="${i}" aria-expanded="${!!m.open}">${ui.icon(m.open ? 'chevron-down' : 'chevron-right', 'sm')}${esc(m.did)}</button>${m.open ? `<ul>${m.steps.map((s) => `<li class="${s[1] || ''}">${s[0]}</li>`).join('')}</ul>` : ''}</div>` : m.ask ? `<div class="ask"><p><b>${esc(m.ask)}</b></p><code>${esc(m.cmd)}</code>${m.answer ? `<p class="ui-muted">${m.answer}</p>` : `<div class="acts"><button class="ui-btn ui-btn--primary" data-ok="once">Allow once</button><button class="ui-btn" data-ok="always">Always for this project</button><button class="ui-btn ui-btn--ghost" data-ok="no">Do not run</button></div>`}</div>` : `<p class="say">${esc(m.say)}</p>${m.go && i === msgs.length - 1 && !busy ? `<div class="acts">${m.go.map((g) => `<button class="ui-btn" data-say="${esc(g)}">${esc(g)}</button>`).join('')}</div>` : ''}`).join('') + (busy ? `<div class="work"><span class="ui-spinner" role="img" aria-label="Working"></span><span>${esc(busy)}</span><button class="ui-btn ui-btn--sm" id="stop" style="margin-left:auto">Stop</button></div>` : ''); log.scrollTop = log.scrollHeight; }
+function all() { talk(); diff(); if (!$('#v-files').hidden) files(); }
+/* each task: what is said while it works, the real edit, then what is said after */
+const FIX = { ship: ['src/shipping.js', 'total > FREE_FROM', 'total >= FREE_FROM'], round: ['src/coupons.js', 'return total * (1 - percent / 100)', 'return Math.round(total * (100 - percent)) / 100'] };
+const edit = ([p, a, b]) => { disk[p] = disk[p].replace(a, b); };
+function work(steps, done) { let i = 0; const next = () => { if (i < steps.length) { busy = steps[i++]; if (i === 1) all(); else { const t = log.querySelector('.work span:nth-child(2)'); if (t) t.textContent = busy; } timer = setTimeout(next, 900); } else { busy = ''; done(); all(); ui.say(msgs[msgs.length - 1].say || msgs[msgs.length - 1].ask || ''); } }; next(); }
+const tests = () => { const r = runTests(disk), b = r.filter((x) => !x.ok); return { b, line: [`Ran <code>npm test</code>: ${b.length ? `${b.length} of ${r.length} failed` : `all ${r.length} passed`}`, b.length ? 'bad' : ''] }; };
+function round() { work(['Reading coupons.js', 'Changing coupons.js', 'Running the tests'], () => { edit(FIX.round); const t = tests(); msgs.push({ did: 'Changed 1 file, ran the tests', steps: [['Read <code>src/coupons.js</code>'], ['Changed <code>src/coupons.js</code>'], t.line] }, { say: t.b.length ? `Coupons are rounded to whole cents. ${n(t.b.length, 'test')} still ${t.b.length === 1 ? 'fails' : 'fail'}.` : 'Coupons are rounded to whole cents now, and all tests pass. Look at the changes and keep them if they are right.' }); }); }
+function reply(text) { const t = text.toLowerCase(); if (/round|cent|coupon|fix it|yes/.test(t) && disk['src/coupons.js'].includes(FIX.round[1])) return round();
+  if (/ship|100|free/.test(t) && disk['src/shipping.js'].includes(FIX.ship[1])) return work(['Reading shipping.js', 'Changing shipping.js', 'Running the tests'], () => { edit(FIX.ship); first(); });
+  if (/test/.test(t)) return work(['Running the tests'], () => { const x = tests(); msgs.push({ did: 'Ran the tests', steps: [x.line] }, { say: x.b.length ? `${n(x.b.length, 'test')} ${x.b.length === 1 ? 'fails' : 'fail'}: ${x.b.map((q) => q.group + ' ' + q.name).join(', ')}.` : 'All tests pass.', go: x.b.some((q) => /round/.test(q.name)) ? ['Fix the rounding'] : null }); });
+  if (/install|package|date|librar/.test(t)) return work(['Looking for what is needed'], install);
+  work(['Reading the project'], () => msgs.push({ say: 'I can do three things in this demo: run the tests, fix the rounding of coupons, or install a package.', go: ['Run the tests', 'Install a date package'] })); }
+function install() { const run = () => { disk['package.json'] = disk['package.json'].replace('"node --test"\n  }', '"node --test"\n  },\n  "dependencies": { "date-fns": "4.1.0" }'); msgs.push({ did: 'Installed 1 package', steps: [['Ran <code>npm install date-fns</code>']] }, { say: 'date-fns is installed. It is listed in package.json.' }); }; if (always) return run(); after = run; msgs.push({ ask: 'Run this command? It downloads code from outside.', cmd: 'npm install date-fns' }); }
+function first() { const t = tests(); msgs.push({ did: 'Read 3 files, changed 1, ran the tests', steps: [['Read <code>src/shipping.js</code>, <code>src/cart.js</code>, <code>test/shipping.test.js</code>'], ['Changed <code>src/shipping.js</code>, line 8'], t.line] }, { say: 'An order of exactly $100 now ships free. Before, it had to be more than $100.' }); if (t.b.length) msgs.push({ say: 'One test still fails, for another reason: a coupon gives 44.955 instead of 44.96. Shall I fix that too?', go: ['Fix the rounding', 'Leave it'] }); }
+function send(text) { text = text.trim(); if (!text || busy) return; if (msgs.some((m) => m.ask && !m.answer)) { msgs.find((m) => m.ask && !m.answer).answer = 'Not run'; } msgs.push({ me: text, on: note }); note = ''; $('#note').hidden = true; if (/^leave it/i.test(text)) { msgs.push({ say: 'Left as it is. The first change is ready to keep.' }); return all(); } reply(text); }
+$('#f').onsubmit = (e) => { e.preventDefault(); const t = $('#msg'); if (busy) return ui.toast('It is still working. Stop it first, or wait', { kind: 'info' }); send(t.value); t.value = ''; t.focus(); };
+$('#msg').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#f').requestSubmit(); } });
+$('#what').addEventListener('ui:change', (e) => { const f = e.detail.value === 'files'; $('#v-files').hidden = !f; $('#v-diff').hidden = f; if (f) files(); else diff(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.more) { const m = msgs[+d.more]; m.open = !m.open; const y = log.scrollTop; talk(); log.scrollTop = y; $(`[data-more="${d.more}"]`).focus(); } else if (d.say) { send(d.say); $('#msg').focus(); }
+  else if (d.ok) { const m = msgs.find((x) => x.ask && !x.answer); m.answer = { once: 'Allowed once', always: 'Always allowed for this project', no: 'Not run' }[d.ok]; if (d.ok === 'always') always = true; if (d.ok === 'no') { msgs.push({ say: 'Fine, nothing was installed. I can write the date code by hand instead.' }); all(); } else work(['Installing date-fns'], after); $('#msg').focus(); }
+  else if (b.id === 'stop') { clearTimeout(timer); busy = ''; msgs.push({ say: 'Stopped. Nothing after this point was changed.' }); all(); $('#msg').focus(); }
+  else if (d.note) { note = d.note.replace(':', ', line '); $('#note').hidden = false; $('#note-t').textContent = `About ${note}`; app.classList.remove('is-open'); $('#msg').focus(); } else if (b.id === 'note-x') { note = ''; $('#note').hidden = true; $('#msg').focus(); }
+  else if (d.p) { file = d.p; files(); $(`[data-p="${file}"]`).focus(); } else if (b.id === 'see') { app.classList.add('is-open'); $('#back').focus(); } else if (b.id === 'back') { app.classList.remove('is-open'); $('#see').focus(); }
+  else if (b.id === 'keep') { note = ''; $('#note').hidden = true; const old = saved, c = changed().length; saved = { ...disk }; all(); $('#msg').focus(); app.classList.remove('is-open'); ui.toast(`${n(c, 'file')} kept on free-shipping`, { action: 'Undo', onAction() { saved = old; all(); } }); } else if (b.id === 'drop') { const old = disk; disk = { ...saved }; all(); $('#msg').focus(); app.classList.remove('is-open'); ui.toast('All changes undone', { action: 'Bring back', onAction() { disk = old; all(); } }); } });
+document.addEventListener('ui:state', () => { clearTimeout(timer); saved = { ...FILES }; disk = { ...FILES }; busy = ''; note = ''; always = false; file = 'src/shipping.js'; app.classList.remove('is-open'); const s = ui.state; msgs = [];
+  if (s !== 'empty') { msgs.push({ me: 'Orders of exactly $100 should ship free. They are charged $9.95 now.' }); if (s === 'working') { busy = 'Reading shipping.js'; msgs.push({ say: 'I will look at how shipping is worked out, then run the tests.' }); } else { edit(FIX.ship); first(); } } else msgs.push({ say: 'Say what should change in shop-orders. I show every change before you keep it.', go: ['Orders of exactly $100 should ship free', 'Run the tests'] });
+  if (s === 'asks-first') { msgs.push({ me: 'Install a date package' }); install(); } if (s === 'all-passed') { msgs.push({ me: 'Fix the rounding' }); edit(FIX.round); msgs.push({ did: 'Changed 1 file, ran the tests', open: true, steps: [['Read <code>src/coupons.js</code>'], ['Changed <code>src/coupons.js</code>'], tests().line] }, { say: 'Coupons are rounded to whole cents now, and all tests pass. Look at the changes and keep them if they are right.' }); }
+  $('h1').textContent = s === 'empty' ? 'New task' : 'Free shipping at exactly $100'; all(); });
+</script>
+</body>
+</html>

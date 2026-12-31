@@ -176,7 +176,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Magazine layout `magazine` | layout | 36 | reviewed | `blog-index-pages` | 0 of 3 | One large story with smaller ones around it |
 | Speed dial `speed-dial` | component | 36 | built | `phone-main-actions` | 1 of 7 | A floating button that opens a few named actions |
 | Number on an app icon `icon-badge` | element | 35 | built | `count-badges` | 1 of 5 | Shows on the icon that something waits in the app |
-| Back and forward `back-forward` | element | 34 | mapped |  | 0 of 3 | Goes to where you were before, inside one app |
+| Back and forward `back-forward` | element | 34 | built | `back-and-history` | 3 of 3 | Goes to where you were before, inside one app |
 | Full-screen menu `full-screen-menu` | component | 34 | mapped |  | 0 of 3 | A menu that covers the whole page with large links |
 | Go to box `go-to-dialog` | component | 34 | mapped |  | 0 of 3 | Jumps to an exact place by number, date, name or address |
 | Menu of a menu row `menu-row-actions` | component | 34 | mapped |  | 0 of 4 | Rename, move, copy or delete a page right in the sidebar |
@@ -187,7 +187,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Transition between pages `page-transition` | flow | 33 | mapped |  | 0 of 4 | Movement that shows how two pages belong together |
 | Shortcuts on an app icon `app-shortcuts` | component | 32 | mapped |  | 0 of 3 | Hold an icon for its usual actions |
 | Browser inside an app `browser-style-bar` | component | 32 | mapped |  | 0 of 3 | Opens a web page without leaving the app, with address and close |
-| History page `history-page` | page | 32 | mapped |  | 0 of 3 | What you opened, by day, with search and removal |
+| History page `history-page` | page | 32 | built | `back-and-history` | 3 of 3 | What you opened, by day, with search and removal |
 | Tab stuck to the page edge `side-tab-handle` | component | 32 | mapped |  | 0 of 3 | A small handle at the side that opens feedback, chat or filters |
 | Step by step guide over many pages `step-by-step-navigation` | component | 32 | mapped |  | 0 of 5 | Lists the steps of a long real-life process and links to each page |
 | Embedded page in a frame `embedded-page` | layout | 30 | mapped |  | 0 of 3 | Shows another app or page inside yours, with its own size and scroll |

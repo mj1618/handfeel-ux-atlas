@@ -87,6 +87,7 @@ The strip takes two lines, with its buttons side by side, and scrolls away with 
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
 - Alternative to [Connect your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/connect-your-data.md): Link the calendar, bank or shop you already use; your own records appear beside the button.
 - Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/swipe-through-intro.md): Swipe through three pages that show what the app does, or skip them at any time.
+- Alternative to [Sample data with a removal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/sample-data-bar.md) in Sample data and going live: The account starts filled with marked examples, and one button takes them all out.
 
 ## Tested by agents, not by people
 

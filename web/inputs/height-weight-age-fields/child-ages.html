@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Children’s ages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 40px 48px; align-items: start; }
+  .stage > section { min-width: 0; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } }
+
+  .c { display: grid; gap: var(--sp-5); }
+  .c__n { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .c__n .ui-label { margin: 0; font-size: var(--fs-16); }
+  .c__n .ui-stepper .ui-btn { --_h: calc(var(--h-xl) - 2px); } .c__n .ui-stepper > .ui-input.ui-input { width: 52px; height: calc(var(--h-xl) - 2px); font-size: var(--fs-16); }
+  .c__ages { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-3); } .c__ages > * { min-width: 0; } .c__why { grid-column: 1 / -1; margin: 0; }
+  .c__done { margin: 0; display: flex; gap: 8px; align-items: center; min-height: 24px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section><h2 class="cap">Two children</h2><div class="c" id="a"></div></section>
+  <section><h2 class="cap">An age is missing</h2><div class="c" id="b"></div></section>
+  <section><h2 class="cap">No children yet</h2><div class="c" id="c"></div></section>
+</main>
+<script>
+  const id = (x) => document.getElementById(x), MAX = 6, AGES = ['Under 1', ...Array.from({ length: 17 }, (_, i) => i + 1)];
+  function children(host, start, pressed) {
+    const n = host.id, ages = [...start]; // kept when the number goes down, so nobody chooses twice
+    host.innerHTML = `<div class="c__n"><label class="ui-label" for="${n}n">Children, 0 to 17</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One child fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${n}n" type="number" min="0" max="${MAX}" value="${start.length}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One child more"><i data-ui-icon="plus sm"></i></button></div></div>
+      <div class="c__ages" hidden><p class="c__why ui-help" id="${n}w">Age on 14 March 2027, the day you arrive</p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button">Show rooms</button><p class="c__done ui-help" role="status"></p>`;
+    const count = id(n + 'n'), list = host.querySelector('.c__ages'), done = host.querySelector('.c__done'), fields = () => [...list.querySelectorAll('.ui-field')];
+    function add(i) {
+      const f = document.createElement('div'); f.className = 'ui-field';
+      f.innerHTML = `<label class="ui-label" for="${n}${i}">Child ${i + 1}</label><span class="ui-select"><select id="${n}${i}" aria-describedby="${n}w ${n}${i}e"><option value="">Age</option>${AGES.map((a, v) => `<option value="${v}">${a}${v === 1 ? ' year' : v ? ' years' : ''}</option>`).join('')}</select></span><p class="ui-error" id="${n}${i}e" hidden><span>Choose an age</span></p>`;
+      const s = f.querySelector('select'); s.value = ages[i] ?? ''; s.addEventListener('change', () => { ages[i] = s.value; done.textContent = ''; if (s.value) flag(f, false); }); list.append(f);
+    }
+    const flag = (f, bad) => { f.querySelector('.ui-error').hidden = !bad; const s = f.querySelector('select'); bad ? s.setAttribute('aria-invalid', true) : s.removeAttribute('aria-invalid'); };
+    function follow() { const want = Math.max(0, Math.min(MAX, Math.round(+count.value || 0))); while (fields().length > want) fields().at(-1).remove(); while (fields().length < want) add(fields().length); list.hidden = !want; done.textContent = want === MAX ? `Up to ${MAX} children in one booking` : ''; }
+    function show(quiet) {
+      const open = fields().filter((f) => { const no = f.querySelector('select').value === ''; flag(f, no); return no; });
+      if (open.length) { if (!quiet) open[0].querySelector('select').focus(); if (!quiet) ui.say(`Choose an age for ${open[0].querySelector('label').textContent.toLowerCase()}`); return; }
+      const a = fields().map((f) => (f.querySelector('select').value === '0' ? 'under 1' : f.querySelector('select').value));
+      done.textContent = a.length ? `Rooms for 2 adults and ${a.length} ${a.length === 1 ? 'child' : 'children'}, aged ${a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]}` : 'Rooms for 2 adults';
+    }
+    count.addEventListener('input', follow); count.addEventListener('change', () => { follow(); const n = String(fields().length); if (count.value !== n) count.value = n; }); host.querySelector('.ui-btn--block').addEventListener('click', () => show()); follow(); if (pressed) show(true);
+  }
+  const S = ui.state, caps = { most: ['Six children, the most', 'Three children', 'No children yet'], answered: ['Two children', 'An age is missing', 'One baby'] }[S]; caps?.forEach((c, i) => { document.querySelectorAll('.cap')[i].textContent = c; });
+  children(id('a'), S === 'most' ? ['1', '4', '4', '9', '12', '0'] : ['4', '9'], S === 'answered');
+  children(id('b'), S === 'most' ? ['1', '4', '4'] : ['4', ''], S !== 'most');
+  children(id('c'), S === 'answered' ? ['0'] : [], S === 'answered');
+</script>
+</body>
+</html>

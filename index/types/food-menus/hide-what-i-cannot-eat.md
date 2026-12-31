@@ -85,3 +85,4 @@ The panel becomes one button that sticks to the top and names what is chosen: "W
 - [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 - [Take out and add ingredients](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/take-out-and-add.md): Starts from the finished dish: untick what you do not want, add what you do, and read it back.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Ingredient list with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition/ingredient-list-with-reasons.md) in Ingredients and nutrition: Every ingredient with its share, what it is there for and where it comes from.

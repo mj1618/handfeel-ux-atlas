@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change your delivery</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; }
+.now { display: grid; gap: 4px; } .now h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; }
+.opts { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .opt + .opt { border-top: 1px solid var(--line); } .opt > label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 14px; padding: 16px; cursor: pointer; } .opt > label > input { margin-top: 2px; } .opt b { font-weight: var(--fw-strong); } .opt .q { grid-column: 2 / -1; } .opt .res { text-align: right; }
+.opt:not(.off) > label:hover { background: var(--wash-1); } .opt:has(> label > :checked) { background: var(--wash-accent); } .opt:first-child, .opt:first-child > label { border-radius: var(--r-lg) var(--r-lg) 0 0; } .opt:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); } .opt.off > label { cursor: default; } .opt.off b { color: var(--text-muted); font-weight: var(--fw-medium); }
+.in { padding: 0 16px 16px 50px; display: grid; gap: 12px; } .pills { display: flex; flex-wrap: wrap; gap: 8px; } .pill { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: pointer; } .pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pill:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .pill:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .now h1 { font-size: 26px; line-height: 32px; } .in { padding-left: 16px; } .opt .res { grid-column: 2; text-align: left; } .opt > label { grid-template-columns: 20px minmax(0, 1fr); } .pill { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="list" id="form" class="g" style="gap:24px" novalidate>
+  <div class="now"><h1 tabindex="-1" id="h">Arrives Wednesday, 1 to 5 pm</h1><p class="lead" id="lead">From Harrow Street Homewares to 22 Lygon Street, Brunswick</p></div>
+  <fieldset class="g"><legend class="ui-heading" style="margin-bottom:12px"><h2 id="ask">Not home? Choose what we do</h2></legend><div class="opts" id="opts"></div></fieldset>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button></div><p class="q" id="until"></p>
+</form>
+<div data-view="saved" hidden class="g" style="gap:24px"><div class="now"><span class="q">Delivery changed</span><h1 tabindex="-1" id="s-h"></h1><p class="lead" id="s-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="more">Change again</button><button class="ui-btn ui-btn--lg" type="button" id="undo">Undo</button></div><p class="q">You can change it until tomorrow, 8 pm.</p></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+const DAYS = ['2026-12-31', '2027-01-02', '2027-01-04', '2027-01-05'], SAFE = ['Porch', 'Back door', 'Shed', 'Garage'], POINTS = [['Station Locker', '2 Station Street, open day and night'], ['Corner News', '118 Albert Street, weekdays 7 am to 6 pm']];
+const pills = (name, items) => `<div class="pills" role="radiogroup" aria-label="${name}">${items.map((t, i) => `<label class="pill"><input type="radio" name="in-${name.toLowerCase().replace(/ /g, '-')}" value="${i}" ${i ? '' : 'checked'}><span>${t}</span></label>`).join('')}</div>`;
+const OPTS = [
+  { id: 'day', name: 'Bring it on another day', res: 'From Thursday', q: 'Same address, 1 to 5 pm.', body: pills('Day', DAYS.map(d => day(d))) },
+  { id: 'point', name: 'Leave it at a locker or shop', res: 'Wednesday', q: 'Ready from 5 pm. We keep it for 7 days.', body: pills('Place', POINTS.map(p => p[0])) + `<p class="q" id="p-at">${POINTS[0][1]}</p>` },
+  { id: 'next', name: 'Give it to a neighbour', res: 'Wednesday', q: 'They sign for it, and we text you who has it.', body: `<div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="nn">Name</label><input class="ui-input" id="nn" autocomplete="off" aria-describedby="nn-e"><p class="ui-error" id="nn-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><div class="ui-field is-half"><label class="ui-label" for="na">House or flat number</label><input class="ui-input" id="na" autocomplete="off" aria-describedby="na-e"><p class="ui-error" id="na-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div></div>` },
+  { id: 'safe', name: 'Leave it in a safe place', res: 'Wednesday', q: 'Nobody signs. If it goes missing from there, we do not pay for it.', body: pills('Safe place', SAFE) }];
+let choice = null, off = {};
+function draw() { $('opts').innerHTML = OPTS.map(o => `<div class="opt ${off[o.id] ? 'off' : ''}"><label><input class="ui-radio" type="radio" name="opt" value="${o.id}" ${off[o.id] ? 'disabled' : ''} aria-describedby="q-${o.id}"><b>${o.name}</b>${off[o.id] ? '<span></span>' : `<span class="res">${o.res}</span>`}<span class="q" id="q-${o.id}">${off[o.id] ?? o.q}</span></label><div class="in" id="in-${o.id}" hidden>${o.body}</div></div>`).join(''); choice = null; label(); }
+const at = n => +document.querySelector(`[name=in-${n}]:checked`).value;
+const label = () => { $('save').textContent = !choice ? 'Save' : choice === 'day' ? `Bring it on ${day(DAYS[at('day')])}` : choice === 'point' ? `Leave it at ${POINTS[at('place')][0]}` : choice === 'next' ? 'Give it to my neighbour' : `Leave it: ${SAFE[at('safe-place')].toLowerCase()}`; };
+$('opts').addEventListener('change', e => { if (e.target.name === 'opt') { choice = e.target.value; OPTS.forEach(o => { $('in-' + o.id).hidden = o.id !== choice; }); $('until').textContent = until; } if (e.target.name === 'in-place') $('p-at').textContent = POINTS[+e.target.value][1]; label(); });
+let until = '';
+$('form').addEventListener('submit', e => { e.preventDefault(); if (!choice) { $('until').textContent = 'Choose one of the ways first.'; ui.say('Choose one of the ways first.'); $$('[name=opt]:enabled')[0].focus(); return; }
+  if (choice === 'next') { const a = wrong($('nn'), $('nn').value.trim() ? '' : 'Write their name'), b = wrong($('na'), $('na').value.trim() ? '' : 'Write their number, such as 24'); if (!a || !b) { (a ? $('na') : $('nn')).focus(); return; } }
+  $('save').setAttribute('aria-busy', 'true'); setTimeout(() => { $('save').removeAttribute('aria-busy'); saved(true); }, 500); });
+function saved(pressed) { const [h, l] = choice === 'day' ? [`Arrives ${day(DAYS[at('day')], true)}, 1 to 5 pm`, 'To 22 Lygon Street, Brunswick, as before.'] : choice === 'point' ? [`Ready at ${POINTS[at('place')][0]} on Wednesday from 5 pm`, `${POINTS[at('place')][1]}. We text you a code to pick it up. It stays there until Wednesday 6 January.`] : choice === 'next' ? [`${$('nn').value.trim()} at number ${$('na').value.trim()} takes it on Wednesday`, 'We text you when they have it.'] : [`We leave it on Wednesday: ${SAFE[at('safe-place')].toLowerCase()}`, 'The courier sends you a photo of where it is.'];
+  $('s-h').textContent = h; $('s-lead').textContent = l; view('saved', pressed); }
+$('more').onclick = () => { view('list', true); }; $('undo').onclick = () => { draw(); view('list', true); ui.toast('Undone. It arrives Wednesday, 1 to 5 pm'); };
+document.addEventListener('ui:state', () => { const s = ui.state; off = {}; $('h').textContent = 'Arrives Wednesday, 1 to 5 pm'; $('ask').textContent = 'Not home? Choose what we do'; until = 'You can change it until tomorrow, 8 pm.';
+  if (s === 'signature-needed') off = { safe: 'Not possible: the sender wants a signature.' };
+  if (s === 'on-the-van') { $('h').textContent = 'Arrives today, 1 to 5 pm'; until = 'You can change it until the courier is 3 stops away.'; $('ask').textContent = 'It is on the van. You can still change this'; off = { day: 'Too late: it left the depot at 7:40 am.', point: 'Too late: it left the depot at 7:40 am.' }; }
+  OPTS.forEach(o => { o.res = s === 'on-the-van' ? 'Today' : o.id === 'day' ? 'From Thursday' : 'Wednesday'; }); draw(); $('until').textContent = until; view('list');
+  if (s === 'changed') { $$('[name=opt]')[1].checked = true; choice = 'point'; $('in-point').hidden = false; label(); saved(); } });
+</script>
+</body>
+</html>

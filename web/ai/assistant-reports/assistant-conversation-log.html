@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation log of the help assistant</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .page { width: min(1200px, 100% - 64px); margin-inline: auto; padding-block: 28px 72px; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; } .head h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 860px) { .page { width: calc(100% - 32px); padding-top: 16px; } .head { margin-bottom: 16px; } .head > div:first-child { flex-basis: 100%; } .head h1 { font-size: 22px; line-height: 29px; } }
+  .chatlog { display: grid; gap: 14px; } .turn { display: grid; gap: 4px; justify-items: start; max-width: 82%; } .turn--a { justify-self: end; justify-items: end; } .turn .ui-bubble { max-width: none; margin: 0; } .turn .src { font-size: 13px; line-height: 18px; color: var(--text-muted); } .turn.is-bad .ui-bubble { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--text); box-shadow: 0 0 0 2px var(--bad); } .passed { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 13px; color: var(--text-muted); }
+  .panes { display: grid; grid-template-columns: 400px minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); margin-top: 16px; min-height: 560px; overflow: clip; } .left { border-right: 1px solid var(--line); min-width: 0; } .find { padding: 12px; border-bottom: 1px solid var(--line); } .rows { display: grid; } .rows button { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; cursor: pointer; line-height: 20px; } .rows button:hover { background: var(--wash-1); } .rows button[aria-current="true"] { background: var(--wash-accent); } .rows button:focus-visible { outline-offset: -2px; } .rows b { grid-column: 1; } .rows time, .rows small { font-size: 13px; color: var(--text-muted); } .rows time, .rows small:last-child { justify-self: end; } .rows .bad { color: var(--bad); font-weight: 500; }
+  .right { padding: 20px 28px 0; display: flex; flex-direction: column; min-width: 0; } .right .top { display: grid; gap: 2px; margin-bottom: 20px; } .right .top h2 { font-size: 20px; line-height: 28px; } .right .chatlog { flex: 1; align-content: start; padding-bottom: 24px; } .why { display: flex; gap: 10px; padding: 12px 0; align-items: flex-start; } .why .ui-icon { color: var(--bad); flex: none; margin-top: 1px; } .acts { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); margin-inline: -28px; padding: 14px 28px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .none { padding: 40px 20px; text-align: center; display: grid; gap: 8px; justify-items: center; } .back { display: none; }
+  @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; margin-inline: -16px; min-height: 0; } .left { border: 0; } .right { padding: 0 16px; } .panes.is-open .left, .panes:not(.is-open) .right { display: none; } .is-reading .head, .is-reading .ui-figs { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -10px; } .acts { margin-inline: -16px; padding: 12px 16px; } .acts .ui-btn { flex: 1; } .turn { max-width: 90%; } }
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <header class="head"><div><h1>Conversations of your help assistant</h1><p class="muted">Today and yesterday</p></div></header>
+  <div class="ui-figs" role="tablist" aria-label="How they ended" id="figs"></div>
+  <div class="panes" id="panes"><div class="left"><div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find words in a conversation" placeholder="Find words"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><div class="rows" id="rows"></div></div><section class="right" id="right" aria-label="Conversation"></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="fix" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">What should it say?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="fq"></p><div class="ui-field"><label class="ui-label" for="fa">Right answer</label><textarea class="ui-textarea" id="fa" rows="5"></textarea><p class="ui-error" id="fe" hidden>Write the answer first</p></div><p class="muted">Used from now on for this question and others like it.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="fsave">Save answer</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, whole = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => `${Math.round(a / b * 100)}%`;
+/* ---- this option ---- */
+/* Brightwell Supplies sells office supplies online. Its help assistant answers customers on the website. */
+const c = (t) => ['c', t], a = (t, from) => ['a', t, from];
+const TALKS = [
+  { id: 't1', who: 'Dana Whitlock', at: 'Today, 9:12 am', q: 'Can I return a chair I have opened?', topic: 'Returns', end: 'left', why: 'Wrong answer', note: 'It said 14 days. The help page says 30.', bad: 1, fix: 'Yes. You have 30 days from delivery, also when you have opened it. Return delivery is free.',
+    log: [c('Can I return a chair I have opened? It is too low for me.'), a('No, items must be unopened. You can return them within 14 days of delivery.', 'Returns policy 2024.pdf'), c('But your website says 30 days?'), a('I am sorry for the confusion. Items must be unopened.', 'Returns policy 2024.pdf')] },
+  { id: 't2', who: 'Oskar Brandt', at: 'Today, 8:47 am', q: 'I need the trade price for 40 desks', topic: 'Trade prices', end: 'left', why: 'Asked three times', note: 'It never offered a person. This order was worth about $14,000.', bad: 3, fix: 'For 40 desks our trade team makes you a price today. Shall I pass you to them now?',
+    log: [c('I need the trade price for 40 desks'), a('Trade customers see their prices after they sign in.', 'Trade accounts'), c('I have no account yet. What would 40 cost?'), a('Trade customers see their prices after they sign in.', 'Trade accounts'), c('Can somebody just tell me a price?')] },
+  { id: 't3', who: 'Leonie Achterberg-Montgomery', at: 'Today, 8:05 am', q: 'Is the oak desk real wood?', topic: 'Products', end: 'solved', why: 'Thumbs down', note: 'The customer pressed thumbs down on this answer.', bad: 1, fix: 'The top is oak veneer on chipboard. The legs are solid oak.',
+    log: [c('Is the oak desk real wood?'), a('The Alder desk comes in an oak finish and is easy to clean.', 'Alder desk'), c('That is not what I asked')] },
+  { id: 't4', who: 'Tom Oakley', at: 'Yesterday, 4:40 pm', q: 'My chair broke after 14 months', topic: 'Returns', end: 'left', why: 'No answer found', note: 'Nothing about warranty in the pages it may read.', bad: 1, fix: 'Chairs have a warranty of 5 years, gas lifts of 2 years. Send us a photo and the order number.',
+    log: [c('My chair broke after 14 months. Is that covered?'), a('I could not find that. Is there anything else I can help with?'), c('No')] },
+  { id: 't5', who: 'Priya Raman', at: 'Today, 10:02 am', q: 'Where is order 4182?', topic: 'Delivery', end: 'solved', log: [c('Where is order 4182?'), a('It left our warehouse this morning and should arrive on Wednesday 30 December.', 'Order 4182'), c('Great, thanks')] },
+  { id: 't6', who: 'Marcus Lindgren', at: 'Today, 9:40 am', q: 'Can you change my delivery address?', topic: 'Delivery', end: 'passed', log: [c('Can you change my delivery address? Order 4190.'), a('That order is already packed, so a person has to stop it. I pass you on now, they can read this chat.'), ['n', 'Passed to Malik Osei after 1 minute']] },
+  { id: 't7', who: 'Grace Okoro', at: 'Today, 9:31 am', q: 'I need an invoice with our tax number', topic: 'Invoices', end: 'solved', log: [c('I need an invoice with our tax number'), a('Open Your orders, choose the order, press Invoice details and add the number. The new invoice is ready at once.', 'Invoices and payment'), c('Found it')] },
+  { id: 't8', who: 'Hugo Ferrante', at: 'Today, 8:20 am', q: 'Do you deliver on Saturdays?', topic: 'Delivery', end: 'solved', log: [c('Do you deliver on Saturdays?'), a('Yes, with Express, for $14. Order by 3:00 pm on Friday.', 'Delivery times and costs')] },
+  { id: 't9', who: 'Amina Yusuf', at: 'Yesterday, 5:15 pm', q: 'I was charged twice', topic: 'Invoices', end: 'passed', log: [c('I was charged twice for order 4171'), a('I am sorry. Payments are for a person to check. I pass you on now.'), ['n', 'Passed to Imogen Kerr after 3 minutes']] },
+  { id: 't10', who: 'Ben Halloran', at: 'Yesterday, 3:22 pm', q: 'How do I send back one of three lamps?', topic: 'Returns', end: 'solved', log: [c('How do I send back one of three lamps?'), a('Open the order, press Return an item and tick the one lamp. You get a label by email. Return delivery is free.', 'Returns and refunds'), c('Perfect')] },
+  { id: 't11', who: 'Sofia Marchetti', at: 'Yesterday, 2:08 pm', q: 'Which toner fits my printer?', topic: 'Products', end: 'solved', log: [c('Which toner fits a P2200 printer?'), a('Toner BW-22 fits the P2200. We have 34 in stock.', 'Toner finder'), c('Thanks')] },
+  { id: 't12', who: 'Kofi Mensah', at: 'Yesterday, 11:30 am', q: 'Can I pay by bank transfer?', topic: 'Invoices', end: 'solved', log: [c('Can I pay by bank transfer?'), a('Yes. Choose Bank transfer at checkout. We send the order when the money is here, usually after one working day.', 'Invoices and payment')] } ];
+const END = { solved: 'Solved', passed: 'Passed to a person', left: 'Left without an answer' };
+const bubbles = (t, mark = true) => t.log.map(([k, text, from], i) => k === 'n' ? `<p class="passed">${icon('user', 'sm')}${text}</p>` : `<div class="turn turn--${k}${mark && t.bad === i ? ' is-bad' : ''}"><p class="ui-sr">${k === 'a' ? 'Assistant' : 'Customer'}:</p><div class="ui-bubble ${k === 'a' ? 'ui-bubble--me' : ''}">${text}</div>${from ? `<span class="src">From ${from}</span>` : ''}</div>`).join('');
+const done = new Map(), FIG = [['look', 'Look at these'], ['all', 'All'], ['solved', 'Solved'], ['passed', 'Passed to a person'], ['left', 'Left without an answer']];
+let tab = 'look', cur = null; const drafts = {}, wide = () => innerWidth > 860;
+const inTab = (t, k = tab) => k === 'all' || (k === 'look' ? t.why && !done.has(t.id) : t.end === k);
+const seen = () => TALKS.filter((t) => inTab(t) && ui.matches(t.log.map((l) => l[1]).join(' ') + ' ' + t.who, $('#find').value));
+$('#figs').innerHTML = FIG.map(([k, n]) => `<button class="ui-fig${k === 'look' ? ' ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${k === tab}" aria-controls="panes"><b></b><span>${n}</span></button>`).join('');
+function counts() { $$('#figs .ui-fig').forEach((b) => { b.firstChild.textContent = TALKS.filter((t) => inTab(t, b.dataset.value)).length; }); }
+function list() {
+  const l = seen(); counts(); if (!l.some((t) => t.id === cur)) cur = wide() && l[0] ? l[0].id : null;
+  $('#rows').innerHTML = l.map((t) => `<button type="button" data-id="${t.id}" aria-current="${t.id === cur}"><b class="ui-truncate">${ui.mark(t.q, $('#find').value)}</b><time>${t.at.replace('Today, ', '').replace('Yesterday, ', 'Yest. ')}</time><small class="ui-truncate">${t.who}</small><small class="${t.why && !done.has(t.id) ? 'bad' : ''}">${done.get(t.id) || t.why || (tab === 'all' ? END[t.end].replace(' without an answer', '').replace(' to a person', ' on') : '')}</small></button>`).join('') || ($('#find').value ? `<div class="none"><p><b>Nobody wrote “${esc($('#find').value)}”</b></p><button class="ui-btn" type="button" id="clr">Show all ${TALKS.filter((t) => inTab(t)).length}</button></div>` : `<div class="none">${icon('check-circle')}<p><b>Nothing left to look at</b></p><p class="muted">New ones come in when a customer gives a thumbs down, asks twice or leaves without an answer.</p></div>`);
+  $('#clr')?.addEventListener('click', () => { $('#find').value = ''; list(); $('#find').focus(); }); detail();
+}
+function detail() {
+  const t = TALKS.find((x) => x.id === cur); $('#panes').classList.toggle('is-open', !!t); $('#page').classList.toggle('is-reading', !!t);
+  if (!t) { $('#right').innerHTML = ''; return; } const open = t.why && !done.has(t.id);
+  $('#right').innerHTML = `<div class="top"><button class="ui-btn ui-btn--ghost back" type="button" id="back">${icon('arrow-left')}All conversations</button><h2 tabindex="-1" id="dh">${t.q}</h2><p class="muted">${t.who}, ${t.at.toLowerCase()}. ${END[t.end]}.</p>${open ? `<p class="why">${icon('alert')}<span><b>${t.why}.</b> ${t.note}</span></p>` : ''}</div><div class="chatlog">${bubbles(t, open)}</div><div class="acts">${open ? '<button class="ui-btn ui-btn--primary" type="button" id="dofix">Fix this answer</button><button class="ui-btn" type="button" id="ok">It was fine</button>' : done.has(t.id) ? `<span class="ui-row">${icon('check')}${done.get(t.id)}</span>` : '<button class="ui-btn" type="button" id="flag">This went wrong</button>'}</div>`;
+  const on = (id, fn) => $(id)?.addEventListener('click', fn); on('#back', () => { const was = cur; cur = null; detail(); $$('[aria-current]').forEach((b) => b.setAttribute('aria-current', 'false')); $(`[data-id="${was}"]`)?.focus(); });
+  on('#ok', () => settle(t, 'Checked, fine', 'Marked as fine')); on('#dofix', (e) => fixing(t, e.currentTarget)); on('#flag', (e) => fixing(t, e.currentTarget));
+}
+/* After a verdict the next one opens, so a morning's list is one press each. */
+function settle(t, label, toast) {
+  const l = seen(), i = l.findIndex((x) => x.id === t.id); done.set(t.id, label); if (tab === 'look') cur = (l[i + 1] || l[i - 1] || {}).id || null; list(); ui.settle($('#right')); if (cur) $('#dh')?.focus({ preventScroll: true }); else $('#figs [aria-selected=true]').focus(); if (!wide()) scrollTo(0, 0);
+  ui.toast(toast, { action: 'Undo', onAction() { done.delete(t.id); cur = t.id; list(); } });
+}
+let now = null; function fixing(t, by) { now = t; $('#fq').innerHTML = `<b>${t.q}</b>`; $('#fa').value = drafts[t.id] ?? t.fix ?? ''; $('#fe').hidden = true; ui.open('fix', by); }
+$('#fa').oninput = (e) => { drafts[now.id] = e.target.value; $('#fe').hidden = true; };
+$('#fsave').onclick = () => { if (!$('#fa').value.trim()) { $('#fe').hidden = false; $('#fa').focus(); return; } ui.close('fix'); setTimeout(() => settle(now, 'Answer fixed', 'Answer saved. It is used from now on.')); };
+const pick = (id, focus) => { cur = id; $$('#rows [data-id]').forEach((b) => b.setAttribute('aria-current', b.dataset.id === id)); detail(); if (!wide()) { scrollTo(0, 0); $('#dh').focus(); } else if (focus) $(`[data-id="${id}"]`).focus(); };
+$('#rows').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id); };
+$('#rows').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || !wide()) return; e.preventDefault(); const l = $$('#rows [data-id]'), n = l[l.indexOf(document.activeElement) + d]; if (n) pick(n.dataset.id, true); };
+$('#find').addEventListener('input', () => list()); $('#figs').addEventListener('ui:change', (e) => { tab = e.detail.value; list(); });
+if (ui.state === 'all-checked') TALKS.filter((t) => t.why).forEach((t) => done.set(t.id, 'Answer fixed'));
+if (ui.state === 'nothing-found') { $('#find').value = 'standing mat'; }
+if (ui.state === 'reading') { tab = 'passed'; $$('#figs .ui-fig').forEach((b) => b.setAttribute('aria-selected', b.dataset.value === tab)); }
+list(); if (ui.state === 'reading') pick('t6');
+</script>
+</body>
+</html>

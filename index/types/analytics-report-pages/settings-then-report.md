@@ -95,3 +95,4 @@ One column of fields with Run report and the size in a bar at the bottom. The sk
 - [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - Alternative to [Choose before anything loads](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/choose-before-loading.md) in Filters: The page stays empty until one needed filter, such as owner or city, has a value.
+- Alternative to [Filter panel with Apply](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters/filters-with-apply.md) in Dashboard filters: Change several filters in a panel, then press Apply. The dashboard loads once.

@@ -84,3 +84,4 @@ The six cells stand two by two under the field. Letters and numbers need the ful
 - [Prescription form](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/prescription-form.md): Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.
 - [Multi-step command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
 - [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md): Create something from anywhere, then carry on where you were.
+- Alternative to [Inline warnings by severity](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/inline-interaction-warning.md) in Medicines and interaction warnings: Warnings stand under the medicine field: a red box, a plain line or a folded note, by danger.

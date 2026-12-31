@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosis calculator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 180px; min-width: 0; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin: 0; } .line > .ui-icon { flex: none; margin-top: 1px; }
+.code { font-family: var(--font-mono); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* what is recorded for this visit */
+.visit { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-2); } .visit ol { list-style: none; margin: 0; padding: 0; } .visit li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .visit li > span { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 720px; }
+.out { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .out .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .out .title { margin: 0; line-height: 21px; min-height: 42px; text-wrap: pretty; } .out .tell { grid-column: 1 / -1; }
+.qs { display: grid; gap: var(--sp-5); } .q { border: 0; margin: 0; padding: 0; min-width: 0; } .q legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+.pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .pick label { position: relative; } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pick span { display: flex; align-items: center; min-height: 38px; box-sizing: border-box; padding: 6px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .pick label:hover span { background: var(--wash-1); } .pick :checked + span { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .pick :focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; } .pick .dunno span { color: var(--text-muted); } .pick .dunno :checked + span { color: inherit; }
+@media (max-width: 640px) { .out { position: sticky; top: 0; z-index: 3; background: var(--surface); padding: var(--sp-3) var(--sp-4); } .out .big { font-size: var(--fs-24); line-height: 30px; } .out .title { grid-column: 1 / -1; grid-row: 2; font-size: var(--fs-13); line-height: 18px; min-height: 36px; } .pick span { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-tabs" role="tablist" aria-label="Condition" id="tabs"><button class="ui-tab" role="tab" aria-controls="panel" data-value="dm">Diabetes</button><button class="ui-tab" role="tab" aria-controls="panel" data-value="asthma">Asthma</button><button class="ui-tab" role="tab" aria-controls="panel" data-value="knee">Knee arthritis</button></div>
+  <div id="panel" class="wrap" style="padding:0;margin:0;max-width:none"><h1 class="ui-sr">Work out the code</h1><section class="out" aria-label="The code so far"><p class="big" id="code"></p><button class="ui-btn ui-btn--lg" id="add"></button><p class="title" id="title"></p><div class="tell" id="tell"></div></section><div class="qs" id="qs"></div></div>
+  <section class="visit" id="visit" aria-label="Diagnoses for this visit" hidden></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, S = ui.state, D = ui.date;
+const PATIENT = 'Harriet Lindqvist, 58';
+/* Real codes and titles from ICD-10-CM 2026. [code, what people call it, official title] */
+const CODES = Object.fromEntries([
+  ['I10', 'High blood pressure', 'Essential (primary) hypertension'], ['I21.9', 'Heart attack', 'Acute myocardial infarction, unspecified'], ['I25.2', 'Heart attack in the past', 'Old myocardial infarction'],
+  ['I25.10', 'Coronary artery disease', 'Atherosclerotic heart disease of native coronary artery without angina pectoris'], ['I48.91', 'Atrial fibrillation', 'Unspecified atrial fibrillation'], ['I50.9', 'Heart failure', 'Heart failure, unspecified'],
+  ['E11.9', 'Type 2 diabetes', 'Type 2 diabetes mellitus without complications'], ['E11.65', 'Type 2 diabetes with high sugar', 'Type 2 diabetes mellitus with hyperglycemia'], ['E11.22', 'Type 2 diabetes with kidney disease', 'Type 2 diabetes mellitus with diabetic chronic kidney disease'], ['E10.9', 'Type 1 diabetes', 'Type 1 diabetes mellitus without complications'], ['R73.03', 'Prediabetes', 'Prediabetes'],
+  ['E78.00', 'High cholesterol', 'Pure hypercholesterolemia, unspecified'], ['E78.5', 'High blood fats', 'Hyperlipidemia, unspecified'], ['E03.9', 'Underactive thyroid', 'Hypothyroidism, unspecified'], ['E66.9', 'Obesity', 'Obesity, unspecified'], ['E55.9', 'Low vitamin D', 'Vitamin D deficiency, unspecified'], ['D50.9', 'Iron deficiency anaemia', 'Iron deficiency anemia, unspecified'],
+  ['J45.909', 'Asthma', 'Unspecified asthma, uncomplicated'], ['J45.30', 'Mild persistent asthma', 'Mild persistent asthma, uncomplicated'], ['J44.9', 'COPD', 'Chronic obstructive pulmonary disease, unspecified'], ['J00', 'Common cold', 'Acute nasopharyngitis [common cold]'], ['J06.9', 'Upper airway infection', 'Acute upper respiratory infection, unspecified'], ['J02.9', 'Sore throat', 'Acute pharyngitis, unspecified'], ['J01.90', 'Sinus infection', 'Acute sinusitis, unspecified'], ['J20.9', 'Acute bronchitis', 'Acute bronchitis, unspecified'], ['J30.1', 'Hay fever', 'Allergic rhinitis due to pollen'], ['J18.9', 'Pneumonia', 'Pneumonia, unspecified organism'], ['R05.1', 'Cough, new', 'Acute cough'],
+  ['M17.11', 'Knee arthritis, right', 'Unilateral primary osteoarthritis, right knee'], ['M17.12', 'Knee arthritis, left', 'Unilateral primary osteoarthritis, left knee'], ['M17.0', 'Knee arthritis, both', 'Bilateral primary osteoarthritis of knee'], ['M25.561', 'Knee pain, right', 'Pain in right knee'], ['M25.562', 'Knee pain, left', 'Pain in left knee'], ['M54.50', 'Low back pain', 'Low back pain, unspecified'], ['M54.2', 'Neck pain', 'Cervicalgia'], ['M10.9', 'Gout', 'Gout, unspecified'], ['S93.401A', 'Sprained ankle, right', 'Sprain of unspecified ligament of right ankle, initial encounter'], ['S93.402A', 'Sprained ankle, left', 'Sprain of unspecified ligament of left ankle, initial encounter'],
+  ['G43.909', 'Migraine', 'Migraine, unspecified, not intractable, without status migrainosus'], ['R51.9', 'Headache', 'Headache, unspecified'], ['R42', 'Dizziness', 'Dizziness and giddiness'], ['R07.9', 'Chest pain', 'Chest pain, unspecified'], ['R53.83', 'Tiredness', 'Other fatigue'], ['F41.9', 'Anxiety', 'Anxiety disorder, unspecified'], ['F41.1', 'Generalised anxiety', 'Generalized anxiety disorder'], ['F32.A', 'Depression', 'Depression, unspecified'], ['G47.33', 'Sleep apnoea', 'Obstructive sleep apnea (adult) (pediatric)'],
+  ['K21.9', 'Acid reflux', 'Gastro-esophageal reflux disease without esophagitis'], ['K59.00', 'Constipation', 'Constipation, unspecified'], ['N39.0', 'Urinary infection', 'Urinary tract infection, site not specified'], ['H66.91', 'Ear infection, right', 'Otitis media, unspecified, right ear'], ['H66.92', 'Ear infection, left', 'Otitis media, unspecified, left ear'], ['L20.9', 'Eczema', 'Atopic dermatitis, unspecified'], ['L70.0', 'Acne', 'Acne vulgaris'], ['L03.115', 'Skin infection, right leg', 'Cellulitis of right lower limb'], ['L03.116', 'Skin infection, left leg', 'Cellulitis of left lower limb'], ['Z00.00', 'Yearly check-up', 'Encounter for general adult medical examination without abnormal findings'], ['Z23', 'Vaccination', 'Encounter for immunization']
+].map(([c, say, title]) => [c, { code: c, say, title }]));
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+
+/* ---- this option ---- */
+/* Each question is asked only when the answers so far lead to it. '?' is "Not known". */
+const EYE = { r: 'Right', l: 'Left', b: 'Both', '?': 'Not known' }, EN = { r: ['1', 'right eye'], l: ['2', 'left eye'], b: ['3', 'bilateral'], '?': ['9', 'unspecified eye'] };
+const SET = {
+  dm: { ask: (a) => [['type', 'Which type?', { 1: 'Type 1', 2: 'Type 2' }], ['harm', 'What does it do now?', { none: 'No complications', high: 'Sugar too high', kidney: 'Kidneys', eye: 'Eyes', nerve: 'Nerves', foot: 'Foot ulcer' }],
+      a.harm === 'kidney' && ['kid', 'What is found?', { ckd: 'Chronic kidney disease', neph: 'Diabetic nephropathy' }], a.harm === 'nerve' && ['ner', 'Which nerves?', { many: 'Many, such as both feet', one: 'One nerve', '?': 'Not known' }],
+      a.harm === 'eye' && ['stage', 'How far is the damage to the retina?', { 2: 'Mild', 3: 'Moderate', 4: 'Severe', 5: 'Proliferative', '?': 'Not known' }], a.harm === 'eye' && a.stage && ['swell', 'Swelling of the macula?', { y: 'Yes', n: 'No' }], a.harm === 'eye' && a.stage && a.stage !== '?' && a.swell && ['eye', 'Which eye?', EYE]].filter(Boolean),
+    code(a) { if (!a.type) return null; const t = `Type ${a.type} diabetes mellitus`, b = a.type === '1' ? 'E10' : 'E11', r = (c, x, tip) => ({ code: `${b}.${c}`, title: `${t} ${x}`, tip });
+      if (a.harm === 'high') return r('65', 'with hyperglycemia'); if (a.harm === 'foot') return r('621', 'with foot ulcer', 'Record the place and depth of the ulcer as well (L97).');
+      if (a.harm === 'kidney') return a.kid === 'neph' ? r('21', 'with diabetic nephropathy') : a.kid ? r('22', 'with diabetic chronic kidney disease', 'Record the stage of the kidney disease as well (N18).') : null;
+      if (a.harm === 'nerve') return a.ner === 'many' ? r('42', 'with diabetic polyneuropathy') : a.ner === 'one' ? r('41', 'with diabetic mononeuropathy') : a.ner ? r('40', 'with diabetic neuropathy, unspecified') : null;
+      if (a.harm === 'eye') { if (!a.stage || !a.swell) return null; const m = `with${a.swell === 'y' ? '' : 'out'} macular edema`; if (a.stage === '?') return r(a.swell === 'y' ? '311' : '319', `with unspecified diabetic retinopathy ${m}`); if (!a.eye) return null; return r(`3${a.stage}${a.stage === '5' ? (a.swell === 'y' ? 1 : 9) : (a.swell === 'y' ? 1 : 9)}${EN[a.eye][0]}`, `with ${{ 2: 'mild nonproliferative', 3: 'moderate nonproliferative', 4: 'severe nonproliferative', 5: 'proliferative' }[a.stage]} diabetic retinopathy ${m}, ${EN[a.eye][1]}`); }
+      return a.harm ? r('9', 'without complications') : null; } },
+  asthma: { ask: () => [['how', 'How often does it trouble the patient?', { 2: 'Now and then, mild', 3: 'Often, mild', 4: 'Often, moderate', 5: 'Often, severe', '?': 'Not known' }], ['now', 'How is it today?', { 0: 'Steady', 1: 'Flare-up', 2: 'Flare-up that treatment does not stop' }]],
+    code(a) { if (!a.how || !a.now) return null; const end = ['uncomplicated', 'with (acute) exacerbation', 'with status asthmaticus'][a.now], name = { 2: 'Mild intermittent asthma', 3: 'Mild persistent asthma', 4: 'Moderate persistent asthma', 5: 'Severe persistent asthma', '?': 'Unspecified asthma' }[a.how]; return { code: a.how === '?' ? `J45.90${['9', '1', '2'][a.now]}` : `J45.${a.how}${a.now}`, title: `${name}${a.now === '0' ? ', ' : ' '}${end}` }; } },
+  knee: { ask: (a) => [['why', 'What caused it?', { p: 'Wear over the years', t: 'An old injury', o: 'Another illness', '?': 'Not known' }], a.why && a.why !== '?' && ['side', 'Which knee?', { r: 'Right', l: 'Left', b: 'Both' }]].filter(Boolean),
+    code(a) { if (a.why === '?') return { code: 'M17.9', title: 'Osteoarthritis of knee, unspecified' }; if (!a.why || !a.side) return null; const s = { r: 'right knee', l: 'left knee' }[a.side], n = a.side === 'r' ? 1 : 2; if (a.why === 'o') return a.side === 'b' ? { code: 'M17.4', title: 'Other bilateral secondary osteoarthritis of knee' } : { code: 'M17.5', title: 'Other unilateral secondary osteoarthritis of knee', tip: 'This code does not say which knee. Write it in the note.' }; if (a.side === 'b') return a.why === 'p' ? { code: 'M17.0', title: 'Bilateral primary osteoarthritis of knee' } : { code: 'M17.2', title: 'Bilateral post-traumatic osteoarthritis of knee' }; return a.why === 'p' ? { code: `M17.1${n}`, title: `Unilateral primary osteoarthritis, ${s}` } : { code: `M17.3${n}`, title: `Unilateral post-traumatic osteoarthritis, ${s}` }; } } };
+const START = { default: ['dm', { type: '2', harm: 'nerve', ner: 'many' }], 'nothing-chosen': ['dm', {}], 'one-answer-missing': ['dm', { type: '2', harm: 'eye', stage: '2', swell: 'n' }], 'not-known': ['asthma', { how: '?', now: '0' }], 'needs-another-code': ['dm', { type: '2', harm: 'kidney', kid: 'ckd' }], added: ['dm', { type: '2', harm: 'nerve', ner: 'many' }] };
+let which = (START[S] || START.default)[0], answers = { dm: {}, asthma: {}, knee: {} }, visit = []; answers[which] = { ...(START[S] || START.default)[1] };
+/* Only answers that the questions still lead to count. The others wait, and are back when their question is. */
+const live = () => { const all = answers[which], a = {}; for (let more = true; more;) { more = false; SET[which].ask(a).forEach(([k]) => { if (k in all && !(k in a)) { a[k] = all[k]; more = true; } }); } return a; };
+const now = () => { const set = SET[which], a = live(), asks = set.ask(a), left = asks.filter(([k]) => !(k in a)), hit = set.code(a); return { a, asks, left, hit: left.length ? null : hit, vague: Object.values(a).includes('?') }; };
+function result() { const { left, hit, vague, a } = now(), on = hit && visit.some((v) => v.code === hit.code);
+  $('code').textContent = hit ? hit.code : `${which === 'dm' ? (a.type ? (a.type === '1' ? 'E10' : 'E11') : 'E1–') : which === 'asthma' ? 'J45' : 'M17'}…`; $('title').textContent = hit ? hit.title : left.length ? `Next: ${left[0][1].replace(/\?$/, '').replace(/^./, (x) => x.toLowerCase())}` : '';
+  const b = $('add'); b.className = `ui-btn ui-btn--lg ${on ? 'ui-btn--done' : hit ? 'ui-btn--primary' : ''}`; b.disabled = !hit; b.toggleAttribute('data-on', !!on); if (on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); b.innerHTML = on ? `${icon('check')}Added` : 'Add';
+  $('tell').hidden = !(hit && (hit.tip || vague)); $('tell').innerHTML = hit?.tip ? `<p class="line">${icon('info')}<span>${hit.tip}</span></p>` : hit && vague ? `<p class="line">${icon('alert')}<span>A detail is not known. Some insurers send such a code back.</span></p>` : ''; }
+function draw() { const { a, asks } = now(); $('qs').innerHTML = asks.map(([k, t, o]) => `<fieldset class="q"><legend>${t}</legend><div class="pick">${Object.entries(o).map(([v, l]) => `<label class="${v === '?' ? 'dunno' : ''}"><input type="radio" name="${k}" value="${v}" ${a[k] === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>`).join(''); result(); list(); }
+function list() { $('visit').hidden = !visit.length; $('visit').innerHTML = `<h2 class="h2">For this visit</h2><ol>${visit.map((v, i) => `<li><span class="code">${v.code}</span><span>${v.title}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Remove ${v.code}">${icon('x', 'sm')}</button></li>`).join('')}</ol>`; }
+$('qs').addEventListener('change', (e) => { const { name, value } = e.target; answers[which][name] = value; draw(); $('qs').querySelector(`[name="${name}"][value="${value}"]`).focus({ preventScroll: true }); const { hit, left } = now(); ui.say(hit ? `${hit.code}, ${hit.title}` : `${left.length} more to answer`); });
+$('add').onclick = () => { const { hit } = now(); if (!hit || visit.some((v) => v.code === hit.code)) return; const was = [...visit]; visit.push(hit); result(); list(); ui.toast(`${hit.code} added`, { action: 'Undo', onAction() { visit = was; draw(); } }); };
+$('visit').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const was = [...visit]; visit.splice(+b.dataset.off, 1); draw(); $('add').focus(); ui.toast('Removed', { action: 'Undo', onAction() { visit = was; draw(); } }); });
+$('tabs').querySelectorAll('[role=tab]').forEach((t) => { t.setAttribute('aria-selected', String(t.dataset.value === which)); }); $('tabs').addEventListener('ui:change', (e) => { if (!SET[e.detail.value] || e.detail.value === which) return; which = e.detail.value; draw(); });
+if (S === 'added') visit.push(now().hit); draw();
+</script>
+</body>
+</html>

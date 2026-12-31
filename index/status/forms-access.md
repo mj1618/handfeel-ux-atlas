@@ -159,7 +159,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Card scanner `card-scanner` | component | 34 | mapped |  | 0 of 0 | Read a payment card with the camera |
 | Reason for a change `change-reason` | component | 34 | mapped |  | 1 of 3 | Ask why before a sensitive change is saved |
 | Embedded calculator `embedded-calculator` | component | 34 | reviewed | `checkers-calculators` | 1 of 1 | Sums on the reader's own figures inside a page |
-| Form closed or full `form-closed` | page | 34 | mapped |  | 0 of 3 | Say that a form takes no more answers, and what to do instead |
+| Form closed or full `form-closed` | page | 34 | built | `closed-or-not-eligible-pages` | 4 of 4 | Say that a form takes no more answers, and what to do instead |
 | Other ways than the online form `offer-another-route` | flow | 34 | built | `rebooking` | 2 of 3 | Offer phone, post, paper or in person to those who cannot use a form |
 | Parental consent `parental-consent` | flow | 34 | mapped |  | 0 of 6 | Let a child ask, and a parent prove who they are and agree |
 | Pause motion `pause-motion` | component | 34 | built | `single-job-buttons` | 1 of 1 | Stops moving things |
@@ -173,8 +173,8 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Join with a code `join-with-code` | flow | 33 | built | `polls` | 2 of 4 | Type a short code or scan to get into a room, class or game |
 | Survey question step `survey-question-step` | screen | 33 | built | `multi-step-forms` | 0 of 0 | One question or test per screen |
 | Client onboarding portal `client-onboarding` | flow | 32 | reviewed | `setup-checklists` `client-portal-pages` | 2 of 2 | Bring a new client through papers, signature, payment and first meeting |
-| Family and household questions `family-relationships-question` | flow | 32 | mapped |  | 1 of 3 | Say who lives together, children, and how they are related |
-| Occupation and work history `occupation-question` | component | 32 | mapped |  | 0 of 3 | Say what work someone does or did, with dates |
+| Family and household questions `family-relationships-question` | flow | 32 | built | `household-and-work-questions` | 4 of 4 | Say who lives together, children, and how they are related |
+| Occupation and work history `occupation-question` | component | 32 | built | `household-and-work-questions` | 3 of 3 | Say what work someone does or did, with dates |
 | Signed in somewhere else `signed-in-elsewhere` | screen | 32 | mapped |  | 1 of 3 | Say that the account is in use on another device, and choose where to go on |
 | Guided answer (decision tree) `smart-answer` | flow | 32 | reviewed | `help-centres` | 2 of 4 | Lead through questions to one answer that fits |
 | Choose the look at the start `theme-choice-step` | component | 32 | reviewed | `profile-security` | 1 of 2 | Pick light, dark or colours during set-up |

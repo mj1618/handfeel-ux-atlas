@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pill shape and colour picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 960px; }
+.two { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.see { display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-6); } .stage { border-radius: var(--r-lg); background: var(--surface-2); display: grid; place-items: center; padding: var(--sp-5); } .stage svg { width: min(100%, 260px); }
+.rem { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: var(--sp-4); align-items: center; } .rem svg { width: 60px; }
+.shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); } .shapes button { display: grid; justify-items: center; gap: var(--sp-1); padding: var(--sp-3) var(--sp-1); border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: var(--fs-13); cursor: pointer; min-width: 0; } .shapes svg { width: 100%; max-width: 64px; } .shapes button:hover { background: var(--wash-1); } .shapes [aria-checked=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.cols { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .cols button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-field); cursor: pointer; padding: 0; background: var(--c); } .cols [aria-checked=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.set { display: grid; gap: var(--sp-3); } .set[hidden] { display: none; } .set > span { font-weight: var(--fw-medium); } .set > span b { font-weight: var(--fw-regular); color: var(--text-muted); }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .see { position: static; } .stage { padding: var(--sp-3); } .stage svg { width: 180px; } .shapes button { font-size: var(--fs-12); } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1">What does your <span id="mname">ramipril</span> look like?</h1><p class="p ui-muted">The reminder then shows the same pill you hold in your hand.</p></header>
+  <div class="two"><div class="see"><div class="stage" id="stage"></div><div class="ui-alert ui-alert--warn" id="same" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Looks like your metformin</p><p>Add the letters printed on it, so you can tell them apart.</p></div></div>
+      <div class="set"><span>In your reminder</span><div class="rem"><span id="mini"></span><span class="ui-two ui-two--wrap"><b>Ramipril 5 mg</b><small>8:00 am, take 1</small></span></div></div></div>
+    <form class="stack" id="f"><div class="set"><span id="l1">Shape</span><div class="shapes" role="radiogroup" aria-labelledby="l1" id="shapes"></div></div>
+      <div class="set"><span id="l2"><span id="l2t">Colour</span> <b id="n1"></b></span><div class="cols" role="radiogroup" aria-labelledby="l2" id="c1"></div></div>
+      <div class="set" id="s2"><span id="l3">Other half <b id="n2"></b></span><div class="cols" role="radiogroup" aria-labelledby="l3" id="c2"></div></div>
+      <div class="set" id="pr"><div class="ui-field"><label class="ui-label" for="txt">Letters or numbers on it <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="txt" maxlength="5" style="max-width:160px" autocomplete="off"></div><label class="ui-choice" id="lnw"><input class="ui-check" type="checkbox" id="ln"><span>It has a line to break it in two</span></label></div>
+      <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="save">Save look</button><button class="ui-btn ui-btn--ghost" type="button" id="skip">Skip</button></div></form></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Example data. A real product takes doses and clashes from a licensed medicines database. */
+const MEDS = {
+  warfarin: ['Warfarin', 'tablet', ['1 mg', '3 mg', '5 mg'], 'Stops blood clots'],
+  ramipril: ['Ramipril', 'capsule', ['1.25 mg', '2.5 mg', '5 mg', '10 mg'], 'Lowers blood pressure'],
+  metformin: ['Metformin', 'tablet', ['500 mg', '850 mg', '1,000 mg'], 'Lowers blood sugar'],
+  ibuprofen: ['Ibuprofen', 'tablet', ['200 mg', '400 mg'], 'Pain and swelling'],
+  paracetamol: ['Paracetamol', 'tablet', ['500 mg'], 'Pain and fever'],
+  aspirin: ['Aspirin', 'tablet', ['75 mg', '300 mg'], 'Thins the blood'],
+  amoxicillin: ['Amoxicillin', 'capsule', ['250 mg', '500 mg'], 'Antibiotic, a penicillin'],
+  clarithromycin: ['Clarithromycin', 'tablet', ['250 mg', '500 mg'], 'Antibiotic'],
+  omeprazole: ['Omeprazole', 'capsule', ['10 mg', '20 mg', '40 mg'], 'Less stomach acid'],
+  furosemide: ['Furosemide', 'tablet', ['20 mg', '40 mg'], 'Removes water'],
+  simvastatin: ['Simvastatin', 'tablet', ['10 mg', '20 mg', '40 mg'], 'Lowers cholesterol'],
+  salbutamol: ['Salbutamol', 'inhaler', ['100 micrograms'], 'Opens the airways'],
+  alcohol: ['Alcohol', '', [], ''], grapefruit: ['Grapefruit juice', '', [], ''],
+};
+/* level 3 do not combine, 2 take care, 1 good to know: [what happens, what to do] */
+const CLASH = {
+  'ibuprofen warfarin': [3, 'Serious bleeding, often in the stomach', 'Take paracetamol for the pain instead'],
+  'aspirin warfarin': [3, 'Serious bleeding', 'Take both only if a heart doctor has said so'],
+  'clarithromycin warfarin': [3, 'Warfarin gets much stronger, with a risk of bleeding', 'Ask for another antibiotic'],
+  'clarithromycin simvastatin': [3, 'Severe muscle damage', 'Stop simvastatin until the antibiotic is finished'],
+  'grapefruit simvastatin': [3, 'Muscle damage', 'Do not drink grapefruit juice'],
+  'ibuprofen ramipril': [2, 'Blood pressure rises and the kidneys work harder', 'Check blood pressure and kidneys after a week'],
+  'furosemide ramipril': [2, 'Blood pressure can drop at the first doses', 'Take the first dose at bedtime and get up slowly'],
+  'aspirin ibuprofen': [2, 'Aspirin protects the heart less, and the stomach suffers', 'Ask a pharmacist how far apart to take them'],
+  'alcohol warfarin': [2, 'Warfarin becomes stronger or weaker', 'One or two drinks at most, and never a lot at once'],
+  'alcohol metformin': [2, 'Blood sugar can fall too low', 'Drink little, and only with food'],
+  'alcohol ibuprofen': [2, 'The stomach can bleed', 'Leave out alcohol while in pain'],
+  'ibuprofen metformin': [1, 'Matters only when the kidneys are weak', 'Nothing for a few days of use'],
+  'metformin ramipril': [1, 'Blood sugar can fall a little more', 'Measure your blood sugar as usual'],
+  'paracetamol warfarin': [1, 'Warfarin can get a little stronger after several days', 'Have the blood tested after a week of daily use'],
+};
+const LEVEL = { 3: ['Do not combine', 'bad'], 2: ['Take care', 'warn'], 1: ['Good to know', ''] };
+const clash = (a, b) => { const c = CLASH[[a, b].sort().join(' ')]; return c && { a, b, level: c[0], what: c[1], fix: c[2] }; };
+const badge = (n) => `<span class="ui-badge${LEVEL[n][1] ? ` ui-badge--${LEVEL[n][1]}` : ''}">${LEVEL[n][0]}</span>`;
+const nameOf = (id) => MEDS[id][0];
+
+/* ---- this option ---- */
+/* A drawing of the medicine: shape, one or two colours, letters, a line to break it */
+const HUE = { White: '0.98 0 0', Yellow: '0.9 0.13 98', Orange: '0.78 0.15 62', Pink: '0.82 0.09 0', Red: '0.6 0.19 27', Brown: '0.55 0.08 55', Green: '0.72 0.12 150', Blue: '0.65 0.13 245', Grey: '0.75 0.005 250' };
+const SHAPES = { round: 'Round', oval: 'Oval', capsule: 'Capsule', long: 'Long', square: 'Square', liquid: 'Liquid', drops: 'Drops', inhaler: 'Inhaler', cream: 'Cream', injection: 'Injection' };
+function pill({ shape = 'round', c1 = 'White', c2 = c1, text = '', line = false }) {
+  const a = `oklch(${HUE[c1]})`, b = `oklch(${HUE[c2]})`, s = 'stroke="oklch(0.45 0.02 250)" stroke-width="1.5" stroke-linejoin="round"', dark = ['Red', 'Brown', 'Blue'].includes(c1), cut = `<path d="M60 18v44" ${s} stroke-width="2" opacity=".6"/>`;
+  const body = { round: `<circle cx="60" cy="40" r="28" fill="${a}" ${s}/>`, oval: `<ellipse cx="60" cy="40" rx="42" ry="25" fill="${a}" ${s}/>`, long: `<rect x="12" y="23" width="96" height="34" rx="17" fill="${a}" ${s}/>`, square: `<rect x="34" y="14" width="52" height="52" rx="9" fill="${a}" ${s}/>`,
+    capsule: `<path d="M60 22H29a18 18 0 0 0 0 36h31z" fill="${a}" ${s}/><path d="M60 22h31a18 18 0 0 1 0 36H60z" fill="${b}" ${s}/><path d="M28 29h24M68 29h24" stroke="oklch(1 0 0)" stroke-width="3" stroke-linecap="round" opacity=".55"/>`,
+    liquid: `<path d="M48 14h24v10l8 9v33a5 5 0 0 1-5 5H45a5 5 0 0 1-5-5V33l8-9z" fill="${a}" ${s}/><rect x="46" y="6" width="28" height="10" rx="2" fill="oklch(0.95 0 0)" ${s}/><rect x="40" y="42" width="40" height="18" fill="oklch(0.98 0 0)" ${s}/>`,
+    drops: `<path d="M60 10c12 17 20 26 20 37a20 20 0 0 1-40 0c0-11 8-20 20-37z" fill="${a}" ${s}/>`, inhaler: `<rect x="48" y="6" width="22" height="26" rx="4" fill="oklch(0.9 0 0)" ${s}/><path d="M44 24h30v46H26V52h18z" fill="${a}" ${s}/>`,
+    cream: `<path d="M20 24l64 6v20l-64 6z" fill="${a}" ${s}/><rect x="84" y="32" width="16" height="16" rx="3" fill="oklch(0.95 0 0)" ${s}/><path d="M20 20v40" ${s} stroke-width="4"/>`, injection: `<rect x="36" y="30" width="48" height="20" rx="3" fill="${a}" ${s}/><path d="M84 40h26M36 40H18M18 30v20M52 30v7M64 30v7" fill="none" ${s}/>` }[shape];
+  const plain = ['round', 'oval', 'long', 'square'].includes(shape), label = plain || shape === 'capsule' ? esc(text) : '';
+  return `<svg viewBox="0 0 120 80" role="img" aria-label="${SHAPES[shape]}, ${c1.toLowerCase()}${c2 !== c1 && shape === 'capsule' ? ` and ${c2.toLowerCase()}` : ''}">${body}${plain && line ? cut : ''}${label ? `<text x="${shape === 'capsule' ? 40 : 60}" y="${shape === 'capsule' ? 48 : 46}" text-anchor="middle" font-size="${label.length > 3 ? 12 : 16}" font-weight="600" fill="${dark ? 'oklch(1 0 0)' : 'oklch(0.3 0.02 250)'}">${label}</text>` : ''}</svg>`;
+}
+
+const IS = { default: { shape: 'capsule', c1: 'Orange', c2: 'White', text: '' }, tablet: { shape: 'oval', c1: 'Yellow', c2: 'Yellow', text: 'R 5', line: true }, 'not-a-pill': { shape: 'liquid', c1: 'Pink', c2: 'Pink' }, 'looks-like-another': { shape: 'long', c1: 'White', c2: 'White', text: '' } };
+let look = { ...(IS[ui.state] || IS.default) }; $('txt').value = look.text || ''; $('ln').checked = !!look.line;
+const pillLike = () => ['round', 'oval', 'long', 'square'].includes(look.shape);
+function radios(box, list, key, inner) { const at = list.indexOf(look[key]); if (!box.children.length) box.innerHTML = list.map((k) => `<button type="button" role="radio" data-v="${k}" ${key === 'shape' ? '' : `aria-label="${k}" title="${k}" style="--c:oklch(${HUE[k]})"`}>${inner(k)}</button>`).join(''); [...box.children].forEach((b, i) => { b.setAttribute('aria-checked', i === at); b.tabIndex = i === at ? 0 : -1; }); }
+function draw() {
+  radios($('shapes'), Object.keys(SHAPES), 'shape', (k) => `${pill({ shape: k }).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"')}${SHAPES[k]}`); radios($('c1'), Object.keys(HUE), 'c1', () => ''); radios($('c2'), Object.keys(HUE), 'c2', () => '');
+  $('s2').hidden = look.shape !== 'capsule'; $('l2t').textContent = look.shape === 'capsule' ? 'One half' : 'Colour'; $('n1').textContent = look.c1; $('n2').textContent = look.c2; $('pr').hidden = !(pillLike() || look.shape === 'capsule'); $('lnw').hidden = !pillLike();
+  $('stage').innerHTML = $('mini').innerHTML = pill(look); $('same').hidden = !(look.shape === 'long' && look.c1 === 'White' && !(look.text || '').trim());
+}
+for (const [id, key] of [['shapes', 'shape'], ['c1', 'c1'], ['c2', 'c2']]) {
+  const pick = (b, focus) => { look[key] = b.dataset.v; draw(); if (focus) b.focus(); };
+  $(id).addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) pick(b); });
+  $(id).addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = [...$(id).children]; pick(l[(l.indexOf(document.activeElement) + d + l.length) % l.length], true); });
+}
+$('txt').addEventListener('input', () => { look.text = $('txt').value; draw(); }); $('ln').addEventListener('change', () => { look.line = $('ln').checked; draw(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); ui.toast('Look saved. Your reminder at 8:00 am shows it.', { kind: 'good' }); });
+$('skip').addEventListener('click', () => ui.toast('No picture for now. You can add it in the medicine’s details.'));
+draw();
+</script>
+</body>
+</html>

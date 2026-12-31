@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elmfield College: visit the school</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.wrap { --w: 960px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; margin-top: 32px; align-items: start; } h2 { margin-bottom: 16px; }
+.tour { display: grid; gap: 8px; } .tour .ui-choice { width: 100%; } .tour b { font-size: var(--fs-16); } .tour .is-full { color: var(--text-muted); } .ui-btn--xl { margin-top: 24px; }
+.ok { max-width: 600px; } .ok li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); } .ok ul { margin: 28px 0; } .ok .ui-row { flex-wrap: wrap; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; } .ui-btn--xl { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Elmfield College</a><a class="end ui-link--quiet ui-link" href="tel:+61355501720">(03) 5550 1720</a></div></header>
+<main class="wrap" id="m"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const crest = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h22v11c0 6-5 10-11 12C8 24 3 20 3 14Z" fill="currentColor"/><path d="M14 20v-9m0 4c-4 0-5-2-5-5 3 0 5 1 5 5Zm0-2c0-3 2-5 5-5 0 4-2 5-5 5Z" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', crest));
+/* this option */
+const T = [['t1', 'Tuesday 12 January', '9:30 am', 6], ['t2', 'Thursday 14 January', '4:00 pm', 2], ['t3', 'Saturday 16 January', '10:00 am', 0], ['t4', 'Wednesday 20 January', '9:30 am', 11]]; let d = {}, full = false;
+const card = (v, a, b, off) => `<label class="ui-choice ui-choice--card ${off ? 'is-full' : ''}"><input class="ui-radio" type="radio" name="tour" value="${v}" ${d.tour === v ? 'checked' : ''} ${off ? 'disabled' : ''}><span class="ui-choice__text"><b>${a}</b><span class="ui-small ui-muted">${b}</span></span></label>`;
+const label = () => d.tour === 'none' ? 'Send me the information' : 'Book the tour';
+function draw() { $('#m').innerHTML = `<h1>Come and see the school</h1><p class="lead">A one hour tour with a student and a teacher. Bring your child.</p><form class="two" id="f" novalidate><section><h2>Pick a tour</h2><div class="tour" role="radiogroup" aria-label="Tour">${T.map(([v, day, t, n]) => { const k = full ? 0 : n; return card(v, `${day}, ${t}`, k ? (k < 4 ? `${k} places left` : 'Places free') : 'Full', !k); }).join('')}${card('none', 'No tour for now', full ? 'We write to you first when February tours open' : 'Send me fees, dates and how to apply')}</div><p class="ui-error" id="tour-e" hidden></p></section>
+  <section><h2>About you</h2><div class="ui-fields">${F('who', 'Your name', { v: d.who, a: 'autocomplete="name"' })}${F('mail', 'Email', { v: d.mail, a: 'type="email" autocomplete="email"' })}<div class="ui-field"><label class="ui-label" for="start">Your child would start in</label><span class="ui-select"><select id="start"><option>Year 7, January 2028</option><option>Year 7, January 2029</option><option>Another year</option></select></span></div></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">${label()}</button><p class="ui-small ui-muted" style="margin-top:12px">This is not an application yet.</p></section></form>`; }
+function sent() { const t = T.find((x) => x[0] === d.tour); $('#m').innerHTML = `<div class="ok"><h1>${t ? `See you on ${t[1]}` : 'It is on its way'}</h1><p class="lead">${t ? `${t[2]}, front gate, 40 College Road.` : ''} ${t ? 'We wrote' : 'We are writing'} to ${esc(d.mail)}.</p><ul><li>${ui.icon(t ? 'user' : 'file')}<span>${t ? 'Ms Laurent meets you at the front gate' : 'Fees, dates and the uniform list, in one email'}</span></li><li>${ui.icon('calendar')}<span>Applications for Year 7 in 2028 close on Friday 15 January</span></li></ul><div class="ui-row"><a class="ui-btn ui-btn--primary" href="#x" data-leave="The application form">Apply now</a><button class="ui-btn" id="back">${t ? 'Change the tour' : 'Pick a tour after all'}</button></div></div>`; top1(); ui.settle($('#m')); }
+$('#m').addEventListener('input', (e) => { const t = e.target; d[t.name || t.id] = t.value; if (t.name === 'tour') { $('#go').textContent = label(); $('#tour-e').hidden = true; } if (t.getAttribute('aria-invalid')) fault(t.id, ''); });
+$('#m').addEventListener('submit', (e) => { e.preventDefault(); const a = !!d.tour; $('#tour-e').hidden = a; $('#tour-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Pick a tour, or "No tour for now"</span>`; const b = fault('who', (d.who || '').trim() ? '' : 'Write your name'), c = fault('mail', /^\S+@\S+\.\S{2,}$/.test((d.mail || '').trim()) ? '' : 'Write the whole address, like name@post.example'); if (!a) return $('[name="tour"]:not(:disabled)').focus(); if (!b || !c) return firstFault(); sent(); });
+$('#m').addEventListener('click', (e) => { if (e.target.id === 'back') { draw(); top1(); } });
+document.addEventListener('ui:state', () => { full = ui.state === 'fully-booked'; d = {}; if (ui.state === 'sent') { d = { tour: 't1', who: 'Petra Novak', mail: 'petra.novak@post.example' }; return sent(); } draw(); });
+</script>
+</body>
+</html>

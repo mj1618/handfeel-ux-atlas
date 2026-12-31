@@ -81,3 +81,4 @@ Tiles two by three, then the fields, Save across the full width, and the driverâ
 - [Pin on the building entrance](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/entrance-pin.md): Drag a pin to the door you use, so the driver does not stop at the wrong side.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
 - Alternative to [Order note in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/order-note.md) in Personalised products: A quiet link in the cart opens a box for words to the shop.
+- Alternative to [Safe place with a photo and a pin](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/safe-place-with-photo.md) in Sending and redirecting parcels: Take a photo of the spot, put a pin on it, and the courier sees it at your door.

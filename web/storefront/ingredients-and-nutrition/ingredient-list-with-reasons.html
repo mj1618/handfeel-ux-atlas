@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingredient list with reasons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1104px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 2px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* this option */
+.contains { display: flex; gap: 12px; align-items: baseline; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .wrap { max-width: 960px; }
+.ing > li { display: grid; grid-template-columns: 200px 132px minmax(0, 1fr) 210px; gap: 4px 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); } .ing b { font-weight: var(--fw-strong); } .ing small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .ing .from { color: var(--text-muted); font-size: var(--fs-13); } .pc { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; font-variant-numeric: tabular-nums; } .pc i { height: 6px; border-radius: 3px; background: var(--text); width: var(--v); min-width: 2px; }
+.pack { max-width: 62ch; font-size: var(--fs-16); line-height: 28px; } .pack b { font-weight: var(--fw-strong); } mark.hit { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 860px) { .ing > li { grid-template-columns: minmax(0, 1fr) 108px; } .ing > li > :nth-child(3), .ing .from { grid-column: 1 / -1; } .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1>Roast vegetable lasagne</h1><p>14 ingredients, most first</p></div><span class="ui-segment" role="group" aria-label="Show" id="how"><button aria-pressed="true" data-value="why">With reasons</button><button aria-pressed="false" data-value="pack">As on the pack</button></span></header>
+<div><p class="contains" id="contains"></p><p class="ui-muted" id="traces"></p></div><div id="list"></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = (n, s) => String(ui.icon(n, s));
+/* name, percent, what it is for, allergen, where from, what it is made of */
+const LIST = [['Tomatoes', 28, 'The base of the sauce. Roasted first, so it needs no added sugar', '', 'Shepparton, Victoria'], ['Pasta sheets', 21, 'The layers that hold it together', 'wheat, egg', 'Tamworth, New South Wales', 'durum wheat, egg'], ['Milk', 18, 'Makes the white sauce', 'milk', 'Gippsland, Victoria'], ['Zucchini', 8, 'Roasted for bite', '', 'Bundaberg, Queensland'], ['Cheddar', 7, 'Browns on top. Most of the salt comes from here', 'milk', 'Gippsland, Victoria'], ['Capsicum', 6, 'Sweetness and colour', '', 'Bowen, Queensland'], ['Onions', 4, 'Fried slowly for depth', '', 'Riverland, South Australia'], ['Wheat flour', 2.5, 'Thickens the white sauce', 'wheat', 'Tamworth, New South Wales'], ['Olive oil', 2, 'For roasting the vegetables', '', 'Moore River, Western Australia'], ['Butter', 1.5, 'Starts the white sauce', 'milk', 'Gippsland, Victoria'], ['Garlic', .7, 'Taste', '', 'Spain'], ['Basil', .5, 'Taste, added at the end', '', 'Bundaberg, Queensland'], ['Salt', .4, 'Taste', '', 'Port Hedland, Western Australia'], ['Black pepper and nutmeg', .4, 'Taste', '', 'Vietnam and Indonesia']];
+let how = ui.state === 'as-on-the-pack' ? 'pack' : 'why', all = ui.state === 'small-amounts-open'; const secret = ui.state === 'without-percentages';
+$('#contains').textContent = 'Contains milk, wheat and egg'; $('#traces').textContent = 'Made in a kitchen that also uses nuts and soy.';
+const bold = (t, a) => a ? a.split(', ').reduce((s, w) => s.replace(new RegExp(w, 'i'), (m) => `<b>${m}</b>`), t) : t;
+const row = ([n, p, why, al, from, of]) => `<li><span><b>${n}</b>${al ? `<small>Contains ${al.replace(', ', ' and ')}</small>` : ''}</span><span class="pc">${secret ? '' : `<span>${p}%</span><i style="--v:${p / 28 * 100}%"></i>`}</span><span>${why}</span><span class="from">${from}</span></li>`;
+function draw() { const big = LIST.filter((x) => x[1] >= 1), small = LIST.filter((x) => x[1] < 1);
+  $('#list').innerHTML = how === 'pack' ? `<p class="pack">Tomatoes 28%, pasta 21% (durum <b>wheat</b> semolina, <b>egg</b>), <b>milk</b> 18%, zucchini 8%, cheddar 7% (<b>milk</b>), capsicum 6%, onions, <b>wheat</b> flour, olive oil, butter (<b>milk</b>), garlic, basil, salt, black pepper, nutmeg.</p>`
+    : `<ul class="ing">${(all ? LIST : big).map(row).join('')}</ul><button class="ui-btn ui-btn--ghost" id="more" style="margin-top:12px" aria-expanded="${all}">${all ? 'Hide small amounts' : `Show ${small.length} more under 1%: ${small.map((x) => x[0].toLowerCase()).join(', ')}`}</button>`; const m = $('#more'); if (m) m.classList.add('ui-btn--wrap'); }
+$('#list').addEventListener('click', (e) => { if (e.target.closest('#more')) { all = !all; draw(); $('#more').focus(); } }); $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+if (how === 'pack') $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'pack')); draw();
+</script>
+</body>
+</html>

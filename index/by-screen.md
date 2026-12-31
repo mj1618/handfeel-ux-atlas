@@ -36,6 +36,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles
 - health-topic-pages (medical page; condition page): wayfinding, accordions, inline-messages
 - in-between-pages (Open in app and leaving; interstitial): text-links, quick-contact-marks, menus
+- closed-or-not-eligible-pages (deadline passed; no longer accepting responses): checkers-calculators, multi-step-forms
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 
 ## Settings
@@ -227,3 +228,4 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions
 - candidate-pages (Candidates and job offers; applicant profile): hiring, signature-requests, signature-fields, event-editors, comments
 - attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, pay-runs, table-filters, sales-targets
+- medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): prescriptions, vaccinations-allergies, comboboxes, dialogs

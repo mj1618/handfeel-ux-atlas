@@ -90,6 +90,7 @@ The names stay fixed at the left, 140 px wide, with unit and usual range under t
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
 - Alternative to [High and low flags](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/high-low-flag.md) in Patient lists: A table of results. An arrow and a word mark only those outside the normal range.
+- Alternative to [Vital signs flowsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/vital-signs-flowsheet.md) in Vital signs and shift handover: Signs down, times across, values with points coloured. You type in the last column.
 
 ## Tested by agents, not by people
 

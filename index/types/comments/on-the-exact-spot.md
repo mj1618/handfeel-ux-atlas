@@ -92,6 +92,7 @@ The page fills the screen. At the bottom: "Comments, 5 open" for the list, and "
 - [Player with timed comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-timed-comments.md) in Video and audio pages: Comments hang at their second: faces on the time line, the talk beside the video.
 - Alternative to [Feedback with a marked screenshot](https://mj1618.github.io/handfeel-ux-atlas/index/types/feedback-forms/marked-screenshot.md) in Feedback widgets and forms: Press or draw on a picture of the page to show what is wrong, and cover what is private.
 - Alternative to [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
+- Alternative to [Image hotspot editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/hotspot-editor.md) in Marking places on a picture: Press the picture to place a numbered dot, then give it a title, text and link.
 
 ## Tested by agents, not by people
 

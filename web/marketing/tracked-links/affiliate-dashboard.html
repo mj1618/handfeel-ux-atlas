@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 920px; margin-inline: auto; gap: 32px; padding-block: 32px; }
+  h2 { font-size: var(--fs-16); line-height: 24px; }
+  .earn h1 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); } .earn b.big { display: block; font-size: 40px; line-height: 48px; font-variant-numeric: tabular-nums; }
+  .link { background: var(--surface-2); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 12px; } .link .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; } .link .r b { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; }
+  .mk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; } .steps div { border-top: 1px solid var(--line-press); padding-top: 12px; } .steps dt { color: var(--text-muted); } .steps dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .steps small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .head { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; gap: 24px; } .link { padding: 16px; } .link .r { grid-template-columns: minmax(0, 1fr); } .steps { gap: 12px; } .steps dd { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="earn"><h1 id="e-t"></h1><b class="big" id="e"></b><p id="next"></p></section>
+  <section class="link"><div class="r"><div><p class="ui-small">Your link. You get 10% of every order.</p><b id="mine"></b></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy"><i data-ui-icon="copy"></i>Copy link</button></div>
+    <div><button class="ui-btn ui-btn--link" id="more" aria-expanded="false" aria-controls="mk">Link to one product</button>
+    <form class="mk" id="mk" hidden novalidate><div class="ui-field"><label class="ui-label" for="p">Product or page</label><div class="ui-combo" id="c-p" data-ui-combo><div class="ui-control"><input class="ui-input" id="p" placeholder="Find a product"></div><div class="ui-listbox" role="listbox" aria-label="Products"></div></div></div><button class="ui-btn ui-btn--lg" type="button" id="home">Whole shop</button></form></div></section>
+  <section><div class="head"><h2>What your link brought</h2><span class="ui-segment" role="group" aria-label="Period" id="per"><button aria-pressed="true" data-value="dec">December</button><button aria-pressed="false" data-value="nov">November</button><button aria-pressed="false" data-value="all">All time</button></span></div><dl class="steps" id="steps"></dl></section>
+  <section><h2 id="s-h">Latest orders</h2><div id="sales"></div></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const F = { dec: ['December so far', 906, 48, 4126], nov: ['November', 1120, 52, 4684], all: ['Since June', 5310, 231, 20418] };
+  const PROD = [['stoneware', 'Stoneware dinner set, 12 pieces', 189], ['linen', 'Linen tablecloth', 95], ['lamp', 'Table lamp for small rooms', 159], ['throw', 'Merino throw', 210]];
+  const SALES = [['Today, 9:20 am', 'Stoneware dinner set, 12 pieces', 189, 'wait'], ['Yesterday', 'Merino throw', 210, 'wait'], ['Sat 26 Dec', 'Table lamp for small rooms and 2 more', 264.5, 'wait'], ['Wed 23 Dec', 'Linen tablecloth', 95, 'back'], ['Tue 22 Dec', 'Gift card by email', 100, 'ok']];
+  let per, end, fresh;
+  $('c-p').querySelector('.ui-listbox').innerHTML = PROD.map((p) => `<div class="ui-option" role="option" data-value="${p[0]}"><span class="ui-option__text">${p[1]}</span><span class="ui-option__end">${ui.money(p[2])}</span></div>`).join('');
+  function link() { $('mine').textContent = `fern.example/nora${end ? `/${end}` : ''}`; }
+  function draw() {
+    const [t, c, o, s] = fresh ? ['December so far', 0, 0, 0] : F[per];
+    $('steps').innerHTML = `<div><dt>Clicks</dt><dd>${c.toLocaleString('en-AU')}</dd></div><div><dt>Orders</dt><dd>${o}<small>${c ? `${Math.round(o / c * 100)} of 100 clicks` : ''}</small></dd></div><div><dt>Sales</dt><dd>${ui.money(s).replace('.00', '')}<small>${s ? `Your 10% is ${ui.money(s * .1)}` : ''}</small></dd></div>`;
+  }
+  function page() {
+    $('e-t').textContent = 'You earned in December'; $('e').textContent = fresh ? '$0.00' : '$412.60';
+    $('next').innerHTML = fresh ? 'Share your link. The first click shows here within a minute.' : '<b>$468.40 for November</b> arrives on Fri 15 Jan.';
+    $('sales').innerHTML = fresh ? '<div class="ui-empty"><h3>No orders yet</h3><p>An order counts when somebody buys within 30 days of using your link.</p></div>' : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Order</th><th>Status</th><th class="is-num">You earn</th></tr></thead><tbody>${SALES.map((s) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${s[1]}</span><small>${s[0]}, ${ui.money(s[2])}</small></span></td><td data-m="status">${{ wait: '<span class="ui-status">Can still be returned</span>', back: '<span class="ui-status ui-status--stopped">Returned</span>', ok: '<span class="ui-status ui-status--done">Yours</span>' }[s[3]]}</td><td class="is-num" data-m="end">${s[3] === 'back' ? '$0.00' : ui.money(Math.round(s[2] * 10) / 100)}</td></tr>`).join('')}</tbody></table></div>`;
+    link(); draw();
+  }
+  const fold = (o) => { $('mk').hidden = !o; $('more').hidden = o; $('more').setAttribute('aria-expanded', o); };
+  $('more').addEventListener('click', () => { fold(true); $('p').focus(); });
+  $('c-p').addEventListener('ui:change', (e) => { end = e.detail.value || ''; link(); if (end) ui.say(`Your link is now fern.example/nora/${end}`); });
+  $('home').addEventListener('click', () => { end = ''; $('c-p').uiSet(''); link(); fold(false); $('more').focus(); });
+  $('per').addEventListener('ui:change', (e) => { per = e.detail.value; draw(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(`https://${$('mine').textContent}`); } catch { /* no right to copy in a frame */ } $('copy').innerHTML = `${ui.icon('check')}Copied`; ui.say('Link copied'); setTimeout(() => { $('copy').innerHTML = `${ui.icon('copy')}Copy link`; }, 2000); });
+  document.addEventListener('ui:state', () => { const s = ui.state; per = 'dec'; end = ''; fresh = s === 'first-day'; fold(s === 'product-link'); page(); document.querySelectorAll('#per button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'dec')); $('per').hidden = fresh; if (s === 'product-link') queueMicrotask(() => { end = 'stoneware'; $('c-p').uiSet('stoneware'); link(); }); });
+</script>
+</body>
+</html>

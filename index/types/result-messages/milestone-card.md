@@ -78,3 +78,4 @@ The dots stand above the number and the two buttons share a row. The share windo
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - Alternative to [Confetti burst](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/confetti-burst.md): A short burst of confetti from the box you just ticked. Then it is gone.
+- Alternative to [Badge award pop-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/badge-award.md) in Badges, ranks and streaks: The moment you earn it: one large badge, what it is for, and Share.

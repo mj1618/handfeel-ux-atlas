@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoFormat: a list of table styles with a sample</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; }
+.tb { max-width: 1000px; margin-inline: auto; padding: 24px 32px 40px; }
+.tb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.tb-bar .end { margin-left: auto; }
+.tb-main { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 32px; align-items: start; }
+.sheet.ui-paper { max-width: none; width: 100%; margin: 0; padding: 32px; display: block; }
+.sheet h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 16px; }
+.doc { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: var(--lh-14); }
+.doc :is(td, th) { padding: 10px 12px; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.doc :is(td, th):nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.para { margin: 20px 0 0; padding: 10px 12px; }
+@media (max-width: 860px) { .tb-main { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) {
+  .tb { padding: 12px 12px 32px; } .sheet.ui-paper { padding: 16px 12px; }
+  .doc :is(td, th) { padding: 10px 6px; }
+}
+.mini { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mini td { padding: 0 4px; height: 13px; } .mini i { display: block; height: 2px; border-radius: 1px; }
+.doc :is(td, th) { transition: background-color var(--dur-1); }
+.auto.ui-dialog { width: min(860px, calc(100vw - 32px)); max-width: none; }
+.auto .ui-dialog__body { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 24px; min-height: 0; }
+.names { max-height: 392px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--r-md); padding: 4px; }
+.names .ui-option { cursor: pointer; } .names .ui-option[aria-selected=true] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+.look { display: grid; gap: 16px; align-content: start; }
+.look .ui-paper { max-width: none; margin: 0; padding: 20px; display: block; }
+.parts { display: flex; flex-wrap: wrap; gap: 4px 20px; border: 0; margin: 0; padding: 0; } .parts legend { font-size: var(--fs-13); font-weight: var(--fw-medium); margin-bottom: 6px; padding: 0; }
+.mine { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.save { display: grid; gap: 8px; margin-top: 8px; }
+.save .ui-row { flex-wrap: wrap; }
+.tb { max-width: 760px; }
+@media (max-width: 760px) {
+  .auto .ui-dialog__body { grid-template-columns: minmax(0, 1fr); gap: 12px; } .names { max-height: 190px; } .look { order: -1; gap: 12px; } .look .ui-paper { padding: 12px 8px; }
+  .look .doc :is(td, th) { padding: 6px; } .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .auto.ui-dialog { width: 100vw; }
+  .auto .ui-dialog__foot .is-start { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="tb">
+  <div class="tb-bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" aria-label="Undo" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" aria-label="Redo" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn end" id="open" data-ui-dialog="auto" aria-haspopup="dialog"><i data-ui-icon="table"></i>AutoFormat</button></div>
+  <div class="sheet ui-paper">
+      <h2>Quote for Harrow Street Dental</h2>
+      <table class="doc" id="doc" aria-label="Prices"></table>
+    </div>
+</main>
+<dialog class="ui-dialog ui-dialog--full auto" id="auto" aria-labelledby="auto-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="auto-t">AutoFormat</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div>
+      <div class="names" id="names" role="listbox" aria-label="Table styles" tabindex="0"></div>
+      <div class="mine" id="mine"><button class="ui-btn ui-btn--sm" id="new" type="button"><i data-ui-icon="plus sm"></i>Save table as style</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" id="drop" type="button" hidden>Delete</button></div>
+      <form class="save" id="save" hidden><div class="ui-field"><label class="ui-label" for="called">Name of the style</label><input class="ui-input" id="called" type="text" maxlength="40" autocomplete="off"><p class="ui-error" id="called-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-row"><button class="ui-btn">Save style</button><button class="ui-btn ui-btn--ghost" type="button" id="unsave">Cancel</button></div></form>
+    </div>
+    <div class="look">
+      <div class="ui-paper"><table class="doc" id="sample" aria-label="Sample"></table></div>
+      <fieldset class="parts"><legend>Use from this style</legend>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" data-use="lines" checked><span>Borders</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" data-use="fills" checked><span>Fills</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" data-use="text" checked><span>Bold and colour</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" data-use="size" checked><span>Row height</span></label>
+      </fieldset>
+    </div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Cancel</button><button class="ui-btn ui-btn--primary" id="apply" type="button">Apply style</button></div>
+</dialog>
+<script>
+const DATA = [
+  ['Service', 'Hours', 'Rate', 'Amount'],
+  ['Website design', '24', '$140', '$3,360'],
+  ['Set-up and testing', '16', '$140', '$2,240'],
+  ['Staff training', '8', '$120', '$960'],
+  ['Support, first month', '10', '$95', '$950'],
+  ['Total', '58', '', '$7,510'],
+];
+const $ = (id) => document.getElementById(id);
+// A look is a set of rules: which lines, how the heading stands out, which colour. It is worked out for any table.
+const TONES = { blue: ['Blue', 'var(--accent)'], green: ['Green', 'var(--good)'], orange: ['Orange', 'var(--accent-2)'], grey: ['Grey', 'var(--text-muted)'] };
+const tone = (k) => k === 'grey' ? 'var(--text-muted)' : `oklch(from ${TONES[k][1]} .43 c h)`, tint = (k, n) => `color-mix(in oklab, ${TONES[k][1]} ${n}%, var(--surface))`;
+const GREY = 'var(--line-field)', INK = 'var(--text)';
+/** Dress a table. parts: head, total, first, band. mini: a small picture without words. */
+function dress(table, look, parts, mini) {
+  const rows = [...table.rows], R = rows.length, C = rows[0].cells.length, t = look.tone, col = look.ink ? tone(t) : GREY, W = (n) => n ? `${n === 'double' ? '3px double' : `${n}px solid`} ${n === 'double' || n > 1 ? (look.ink ? tone(t) : INK) : col}` : '0 none';
+  const top = (r) => r === 0 || r === R ? (r === R && parts.total && look.sum ? W(look.sum) : W(look.outer)) : r === 1 && parts.head ? W(look.headline || look.rows) : r === R - 1 && parts.total ? W(look.totalline || look.rows) : W(look.rows);
+  rows.forEach((row, r) => [...row.cells].forEach((x, c) => {
+    const head = parts.head && r === 0, total = parts.total && r === R - 1, body = !head && !total, i = r - (parts.head ? 1 : 0);
+    const bg = head && look.head === 'solid' ? tone(t) : head && look.head === 'soft' ? tint(t, 16) : total && look.head && look.head !== 'bold' ? tint(t, 16) : body && parts.band && i % 2 === (look.bandAt ?? 1) ? tint(t, 9) : '';
+    Object.assign(x.style, { borderTop: top(r), borderBottom: top(r + 1), borderLeft: W(c ? look.cols : look.outer), borderRight: W(c === C - 1 ? look.outer : look.cols), background: bg, color: head && look.head === 'solid' ? 'var(--surface)' : '', fontWeight: head || total || (parts.first && !c) ? 600 : 400 });
+    if (mini) x.firstElementChild.style.background = head && look.head === 'solid' ? 'var(--surface)' : head || total || (parts.first && !c) ? 'var(--text-muted)' : 'var(--line-field)';
+  }));
+}
+const mini = (rows = 5, cols = 4) => `<table class="mini" aria-hidden="true">${`<tr>${'<td><i></i></td>'.repeat(cols)}</tr>`.repeat(rows)}</table>`;
+/** The real table. A heading row and a first column are headings in the document too, not only bold. */
+function build(table, parts) {
+  table.innerHTML = DATA.map((row, r) => `<tr>${row.map((x, c) => { const head = parts.head && r === 0, side = parts.first && c === 0; return head ? `<th scope="col">${ui.escape(x)}</th>` : side ? `<th scope="row">${ui.escape(x)}</th>` : `<td>${ui.escape(x)}</td>`; }).join('')}</tr>`).join('');
+}
+const P = { head: true, total: true, band: false, first: false }, B = { ...P, band: true };
+let STYLES = [
+  { id: 'std', name: 'Company standard', group: 'Shared by your company', look: { head: 'solid', rows: 1, totalline: 2, ink: true, tone: 'blue' }, parts: P },
+  { id: 'price', name: 'Price list', group: 'Shared by your company', look: { head: 'soft', rows: 1, tone: 'orange', outer: 1 }, parts: { ...P, first: true } },
+  { id: 'fin', name: 'Financial report', group: 'Shared by your company', look: { headline: 1, totalline: 1, sum: 'double', tone: 'grey' }, parts: P, pad: 6 },
+  { id: 'plain', name: 'Plain', group: 'Built in', look: { tone: 'grey' }, parts: P },
+  { id: 'rows', name: 'Row lines', group: 'Built in', look: { rows: 1, headline: 2, totalline: 2, tone: 'grey' }, parts: P },
+  { id: 'grid', name: 'Grid', group: 'Built in', look: { rows: 1, cols: 1, outer: 1, tone: 'grey' }, parts: P, pad: 6 },
+  { id: 'band', name: 'Banded', group: 'Built in', look: { headline: 2, totalline: 2, tone: 'grey' }, parts: B },
+  { id: 'bandb', name: 'Banded, blue', group: 'Built in', look: { head: 'solid', tone: 'blue', ink: true }, parts: B },
+  { id: 'bandg', name: 'Banded, green', group: 'Built in', look: { head: 'solid', tone: 'green', ink: true }, parts: B },
+  { id: 'cols', name: 'Column lines', group: 'Built in', look: { cols: 1, headline: 2, totalline: 2, tone: 'grey' }, parts: P },
+  { id: 'box', name: 'Box', group: 'Built in', look: { outer: 2, headline: 1, totalline: 1, tone: 'grey' }, parts: P },
+  { id: 'air', name: 'Roomy', group: 'Built in', look: { rows: 1, tone: 'grey' }, parts: P, pad: 16 },
+];
+const by = (id) => STYLES.find((s) => s.id === id);
+// Borders, fills, text and height can come from different styles: the table remembers one of each.
+let now = { lines: 'grid', fills: 'grid', text: 'plain', size: 'plain' }, picked = 'std', fresh = 0;
+const uses = () => Object.fromEntries([...document.querySelectorAll('[data-use]')].map((x) => [x.dataset.use, x.checked]));
+const mix = () => { const u = uses(); return Object.fromEntries(Object.keys(now).map((k) => [k, u[k] ? picked : now[k]])); };
+function put(table, m) {
+  const f = by(m.fills), l = by(m.lines), t = by(m.text); build(table, { head: true, first: t.parts.first });
+  const cells = [...table.querySelectorAll('td, th')], grab = (s) => { dress(table, s.look, s.parts); return cells.map((c) => ({ bt: c.style.borderTop, bb: c.style.borderBottom, bl: c.style.borderLeft, br: c.style.borderRight, bg: c.style.background, w: c.style.fontWeight, c: c.style.color })); };
+  const A = grab(l), F = grab(f), T = grab(t), white = f.look.head === 'solid'; // white words need the dark fill under them
+  cells.forEach((c, i) => Object.assign(c.style, { borderTop: A[i].bt, borderBottom: A[i].bb, borderLeft: A[i].bl, borderRight: A[i].br, background: F[i].bg, fontWeight: T[i].w, color: c.parentElement.rowIndex === 0 && white ? 'var(--surface)' : '', paddingBlock: `${by(m.size).pad ?? 10}px` }));
+}
+const past = [], next = [];
+const keep = () => { past.push(JSON.stringify(now)); next.length = 0; };
+const back = (from, to, word) => { if (!from.length) return; to.push(JSON.stringify(now)); now = JSON.parse(from.pop()); paint(); ui.say(word); };
+$('undo').onclick = () => back(past, next, 'Undone'); $('redo').onclick = () => back(next, past, 'Done again');
+document.addEventListener('keydown', (e) => { if (e.target.closest('input[type=text], dialog')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); $('redo').click(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); $('undo').click(); } });
+const history_ = () => { $('undo').disabled = !past.length; $('redo').disabled = !next.length; };
+function paint() { put($('doc'), now); history_(); }
+const sample = () => put($('sample'), mix());
+function list() {
+  let g = ''; $('names').innerHTML = STYLES.map((s) => `${s.group !== g ? `<div class="ui-listbox__label" role="presentation">${g = s.group}</div>` : ''}<div class="ui-option" role="option" id="s-${s.id}" data-id="${s.id}" aria-selected="${s.id === picked}"><span class="ui-option__text">${ui.escape(s.name)}</span></div>`).join('');
+  $('names').setAttribute('aria-activedescendant', `s-${picked}`); $('drop').hidden = by(picked).group !== 'Yours';
+}
+function pick(id) { picked = id; $('names').querySelectorAll('[data-id]').forEach((o) => o.setAttribute('aria-selected', o.dataset.id === id)); $('names').setAttribute('aria-activedescendant', `s-${id}`); $(`s-${id}`).scrollIntoView({ block: 'nearest' }); $('drop').hidden = by(id).group !== 'Yours'; sample(); }
+const apply = () => { keep(); now = mix(); paint(); ui.close('auto'); ui.toast(`${by(picked).name} is on the table`, { action: 'Undo', onAction: () => $('undo').click() }); };
+$('names').onclick = (e) => { const o = e.target.closest('[data-id]'); if (o) pick(o.dataset.id); };
+$('names').ondblclick = (e) => { if (e.target.closest('[data-id]')) apply(); };
+let typed = '', wait;
+$('names').onkeydown = (e) => {
+  const i = STYLES.findIndex((s) => s.id === picked), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: STYLES.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); if (STYLES[to]) pick(STYLES[to].id); } else if (e.key === 'Enter') { e.preventDefault(); apply(); }
+  else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); clearTimeout(wait); wait = setTimeout(() => { typed = ''; }, 700); typed += e.key.toLowerCase(); const s = STYLES.find((x) => x.name.toLowerCase().startsWith(typed)); if (s) pick(s.id); }
+};
+$('apply').onclick = apply;
+document.querySelector('.parts').onchange = () => { sample(); $('apply').disabled = !Object.values(uses()).some(Boolean); };
+const saving = (on) => { $('save').hidden = !on; $('mine').hidden = on; $('called-e').hidden = true; $('called').removeAttribute('aria-invalid'); if (on) { $('called').value = ''; $('called').focus(); } };
+$('new').onclick = () => saving(true); $('unsave').onclick = () => { saving(false); $('new').focus(); };
+$('save').onsubmit = (e) => {
+  e.preventDefault(); const n = $('called').value.trim(), bad = !n ? 'Give the style a name' : STYLES.some((s) => s.name.toLowerCase() === n.toLowerCase()) ? 'There is already a style with this name' : '';
+  if (bad) { $('called').setAttribute('aria-invalid', true); $('called').setAttribute('aria-describedby', 'called-e'); $('called-e').hidden = false; $('called-e').lastElementChild.textContent = bad; $('called').focus(); return; }
+  const l = by(now.lines), f = by(now.fills), t = by(now.text), id = `mine${++fresh}`; STYLES.unshift({ id, name: n, group: 'Yours', look: { ...l.look, head: f.look.head, tone: f.look.tone }, parts: { ...t.parts, band: f.parts.band }, pad: by(now.size).pad });
+  picked = id; list(); saving(false); pick(id); $('names').focus();
+};
+$('drop').onclick = () => { const s = by(picked), at = STYLES.indexOf(s); if (Object.values(now).includes(s.id)) { ui.toast('This style is on the table. Apply another one first.', { kind: 'warn' }); return; } STYLES.splice(at, 1); past.length = next.length = 0; history_(); picked = 'std'; list(); pick('std'); $('names').focus(); ui.toast(`${s.name} deleted`, { action: 'Undo', onAction: () => { STYLES.splice(at, 0, s); list(); pick(s.id); } }); };
+if (ui.state === 'your-own-style') { STYLES.unshift({ id: 'mine0', name: 'Quote with tax', group: 'Yours', look: { head: 'soft', rows: 1, tone: 'green', totalline: 2 }, parts: P }); picked = 'mine0'; }
+if (ui.state === 'borders-only') { ['fills', 'text', 'size'].forEach((k) => { document.querySelector(`[data-use=${k}]`).checked = false; }); picked = 'fin'; now = { lines: 'bandg', fills: 'bandg', text: 'bandg', size: 'plain' }; }
+if (ui.state === 'applied') now = { lines: 'std', fills: 'std', text: 'std', size: 'std' };
+paint(); list(); sample();
+$('auto').addEventListener('ui:open', () => { saving(false); list(); sample(); queueMicrotask(() => { $('names').focus({ preventScroll: true }); $(`s-${picked}`).scrollIntoView({ block: 'nearest' }); }); });
+if (ui.state !== 'applied') addEventListener('load', () => ui.open('auto', $('open')));
+</script>
+</body>
+</html>

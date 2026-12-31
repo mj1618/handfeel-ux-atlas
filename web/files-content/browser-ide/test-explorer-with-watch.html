@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test explorer that runs again on save</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ed { --lh: 20px; flex: 1; min-height: 0; background: var(--surface); font: 13px/var(--lh) var(--font-mono); overflow: auto; overscroll-behavior: contain; }
+.ed-row { display: flex; min-width: max-content; min-height: 100%; }
+.ed-gutter { position: sticky; left: 0; z-index: 2; flex: none; min-width: 40px; padding: 10px 12px 10px 8px; text-align: right; color: var(--text-muted); background: var(--surface); user-select: none; }
+.ed-gutter span { display: block; height: var(--lh); padding: 0 4px; margin: 0 -4px; border-radius: 4px; }
+.ed-gutter .is-now { color: var(--text); font-weight: 600; } .ed-gutter .is-bad { background: var(--bad); color: var(--surface); font-weight: 600; }
+.ed-in { position: relative; flex: 1; display: grid; }
+.ed-in > pre, .ed-in > textarea { grid-area: 1 / 1; margin: 0; padding: 10px 16px 10px 4px; border: 0; font: inherit; white-space: pre; tab-size: 2; letter-spacing: 0; }
+.ed-in > pre { position: relative; pointer-events: none; }
+.ed-in > textarea { position: relative; width: 100%; height: 100%; min-height: 0; resize: none; overflow: hidden; background: none; color: var(--text); -webkit-text-fill-color: transparent; caret-color: var(--text); outline: none; }
+.ed-in > textarea::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.ed-hit { position: absolute; left: 0; right: 0; height: var(--lh); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.ed-hit i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: color-mix(in oklab, var(--warn) 26%, var(--surface)); }
+.ed:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.t-k { color: var(--info); font-weight: 600; } .t-s { color: var(--good); } .t-n { color: var(--accent-2); } .t-c { color: var(--text-muted); font-style: italic; } .t-f { color: var(--accent); }
+@media (max-width: 640px) { .ed { --lh: 24px; font-size: 16px; } }
+body { margin: 0; background: var(--surface); }
+.app { height: 100vh; height: 100dvh; min-height: 500px; display: grid; grid-template: auto minmax(0, 1fr) / minmax(300px, 380px) minmax(0, 1fr); }
+.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 16px; border-bottom: 1px solid var(--line); } .top h1 { margin: 0; font-size: 20px; line-height: 28px; } .top h1.is-bad { color: var(--bad); } .top h1.is-ok { color: var(--good); } .top p { margin: 0 auto 0 0; color: var(--text-muted); font-size: 13px; line-height: 20px; }
+.left { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); } .find { display: flex; gap: 8px; padding: 12px; align-items: center; } .find .ui-control { flex: 1; min-width: 0; }
+.tree { flex: 1; min-height: 0; overflow: auto; padding: 0 8px 16px; }
+.r { display: flex; align-items: center; border-radius: var(--r-sm); } .r:hover { background: var(--wash-1); } .r.is-on { background: var(--wash-accent); } .r > button:first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 2px 4px 2px 8px; border: 0; background: none; color: var(--text); font: 13px/20px var(--font-ui); text-align: left; cursor: pointer; } .r.t > button:first-child { padding-left: 32px; } .r span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .r .ui-icon { width: 16px; height: 16px; } .r .ui-icon.no { color: var(--bad); } .r .ui-icon.yes { color: var(--text-muted); } .r.is-bad span { font-weight: 500; } .r.f { font-weight: 500; } .r.f small { margin-left: auto; color: var(--bad); font-size: 12px; white-space: nowrap; } .r .one { visibility: hidden; } .r:hover .one, .r:focus-within .one { visibility: visible; } .r.just { animation: flash 900ms var(--ease-out); } @keyframes flash { from { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); } }
+.right { min-width: 0; min-height: 0; display: flex; flex-direction: column; } .tabs { display: flex; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; } .tabs > button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-right: 1px solid var(--line); background: none; color: var(--text-muted); font: 13px/20px var(--font-ui); cursor: pointer; } .tabs > button[aria-pressed=true] { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: inset 0 2px 0 var(--accent); } .tabs .save { margin-left: auto; padding: 0 16px; color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+.code { flex: 1; min-height: 120px; display: flex; flex-direction: column; } .code .ed[hidden] { display: none; }
+.res { flex: none; border-top: 1px solid var(--line-press); padding: 12px 16px 16px; display: grid; gap: 8px; max-height: 44%; overflow: auto; } .res h2 { margin: 0; font-size: 14px; line-height: 20px; display: flex; gap: 8px; align-items: center; } .res h2 .ui-icon { width: 16px; height: 16px; } .res.is-bad h2 .ui-icon { color: var(--bad); }
+.vs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 0; font: 13px/20px var(--font-mono); } .vs dt { color: var(--text-muted); font-family: var(--font-ui); } .vs dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; } .vs .g { color: var(--bad); font-weight: 600; }
+.back { display: none; } .none { padding: 16px 8px; color: var(--text-muted); margin: 0; }
+@media (max-width: 760px) { .app { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; } .left { border: 0; background: var(--surface); } .app.is-open .left, .app:not(.is-open) .right, .app.is-open .top { display: none; } .app.is-open { grid-template-rows: minmax(0, 1fr); } .r > button:first-child { min-height: 44px; } .r .one { visibility: visible; } .back { display: inline-flex !important; } .top p { flex: 1 1 100%; order: 3; } .top { gap: 4px 8px; padding: 8px 12px; } .top h1 { font-size: 16px; } .top .ui-choice { font-size: 13px; gap: 6px; } .top .ui-btn { padding-inline: 10px; } .top h1 { margin-right: auto; } .tabs > button { min-height: 44px; } }
+@media (hover: none) { .r .one { visibility: visible; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top"><h1 id="head" role="status"></h1><p id="when"></p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="watch" checked><span>Run on save</span></label><button class="ui-btn" id="all"><i data-ui-icon="play sm"></i>Run all</button></header>
+  <section class="left" aria-label="Tests"><div class="find"><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input ui-input--sm" type="search" id="q" aria-label="Find a test" placeholder="Find a test"></div><button class="ui-btn ui-btn--sm ui-btn--toggle" id="only" aria-pressed="false">Failed</button></div><div class="tree" id="tree"></div></section>
+  <section class="right" aria-label="Code and result"><div class="tabs" id="tabs"></div><div class="code" id="code"></div><div class="res" id="res" aria-live="polite"></div></section>
+</div>
+<script>
+/* a small project that really runs: files, test runner, colours */
+const FILES = {
+'src/cart.js': `const { applyCoupon } = require('./coupons');
+const { shippingCost } = require('./shipping');
+
+function subtotal(items) {
+  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function cartTotal(items, { coupon, method } = {}) {
+  const goods = applyCoupon(subtotal(items), coupon);
+  return goods + shippingCost(goods, method);
+}
+
+module.exports = { subtotal, cartTotal };
+`,
+'src/coupons.js': `// Codes and what they take off, in percent
+const COUPONS = { WELCOME10: 10, TEAM25: 25 };
+
+function applyCoupon(total, code) {
+  if (!code) return total;
+  const percent = COUPONS[code.toUpperCase()];
+  if (!percent) throw new Error('Unknown coupon ' + code);
+  return total * (1 - percent / 100);
+}
+
+module.exports = { applyCoupon };
+`,
+'src/format.js': `function money(amount) {
+  return '$' + amount.toFixed(2);
+}
+
+function plural(count, word) {
+  return count === 1 ? '1 ' + word : count + ' ' + word + 's';
+}
+
+module.exports = { money, plural };
+`,
+'src/index.js': `const { cartTotal } = require('./cart');
+const { shippingCostText } = require('./shipping');
+const { money } = require('./format');
+
+const items = [
+  { name: 'Desk lamp', price: 45, quantity: 2 },
+  { name: 'Notebook', price: 5, quantity: 2 },
+];
+
+console.log('Order total ' + money(cartTotal(items)));
+console.log(shippingCostText(100));
+`,
+'src/invoice.js': `const { subtotal } = require('./cart');
+const { shippingCost } = require('./shipping');
+
+const round = (n) => Math.round(n * 100) / 100;
+
+function invoice(items, method) {
+  const goods = subtotal(items);
+  const shipping = shippingCost(goods, method);
+  const total = goods + shipping;
+  return { goods, shipping, gst: round(total / 11), total };
+}
+
+module.exports = { invoice };
+`,
+'src/shipping.js': `const { money } = require('./format');
+
+const FREE_FROM = 100;
+const RATES = { standard: 9.95, express: 18.5 };
+
+function shippingCost(total, method = 'standard') {
+  if (method === 'pickup') return 0;
+  if (total > FREE_FROM && method === 'standard') return 0;
+  return RATES[method];
+}
+
+function shippingCostText(total, method) {
+  const cost = shippingCost(total, method);
+  return cost === 0 ? 'Free shipping' : 'Shipping ' + money(cost);
+}
+
+module.exports = { shippingCost, shippingCostText };
+`,
+'test/cart.test.js': `const { subtotal, cartTotal } = require('../src/cart');
+
+const lamp = { price: 45, quantity: 2 };
+
+describe('cart', () => {
+  it('adds up price times quantity', () => {
+    expect(subtotal([lamp, { price: 5, quantity: 2 }])).toBe(100);
+  });
+  it('is zero for an empty cart', () => {
+    expect(subtotal([])).toBe(0);
+  });
+  it('adds shipping to a small order', () => {
+    expect(cartTotal([lamp])).toBe(99.95);
+  });
+});
+`,
+'test/coupons.test.js': `const { applyCoupon } = require('../src/coupons');
+
+describe('coupons', () => {
+  it('takes 10 percent off', () => {
+    expect(applyCoupon(50, 'WELCOME10')).toBe(45);
+  });
+  it('ignores upper and lower case', () => {
+    expect(applyCoupon(80, 'team25')).toBe(60);
+  });
+  it('rounds to whole cents', () => {
+    expect(applyCoupon(49.95, 'WELCOME10')).toBe(44.96);
+  });
+  it('refuses an unknown code', () => {
+    expect(() => applyCoupon(50, 'NOPE')).toThrow('Unknown coupon');
+  });
+});
+`,
+'test/format.test.js': `const { money, plural } = require('../src/format');
+
+describe('format', () => {
+  it('writes two decimals', () => {
+    expect(money(9.5)).toBe('$9.50');
+  });
+  it('writes one item without an s', () => {
+    expect(plural(1, 'item')).toBe('1 item');
+  });
+  it('writes several items with an s', () => {
+    expect(plural(3, 'item')).toBe('3 items');
+  });
+});
+`,
+'test/invoice.test.js': `const { invoice } = require('../src/invoice');
+
+describe('invoice', () => {
+  it('includes GST in the total', () => {
+    expect(invoice([{ price: 110, quantity: 1 }]).gst).toBe(10);
+  });
+  it('has no shipping from $100', () => {
+    const items = [{ price: 50, quantity: 2 }];
+    expect(invoice(items)).toEqual({ goods: 100, shipping: 0, gst: 9.09, total: 100 });
+  });
+});
+`,
+'test/shipping.test.js': `const { shippingCost, shippingCostText } = require('../src/shipping');
+
+describe('shipping', () => {
+  it('costs $9.95 below $100', () => {
+    expect(shippingCost(40)).toBe(9.95);
+  });
+  it('is free from $100', () => {
+    expect(shippingCost(100)).toBe(0);
+  });
+  it('always charges for express', () => {
+    expect(shippingCost(250, 'express')).toBe(18.5);
+  });
+  it('says free shipping in words', () => {
+    expect(shippingCostText(120)).toBe('Free shipping');
+  });
+});
+`,
+'package.json': `{
+  "name": "shop-orders",
+  "version": "2.4.0",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}
+`,
+'README.md': `# Shop orders
+
+Works out totals, coupons, shipping and invoices.
+
+- \`cartTotal(items)\` adds coupons and shipping
+- \`shippingCost(total)\` is 0 from $100
+
+Run the tests with \`npm test\`.
+`};
+function loader(files, extra, log) {
+  const cache = {};
+  const load = (path) => {
+    if (cache[path]) return cache[path].exports;
+    if (files[path] === undefined) throw new Error(`Cannot find ${path}`);
+    const mod = cache[path] = { exports: {} }, dir = path.split('/').slice(0, -1);
+    const req = (p) => { const a = [...dir]; for (const s of p.split('/')) { if (s === '..') a.pop(); else if (s !== '.') a.push(s); } const q = a.join('/'); return load(files[q] !== undefined ? q : q + '.js'); };
+    const names = Object.keys(extra || {});
+    try { new Function('module', 'exports', 'require', 'console', ...names, files[path])(mod, mod.exports, req, { log: (...x) => log && log.push(x.join(' ')) }, ...names.map((n) => extra[n])); } catch (e) { if (!e.where) e.where = path; throw e; }
+    return mod.exports;
+  };
+  return load;
+}
+const asText = (v, wide) => { if (typeof v === 'string') return `'${v}'`; if (v === undefined) return 'undefined'; if (typeof v === 'function') return 'function'; if (Array.isArray(v)) return '[' + v.map((x) => asText(x)).join(', ') + ']'; if (v && typeof v === 'object') { const e = Object.entries(v).map(([k, x]) => `${k}: ${asText(x)}`); return wide ? `{\n${e.map((x) => '  ' + x).join(',\n')}\n}` : `{ ${e.join(', ')} }`; } return String(v); };
+function runTests(files, pick) {
+  const out = [];
+  for (const file of Object.keys(files).filter((f) => /\.test\.js$/.test(f)).sort()) {
+    const tests = [], group = []; let seen = 0;
+    const need = (ok, exp, got, what) => { if (!ok) { const e = new Error(what || 'Expected and got differ'); Object.assign(e, { expected: exp, got, assert: true }); throw e; } };
+    const g = { describe: (n, f) => { group.push(n); f(); group.pop(); }, it: (n, f) => tests.push({ name: n, group: group.join(' '), f }),
+      expect: (got) => { seen++; return { toBe: (e) => need(Object.is(got, e), asText(e), asText(got)), toEqual: (e) => need(asText(got) === asText(e), asText(e, 1), asText(got, 1)),
+        toThrow: (t) => { let m = null; try { got(); } catch (e) { m = e.message; } need(m !== null && (!t || m.includes(t)), `an error with '${t || ''}'`, m === null ? 'no error' : `'${m}'`); } }; } };
+    try { loader(files, g)(file); } catch (e) { out.push({ id: file, file, name: 'File could not be loaded', group: '', ok: false, line: 1, message: `${e.message} (${e.where || file})`, broken: true, ms: 1 }); continue; }
+    for (const t of tests) {
+      const id = file + ' > ' + t.name; if (pick && !pick(id, file)) continue;
+      const r = { id, file, name: t.name, group: t.group, ok: true, ms: 1 + (id.length * 7) % 11 }; seen = 0;
+      const lines = files[file].split('\n'), at = lines.findIndex((l) => l.includes(`it('${t.name}'`)); r.line = at + 1;
+      try { t.f(); } catch (e) { r.ok = false; r.message = e.message; r.expected = e.expected; r.got = e.got; let n = Math.max(1, seen); for (let i = at; i < lines.length; i++) { if (lines[i].includes('expect(') && --n === 0) { r.line = i + 1; break; } } }
+      out.push(r);
+    }
+  }
+  return out;
+}
+const HL = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|var|function|return|if|else|throw|new|for|while|of|in|try|catch|typeof|null|undefined|true|false)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\()/g;
+function paint(text, path) {
+  if (/\.md$/.test(path || '')) return ui.escape(text).replace(/^(#.*)$/gm, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<span class="t-s">`$1`</span>');
+  let out = '', i = 0;
+  for (const m of text.matchAll(HL)) { out += ui.escape(text.slice(i, m.index)); const c = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="t-${c}">${ui.escape(m[0])}</span>`; i = m.index + m[0].length; }
+  return out + ui.escape(text.slice(i));
+}
+const base = (p) => p.split('/').pop();
+const SAVED_TIME = () => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+/* one editor per open file, so each keeps its own undo */
+function Editor(path, text, on) {
+  const el = document.createElement('div'); el.className = 'ed';
+  el.innerHTML = '<div class="ed-row"><div class="ed-gutter" aria-hidden="true"></div><div class="ed-in"><div class="ed-hit" hidden></div><pre aria-hidden="true"></pre><textarea spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div></div>';
+  const ta = el.querySelector('textarea'), pre = el.querySelector('pre'), gut = el.querySelector('.ed-gutter'), hit = el.querySelector('.ed-hit');
+  ta.setAttribute('aria-label', 'Code of ' + path); ta.value = text; let out = false, bad = [], lines = 0;
+  const api = { el, ta, path, get value() { return ta.value; }, set(v) { ta.value = v; draw(); }, mark(list) { bad = list || []; lines = 0; draw(); }, focus: () => ta.focus({ preventScroll: true }),
+    go(line, from, len, focus) { const l = ta.value.split('\n'), at = l.slice(0, line - 1).reduce((s, x) => s + x.length + 1, 0) + (from || 0); ta.setSelectionRange(at, at + (len || 0)); hit.hidden = false; hit.style.top = `calc(10px + ${line - 1} * var(--lh))`; hit.innerHTML = len ? `<i style="left:calc(4px + ${from || 0}ch);width:${len}ch"></i>` : ''; if (focus) api.focus(); requestAnimationFrame(() => { const h = parseFloat(getComputedStyle(el).lineHeight) || 20; el.scrollTop = Math.max(0, (line - 1) * h - el.clientHeight / 3); if (!el.closest('[hidden]')) el.scrollLeft = 0; cur(); }); }, unmark() { hit.hidden = true; } };
+  function draw() { pre.innerHTML = paint(ta.value, path) + '\n'; const n = ta.value.split('\n').length; if (n !== lines) { lines = n; gut.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${bad.includes(i + 1) ? 'is-bad' : ''}">${i + 1}</span>`).join(''); } cur(); }
+  function cur() { const b = ta.value.slice(0, ta.selectionStart).split('\n'), ln = b.length; [...gut.children].forEach((s, i) => s.classList.toggle('is-now', i === ln - 1)); if (on && on.move) on.move(ln, b[ln - 1].length + 1); }
+  ta.addEventListener('input', () => { hit.hidden = true; draw(); if (on && on.input) on.input(api); });
+  ['keyup', 'click'].forEach((t) => ta.addEventListener(t, cur));
+  ta.addEventListener('blur', () => { out = false; });
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { out = true; return; }
+    if (e.key === 'Tab' && !out && !e.shiftKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); document.execCommand('insertText', false, '  '); }
+    else if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) { const l = ta.value.slice(0, ta.selectionStart).split('\n').pop(), ind = l.match(/^\s*/)[0] + (/[{([]\s*$/.test(l) ? '  ' : ''); e.preventDefault(); document.execCommand('insertText', false, '\n' + ind); }
+    if (e.key !== 'Shift') out = false;
+  });
+  draw(); return api;
+}
+const $ = (s) => document.querySelector(s), esc = ui.escape, app = $('#app'), small = matchMedia('(max-width: 760px)');
+let disk, res, sel, eds, tab, shut, only, when, broke;
+const SRC = (f) => 'src/' + base(f).replace('.test', '');
+/* a file touches a test when the test file loads it, directly or through another file */
+function touches(file, f, seen = new Set()) { if (f === file) return true; if (seen.has(f)) return false; seen.add(f); return [...(disk[f] || '').matchAll(/require\('([^']+)'\)/g)].some((m) => { const a = f.split('/').slice(0, -1); m[1].split('/').forEach((s) => { if (s === '..') a.pop(); else if (s !== '.') a.push(s); }); return touches(file, a.join('/') + '.js', seen); }); }
+const ORDER = {};
+function run(pick, why) { const got = runTests(disk, pick), files = new Set(got.map((r) => r.file)), old = res; const flat = []; Object.keys(disk).filter((f) => /\.test\.js$/.test(f)).sort().forEach((f) => { const o = old.filter((r) => r.file === f), g = got.filter((r) => r.file === f); if (!g.length) return flat.push(...o); if (g[0].broken || (o[0] && o[0].broken)) return flat.push(...g); g.forEach((x) => { const i = o.findIndex((y) => y.id === x.id); if (i < 0) o.push(x); else o[i] = x; }); const names = disk[f]; flat.push(...o.filter((x) => names.includes(x.name))); });
+  res = flat; when = why; if (sel && !res.some((r) => r.id === sel)) { const s = res.find((r) => r.file === sel.split(' > ')[0]); sel = s && s.id; } draw(new Set(got.map((r) => r.id))); marks(); }
+function draw(just) { const bad = res.filter((r) => !r.ok).length, h = $('#head'); h.className = bad ? 'is-bad' : 'is-ok'; h.textContent = bad ? `${bad} of ${res.length} failed` : `All ${res.length} passed`; $('#when').textContent = when; tree(just); result(); }
+function tree(just) { const q = $('#q').value, fs = [...new Set(res.map((r) => r.file))]; const h = fs.map((f) => { const l = res.filter((r) => r.file === f), v = l.filter((r) => (!only || !r.ok) && ui.matches(r.group + ' ' + r.name, q)), b = l.filter((r) => !r.ok).length; if (!v.length) return ''; const s = shut.has(f) && !q && !only;
+    return `<div class="r f"><button data-f="${f}" aria-expanded="${!s}">${ui.icon(s ? 'chevron-right' : 'chevron-down', 'sm')}<span>${esc(base(f).replace('.test.js', ''))}</span>${b ? `<small>${b} failed</small>` : ''}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm one" data-run="${f}" aria-label="Run ${esc(base(f))}">${ui.icon('play', 'sm')}</button></div>` + (s ? '' : v.map((r) => `<div class="r t ${r.ok ? '' : 'is-bad'} ${r.id === sel ? 'is-on' : ''} ${just && just.has(r.id) ? 'just' : ''}"><button data-t="${esc(r.id)}" aria-current="${r.id === sel}">${ui.icon(r.ok ? 'check' : 'x', 'sm').replace('ui-icon', 'ui-icon ' + (r.ok ? 'yes' : 'no'))}<span>${esc(r.name)}</span><span class="ui-sr">${r.ok ? 'passed' : 'failed'}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm one" data-run="${esc(r.id)}" aria-label="Run ${esc(r.name)}">${ui.icon('play', 'sm')}</button></div>`).join('')); }).join('');
+  $('#tree').innerHTML = h || `<p class="none">${only && !q ? 'Nothing has failed.' : 'No test by that name.'}</p>`; }
+function result() { const r = res.find((x) => x.id === sel), el = $('#res'); el.hidden = !r; if (!r) return; el.className = 'res ' + (r.ok ? '' : 'is-bad'); el.innerHTML = `<h2>${ui.icon(r.ok ? 'check' : 'x', 'sm')}<span>${esc(r.group)} ${esc(r.name)}</span></h2>` + (r.ok ? '<p class="ui-muted" style="margin:0">Passed</p>' : r.broken ? `<p style="margin:0">${esc(r.message)}</p>` : `<dl class="vs"><dt>Expected</dt><dd>${esc((r.expected || 'no error').replace(/\n\s*/g, ' '))}</dd><dt>Got</dt><dd class="g">${esc((r.got || r.message).replace(/\n\s*/g, ' '))}</dd></dl>`); }
+function marks() { Object.values(eds).forEach((e) => e.mark(res.filter((r) => !r.ok && !r.broken && r.file === e.path).map((r) => r.line))); }
+function ed(p) { if (!eds[p]) { eds[p] = Editor(p, disk[p], { input(e) { clearTimeout(e.t); saveMark(); e.t = setTimeout(() => save(p), 900); } }); $('#code').append(eds[p].el); } return eds[p]; }
+function saveMark() { const s = $('#saved'); if (s) s.textContent = Object.values(eds).some((e) => e.value !== disk[e.path]) ? 'Not saved' : 'Saved'; }
+function save(p) { const e = eds[p]; clearTimeout(e.t); if (e.value === disk[p]) return; disk[p] = e.value; saveMark(); const hit = Object.keys(disk).filter((f) => /\.test\.js$/.test(f) && touches(p, f)); if ($('#watch').checked) { const c = hit.length; run((id, f) => hit.includes(f), `Saved ${base(p)}, ran ${c} test file${c === 1 ? '' : 's'}, ${SAVED_TIME()}`); } else { $('#when').textContent = `${base(p)} is saved. These results are older`; } }
+function show(p, r) { tab = p; const f = r ? r.file : sel.split(' > ')[0], l = [f, SRC(f)].filter((x) => disk[x] !== undefined); ed(p); Object.values(eds).forEach((e) => { e.el.hidden = e.path !== p; }); $('#tabs').innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--icon back" id="back" aria-label="Back to the tests" style="border:0">${ui.icon('arrow-left')}</button>` + l.map((x) => `<button data-tab="${x}" aria-pressed="${x === p}">${esc(base(x))}</button>`).join('') + '<span class="save" id="saved">Saved</span>'; saveMark(); }
+function choose(id, src) { sel = id; const r = res.find((x) => x.id === id); show(src ? SRC(r.file) : r.file, r); if (!src) eds[r.file].go(r.line, 0, 0); marks(); tree(); result(); }
+$('#q').oninput = () => tree(); $('#watch').onchange = (e) => { $('#when').textContent = e.target.checked ? 'Waiting for a save' : 'Runs only when you press Run'; if (e.target.checked) run(null, `Ran all, ${SAVED_TIME()}`); };
+$('#tree').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; const l = [...document.querySelectorAll('#tree .r > button:first-child')], i = l.indexOf(e.target.closest('.r').firstElementChild); e.preventDefault(); const n = l[i + d]; if (n) { n.focus(); if (n.dataset.t && !small.matches) { const id = n.dataset.t; choose(id); $(`[data-t="${CSS.escape(id)}"]`).focus(); } } else if (i === 0) $('#q').focus(); });
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+s')) { e.preventDefault(); if (eds[tab]) save(tab); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.f) { shut.has(d.f) ? shut.delete(d.f) : shut.add(d.f); tree(); $(`[data-f="${d.f}"]`).focus(); } else if (d.t) { if (small.matches) app.classList.add('is-open'); choose(d.t); if (!small.matches) $(`[data-t="${CSS.escape(d.t)}"]`).focus(); }
+  else if (d.tab) { show(d.tab); eds[d.tab].focus(); } else if (d.run) { const k = d.run; run((id, f) => id === k || f === k, `Ran ${k.includes(' > ') ? 'one test' : base(k)}, ${SAVED_TIME()}`); const x = $(`[data-run="${CSS.escape(k)}"]`); if (x) x.focus(); }
+  else if (b.id === 'all') { Object.values(eds).forEach((x) => { disk[x.path] = x.value; }); saveMark(); run(null, `Ran all, ${SAVED_TIME()}`); } else if (b.id === 'only') { only = !only; b.setAttribute('aria-pressed', only); tree(); } else if (b.id === 'back') { app.classList.remove('is-open'); const x = $(`[data-t="${CSS.escape(sel)}"]`); if (x) x.focus(); } });
+document.addEventListener('ui:state', () => { disk = { ...FILES }; eds = {}; $('#code').innerHTML = ''; shut = new Set(['test/cart.test.js', 'test/format.test.js']); only = false; $('#only').setAttribute('aria-pressed', false); $('#q').value = ''; $('#watch').checked = true; app.classList.remove('is-open'); res = []; sel = 'test/shipping.test.js > is free from $100'; const s = ui.state;
+  if (s === 'all-passed') { disk['src/shipping.js'] = disk['src/shipping.js'].replace('total >', 'total >='); disk['src/coupons.js'] = disk['src/coupons.js'].replace('return total * (1 - percent / 100)', 'return Math.round(total * (100 - percent)) / 100'); }
+  if (s === 'file-broken') disk['src/shipping.js'] = disk['src/shipping.js'].replace("if (method === 'pickup')", "if (method === 'pickup'"); res = runTests(disk); when = 'Waiting for a save'; if (!res.some((r) => r.id === sel)) sel = 'test/shipping.test.js'; if (s === 'only-failed') { only = true; $('#only').setAttribute('aria-pressed', true); } if (s === 'by-hand') { $('#watch').checked = false; when = 'Runs only when you press Run'; }
+  choose(sel, true); draw(); marks(); if (s !== 'file-broken') eds[tab].go(8, 6, 17); if (s === 'code-on-phone') app.classList.add('is-open'); });
+</script>
+</body>
+</html>

@@ -90,3 +90,5 @@ No handles. While the cursor is in a table, the bar at the bottom shows Row, Col
 - [Block editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
+- Alternative to [Borders menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles/borders-menu.md) in Table borders and styles: Select cells, open a menu of ready sets, press one: all, outside, top, bottom, total row.
+- Alternative to [Table options panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles/table-options-panel.md) in Table borders and styles: A side panel with switches for heading row, total row, shading and lines. No styles to pick.

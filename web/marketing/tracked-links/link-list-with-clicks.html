@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link list with clicks and sales</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 1120px; margin-inline: auto; gap: 20px; padding-block: 32px; }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; } .top h1 { font-size: var(--fs-24); line-height: 32px; margin-right: auto; } .top .ui-control { flex: 0 1 260px; min-width: 0; }
+  .name { font: inherit; font-weight: var(--fw-medium); color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere; min-height: 24px; border-radius: var(--r-sm); } .name:hover { text-decoration: underline; }
+  .bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--c1); vertical-align: middle; } .clicks { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 10px; align-items: center; min-width: 150px; justify-items: end; }
+  td.is-act { width: 1%; } .fig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .fig b { display: block; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+  .from { list-style: none; margin: 8px 0 0; padding: 0; } .from li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 6px 0; } .from .bar { grid-column: 1 / -1; background: var(--c1); } h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; }
+  .phone { display: none; } @media (max-width: 703px) { .phone { display: inline; } }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; } td.is-act { width: auto; justify-self: end; margin-right: -10px; text-align: right; } .top .ui-control { flex: 1 1 100%; order: 3; } .clicks { display: inline; min-width: 0; } .clicks .bar { display: none; } .name { min-height: 32px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="top"><h1 id="h" tabindex="-1">Links</h1><div class="ui-control" id="findbox"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find a link" placeholder="Find a link"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--primary" data-ui-dialog="new">New link</button></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Link<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="descending"><button class="ui-sort">Clicks, 30 days<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Orders<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="none"><button class="ui-sort">Sales<i data-ui-icon="arrow-down"></i></button></th><th><span class="ui-sr">Copy</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="none" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="o-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="o-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="off">Turn off</button><button class="ui-btn" id="o-c">Copy link</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><form method="dialog" id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">New link</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="n-to">Goes to</label><input class="ui-input" id="n-to" inputmode="url" autofocus aria-describedby="n-e" placeholder="fernhill.example/page"><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span>Write a web address, such as fernhill.example/lamps</span></p></div><div class="ui-field"><label class="ui-label" for="n-end">Ending <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__addon">fern.example/</span><input class="ui-input" id="n-end" autocapitalize="none"></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Make link</button></div></form></dialog>
+<script>
+  const $ = (id) => document.getElementById(id), HOST = 'fern.example/', num = (n) => n.toLocaleString('en-AU');
+  const BASE = [
+    ['jan-sale', 'fernhill.example/sale/january', 1284, 61, 5240.5, [['Newsletter', 702], ['Instagram', 388], ['QR code', 194]]], ['nora', 'fernhill.example, partner Nora Castellan', 906, 48, 4126, [['noraathome.example', 640], ['Instagram', 266]]],
+    ['stoneware', 'fernhill.example/collections/stoneware-dinner-sets', 312, 9, 1071, [['Instagram', 240], ['Opened directly', 72]]], ['gift', 'fernhill.example/gift-cards', 288, 22, 1650, [['Newsletter', 251], ['Opened directly', 37]]],
+    ['table-lamps-for-small-rooms', 'fernhill.example/collections/lighting/table-lamps?size=small', 97, 2, 318, [['Search ad', 97]]], ['window', 'fernhill.example/visit, QR code in the shop window', 41, 0, 0, [['QR code', 41]]], ['spring-preview', 'fernhill.example/spring-preview', 0, 0, 0, []]];
+  let list, cur;
+  const obj = (x, i) => ({ id: i, end: x[0], to: x[1], c: x[2], o: x[3], s: x[4], from: x[5], off: false });
+  async function copy(end, b) { try { await navigator.clipboard.writeText(`https://${HOST}${end}`); } catch { /* no right to copy in a frame */ } const old = b.innerHTML; b.innerHTML = b.classList.contains('ui-btn--icon') ? ui.icon('check') : `${ui.icon('check')}Copied`; ui.say(`Copied ${HOST}${end}`); setTimeout(() => { b.innerHTML = old; }, 1600); }
+  function draw() {
+    const q = $('find').value.trim(), rows = list.filter((l) => ui.matches(`${l.end} ${l.to}`, q)), max = Math.max(1, ...list.map((l) => l.c));
+    $('findbox').hidden = !list.length; $('wrap').hidden = !rows.length; $('none').hidden = !!rows.length;
+    $('none').innerHTML = !list.length ? `<div class="ui-empty">${ui.art('search')}<h3>No links yet</h3><p>Make one for a newsletter, a post or a partner, and see here what it brings.</p></div>` : `<div class="ui-empty"><h3>No link with “${ui.escape(q)}”</h3><div class="ui-empty__actions"><button class="ui-btn" id="clr">Show all links</button></div></div>`;
+    $('rows').innerHTML = rows.map((l) => `<tr><td data-m="title" data-value="${l.end}"><span class="ui-two"><button class="name" data-id="${l.id}">${HOST}${ui.mark(l.end, q)}</button><small>${l.off ? 'Turned off, shows “This link has ended”' : ui.mark(l.to, q)}</small></span></td><td class="is-num" data-m="meta" data-value="${l.c}"><span class="clicks"><span class="bar" style="width:${Math.round(l.c / max * 100)}%"></span><span>${num(l.c)}<span class="phone"> clicks, ${l.o} orders</span></span></span></td><td class="is-num" data-value="${l.o}">${l.o}</td><td class="is-num" data-m="end" data-value="${l.s}">${ui.money(l.s)}</td><td class="is-act" data-m="meta-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-copy="${l.end}" aria-label="Copy ${HOST}${l.end}">${ui.icon('copy')}</button></td></tr>`).join('');
+  }
+  function show(l, by) {
+    cur = l; $('o-t').textContent = HOST + l.end; const days = [...Array(14)].map((_, i) => ui.date.text(ui.date.addDays(ui.date.today(), i - 13)).replace(/ \d{4}$/, '')), wave = [3, 4, 3, 5, 6, 4, 3, 9, 14, 11, 8, 6, 5, 4], v = wave.map((x) => Math.round(l.c * .7 * x / 85));
+    $('o-b').innerHTML = `<p class="ui-small ui-muted" style="overflow-wrap:anywhere">Goes to ${ui.escape(l.to)}</p><div class="fig"><div><b>${num(l.c)}</b>clicks</div><div><b>${l.o}</b>orders</div><div><b>${ui.money(l.s).replace(/\.\d\d$/, '')}</b>sales</div></div>${l.c ? `<figure class="ui-chart" id="ch"><figcaption>Clicks in the last 14 days</figcaption></figure><section><h3>Where they came from</h3><ul class="from">${l.from.map(([n, c]) => `<li><span>${n}</span><span class="ui-num">${num(c)}</span><span class="bar" style="width:${c / l.from[0][1] * 100}%"></span></li>`).join('')}</ul></section><p class="ui-small ui-muted">An order counts when it is placed within 30 days of the click. Clicks by known robots are left out.</p>` : '<p>No clicks yet. The first one shows here within a minute.</p>'}`;
+    $('off').textContent = l.off ? 'Turn on again' : 'Turn off'; ui.open('one', by); if (l.c) ui.chart($('ch'), { type: 'bar', format: 'number', height: 160, labels: days, series: [{ name: 'Clicks', values: v }] });
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) show(list.find((l) => l.id === +b.dataset.id), b); if (b.dataset.copy) copy(b.dataset.copy, b); if (b.id === 'clr') { $('find').value = ''; draw(); $('find').focus(); } });
+  $('find').addEventListener('input', draw); $('o-c').addEventListener('click', () => copy(cur.end, $('o-c')));
+  $('off').addEventListener('click', () => { const l = cur; l.off = !l.off; ui.close('one'); draw(); ui.toast(l.off ? `${HOST}${l.end} is off` : `${HOST}${l.end} works again`, { action: 'Undo', onAction() { l.off = !l.off; draw(); } }); });
+  $('nf').addEventListener('submit', (e) => { const v = $('n-to').value.trim().replace(/^https?:\/\//, ''), bad = !/^[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(v); $('n-e').hidden = !bad; $('n-to').setAttribute('aria-invalid', bad); if (bad) { e.preventDefault(); $('n-to').focus(); return; } const end = $('n-end').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '') || `l${list.length}k7`; if (list.some((l) => l.end === end)) { e.preventDefault(); $('n-end').focus(); ui.toast(`${HOST}${end} is taken`, { kind: 'bad' }); return; } list.unshift(obj([end, v, 0, 0, 0, []], Date.now() % 1e6)); draw(); $('nf').reset(); copy(end, document.querySelector(`[data-copy="${end}"]`)); ui.toast(`${HOST}${end} is made and copied`); });
+  document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'no-links' ? [] : BASE.map(obj); if (s === 'many') for (let i = 0; i < 60; i += 1) list.push(obj([`post-${i + 1}`, `fernhill.example/journal/${i + 1}`, 36 - (i >> 1), i % 7 === 0 ? 1 : 0, i % 7 === 0 ? 64 : 0, [['Instagram', 36 - (i >> 1)]]], 100 + i)); $('find').value = s === 'nothing-found' ? 'candles' : ''; draw(); if (s === 'link-details') queueMicrotask(() => show(list[0])); if (s === 'no-clicks-yet') queueMicrotask(() => show(list[6])); });
+</script>
+</body>
+</html>

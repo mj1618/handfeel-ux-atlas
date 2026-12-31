@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test and live mode switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__co { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; font-weight: var(--fw-strong); }
+.page { max-width: 960px; margin: 0 auto; padding: var(--sp-8); }
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+.ui-table td:last-child { width: 48px; text-align: right; }
+.due { display: none; }
+@media (max-width: 640px) { .due { display: inline; } .top { padding: 8px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .head h1 { font-size: 22px; } .ui-table td:last-child { width: auto; } }
+
+/* ---- this option ---- */
+.top { position: sticky; top: 0; z-index: 5; background: var(--surface); }
+.mode > button { min-width: 72px; }
+.mode > button[data-value="test"][aria-pressed="true"] { background: var(--strong); color: var(--on-strong); box-shadow: none; }
+.frame { min-height: calc(100vh - 57px); border: 0 solid var(--strong); } .is-test .frame { border-width: 4px; border-top-width: 0; }
+.demo { padding-top: 6px; }
+.locked { max-width: 460px; margin: var(--sp-10) auto; } .locked h2 { margin: 0 0 6px; } .locked ul { margin: var(--sp-4) 0 var(--sp-5); }
+</style>
+</head>
+<body>
+<header class="top"><span class="top__co"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span class="ui-truncate">Harrow Street Interiors</span></span>
+  <span class="ui-segment mode" role="group" aria-label="Mode" id="mode"><button data-value="test" aria-pressed="true">Test</button><button data-value="live" aria-pressed="false">Live</button></span></header>
+<div class="frame">
+  <div class="ui-banner demo" id="band"><p><b>Test mode.</b> No emails are sent and no money moves.</p></div>
+  <main class="page">
+    <div class="head" id="head"><h1 tabindex="-1">Invoices</h1><button class="ui-btn ui-btn--primary" data-ui-dialog="new"><i data-ui-icon="plus"></i><span id="new-label">New invoice</span></button></div>
+    <div id="list"></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--sm" id="send" aria-labelledby="send-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="send-t"></h2></div><div class="ui-dialog__body"><p id="send-p"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" id="send-yes">Send invoice</button></div>
+</dialog>
+<div class="ui-menu ui-menu--sheet" id="rowmenu" popover aria-label="Invoice"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="new" aria-labelledby="new-t">
+  <form id="new-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">New invoice</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="new-who">Customer</label><input class="ui-input" id="new-who" autocomplete="off" autofocus aria-describedby="new-who-e"><p class="ui-error" id="new-who-e" hidden><i data-ui-icon="alert sm"></i><span>Say who the invoice is for</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="new-amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="new-amount" inputmode="decimal" autocomplete="off" aria-describedby="new-amount-e"></div><p class="ui-error" id="new-amount-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount above 0, such as 250.00</span></p></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="new-ok">Save draft</button></div>
+  </form>
+</dialog>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const n = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+const STATUS = { draft: '<span class="ui-status">Draft</span>', sent: '<span class="ui-status ui-status--part">Sent</span>', late: '<span class="ui-badge ui-badge--bad">Overdue</span>', paid: '<span class="ui-status ui-status--done">Paid</span>' };
+const row = (v, tag = '') => `<tr data-no="${v.no}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="name">${ui.escape(v.who)}${tag}</span><small>${v.no}<span class="due">, due ${v.due}</span></small></span></td><td class="ui-num">${v.due}</td><td data-m="status">${STATUS[v.state]}</td><td class="is-num" data-m="end">${ui.money(v.amount)}</td><td data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="rowmenu" data-ui-align="end" data-row="${v.no}" aria-label="Actions for ${v.no}, ${ui.escape(v.who)}"><i data-ui-icon="more"></i></button></td></tr>`;
+const table = (list, tag = () => '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th>Status</th><th class="is-num">Amount</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody>${list.map((v) => row(v, tag(v))).join('')}</tbody></table></div>`;
+/** One menu for all rows: filled just before it opens. items(no) gives [icon, words, run]. */
+function rowMenu(items) {
+  const menu = document.getElementById('rowmenu'); let now = [];
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-row]'); if (!b) return; now = items(b.dataset.row); menu.innerHTML = now.map(([icon, words], i) => `<button class="ui-menu__item" data-i="${i}">${ui.icon(icon)}<span>${words}</span></button>`).join(''); }, true);
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const run = now[+b.dataset.i][2]; ui.hide(menu); run(); });
+}
+/** After the list was drawn again: the focus goes to the same row, or to what stands in for it. */
+const focusRow = (no, other) => ($(`[data-row="${no}"]`) ?? $(other) ?? $('h1')).focus({ preventScroll: true });
+/** The small form for a new invoice. done({ who, amount }) runs when it is right. */
+function newInvoice(done) {
+  const form = document.getElementById('new-form'), who = document.getElementById('new-who'), amount = document.getElementById('new-amount');
+  const check = (field, ok) => { field.setAttribute('aria-invalid', !ok); document.getElementById(`${field.id}-e`).hidden = ok; return ok; };
+  const value = () => Number(amount.value.replace(/[$,\s]/g, ''));
+  const right = { 'new-who': () => check(who, !!who.value.trim()), 'new-amount': () => check(amount, value() > 0) };
+  form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') right[e.target.id](); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const a = right['new-who'](), b = right['new-amount'](); if (!a || !b) { (a ? amount : who).focus(); return; } const made = { who: who.value.trim(), amount: value() }; ui.close('new'); form.reset(); done(made); });
+}
+
+/* ---- this option ---- */
+const s = ui.state, locked = s === 'live-locked', put = history.replaceState.bind(history);
+const data = {
+  test: { next: 13, list: [{ no: 'TEST-0012', who: 'Okafor and Daughters', due: '14 Jan', state: 'draft', amount: 975 }, { no: 'TEST-0011', who: 'Test customer with a declined card', due: '18 Dec', state: 'late', amount: 100 }, { no: 'TEST-0010', who: 'Bellbird Primary School', due: '12 Dec', state: 'paid', amount: 1 }] },
+  live: { next: 2047, list: [{ no: 'INV-2046', who: 'Lindqvist Dental', due: '11 Jan', state: 'draft', amount: 1250 }, { no: 'INV-2045', who: 'Bellbird Primary School', due: '8 Jan', state: 'sent', amount: 4290 }, { no: 'INV-2044', who: 'Pellrowe Property Management Group', due: '18 Dec', state: 'late', amount: 1816.4 }, { no: 'INV-2043', who: 'Tidewater Cafe', due: '12 Dec', state: 'paid', amount: 312.5 }] } };
+let mode = s.startsWith('live') ? 'live' : 'test', sending = '';
+if (s === 'empty') data.test.list = [];
+
+function draw() {
+  const test = mode === 'test', list = data[mode].list; document.body.classList.toggle('is-test', test); $('#band').style.display = test ? '' : 'none'; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode));
+  $('#new-label').textContent = test ? 'New test invoice' : 'New invoice'; $('#new-t').textContent = $('#new-label').textContent; document.title = `${test ? 'Test: ' : ''}Invoices`; $('#head').hidden = !test && locked; $('#head').style.display = $('#head').hidden ? 'none' : '';
+  $('#list').innerHTML = !test && locked ? `<div class="locked"><h2 class="ui-title" tabindex="-1" id="locked-t">Live is not open yet</h2><p class="ui-muted">Two things are missing. Your tests stay as they are.</p><ul class="ui-list"><li class="ui-list__row"><i data-ui-icon="circle"></i><span>Add the bank account that gets the money</span></li><li class="ui-list__row"><i data-ui-icon="circle"></i><span>Confirm your business address</span></li></ul><div class="ui-row"><button class="ui-btn ui-btn--primary" id="back">Back to test mode</button></div></div>`
+    : list.length ? table(list) : '<div class="ui-empty"><i data-ui-art="money"></i><h2 class="ui-title">No test invoices</h2><p>Write one and send it. It goes nowhere.</p></div>';
+}
+function go(to) { if (to === mode) return; mode = to; draw(); ui.toast.clear(); try { const u = new URL(location); u.searchParams.set('mode', to); put(null, '', u); } catch { /* not in a frame */ } ui.say(to === 'test' ? 'Test mode. Nothing is sent.' : locked ? 'Live is not open yet' : 'Live mode. Emails and payments are real.'); ui.settle($('#list')); }
+$('#mode').addEventListener('ui:change', (e) => go(e.detail.value));
+$('#list').addEventListener('click', (e) => { if (e.target.closest('#back')) { go('test'); $('#mode button').focus(); } });
+const set = (no, now, said, more) => { const d = data[mode]; d.list = now ? d.list.map((v) => v.no === no ? { ...v, ...now } : v) : d.list.filter((v) => v.no !== no); draw(); focusRow(no, '#list button'); ui.toast(said, more); };
+rowMenu((no) => { const test = mode === 'test', v = data[mode].list.find((x) => x.no === no); return [
+  v.state === 'draft' ? ['send', test ? 'Send as a test' : 'Send', () => { if (test) set(no, { state: 'sent' }, `${no} marked as sent. Nobody got an email.`); else { sending = no; ui.open('send'); } }] : ['check', 'Mark as paid', () => set(no, { state: 'paid' }, `${no} marked as paid`)],
+  test && !locked ? ['copy', 'Copy to live', () => { const d = data.live, to = `INV-${d.next++}`; d.list = [{ ...v, no: to, state: 'draft' }, ...d.list]; ui.toast(`Copied to live as a draft, ${to}`, { action: 'Open live', onAction() { go('live'); focusRow(to); } }); focusRow(no); }] : null,
+  test || v.state === 'draft' ? ['trash', 'Delete', () => { const before = data[mode].list, at = mode; set(no, null, `${no} deleted`, { action: 'Undo', onAction() { data[at].list = before; if (mode === at) { draw(); focusRow(no); } } }); }] : null].filter(Boolean).filter((x) => !(v.state === 'paid' && x[1] === 'Mark as paid')); });
+document.getElementById('send').addEventListener('ui:open', () => { const v = data.live.list.find((x) => x.no === sending); $('#send-t').textContent = `Send ${ui.money(v.amount)} to ${v.who}?`; $('#send-p').textContent = `This is live. ${v.who} gets ${v.no} by email now.`; });
+$('#send-yes').addEventListener('click', () => { ui.close('send'); set(sending, { state: 'sent' }, `${sending} sent`); });
+newInvoice(({ who, amount }) => { const d = data[mode], no = mode === 'test' ? `TEST-${String(d.next++).padStart(4, '0')}` : `INV-${d.next++}`; d.list = [{ no, who, due: '11 Jan', state: 'draft', amount }, ...d.list]; draw(); focusRow(no); ui.toast(`${no} saved as a draft`); });
+draw(); if (s === 'live-send') { sending = 'INV-2046'; addEventListener('load', () => ui.open('send')); }
+</script>
+</body>
+</html>

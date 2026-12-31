@@ -79,6 +79,7 @@ The edge stays. The bar with the "Sample" label stays at the top while scrolling
 - [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
 - Alternative to [Try first, sign up later](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
 - Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
+- Alternative to [Sample data with a removal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/sample-data-bar.md) in Sample data and going live: The account starts filled with marked examples, and one button takes them all out.
 
 ## Tested by agents, not by people
 

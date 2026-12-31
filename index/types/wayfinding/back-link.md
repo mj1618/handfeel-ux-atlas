@@ -84,6 +84,7 @@ The same link, 44 px high, above the title. Rows in the list become two lines.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Recently viewed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/recently-viewed-menu.md): A clock button on every page lists the last ten records you opened.
 - Alternative to [Link with arrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links/link-with-arrow.md) in Links: A short link on its own line, with an arrow after the last word.
+- Alternative to [Back and forward buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/back-forward-buttons.md) in Back, forward and history: Two arrows at the top left: one step back to where you were, one step forward again.
 - Alternative to [Return to draft bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/return-to-draft-bar.md): Leave a half-filled form to fix something, and a bar takes you back to it.
 
 ## Tested by agents, not by people

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim and dispute status</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus { outline: 0; } p { margin: 0; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; } .thumb { position: relative; width: 112px; } .thumb > img, .thumb > svg { display: block; width: 112px; height: 84px; object-fit: cover; border-radius: var(--r-md); background: var(--surface-2); } .thumb > .ui-btn { position: absolute; top: 4px; right: 4px; background: var(--surface); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); } .case { max-width: 360px; } .head { display: grid; gap: 6px; } .main { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: start; } .main > div { display: grid; gap: 28px; min-width: 0; } h1 { font-size: 26px; line-height: 34px; } h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; }
+  .todo { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .todo .go, .go { display: flex; flex-wrap: wrap; gap: 8px; } .pick { position: relative; overflow: hidden; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .files { list-style: none; margin: 0; padding: 0; } .files li { display: flex; gap: 8px; align-items: center; min-height: 32px; } .files li > span { min-width: 0; overflow-wrap: anywhere; } .talk { display: grid; gap: 8px; }
+  @media (max-width: 760px) { .wrap { padding: 16px 16px 40px; gap: 20px; } .main { grid-template-columns: minmax(0, 1fr); gap: 28px; } .case { max-width: none; } h1 { font-size: 22px; line-height: 28px; } .todo { padding: 16px; } .todo .go > * { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><span class="ui-select case"><select id="case" aria-label="Case"></select></span><div id="body"></div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const CASES = {
+    van: { title: 'Van damage, CL-20391', h: 'Send us a repair quote', lead: 'Then we can pay. Please send it by Friday 8 January.', todo: true, steps: [['is-done', 'Claim sent', 'Mon 21 Dec'], ['is-done', 'Tara checked the photos', 'Wed 23 Dec'], ['is-now', 'Repair quote', 'By Fri 8 Jan, from you'], ['is-next', 'We say yes or no', 'Two days after your quote'], ['is-next', 'The van is repaired', '']], money: [['Damage, our estimate', '$2,400.00'], ['You pay first', '$600.00']], sum: ['We pay about', '$1,800.00'], who: ['Tara Quill', 'Fernlea Insurance', 'TQ', '03 5550 0162'], files: ['5 photos', 'Claim form.pdf'] },
+    hire: { title: 'Card payment, D-7719', h: 'Nothing to do. We wait for Quayside Van Hire', lead: 'They can answer until 27 January. We tell you either way.', steps: [['is-done', 'Dispute sent', 'Thu 24 Dec'], ['is-done', '$418.00 back on your card, for now', 'Today'], ['is-now', 'Quayside Van Hire can answer', 'Until Wed 27 Jan'], ['is-next', 'We decide', 'By Thu 11 Feb']], money: [['Paid twice on 23 December', '$418.00']], sum: ['Back on your card, for now', '$418.00'], who: ['Card disputes', 'Your bank', 'CD', '03 5550 0190'], files: ['Both payments, found by us'] },
+    glass: { title: 'Windscreen, CL-19877', h: '$310.00 was paid on 2 November', lead: 'It went to your account ending 0825. This claim is closed.', steps: [['is-done', 'Claim sent', 'Tue 20 Oct'], ['is-done', 'We said yes', 'Thu 22 Oct'], ['is-done', 'Windscreen replaced', 'Tue 27 Oct'], ['is-done', '$310.00 paid', 'Mon 2 Nov']], money: [['Bill from the repairer', '$410.00'], ['You paid first', '$100.00']], sum: ['We paid', '$310.00'], who: ['Tara Quill', 'Fernlea Insurance', 'TQ', '03 5550 0162'], files: ['Repair bill.pdf', '2 photos'] },
+    chairs: { title: 'Office chairs, D-7466', h: 'We could not get the $640.00 back', lead: 'Marlow Office Chairs showed a delivery slip signed by M. Osei on 9 December. The $640.00 was taken from your card again.', no: true, steps: [['is-done', 'Dispute sent', 'Fri 11 Dec'], ['is-done', 'Marlow Office Chairs answered', 'Fri 18 Dec'], ['is-done', 'We decided for the business', 'Tue 22 Dec']], money: [['Disputed', '$640.00']], sum: ['Back to you', '$0.00'], who: ['Card disputes', 'Your bank', 'CD', '03 5550 0190'], files: ['Order.pdf', 'Delivery slip, from the business'] } };
+  $('case').innerHTML = Object.entries(CASES).map(([k, c]) => `<option value="${k}">${c.title}</option>`).join('');
+  const sent = [];
+  function paint() { const c = CASES[$('case').value];
+    $('body').innerHTML = `<div class="main"><div><div class="head"><h1 tabindex="-1" id="h">${c.h}</h1><p class="ui-muted">${c.lead}</p></div>
+      ${c.todo ? `<div class="todo"><div class="go"><label class="ui-btn ui-btn--primary ui-btn--lg pick">${ui.icon('upload')}Add the quote<input type="file" id="quote" aria-label="Add the quote" accept="image/*,.pdf"></label><button class="ui-btn ui-btn--lg" id="find">Find a repairer for me</button></div><p class="ui-small ui-muted">A photo of it is fine.</p></div>` : ''}${c.no ? `<div class="todo"><p>Did the chairs not come after all? You can ask us to look again until <b>21 January</b>.</p><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="again">Ask to look again</button><button class="ui-btn ui-btn--lg" id="slip">See the delivery slip</button></div></div>` : ''}${c.undo ? '<div class="go"><button class="ui-btn" id="undo">Take the quote back</button></div>' : ''}
+      <section><h2>Where it stands</h2><ol class="ui-timeline">${c.steps.map(([k, t, d]) => `<li class="${k}">${k === 'is-now' ? `<b>${t}</b>` : `<span>${t}</span>`}${d ? `<time>${d}</time>` : ''}</li>`).join('')}</ol></section></div>
+      <div><section><h2>Money</h2><dl class="ui-totals">${c.money.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<div class="ui-totals__sum"><dt>${c.sum[0]}</dt><dd>${c.sum[1]}</dd></div></dl></section>
+      <section class="talk"><h2>Questions</h2><span class="ui-person"><span class="ui-avatar ui-avatar--2">${c.who[2]}</span><span class="ui-two"><span>${c.who[0]}</span><small>${c.who[1]}</small></span></span><div class="go"><a class="ui-btn ui-btn--sm" href="tel:${c.who[3].replace(/ /g, '')}">${ui.icon('phone')}${c.who[3]}</a><button class="ui-btn ui-btn--sm" data-ui-dialog="ask">Write</button></div></section>
+      <section><h2>What you sent</h2><ul class="files">${c.files.map((f) => `<li>${ui.icon('paperclip', 'sm')}<span>${ui.escape(f)}</span></li>`).join('')}</ul></section></div></div>`; }
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Write to us</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Your question</label><textarea class="ui-textarea" id="msg" rows="4" autofocus></textarea><p class="ui-help">We answer within one working day.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="msg-send">Send</button></div></dialog><dialog class="ui-dialog" id="slipbox"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Delivery slip</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows"><div><dt>Delivered</dt><dd>9 December, 10:20 am</dd></div><div><dt>To</dt><dd>14 Harrow Street, Fitzroy</dd></div><div><dt>Items</dt><dd>4 office chairs</dd></div><div><dt>Signed by</dt><dd>M. Osei</dd></div></dl></div></dialog>`);
+  const before = JSON.stringify(CASES), reset = (k) => { CASES[k] = JSON.parse(before)[k]; };
+  function done(k, h, lead, steps, file) { const c = CASES[k]; Object.assign(c, { h, lead, todo: false, no: false, undo: k === 'van', steps }); if (file) c.files.push(file); paint(); $('h').focus(); ui.settle($('body')); }
+  function quote(name, h) { const s = CASES.van.steps.map((x) => [...x]); s[2] = ['is-done', h, 'Today']; s[3] = ['is-now', 'We say yes or no', 'By Wed 30 Dec']; done('van', 'Nothing to do. We look at your quote', 'You hear from Tara by Wednesday 30 December.', s, name); }
+  $('body').addEventListener('change', (e) => { if (e.target.id === 'quote' && e.target.files[0]) quote(e.target.files[0].name, 'Repair quote sent'); });
+  $('body').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'find') { const s = CASES.van.steps.map((x) => [...x]); s[2] = ['is-now', 'A repairer makes the quote', 'By Thu 7 Jan']; done('van', 'Nothing to do. A repairer calls you', 'Lygon Smash Repairs calls by tomorrow, 5 pm, and sends us the quote.', s); CASES.van.undo = false; paint(); $('h').focus(); }
+    if (id === 'undo') { reset('van'); paint(); $('h').focus(); } if (id === 'slip') ui.open('slipbox', e.target); if (id === 'again') done('chairs', 'We look at it again', 'You hear from us by Friday 8 January.', [...CASES.chairs.steps, ['is-now', 'Second look', 'By Fri 8 Jan']]); });
+  $('msg-send').onclick = () => { const t = $('msg').value.trim(); if (!t) { $('msg').focus(); return; } $('msg').value = ''; ui.close('ask'); ui.toast('Question sent. We answer by tomorrow.'); };
+  $('case').value = { 'nothing-to-do': 'hire', paid: 'glass', declined: 'chairs' }[S] || 'van'; $('case').onchange = paint; paint();
+});
+</script>
+</body>
+</html>

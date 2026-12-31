@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample data with a removal bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__co { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; font-weight: var(--fw-strong); }
+.page { max-width: 960px; margin: 0 auto; padding: var(--sp-8); }
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+.ui-table td:last-child { width: 48px; text-align: right; }
+.due { display: none; }
+@media (max-width: 640px) { .due { display: inline; } .top { padding: 8px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .head h1 { font-size: 22px; } .ui-table td:last-child { width: auto; } }
+
+/* ---- this option ---- */
+.samples { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-5); padding: 14px 16px; border-radius: var(--r-lg); background: var(--wash-accent); }
+.samples p { flex: 1 1 260px; margin: 0; } .samples b { display: block; font-weight: var(--fw-strong); }
+.sums { margin: 0 0 var(--sp-5); color: var(--text-muted); } .sums b { color: var(--text); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); } .split h3 { margin: 0 0 6px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+.split ul { margin: 0; padding: 0; list-style: none; } .split li { display: flex; gap: 8px; padding: 4px 0; } .split .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); }
+@media (max-width: 480px) { .split { grid-template-columns: minmax(0, 1fr); } .samples .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="top__co"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span class="ui-truncate">Harrow Street Interiors</span></span></header>
+<main class="page">
+  <div class="head"><h1 tabindex="-1">Invoices</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for this page"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--primary" data-ui-dialog="new"><i data-ui-icon="plus"></i>New invoice</button></div>
+  <div class="samples" id="bar" role="region" aria-label="Sample data" hidden></div>
+  <p class="sums" id="sums"></p>
+  <div id="list"></div>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" id="toggle"></button></div>
+<dialog class="ui-dialog" id="remove" aria-labelledby="remove-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="remove-t">Remove the sample data?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The sample data is still here</p><p>We lost the connection, so nothing was removed. Try again.</p></div></div><div class="split" id="split"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it for now</button><button class="ui-btn ui-btn--primary" id="yes" autofocus>Remove sample data</button></div>
+</dialog>
+<div class="ui-menu ui-menu--sheet" id="rowmenu" popover aria-label="Invoice"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="new" aria-labelledby="new-t">
+  <form id="new-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">New invoice</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="new-who">Customer</label><input class="ui-input" id="new-who" autocomplete="off" autofocus aria-describedby="new-who-e"><p class="ui-error" id="new-who-e" hidden><i data-ui-icon="alert sm"></i><span>Say who the invoice is for</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="new-amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="new-amount" inputmode="decimal" autocomplete="off" aria-describedby="new-amount-e"></div><p class="ui-error" id="new-amount-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount above 0, such as 250.00</span></p></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="new-ok">Save draft</button></div>
+  </form>
+</dialog>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const n = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+const STATUS = { draft: '<span class="ui-status">Draft</span>', sent: '<span class="ui-status ui-status--part">Sent</span>', late: '<span class="ui-badge ui-badge--bad">Overdue</span>', paid: '<span class="ui-status ui-status--done">Paid</span>' };
+const row = (v, tag = '') => `<tr data-no="${v.no}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="name">${ui.escape(v.who)}${tag}</span><small>${v.no}<span class="due">, due ${v.due}</span></small></span></td><td class="ui-num">${v.due}</td><td data-m="status">${STATUS[v.state]}</td><td class="is-num" data-m="end">${ui.money(v.amount)}</td><td data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="rowmenu" data-ui-align="end" data-row="${v.no}" aria-label="Actions for ${v.no}, ${ui.escape(v.who)}"><i data-ui-icon="more"></i></button></td></tr>`;
+const table = (list, tag = () => '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th>Status</th><th class="is-num">Amount</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody>${list.map((v) => row(v, tag(v))).join('')}</tbody></table></div>`;
+/** One menu for all rows: filled just before it opens. items(no) gives [icon, words, run]. */
+function rowMenu(items) {
+  const menu = document.getElementById('rowmenu'); let now = [];
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-row]'); if (!b) return; now = items(b.dataset.row); menu.innerHTML = now.map(([icon, words], i) => `<button class="ui-menu__item" data-i="${i}">${ui.icon(icon)}<span>${words}</span></button>`).join(''); }, true);
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const run = now[+b.dataset.i][2]; ui.hide(menu); run(); });
+}
+/** After the list was drawn again: the focus goes to the same row, or to what stands in for it. */
+const focusRow = (no, other) => ($(`[data-row="${no}"]`) ?? $(other) ?? $('h1')).focus({ preventScroll: true });
+/** The small form for a new invoice. done({ who, amount }) runs when it is right. */
+function newInvoice(done) {
+  const form = document.getElementById('new-form'), who = document.getElementById('new-who'), amount = document.getElementById('new-amount');
+  const check = (field, ok) => { field.setAttribute('aria-invalid', !ok); document.getElementById(`${field.id}-e`).hidden = ok; return ok; };
+  const value = () => Number(amount.value.replace(/[$,\s]/g, ''));
+  const right = { 'new-who': () => check(who, !!who.value.trim()), 'new-amount': () => check(amount, value() > 0) };
+  form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') right[e.target.id](); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const a = right['new-who'](), b = right['new-amount'](); if (!a || !b) { (a ? amount : who).focus(); return; } const made = { who: who.value.trim(), amount: value() }; ui.close('new'); form.reset(); done(made); });
+}
+
+/* ---- this option ---- */
+const EXAMPLES = [
+  { no: 'INV-0006', who: 'Bellbird Primary School', due: '8 Jan', state: 'sent', amount: 4290 }, { no: 'INV-0005', who: 'Pellrowe Property Management Group', due: '18 Dec', state: 'late', amount: 1816.4 },
+  { no: 'INV-0004', who: 'Okafor and Daughters', due: '14 Jan', state: 'sent', amount: 975 }, { no: 'INV-0003', who: 'Tidewater Cafe', due: '12 Dec', state: 'paid', amount: 312.5 },
+  { no: 'INV-0002', who: 'Quince Street Dental', due: '9 Dec', state: 'paid', amount: 2180 }, { no: 'INV-0001', who: 'Bellbird Primary School', due: '2 Dec', state: 'paid', amount: 640 },
+].map((v) => ({ ...v, sample: true }));
+const MINE = [{ no: 'INV-0008', who: 'Okafor and Daughters', due: '11 Jan', state: 'draft', amount: 640 }, { no: 'INV-0007', who: 'Lindqvist Dental', due: '11 Jan', state: 'sent', amount: 1250 }];
+const s = ui.state, owner = s !== 'not-allowed'; let next = 9, fails = s === 'failed';
+let all = s === 'empty' ? [] : s === 'removed' ? [...MINE] : [...MINE, ...EXAMPLES]; if (s === 'empty') next = 1;
+
+function counts() {
+  const ex = all.filter((v) => v.sample), mine = all.filter((v) => !v.sample), people = [...new Set(ex.map((v) => v.who))], used = people.filter((p) => mine.some((v) => v.who === p));
+  return { ex, mine, used, gone: people.length - used.length };
+}
+function draw() {
+  const { ex, mine } = counts(), bar = $('#bar'); bar.hidden = !ex.length;
+  bar.innerHTML = `<p><b>${ex.length === all.length ? `${ex.length > 1 ? 'All ' : ''}${n(all.length, 'invoice')}` : `${ex.length} of these ${n(all.length, 'invoice')}`} ${ex.length === 1 ? 'is an example' : 'are examples'}</b>${owner ? 'Try anything on them. They are never emailed.' : 'Priya Raghunathan, the owner, can remove them.'}</p>${owner ? '<button class="ui-btn" data-ui-dialog="remove" id="ask">Remove sample data</button>' : ''}`;
+  const owed = mine.filter((v) => v.state === 'sent' || v.state === 'late').reduce((t, v) => t + v.amount, 0);
+  $('#sums').hidden = !all.length; $('#sums').innerHTML = `Customers owe you <b class="ui-num">${ui.money(owed)}</b>${ex.length ? ', examples not counted' : ''}`;
+  $('#list').innerHTML = all.length ? table(all, (v) => v.sample ? '<span class="ui-badge ui-badge--outline">Sample</span>' : '')
+    : `<div class="ui-empty"><i data-ui-art="money"></i><h2 class="ui-title">No invoices yet</h2><p>Write your first one, or fill the page with examples to see how it works.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-dialog="new">New invoice</button><button class="ui-btn" id="fill">Add sample data</button></div></div>`;
+  $('#toggle').innerHTML = ex.length ? `${ui.icon('trash')}<span>Remove sample data</span>` : `${ui.icon('plus')}<span>Add sample data</span>`; $('#toggle').setAttribute('aria-disabled', !owner);
+}
+const keep = (before, said) => ui.toast(said, { action: 'Undo', ms: 10000, onAction() { all = before; draw(); $('h1').focus(); } });
+function add() { const before = all; all = [...all.filter((v) => !v.sample), ...EXAMPLES.filter((x) => !all.some((v) => !v.sample && v.no === x.no))]; next = Math.max(next, 9); draw(); $('h1').focus(); keep(before, 'Sample data added: 6 invoices, 5 customers'); }
+
+document.getElementById('remove').addEventListener('ui:open', () => {
+  const { ex, mine, used, gone } = counts(), li = (icon, words) => `<li>${ui.icon(icon, 'sm')}<span>${words}</span></li>`; $('#failed').hidden = true;
+  $('#split').innerHTML = `<div><h3>Goes</h3><ul>${li('x', n(ex.length, 'example invoice'))}${gone ? li('x', n(gone, 'example customer')) : ''}${li('x', '3 example products')}</ul></div><div><h3>Stays</h3><ul>${li('check', mine.length ? `Your ${n(mine.length, 'invoice')}` : 'Your settings')}${used.map((p) => li('check', `${ui.escape(p)}, because ${mine.find((v) => v.who === p).no} is for them`)).join('')}</ul></div>`;
+});
+$('#yes').addEventListener('click', () => {
+  const b = $('#yes'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy'); if (fails) { fails = false; $('#failed').hidden = false; return; } const before = all; all = all.filter((v) => !v.sample); ui.close('remove'); draw(); $('h1').focus(); keep(before, 'Sample data removed'); }, 600);
+});
+$('#toggle').addEventListener('click', () => { if (!owner) return; ui.hide(document.getElementById('more')); if (all.some((v) => v.sample)) ui.open('remove'); else add(); });
+$('#list').addEventListener('click', (e) => { if (e.target.closest('#fill')) add(); });
+const change = (no, now) => { const before = all; all = all.map((v) => v.no === no ? { ...v, ...now } : v); draw(); focusRow(no); return before; };
+rowMenu((no) => { const v = all.find((x) => x.no === no), drop = () => { const before = all; all = all.filter((x) => x.no !== no); draw(); focusRow('', '#list button'); keep(before, `${no} removed`); };
+  return v.sample ? [['check', 'Keep it as mine', () => keep(change(no, { sample: false }), `${no} is yours now and counts in your totals`)], ['trash', 'Remove this example', drop]]
+    : [v.state === 'draft' ? ['send', 'Mark as sent', () => keep(change(no, { state: 'sent' }), `${no} marked as sent`)] : ['check', 'Mark as paid', () => keep(change(no, { state: 'paid' }), `${no} marked as paid`)], ['trash', 'Delete', drop]]; });
+newInvoice(({ who, amount }) => { const no = `INV-${String(next++).padStart(4, '0')}`; all = [{ no, who, due: '11 Jan', state: 'draft', amount }, ...all]; draw(); focusRow(no); ui.toast(`${no} saved as a draft`); });
+draw(); if (s === 'remove' || s === 'failed') addEventListener('load', () => { ui.open('remove'); if (s === 'failed') { fails = false; $('#failed').hidden = false; } });
+</script>
+</body>
+</html>

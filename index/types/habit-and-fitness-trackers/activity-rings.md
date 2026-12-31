@@ -70,6 +70,7 @@ Days, then the rings centred at 250 px, heading and rows below, two buttons side
 - phone: Rings centred, rows below.
 - watch: The rings are the app’s first screen and the watch face. See [Watch complication](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/component.json): A small live value from an app on the watch face: read it at a glance, tap it to open the app. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-complication/)
 - other: A lock screen widget with the rings only.
+- Equivalent to [Weekly goal streak](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md) in Badges, ranks and streaks: Pick how many days a week; a ring fills up and whole weeks count in a row.
 
 ## Also consider
 

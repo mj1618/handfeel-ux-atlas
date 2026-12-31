@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Bay Council: at your address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.top { display: flex; align-items: end; gap: 16px 24px; flex-wrap: wrap; } .top button { margin-left: auto; }
+.next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 28px; align-items: stretch; } .bin { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; } .bin strong { font-size: 40px; line-height: 46px; letter-spacing: -.025em; margin: 4px 0 8px; } .bins { display: flex; gap: 16px; margin-top: 24px; } .bins span { display: flex; gap: 8px; align-items: center; } .bins svg { width: 30px; height: 38px; } .later { margin-top: auto; padding-top: 24px; }
+.map { border-radius: var(--r-lg); overflow: clip; min-height: 300px; position: relative; } .map > svg { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
+.facts { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; } .facts li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--line); align-items: center; } .n { width: 24px; height: 24px; border-radius: 50%; background: var(--text); color: var(--surface); display: grid; place-items: center; font-size: 13px; font-weight: 600; } .facts .ui-icon { color: var(--text-muted); } .facts p { color: var(--text-muted); }
+.ask { max-width: 560px; padding-top: 40px; } .ask .ui-field { margin-top: 28px; }
+@media (max-width: 860px) { .next, .facts { grid-template-columns: minmax(0, 1fr); } .next { gap: 16px; margin-top: 20px; } .facts { margin-top: 24px; } .bin { padding: 20px 16px; } .bin strong { font-size: 32px; line-height: 38px; } .map { min-height: 220px; } .top button { margin-left: 0; } .ask { padding-top: 12px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x" id="home">Alder Bay Council</a><a class="end ui-link ui-link--quiet" href="tel:+61355504000">(03) 5550 4000</a></div></header>
+<main class="wrap" id="m"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="det"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="db"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const mark = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="currentColor"/><path d="M5 16q3-3 6 0t6 0 6 0M7 20.500q2.300-2.300 4.700 0t4.700 0 4.700 0M14 12V5m0 0 4 5h-4" fill="none" stroke="var(--on-accent)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', mark));
+/* two icons the kit does not have */
+const OWN = { car: 'M3 14v-3.500l1.800-4.300a1.500 1.500 0 0 1 1.400-.900h7.600a1.500 1.500 0 0 1 1.400.900L17 10.500V14ZM3 10.500h14M5 14v2M15 14v2M6 12.300h.01M14 12.300h.01', book: 'M10 5.500C8.500 4.300 6 4 3 4v11c3 0 5.500.300 7 1.500 1.500-1.200 4-1.500 7-1.500V4c-3 0-5.500.300-7 1.500Zm0 0v11' };
+const ico = (n) => OWN[n] ? `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="${OWN[n]}"/></svg>` : ui.icon(n);
+/* this option */
+const H = {
+  '14 Banksia Street': { bin: 'Tomorrow', date: 'Tuesday 29 December', later: ['Tuesday 5 January', 'Rubbish and garden waste'], x: 250, y: 150, facts: [[1, 'Banksia Street closed on Thursday', '7:00 am to 4:00 pm, new water pipe', 'Move your car by Wednesday night. You can still walk in. Bins are picked up as usual.'], [2, 'Second floor planned at number 22', 'Say what you think by 15 January', 'The owner wants one more floor, 7.4 m high. 3 neighbours have written so far. The council decides on 27 January.'], ['receipt', 'Rates: $412.60 due', 'Sunday 28 February', 'Third of four parts. Pay online, by bank or at the post office.'], ['user', 'Your councillor is Farida Nasser', 'North ward', 'She answers residents at the library on the first Saturday of the month, 10:00 am to noon.'], ['car', 'Parking zone 3', 'Residents park with a permit', '$45 a year for each car, two cars at most. Visitors get 20 day tickets free.'], ['book', 'Library, 6 minutes on foot', 'Closed today, opens Tuesday 9:00 am', '8 Quay Street. Returns box open day and night.']] },
+  '27 Mill Street': { bin: 'Thursday', date: '31 December', later: ['Thursday 7 January', 'Rubbish and garden waste'], x: 470, y: 268, facts: [[1, 'New crossing at Mill Street', 'Work starts on 1 February', 'Two weeks, one lane stays open.'], ['receipt', 'Rates: paid', 'Next part due 28 February', 'Thank you. Nothing to do until February.'], ['user', 'Your councillor is Declan Murphy', 'South ward', 'Call him on weekdays, 9:00 am to noon.'], ['car', 'No parking zone here', 'Anybody may park', 'Nothing to pay in Mill Street.'], ['book', 'Library, 11 minutes on foot', 'Closed today, opens Tuesday 9:00 am', '8 Quay Street. Returns box open day and night.']] } };
+const ALL = ['14 Banksia Street', '27 Mill Street', '5 Lighthouse Lane, Port Alder']; let now = '';
+const bin = (c, t) => `<span><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M4 10h22l-2 26H6Z" fill="#4e5d63"/><rect x="2" y="4" width="26" height="7" rx="2" fill="${c}"/><path d="M11 17v12M19 17v12" stroke="#ffffff55" stroke-width="2"/></svg>${t}</span>`;
+const map = (h) => { const road = (d, w = 20) => `<path d="${d}" stroke="#ffffff" stroke-width="${w}" fill="none"/>`, t = (x, y, s) => `<text x="${x}" y="${y}" font-size="14" fill="#47565c">${s}</text>`, pin = (x, y, s) => `<circle cx="${x}" cy="${y}" r="15" fill="#1d2a30"/><text x="${x}" y="${y + 5}" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">${s}</text>`;
+  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map around ${now}"><rect width="640" height="400" fill="#ece8dd"/><path d="M0 0h640v52q-170 40-330 22T0 84Z" fill="#a9cdd9"/><rect x="60" y="250" width="130" height="110" rx="6" fill="#c9dcc2"/>${road('M0 180h640')}${road('M0 300h640')}${road('M220 80v320')}${road('M430 74v326')}${[[250, 104, 60, 50], [330, 104, 70, 50], [250, 206, 70, 66], [340, 206, 60, 66], [456, 104, 80, 50], [456, 206, 90, 66], [250, 324, 70, 50], [456, 324, 80, 50]].map((b) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="3" fill="#dcd5c5"/>`).join('')}${t(20, 185, 'Banksia Street')}${t(20, 305, 'Mill Street')}${t(36, 40, 'Alder Bay')}
+  ${h.x < 400 ? pin(330, 180, 1) + pin(382, 128, 2) : pin(330, 300, 1)}<path d="M${h.x + 20} ${h.y}c-20-26-28-36-28-52a28 28 0 0 1 56 0c0 16-8 26-28 52Z" fill="#b0452f"/><path d="M${h.x + 8} ${h.y - 50}l12-10 12 10v14h-24Z" fill="#ffffff"/></svg>`; };
+function draw(focus) { const h = H[now]; $('#m').innerHTML = `<div class="top"><div><p class="ui-muted">At your address</p><h1>${now}</h1></div><button class="ui-btn" id="chg">Change address</button></div>
+  <div class="next"><section class="bin"><h2 style="font-size:16px;line-height:24px">Next bins</h2><strong>${h.bin}</strong><p>${h.date}, out by 6:00 am</p><div class="bins">${bin('#b0452f', 'Rubbish')}${bin('#e0b23c', 'Recycling')}</div><p class="later ui-muted">Then ${h.later[0]}: ${h.later[1].toLowerCase()}</p></section><div class="map">${map(h)}</div></div>
+  <ul class="facts">${h.facts.map(([i, t, s], k) => `<li>${typeof i === 'number' ? `<span class="n">${i}</span>` : ico(i)}<div><h3>${t}</h3><p>${s}</p></div><button class="ui-btn ui-btn--sm" data-k="${k}" aria-label="More on: ${t}">More</button></li>`).join('')}</ul>`; if (focus) top1(); }
+function ask(bad) { $('#m').innerHTML = `<div class="ask"><h1>What is on at your address?</h1><p class="lead">Bin days, road works, plans next door, rates and your councillor.</p><div class="ui-field"><label class="ui-label" for="a">Your address</label><div class="ui-combo" data-ui-combo><div class="ui-control ui-control--xl"><i data-ui-icon="map-pin"></i><input class="ui-input" id="a" placeholder="Start typing, like 14 Banksia"></div><div class="ui-listbox" role="listbox" aria-label="Addresses">${ALL.map((s) => `<div class="ui-option" role="option"><span class="ui-option__text">${s}</span></div>`).join('')}</div></div><p class="ui-help">Kept on this device only.</p></div><div id="bad" aria-live="polite"></div></div>`; if (bad) nope(); }
+const nope = () => { $('#bad').innerHTML = `<div class="ui-alert ui-alert--info" style="margin-top:20px">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">5 Lighthouse Lane belongs to Port Alder Council</p><p>They look after your bins, roads and rates. Call them on (03) 5550 7100.</p></div></div>`; };
+$('#m').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v) return; if (H[v]) { now = v; draw(1); } else nope(); });
+$('#m').addEventListener('click', (e) => { if (e.target.closest('#chg')) { ask(); $('#a').focus(); } const b = e.target.closest('[data-k]'); if (b) { const f = H[now].facts[b.dataset.k]; $('#dt').textContent = f[1]; $('#db').innerHTML = `<p><b>${f[2]}</b></p><p style="margin-top:8px">${f[3]}</p>${f[0] === 2 ? `<div style="margin-top:16px">${F('say', 'What do you think of it?', { area: 1 })}<button class="ui-btn ui-btn--primary" id="snd" style="margin-top:12px">Send comment</button></div>` : ''}`; ui.open('det', b); } });
+$('#det').addEventListener('click', (e) => { if (!e.target.closest('#snd')) return; if (!fault('say', $('#say').value.trim() ? '' : 'Write a sentence first')) return $('#say').focus(); ui.close('det'); ui.toast('Comment sent. The council reads it on 27 January.'); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'first-visit') return ask(); if (s === 'another-council') return ask(1); now = '14 Banksia Street'; draw(); });
+</script>
+</body>
+</html>

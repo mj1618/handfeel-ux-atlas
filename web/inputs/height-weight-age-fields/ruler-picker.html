@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruler picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 960px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px 48px; align-items: start; }
+  .stage > section { min-width: 0; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } }
+
+  .r__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; } .r__top .ui-label { margin: 0; font-size: var(--fs-16); }
+  .r__num { display: flex; justify-content: center; gap: 8px; margin: 16px 0; }
+  .r__num .ui-control { width: 148px; height: 60px; min-width: 0; } .r__num .ui-control:not(:only-child) { width: 116px; }
+  .r__num .ui-control .ui-input.ui-input { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-align: right; min-width: 0; } .r__num .ui-control__affix { font-size: var(--fs-16); }
+  .r__tape { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: 2px; }
+  .r__tape.is-held { cursor: grabbing; } .r__tape:focus-visible { outline: 2px solid var(--accent); }
+  .r__tape svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+  .r__tape path { fill: none; stroke-width: 1.5; } .t1 { stroke: color-mix(in oklab, var(--text-muted) 55%, var(--surface-2)); } .t2 { stroke: var(--text-muted); } .t3 { stroke: var(--text); }
+  .r__tape text { fill: var(--text); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  .r__mark { position: absolute; background: var(--primary); pointer-events: none; } .is-unset .r__mark { background: var(--text-muted); }
+  .r__msg { margin: 10px 0 0; text-align: center; min-height: 20px; justify-content: center; }
+
+  .is-flat { height: 76px; touch-action: pan-y; } .is-curved { height: 112px; touch-action: pan-y; }
+  .is-flat .r__mark, .is-curved .r__mark { left: calc(50% - 1.5px); top: 0; width: 3px; height: 40px; border-radius: 0 0 2px 2px; } .is-curved .r__mark { top: 6px; height: 42px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section><h2 class="cap">Flat ruler</h2><div id="flat"></div></section>
+  <section><h2 class="cap">Curved ruler</h2><div id="curved"></div></section>
+</main>
+<script>
+  const LB = 0.45359237, IN = 2.54;
+  const one = (v) => +v.toFixed(1), split = (v, per, n) => { const t = Math.round(v / per); return [Math.floor(t / n), t % n]; };
+  /** Heights are kept in centimetres and weights in kilograms. A unit only says how a size is written and read. */
+  const UNITS = {
+    cm: { menu: 'cm', parts: ['cm'], long: ['centimetres'], write: (v) => [one(v)], read: ([a]) => a },
+    ft: { menu: 'ft, in', parts: ['ft', 'in'], long: ['feet', 'inches'], write: (v) => split(v, IN, 12), read: ([a, b]) => (a * 12 + b) * IN },
+    kg: { menu: 'kg', parts: ['kg'], long: ['kilograms'], write: (v) => [one(v)], read: ([a]) => a },
+    lb: { menu: 'lb', parts: ['lb'], long: ['pounds'], write: (v) => [Math.round(v / LB)], read: ([a]) => a * LB },
+    st: { menu: 'st', parts: ['st', 'lb'], long: ['stones', 'pounds'], write: (v) => split(v, LB, 14), read: ([a, b]) => (a * 14 + b) * LB },
+  };
+  const text = (unit, v) => UNITS[unit].write(v).map((n, i) => `${n} ${UNITS[unit].parts[i]}`).join(' ');
+  const number = (s) => { s = s.trim().replace(',', '.'); return s === '' ? null : /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+
+  /** A strip that follows the finger, keeps some of its speed and stops on a mark.
+      axis x or y, px per step, way: 1 when dragging back (left, up) gives more, -1 the other way round. */
+  function dial(el, o) {
+    let pos = o.at, goal = null, raf = 0, last = 0, tau = 90, told = o.at, held = null, turn = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)'), top = () => o.count() - 1, clamp = (v) => Math.max(0, Math.min(top(), v)), at = (e) => (o.axis === 'x' ? e.clientX : e.clientY);
+    const tell = (i) => { if (i !== told) { told = i; o.set(i); } };
+    const frame = (t) => {
+      const dt = Math.min(40, t - last); last = t; pos += (goal - pos) * (1 - Math.exp(-dt / tau));
+      if (Math.abs(goal - pos) < 0.04) { pos = goal; goal = null; o.draw(pos); return; }
+      if (tau > 100) tell(clamp(Math.round(pos))); o.draw(pos); raf = requestAnimationFrame(frame);
+    };
+    /** Go to a mark. With `flick` the figure counts along; otherwise it is right at once and only the picture follows. */
+    const go = (i, flick) => {
+      cancelAnimationFrame(raf); goal = clamp(Math.round(i)); tau = flick ? 170 : 80; if (!flick) tell(goal);
+      if (calm.matches) { pos = goal; goal = null; tell(pos); return o.draw(pos); }
+      last = performance.now(); raf = requestAnimationFrame(frame);
+    };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button) return; const gliding = goal !== null && Math.abs(goal - pos) > 0.5; if (goal !== null && !gliding) pos = goal; cancelAnimationFrame(raf); goal = null;
+      try { el.setPointerCapture(e.pointerId); } catch {} held = { from: at(e), pos, gliding, moved: false, way: [[e.timeStamp, at(e)]] }; el.classList.add('is-held');
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!held) return; const d = at(e) - held.from; if (Math.abs(d) > 4) held.moved = true; if (!held.moved) return;
+      let p = held.pos - (o.way * d) / o.px; if (p < 0) p *= 0.25; if (p > top()) p = top() + (p - top()) * 0.25;
+      pos = p; held.way.push([e.timeStamp, at(e)]); if (held.way.length > 6) held.way.shift(); tell(clamp(Math.round(pos))); o.draw(pos);
+    });
+    const up = (e) => {
+      if (!held) return; const h = held; held = null; el.classList.remove('is-held');
+      if (e.type === 'pointercancel') return go(pos);
+      if (!h.moved) { const r = el.getBoundingClientRect(), off = at(e) - (o.axis === 'x' ? r.left + r.width / 2 : r.top + r.height / 2); return h.gliding ? go(pos) : o.tap(Math.round(pos + (o.way * off) / o.px), go); }
+      const now = h.way.filter(([t]) => e.timeStamp - t < 90), a = now[0], b = now.at(-1), v = now.length > 1 && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;
+      go(pos - (o.way * v * 170) / o.px, true);
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', (e) => {
+      const d = o.axis === 'x' ? (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey ? e.deltaX || e.deltaY : 0) : e.deltaY; if (!d || e.ctrlKey) return;
+      const now = goal ?? Math.round(pos), more = o.axis === 'x' ? d : d * o.way; if ((more < 0 && now <= 0) || (more > 0 && now >= top())) return; // at the end the page scrolls on
+      e.preventDefault(); turn += more; const n = Math.trunc(turn / 24); if (n) { turn -= n * 24; go(now + Math.max(-3, Math.min(3, n))); }
+    }, { passive: false });
+    el.addEventListener('keydown', (e) => {
+      const n = o.keys(e.key, top()); if (n === null || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); const now = goal ?? Math.round(pos); go(Number.isFinite(n) ? now + n : n < 0 ? 0 : top());
+    });
+    return { go, jump: (i) => { cancelAnimationFrame(raf); goal = null; pos = told = clamp(i); o.draw(pos); }, draw: () => o.draw(pos), get at() { return told; } };
+  }
+  const SLIDER = (k) => ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10, Home: -Infinity, End: Infinity })[k] ?? null;
+
+  /** What each unit has on its ruler: first and last mark, the step, how many steps between middle and long marks. */
+  const SCALE = {
+    kg: { min: 30, max: 200, step: 0.5, mid: 2, big: 10, px: 13, label: (v) => v },
+    lb: { min: 66, max: 440, step: 1, mid: 5, big: 10, px: 13, label: (v) => v },
+    cm: { min: 100, max: 220, step: 1, mid: 5, big: 10, px: 11, label: (v) => v },
+    ft: { min: 40, max: 86, step: 1, mid: 6, big: 12, px: 20, half: true, label: (v) => (v % 12 ? `${(v - 6) / 12} ft 6` : `${v / 12} ft`) },
+  };
+  let ids = 0;
+  /** One measure: the figure you can type, the unit, and the ruler under its mark. */
+  function ruler(host, { name, units, unit, value = null, rest, shape, note, typed }) {
+    const id = 'r' + ++ids, upright = shape === 'upright', kind = name.toLowerCase();
+    host.innerHTML = `
+      <div class="r__top"><span class="ui-label" id="${id}l">${name}</span><span class="ui-segment" role="group" aria-label="Unit for ${kind}">${units.map((u) => `<button type="button" data-value="${u}" aria-pressed="${u === unit}">${UNITS[u].menu}</button>`).join('')}</span></div>
+      <div class="r__num" role="group" aria-labelledby="${id}l"></div>
+      <div class="r__tape is-${shape}" id="${id}t" tabindex="0" role="slider" aria-orientation="${upright ? 'vertical' : 'horizontal'}" aria-label="${name} on a ruler" aria-describedby="${id}m"><svg aria-hidden="true"></svg>${upright ? '<svg class="r__who" viewBox="0 0 160 170" aria-hidden="true"><path d="M80 1c-21 0-35 16-35 38 0 14 5 27 13 35v14c0 7-4 11-12 14C22 111 8 122 4 170h152c-4-48-18-59-42-68-8-3-12-7-12-14V74c8-8 13-21 13-35C115 17 101 1 80 1Z"/></svg>' : ''}<i class="r__mark" aria-hidden="true"></i></div>
+      <p class="r__msg ui-help" id="${id}m" aria-live="polite"></p>`;
+    const $ = (s) => host.querySelector(s), tape = $('.r__tape'), svg = $('.r__tape svg'), num = $('.r__num'), msg = $('.r__msg'), inputs = () => [...num.querySelectorAll('input')];
+    const S = () => SCALE[unit], step = (v) => Math.round((UNITS[unit].parts.length > 1 ? v / IN : unit === 'lb' ? v / LB : v) / S().step - S().min / S().step);
+    const size = (i) => { const n = S().min + i * S().step; return unit === 'ft' ? n * IN : unit === 'lb' ? n * LB : n; };
+
+    function draw(pos) {
+      const s = S(), W = tape.clientWidth, H = tape.clientHeight, long = upright ? H : W; if (!long) return;
+      const reach = Math.ceil(long / 2 / s.px) + 2, thin = [], mids = [], bigs = [], words = [], R = 420, first = Math.max(0, Math.floor(pos) - reach), end = Math.min(Math.round((s.max - s.min) / s.step), Math.ceil(pos) + reach);
+      for (let i = first; i <= end; i++) {
+        const n = Math.round(s.min / s.step) + i, d = (i - pos) * s.px, big = n % s.big === 0, mid = n % s.mid === 0, len = big ? 30 : mid ? 20 : 12, into = big ? bigs : mid ? mids : thin, label = big || (mid && s.half) ? s.label(n * s.step) : '';
+        if (upright) { const y = (H / 2 - d).toFixed(1); into.push(`M${W} ${y}h${-len}`); if (label !== '') words.push(`<text x="${W - 40}" y="${+y + 5}" text-anchor="end">${label}</text>`); }
+        else if (shape === 'curved') {
+          const a = d / R; if (Math.abs(a) > 1.2) continue; const x = Math.sin(a), y = -Math.cos(a), p = (r) => `${(W / 2 + x * r).toFixed(1)} ${(R + 12 + y * r).toFixed(1)}`;
+          into.push(`M${p(R)}L${p(R - len)}`); if (big && Math.abs(a) < Math.min(0.44, (W / 2 - 24) / R)) { const [tx, ty] = p(R - 46).split(' '); words.push(`<text x="${tx}" y="${+ty + 5}" text-anchor="middle" transform="rotate(${((a * 180) / Math.PI).toFixed(2)} ${tx} ${ty})">${label}</text>`); }
+        } else { const x = (W / 2 + d).toFixed(1); into.push(`M${x} 0v${len}`); if (big) words.push(`<text x="${x}" y="52" text-anchor="middle">${label}</text>`); }
+      }
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = `<path class="t1" d="${thin.join('')}"/><path class="t2" d="${mids.join('')}"/><path class="t3" d="${bigs.join('')}"/>${words.join('')}`;
+    }
+    function boxes() {
+      num.innerHTML = UNITS[unit].parts.map((p, i) => `<div class="ui-control"><input class="ui-input ui-input--num" inputmode="${unit === 'cm' || unit === 'kg' ? 'decimal' : 'numeric'}" autocomplete="off" aria-label="${name}, ${UNITS[unit].long[i]}" aria-describedby="${id}m" placeholder="–"><span class="ui-control__affix" aria-hidden="true">${p}</span></div>`).join('');
+      host.querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === unit)); figure();
+    }
+    function figure() {
+      const now = value === null ? [] : UNITS[unit].write(value); inputs().forEach((x, i) => { x.value = now[i] ?? ''; x.removeAttribute('aria-invalid'); });
+      const last = Math.round((S().max - S().min) / S().step), long = (v) => UNITS[unit].write(v).map((n, i) => `${n} ${UNITS[unit].long[i]}`).join(' ');
+      tape.setAttribute('aria-valuemin', 0); tape.setAttribute('aria-valuemax', last); tape.setAttribute('aria-valuenow', Math.max(0, Math.min(last, step(value ?? rest)))); tape.setAttribute('aria-valuetext', value === null ? 'Not set yet' : long(value));
+      tape.classList.toggle('is-unset', value === null); msg.className = 'r__msg ui-help'; msg.textContent = value === null ? `Slide the ruler to your ${kind}, or type it` : note(value, unit);
+    }
+    const d = dial(tape, {
+      axis: upright ? 'y' : 'x', way: upright ? -1 : 1, get px() { return S().px; }, at: step(value ?? rest), count: () => Math.round((S().max - S().min) / S().step) + 1, draw, keys: SLIDER,
+      set: (i) => { value = size(i); figure(); host.dispatchEvent(new CustomEvent('size', { detail: value })); },
+      tap: (i, go) => { if (value === null) { value = size(Math.max(0, i)); figure(); } go(i); },
+    });
+    function typedIn() {
+      const n = inputs().map((x) => number(x.value)), s = S(); if (n.every((x) => x === null)) { value = null; host.dispatchEvent(new CustomEvent('size', { detail: null })); return figure(); }
+      const v = n.some(Number.isNaN) ? NaN : UNITS[unit].read([n[0] ?? 0, n[1] ?? 0]), lo = size(0), hi = size(Math.round((s.max - s.min) / s.step));
+      if (!(v >= lo - 0.01 && v <= hi + 0.01)) { inputs().forEach((x) => x.setAttribute('aria-invalid', true)); msg.className = 'r__msg ui-error'; msg.textContent = `Enter ${text(unit, lo)} to ${text(unit, hi)}`; return; }
+      const now = value === null ? [] : UNITS[unit].write(value); if (now[0] === n[0] && (now[1] ?? 0) === (n[1] ?? 0)) return figure();
+      d.go(step(v)); value = v; figure(); host.dispatchEvent(new CustomEvent('size', { detail: v })); // between two marks: the figure stays exact
+    }
+    num.addEventListener('focusout', (e) => { if (!num.contains(e.relatedTarget)) typedIn(); });
+    num.addEventListener('keydown', (e) => { if (e.key === 'Enter') { typedIn(); e.target.select(); } });
+    host.addEventListener('click', (e) => { const b = e.target.closest('.ui-segment button'); if (!b || b.dataset.value === unit) return; unit = b.dataset.value; boxes(); d.jump(step(value ?? rest)); });
+    new ResizeObserver(() => d.draw()).observe(tape); boxes(); d.jump(step(value ?? rest)); if (typed) { inputs()[0].value = typed; typedIn(); }
+    return { refresh: figure, get value() { return value; } };
+  }
+
+  const id = (x) => document.getElementById(x), S = ui.state, none = S === 'not-set', unit = S === 'pounds' ? 'lb' : 'kg';
+  const now = ruler(id('flat'), { name: 'Weight', units: ['kg', 'lb'], unit, value: none ? null : S === 'at-the-end' ? 200 : 68.5, rest: 70, shape: 'flat', note: () => 'Slide the ruler, or type the number', typed: S === 'out-of-range' ? '685' : null });
+  const goal = ruler(id('curved'), { name: 'Goal weight', units: ['kg', 'lb'], unit, value: none ? null : 63, rest: 65, shape: 'curved', note: (v, u) => {
+    const w = now.value; if (w === null) return 'Slide the ruler, or type the number'; const d = Math.abs(w - v); if (d < 0.05) return 'The same as you weigh now'; return `${text(u, d)} ${v < w ? 'less' : 'more'} than now`; } });
+  id('flat').addEventListener('size', () => goal.refresh());
+</script>
+</body>
+</html>

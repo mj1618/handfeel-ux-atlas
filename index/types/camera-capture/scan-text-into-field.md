@@ -82,5 +82,5 @@ The camera takes the place of the keyboard, and the field stays visible above it
 - [Select text in a photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/select-text-in-photo.md): Drag across words in a photo or screenshot to copy them; press a phone number to use it.
 - [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - Alternative to [ID document scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/id-document-scanner.md): Hold a licence or passport in the frame; it takes the photo and fills in the form.
+- Alternative to [Scan the label or the pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/scan-medicine-label.md) in Medicines and interaction warnings: Hold the box to the camera. Name, strength and plan are filled in, and unclear print is asked about.
 - Alternative to [Business card scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/business-card-scanner.md): Take a photo of the card; name, phone and email go into the right contact fields.
-- Alternative to [Meter reading scanner](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture/meter-reading-scanner.md): Point at the meter; it reads the numbers and compares them with last time.

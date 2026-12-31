@@ -87,6 +87,7 @@ One list at a time, with a switch "Bank 18 / Books 20". The bar stays at the bot
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md): Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Statement tick-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/statement-tick-off.md): Tick every entry that is on the statement until the difference is 0.00, then close.
 - Alternative to [Allocate a payment to invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/allocate-payment-to-invoices.md) in Payments in and reminders: One payment is spread over open invoices, oldest first. You correct the amounts.
+- Alternative to [Account reconciliation sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books/account-reconciliation-sheet.md) in Closing the books: List what a balance is made of until nothing is unexplained, then two people sign.
 
 ## Tested by agents, not by people
 

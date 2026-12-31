@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reputation score that unlocks rights</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8); }
+.medal { position: relative; display: inline-grid; place-items: center; inline-size: var(--m, 88px); block-size: var(--m, 88px); flex: none; }
+.medal > .face { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.medal > .ui-icon { position: relative; inline-size: 40%; block-size: 40%; }
+.medal.is-locked { color: var(--text-muted); }
+.medal.is-locked .edge { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; stroke-dasharray: 5 5; }
+.wrap { inline-size: min(100%, 880px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-12); align-items: start; }
+.me { display: grid; gap: var(--sp-5); }
+.me h1 { display: grid; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-regular); } .me h1 b { font-size: 64px; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.next { display: grid; gap: var(--sp-2); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.moves { list-style: none; padding: 0; } .moves li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--sp-2); padding-block: var(--sp-2); font-size: var(--fs-13); line-height: var(--lh-13); } .moves b { text-align: end; font-variant-numeric: tabular-nums; }
+.ladder { list-style: none; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.ladder li + li { border-block-start: 1px solid var(--line); }
+.step { inline-size: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-block-size: 56px; padding: var(--sp-2) var(--sp-5); border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .step:hover { background: var(--wash-1); }
+.step small { display: block; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .step .ui-num { color: var(--text-muted); }
+.step > .ui-icon { color: var(--text-muted); } .has .step > .ui-icon { color: var(--good); }
+.is-next { background: var(--wash-accent); } .is-next .step b { font-weight: var(--fw-strong); } .step b { font-weight: var(--fw-medium); }
+.more { padding: 0 var(--sp-5) var(--sp-4) calc(var(--sp-5) + 24px + var(--sp-3)); font-size: var(--fs-13); line-height: var(--lh-13); } .more[hidden] { display: none; }
+.post { grid-column: 1 / -1; display: grid; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .post[hidden] { display: none; }
+.post .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+#why { inline-size: 300px; max-inline-size: calc(100vw - 32px); } #why > * + * { margin-block-start: var(--sp-3); }
+@media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .stage { padding: var(--sp-5) var(--sp-4); place-items: start stretch; } .step { padding-inline: var(--sp-4); } .more { padding-inline: calc(var(--sp-4) + 24px + var(--sp-3)) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="wrap">
+  <article class="post" id="post" hidden><div><h2>How do I record a refund from last year?</h2><p class="ui-small ui-muted">Asked by Malik Osei, 2 hours ago</p></div><div class="acts" id="acts"></div></article>
+  <section class="me" aria-labelledby="score"><h1 id="score"></h1><div class="next" id="next"></div><div><h2>Lately</h2><ul class="moves" id="moves"></ul></div></section>
+  <section aria-labelledby="can"><h2 id="can" style="margin-block-end: var(--sp-3)">What you may do in the forum</h2><ol class="ladder" id="ladder"></ol></section>
+</div></main>
+<div class="ui-popover" id="why" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* Medals: the shape says what kind of thing was done, the metal says the level. They keep their colours in every theme, so these do not come from the theme. */
+const METAL = { bronze: ['236,184,140', '170,104,62', '92,48,20'], silver: ['240,243,247', '160,169,182', '58,66,80'], gold: ['255,228,140', '212,152,36', '104,66,4'], one: ['112,158,166', '44,84,94', '255,255,255'] };
+const WORD = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', one: '' };
+const flame = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 2.2c.5 3-4.9 4.9-4.9 9.7a4.6 4.6 0 0 0 9.2 0c0-1.9-.9-3-1.7-4-.3 1.3-.9 2-1.7 2.3.5-2.9-.1-6-.9-8z" fill="none"/></svg>';
+const lobes = Array.from({ length: 73 }, (_, i) => { const a = i / 72 * Math.PI * 2, r = 44 + 2.6 * Math.cos(a * 12); return `${(50 + r * Math.sin(a)).toFixed(1)} ${(50 - r * Math.cos(a)).toFixed(1)}`; }).join('L');
+const SHAPE = { learn: 'M50 5 88 27v46L50 95 12 73V27z', forum: `M${lobes}z`, streak: 'M50 4c12 8 25 11 38 11v33c0 24-16 39-38 48C28 87 12 72 12 48V15c13 0 26-3 38-11z' };
+const icon = (n) => (n === 'flame' ? flame : ui.icon(n));
+let medals = 0;
+function medal(b, locked = false) {
+  const d = SHAPE[b.kind], id = `md${medals++}`;
+  if (locked) return `<span class="medal is-locked" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><path class="edge" d="${d}" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+  const [hi, lo, ink] = METAL[b.metal ?? 'one'].map((c) => `rgb(${c})`);
+  return `<span class="medal" style="color:${ink}" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1=".2" x2=".8" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="${lo}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" transform="translate(8 8) scale(.84)" fill="${lo}" fill-opacity=".28" stroke="${hi}" stroke-width="1.8" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+}
+const RIGHTS = [
+  { id: 'ask', at: 0, name: 'Ask and answer', act: 'Answer', how: 'Everybody can, from the first day.' },
+  { id: 'vote', at: 50, name: 'Vote on answers', act: 'Vote', how: 'Your vote moves a good answer up. You can take it back for a day.' },
+  { id: 'link', at: 200, name: 'Post links and pictures', act: 'Add a link', how: 'Kept back at first, because it is what spammers do.' },
+  { id: 'edit', at: 1000, name: 'Edit other people\'s answers', act: 'Edit', how: 'Your changes go live at once. The writer sees them and can undo them.' },
+  { id: 'close', at: 2500, name: 'Close and reopen questions', act: 'Close', how: 'For questions asked twice or off the topic. Three people with this right have to agree.' },
+  { id: 'hide', at: 5000, name: 'Hide posts', act: 'Hide', how: 'A moderator looks at each hidden post within a day.' },
+];
+const INSTEAD = { edit: 'Suggest a change', close: 'Ask a moderator to close it' };
+const MOVES = [['+15', 'Your answer on supplier credits was accepted'], ['+10', 'An answer of yours was voted up'], ['−2', 'An answer of yours was voted down'], ['+10', 'Your question on tax codes was voted up']];
+const fmt = (n) => n.toLocaleString('en-AU'); let score, staff, lost, open = '';
+const can = (r) => staff || score >= r.at;
+function draw() {
+  const next = RIGHTS.find((r) => !can(r)), i = RIGHTS.indexOf(next), from = next ? RIGHTS[i - 1].at : 0;
+  $('#score').innerHTML = `<b>${fmt(score)}</b><span>reputation points</span>`;
+  $('#next').innerHTML = staff ? '<p><b>You are a moderator.</b> You have every right, whatever your score.</p>' : next ? `${lost ? `<p class="ui-alert ui-alert--warn">${ui.icon('info')}<span class="ui-alert__body">You fell below 1,000 on Sunday, so editing is locked again.</span></p>` : ''}<p><b>${fmt(next.at - score)} more</b> to ${next.name[0].toLowerCase()}${next.name.slice(1)}</p><progress class="ui-progress ui-progress--thick" max="${next.at - from}" value="${score - from}" aria-label="On the way to: ${next.name}"></progress>` : '<p><b>You have every right</b> that points can give.</p>';
+  $('#moves').innerHTML = (score < 20 ? [['+1', 'You joined the forum']] : lost ? [['−60', 'An answer was removed as copied text'], ...MOVES.slice(1)] : MOVES).map(([n, w]) => `<li><b>${n}</b><span>${w}</span></li>`).join('');
+  $('#ladder').innerHTML = RIGHTS.map((r) => `<li class="${can(r) ? 'has' : ''} ${r === next ? 'is-next' : ''}"><button class="step" type="button" data-r="${r.id}" aria-expanded="${open === r.id}">${ui.icon(can(r) ? 'check' : 'lock')}<span><b>${r.name}</b>${can(r) ? (staff && score < r.at ? '<small>Through your role</small>' : '<span class="ui-sr">, you can</span>') : r === next ? '<small>Next</small>' : '<span class="ui-sr">, locked</span>'}</span><span class="ui-num">${fmt(r.at)}</span></button><p class="more" ${open === r.id ? '' : 'hidden'}>${r.how}</p></li>`).join('');
+  $('#acts').innerHTML = RIGHTS.filter((r) => ['ask', 'vote', 'edit', 'close'].includes(r.id)).map((r) => `<button class="ui-btn" type="button" data-act="${r.id}" ${can(r) ? '' : 'aria-describedby="lockNote"'}>${can(r) ? '' : ui.icon('lock', 'sm')}${r.act}</button>`).join('') + '<span class="ui-sr" id="lockNote">Locked. Press to see what it takes.</span>';
+}
+$('#ladder').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; open = open === b.dataset.r ? '' : b.dataset.r; draw(); $(`[data-r="${b.dataset.r}"]`).focus(); });
+function why(b) { const r = RIGHTS.find((x) => x.id === b.dataset.act); $('#why').innerHTML = `<p><b>${r.name}</b> opens at ${fmt(r.at)} points. You have ${fmt(score)}.</p><progress class="ui-progress" max="${r.at}" value="${score}" aria-label="Your points"></progress><p class="ui-small ui-muted">An accepted answer gives 15, a vote up gives 10.</p>${INSTEAD[r.id] ? `<button class="ui-btn ui-btn--sm" type="button" id="flag">${INSTEAD[r.id]}</button>` : ''}`; if ($('#flag')) $('#flag').onclick = () => { ui.hide($('#why')); ui.toast('Sent to the moderators'); }; ui.show($('#why'), b, { align: 'start' }); }
+$('#acts').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const r = RIGHTS.find((x) => x.id === b.dataset.act); if (can(r)) ui.toast(`${r.act}: you may do this`); else why(b); });
+document.addEventListener('ui:state', () => { const v = ui.state; score = { new: 1, 'right-lost': 960, moderator: 420, all: 5320 }[v] ?? 1840; staff = v === 'moderator'; lost = v === 'right-lost'; open = ''; $('#post').hidden = v !== 'locked-action'; draw(); if (v === 'locked-action') queueMicrotask(() => why($('[data-act="close"]'))); });
+</script>
+</body>
+</html>

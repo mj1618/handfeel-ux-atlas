@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance claim, step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus { outline: 0; } p { margin: 0; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; } .thumb { position: relative; width: 112px; } .thumb > img, .thumb > svg { display: block; width: 112px; height: 84px; object-fit: cover; border-radius: var(--r-md); background: var(--surface-2); } .thumb > .ui-btn { position: absolute; top: 4px; right: 4px; background: var(--surface); }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 40px 24px 64px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); } .step { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } .step[hidden] { display: none; }
+  .where { display: flex; align-items: center; gap: 12px; min-height: 36px; } .where progress { flex: 1; min-width: 0; } .where [hidden] { display: none; }
+  .two { display: grid; gap: 12px; } .go { display: flex; flex-wrap: wrap; gap: 8px; } .danger { display: grid; gap: 16px; } .ui-dl--rows dd { text-align: left; } .ui-choice .ui-radio { flex: none; }
+  .row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); } .row > span { color: var(--text-muted); } .row > div { overflow-wrap: anywhere; }
+  .pay { display: flex; justify-content: space-between; gap: 16px; } @media (max-width: 480px) { .wrap { padding: 16px 16px 40px; } .row { grid-template-columns: minmax(0, 1fr) auto; } .row > span { grid-column: 1; } .row > div { grid-column: 1; } .row > button { grid-column: 2; grid-row: 1 / 3; } .go .ui-btn--primary { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="where" id="where"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back"><i data-ui-icon="arrow-left"></i></button><progress class="ui-progress" id="bar" max="6" value="1" aria-label="How far you are"></progress><span class="ui-small ui-muted ui-num" id="count"></span></div>
+  <section class="step" data-step="safe"><div class="ui-stack ui-stack--sm"><p class="ui-muted">Insurance claim for your van</p><h1 tabindex="-1">Is everyone safe?</h1></div>
+    <div class="two" id="safe-q"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="fine">Yes, everyone is fine</button><button class="ui-btn ui-btn--xl ui-btn--block" id="hurt">No, someone is hurt</button></div>
+    <div class="danger" id="safe-hurt" hidden><p><b>Call 000 first.</b> The claim can wait. You have 30 days to make it.</p><a class="ui-btn ui-btn--danger ui-btn--xl ui-btn--block" href="tel:000"><i data-ui-icon="phone"></i>Call 000</a><button class="ui-btn ui-btn--xl ui-btn--block" id="helped">Help is there, go on with the claim</button></div></section>
+  <section class="step" data-step="what" hidden><h1 tabindex="-1">What happened to the van?</h1>
+    <div class="ui-field"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What happened" id="what"></div><p class="ui-error" id="what-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="words">In your own words <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="words" rows="3" placeholder="A truck reversed into the left side while the van was parked."></textarea></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Continue</button></div></section>
+  <section class="step" data-step="when" hidden><h1 tabindex="-1">When and where was it?</h1>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="daybox"><input class="ui-input" id="day" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half"><label class="ui-label" for="time">Time, roughly</label><div class="ui-combo" data-ui-time="15"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="time" data-value="2:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field"><label class="ui-label" for="place">Place</label><input class="ui-input" id="place" placeholder="Street and suburb" autocomplete="off" aria-describedby="place-e"><p class="ui-error" id="place-e" hidden></p><button class="ui-btn ui-btn--sm" type="button" id="here" style="justify-self:start"><i data-ui-icon="map-pin"></i>Our loading bay, 14 Harrow Street</button></div></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Continue</button></div></section>
+  <section class="step" data-step="other" hidden><h1 tabindex="-1">Do you know who hit it?</h1>
+    <div class="ui-field"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Who hit it" id="who"><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="yes"><span>Yes, I have some details</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="no"><span>No, they drove off</span></label></div><p class="ui-error" id="who-e" hidden></p></div>
+    <div class="ui-fields" id="who-yes" hidden><div class="ui-field is-half"><label class="ui-label" for="plate">Number plate</label><input class="ui-input" id="plate" autocomplete="off"></div><div class="ui-field is-half"><label class="ui-label" for="driver">Name or phone <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="driver" autocomplete="off"></div></div>
+    <div class="ui-field" id="who-no" hidden><label class="ui-label" for="police">Police report number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="police" autocomplete="off"><p class="ui-help">No report yet? You can add the number later.</p></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Continue</button></div></section>
+  <section class="step" data-step="photos" hidden><h1 tabindex="-1">Add photos of the damage</h1><p class="ui-muted">One of the whole van, one close up. More if you have them.</p>
+    <label class="ui-drop"><i data-ui-icon="image"></i><b>Take or choose photos</b><span>Up to 10, or drop them here</span><input type="file" multiple accept="image/*" aria-label="Take or choose photos" id="file"></label>
+    <div class="thumbs" id="thumbs"></div><button class="ui-btn ui-btn--link" type="button" id="sample" style="justify-self:start">No photo at hand? Use 2 examples</button>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next id="ph-next">Continue</button></div></section>
+  <section class="step" data-step="check" hidden><h1 tabindex="-1">Check and send</h1><div id="rows"></div>
+    <div class="pay"><span>You pay the first</span><b class="ui-num">$600.00</b></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send claim</button></div></section>
+  <section class="step" data-step="sent" hidden><h1 tabindex="-1">Your claim is in: CL-20418</h1>
+    <ol class="ui-timeline"><li class="is-done"><span>Claim sent</span><time>Today</time></li><li class="is-now"><b>Tara Quill from Fernlea Insurance calls you</b><time>Tuesday 29 December, before noon</time></li><li class="is-next"><span>You choose a repairer</span></li><li class="is-next"><span>The van is repaired, you pay $600.00</span></li></ol>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="more">Add more photos</button><button class="ui-btn ui-btn--lg" data-ui-copy="CL-20418">Copy the number</button></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* Drawn stand-ins for photos of the van */
+  const VAN = `<path d="M40 150V62a14 14 0 0 1 14-14h150c10 0 18 5 23 13l22 36 26 9c9 3 13 9 13 18v26z" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/><path d="M196 62h8c6 0 10 3 13 8l15 27h-36z" style="fill:var(--wash-3);stroke:var(--text);stroke-width:2"/><path d="M184 50v98M120 50v98" style="stroke:var(--line-field);stroke-width:1.5"/><rect x="40" y="136" width="248" height="14" style="fill:var(--wash-3)"/><g style="fill:var(--text)"><circle cx="90" cy="152" r="20"/><circle cx="240" cy="152" r="20"/></g><g style="fill:var(--surface-2)"><circle cx="90" cy="152" r="9"/><circle cx="240" cy="152" r="9"/></g>`;
+  const DENT = `<path d="M58 92l16 9-6 9 20 8-9 8 19 5" style="fill:none;stroke:var(--bad);stroke-width:3.5;stroke-linejoin:round"/><ellipse cx="78" cy="110" rx="27" ry="21" style="fill:color-mix(in oklab, var(--text) 14%, transparent)"/>`;
+  const GROUND = `<rect width="320" height="200" style="fill:var(--surface-2)"/><path d="M0 168h320v32H0z" style="fill:var(--wash-3)"/>`;
+  const PIC = { side: GROUND + VAN + DENT, back: `${GROUND}<g transform="translate(326 0) scale(-1 1)">${VAN}</g>`, dent: `${GROUND}<g transform="translate(-92 -208) scale(3.1)">${VAN}${DENT}</g>`,
+    plate: `${GROUND}<rect x="20" y="20" width="280" height="150" rx="10" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/><rect x="86" y="78" width="148" height="48" rx="6" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/><text x="160" y="112" text-anchor="middle" style="fill:var(--text);font:600 27px var(--font-mono)">1KT 4QX</text>`,
+    place: `${GROUND}<path d="M20 30h280v112H20z" style="fill:var(--surface);stroke:var(--line-field);stroke-width:2"/><path d="M44 58h92v84H44zM156 58h92v84h-92z" style="fill:var(--wash-3)"/><text x="160" y="50" text-anchor="middle" style="fill:var(--text);font:600 15px var(--font-ui)">Loading bay</text><g transform="translate(20 72) scale(.6)">${VAN}${DENT}</g>` };
+  const pic = (k, label) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${PIC[k]}</svg>`;
+  const $ = (id) => document.getElementById(id), S = ui.state; const err = (id, text) => { const box = $(id); box.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; box.hidden = !text; };
+  const WHAT = [['hit-us', 'Someone hit the van'], ['we-hit', 'The van hit something'], ['glass', 'Broken window or windscreen'], ['theft', 'Stolen or broken into'], ['storm', 'Storm, hail or flood'], ['other', 'Something else']];
+  $('what').innerHTML = WHAT.map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="${v}"><span>${t}</span></label>`).join('');
+  const val = (n) => document.querySelector(`[name=${n}]:checked`)?.value, steps = () => ['safe', 'what', 'when', ...(val('what') === 'hit-us' ? ['other'] : []), 'photos', 'check'];
+  let now = 'safe', fixing = false, adding = false, photos = [];
+  function go(step, quiet) { now = step; document.querySelectorAll('.step').forEach((s) => { s.hidden = s.dataset.step !== step; }); const all = steps(), i = all.indexOf(step), sec = document.querySelector(`[data-step=${step}]`);
+    $('where').hidden = step === 'sent'; if (i >= 0) { $('bar').max = all.length; $('bar').value = i + 1; $('count').textContent = `${i + 1} of ${all.length}`; } $('back').hidden = i <= 0 && $('safe-hurt').hidden; if (step === 'check') check();
+    sec.querySelectorAll('[data-next]').forEach((b) => { b.textContent = fixing ? 'Back to the check' : 'Continue'; }); if (step === 'photos') drawPhotos(); if (!quiet) { scrollTo(0, 0); sec.querySelector('h1').focus({ preventScroll: true }); ui.settle(sec); } }
+  const next = () => { const all = steps(); if (adding) { adding = false; go('sent'); return; } if (fixing) { fixing = false; if (now === 'what' && val('what') === 'hit-us' && !val('who')) { go('other'); return; } go('check'); } else go(all[all.indexOf(now) + 1]); };
+  const CHECK = { what() { const ok = !!val('what'); err('what-e', ok ? '' : 'Choose what happened.'); if (!ok) document.querySelector('[name=what]').focus(); return ok; },
+    when() { const ok = !!$('place').value.trim(); err('place-e', ok ? '' : 'Enter a street and suburb, or the nearest crossing.'); $('place').setAttribute('aria-invalid', !ok); if (!ok) $('place').focus(); return ok && !document.querySelector('[data-step=when] [aria-invalid=true]'); },
+    other() { const ok = !!val('who'); err('who-e', ok ? '' : 'Choose yes or no.'); if (!ok) document.querySelector('[name=who]').focus(); return ok; } };
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-next]') && (CHECK[now]?.() ?? true)) next(); const c = e.target.closest('[data-fix]'); if (c) { fixing = true; go(c.dataset.fix); } });
+  $('what').addEventListener('change', () => { err('what-e', ''); }); $('who').addEventListener('change', () => { err('who-e', ''); $('who-yes').hidden = val('who') !== 'yes'; $('who-no').hidden = val('who') !== 'no'; });
+  $('place').addEventListener('input', () => { err('place-e', ''); $('place').removeAttribute('aria-invalid'); }); $('here').onclick = () => { ui.write($('place'), 'Loading bay, 14 Harrow Street, Fitzroy'); err('place-e', ''); $('place').removeAttribute('aria-invalid'); };
+  const hurt = (on) => { $('safe-q').hidden = on; $('safe-hurt').hidden = !on; $('back').hidden = !on; }; $('fine').onclick = next; $('helped').onclick = next; $('hurt').onclick = () => { hurt(true); ui.settle($('safe-hurt')); $('safe-hurt').querySelector('a').focus(); };
+  $('back').onclick = () => { if (now === 'safe') { hurt(false); $('hurt').focus(); } else if (fixing) { fixing = false; go('check'); } else { const all = steps(); go(all[all.indexOf(now) - 1]); } };
+  function drawPhotos() { $('thumbs').innerHTML = photos.map((p, i) => `<div class="thumb">${p.url ? `<img src="${p.url}" alt="${ui.escape(p.name)}">` : pic(p.k, p.name)}<button class="ui-btn ui-btn--icon ui-btn--sm" type="button" data-drop="${i}" aria-label="Remove ${ui.escape(p.name)}">${ui.icon('x', 'sm')}</button></div>`).join(''); $('sample').hidden = photos.length > 0; if (!fixing && !adding) $('ph-next').textContent = photos.length ? 'Continue' : 'Add them later'; }
+  $('file').addEventListener('change', () => { for (const f of $('file').files) if (photos.length < 10) photos.push({ name: f.name, url: URL.createObjectURL(f) }); drawPhotos(); });
+  const samples = () => { photos = [{ k: 'side', name: 'The whole van' }, { k: 'dent', name: 'The dent close up' }]; }; $('sample').onclick = () => { samples(); drawPhotos(); };
+  $('thumbs').addEventListener('click', (e) => { const b = e.target.closest('[data-drop]'); if (b) { photos.splice(+b.dataset.drop, 1); drawPhotos(); ($('thumbs').querySelector('button') || $('file')).focus(); } });
+  function check() { const day = $('daybox').uiValue, t = $('time').value, R = [['what', 'What', `${WHAT.find((w) => w[0] === val('what'))?.[1] || ''}${$('words').value.trim() ? `<br><span class="ui-muted">${ui.escape($('words').value.trim())}</span>` : ''}`], ['when', 'When', `${day ? ui.date.text(ui.date.fromIso(day)) : ui.escape($('day').value)}, about ${ui.escape(t)}`], ['when', 'Where', ui.escape($('place').value)]];
+    if (val('what') === 'hit-us') R.push(['other', 'Who hit it', val('who') === 'yes' ? ui.escape([$('plate').value, $('driver').value].filter(Boolean).join(', ') || 'Known, no details yet') : `They drove off${$('police').value ? `, police report ${ui.escape($('police').value)}` : ''}`]);
+    R.push(['photos', 'Photos', photos.length ? `${photos.length}` : 'None yet. You can add them after sending.']); $('rows').innerHTML = `<div class="row"><span>Van</span><div>White delivery van, 1KT 4QX</div></div>${R.map(([s, k, v]) => `<div class="row"><span>${k}</span><div>${v}</div><button class="ui-btn ui-btn--link" type="button" data-fix="${s}" aria-label="Change ${k.toLowerCase()}">Change</button></div>`).join('')}`; }
+  $('send').onclick = () => { const b = $('send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); go('sent'); }, 700); };
+  $('more').onclick = () => { fixing = false; go('photos'); $('where').hidden = true; $('ph-next').textContent = 'Done'; adding = true; };
+  if (S !== 'default') queueMicrotask(() => { if (S === 'someone-hurt') { hurt(true); return; } document.querySelector('[value=hit-us]').checked = true; $('words').value = 'A truck reversed into the left side while the van was parked. The driver stopped.'; $('place').value = 'Loading bay, 14 Harrow Street, Fitzroy'; document.querySelector('[name=who][value=yes]').checked = true; $('who-yes').hidden = false; $('plate').value = '1QF 7RB'; $('driver').value = 'Dean, 03 5550 0117'; samples(); setTimeout(() => go(S === 'photos' ? 'photos' : S === 'sent' ? 'sent' : 'check', true), 60); });
+  go('safe', true);
+});
+</script>
+</body>
+</html>

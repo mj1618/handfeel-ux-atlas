@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vital signs flowsheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.p1 { background: color-mix(in oklab, var(--warn) 13%, var(--surface)); } .p2 { background: color-mix(in oklab, var(--warn) 27%, var(--surface)); } .p3 { background: var(--bad); color: var(--surface); }
+.score { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--r-md); font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-press); } .score.s3 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .score.s2 { border: 3px solid var(--warn); } .score.none { border-style: dashed; color: var(--text-muted); }
+
+/* ---- this option ---- */
+.wrap { max-width: 1180px; gap: var(--sp-5); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); }
+.sc { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); } .sc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; } th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0; height: 44px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 82px; } tr:last-child > * { border-bottom: 0; } tr > :last-child { border-right: 0; }
+thead th { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); line-height: 18px; height: 52px; } thead b { display: block; color: var(--text); font-weight: var(--fw-strong); }
+tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 0 var(--sp-4); font-weight: var(--fw-medium); min-width: 170px; } thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); } tbody th small { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-12); margin-left: var(--sp-1); }
+td button { width: 100%; height: 43px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } td button:hover { box-shadow: inset 0 0 0 2px var(--line-field); } td button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } td.p1 button, td.p2 button, td.p3 button { font-weight: var(--fw-strong); } td.fixed button::after { content: " *"; color: var(--accent); }
+.now { min-width: 116px; } td.now { padding: 4px 6px; } td.now .ui-input { text-align: center; height: 36px; padding: 0 4px; font-weight: var(--fw-strong); min-width: 0; } thead .now b { color: var(--accent); }
+td.now.p1 .ui-input, td.now.p2 .ui-input { background: transparent; } td.now.p3 .ui-input, td.now.p3 select { color: var(--text); }
+.tot td, .tot th { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); height: 52px; } .tot td { font-size: var(--fs-20); } .tot .t2 { box-shadow: inset 0 0 0 3px var(--warn); } .tot .t3 { background: var(--bad); color: var(--surface); }
+.key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 6px; border: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { tbody th { min-width: 104px; padding: 0 var(--sp-2); white-space: normal; line-height: 17px; font-size: var(--fs-13); } tbody th small { display: block; margin: 0; } th, td { min-width: 66px; } .now { min-width: 104px; } td.now .ui-input { height: 40px; } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><div><h1 class="h1" id="h"></h1><p class="quiet">Walter Okonkwo-Hale, bed 2, 78 years, pneumonia</p></div><span class="ui-segment" role="group" aria-label="How far back" id="span"><button data-value="8">Every 4 hours</button><button data-value="24">Every hour</button></span></header>
+  <form id="f" class="stack" style="gap:var(--sp-4)" novalidate><div class="sc" id="sc" tabindex="0" role="region" aria-label="Readings by time"><table id="tb"></table></div>
+  <div class="foot"><p class="key"><span><i class="p0"></i>Usual</span><span><i class="p1"></i>1 point</span><span><i class="p2"></i>2 points</span><span><i class="p3"></i>3 points</span></p><button class="ui-btn ui-btn--primary" id="save">Save 2:40 pm</button></div><p class="ui-error" id="err" hidden></p></form></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Points as in the National Early Warning Score 2: [up to, points]. key, name, unit, steps, lowest and highest possible, jump worth a question */
+const SIGNS = [
+  ['resp', 'Breaths', 'a minute', [[8, 3], [11, 1], [20, 0], [24, 2], [999, 3]], 4, 60, 8],
+  ['spo2', 'Oxygen', '%', [[91, 3], [93, 2], [95, 1], [100, 0]], 50, 100, 5],
+  ['sys', 'Blood pressure', 'mmHg', [[90, 3], [100, 2], [110, 1], [219, 0], [999, 3]], 40, 280, 30],
+  ['pulse', 'Pulse', 'a minute', [[40, 3], [50, 1], [90, 0], [110, 1], [130, 2], [999, 3]], 20, 250, 30],
+  ['temp', 'Temperature', '°C', [[35, 3], [36, 1], [38, 0], [39, 1], [99, 2]], 30, 43, 1.5],
+];
+const WHO = { name: 'Walter Okonkwo-Hale', bed: 2, age: 78, why: 'Pneumonia, day 2' };
+const PAST = [
+  ['Sun', '2:00 pm', 17, 97, 136, 80, 78, 37.2, 2, 14], ['Sun', '6:00 pm', 18, 97, 134, 78, 80, 37.4, 2, 18], ['Sun', '10:00 pm', 18, 97, 132, 78, 84, 37.6, 2, 22],
+  ['Mon', '2:00 am', 18, 96, 130, 76, 82, 37.9, 1, 26], ['Mon', '6:00 am', 19, 96, 126, 74, 86, 37.8, 2, 30], ['Mon', '10:00 am', 20, 95, 124, 72, 90, 38.2, 3, 34], ['Mon', '12:00 pm', 20, 95, 120, 70, 92, 38.4, 3, 36],
+].map(([day, at, resp, spo2, sys, dia, pulse, temp, pain, h]) => ({ day, at, resp, spo2, sys, dia, pulse, temp, pain, h, awake: true, by: h < 24 ? 'Tomasz Lis' : h < 32 ? 'Amara Osei' : 'Imogen Kerr' }));
+const NOW = { day: 'Mon', at: '2:40 pm', resp: 22, spo2: 94, sys: 118, dia: 68, pulse: 96, temp: 38.6, pain: 4, h: 38.67, awake: true, by: 'Imogen Kerr' };
+const LAST = PAST.at(-1);
+const pts = (k, n) => { const s = SIGNS.find((x) => x[0] === k); return s && Number.isFinite(n) ? s[3].find(([to]) => n <= to)?.[1] ?? 0 : 0; };
+const total = (v) => SIGNS.reduce((a, [k]) => a + pts(k, v[k]), 0) + (v.awake === false ? 3 : 0) + (v.o2 ? 2 : 0);
+const full = (v) => SIGNS.every(([k]) => Number.isFinite(v[k]));
+const level = (v) => { const n = total(v), three = v.awake === false || SIGNS.some(([k]) => pts(k, v[k]) === 3); return n >= 7 ? ['s3', 'Call the emergency team now', 'Next check in 15 minutes'] : n >= 5 || three ? ['s2', 'Get a doctor within the hour', 'Next check in 1 hour'] : n ? ['s1', 'The nurse decides', 'Next check in 4 hours'] : ['s0', 'All as it should be', 'Next check in 12 hours']; };
+const show = (k, v) => !Number.isFinite(v[k]) ? '' : k === 'temp' ? v.temp.toFixed(1) : k === 'sys' ? `${v.sys}/${v.dia ?? ''}` : String(v[k]);
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+
+/* ---- this option ---- */
+const S = ui.state, ROWS = [...SIGNS.map(([k, w, u]) => [k, w, u]), ['pain', 'Pain', 'of 10']], LIM = { pain: [0, 10] }; for (const s of SIGNS) LIM[s[0]] = [s[4], s[5]];
+let cols = S === 'first-reading' ? [] : PAST.map((p) => ({ ...p })), mode = S === 'every-hour' ? '24' : '8', fixes = {}, saved = false, awake = true;
+if (S === 'getting-worse') Object.assign(cols[6], { resp: 25, spo2: 91, pulse: 112 });
+/* hourly readings between the known ones, for the long view */
+const hourly = () => { const out = []; for (let i = 0; i < cols.length - 1; i++) { const a = cols[i], b = cols[i + 1], n = b.h - a.h; for (let j = 0; j < n; j++) { if (!j) { out.push(a); continue; } const f = j / n, o = { ...a, mid: true, h: a.h + j }; for (const k of ['resp', 'spo2', 'sys', 'dia', 'pulse', 'pain']) o[k] = Math.round(a[k] + (b[k] - a[k]) * f); o.temp = Math.round((a.temp + (b.temp - a.temp) * f) * 10) / 10; const h = o.h % 24; o.at = `${h % 12 || 12}:00 ${h < 12 ? 'am' : 'pm'}`; o.day = o.h < 24 ? 'Sun' : 'Mon'; out.push(o); } } return [...out, cols.at(-1)]; };
+let shown = [], now = {};
+const cls = (v) => ({ s3: 't3', s2: 't2' }[level(v)[0]] || '');
+function draw() {
+  shown = mode === '24' && cols.length ? hourly() : cols; for (const b of $('span').children) b.setAttribute('aria-pressed', b.dataset.value === mode); $('span').hidden = !cols.length;
+  const box = (k, w) => `<input class="ui-input" id="n-${k}" data-k="${k}" autocomplete="off" inputmode="${k === 'sys' ? 'text' : 'decimal'}" aria-label="${w}, now" value="${esc(now[k] ?? '')}" placeholder="${k === 'sys' ? '120/80' : ''}">`;
+  $('tb').innerHTML = `<caption class="ui-sr">Vital signs of Walter Okonkwo-Hale by time</caption><thead><tr><th scope="col"><span class="ui-sr">Sign</span></th>${shown.map((c, i) => `<th scope="col">${!i || shown[i - 1].day !== c.day ? c.day : '&nbsp;'}<b>${c.at}</b></th>`).join('')}${saved ? '' : '<th scope="col" class="now">Now<b>2:40 pm</b></th>'}</tr></thead><tbody>${ROWS.map(([k, w, u]) => `<tr><th scope="row">${w}<small>${u}</small></th>${shown.map((c, i) => `<td class="p${pts(k, c[k])}${fixes[c.at + c.day + k] ? ' fixed' : ''}"><button type="button" data-c="${i}" data-k="${k}">${show(k, c)}${pts(k, c[k]) ? `<span class="ui-sr">, ${pts(k, c[k])} points</span>` : ''}</button></td>`).join('')}${saved ? '' : `<td class="now" id="c-${k}">${box(k, w)}</td>`}</tr>`).join('')}<tr><th scope="row">Awake<small>and clear</small></th>${shown.map((c) => `<td class="p${c.awake ? 0 : 3}">${c.awake ? 'Yes' : 'No'}</td>`).join('')}${saved ? '' : `<td class="now p${awake ? 0 : 3}" id="c-aw"><span class="ui-select ui-select--sm"><select id="n-aw" aria-label="Awake and clear, now"><option ${awake ? 'selected' : ''}>Yes</option><option ${awake ? '' : 'selected'}>No</option></select></span></td>`}</tr><tr class="tot"><th scope="row">Score</th>${shown.map((c) => `<td class="${cls(c)}">${total(c)}</td>`).join('')}${saved ? '' : '<td id="tot" role="status"></td>'}</tr></tbody>`;
+  $('save').hidden = saved; if (!saved) tally(); title();
+}
+function val() { awake = $('n-aw').value === 'Yes'; $('c-aw').className = `now p${awake ? 0 : 3}`; const v = { awake }; for (const [k] of ROWS) { if (k === 'sys') { const [a, b] = ($('n-sys').value || '').split(/[\/ ]+/); v.sys = num(a || ''); v.dia = num(b || ''); } else v[k] = num($('n-' + k).value); } return v; }
+const off = (k, v) => $('n-' + k).value.trim() !== '' && (!(v[k] >= LIM[k][0] && v[k] <= LIM[k][1]) || (k === 'sys' && !(v.dia >= 20 && v.dia < v.sys)));
+function tally() { const v = val(); for (const [k] of ROWS) { now[k] = $('n-' + k).value; $('c-' + k).className = `now p${off(k, v) || !Number.isFinite(v[k]) ? 0 : pts(k, v[k])}`; } const ok = full(v) && !ROWS.some(([k]) => off(k, v)); $('tot').textContent = ok ? total(v) : ''; $('tot').className = ok ? cls(v) : ''; title(); }
+function title() { const v = saved || !$('n-resp') ? null : val(), l = v && full(v) && !ROWS.some(([k]) => off(k, v)) ? v : cols.at(-1), p = l === v ? cols.at(-1) : cols.at(-2); $('h').textContent = !l ? 'First readings' : !p ? `Score ${total(l)}` : total(l) > total(p) ? `Getting worse: score ${total(l)}, was ${total(p)}` : total(l) < total(p) ? `Better: score ${total(l)}, was ${total(p)}` : `Score ${total(l)}, as before`; }
+$('span').addEventListener('ui:change', (e) => { mode = e.detail.value; draw(); end(); });
+const end = () => { $('sc').scrollLeft = 1e5; };
+$('tb').addEventListener('input', tally);
+$('tb').addEventListener('change', (e) => { const k = e.target.dataset.k; if (k) e.target.setAttribute('aria-invalid', off(k, val())); });
+$('tb').addEventListener('keydown', (e) => { const t = e.target, d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key], inp = t.matches('input'); if (e.key === 'Enter' && inp) { e.preventDefault(); const n = ROWS.findIndex((r) => r[0] === t.dataset.k) + 1; return (ROWS[n] ? $('n-' + ROWS[n][0]) : $('n-aw')).focus(); }
+  if (!d || t.matches('select') || (inp && d[1] && !(d[1] < 0 && t.selectionStart === 0 && t.selectionEnd === 0))) return; const td = t.closest('td'), tr = td?.parentElement, row = tr && tr.parentElement.children[tr.rowIndex - 1 + d[0]], n = row?.children[td.cellIndex + d[1]]?.querySelector('button, input, select'); if (n) { e.preventDefault(); n.focus(); } });
+$('tb').addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (!b) return; const c = shown[b.dataset.c], k = b.dataset.k, w = ROWS.find((r) => r[0] === k), f = fixes[c.at + c.day + k];
+  $('pop').innerHTML = `<form class="ui-stack" novalidate><div><b>${w[1]}, ${c.day} ${c.at}</b><p class="quiet">${f ? `Was ${f}, corrected by you at 2:40 pm` : c.mid ? 'Read by the monitor' : `Written down by ${c.by}`}</p></div><div class="ui-field"><label class="ui-label" for="fx">Correct it</label><input class="ui-input" id="fx" value="${show(k, c)}" autocomplete="off"><p class="ui-error" id="fe" hidden>That cannot be right</p></div><button class="ui-btn">Save correction</button></form>`; ui.show($('pop'), b);
+  $('pop').firstChild.addEventListener('submit', (ev) => { ev.preventDefault(); const [a, d] = $('fx').value.split('/'), n = num(a), dn = num(d || ''); if (!(n >= LIM[k][0] && n <= LIM[k][1]) || (k === 'sys' && !(dn >= 20 && dn < n))) { $('fe').hidden = false; return $('fx').focus(); } const was = show(k, c), old = [c[k], c.dia], id = c.at + c.day + k; ui.hide($('pop')); if (String(show(k, k === 'sys' ? { sys: n, dia: dn } : { [k]: n })) === was) return; fixes[id] = was; c[k] = n; if (k === 'sys') c.dia = dn; draw(); $('tb').querySelector(`[data-c="${b.dataset.c}"][data-k="${k}"]`).focus(); ui.toast(`Corrected. ${was} stays in the history.`, { action: 'Undo', onAction() { c[k] = old[0]; c.dia = old[1]; delete fixes[id]; draw(); } }); }); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const v = val(), bad = ROWS.find(([k]) => off(k, v)), any = ROWS.some(([k]) => Number.isFinite(v[k])); $('err').hidden = !(bad || !any); if (bad || !any) { $('err').textContent = !any ? 'Type at least one reading' : bad[0] === 'sys' ? 'Blood pressure: two numbers such as 120/80' : `${bad[1]}: from ${LIM[bad[0]][0]} to ${LIM[bad[0]][1]}`; return $('n-' + (bad ? bad[0] : 'resp')).focus(); }
+  const c = { ...NOW, ...v }; cols.push(c); const keep = now; saved = true; draw(); end(); ui.toast('2:40 pm saved', { action: 'Undo', onAction() { cols.pop(); saved = false; now = keep; draw(); end(); } }); });
+if (['default', 'every-hour'].includes(S)) now = { resp: '22', spo2: '94', sys: '118/68' };
+if (S === 'corrected') fixes['10:00 amMonpulse'] = '9';
+if (S === 'saved') { cols.push(NOW); saved = true; }
+draw(); end(); addEventListener('load', end);
+</script>
+</body>
+</html>

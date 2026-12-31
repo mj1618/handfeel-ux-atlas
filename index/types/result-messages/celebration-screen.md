@@ -80,3 +80,4 @@ The same. The picture and the text stand at the top, the two buttons at the bott
 - [Milestone card to share](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/milestone-card.md): A card on the overview with the number you reached. Share it, or hide it.
 - [Large result panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/result-panel.md): A big coloured box on top of the page says how it ended, with a reference number.
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Badge award pop-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/badge-award.md) in Badges, ranks and streaks: The moment you earn it: one large badge, what it is for, and Share.

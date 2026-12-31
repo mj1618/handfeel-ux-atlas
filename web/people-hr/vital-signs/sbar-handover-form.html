@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBAR handover form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.p1 { background: color-mix(in oklab, var(--warn) 13%, var(--surface)); } .p2 { background: color-mix(in oklab, var(--warn) 27%, var(--surface)); } .p3 { background: var(--bad); color: var(--surface); }
+.score { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--r-md); font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-press); } .score.s3 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .score.s2 { border: 3px solid var(--warn); } .score.none { border-style: dashed; color: var(--text-muted); }
+
+/* ---- this option ---- */
+.wrap { max-width: 1040px; gap: var(--sp-5); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-10); align-items: start; }
+.part { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .part:first-child { padding-top: 0; } .part .l { grid-row: 1 / 5; font-size: var(--fs-32); line-height: 36px; font-weight: var(--fw-strong); color: var(--text-muted); } .part.is-in .l { color: var(--accent); } .part label, .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .part .ui-textarea { min-height: 68px; field-sizing: content; margin-top: var(--sp-1); }
+.auto { display: flex; gap: var(--sp-2); align-items: flex-start; font-size: var(--fs-13); line-height: 20px; margin: 0; } .auto .ui-icon { flex: none; margin-top: 2px; }
+.side { display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-6); } .side .now { display: flex; gap: var(--sp-3); align-items: center; }
+.say { margin: 0; white-space: pre-line; line-height: 22px; font-size: var(--fs-16); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; } .foot p { flex: 1 1 200px; }
+.back { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { position: static; order: -1; gap: var(--sp-2); } .side dl { display: none; } .part { grid-template-columns: 28px minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); } .part .l { font-size: var(--fs-24); line-height: 26px; } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="sub"></p></header>
+  <div class="ui-alert ui-alert--warn" id="chg" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">New readings since you wrote this</p><p>The score is now 7. The line in Situation is up to date. Check that your own words still fit.</p></div></div>
+  <div class="two"><div class="stack"><form id="w" class="stack" novalidate><div id="parts"></div><div class="foot"><p class="p ui-muted" id="st" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Hand over to Amara</button></div></form>
+      <div id="r" class="stack"><div id="read"></div><form class="back" id="bk" novalidate><div class="ui-field"><label class="ui-label" for="first">Say it back: what do you do first?</label><input class="ui-input" id="first" autocomplete="off" placeholder="In your own words"><p class="ui-error" id="fe" hidden>Write it in a few words. Imogen reads it before she goes.</p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Take over Walter</button><button class="ui-btn ui-btn--lg" type="button" id="ask">Ask Imogen</button></div></form>
+        <form class="back" id="q" hidden novalidate><div class="ui-field"><label class="ui-label" for="qt">Your question to Imogen</label><textarea class="ui-textarea" id="qt" rows="2"></textarea></div><div class="foot"><button class="ui-btn ui-btn--primary">Send question</button><button class="ui-btn" type="button" id="qx">Cancel</button></div></form></div>
+      <div id="ok" class="stack"><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Amara Osei took over at 3:04 pm</p><p id="said"></p></div></div></div></div>
+    <aside class="side" aria-label="Patient"><div class="now"><span class="score s2" id="sc">5</span><span class="ui-two ui-two--wrap"><b>Score <span id="scw">5</span></b><small id="scs">2:40 pm, was 3 at 12:00 pm</small></span></div><dl class="ui-dl ui-dl--start" id="v"></dl><button class="ui-btn ui-btn--sm" id="peek" style="justify-self:start" hidden>See what Amara sees</button></aside></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Points as in the National Early Warning Score 2: [up to, points]. key, name, unit, steps, lowest and highest possible, jump worth a question */
+const SIGNS = [
+  ['resp', 'Breaths', 'a minute', [[8, 3], [11, 1], [20, 0], [24, 2], [999, 3]], 4, 60, 8],
+  ['spo2', 'Oxygen', '%', [[91, 3], [93, 2], [95, 1], [100, 0]], 50, 100, 5],
+  ['sys', 'Blood pressure', 'mmHg', [[90, 3], [100, 2], [110, 1], [219, 0], [999, 3]], 40, 280, 30],
+  ['pulse', 'Pulse', 'a minute', [[40, 3], [50, 1], [90, 0], [110, 1], [130, 2], [999, 3]], 20, 250, 30],
+  ['temp', 'Temperature', '°C', [[35, 3], [36, 1], [38, 0], [39, 1], [99, 2]], 30, 43, 1.5],
+];
+const WHO = { name: 'Walter Okonkwo-Hale', bed: 2, age: 78, why: 'Pneumonia, day 2' };
+const PAST = [
+  ['Sun', '2:00 pm', 17, 97, 136, 80, 78, 37.2, 2, 14], ['Sun', '6:00 pm', 18, 97, 134, 78, 80, 37.4, 2, 18], ['Sun', '10:00 pm', 18, 97, 132, 78, 84, 37.6, 2, 22],
+  ['Mon', '2:00 am', 18, 96, 130, 76, 82, 37.9, 1, 26], ['Mon', '6:00 am', 19, 96, 126, 74, 86, 37.8, 2, 30], ['Mon', '10:00 am', 20, 95, 124, 72, 90, 38.2, 3, 34], ['Mon', '12:00 pm', 20, 95, 120, 70, 92, 38.4, 3, 36],
+].map(([day, at, resp, spo2, sys, dia, pulse, temp, pain, h]) => ({ day, at, resp, spo2, sys, dia, pulse, temp, pain, h, awake: true, by: h < 24 ? 'Tomasz Lis' : h < 32 ? 'Amara Osei' : 'Imogen Kerr' }));
+const NOW = { day: 'Mon', at: '2:40 pm', resp: 22, spo2: 94, sys: 118, dia: 68, pulse: 96, temp: 38.6, pain: 4, h: 38.67, awake: true, by: 'Imogen Kerr' };
+const LAST = PAST.at(-1);
+const pts = (k, n) => { const s = SIGNS.find((x) => x[0] === k); return s && Number.isFinite(n) ? s[3].find(([to]) => n <= to)?.[1] ?? 0 : 0; };
+const total = (v) => SIGNS.reduce((a, [k]) => a + pts(k, v[k]), 0) + (v.awake === false ? 3 : 0) + (v.o2 ? 2 : 0);
+const full = (v) => SIGNS.every(([k]) => Number.isFinite(v[k]));
+const level = (v) => { const n = total(v), three = v.awake === false || SIGNS.some(([k]) => pts(k, v[k]) === 3); return n >= 7 ? ['s3', 'Call the emergency team now', 'Next check in 15 minutes'] : n >= 5 || three ? ['s2', 'Get a doctor within the hour', 'Next check in 1 hour'] : n ? ['s1', 'The nurse decides', 'Next check in 4 hours'] : ['s0', 'All as it should be', 'Next check in 12 hours']; };
+const show = (k, v) => !Number.isFinite(v[k]) ? '' : k === 'temp' ? v.temp.toFixed(1) : k === 'sys' ? `${v.sys}/${v.dia ?? ''}` : String(v[k]);
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+
+/* ---- this option ---- */
+const S = ui.state, newer = S === 'changed-since', late = { ...NOW, resp: 25, pulse: 112, at: '2:58 pm' }, V = newer ? late : NOW;
+const PARTS = [
+  ['s', 'Situation', 'What is happening now?', 'Walter breathes faster and his fever is up since the morning. He gets tired when he talks.', () => `Score ${total(V)} at ${V.at}, was ${total(LAST)}. Breaths ${V.resp}, oxygen ${V.spo2} %, temperature ${V.temp.toFixed(1)} °C`],
+  ['b', 'Background', 'What must one know about him?', 'Lives alone, walks with a stick. His daughter Ngozi visits at 5 pm.', () => 'In since Sunday with pneumonia. Antibiotic amoxicillin with clavulanic acid, second day. No allergies. Wants full treatment'],
+  ['a', 'Assessment', 'What do you think is wrong?', 'I think the antibiotic does not work well enough.', null],
+  ['r', 'Recommendation', 'What must the next shift do, and by when?', '1. Dr Marsh sees him by 3:30 pm. Call again if she does not come.\n2. Check him every hour, next at 3:40 pm.\n3. If oxygen falls below 92 %, call the emergency team.', null],
+];
+let own = Object.fromEntries(PARTS.map(([k, , , t]) => [k, t])), view = S === 'incoming' ? 'read' : S === 'taken-over' ? 'done' : S === 'waiting' ? 'sent' : 'write', back = 'Call Dr Marsh if she is not here by 3:30 pm, then check him at 3:40 pm.'; if (S === 'nothing-to-do-yet') own.r = ''; if (S === 'empty') for (const k in own) own[k] = '';
+const auto = (f) => f ? `<p class="auto"><span>${ui.icon('link', 'sm')}</span><span>${f()}. <span class="ui-muted">From the record</span></span></p>` : '';
+$('parts').innerHTML = PARTS.map(([k, w, q, , f]) => `<div class="part" id="p-${k}"><span class="l" aria-hidden="true">${w[0]}</span><label for="t-${k}">${w}</label><p class="quiet" id="q-${k}">${q}</p>${auto(f)}<div><textarea class="ui-textarea" id="t-${k}" aria-describedby="q-${k}">${esc(own[k])}</textarea><p class="ui-error" id="e-${k}" hidden></p></div></div>`).join('');
+function tell() { let n = 0; for (const [k] of PARTS) { own[k] = $('t-' + k).value; const on = !!own[k].trim(); n += on; $('p-' + k).classList.toggle('is-in', on); if (on) $('e-' + k).hidden = true; } $('st').textContent = view === 'sent' ? 'Waiting for Amara. You are responsible until she takes over.' : n === 4 ? 'All four parts are filled in.' : `${n} of 4 parts filled in. Saved as you type.`; }
+function draw() {
+  $('w').hidden = !['write', 'sent'].includes(view); $('r').hidden = view !== 'read'; $('ok').hidden = view !== 'done'; $('peek').hidden = view !== 'sent'; $('chg').hidden = !newer || view === 'done';
+  $('h').textContent = view === 'read' ? 'Walter Okonkwo-Hale, from Imogen' : view === 'done' ? 'Walter is handed over' : 'Hand over Walter Okonkwo-Hale'; $('sub').textContent = view === 'read' ? 'Bed 2, 78 years. Written at 2:52 pm for Amara Osei, late shift' : 'Bed 2, 78 years. To Amara Osei, late shift from 3:00 pm';
+  for (const [k] of PARTS) $('t-' + k).readOnly = view === 'sent'; $('send').textContent = view === 'sent' ? 'Change it' : 'Hand over to Amara'; $('send').className = `ui-btn ui-btn--lg${view === 'sent' ? '' : ' ui-btn--primary'}`;
+  $('read').innerHTML = PARTS.map(([k, w, , , f]) => `<div class="part is-in"><span class="l" aria-hidden="true">${w[0]}</span><h2>${w}</h2>${auto(f)}<p class="say">${esc(own[k])}</p></div>`).join(''); $('said').textContent = `She said back: “${back}”`; tell();
+}
+$('sc').textContent = $('scw').textContent = total(V); $('sc').className = `score ${level(V)[0]}`; $('scs').textContent = `${V.at}, was ${total(newer ? NOW : LAST)} at ${newer ? '2:40' : '12:00'} pm`;
+$('v').innerHTML = SIGNS.map(([k, w]) => `<dt>${w}</dt><dd>${show(k, V)}</dd>`).join('');
+$('w').addEventListener('input', tell);
+$('w').addEventListener('submit', (e) => { e.preventDefault(); if (view === 'sent') { view = 'write'; draw(); return $('t-s').focus(); } const gone = PARTS.filter(([k]) => !own[k].trim()); for (const [k, w] of PARTS) { $('e-' + k).hidden = !gone.some((g) => g[0] === k); $('e-' + k).textContent = k === 'r' ? 'Say what to do and by when. If nothing, write “Nothing special”.' : `Write one line for ${w.toLowerCase()}.`; } if (gone.length) return $('t-' + gone[0][0]).focus(); view = 'sent'; draw(); $('h').focus(); ui.toast('Amara has it now', { action: 'Take back', onAction() { view = 'write'; draw(); } }); });
+$('peek').addEventListener('click', () => { view = 'read'; draw(); $('h').focus(); scrollTo(0, 0); });
+$('bk').addEventListener('submit', (e) => { e.preventDefault(); const t = $('first').value.trim(); $('fe').hidden = !!t; if (!t) return $('first').focus(); back = t; view = 'done'; draw(); $('h').focus(); scrollTo(0, 0); });
+const asking = (on) => { $('q').hidden = !on; $('bk').hidden = on; (on ? $('qt') : $('ask')).focus(); };
+$('ask').addEventListener('click', () => asking(true)); $('qx').addEventListener('click', () => asking(false));
+$('q').addEventListener('submit', (e) => { e.preventDefault(); if (!$('qt').value.trim()) return $('qt').focus(); $('qt').value = ''; asking(false); ui.toast('Imogen has your question. She is still responsible.'); });
+draw();
+</script>
+</body>
+</html>

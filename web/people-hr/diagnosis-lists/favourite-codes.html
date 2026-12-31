@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favourite codes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 180px; min-width: 0; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin: 0; } .line > .ui-icon { flex: none; margin-top: 1px; }
+.code { font-family: var(--font-mono); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* what is recorded for this visit */
+.visit { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-2); } .visit ol { list-style: none; margin: 0; padding: 0; } .visit li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .visit li > span { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1040px; padding-bottom: 150px; }
+.groups { columns: 3 260px; column-gap: var(--sp-8); } .grp { break-inside: avoid; margin: 0 0 var(--sp-6); } .grp h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+.it { border-top: 1px solid var(--line); } .it > label, .it > .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; cursor: pointer; } .it > .row { grid-template-columns: minmax(0, 1fr) auto auto; cursor: default; } .it > label:hover { background: var(--wash-1); } .it .code { color: var(--text-muted); } .it.is-on { font-weight: var(--fw-medium); }
+.sides { display: flex; gap: 6px; padding: 0 0 10px 30px; }
+.bar { position: fixed; z-index: 4; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); } .bar > div { max-width: 1040px; margin: 0 auto; padding: var(--sp-3) var(--sp-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .bar p { margin: 0; flex: 1 1 260px; overflow-wrap: anywhere; } .bar[hidden] { display: none; }
+.edit { max-width: 420px; }
+.saved { display: grid; gap: var(--sp-4); justify-items: start; } .saved .visit { width: 100%; max-width: 560px; }
+@media (max-width: 640px) { .it > label, .it > .row { min-height: 48px; } .bar > div { padding: var(--sp-3) var(--sp-4); } .bar .ui-btn { width: 100%; } .bar p { flex-basis: 100%; } .sides .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1">What did you treat today?</h1><p class="quiet">Harriet Lindqvist, 58</p></div><button class="ui-btn" id="edit">Edit favourites</button></header>
+  <div id="adder" class="edit ui-field" hidden><label class="ui-label" for="add">Add a favourite</label><div class="ui-combo" data-ui-combo id="add-c"><div class="ui-control"><input class="ui-input" id="add" placeholder="Name or code" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show codes"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Codes" id="add-l"></div></div></div>
+  <div id="main"></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<div class="bar" id="bar" data-ui-foot hidden><div><p id="sum"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save"></button></div></div>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, S = ui.state, D = ui.date;
+const PATIENT = 'Harriet Lindqvist, 58';
+/* Real codes and titles from ICD-10-CM 2026. [code, what people call it, official title] */
+const CODES = Object.fromEntries([
+  ['I10', 'High blood pressure', 'Essential (primary) hypertension'], ['I21.9', 'Heart attack', 'Acute myocardial infarction, unspecified'], ['I25.2', 'Heart attack in the past', 'Old myocardial infarction'],
+  ['I25.10', 'Coronary artery disease', 'Atherosclerotic heart disease of native coronary artery without angina pectoris'], ['I48.91', 'Atrial fibrillation', 'Unspecified atrial fibrillation'], ['I50.9', 'Heart failure', 'Heart failure, unspecified'],
+  ['E11.9', 'Type 2 diabetes', 'Type 2 diabetes mellitus without complications'], ['E11.65', 'Type 2 diabetes with high sugar', 'Type 2 diabetes mellitus with hyperglycemia'], ['E11.22', 'Type 2 diabetes with kidney disease', 'Type 2 diabetes mellitus with diabetic chronic kidney disease'], ['E10.9', 'Type 1 diabetes', 'Type 1 diabetes mellitus without complications'], ['R73.03', 'Prediabetes', 'Prediabetes'],
+  ['E78.00', 'High cholesterol', 'Pure hypercholesterolemia, unspecified'], ['E78.5', 'High blood fats', 'Hyperlipidemia, unspecified'], ['E03.9', 'Underactive thyroid', 'Hypothyroidism, unspecified'], ['E66.9', 'Obesity', 'Obesity, unspecified'], ['E55.9', 'Low vitamin D', 'Vitamin D deficiency, unspecified'], ['D50.9', 'Iron deficiency anaemia', 'Iron deficiency anemia, unspecified'],
+  ['J45.909', 'Asthma', 'Unspecified asthma, uncomplicated'], ['J45.30', 'Mild persistent asthma', 'Mild persistent asthma, uncomplicated'], ['J44.9', 'COPD', 'Chronic obstructive pulmonary disease, unspecified'], ['J00', 'Common cold', 'Acute nasopharyngitis [common cold]'], ['J06.9', 'Upper airway infection', 'Acute upper respiratory infection, unspecified'], ['J02.9', 'Sore throat', 'Acute pharyngitis, unspecified'], ['J01.90', 'Sinus infection', 'Acute sinusitis, unspecified'], ['J20.9', 'Acute bronchitis', 'Acute bronchitis, unspecified'], ['J30.1', 'Hay fever', 'Allergic rhinitis due to pollen'], ['J18.9', 'Pneumonia', 'Pneumonia, unspecified organism'], ['R05.1', 'Cough, new', 'Acute cough'],
+  ['M17.11', 'Knee arthritis, right', 'Unilateral primary osteoarthritis, right knee'], ['M17.12', 'Knee arthritis, left', 'Unilateral primary osteoarthritis, left knee'], ['M17.0', 'Knee arthritis, both', 'Bilateral primary osteoarthritis of knee'], ['M25.561', 'Knee pain, right', 'Pain in right knee'], ['M25.562', 'Knee pain, left', 'Pain in left knee'], ['M54.50', 'Low back pain', 'Low back pain, unspecified'], ['M54.2', 'Neck pain', 'Cervicalgia'], ['M10.9', 'Gout', 'Gout, unspecified'], ['S93.401A', 'Sprained ankle, right', 'Sprain of unspecified ligament of right ankle, initial encounter'], ['S93.402A', 'Sprained ankle, left', 'Sprain of unspecified ligament of left ankle, initial encounter'],
+  ['G43.909', 'Migraine', 'Migraine, unspecified, not intractable, without status migrainosus'], ['R51.9', 'Headache', 'Headache, unspecified'], ['R42', 'Dizziness', 'Dizziness and giddiness'], ['R07.9', 'Chest pain', 'Chest pain, unspecified'], ['R53.83', 'Tiredness', 'Other fatigue'], ['F41.9', 'Anxiety', 'Anxiety disorder, unspecified'], ['F41.1', 'Generalised anxiety', 'Generalized anxiety disorder'], ['F32.A', 'Depression', 'Depression, unspecified'], ['G47.33', 'Sleep apnoea', 'Obstructive sleep apnea (adult) (pediatric)'],
+  ['K21.9', 'Acid reflux', 'Gastro-esophageal reflux disease without esophagitis'], ['K59.00', 'Constipation', 'Constipation, unspecified'], ['N39.0', 'Urinary infection', 'Urinary tract infection, site not specified'], ['H66.91', 'Ear infection, right', 'Otitis media, unspecified, right ear'], ['H66.92', 'Ear infection, left', 'Otitis media, unspecified, left ear'], ['L20.9', 'Eczema', 'Atopic dermatitis, unspecified'], ['L70.0', 'Acne', 'Acne vulgaris'], ['L03.115', 'Skin infection, right leg', 'Cellulitis of right lower limb'], ['L03.116', 'Skin infection, left leg', 'Cellulitis of left lower limb'], ['Z00.00', 'Yearly check-up', 'Encounter for general adult medical examination without abnormal findings'], ['Z23', 'Vaccination', 'Encounter for immunization']
+].map(([c, say, title]) => [c, { code: c, say, title }]));
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+
+/* ---- this option ---- */
+/* An entry is one code, or a problem with a side: then the side is asked right there. */
+const SIDED = { knee: ['Knee arthritis', { Right: 'M17.11', Left: 'M17.12', Both: 'M17.0' }], pain: ['Knee pain', { Right: 'M25.561', Left: 'M25.562' }], ankle: ['Sprained ankle', { Right: 'S93.401A', Left: 'S93.402A' }], ear: ['Ear infection', { Right: 'H66.91', Left: 'H66.92' }], leg: ['Skin infection, leg', { Right: 'L03.115', Left: 'L03.116' }] };
+const CLINIC = () => [['Check-ups', ['Z00.00', 'Z23']], ['Heart, sugar, weight', ['I10', 'E11.9', 'E78.00', 'E03.9', 'E66.9']], ['Colds and breathing', ['J00', 'J02.9', 'J01.90', 'J30.1', 'J45.909', 'ear']], ['Bones and joints', ['M54.50', 'knee', 'pain', 'ankle']], ['Mind and head', ['F41.9', 'F32.A', 'G43.909', 'R51.9']], ['Skin, stomach, bladder', ['L20.9', 'leg', 'K21.9', 'N39.0']]];
+let favs = S === 'first-day' ? [] : CLINIC(), chosen = [], side = {}, editing = S === 'editing', done = false, need = '';
+const label = (k) => SIDED[k] ? SIDED[k][0] : CODES[k].say, real = (k) => SIDED[k] ? SIDED[k][1][side[k]] : k, full = (k) => SIDED[k] && side[k] ? `${label(k)}, ${side[k].toLowerCase()}` : label(k);
+function draw() {
+  $('h').textContent = done ? 'Saved for this visit' : editing ? 'Edit favourites' : 'What did you treat today?'; $('edit').textContent = editing ? 'Done' : 'Edit favourites'; $('edit').hidden = done || !favs.length; $('adder').hidden = !editing;
+  $('main').innerHTML = done ? `<div class="saved"><section class="visit" style="border:0;padding:0"><ol>${chosen.map((k) => `<li><span class="code">${real(k)}</span><span>${full(k)}</span><span></span></li>`).join('')}</ol></section><button class="ui-btn" id="change">Change</button></div>`
+    : !favs.length ? `<div class="ui-empty"><h2 class="h2">No favourites yet</h2><p>Start with the 25 problems your clinic records most, then remove what you never use.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="start">Use the clinic’s list</button></div></div>`
+    : `<div class="groups">${favs.map(([g, ks], gi) => `<section class="grp"><h2>${g}</h2>${ks.map((k) => { const on = chosen.includes(k); return editing ? `<div class="it"><div class="row"><span>${label(k)}</span><span class="code">${SIDED[k] ? '' : k}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-drop="${k}" data-g="${gi}" aria-label="Remove ${label(k)}">${icon('x', 'sm')}</button></div></div>` : `<div class="it ${on ? 'is-on' : ''}"><label><input class="ui-check" type="checkbox" data-k="${k}" ${on ? 'checked' : ''}><span>${label(k)}</span><span class="code">${SIDED[k] ? (on && side[k] ? real(k) : '') : k}</span></label>${on && SIDED[k] ? `<div class="sides" role="group" aria-label="Which side, ${label(k)}">${Object.keys(SIDED[k][1]).map((s) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" data-side="${s}" data-of="${k}" aria-pressed="${side[k] === s}">${s}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</section>`).join('')}</div>`;
+  if ($('start')) $('start').onclick = () => { favs = CLINIC(); draw(); $('h').focus(); }; if ($('change')) $('change').onclick = () => { done = false; draw(); $('h').focus(); }; bar(); }
+function bar() { const open = chosen.filter((k) => SIDED[k] && !side[k]); $('bar').hidden = done || editing || !chosen.length; document.documentElement.style.setProperty('--bar-bottom', $('bar').hidden ? '0px' : '110px');
+  $('sum').innerHTML = need && open.includes(need) ? `<span class="line" role="alert">${icon('alert')}<span><b>${label(need)}:</b> choose a side first</span></span>` : chosen.map((k, i) => i ? full(k) : `<b>${full(k)}</b>${chosen.length > 1 ? ' (main)' : ''}`).join(', '); $('save').textContent = chosen.length === 1 ? 'Save 1 diagnosis' : `Save ${chosen.length} diagnoses`; }
+$('main').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) chosen.push(k); else { chosen = chosen.filter((x) => x !== k); delete side[k]; } need = ''; draw(); const el = $('main').querySelector(`[data-k="${k}"]`); el.focus({ preventScroll: true }); });
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.side) { side[b.dataset.of] = b.dataset.side; need = ''; draw(); $('main').querySelector(`[data-of="${b.dataset.of}"][data-side="${b.dataset.side}"]`).focus({ preventScroll: true }); }
+  if (b.dataset.drop) { const was = favs.map(([g, k]) => [g, [...k]]), k = b.dataset.drop, all = [...$('main').querySelectorAll('[data-drop]')], i = all.indexOf(b); favs[+b.dataset.g][1] = favs[+b.dataset.g][1].filter((x) => x !== k); favs = favs.filter(([, ks]) => ks.length); chosen = chosen.filter((x) => x !== k); if (!favs.length) editing = false; draw(); const rest = $('main').querySelectorAll('[data-drop]'); (rest[Math.min(i, rest.length - 1)] || $('start')).focus({ preventScroll: true }); ui.toast(`${label(k)} removed`, { action: 'Undo', onAction() { favs = was; draw(); } }); } });
+$('edit').onclick = () => { editing = !editing; draw(); };
+$('add-l').innerHTML = Object.values(CODES).filter((c) => !/, (right|left|both)/.test(c.say)).map((c) => `<div class="ui-option" role="option" data-value="${c.code}" data-label="${c.say}"><span class="ui-option__text">${c.say}</span><span class="ui-option__end code">${c.code}</span></div>`).join('');
+$('add-c').addEventListener('ui:change', (e) => { const c = e.detail.value; if (!c) return; if (favs.some(([, k]) => k.includes(c))) ui.toast(`${CODES[c].say} is already there`); else { let g = favs.find(([n]) => n === 'Added by you'); if (!g) favs.unshift(g = ['Added by you', []]); g[1].push(c); draw(); ui.toast(`${CODES[c].say} added`); } queueMicrotask(() => $('add-c').uiSet('')); });
+$('save').onclick = () => { const k = chosen.find((x) => SIDED[x] && !side[x]); if (k) { need = k; draw(); const b = $('main').querySelector(`[data-of="${k}"]`); b.scrollIntoView({ block: 'center' }); return b.focus({ preventScroll: true }); } done = true; draw(); scrollTo(0, 0); $('h').focus(); ui.settle($('main')); };
+if (['two-chosen', 'side-missing', 'saved'].includes(S)) chosen = ['E11.9', 'I10']; if (S === 'side-missing') { chosen.push('knee'); need = 'knee'; } if (S === 'saved') { chosen.push('knee'); side.knee = 'Left'; done = true; } draw();
+</script>
+</body>
+</html>

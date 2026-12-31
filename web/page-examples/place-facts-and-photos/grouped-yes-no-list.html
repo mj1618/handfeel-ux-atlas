@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped yes and no list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1104px; margin-inline: auto; padding: 32px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 2px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* this option */
+.groups { columns: 3 260px; column-gap: 48px; } .group { break-inside: avoid; padding-bottom: 28px; } .group h2 { font-size: var(--fs-16); line-height: var(--lh-16); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.group li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; padding: 6px 0; } .group small { grid-column: 2; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); } .no { color: var(--text-muted); }
+.end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--line); padding-top: 16px; } #more { display: none; }
+@media (max-width: 640px) { .short .group:nth-child(n+4) { display: none; } .short #more { display: flex; } .group { padding-bottom: 20px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1>What Marlow Street Cafe has</h1><p><span id="when">Confirmed by the cafe on 12 November 2026</span></p></div></header>
+<div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Last confirmed in March 2024</p><p>Parking, payment and access may have changed. Call before you go: 03 5550 0142.</p></div></div>
+<div id="list" class="short"><div class="groups" id="groups"></div><button class="ui-btn ui-btn--block" id="more"></button></div>
+<div class="end"><p class="ui-muted" id="unknown"></p><button class="ui-btn ui-btn--sm" data-ui-dialog="wrong">Report a wrong fact</button></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="wrong"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Report a wrong fact</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<form id="form"><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="which">Which fact?</label><span class="ui-select"><select id="which" autofocus></select></span></div><fieldset class="ui-choices"><legend id="is">What did you find?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="is" value="yes"><span>They have it</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="is" value="no"><span>They do not have it</span></label></fieldset><p class="ui-error" id="is-e" hidden><i data-ui-icon="alert sm"></i><span>Choose what you found</span></p></div>
+<div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send to the cafe</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, icon = (n, s) => String(ui.icon(n, s));
+/* yes: true, false or null for not known */
+const FACTS = [
+  ['Getting in', [['wheel', 'Step-free entry', true, 'Side door with a ramp, 92 cm wide'], ['toilet', 'Accessible toilet', true, 'Ground floor, with rails'], ['table', 'Tables a wheelchair fits under', true], ['ear', 'Hearing loop', false]]],
+  ['Parking', [['park', 'Marked space for disabled people', true, '40 m from the door'], ['bike', 'Bike racks', true], ['car', 'Car park', false, 'Street parking, $4 an hour until 6 pm']]],
+  ['Paying', [['card', 'Cards', true, 'No smallest amount'], ['mobile', 'Phone or watch', true], ['cash', 'Cash', false, 'Cards only since March 2026'], ['receipt', 'Splitting the bill', null]]],
+  ['Seating', [['sunshade', 'Outdoor seats', true, 'Five tables under umbrellas'], ['calendar', 'Booking a table', true, 'For five people or more'], ['chair', 'High chairs', true, 'Two'], ['plug', 'Power sockets', true, 'At the window tables']]],
+  ['Food and drink', [['leaf', 'Vegan dishes', true], ['wheat', 'Gluten-free dishes', true, 'Made in the same kitchen'], ['glass', 'Alcohol', false], ['bowl', 'Halal dishes', null]]],
+  ['Good to know', [['wifi', 'Free Wi-Fi', true], ['paw', 'Dogs', true, 'Outside only'], ['bag', 'Takeaway', true]]]];
+const few = ui.state === 'few-facts-known', old = ui.state === 'old-facts', reported = {};
+const KNOWN = ['Cards', 'Takeaway', 'Outdoor seats', 'Car park'];
+const of = (f) => few && !KNOWN.includes(f[1]) ? null : f[2];
+function draw() {
+  $('#groups').innerHTML = FACTS.map(([name, list]) => [name, list.filter((f) => of(f) !== null).sort((a, b) => of(b) - of(a))]).filter(([, l]) => l.length).map(([name, list]) => `<section class="group"><h2>${name}</h2><ul>${list.map((f) => `<li class="${of(f) ? 'yes' : 'no'}">${icon(of(f) ? 'check' : 'x')}<span><span class="ui-sr">${of(f) ? 'Yes: ' : ''}</span>${of(f) ? f[1] : 'No ' + f[1][0].toLowerCase() + f[1].slice(1)}</span>${f[3] && !few ? `<small>${f[3]}</small>` : ''}${reported[f[1]] ? '<small>You reported this. The cafe has been asked.</small>' : ''}</li>`).join('')}</ul></section>`).join('');
+  const all = FACTS.flatMap(([, l]) => l), un = all.filter((f) => of(f) === null).map((f) => f[1].toLowerCase());
+  $('#unknown').textContent = un.length > 4 ? `${un.length} facts are not known yet, among them step-free entry and toilets. Call 03 5550 0142 to ask.` : `Not known: ${un.join(', ')}. Call 03 5550 0142 to ask.`;
+  $('#more').textContent = `Show all ${all.length - un.length} facts`; if (few) $('#list').classList.remove('short');
+}
+$('#which').innerHTML = FACTS.map(([g, l]) => `<optgroup label="${g}">${l.map((f) => `<option>${f[1]}</option>`).join('')}</optgroup>`).join('');
+$('#more').onclick = () => { $('#list').classList.remove('short'); const next = $$('.group')[3]; next.tabIndex = -1; next.focus({ preventScroll: true }); };
+$('#form').onsubmit = (e) => { e.preventDefault(); const v = $('[name=is]:checked'); $('#is-e').hidden = !!v; if (!v) return $('[name=is]').focus(); const w = $('#which').value; reported[w] = v.value; ui.close('wrong'); draw(); ui.toast(`Sent to the cafe: ${w.toLowerCase()}`, { action: 'Undo', onAction() { delete reported[w]; draw(); } }); };
+$('#form').addEventListener('change', () => { $('#is-e').hidden = true; });
+if (few) $('#when').textContent = 'The cafe has not filled this in. These four come from its website.';
+if (old) { $('#old').hidden = false; $('#when').textContent = 'From the cafe'; }
+draw(); if (ui.state === 'report-a-wrong-fact') setTimeout(() => ui.open('wrong'));
+</script>
+</body>
+</html>

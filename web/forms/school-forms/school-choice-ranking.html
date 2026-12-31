@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder City: choose your schools in order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; margin-top: 36px; align-items: start; } .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 12px; }
+.pick { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); margin-bottom: 8px; } .pick .n { font-size: 32px; line-height: 40px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; } .pick.is-moving { box-shadow: var(--shadow); position: relative; z-index: 1; }
+.tools { display: flex; } .grip { cursor: grab; touch-action: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--text-muted); } .free { border: 1px dashed var(--line-press); border-radius: var(--r-lg); padding: 20px 16px; color: var(--text-muted); margin-bottom: 8px; }
+.near li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: center; } .near li:last-child { border-bottom: 1px solid var(--line); } .far { color: var(--warn); } .send { display: flex; gap: 16px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+.res li { display: grid; grid-template-columns: 32px 1fr; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--fs-16); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 24px; } } @media (max-width: 640px) { .who, .grip { display: none; } .pick { padding: 12px; grid-template-columns: 28px minmax(0, 1fr) auto; } .pick .n { font-size: 24px; } .send .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><span class="brand">Alder City school places</span><span class="end ui-muted ui-small who">Mila Novak, Year 7 in 2028</span></div></header>
+<main class="wrap" id="m"><h1>Put your schools in order</h1><p class="lead">You get one offer: the highest school on your list that has a place for Mila.</p>
+<div class="two"><section><div class="hd"><h2>Your list</h2><span class="ui-muted" id="count"></span></div><ol id="list"></ol><div id="note"></div><div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send my list</button><span class="ui-muted">Change it until Friday 15 January</span></div></section>
+<section><div class="hd"><h2>Schools near you</h2><span class="ui-muted">14 Banksia Street</span></div><ul class="near" id="near"></ul></section></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const crest = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h22v11c0 6-5 10-11 12C8 24 3 20 3 14Z" fill="currentColor"/><path d="M14 20v-9m0 4c-4 0-5-2-5-5 3 0 5 1 5 5Zm0-2c0-3 2-5 5-5 0 4-2 5-5 5Z" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', crest));
+/* this option */
+const S = [['bank', 'Banksia High School', 0.9, 1.4], ['harb', 'Harbour Road High School', 1.7, 2.6], ['stcl', 'St Clare\'s Girls School', 2.2, 1.9], ['nort', 'Northgate Science and Technology College', 3.1, 5.0], ['oldm', 'Old Mill High School', 4.4, 2.1], ['rive', 'Riverside Arts School', 5.2, 9.5]].map(([id, n, km, last]) => ({ id, n, km, last, near: km <= last }));
+const by = (i) => S.find((x) => x.id === i), MAX = 4; let list = [];
+const chance = (x) => x.near ? `Last year: a place for everyone up to ${x.last.toFixed(1)} km` : `<span class="far">Too far last year: places went up to ${x.last.toFixed(1)} km</span>`;
+function draw() {
+  $('#count').textContent = `${list.length} of ${MAX}`;
+  $('#list').innerHTML = list.map((i, k) => { const x = by(i); return `<li class="pick" data-id="${i}"><span class="n">${k + 1}</span><div><h3>${x.n}</h3><p class="ui-small ui-muted">${x.km} km. ${chance(x)}</p></div><div class="tools"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-mv="-1" aria-label="Move ${x.n} up" ${k ? '' : 'disabled'}><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-mv="1" aria-label="Move ${x.n} down" ${k < list.length - 1 ? '' : 'disabled'}><i data-ui-icon="arrow-down"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm aria-label="Take ${x.n} off"><i data-ui-icon="x"></i></button><span class="grip" aria-hidden="true">${ui.icon('grip')}</span></div></li>`; }).join('') + (list.length < MAX ? `<li class="free">${list.length ? `Room for ${MAX - list.length} more. More schools never lower your chance at the first.` : 'Add your favourite school first, even if a place there is not sure.'}</li>` : '');
+  $('#note').innerHTML = list.length && !list.some((i) => by(i).near) ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">You may get none of these</p><p>All were too far last year. Add ${S.find((x) => x.near).n} at the end to be safer.</p></div></div>` : '';
+  $('#near').innerHTML = S.filter((x) => !list.includes(x.id)).map((x) => `<li><div><h3>${x.n}</h3><p class="ui-small ui-muted">${x.km} km. ${chance(x)}</p></div><button class="ui-btn" data-add="${x.id}" ${list.length >= MAX ? 'disabled' : ''} aria-label="Add ${x.n}">Add</button></li>`).join('');
+}
+function move(i, by1) { const k = list.indexOf(i), t = Math.max(0, Math.min(list.length - 1, k + by1)); list.splice(k, 1); list.splice(t, 0, i); draw(); ui.say(`${by(i).n} is now number ${t + 1}`); const bs = $$(`[data-id="${i}"] [data-mv]`); const want = bs.find((b) => b.dataset.mv == by1); (want.disabled ? bs.find((b) => !b.disabled) : want)?.focus(); }
+$('#m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const row = b.closest('[data-id]')?.dataset.id;
+  if (b.dataset.add) { const x = b.dataset.add; list.push(x); draw(); ui.say(`${by(x).n} added as number ${list.length}`); ($('[data-add]:not(:disabled)') || $('#send')).focus({ preventScroll: true }); }
+  else if (b.dataset.mv) move(row, +b.dataset.mv);
+  else if (b.hasAttribute('data-rm')) { const k = list.indexOf(row), old = [...list]; list.splice(k, 1); draw(); ($$('[data-rm]')[Math.min(k, list.length - 1)] || $('[data-add]')).focus(); ui.toast(`${by(row).n} taken off`, { action: 'Undo', onAction() { list = old; draw(); } }); }
+  else if (b.id === 'send') { if (!list.length) return ui.toast('Add at least one school first', { kind: 'warn' }); sent(); }
+  else if (b.id === 'edit') show(); });
+$('#m').addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g) return; e.preventDefault(); const li = g.closest('li'); let y0 = e.clientY; li.classList.add('is-moving'); const mv = (v) => { li.style.transform = `translateY(${v.clientY - y0}px)`; const r = li.getBoundingClientRect(), mid = r.top + r.height / 2; const p = li.previousElementSibling, n = li.nextElementSibling; const hop = (fn) => { const a = li.offsetTop; fn(); y0 += li.offsetTop - a; li.style.transform = `translateY(${v.clientY - y0}px)`; }; if (p && mid < p.getBoundingClientRect().top + p.offsetHeight / 2) hop(() => p.before(li)); else if (n?.dataset.id && mid > n.getBoundingClientRect().top + n.offsetHeight / 2) hop(() => n.after(li)); $$('.pick').forEach((q, i) => { $('.n', q).textContent = i + 1; }); };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); list = $$('.pick').map((q) => q.dataset.id); draw(); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+const page = $('#m').innerHTML;
+function show() { $('#m').innerHTML = page; draw(); top1(); }
+function sent() { $('#m').innerHTML = `<div style="max-width:640px"><h1>Your list is sent</h1><p class="lead">You hear from us on Friday 12 February, by email and letter.</p><ol class="res" style="margin:28px 0">${list.map((i, k) => `<li><b>${k + 1}</b>${by(i).n}</li>`).join('')}</ol><button class="ui-btn" id="edit">Change the list</button><p class="ui-small ui-muted" style="margin-top:8px">Until Friday 15 January. The last list you send counts.</p></div>`; top1(); }
+document.addEventListener('ui:state', () => { list = { empty: [], full: ['nort', 'bank', 'harb', 'rive'], 'too-far': ['stcl', 'oldm'] }[ui.state] || ['nort', 'bank']; $('#m').innerHTML = page; draw(); if (ui.state === 'sent') sent(); });
+</script>
+</body>
+</html>

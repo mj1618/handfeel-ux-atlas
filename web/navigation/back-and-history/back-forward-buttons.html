@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back and forward buttons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 760px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.app { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .bar .ui-btn[aria-disabled="true"] { color: var(--text-muted); background: var(--surface-2); border-color: var(--line); cursor: default; } .bar nav { display: flex; gap: var(--sp-1); margin-left: var(--sp-4); min-width: 0; }
+.page { padding: var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; min-height: 380px; } .page .kind { color: var(--text-muted); }
+.go { width: 100%; display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .go:hover { background: var(--wash-1); } .go .ui-icon { flex: none; color: var(--text-muted); } .go span { flex: 1; min-width: 0; } .go small { color: var(--text-muted); font-size: var(--fs-13); }
+.links { display: grid; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .bar { padding: var(--sp-2) var(--sp-3); } .bar nav { margin-left: auto; } }
+#back, #fwd { height: 56px; min-width: 56px; border-color: var(--text); } #back .ui-icon, #fwd .ui-icon { width: 26px; height: 26px; } #back[aria-disabled="true"], #fwd[aria-disabled="true"] { border-color: var(--line); } .page { min-height: 260px; } .page h1 { font-size: var(--fs-20); line-height: 28px; } .to { display: none; } @media (max-width: 640px) { #fwd { display: none; } .bar nav [data-go="owes"] { display: none; } #back { width: auto; padding-inline: 12px; min-width: 0; } .to:not(:empty) { display: block; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; } }
+.forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); margin: 0; } .forms figure { margin: 0; display: grid; gap: var(--sp-2); justify-items: start; align-content: start; } .forms figcaption { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .forms .ui-btn[aria-disabled="true"] { color: var(--text-muted); background: var(--surface-2); border-color: var(--line); } .forms .ui-row { gap: var(--sp-2); }
+@media (max-width: 640px) { .forms { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="app"><div class="bar"><button class="ui-btn ui-btn--xl ui-btn--icon" id="back" data-ui-tip-side="bottom"><i data-ui-icon="arrow-left"></i><span class="to" id="to"></span></button><button class="ui-btn ui-btn--xl ui-btn--icon" id="fwd" data-ui-tip-side="bottom"><i data-ui-icon="arrow-right"></i></button><nav aria-label="Main"><button class="ui-btn ui-btn--ghost" data-go="customers">Customers</button><button class="ui-btn ui-btn--ghost" data-go="owes">Reports</button></nav></div><div class="page" id="page"></div></div>
+  <section class="forms" aria-label="The usual forms" inert id="forms"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+/* a small accounting app: eight pages that link to each other */
+const ICON = { Customer: 'building', Invoice: 'receipt', Quote: 'file', Report: 'chart', Project: 'folder', Product: 'box', List: 'users' };
+const PAGE = {
+  customers: { name: 'Customers', kind: 'List', to: ['bell', 'cedar', 'okafor', 'delta', 'fair', 'linden'] },
+  owes: { name: 'Who owes money', kind: 'Report', facts: [['Overdue', '$7,916.00'], ['Customers', '2']], to: ['inv76', 'inv81', 'cedar'] },
+  bell: { name: 'Bellbird Foods', kind: 'Customer', facts: [['Contact', 'Priya Raman'], ['Owes now', '$3,676.00']], to: ['inv76', 'q310', 'cold'] },
+  cedar: { name: 'Cedar Lane Bakery', kind: 'Customer', facts: [['Contact', 'Sofia Marino'], ['Owes now', '$4,240.00']], to: ['inv81', 'owes'] },
+  okafor: { name: 'Okafor and Daughters', kind: 'Customer', facts: [['Contact', 'Ada Okafor'], ['Owes now', '$0.00']], to: ['customers'] },
+  delta: { name: 'Delta Freight', kind: 'Customer', facts: [['Contact', 'Omar Haddad'], ['Owes now', '$0.00']], to: ['customers'] },
+  fair: { name: 'Fairview Hotel', kind: 'Customer', facts: [['Contact', 'Chloe Martin'], ['Owes now', '$0.00']], to: ['customers'] },
+  linden: { name: 'Linden Architects International', kind: 'Customer', facts: [['Contact', 'Paul Weber'], ['Owes now', '$0.00']], to: ['customers'] },
+  inv76: { name: 'INV-2176', kind: 'Invoice', of: 'Bellbird Foods', facts: [['Amount', '$3,676.00'], ['Due', '25 December, 3 days ago']], to: ['bell', 'cold'] },
+  inv81: { name: 'INV-2181', kind: 'Invoice', of: 'Cedar Lane Bakery', facts: [['Amount', '$4,240.00'], ['Due', '21 December, 7 days ago']], to: ['cedar', 'owes'] },
+  q310: { name: 'Quote Q-310', kind: 'Quote', of: 'Bellbird Foods', facts: [['Amount', '$18,450.00'], ['Open until', '15 January']], to: ['shelf', 'bell'] },
+  cold: { name: 'Cold room fit-out', kind: 'Project', of: 'Bellbird Foods', facts: [['Hours so far', '46'], ['Ends', '30 January']], to: ['q310', 'inv76'] },
+  shelf: { name: 'Steel shelving, 2 m', kind: 'Product', facts: [['Price', '$310.00'], ['In stock', '24']], to: ['q310'] } };
+const sub = (k) => PAGE[k].kind + (PAGE[k].of ? `, ${PAGE[k].of}` : '');
+const link = (k) => `<button class="go" data-go="${k}">${ui.icon(ICON[PAGE[k].kind])}<span>${esc(PAGE[k].name)}</span><small>${PAGE[k].kind}</small></button>`;
+let filter = '';
+function page(k) {
+  const p = PAGE[k];
+  if (k === 'customers') { $('#page').innerHTML = `<h1 id="ph" tabindex="-1">Customers</h1><div class="ui-control"><i class="ui-icon"></i><input class="ui-input" type="search" id="filter" aria-label="Find a customer" placeholder="Find a customer" value="${esc(filter)}"></div><div class="links" id="hits"></div>`; $('#page i').replaceWith(document.createRange().createContextualFragment(ui.icon('search'))); hits(); $('#filter').oninput = (e) => { filter = e.target.value; hits(); }; return; }
+  $('#page').innerHTML = `<div><h1 id="ph" tabindex="-1">${esc(p.name)}</h1><p class="kind">${esc(sub(k))}</p></div><dl class="ui-dl ui-dl--start">${p.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div class="links">${p.to.map(link).join('')}</div>`;
+}
+function hits() { const l = PAGE.customers.to.filter((k) => ui.matches(PAGE[k].name, filter)); $('#hits').innerHTML = l.map(link).join('') || '<p class="ui-muted" style="padding:12px 8px">No customer by that name.</p>'; }
+let stack = [{ k: 'customers' }], at = 0; const gone = new Set();
+const START = { default: [['customers', 'bell', 'inv76', 'cold'], 2], 'first-page': [['customers'], 0], 'page-was-deleted': [['customers', 'bell', 'inv76', 'cold'], 3], 'filter-kept': [['customers', 'bell'], 1] }[ui.state] || [['customers', 'bell', 'inv76', 'cold'], 2];
+stack = START[0].map((k) => ({ k })); at = START[1]; if (ui.state === 'page-was-deleted') { gone.add('inv76'); PAGE.cold.to = ['q310', 'bell']; PAGE.bell.to = ['q310', 'cold']; } if (ui.state === 'filter-kept') { stack[0].filter = 'bell'; }
+const next = (d) => { let i = at + d; while (stack[i] && gone.has(stack[i].k)) i += d; return stack[i] ? i : -1; };
+function buttons() {
+  for (const [id, d, word] of [['back', -1, 'Back'], ['fwd', 1, 'Forward']]) { const i = next(d), b = $('#' + id), t = i < 0 ? word : `${word} to ${PAGE[stack[i].k].name}`; b.setAttribute('aria-disabled', i < 0); b.setAttribute('aria-label', i < 0 ? `${word}, nothing there` : t); if (i < 0) b.removeAttribute('data-ui-tip'); else b.dataset.uiTip = t; }
+}
+function draw() { filter = stack[at].filter || ''; page(stack[at].k); buttons(); document.title = PAGE[stack[at].k].name; $('#to').textContent = next(-1) < 0 ? '' : PAGE[stack[next(-1)].k].name; }
+const keep = () => { stack[at].filter = filter; stack[at].y = scrollY; };
+function move(d) {
+  const i = next(d); if (i < 0) return; const over = stack.slice(Math.min(i, at) + 1, Math.max(i, at)).map((s) => PAGE[s.k].name);
+  keep(); at = i; draw(); scrollTo(0, stack[at].y || 0); ui.say(PAGE[stack[at].k].name);
+  if (over.length) ui.toast(`${over.join(' and ')} was deleted, so we skipped it`);
+}
+function open(k) { if (k === stack[at].k) return; keep(); stack = [...stack.slice(0, at + 1), { k }]; at++; draw(); scrollTo(0, 0); $('#ph').focus(); }
+$('#back').onclick = () => move(-1); $('#fwd').onclick = () => move(1);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) open(b.dataset.go); });
+addEventListener('keydown', (e) => { const d = ui.isKey(e, 'alt+left') || ui.isKey(e, 'mod+[') ? -1 : ui.isKey(e, 'alt+right') || ui.isKey(e, 'mod+]') ? 1 : 0; if (d) { e.preventDefault(); move(d); } });
+addEventListener('mouseup', (e) => { if (e.button === 3 || e.button === 4) { e.preventDefault(); move(e.button === 3 ? -1 : 1); } });
+const pair = (a, b) => `<span class="ui-row"><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Back" aria-disabled="${!a}">${ui.icon('arrow-left')}</button><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Forward" aria-disabled="${!b}">${ui.icon('arrow-right')}</button></span>`;
+$('#forms').innerHTML = [[pair(0, 0), 'Just opened'], [pair(1, 0), 'After a few pages'], [pair(1, 1), 'After going back'], [`<button class="ui-btn ui-btn--lg">${ui.icon('arrow-left')}Bellbird Foods</button>`, 'With the name, on a phone']].map(([a, t]) => `<figure>${a}<figcaption>${t}</figcaption></figure>`).join('');
+draw();
+</script>
+</body>
+</html>

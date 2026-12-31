@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a parcel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 1040px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: start; }
+.sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.size { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 16px; align-content: end; cursor: pointer; }
+.size > input { position: absolute; inset: 14px auto auto 14px; } .size .pic { grid-column: 1 / -1; height: 116px; display: grid; place-items: end center; margin-bottom: 10px; } .size .pic svg { width: 100%; height: 116px; }
+.size b { font-size: var(--fs-16); line-height: 24px; } .size .pr { font-size: var(--fs-16); line-height: 24px; } .size .q { grid-column: 1 / -1; }
+.f { fill: color-mix(in oklab, var(--c2) 34%, var(--surface)); } .s { fill: color-mix(in oklab, var(--c2) 52%, var(--surface)); } .l { fill: color-mix(in oklab, var(--c2) 22%, var(--surface)); } .f, .s, .l { stroke: color-mix(in oklab, var(--c2) 60%, var(--text)); stroke-width: 1; stroke-linejoin: round; } .bot { fill: var(--text-muted); }
+.sum { display: grid; gap: 12px; padding-top: 4px; } .sum .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum dl { display: grid; gap: 10px; } .sum dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .sum dd { overflow-wrap: anywhere; }
+.review > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; } .review > div:last-child { border-bottom: 1px solid var(--line); } .review dt { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .review dd { grid-column: 1; overflow-wrap: anywhere; } .review .ui-btn { grid-column: 2; grid-row: 1 / 3; }
+.paper { max-width: none; padding: 24px; display: grid; gap: 14px; color: var(--text); } .paper .to { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .paper svg { width: 100%; height: 72px; } .paper .no { font: 600 16px/24px var(--font-mono); text-align: center; }
+.done { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.steps { counter-reset: s; display: grid; gap: 12px; } .steps li { counter-increment: s; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .steps li::before { content: counter(s); font-weight: var(--fw-strong); }
+@media (max-width: 860px) { .two, .done { grid-template-columns: minmax(0, 1fr); gap: 24px; } .sum dl { display: none; } .sum { position: sticky; bottom: 0; order: 2; } .side { display: none; } }
+@media (max-width: 640px) { .size { padding: 12px; } .size .pic, .size .pic svg { height: 84px; } .size > input { inset: 10px auto auto 10px; } }
+@media print { main > *:not([data-view~="label"]), .done > :last-child, .done h1, #label-top { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<div data-view="book" class="g" style="gap:28px">
+  <ol class="ui-steps" id="steps"><li>Size</li><li>Address</li><li>Hand over</li><li>Pay</li></ol>
+  <div class="two">
+    <form id="form" class="g" style="gap:24px" novalidate>
+      <section data-step="0" class="g" style="gap:20px"><h1 tabindex="-1">How big is your parcel?</h1>
+        <div class="sizes" role="radiogroup" aria-label="Size of the parcel" aria-describedby="size-e" id="sizes"></div>
+        <p class="q">The bottle in the pictures is 30 cm tall.</p><p class="ui-error" id="size-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+        <div class="g"><button class="ui-btn ui-btn--ghost ui-btn--fold" type="button" id="m-b" data-ui-toggle="measure" aria-expanded="false" style="justify-self:start;margin-left:-12px">Not sure? Measure it</button>
+          <div id="measure" hidden class="g"><div class="ui-fields"><div class="ui-field is-third is-keep"><label class="ui-label" for="len">Length, cm</label><input class="ui-input" id="len" aria-describedby="len-e" inputmode="decimal" autocomplete="off"><p class="ui-error" id="len-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-third is-keep"><label class="ui-label" for="wid">Width, cm</label><input class="ui-input" id="wid" aria-describedby="wid-e" inputmode="decimal" autocomplete="off"><p class="ui-error" id="wid-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-third is-keep"><label class="ui-label" for="hei">Height, cm</label><input class="ui-input" id="hei" aria-describedby="hei-e" inputmode="decimal" autocomplete="off"><p class="ui-error" id="hei-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><p id="fits" role="status" class="q"></p></div></div></section>
+      <section data-step="1" class="g" style="gap:20px" hidden><h1 tabindex="-1">Where is it going?</h1>
+        <div class="ui-fields"><div class="ui-field "><label class="ui-label" for="who">Name</label><input class="ui-input" id="who" aria-describedby="who-e" autocomplete="off"><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field "><label class="ui-label" for="street">Street and number</label><input class="ui-input" id="street" aria-describedby="street-e" autocomplete="off"><p class="ui-error" id="street-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half"><label class="ui-label" for="sub">Suburb</label><input class="ui-input" id="sub" aria-describedby="sub-e" autocomplete="off"><p class="ui-error" id="sub-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field is-half"><label class="ui-label" for="pc">Postcode</label><input class="ui-input" id="pc" aria-describedby="pc-e" inputmode="numeric" maxlength="4" autocomplete="off"><p class="ui-error" id="pc-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field "><label class="ui-label" for="mob">Their mobile number</label><input class="ui-input" id="mob" aria-describedby="mob-h mob-e" type="tel" autocomplete="off"><p class="ui-help" id="mob-h">We text them the day it arrives.</p><p class="ui-error" id="mob-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+        <div class="g" style="gap:4px"><h2>From</h2><p>Imogen Kerr, 14 Harrow Street, Fitzroy 3065</p></div></section>
+      <section data-step="2" class="g" style="gap:20px" hidden><h1 tabindex="-1">How will you hand it over?</h1>
+        <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Hand over" id="ways"></div></section>
+      <section data-step="3" class="g" style="gap:20px" hidden><h1 tabindex="-1">Check and pay</h1><dl class="review" id="review"></dl><p class="ui-row"><i data-ui-icon="card"></i><span>Card ending 4471</span></p></section>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Continue</button><button class="ui-btn ui-btn--lg" type="button" id="back" hidden>Back</button></div>
+    </form>
+    <aside class="sum side" aria-label="Your parcel"><p class="big" id="total"></p><dl id="so"></dl></aside>
+  </div>
+</div>
+<div data-view="label" hidden><div class="done">
+  <div class="g" style="gap:16px"><div id="label-top"><h1 tabindex="-1">Print this and stick it on</h1><p class="lead">Paid <span id="paid"></span> with the card ending 4471.</p></div>
+    <article class="ui-paper paper" aria-label="Shipping label"><p class="q">To</p><p class="to" id="l-to"></p><hr class="ui-divider"><svg id="bars" role="img" aria-label="Barcode" preserveAspectRatio="none"></svg><p class="no">HP 4827 1936</p><p class="q">From Imogen Kerr, 14 Harrow Street, Fitzroy 3065</p></article>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="print"><i data-ui-icon="printer"></i>Print label</button><button class="ui-btn ui-btn--lg" type="button" data-ui-copy="HP 4827 1936">Copy number</button></div></div>
+  <div class="g"><h2 id="l-h"></h2><ol class="steps" id="l-steps"></ol><p style="margin-top:8px"><button class="ui-btn" type="button" id="again">Send another parcel</button></p></div>
+</div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+// l, w, h in cm. The drawings share one scale, and the bottle beside each box is 30 cm high.
+const SIZES = [
+  { id: 's', name: 'Small', like: 'A book or a T-shirt', l: 35, w: 25, h: 5, kg: 2, price: 6.9 },
+  { id: 'm', name: 'Medium', like: 'A pair of shoes', l: 45, w: 35, h: 16, kg: 5, price: 9.9 },
+  { id: 'l', name: 'Large', like: 'A desk lamp or a toaster', l: 60, w: 40, h: 40, kg: 15, price: 14.9 },
+  { id: 'xl', name: 'Extra large', like: 'A suitcase', l: 110, w: 55, h: 60, kg: 25, price: 24.9 }];
+const WAYS = [
+  { id: 'shop', name: 'Bring it to a shop', at: 'Corner News, 118 Albert Street. 400 m, open until 6 pm', add: 0, head: 'Bring it to Corner News by Monday 4 January', steps: ['Cover or peel off old labels.', 'Take it to 118 Albert Street, weekdays 7 am to 6 pm.', 'Keep the receipt until it has arrived.'] },
+  { id: 'locker', name: 'Put it in a locker', at: 'Station Locker, 2 Station Street. 700 m, open day and night', add: 0, head: 'Put it in Station Locker by Monday 4 January', steps: ['Cover or peel off old labels.', 'Scan the barcode at 2 Station Street. A door opens.', 'Close the door. We text you a receipt.'] },
+  { id: 'home', name: 'We pick it up', at: 'Tomorrow, 8 am to 1 pm, at 14 Harrow Street', add: 4, head: 'Have it ready tomorrow, 8 am to 1 pm', steps: ['Cover or peel off old labels.', 'The courier rings at 14 Harrow Street.', 'Nobody in? We come back on Wednesday, free.'] }];
+const box = s => { const k = 1.05, l = s.l * k, h = s.h * k, d = s.w * .42 * k, r = s.w * .3 * k, W = l + d + 24, x = (190 - W) / 2, y = 114 - h, b = x + l + d + 14;
+  return `<svg viewBox="0 0 190 116" aria-hidden="true"><path class="l" d="M${x} ${y}l${d} ${-r}h${l}l${-d} ${r}z"/><path class="s" d="M${x + l} ${y}l${d} ${-r}v${h}l${-d} ${r}z"/><path class="f" d="M${x} ${y}h${l}v${h}h${-l}z"/><path class="bot" d="M${b} 114v-19q0-3 2.6-5v-8h3.4v8q2.6 2 2.6 5v19z"/></svg>`; };
+let step = 0, size = null, way = 'shop';
+const S = () => SIZES.find(s => s.id === size), W = () => WAYS.find(w => w.id === way), total = () => (S()?.price ?? 0) + (step > 1 ? W().add : 0), V = id => $(id).value.trim();
+$('sizes').innerHTML = SIZES.map(s => `<label class="ui-choice ui-choice--card size"><input class="ui-radio" type="radio" name="size" value="${s.id}"><span class="pic">${box(s)}</span><b>${s.name}</b><b class="pr ui-num">${ui.money(s.price)}</b><span class="q">${s.like}. Up to ${s.l} × ${s.w} × ${s.h} cm, ${s.kg} kg</span></label>`).join('');
+$('ways').innerHTML = WAYS.map(w => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${w.id}" ${w.id === way ? 'checked' : ''}><span class="ui-choice__text"><span>${w.name}</span><span class="ui-small ui-muted">${w.at}</span></span><span class="ui-num" style="margin-left:auto">${w.add ? '+' + ui.money(w.add) : 'Free'}</span></label>`).join('');
+const to = () => `${V('who')}, ${V('street')}, ${V('sub')} ${V('pc')}`;
+function draw(pressed) {
+  $$('[data-step]').forEach(s => { s.hidden = +s.dataset.step !== step; });
+  $$('#steps li').forEach((li, i) => { li.className = i < step ? 'is-done' : ''; li.toggleAttribute('aria-current', false); if (i === step) li.setAttribute('aria-current', 'step'); });
+  $('back').hidden = !step; $('next').textContent = step === 3 ? `Pay ${ui.money(total())}` : S() ? `Continue, ${ui.money(total())}` : 'Continue';
+  $('total').textContent = S() ? ui.money(total()) : 'From $6.90';
+  $('so').innerHTML = (S() ? `<div><dt>Size</dt><dd>${S().name}</dd></div>` : '') + (step > 1 ? `<div><dt>To</dt><dd>${esc(V('who'))}, ${esc(V('sub'))}</dd></div>` : '') + '<div><dt>Arrives</dt><dd>2 to 3 working days after you hand it over</dd></div>';
+  if (step === 3) $('review').innerHTML = [['Size', `${S().name}, up to ${S().kg} kg`, 0], ['To', esc(to()), 1], ['Hand over', `${W().name}. ${W().at}`, 2]].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd><button class="ui-btn ui-btn--sm" type="button" data-go="${r[2]}" aria-label="Change ${r[0].toLowerCase()}">Change</button></div>`).join('');
+  if (pressed) { const s = $$('[data-step]')[step]; scrollTo(0, 0); s.querySelector('h1').focus(); ui.settle($('form')); }
+}
+const pick = id => { size = id; $$('[name=size]').forEach(r => { r.checked = r.value === id; }); $('size-e').hidden = true; draw(); };
+$('sizes').addEventListener('change', e => pick(e.target.value));
+$('ways').addEventListener('change', e => { way = e.target.value; draw(); });
+const measure = () => { const n = ['len', 'wid', 'hei'].map(i => parseFloat(V(i).replace(',', '.'))); if (n.some(x => !(x > 0))) { $('fits').textContent = ''; return; }
+  const [a, b, c] = n.sort((x, y) => y - x), s = SIZES.find(s => { const [l, w, h] = [s.l, s.w, s.h].sort((x, y) => y - x); return a <= l && b <= w && c <= h; });
+  if (s) { pick(s.id); $('fits').textContent = `It fits ${s.name}. We have chosen it for you.`; }
+  else { size = null; $$('[name=size]').forEach(r => { r.checked = false; }); draw(); $('fits').textContent = 'Too big for us. The most we take is 110 × 60 × 55 cm. Pack it as two parcels, or ask a freight company.'; } };
+['len', 'wid', 'hei'].forEach(i => $(i).addEventListener('input', measure));
+const need = { who: v => v ? '' : 'Write the name of the person or business', street: v => /\d/.test(v) && /[a-z]/i.test(v) ? '' : 'Write the street with its number, such as 22 Lygon Street', sub: v => v ? '' : 'Write the suburb', pc: v => /^\d{4}$/.test(v) ? '' : 'A postcode has 4 digits', mob: v => v.replace(/\D/g, '').length === 10 ? '' : 'A mobile number has 10 digits' };
+Object.keys(need).forEach(i => $(i).addEventListener('change', () => { if (V(i)) wrong($(i), need[i](V(i))); }));
+$('form').addEventListener('submit', e => { e.preventDefault();
+  if (step === 0 && !size) { $('size-e').hidden = false; $('size-e').lastElementChild.textContent = 'Choose a size'; $$('[name=size]')[0].focus(); return; }
+  if (step === 1) { const bad = Object.keys(need).filter(i => !wrong($(i), need[i](V(i)))); if (bad.length) { $(bad[0]).focus(); return; } }
+  if (step < 3) { step++; draw(true); return; }
+  const b = $('next'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); label(true); }, 700); });
+$('back').onclick = () => { step--; draw(true); };
+$('review').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { step = +b.dataset.go; draw(true); } });
+function label(pressed) { $('paid').textContent = ui.money(total()); $('l-to').innerHTML = `${esc(V('who'))}<br>${esc(V('street'))}<br>${esc(V('sub'))} ${esc(V('pc'))}`; $('l-h').textContent = W().head; $('l-steps').innerHTML = W().steps.map(s => `<li><span>${s}</span></li>`).join('');
+  let x = 0, d = ''; [...'HP48271936HP4827'].forEach(c => { const n = c.charCodeAt(0); [1 + n % 3, 1 + (n >> 1) % 2, 1 + (n >> 2) % 3, 2].forEach((w, i) => { if (i % 2 === 0) d += `M${x} 0h${w}v10h${-w}z`; x += w; }); }); $('bars').setAttribute('viewBox', `0 0 ${x} 10`); $('bars').innerHTML = `<path fill="currentColor" d="${d}"/>`; view('label', pressed); }
+$('print').onclick = () => print();
+$('again').onclick = () => { step = 0; size = null; $('form').reset(); way = 'shop'; $('fits').textContent = ''; view('book'); draw(true); };
+const fill = () => Object.entries({ who: 'Priya Raghunathan', street: '22 Lygon Street', sub: 'Brunswick', pc: '3056', mob: '0400 000 121' }).forEach(([k, v]) => { $(k).value = v; });
+document.addEventListener('ui:state', () => { const s = ui.state; view('book'); draw();
+  if (s === 'too-big') { $('measure').hidden = false; $('m-b').setAttribute('aria-expanded', 'true'); $('len').value = '140'; $('wid').value = '40'; $('hei').value = '30'; measure(); }
+  if (s === 'check-and-pay' || s === 'label-ready') { fill(); size = 'm'; pick('m'); step = 3; draw(); } if (s === 'label-ready') label(); });
+</script>
+</body>
+</html>

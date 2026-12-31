@@ -279,13 +279,13 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | 3D product viewer `product-3d-viewer` | component | 33 | mapped |  | 0 of 3 | Turn, zoom and colour a real 3D model of the product |
 | Promotion calendar `promotion-calendar` | screen | 33 | reviewed | `discounts` | 1 of 2 | Offers on a time line, with clashes |
 | Invoice for an order `request-invoice` | component | 33 | built | `order-detail-pages` | 1 of 2 | Get a tax invoice for something bought |
-| Change a delivery `reroute-parcel` | flow | 33 | mapped |  | 0 of 3 | Other day, neighbour, safe place or locker for a parcel on its way |
+| Change a delivery `reroute-parcel` | flow | 33 | built | `sending-parcels` | 3 of 3 | Other day, neighbour, safe place or locker for a parcel on its way |
 | Age or licence check when buying `restricted-item-check` | flow | 33 | built | `identity-checks` | 1 of 4 | Stops or proves a buyer for alcohol, knives or medicine |
 | Ride in progress screen `ride-in-progress` | screen | 33 | built | `flight-and-ride-status` | 3 of 4 | Who comes, plate, where you are, share and help |
-| Send a parcel `send-parcel` | flow | 33 | mapped |  | 0 of 4 | Size, address, label and where to bring it |
+| Send a parcel `send-parcel` | flow | 33 | built | `sending-parcels` | 4 of 4 | Size, address, label and where to bring it |
 | Cinema showtimes `showtimes` | section | 33 | mapped |  | 0 of 4 | Films and times by day and cinema |
 | Walk-in waitlist place `walk-in-waitlist-place` | component | 33 | reviewed | `local-business-pages` | 1 of 3 | Your place in line and when to come back |
-| Nutrition facts label `nutrition-label` | component | 32 | mapped |  | 0 of 8 | Energy, sugar, salt and the rest per portion |
+| Nutrition facts label `nutrition-label` | component | 32 | built | `ingredients-and-nutrition` | 4 of 10 | Energy, sugar, salt and the rest per portion |
 | Several shipments at checkout `split-shipping-at-checkout` | component | 32 | mapped |  | 0 of 2 | Shows that one order comes in parts and lets the buyer choose delivery for each |
 | Travel assistance request `travel-assistance-request` | flow | 32 | mapped |  | 0 of 3 | A traveller says what help is needed on the way, such as a wheelchair or a guide |
 | My bids and offers `bids-list` | screen | 31 | mapped |  | 0 of 3 | Where you lead, where you were outbid, what you won |

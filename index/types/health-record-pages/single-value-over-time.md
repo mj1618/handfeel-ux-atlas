@@ -92,6 +92,7 @@ The list of measurements becomes a menu above the title. The chart is 260 px hig
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
 - Alternative to [Reference range bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/reference-range-bar.md) in Patient lists: A dot on a bar shows where the value falls: low, normal in green, or high.
 - Alternative to [Test results in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
+- Alternative to [Observation chart with coloured bands](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/observation-chart.md) in Vital signs and shift handover: One line per sign over coloured bands: the darker the band, the more points. With a table if you like.
 
 ## Tested by agents, not by people
 

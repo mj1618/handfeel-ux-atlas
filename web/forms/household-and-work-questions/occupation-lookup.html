@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occupation lookup in an official list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; background: var(--surface); }
+.q { max-width: 640px; margin-inline: auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.q > * { min-width: 0; }
+.q h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.q h1:focus { outline: none; }
+.lead { margin: 6px 0 0; color: var(--text-muted); }
+.q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q .ask { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); padding: 0; margin: 0 0 4px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .q { padding: 20px 16px 40px; gap: 24px; } .q h1 { font-size: 22px; } .go > .ui-btn--primary { flex: 1; } }
+.find { display: grid; gap: 8px; }
+.hits { border: 1px solid var(--line); border-radius: var(--r-md); padding: 4px; }
+.hits .ui-option { cursor: pointer; }
+.hits .ui-two { white-space: normal; } .hits .ui-two > * { white-space: normal; }
+.hits .own { border-top: 1px solid var(--line); margin-top: 4px; border-radius: 0 0 var(--r-md) var(--r-md); }
+.chosen { display: flex; gap: 16px; align-items: start; justify-content: space-between; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.chosen b { font-size: var(--fs-16); } .chosen p { margin: 4px 0 0; }
+.fields { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.fields button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.fields button:hover { background: var(--wash-1); }
+.fields small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.fields .ui-icon { flex: none; }
+</style>
+</head>
+<body>
+<main class="q">
+  <div><h1 id="h" tabindex="-1">What is your occupation?</h1></div>
+  <section id="search" class="find">
+    <div class="ui-field"><label class="ui-label" for="job">Your job, in your own words</label><p class="ui-help" id="job-h">Such as nurse, sparky or shop assistant.</p>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="job" type="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" aria-describedby="job-h" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <p class="ui-small ui-muted" id="note" role="status" style="margin:0" hidden></p>
+    <div class="hits" id="hits" role="listbox" aria-label="Occupations" hidden></div>
+    <div><button class="ui-btn ui-btn--link" type="button" id="browse">Choose by industry instead</button></div>
+  </section>
+  <section id="tree" hidden class="find"><div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="up"><i data-ui-icon="arrow-left sm"></i><span id="up-t"></span></button></div><h2 class="ask" id="tree-h" tabindex="-1" style="outline:none"></h2><ul class="fields" id="fields"></ul></section>
+  <section id="picked" class="ui-stack ui-stack--lg" hidden>
+    <div class="chosen" id="card" tabindex="-1" style="outline:none"><div><b id="p-name"></b><p class="ui-muted" id="p-what"></p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Change</button></div>
+    <div class="ui-field" id="duty-f" hidden><label class="ui-label" for="duty">What do you mainly do?</label><p class="ui-help" id="duty-h">We use this to find the right group for you.</p><textarea class="ui-textarea" id="duty" aria-describedby="duty-h"></textarea></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="ok">Continue</button></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const icon = (n) => ui.icon(n, 'sm');
+/** Put a message under a field, or take it away. The field is described by it. */
+function fault(input, text) {
+  const id = `${input.id}-e`; let p = $(id); const f = input.closest('.ui-field, fieldset');
+  if (!text) { input.removeAttribute('aria-invalid'); if (p) { p.remove(); input.setAttribute('aria-describedby', (input.getAttribute('aria-describedby') || '').replace(id, '').trim()); if (!input.getAttribute('aria-describedby')) input.removeAttribute('aria-describedby'); } return false; }
+  if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = id; f.append(p); input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${id}`.trim()); }
+  p.innerHTML = `${icon('alert')}<span>${ui.escape(text)}</span>`; input.setAttribute('aria-invalid', true); return true;
+}
+// title | words people use for it | what it covers. The real list has over a thousand of these.
+const LIST = {
+  'Health and care': ['Registered nurse|nurse, practice nurse, hospital nurse, RN, ward nurse|Plans and gives nursing care in hospitals, clinics and practices', 'Enrolled nurse|nurse, EN, endorsed nurse|Gives nursing care under the direction of a registered nurse', 'Midwife|nurse midwife, maternity nurse|Cares for women and babies before, during and after birth', 'Dental assistant|dental nurse, chairside assistant|Prepares patients and helps the dentist during treatment', 'Aged and disabled carer|care worker, home carer, support worker, carer|Helps older and disabled people at home and in care homes', 'Physiotherapist|physio|Treats injuries and problems with movement', 'Pharmacist|chemist|Gives out medicines and advises on them', 'General practitioner|GP, doctor, family doctor|Finds and treats illness in people of all ages'],
+  'Education and childcare': ['Primary school teacher|teacher, class teacher|Teaches children of about 5 to 12', 'Secondary school teacher|teacher, high school teacher, maths teacher|Teaches one or more subjects at high school', 'Early childhood teacher|teacher, kindergarten teacher, preschool teacher|Teaches children before school age', 'Teacher aide|teaching assistant, integration aide|Helps teachers and pupils in class', 'Child carer|nanny, childcare worker, daycare|Looks after children in centres and homes', 'Nursery school manager|childcare director, centre manager|Runs a childcare centre'],
+  'Building and trades': ['Electrician|sparky, sparkie, electrical fitter|Fits and repairs wiring and electrical equipment', 'Carpenter|chippie, chippy, joiner, builder|Builds and fits wooden frames, floors, doors and stairs', 'Plumber|gas fitter, drainer|Fits and repairs water, gas and drainage pipes', 'Bricklayer|brickie, blocklayer|Lays bricks and blocks for walls and paving', 'Painter|house painter, decorator|Prepares and paints buildings', 'Motor mechanic|car mechanic, mechanic, auto technician|Services and repairs cars and vans', 'Building labourer|labourer, builder, site hand|Helps trades on building sites'],
+  'Shops and sales': ['Sales assistant|shop assistant, retail assistant, salesperson, cashier|Serves customers and keeps the shop in order', 'Retail manager|shop manager, store manager, manager|Runs a shop and its staff', 'Checkout operator|cashier, till operator|Takes payments at a checkout', 'Real estate agent|estate agent, property manager|Sells and lets homes and offices', 'Sales representative|sales rep, account manager|Sells goods and services to businesses'],
+  'Food and hospitality': ['Chef|head chef, sous chef, cook|Plans menus and runs a kitchen', 'Cook|kitchen cook, canteen cook|Prepares meals in cafés, schools and canteens', 'Waiter|waitress, server, wait staff|Serves food and drink at tables', 'Barista|coffee maker, café worker|Makes and serves coffee', 'Kitchen hand|dishwasher, kitchen porter|Washes up and helps in a kitchen', 'Café or restaurant manager|manager, restaurant manager|Runs a café or restaurant'],
+  'Office and administration': ['General clerk|office assistant, admin assistant, administrator|Does a mix of office tasks', 'Office manager|manager, practice manager, administrator|Runs an office and its services', 'Receptionist|front desk, medical receptionist|Welcomes visitors and handles calls and bookings', 'Payroll clerk|payroll officer|Works out and pays wages', 'Bookkeeper|accounts clerk, accounts|Keeps the financial records of a business', 'Personal assistant|PA, secretary, executive assistant|Organises work and meetings for a manager'],
+  'Transport and storage': ['Truck driver|lorry driver, driver, HGV driver|Drives heavy vehicles', 'Delivery driver|courier, driver, van driver|Delivers parcels and goods by van or car', 'Bus driver|coach driver, driver|Drives passengers on routes and tours', 'Taxi driver|driver, rideshare driver, chauffeur|Drives passengers on request', 'Storeperson|warehouse worker, picker, packer|Receives, stores and sends goods', 'Forklift driver|driver, forklift operator|Moves goods with a forklift'],
+  'Technology and design': ['Software engineer|developer, programmer, engineer, web developer|Designs and writes software', 'ICT support technician|IT support, help desk|Helps people with computers and systems', 'Graphic designer|designer|Designs print and screen material', 'ICT project manager|IT project manager, manager|Plans and runs technology projects'],
+  'Cleaning and property': ['Commercial cleaner|cleaner, office cleaner|Cleans offices, shops and public buildings', 'Domestic cleaner|cleaner, house cleaner, housekeeper|Cleans homes', 'Gardener|landscaper, groundskeeper|Plants and looks after gardens and parks', 'Caretaker|janitor, handyman, handyperson|Looks after a building and small repairs'],
+};
+const ALL = Object.entries(LIST).flatMap(([g, l]) => l.map((x) => { const [name, also, what] = x.split('|'); return { name, also: also.split(', '), what, g }; }));
+const input = $('job'), hits = $('hits'); let shown = [], branch = null, own = false;
+const low = (s) => s.toLowerCase();
+const far = (a, b) => { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(q[j - 1] + 1, p[j] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; };
+/** Best first: the title starts with it, another name is exactly it or starts with it, a word inside starts with it. */
+function look(q) {
+  const t = low(q.trim()), score = (o) => { const n = low(o.name), a = o.also.map(low); if (n === t) return 7; if (a.includes(t)) return 6; if ([n, ...a].some((x) => ` ${x} `.includes(` ${t} `))) return 5; if (n.startsWith(t)) return 4; if (a.some((x) => x.startsWith(t))) return 3; const all = [n, ...a].join(' '); return t.split(/\s+/).every((w) => all.split(/[\s-]+/).some((x) => x.startsWith(w))) ? 2 : 0; };
+  return ALL.map((o) => [score(o), o]).filter(([s]) => s).sort((x, y) => y[0] - x[0]).map(([, o]) => o);
+}
+const near = (q) => ALL.filter((o) => [o.name, ...o.also].some((x) => x.length > 3 && far(low(x), low(q.trim())) <= (q.trim().length > 6 ? 2 : 1)));
+function draw() {
+  const q = input.value.trim(), note = $('note'); if (q.length < 2) { hits.hidden = note.hidden = true; input.setAttribute('aria-expanded', false); shown = []; hits.innerHTML = ''; return; }
+  const found = look(q), close = !found.length && near(q); shown = (found.length ? found : close || []).slice(0, 6);
+  hits.innerHTML = shown.map((o, i) => { const t = low(q), hit = (x) => ` ${low(x)}`.includes(` ${t}`), also = !hit(o.name) && o.also.find(hit); return `<div class="ui-option" role="option" aria-selected="false" data-i="${i}"><span class="ui-two"><span>${ui.mark(o.name, q)}</span><small>${also ? `Also called ${ui.mark(also, q)}` : o.what}</small></span></div>`; }).join('') + `<div class="ui-option own" role="option" aria-selected="false" data-own><span>None of these: use “${ui.escape(q)}”</span></div>`;
+  hits.hidden = false; input.setAttribute('aria-expanded', true); note.hidden = !!found.length && found.length <= 6; note.textContent = found.length > 6 ? `6 of ${found.length}. Add a word to narrow it.` : close?.length ? 'Nothing by that name. Did you mean:' : 'Nothing by that name. Try another word, or use your own.';
+  nav.refresh();
+}
+const nav = ui.listbox(input, hits, { pick(o) { if (!o) return; if (o.hasAttribute('data-own')) choose({ name: input.value.trim(), what: 'In your own words' }, true); else choose(shown[+o.dataset.i]); }, first: true });
+input.addEventListener('input', draw);
+input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; draw(); } });
+const only = (id) => ['search', 'tree', 'picked'].forEach((x) => { $(x).hidden = x !== id; });
+function choose(o, mine = false) { own = mine; $('p-name').textContent = o.name; $('p-what').textContent = o.what; $('duty-f').hidden = !mine; $('ok').className = 'ui-btn ui-btn--primary ui-btn--lg'; $('ok').textContent = 'Continue'; $('ok').removeAttribute('aria-disabled'); only('picked'); ui.settle($('picked')); if (mine) $('duty').focus(); else $('ok').focus(); ui.say(`${o.name} chosen`); }
+$('again').onclick = () => { only('search'); draw(); input.focus(); input.select(); };
+$('ok').onclick = () => { if ($('ok').getAttribute('aria-disabled')) return; if (own && fault($('duty'), $('duty').value.trim().length > 2 ? '' : 'Say in a few words what you do')) { $('duty').focus(); return; } $('ok').className = 'ui-btn ui-btn--done ui-btn--lg'; $('ok').setAttribute('aria-disabled', true); $('ok').innerHTML = `${icon('check')}Saved`; ui.say('Saved'); };
+$('duty').oninput = () => fault($('duty'), '');
+function tree(focus) {
+  only('tree'); $('up-t').textContent = branch ? 'All industries' : 'Search'; $('tree-h').textContent = branch || 'Choose an industry';
+  $('fields').innerHTML = branch ? ALL.filter((o) => o.g === branch).map((o) => `<li><button type="button" data-n="${ui.escape(o.name)}"><span>${o.name}<small>${o.what}</small></span></button></li>`).join('') : Object.keys(LIST).map((g) => `<li><button type="button" data-g="${g}"><span>${g}</span>${icon('chevron-right')}</button></li>`).join('');
+  if (focus) { $('tree-h').focus(); ui.settle($('fields')); }
+}
+$('browse').onclick = () => { branch = null; tree(true); };
+$('up').onclick = () => { if (branch) { const was = branch; branch = null; tree(); document.querySelector(`[data-g="${was}"]`).focus(); } else { only('search'); input.focus(); } };
+$('fields').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g) { branch = b.dataset.g; tree(true); } else choose(ALL.find((o) => o.name === b.dataset.n && o.g === branch)); };
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state, q = { default: 'nurse', 'other-name': 'chippie', misspelled: 'electrision', 'not-on-the-list': 'drone light show operator' }[s];
+  if (q) { input.value = q; draw(); } if (s === 'by-industry') { branch = null; tree(); }
+  if (s === 'chosen') { input.value = 'nurse'; choose(ALL[0]); }
+}), { once: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facts confirmed by visitors</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1104px; margin-inline: auto; padding: 32px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 2px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 56px; align-items: start; }
+.fact { border-bottom: 1px solid var(--line); } .fact summary { display: grid; grid-template-columns: minmax(0, 1fr) 76px 150px 16px; gap: 4px 16px; align-items: center; min-height: 56px; padding: 8px 0; cursor: pointer; list-style: none; } .fact summary::-webkit-details-marker { display: none; } .fact summary:hover { background: var(--wash-1); box-shadow: -8px 0 0 var(--wash-1), 8px 0 0 var(--wash-1); }
+.fact summary > b { font-size: var(--fs-16); } .fact summary > b { white-space: nowrap; } .fact summary > .mixed { font-weight: var(--fw-medium); font-size: var(--fs-14); } .bar { display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .bar i { display: block; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--text) var(--v), color-mix(in oklab, var(--text) 18%, var(--surface)) var(--v)); }
+.fact[open] summary > .ui-icon { rotate: 180deg; } .said { padding: 0 0 16px; display: grid; gap: 8px; max-width: 60ch; } .said li { display: grid; } .said small { color: var(--text-muted); font-size: var(--fs-13); }
+.ask { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; } .ask h2 { font-size: var(--fs-16); line-height: var(--lh-16); } .ask__b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ask__b .ui-btn:last-child { grid-column: 1 / -1; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .fact summary { grid-template-columns: minmax(0, 1fr) auto 16px; } .fact .bar { grid-column: 1; grid-row: 2; grid-template-columns: 72px auto; align-items: center; gap: 8px; } .fact summary > b, .fact summary > b { white-space: nowrap; } .fact summary > .mixed { grid-row: 1 / 3; grid-column: 2; } .fact summary > .ui-icon { grid-row: 1 / 3; grid-column: 3; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1>What visitors say about Marlow Street Cafe</h1><p><span id="sub">Answers from visitors in the last 12 months</span></p></div></header>
+<div class="two"><div id="facts"></div><aside class="ask" id="ask" aria-label="Your answer" aria-live="polite" tabindex="-1"></aside></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, icon = (n, s) => String(ui.icon(n, s));
+const FACTS = [
+  { id: 'step', name: 'Step-free entry', yes: 41, no: 2, said: [['Use the side door. Ring and they put the ramp out.', 'Daniel O., 12 December'], ['Front door has one step, the side has none.', 'Mei T., 3 November']], ask: 'Could you get in without a step?' },
+  { id: 'loo', name: 'Toilet for guests', yes: 37, no: 0, said: [['Ground floor, past the counter.', 'Priya R., 27 December']], ask: 'Was there a toilet for guests?' },
+  { id: 'quiet', name: 'Quiet enough to work', yes: 12, no: 11, said: [['Quiet until 9. From 10 to 1 you cannot hear yourself.', 'Tom H., 26 December'], ['Fine on a weekday afternoon.', 'Jonas W., 22 November']], ask: 'Was it quiet enough to work?' },
+  { id: 'dogs', name: 'Dogs allowed inside', yes: 3, no: 25, cafe: 'The cafe says: outside only.', said: [['They asked us to sit in the courtyard.', 'Aroha N., 19 December']], ask: 'Were dogs allowed inside?' },
+  { id: 'cash', name: 'Takes cash', yes: 1, no: 18, cafe: 'The cafe says: cards only since March 2026.', said: [['Cards only. No exceptions.', 'Lucia F., 5 December']], ask: 'Could you pay with cash?' },
+  { id: 'high', name: 'High chairs', yes: 14, no: 1, said: [['Two of them, both in use at 10 on a Saturday.', 'Ines D., 10 October']], ask: 'Did they have a high chair?' },
+  { id: 'wifi', name: 'Wi-Fi that works', yes: 22, no: 3, said: [['Good at the window, weak in the courtyard.', 'Jonas W., 22 November']], ask: 'Did the Wi-Fi work?' }];
+const mine = {}, QUEUE = ['step', 'quiet', 'high']; let at = 0, open = new Set(ui.state === 'visitors-disagree' ? ['quiet'] : []);
+if (ui.state === 'nobody-has-answered') FACTS.forEach((f) => { f.yes = f.no = 0; f.said = []; });
+const verdict = (f) => { const n = f.yes + f.no; if (n < 3) return ['Not known', 'mixed']; const s = f.yes / n; return s >= .75 ? ['Yes', ''] : s <= .25 ? ['No', ''] : ['Mixed', 'mixed']; };
+function draw() { $('#facts').innerHTML = FACTS.map((f) => { const n = f.yes + f.no, [v, c] = verdict(f), most = Math.max(f.yes, f.no), side = f.yes >= f.no ? 'yes' : 'no';
+  return `<details class="fact" data-id="${f.id}"${open.has(f.id) ? ' open' : ''}><summary><span>${f.name}</span><b class="${c}">${v}</b><span class="bar">${n ? `<i style="--v:${most / n * 100}%"></i><span>${v === 'Mixed' ? `${f.yes} yes, ${f.no} no` : `${most} of ${n} say ${side}`}</span>` : '<span>No answers yet</span>'}</span>${icon('chevron-down', 'sm')}</summary><ul class="said">${mine[f.id] ? `<li><b>You said ${mine[f.id]}</b></li>` : ''}${f.cafe ? `<li>${f.cafe}</li>` : ''}${f.said.map(([t, w]) => `<li><span>“${t}”</span><small>${w}</small></li>`).join('') || (mine[f.id] || f.cafe ? '' : '<li class="ui-muted">Nobody has written about this.</li>')}</ul></details>`; }).join(''); }
+$('#facts').addEventListener('toggle', (e) => { const id = e.target.dataset.id; e.target.open ? open.add(id) : open.delete(id); }, true);
+function ask(move) { const f = FACTS.find((x) => x.id === QUEUE[at]);
+  $('#ask').innerHTML = f ? `<div><h2>${f.ask}</h2><p class="ui-small ui-muted">You were here on Saturday 26 December. Question ${at + 1} of ${QUEUE.length}.</p></div><div class="ask__b"><button class="ui-btn" data-a="yes">Yes</button><button class="ui-btn" data-a="no">No</button><button class="ui-btn ui-btn--ghost" data-a="">I don’t know</button></div>`
+    : `<div><h2>${Object.keys(mine).length ? 'Thanks, your answers count now' : 'No more questions'}</h2><p class="ui-small ui-muted">${Object.keys(mine).length ? 'Your name is not shown.' : 'You can come back to this at any time.'}</p></div><button class="ui-btn" id="again">${Object.keys(mine).length ? 'Change my answers' : 'Ask me again'}</button>`;
+  if (move) { $('#ask').focus({ preventScroll: true }); ui.settle($('#ask')); } }
+$('#ask').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'again') { for (const id in mine) { FACTS.find((x) => x.id === id)[mine[id]]--; delete mine[id]; } at = 0; draw(); return ask(true); }
+  const f = FACTS.find((x) => x.id === QUEUE[at]), a = b.dataset.a; if (a) { f[a]++; mine[f.id] = a; draw(); } at++; ask(true); });
+if (ui.state === 'nobody-has-answered') $('#sub').textContent = 'Nobody has answered yet. You could be the first.';
+if (ui.state === 'you-have-answered') { ['yes', 'no', 'yes'].forEach((a, i) => { mine[QUEUE[i]] = a; FACTS.find((x) => x.id === QUEUE[i])[a]++; }); at = 3; }
+draw(); ask();
+</script>
+</body>
+</html>

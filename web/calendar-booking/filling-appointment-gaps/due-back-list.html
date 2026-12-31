@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due back list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 1000px; margin-inline: auto; gap: 20px; padding-block: 32px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; } .late { font-weight: var(--fw-strong); }
+  td .ui-btn { white-space: nowrap; } td.is-act { text-align: right; width: 1%; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><h1 id="h" tabindex="-1"></h1><p class="ui-muted">Longer ago than usual, and nothing booked.</p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Due back" id="tabs"><button class="ui-tab" role="tab" aria-controls="p" data-value="due">Due now</button><button class="ui-tab" role="tab" aria-controls="p" data-value="asked">Asked</button></div>
+  <div id="p">
+    <div class="ui-bulk" id="bulk" hidden data-ui-cover><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="many">Text each their time</button></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk" id="tb"><thead id="th"></thead><tbody id="rows"></tbody></table></div>
+    <div id="none" hidden></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="slot">Time to offer</label><span class="ui-select"><select id="slot"></select></span></div><div class="ui-field"><label class="ui-label" for="msg">Text message</label><textarea class="ui-textarea" id="msg" rows="5"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send text</button></div></dialog>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // weeks since the last visit, usual weeks between visits, suggested gap
+  const BASE = [
+    ['Olivia Marchetti', 'Cut and colour', 11, 6, 'Tue 29 Dec, 10:30 am'], ['Samir Haddad', 'Cut', 8, 4, 'Tue 29 Dec, 9:30 am'], ['Charlotte Vandenberg-Okonkwo', 'Full highlights', 14, 10, 'Wed 30 Dec, 1:00 pm'],
+    ['Jun Watanabe', 'Cut', 7, 4, 'Wed 30 Dec, 4:00 pm'], ['Beth Sorensen', 'Colour touch-up', 8, 6, 'Thu 31 Dec, 11:15 am'], ['Marcus Bell', 'Cut', 6, 5, 'Mon 4 Jan, 5:15 pm']].map((x, i) => ({ id: i + 1, n: x[0], svc: x[1], ago: x[2], usual: x[3], gap: x[4], st: 'due' }));
+  const OTHER = ['Tue 5 Jan, 2:00 pm', 'Thu 7 Jan, 9:30 am'];
+  let list, tab = 'due', cur;
+  const over = (p) => p.ago - p.usual, w = (n) => `${n} ${n === 1 ? 'week' : 'weeks'}`;
+  function draw() {
+    const due = list.filter((p) => p.st === 'due').sort((a, b) => over(b) / b.usual - over(a) / a.usual), asked = list.filter((p) => p.st !== 'due'), rows = tab === 'due' ? due : asked;
+    $('h').textContent = due.length ? `${due.length} ${due.length === 1 ? 'customer is' : 'customers are'} due back` : 'Nobody is due back';
+    $('wrap').hidden = !rows.length; $('none').hidden = !!rows.length;
+    $('none').innerHTML = `<div class="ui-empty"><h3>${tab === 'due' ? 'Everybody due has been asked or booked' : 'Nobody has been asked yet'}</h3><p>${tab === 'due' ? 'People turn up here when their usual time between visits has passed.' : 'People you text move here until they reply.'}</p></div>`;
+    $('th').innerHTML = tab === 'due' ? '<tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Customer</th><th>Last visit</th><th>Gap that fits</th><th><span class="ui-sr">Action</span></th></tr>' : '<tr><th>Customer</th><th>Offered</th><th>Reply</th><th><span class="ui-sr">Action</span></th></tr>';
+    $('rows').innerHTML = rows.map((p) => tab === 'due' ? `<tr data-id="${p.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${p.n}"></td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${p.svc}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span class="${over(p) >= p.usual / 2 ? 'late' : ''}">${w(p.ago)} ago</span><small>Usually every ${w(p.usual)}</small></span></td><td data-m="status" class="ui-num">${p.gap}</td><td class="is-act" data-m="status-end"><button class="ui-btn ui-btn--sm" data-text="${p.id}" aria-label="Text ${p.n}">Text</button></td></tr>` : `<tr data-id="${p.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${p.svc}</small></span></td><td data-m="meta" class="ui-num">${p.gap}</td><td data-m="status">${{ asked: '<span class="ui-status">No reply yet</span>', yes: '<span class="ui-status ui-status--done ui-status--good">Booked</span>', no: '<span class="ui-status ui-status--stopped">Not now, ask in 2 weeks</span>' }[p.st]}</td><td class="is-act" data-m="status-end">${p.st === 'asked' ? `<button class="ui-btn ui-btn--sm" data-back="${p.id}" aria-label="Take back the offer to ${p.n}">Take back</button>` : ''}</td></tr>`).join('');
+  }
+  const msg = (p, g) => `Hi ${p.n.split(' ')[0]}, it has been ${w(p.ago)} since your last visit to Marlow Hair. ${g} is free for a ${p.svc.toLowerCase()}. Reply YES to book it, or call 0491 570 006.`;
+  function sent(ids) {
+    const ps = list.filter((p) => ids.includes(p.id)); ps.forEach((p) => { p.st = 'asked'; }); draw(); $('bulk').hidden = true; $('h').focus();
+    ui.toast(ps.length === 1 ? `Text sent to ${ps[0].n}` : `Texts sent to ${ps.length} people`);
+    setTimeout(() => { const p = ps[0]; if (p.st !== 'asked') return; p.st = 'yes'; draw(); ui.toast(`${p.n} said yes: ${p.gap} is booked`, { kind: 'good' }); }, 5000);
+  }
+  $('rows').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.text) { cur = list.find((p) => p.id === +b.dataset.text); $('d-t').textContent = `Text ${cur.n}`; $('slot').innerHTML = [cur.gap, ...OTHER].map((x) => `<option>${x}</option>`).join(''); $('msg').value = msg(cur, cur.gap); ui.open('dlg', b); }
+    if (b.dataset.back) { const p = list.find((x) => x.id === +b.dataset.back); p.st = 'due'; draw(); $('h').focus(); ui.toast(`${p.n} was told the time is gone`); }
+  });
+  $('slot').addEventListener('change', () => { const old = cur.off || cur.gap; $('msg').value = $('msg').value.includes(old) ? $('msg').value.replace(old, $('slot').value) : msg(cur, $('slot').value); cur.off = $('slot').value; });
+  $('send').addEventListener('click', () => { cur.gap = $('slot').value; delete cur.off; ui.close('dlg'); sent([cur.id]); });
+  $('dlg').addEventListener('close', () => { if (cur) delete cur.off; });
+  $('many').addEventListener('click', () => sent([...document.querySelectorAll('#rows tr')].filter((r) => r.querySelector('.ui-check').checked).map((r) => +r.dataset.id)));
+  $('tabs').addEventListener('ui:change', (e) => { if (e.detail.value !== tab) { tab = e.detail.value; draw(); $('bulk').hidden = true; } });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; list = BASE.map((p) => ({ ...p })); tab = 'due';
+    if (s === 'asked') { list[0].st = 'yes'; list[1].st = 'asked'; list[2].st = 'no'; tab = 'asked'; } if (s === 'nobody-due') list = [];
+    draw(); queueMicrotask(() => { document.querySelectorAll('#tabs button').forEach((b) => { if (b.dataset.value === tab && b.getAttribute('aria-selected') !== 'true') b.click(); }); if (s === 'text') document.querySelector('[data-text="1"]').click(); });
+  });
+</script>
+</body>
+</html>

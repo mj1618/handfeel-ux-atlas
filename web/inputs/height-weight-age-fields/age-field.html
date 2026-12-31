@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 40px 48px; align-items: start; }
+  .stage > section { min-width: 0; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } }
+
+  .boxes { display: flex; gap: 8px; } .boxes .ui-control { flex: 0 1 148px; height: 48px; min-width: 0; } .boxes .ui-control .ui-input.ui-input { font-size: var(--fs-20); min-width: 0; text-align: left; }
+  .stage .ui-label { font-size: var(--fs-16); }
+  .a__msg { display: flex; flex-wrap: wrap; gap: 2px 14px; min-height: 60px; align-content: start; } .a__msg p { margin: 0; flex: 1 0 100%; } .a__msg .ui-btn { padding: 0; height: 24px; }
+  @media (max-width: 640px) { .a__msg { min-height: 24px; } .a__msg .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section><h2 class="cap">Ordinary</h2><div id="a"></div></section>
+  <section><h2 class="cap">With a lowest age</h2><div id="b"></div></section>
+  <section><h2 class="cap">A year of birth is noticed</h2><div id="c"></div></section>
+  <section><h2 class="cap">Young child, with months</h2><div id="d"></div></section>
+</main>
+<script>
+  /** The line under a field and its buttons. What stays the same is left in place, so a press on a button still counts when leaving the field checks it again. */
+  const say = (msg) => {
+    const p = document.createElement('p'); msg.append(p);
+    return (bad, words, acts = []) => {
+      p.className = bad ? 'ui-error' : 'ui-help'; const s = document.createElement('span'); s.textContent = words; p.innerHTML = bad ? ui.icon('alert', 'sm') : ''; p.append(s);
+      const had = [...msg.querySelectorAll('button')], keep = acts.map(([label]) => had.find((b) => b.textContent === label)); had.forEach((b) => { if (!keep.includes(b)) b.remove(); });
+      acts.forEach(([label, go], i) => { const b = keep[i] ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label }); b.onclick = go; if (!keep[i]) msg.append(b); });
+    };
+  };
+
+  const id = (x) => document.getElementById(x), YEAR = ui.date.today().getFullYear();
+  function age(host, { label, hint, value = '', months, min = 0, max = 120, under }) {
+    const n = host.id, box = (k, word, v) => `<div class="ui-control"><input class="ui-input ui-input--num" id="${n}${k}" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="${n}m" ${months === undefined ? '' : `aria-label="${label}, ${word}"`} value="${v}"><span class="ui-control__affix" data-word="${word}"></span></div>`;
+    host.innerHTML = `<div class="ui-field" ${months === undefined ? '' : `role="group" aria-labelledby="${n}l"`}><label class="ui-label" id="${n}l" for="${n}y">${label}</label><div class="boxes">${box('y', 'years', value)}${months === undefined ? '' : box('m2', 'months', months)}</div><div class="a__msg" id="${n}m"></div></div>`;
+    const ins = [...host.querySelectorAll('input')], msg = id(n + 'm');
+    const words = () => host.querySelectorAll('[data-word]').forEach((w, i) => { w.textContent = ins[i].value.trim() === '1' ? w.dataset.word.slice(0, -1) : w.dataset.word; });
+    const put = say(msg);
+    function tell(bad, line, acts = []) {
+      put(bad, line, acts.map((a) => [`I am ${a}`, () => { ui.write(ins[0], String(a)); check(); ins[0].focus(); }]));
+      ins.forEach((x) => (bad ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'))); if (bad) ui.say(line);
+    }
+    function check() {
+      words(); const [y, m = ''] = ins.map((x) => x.value.trim()); if (!y && !m) return tell(false, hint);
+      if (![y, m].every((v) => /^\d*$/.test(v))) return tell(true, /^\d+[.,]\d+$/.test(y) ? `Use whole years, such as ${parseInt(y, 10)}` : 'Use numbers only');
+      const a = +y; if (months === undefined && a > YEAR - 121 && a <= YEAR) return tell(true, `${a} looks like a year of birth.`, [YEAR - a, YEAR - a - 1].filter((x) => x >= min));
+      if (+m > 11) return tell(true, 'Months go from 0 to 11'); if (a > max) return tell(true, `Enter an age up to ${max}`);
+      if (a < min) return tell(true, under); tell(false, hint);
+    }
+    host.addEventListener('input', words); host.addEventListener('focusout', (e) => { if (e.target.matches('input') && !host.contains(e.relatedTarget)) check(); });
+    host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { check(); e.target.select(); } });
+    words(); check(); return check;
+  }
+  const S = ui.state, none = S === 'empty', bad = S === 'not-an-age'; if (bad) document.querySelectorAll('.cap')[2].textContent = 'Words instead of a number';
+  age(id('a'), { label: 'Age', hint: 'In whole years', value: none ? '' : bad ? '34.5' : '34' });
+  age(id('b'), { label: 'Age', hint: 'You have to be 16 or older', value: none ? '' : bad ? '160' : '14', min: 16, under: 'You have to be 16 to join on your own. A parent can add you.' });
+  age(id('c'), { label: 'Age', hint: 'In whole years', value: none ? '' : bad ? 'forty' : '1992' });
+  age(id('d'), { label: 'Child’s age', hint: 'Months matter for the dose', value: none ? '' : '1', months: none ? '' : bad ? '14' : '4', max: 17 });
+</script>
+</body>
+</html>

@@ -90,6 +90,7 @@ Name, quantity and amount in one row per item. Taking one off at quantity 1 remo
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- Alternative to [Scan the label or the pack](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/scan-medicine-label.md) in Medicines and interaction warnings: Hold the box to the camera. Name, strength and plan are filled in, and unclear print is asked about.
 
 ## Tested by agents, not by people
 

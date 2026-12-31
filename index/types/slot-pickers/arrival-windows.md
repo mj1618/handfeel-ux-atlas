@@ -90,6 +90,7 @@ Seven narrow days with "from" and the price on two lines, then the windows as ro
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Week availability grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+- Alternative to [Courier pickup with day and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/courier-pickup-time.md) in Sending and redirecting parcels: Pick a day and a two-hour window; the courier comes to the door with the label.
 
 ## Tested by agents, not by people
 

@@ -89,6 +89,7 @@ The best way to move far on a phone: the number pad opens, and the Move button i
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - Alternative to [Ranking question](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
 - Alternative to [Layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
+- Alternative to [School choice ranking](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/school-choice-ranking.md) in School forms for parents: Put up to four schools in order. Each says how far places went last year.
 
 ## Tested by agents, not by people
 

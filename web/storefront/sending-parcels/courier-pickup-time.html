@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a courier pickup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; }
+.days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .day { display: grid; justify-items: center; padding: 10px 4px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; text-align: center; position: relative; min-height: 84px; align-content: center; } .day input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.day b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; } .day .q { font-size: var(--fs-12); line-height: 16px; } .day:hover { border-color: var(--text-muted); } .day:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .day:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .day:has(:disabled) { border-style: dashed; border-color: var(--line); color: var(--text-muted); } .day :disabled { cursor: default; }
+.ui-choice:has(:disabled) { color: var(--text-muted); } .end { margin-left: auto; white-space: nowrap; }
+.when { display: grid; gap: 4px; } .when b { font-weight: var(--fw-strong); font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; text-wrap: balance; }
+.facts { display: grid; gap: 12px; } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; } .facts svg { color: var(--text-muted); }
+@media (max-width: 640px) { .days { grid-template-columns: repeat(3, minmax(0, 1fr)); } .when b { font-weight: var(--fw-strong); font-size: 26px; line-height: 32px; } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="pick" id="form" class="g" style="gap:28px" novalidate>
+  <div><h1 tabindex="-1" id="h">When should we pick up your parcel?</h1><p class="lead" id="lead">No printer needed. The courier brings the label.</p></div>
+  <fieldset><legend class="ui-sr">Day</legend><div class="days" id="days"></div></fieldset>
+  <fieldset class="g"><legend class="ui-label" style="margin-bottom:8px" id="t-h">Time</legend><div class="ui-choices ui-choices--list" id="times"></div></fieldset>
+  <fieldset class="g"><legend class="ui-label" style="margin-bottom:8px">At 14 Harrow Street, Fitzroy</legend><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="hand" checked><span>I hand it over at the door</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="out"><span>I leave it outside</span></label></div><div id="spot" hidden style="max-width:400px"><div class="ui-field "><label class="ui-label" for="where">Where will it be?</label><input class="ui-input" id="where" aria-describedby="where-e" placeholder="Behind the side gate" autocomplete="off"><p class="ui-error" id="where-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></fieldset>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="book"></button><button class="ui-btn ui-btn--lg" type="button" id="keep" hidden>Keep the old time</button></div>
+</form>
+<div data-view="booked" hidden class="g" style="gap:28px"><h1 tabindex="-1" class="when"><span class="q" id="b-t">Pickup booked</span><b id="b-w"></b></h1>
+  <ul class="facts" id="facts"></ul>
+  <div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="move">Change the time</button><button class="ui-btn ui-btn--danger-quiet ui-btn--lg" type="button" id="drop">Cancel pickup</button></div></div>
+<div data-view="off" hidden class="g" style="gap:20px"><div><h1 tabindex="-1">Pickup cancelled</h1><p class="lead">Nobody will come. You get your $9.90 back on the card ending 4471.</p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="undo">Bring it back</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+// The next six days. Times that are over, or start within the hour, are left out. Now is 10:20 am.
+const T = ['8 to 10 am', '10 am to noon', 'noon to 2 pm', '2 to 4 pm', '4 to 6 pm', '6 to 8 pm'];
+const DAYS = [
+  { iso: '2026-12-28', t: [[3, 3], [4, 3]] }, { iso: '2026-12-29', t: [[0, 0], [1, 0], [2, null], [3, 0], [4, 0], [5, 2]] }, { iso: '2026-12-30', t: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 2]] },
+  { iso: '2026-12-31', t: [[0, 0], [1, 0], [2, 0]] }, { iso: '2027-01-01', why: 'Holiday' }, { iso: '2027-01-02', t: [[1, 2], [2, 2]] }];
+let at = '2026-12-29', time = 0, was = null;
+const D = () => DAYS.find(d => d.iso === at), short = iso => iso === '2026-12-28' ? 'Today' : iso === '2026-12-29' ? 'Tomorrow' : ui.date.DAYS[ui.date.fromIso(iso).getDay()], fee = () => D().t.find(t => t[0] === time)[1];
+$('days').innerHTML = DAYS.map(d => `<label class="day"><input type="radio" name="day" value="${d.iso}" ${d.why ? 'disabled' : ''} aria-label="${day(d.iso, true)}${d.why ? ', no pickups' : ''}"><span class="q">${short(d.iso)}</span><b>${ui.date.fromIso(d.iso).getDate()}</b><span class="q">${d.why ?? (d.t.some(t => t[1] === 0) ? 'Free' : 'From ' + ui.money(Math.min(...d.t.filter(t => t[1] !== null).map(t => t[1]))).replace('.00', ''))}</span></label>`).join('');
+const cost = n => n === null ? 'Full' : n ? '+' + ui.money(n) : 'Free';
+function times() { if (!D().t.some(t => t[0] === time && t[1] !== null)) time = D().t.find(t => t[1] !== null)[0]; $('t-h').textContent = day(at, true);
+  $('times').innerHTML = D().t.map(t => `<label class="ui-choice"><input class="ui-radio" type="radio" name="time" value="${t[0]}" ${t[0] === time ? 'checked' : ''} ${t[1] === null ? 'disabled' : ''}><span>${T[t[0]][0].toUpperCase() + T[t[0]].slice(1)}</span><span class="end ui-num ${t[1] ? '' : 'ui-muted'}">${cost(t[1])}</span></label>`).join(''); label(); }
+const label = () => { $('book').textContent = `${was ? 'Change to' : 'Book'} ${short(at).toLowerCase().replace(/^\w+day$/, s => s[0].toUpperCase() + s.slice(1))}, ${T[time]}${fee() ? ', ' + ui.money(fee()) : ''}`; };
+const draw = () => { $$('[name=day]').forEach(r => { r.checked = r.value === at; }); times(); };
+$('days').addEventListener('change', e => { at = e.target.value; times(); }); $('times').addEventListener('change', e => { time = +e.target.value; label(); });
+const how = () => document.querySelector('[name=how]:checked').value;
+$$('[name=how]').forEach(r => r.addEventListener('change', () => { $('spot').hidden = how() !== 'out'; if (how() === 'out') $('where').focus(); }));
+$('form').addEventListener('submit', e => { e.preventDefault(); if (how() === 'out' && !wrong($('where'), $('where').value.trim() ? '' : 'Write where the courier finds it')) { $('where').focus(); return; } const b = $('book'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); booked(true); }, 600); });
+const fact = (icon, text) => `<li>${ui.icon(icon)}<span>${text}</span></li>`;
+function booked(pressed, today) { was = null; $('b-t').textContent = today ? 'The courier comes today' : 'Pickup booked'; $('b-w').textContent = today ? 'Between 9:05 and 10:05 am' : `${day(at, true)}, ${T[time]}`;
+  $('facts').innerHTML = (today ? fact('truck', '3 stops before you') + fact('user', 'Malik, in a white van') : fact('bell', `We text you the exact hour at ${time ? '8' : '7'} am that day`)) + fact('box', 'Close the box and take off old labels') + fact('tag', 'The courier brings the label') + fact('home', how() === 'out' ? `It is outside: ${esc($('where').value.trim() || 'behind the side gate')}` : 'Hand it over at 14 Harrow Street');
+  $('drop').hidden = !!today; view('booked', pressed); }
+const again = pressed => { was = [at, time]; $('h').textContent = 'Choose another time'; $('lead').textContent = 'Changing is free until the evening before.'; $('keep').hidden = false; draw(); view('pick', pressed); };
+$('move').onclick = () => again(true); $('keep').onclick = () => { [at, time] = was; booked(true); }; $('drop').onclick = () => view('off', true); $('undo').onclick = () => booked(true);
+document.addEventListener('ui:state', () => { const s = ui.state; draw(); view('pick'); if (s === 'booked') booked(); if (s === 'on-the-day') booked(false, true);
+  if (s === 'missed') { at = '2026-12-30'; draw(); $('h').textContent = 'We missed you. When should we come back?'; $('lead').textContent = 'The courier rang today at 9:12 am and nobody came to the door. Coming back is free.'; } });
+</script>
+</body>
+</html>

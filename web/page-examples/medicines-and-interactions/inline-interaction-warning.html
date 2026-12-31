@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaction warnings in the order form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 720px; }
+.warns { display: grid; gap: var(--sp-3); } .warns:empty { display: none; }
+.sev { border: 2px solid var(--bad); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); background: color-mix(in oklab, var(--bad) 5%, var(--surface)); } .sev h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+.sev.is-ok { border: 1px solid var(--line); background: none; }
+.care { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); align-items: center; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-3) var(--sp-4); } .care > div { display: grid; gap: var(--sp-1); justify-items: start; }
+.know summary { cursor: pointer; color: var(--text-muted); font-size: var(--fs-13); min-height: 32px; display: flex; align-items: center; gap: var(--sp-2); } .know[open] summary .ui-icon { transform: rotate(90deg); } .know p { padding: 0 0 var(--sp-2) 24px; } .know summary::-webkit-details-marker { display: none; }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-5); } .foot p { flex: 1 1 200px; }
+.clear { display: flex; gap: var(--sp-2); align-items: center; }
+@media (max-width: 640px) { .care { grid-template-columns: minmax(0, 1fr); } .care .ui-btn { justify-self: start; } .know summary { min-height: 44px; } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1">New order for Grace Whitfield</h1><p class="quiet">71 years, allergic to penicillin. Takes warfarin, ramipril and metformin.</p></header>
+  <form class="stack" id="f" novalidate>
+    <div class="ui-field"><label class="ui-label" for="med">Medicine</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="med" placeholder="Name of the medicine"></div><div class="ui-listbox" role="listbox" aria-label="Medicines" id="opts"></div></div></div>
+    <div class="warns" id="warns" role="region" aria-label="Warnings" aria-live="polite"></div>
+    <div class="ui-fields" id="how"><div class="ui-field is-third is-keep"><label class="ui-label" for="str">Strength</label><span class="ui-select"><select id="str"></select></span></div><div class="ui-field is-third is-keep"><label class="ui-label" for="often">How often</label><span class="ui-select"><select id="often"><option>3 times a day</option><option>Twice a day</option><option>Once a day</option></select></span></div><div class="ui-field is-third is-keep"><label class="ui-label" for="days">Days</label><input class="ui-input ui-input--num" id="days" inputmode="numeric" value="5"></div></div>
+    <div class="foot"><p class="p" id="say" role="status"></p><button class="ui-btn ui-btn--primary" id="sign">Sign order</button></div>
+  </form></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Example data. A real product takes doses and clashes from a licensed medicines database. */
+const MEDS = {
+  warfarin: ['Warfarin', 'tablet', ['1 mg', '3 mg', '5 mg'], 'Stops blood clots'],
+  ramipril: ['Ramipril', 'capsule', ['1.25 mg', '2.5 mg', '5 mg', '10 mg'], 'Lowers blood pressure'],
+  metformin: ['Metformin', 'tablet', ['500 mg', '850 mg', '1,000 mg'], 'Lowers blood sugar'],
+  ibuprofen: ['Ibuprofen', 'tablet', ['200 mg', '400 mg'], 'Pain and swelling'],
+  paracetamol: ['Paracetamol', 'tablet', ['500 mg'], 'Pain and fever'],
+  aspirin: ['Aspirin', 'tablet', ['75 mg', '300 mg'], 'Thins the blood'],
+  amoxicillin: ['Amoxicillin', 'capsule', ['250 mg', '500 mg'], 'Antibiotic, a penicillin'],
+  clarithromycin: ['Clarithromycin', 'tablet', ['250 mg', '500 mg'], 'Antibiotic'],
+  omeprazole: ['Omeprazole', 'capsule', ['10 mg', '20 mg', '40 mg'], 'Less stomach acid'],
+  furosemide: ['Furosemide', 'tablet', ['20 mg', '40 mg'], 'Removes water'],
+  simvastatin: ['Simvastatin', 'tablet', ['10 mg', '20 mg', '40 mg'], 'Lowers cholesterol'],
+  salbutamol: ['Salbutamol', 'inhaler', ['100 micrograms'], 'Opens the airways'],
+  alcohol: ['Alcohol', '', [], ''], grapefruit: ['Grapefruit juice', '', [], ''],
+};
+/* level 3 do not combine, 2 take care, 1 good to know: [what happens, what to do] */
+const CLASH = {
+  'ibuprofen warfarin': [3, 'Serious bleeding, often in the stomach', 'Take paracetamol for the pain instead'],
+  'aspirin warfarin': [3, 'Serious bleeding', 'Take both only if a heart doctor has said so'],
+  'clarithromycin warfarin': [3, 'Warfarin gets much stronger, with a risk of bleeding', 'Ask for another antibiotic'],
+  'clarithromycin simvastatin': [3, 'Severe muscle damage', 'Stop simvastatin until the antibiotic is finished'],
+  'grapefruit simvastatin': [3, 'Muscle damage', 'Do not drink grapefruit juice'],
+  'ibuprofen ramipril': [2, 'Blood pressure rises and the kidneys work harder', 'Check blood pressure and kidneys after a week'],
+  'furosemide ramipril': [2, 'Blood pressure can drop at the first doses', 'Take the first dose at bedtime and get up slowly'],
+  'aspirin ibuprofen': [2, 'Aspirin protects the heart less, and the stomach suffers', 'Ask a pharmacist how far apart to take them'],
+  'alcohol warfarin': [2, 'Warfarin becomes stronger or weaker', 'One or two drinks at most, and never a lot at once'],
+  'alcohol metformin': [2, 'Blood sugar can fall too low', 'Drink little, and only with food'],
+  'alcohol ibuprofen': [2, 'The stomach can bleed', 'Leave out alcohol while in pain'],
+  'ibuprofen metformin': [1, 'Matters only when the kidneys are weak', 'Nothing for a few days of use'],
+  'metformin ramipril': [1, 'Blood sugar can fall a little more', 'Measure your blood sugar as usual'],
+  'paracetamol warfarin': [1, 'Warfarin can get a little stronger after several days', 'Have the blood tested after a week of daily use'],
+};
+const LEVEL = { 3: ['Do not combine', 'bad'], 2: ['Take care', 'warn'], 1: ['Good to know', ''] };
+const clash = (a, b) => { const c = CLASH[[a, b].sort().join(' ')]; return c && { a, b, level: c[0], what: c[1], fix: c[2] }; };
+const badge = (n) => `<span class="ui-badge${LEVEL[n][1] ? ` ui-badge--${LEVEL[n][1]}` : ''}">${LEVEL[n][0]}</span>`;
+const nameOf = (id) => MEDS[id][0];
+
+/* ---- this option ---- */
+const HERS = ['warfarin', 'ramipril', 'metformin'], SWAP = { ibuprofen: 'paracetamol', aspirin: 'paracetamol' };
+const REASONS = ['The benefit is greater, and I will test the blood', 'Warfarin is stopped meanwhile', 'She has taken both before'];
+let med = '', reason = '', tasks = new Set(), signed = false, down = ui.state === 'could-not-check', asked = false;
+$('opts').innerHTML = Object.keys(MEDS).filter((k) => MEDS[k][1] && !HERS.includes(k)).map((k) => `<div class="ui-option" role="option" data-value="${k}"><span class="ui-two"><span>${nameOf(k)}</span><small>${MEDS[k][3]}</small></span></div>`).join('');
+function found() { const l = HERS.map((h) => clash(med, h)).filter(Boolean).sort((a, b) => b.level - a.level); if (med === 'amoxicillin') l.unshift({ allergy: true, level: 3, b: 'penicillin', what: 'Her face swelled and she could not breathe in 2014', fix: 'Choose an antibiotic that is no penicillin' }); return l; }
+function draw() {
+  const l = med && !down ? found() : [], top = l.filter((x) => x.level === 3), mid = l.filter((x) => x.level === 2), low = l.filter((x) => x.level === 1), n = med && nameOf(med).toLowerCase(), alt = SWAP[med];
+  $('how').hidden = !med; $('sign').hidden = !med;
+  $('warns').innerHTML = !med ? '' : down ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">Not checked for clashes</p><p>The medicines database does not answer. Look up warfarin, ramipril and metformin yourself.</p></div><button class="ui-btn ui-btn--sm" type="button" data-act="again">Check again</button></div>`
+    : top.map((x) => `<section class="sev${reason ? ' is-ok' : ''}" aria-label="Do not combine"><div>${badge(3)}</div><h2>${x.allergy ? 'She is allergic to penicillin, and amoxicillin is one' : `Not with her ${nameOf(x.b).toLowerCase()}: ${x.what.charAt(0).toLowerCase() + x.what.slice(1)}`}</h2><p class="p">${x.allergy ? `${x.what}. ${x.fix}.` : `${x.fix}.`}</p>${reason ? `<p class="p"><b>Your reason:</b> ${esc(reason)}. <button class="ui-link" type="button" data-act="change">Change</button></p>` : `<div class="btns">${alt ? `<button class="ui-btn" type="button" data-act="swap">Change to ${alt}</button>` : `<button class="ui-btn" type="button" data-act="clear">Choose another medicine</button>`}<button class="ui-btn" type="button" data-ui-menu="why" id="whyb">Give a reason to go on<i data-ui-icon="chevron-down sm"></i></button></div>`}</section>`).join('')
+    + mid.map((x) => `<section class="care" aria-label="Take care"><div>${badge(2)}<p class="p"><b>With ${nameOf(x.b).toLowerCase()}:</b> ${x.what.charAt(0).toLowerCase() + x.what.slice(1)}.</p><p class="quiet">${x.fix}.</p></div><button class="ui-btn ui-btn--sm" type="button" data-act="task" data-k="${x.b}" aria-pressed="${tasks.has(x.b)}">${tasks.has(x.b) ? `${ui.icon('check', 'sm')}On the to-do list` : 'Add a check in 7 days'}</button></section>`).join('')
+    + (low.length ? `<details class="know"${ui.state === 'only-a-note' ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}${low.length === 1 ? '1 thing' : `${low.length} things`} good to know</summary>${low.map((x) => `<p class="quiet"><b>With ${nameOf(x.b).toLowerCase()}:</b> ${x.what.charAt(0).toLowerCase() + x.what.slice(1)}. ${x.fix}.</p>`).join('')}</details>` : '')
+    + (!l.length ? `<p class="p clear">${ui.icon('check-circle')}<span>No known clash with her 3 medicines or her allergy</span></p>` : '');
+  if (med && $('str').dataset.for !== med) { $('str').dataset.for = med; $('str').innerHTML = MEDS[med][2].map((s) => `<option>${s}</option>`).join(''); $('str').value = MEDS[med][2].at(-1); }
+  const locked = top.length && !reason; $('say').className = `p${asked && locked ? ' bad' : ''}`;
+  $('say').textContent = !med ? 'Warnings appear as soon as you choose a medicine.' : signed ? `Signed at 2:40 pm${reason ? ', with your reason' : ''}` : locked ? 'Change the medicine or give a reason first.' : '';
+  $('sign').setAttribute('aria-disabled', !!locked || signed); $('sign').textContent = signed ? 'Signed' : 'Sign order';
+}
+function choose(k, quiet) { med = k; reason = ''; tasks = new Set(); signed = false; asked = false; if (!quiet) $('combo').uiSet(k); draw(); }
+$('combo').addEventListener('ui:change', (e) => choose(MEDS[e.detail.value] ? e.detail.value : '', true));
+$('warns').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+  if (a === 'swap') { const was = med; choose(SWAP[med]); $('med').focus(); ui.toast(`Changed to ${nameOf(med).toLowerCase()}`, { action: 'Undo', onAction() { choose(was); } }); }
+  if (a === 'clear') { choose(''); $('med').focus(); } if (a === 'change') { reason = ''; draw(); $('whyb').focus(); } if (a === 'again') { down = false; draw(); }
+  if (a === 'task') { const k = b.dataset.k; tasks.has(k) ? tasks.delete(k) : tasks.add(k); draw(); document.querySelector(`[data-k="${k}"]`).focus(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-why]'); if (!b) return; ui.hide($('why')); reason = b.textContent.trim(); asked = false; draw(); $('sign').focus(); ui.settle($('sign')); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (signed || !med) return; if ($('sign').getAttribute('aria-disabled') === 'true') { asked = true; draw(); return $('whyb').focus(); } signed = true; draw(); ui.toast(`${nameOf(med)} is signed`, { action: 'Undo', onAction() { signed = false; draw(); } }); });
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="why" popover>${REASONS.map((r) => `<button class="ui-menu__item" data-why><span>${r}</span></button>`).join('')}</div>`);
+const first = { 'choose-a-medicine': '', 'take-care': 'furosemide', 'only-a-note': 'paracetamol', 'no-clash': 'omeprazole', allergy: 'amoxicillin' }[ui.state] ?? 'ibuprofen';
+if (ui.state === 'reason-given') { med = 'ibuprofen'; reason = REASONS[0]; } else med = first; draw(); if (med) addEventListener('load', () => $('combo').uiSet(med));
+</script>
+</body>
+</html>

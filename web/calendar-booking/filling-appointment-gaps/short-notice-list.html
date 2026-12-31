@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-notice list for an open slot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 760px; margin-inline: auto; gap: 24px; padding-block: 32px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .head { display: grid; gap: 4px; }
+  .best { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; }
+  .best__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: start; }
+  .best h3 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; }
+  .tel { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: inline-flex; gap: 8px; align-items: center; color: inherit; text-decoration: none; border-radius: var(--r-sm); white-space: nowrap; }
+  .tel:hover { text-decoration: underline; }
+  .why { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; } .why li { display: inline-flex; gap: 6px; align-items: center; }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows li { border-top: 1px solid var(--line); } .rows li:last-child { border-bottom: 1px solid var(--line); }
+  .row { width: 100%; font: inherit; color: inherit; background: none; border: 0; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 10px 4px; align-items: center; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row.is-flat { cursor: default; background: none; } .row > .end { text-align: right; }
+  .done { display: grid; gap: 12px; border-radius: var(--r-lg); background: var(--surface-2); padding: 20px; } .done h2 { display: flex; gap: 8px; align-items: center; font-size: var(--fs-20); line-height: 28px; }
+  .done h2 .ui-icon { color: var(--good); flex: none; }
+  summary { cursor: pointer; padding: 10px 0; }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; } .best { padding: 16px; } .best__top { grid-template-columns: minmax(0, 1fr); } .tel { min-height: 44px; } .acts .ui-btn { flex: 1 1 0; } .acts .ui-btn--primary { flex: 1 0 100%; } summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="ui-tabs" role="tablist" aria-label="Open slots" id="slots">
+    <button class="ui-tab" role="tab" aria-controls="view" data-value="a">Today, 2:00 pm</button>
+    <button class="ui-tab" role="tab" aria-controls="view" data-value="b">Tomorrow, 9:30 am</button>
+  </div>
+  <div id="view" class="ui-stack ui-stack--lg"></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const T = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  // slot times in minutes from midnight; it is 11:40 am on Monday 28 December
+  const NOW = 700;
+  const START = {
+    a: { day: 'Today', by: 'Priya', from: 840, to: 930, why: 'Rosa Lindqvist cancelled at 11:32 am.' },
+    b: { day: 'Tomorrow', by: 'Marco', from: 570, to: 615, why: 'Never booked.' } };
+  const PEOPLE = [
+    { id: 1, n: 'Hannah Whitlock', svc: 'Cut and colour', min: 90, now: 'Fri 8 Jan, 10:00 am', by: 'Priya', a: 780, b: 1080, notice: 60, tel: '0491 570 156', since: 9 },
+    { id: 2, n: 'Daniel Okoro', svc: 'Colour touch-up', min: 75, now: 'Tue 12 Jan, 4:15 pm', by: '', a: 540, b: 1080, notice: 30, tel: '0491 570 157', since: 6 },
+    { id: 3, n: 'Mei-Ling Castellanos-Fairweather', svc: 'Cut', min: 45, now: '', by: '', a: 540, b: 1080, notice: 45, tel: '0491 570 158', since: 12 },
+    { id: 4, n: 'Tom Brandt', svc: 'Cut', min: 45, now: 'Wed 6 Jan, 9:00 am', by: '', a: 540, b: 960, notice: 60, tel: '0491 570 159', since: 3 },
+    { id: 5, n: 'Aisha Rahman', svc: 'Cut and colour', min: 90, now: 'Thu 7 Jan, 11:00 am', by: 'Priya', a: 540, b: 720, notice: 60, tel: '0491 570 110', since: 8 },
+    { id: 6, n: 'Grace Petrov', svc: 'Full highlights', min: 150, now: 'Mon 11 Jan, 1:00 pm', by: 'Priya', a: 540, b: 1080, notice: 60, tel: '0491 570 006', since: 15 }];
+  let slot, slots, asked, open, booked, out;
+  const len = (s) => s.to - s.from;
+  const misfit = (p, s) => p.min > len(s) ? `Needs ${p.min} minutes` : p.by && p.by !== s.by ? `Only with ${p.by}` : s.from < p.a || s.from + p.min > p.b ? `Only ${p.a > 540 ? `after ${T(p.a)}` : `before ${T(p.b)}`}` : s.day === 'Today' && s.from - NOW < p.notice ? `Needs ${p.notice} minutes to get here` : '';
+  const rank = (s) => PEOPLE.filter((p) => !out.has(p.id) && !misfit(p, s)).sort((x, y) => (asked[slot + x.id] ? 1 : 0) - (asked[slot + y.id] ? 1 : 0) || y.min - x.min || y.since - x.since);
+  const first = (p) => p.n.split(' ')[0];
+  const reasons = (p, s) => [p.min === len(s) ? `Fills all ${p.min} minutes` : `Uses ${p.min} of ${len(s)} minutes`, p.a > 540 ? `Free after ${T(p.a)}` : p.b < 1080 ? `Free until ${T(p.b)}` : 'Any time of day', `On the list ${p.since} days`];
+  function draw(focus) {
+    const s = slots[slot], list = rank(s), no = PEOPLE.filter((p) => !out.has(p.id) && misfit(p, s)), b = booked[slot], todo = list.filter((p) => !asked[slot + p.id]);
+    const top = list.find((p) => p.id === open) || todo[0], rest = list.filter((p) => p !== top);
+    let h = '';
+    if (b) h += `<section class="done" tabindex="-1" id="done"><h2>${ui.icon('check-circle')}<span>${esc(b.p.n)} is booked for ${T(b.from)}</span></h2><p>${b.p.now ? `The old time, ${b.p.now}, is free again. ` : ''}A text with the new time is on its way.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-undo>Undo</button></div></section>`;
+    if (!b || len(s) >= 30) h += `<header class="head"><h1>${b ? 'Still free: ' : ''}${s.day}, ${T(s.from).replace(/ [ap]m/, '')} to ${T(s.to)}</h1><p class="ui-muted">${len(s)} minutes with ${s.by}. ${b ? '' : s.why}</p></header>`;
+    if (!b || len(s) >= 30) {
+      if (top) h += `<section class="best" id="best" aria-labelledby="b-n"><div class="best__top"><div><h3 id="b-n" tabindex="-1">${esc(top.n)}</h3><p class="ui-muted">${top.svc}. ${top.now ? `Now booked ${top.now}` : 'No appointment yet'}</p></div><a class="tel" href="tel:${top.tel.replace(/ /g, '')}" aria-label="Call ${esc(top.n)}, ${top.tel}">${ui.icon('phone')}${top.tel}</a></div>
+        <ul class="why" aria-label="Why ${first(top)}">${reasons(top, s).map((r) => `<li>${ui.icon('check', 'sm')}${r}</li>`).join('')}</ul>
+        <div class="ui-row ui-row--wrap acts"><button class="ui-btn ui-btn--primary" data-book="${top.id}">Book for ${T(s.from)}</button><button class="ui-btn" data-ask="No answer">No answer</button><button class="ui-btn" data-ask="Cannot come">Cannot come</button></div></section>`;
+      else h += `<section class="ui-empty"><h3 tabindex="-1" id="b-n">${list.length ? 'Everybody who fits has been asked' : 'Nobody on the list fits this time'}</h3><p>${list.length ? 'Try somebody again below, or open the time for online booking.' : 'Open it for online booking, or keep it free.'}</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-online>Offer it online</button></div></section>`;
+      if (rest.length) h += `<section><h2>${top ? 'Then try' : 'Asked'}</h2><ul class="rows">${rest.map((p) => `<li><button class="row" data-open="${p.id}"><span class="ui-two"><span>${esc(p.n)}</span><small>${p.svc}, ${p.min} minutes</small></span><span class="end ui-small ${asked[slot + p.id] ? '' : 'ui-muted'}">${asked[slot + p.id] || (p.now ? p.now.split(',')[0] : 'Not booked')}</span></button></li>`).join('')}</ul></section>`;
+      if (no.length) h += `<details><summary>${no.length} on the list do not fit</summary><ul class="rows">${no.map((p) => `<li><div class="row is-flat"><span class="ui-two"><span>${esc(p.n)}</span><small>${p.svc}</small></span><span class="end ui-small ui-muted">${misfit(p, s)}</span></div></li>`).join('')}</ul></details>`;
+    }
+    $('view').innerHTML = h;
+    if (focus) { const f = $(focus) || $('b-n'); if (f) f.focus(); const c = $('best'); if (c) ui.settle(c); }
+  }
+  const PEOPLE0 = PEOPLE.slice();
+  $('view').addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t) return; const d = t.dataset, s = slots[slot];
+    if (d.open) { open = +d.open; draw('b-n'); }
+    else if (d.ask) { const id = +$('best').querySelector('[data-book]').dataset.book, k = slot + id; asked[k] = `${d.ask}, 11:4${Math.min(9, Object.keys(asked).length + 1)} am`; open = null; draw('b-n'); ui.say(`${d.ask} noted`); }
+    else if (d.book) { const p = PEOPLE.find((x) => x.id === +d.book); booked[slot] = { p, from: s.from, prev: { ...s } }; out.add(p.id); s.from += p.min; open = null; draw('done'); }
+    else if ('undo' in d) { const b = booked[slot]; slots[slot] = b.prev; out.delete(b.p.id); open = b.p.id; delete booked[slot]; draw('b-n'); }
+    else if ('online' in d) { t.classList.replace('ui-btn--primary', 'ui-btn--done'); t.innerHTML = `${ui.icon('check')}Open for online booking`; t.setAttribute('aria-disabled', 'true'); }
+  });
+  $('slots').addEventListener('ui:change', (e) => { if (e.detail.value && e.detail.value !== slot) { slot = e.detail.value; open = null; draw(); } });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; slots = { a: { ...START.a }, b: { ...START.b } }; asked = {}; open = null; booked = {}; out = new Set(); slot = 'a'; PEOPLE.length = 0; PEOPLE.push(...PEOPLE0);
+    if (s === 'no-answer') { asked.a1 = 'No answer, 11:41 am'; }
+    if (s === 'booked') { booked.a = { p: PEOPLE[0], from: 840, prev: { ...slots.a } }; out.add(1); slots.a.from = 930; }
+    if (s === 'part-filled') { booked.a = { p: PEOPLE[3], from: 840, prev: { ...slots.a } }; out.add(4); slots.a.from = 885; }
+    if (s === 'nobody') { PEOPLE.splice(0, 4); }
+    draw();
+  });
+</script>
+</body>
+</html>

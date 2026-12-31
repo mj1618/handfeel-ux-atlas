@@ -75,7 +75,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Edit a picture by words `edit-a-picture-by-words` | component | 33 | built | `image-editors` | 1 of 1 | Write what should change and choose among the results |
 | Game main menu `game-main-menu` | screen | 33 | reviewed | `app-shells-on-console` | 0 of 4 | Play, options and quit |
 | Game settings `game-settings` | screen | 33 | reviewed | `settings-pages-on-console` | 0 of 0 | Picture, sound and controls of a game |
-| Hotspot editor for pictures `hotspot-editor-for-pictures` | component | 33 | mapped |  | 0 of 2 | Place spots with notes or links on a picture |
+| Hotspot editor for pictures `hotspot-editor-for-pictures` | component | 33 | built | `image-labelling` | 2 of 2 | Place spots with notes or links on a picture |
 | Image size dialog `image-size-dialog` | component | 33 | built | `image-editors` | 1 of 3 | Change pixels or print size with ratio kept |
 | Magic resize `magic-resize` | component | 33 | mapped |  | 0 of 2 | One design turned into many formats |
 | Map legend `map-legend` | component | 33 | reviewed | `maps` | 1 of 1 | What the colours and signs mean |

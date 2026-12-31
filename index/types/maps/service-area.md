@@ -94,6 +94,7 @@ The map stays on top at 42% of the height while the settings scroll below, and S
 - [Choropleth map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/areas-by-value.md): Districts are shaded by a figure, and a ranking beside the map says the same.
 - [Map pin picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.
 - Alternative to [Radius drawn on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/radius-on-a-map.md) in Store finders: Pull the edge of a circle on the map. The shops inside are listed beside it.
+- Alternative to [Image map editor (clickable areas)](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/image-map-areas.md) in Marking places on a picture: Draw a rectangle or an outline over a thing and choose the page it opens.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening balances</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html { --bar-bottom: 84px; }
+body { background: var(--surface); }
+.wrap { max-width: 860px; margin: 0 auto; }
+.sheet { display: grid; }
+.r { display: grid; grid-template-columns: 64px minmax(0, 1fr) 150px 150px; align-items: center; border-bottom: 1px solid var(--line); }
+.r > span { padding: 8px 8px 8px 0; min-width: 0; } .r .code { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.r.h { color: var(--text-muted); font-size: 13px; line-height: 20px; border-color: var(--line-press); } .r.h span:nth-child(n+3) { text-align: right; padding-right: 10px; }
+.r.g { grid-template-columns: 1fr; font-weight: 600; } .r.g span { padding-top: 20px; }
+.r input { width: 100%; min-height: 40px; }
+.r .ui-cell[readonly] { color: var(--text); cursor: default; }
+.r .ui-cell { border: 1px solid var(--line-press); } .r .ui-cell[readonly] { border-color: transparent; }
+.r .sub { display: block; white-space: normal; text-align: left; height: auto; padding: 2px 0; min-height: 0; font-size: 13px; line-height: 18px; }
+.bar { position: sticky; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 24px; align-items: center; margin-inline: -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 3; }
+.bar .diff b { display: block; font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums; } .bar .diff.is-open b { color: var(--bad); } .bar .diff.is-ok b { color: var(--good); }
+.bar .tot { font-size: 13px; line-height: 20px; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.when { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; } .when .ui-field { flex: 0 1 240px; }
+.inv .ui-cells__row { grid-template-columns: minmax(0, 1fr) 130px 40px; } 
+.map { list-style: none; margin: 0; padding: 0; } .map li { display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr); gap: 8px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .map .ui-num { text-align: right; }
+@media (max-width: 640px) {
+  .r { grid-template-columns: minmax(0, 1fr) 112px 112px; } .r .code { display: none; } .r input { padding-inline: 6px; min-height: 44px; font-size: 16px; } .r.g { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: minmax(0, 1fr) auto; } .bar .tot { display: none; } .ui-pagehead__title { flex: 1 0 100%; }
+  .map li { grid-template-columns: minmax(0, 1fr) auto; } .map .ui-select { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page wrap" id="main">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Opening balances</h1><span id="badge"></span></div><div class="ui-pagehead__actions" id="top-acts"><button class="ui-btn" id="paste-open"><i data-ui-icon="copy"></i>Paste from the old system</button></div>
+    <p class="ui-pagehead__lead">Marlow Office Supplies. Copy the closing figures from your old system.</p></header>
+  <div class="when"><div class="ui-field"><label class="ui-label" for="start">First day in this system</label><div class="ui-control" data-ui-date id="start-box"><input class="ui-input" id="start" data-value="2027-01-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p class="ui-help" id="start-h" style="margin:0 0 8px;flex:1 1 220px"></p></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="bar" id="bar" data-ui-foot><div class="diff" id="diff" aria-live="polite"><span class="ui-small" id="d-t"></span><b id="d-n"></b></div><div class="tot" id="tot"></div><div id="acts"></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="inv" data-ui-strict style="--w:560px"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="inv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p id="inv-p" class="ui-muted" style="margin:0"></p><div class="ui-cells inv" id="inv-c"></div><button class="ui-btn ui-btn--sm" id="inv-add" style="justify-self:start"><i data-ui-icon="plus sm"></i>Add line</button><dl class="ui-totals"><div class="ui-totals__sum"><dt>Total</dt><dd id="inv-s"></dd></div></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="inv-ok">Use this total</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="paste" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="p-t">Paste the trial balance</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="p-b"></div><div class="ui-dialog__foot" id="p-f"></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], esc = ui.escape, m = (n) => ui.money(n, ''), r2 = (n) => Math.round(n * 100) / 100, D = ui.date;
+const num = (t) => { const s = String(t).replace(/[$,\s]/g, '').replace('−', '-'); return s === '' ? 0 : isFinite(s) ? r2(+s) : null; };
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const ACC = [['g', 'What you have'], ['1100', 'Business bank account'], ['1200', 'Trade receivables', 'inv'], ['1400', 'Stock'], ['1600', 'Vans and equipment'], ['g', 'What you owe'], ['2100', 'Trade payables', 'bill'], ['2200', 'GST owing'], ['2500', 'Van loan'], ['g', 'What belongs to the owners'], ['3100', 'Share capital'], ['3200', 'Retained earnings']];
+const FULL = { 1100: [48210.66, 0], 1200: [36904.5, 0], 1400: [92615.4, 0], 1600: [71300, 0], 2100: [0, 28744.15], 2200: [0, 9382.7], 2500: [0, 34060], 3100: [0, 50000], 3200: [0, 126843.71] };
+const INV = [['Bellbird Primary School', 14290], ['Okafor and Daughters', 9614.5], ['Harbour Freight', 6480]], BILL = [['Paper and Pack', 18244.15], ['Northline Couriers', 10500]];
+let V, L, locked, sub;
+function build() {
+  $('#sheet').innerHTML = `<div class="r h" aria-hidden="true"><span class="code">Code</span><span>Account</span><span>Debit</span><span>Credit</span></div>` + ACC.map(([c, n, k]) => c === 'g' ? `<div class="r g"><span>${n}</span></div>` :
+    `<div class="r" data-c="${c}"><span class="code">${c}</span><span>${n}${k ? `<button class="ui-btn ui-btn--link ui-btn--wrap sub" data-inv="${c}"></button>` : ''}</span>${[0, 1].map((s) => `<span style="padding:2px"><input class="ui-cell ui-cell--num" inputmode="decimal" autocomplete="off" data-c="${c}" data-s="${s}" aria-label="${n}, ${s ? 'credit' : 'debit'}"></span>`).join('')}</div>`).join('');
+  $$('#sheet input').forEach((i) => { const n = V[i.dataset.c][i.dataset.s]; i.value = n ? m(n) : ''; i.readOnly = locked; });
+  $('#start').readOnly = locked; $('#start-box button').disabled = locked; sums();
+}
+const list = (c) => L[c].reduce((s, x) => r2(s + (x[1] || 0)), 0);
+function sums() {
+  const d = r2(Object.values(V).reduce((s, x) => s + x[0], 0)), c = r2(Object.values(V).reduce((s, x) => s + x[1], 0)), diff = r2(d - c), none = !d && !c;
+  $$('[data-inv]').forEach((b) => { const k = b.dataset.inv, bal = r2(Math.abs(V[k][0] - V[k][1])), t = list(k), w = k === '1200' ? 'invoice' : 'bill', off = r2(bal - t); b.textContent = !bal && !t ? `Add unpaid ${w}s` : off ? `${L[k].length} unpaid ${w}s, ${m(Math.abs(off))} ${off > 0 ? 'missing' : 'too much'}` : `${L[k].length} unpaid ${w}s`; b.style.color = off && bal ? 'var(--bad)' : ''; });
+  const open = ['1200', '2100'].filter((k) => r2(Math.abs(V[k][0] - V[k][1]) - list(k)));
+  $('#diff').className = 'diff ' + (none ? '' : diff ? 'is-open' : 'is-ok');
+  $('#d-t').textContent = none ? 'Nothing entered yet' : diff ? (diff > 0 ? 'Credits are short by' : 'Debits are short by') : 'Debits and credits are equal'; $('#d-n').textContent = none ? '0.00' : diff ? m(Math.abs(diff)) : m(d);
+  $('#tot').innerHTML = `Debit ${m(d)}<br>Credit ${m(c)}`;
+  const ok = !none && !diff && !open.length, a = $('#acts'), key = locked ? 'l' : ok ? 'ok' : 'no';
+  if (a.dataset.k !== key) { a.dataset.k = key; a.innerHTML = locked ? '<button class="ui-btn" id="unlock">Change balances</button>' : `<button class="ui-btn ${ok ? 'ui-btn--primary' : ''}" id="save">${ok ? 'Save and start' : 'Save for later'}</button>`; }
+  $('#badge').innerHTML = locked ? '<span class="ui-badge ui-badge--good">Saved</span>' : ''; $('#top-acts').hidden = locked;
+}
+function when() { const v = $('#start-box').uiValue; if (v) $('#start-h').textContent = `So enter the balances at the end of ${day(D.addDays(D.fromIso(v), -1))}.`; }
+$('#sheet').addEventListener('change', (e) => { const i = e.target, { c, s } = i.dataset; let n = num(i.value); if (n === null) { i.setAttribute('aria-invalid', 'true'); V[c][s] = 0; sums(); return ui.toast(`“${i.value}” is not an amount`, { kind: 'bad' }); }
+  i.removeAttribute('aria-invalid'); let side = +s; if (n < 0) { side = 1 - side; n = -n; ui.write(i, ''); V[c][s] = 0; }
+  const o = $(`#sheet input[data-c="${c}"][data-s="${1 - side}"]`), me = $(`#sheet input[data-c="${c}"][data-s="${side}"]`); V[c][side] = n; ui.write(me, n ? m(n) : ''); if (n && V[c][1 - side]) { V[c][1 - side] = 0; ui.write(o, ''); } sums(); });
+$('#sheet').addEventListener('keydown', (e) => { const i = e.target.closest('input'); if (!i) return; const step = e.key === 'Enter' ? (e.shiftKey ? -1 : 1) : e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!step) return; e.preventDefault(); const col = $$(`#sheet input[data-s="${i.dataset.s}"]`), n = col[col.indexOf(i) + step]; if (n) { n.focus(); n.select(); } else i.blur(), i.focus(); });
+$('#sheet').addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (!/[\t\n]/.test(t.trim()) || locked) return; e.preventDefault(); const i = e.target, rows = t.trim().split(/\r?\n/).map((r) => r.split('\t')); const codes = Object.keys(V); let r = codes.indexOf(i.dataset.c); const old = JSON.stringify(V);
+  rows.forEach((x) => { const c = codes[r++]; if (!c) return; x.forEach((q, k) => { const s = +i.dataset.s + k; if (s < 2) V[c][s] = num(q) || 0; }); }); build(); ui.toast(`${rows.length} rows pasted`, { action: 'Undo', onAction() { V = JSON.parse(old); build(); } }); });
+/* unpaid invoices behind a balance */
+const cells = () => { $('#inv-c').innerHTML = `<div class="ui-cells__row ui-cells__head"><span>${sub.c === '1200' ? 'Customer' : 'Supplier'}</span><span>Amount</span><span></span></div>` + sub.rows.map((x, i) => `<div class="ui-cells__row"><div><input class="ui-cell" value="${esc(x[0])}" data-i="${i}" data-f="0" aria-label="Name, line ${i + 1}"></div><div><input class="ui-cell ui-cell--num" inputmode="decimal" value="${x[1] ? m(x[1]) : ''}" data-i="${i}" data-f="1" aria-label="Amount, line ${i + 1}"></div><div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-rm="${i}" aria-label="Remove line ${i + 1}">${ui.icon('x', 'sm')}</button></div></div>`).join(''); subsum(); };
+const subsum = () => { const t = sub.rows.reduce((s, x) => r2(s + (x[1] || 0)), 0), bal = r2(Math.abs(V[sub.c][0] - V[sub.c][1])); $('#inv-s').textContent = m(t); $('#inv-ok').textContent = t === bal ? 'Done' : 'Use this total'; $('#inv-p').textContent = !bal ? 'One line for each that is not paid yet.' : t === bal ? 'The lines add up to the balance.' : `The balance is ${m(bal)}. ${m(Math.abs(r2(bal - t)))} ${bal > t ? 'missing' : 'too much'}.`; };
+$('#inv-c').addEventListener('input', (e) => { const { i, f } = e.target.dataset; sub.rows[i][f] = f === '1' ? num(e.target.value) || 0 : e.target.value; subsum(); });
+$('#inv-c').addEventListener('change', (e) => { if (e.target.dataset.f === '1') { const n = num(e.target.value); if (n) ui.write(e.target, m(n)); } });
+/* paste a whole list and match accounts */
+const EX = '1-1100\tCheque account\t48210.66\t\n1-1200\tAccounts receivable\t36904.50\t\n1-1400\tStock\t92615.40\t\n1-1600\tVans and equipment\t71300.00\t\n2-2100\tAccounts payable\t\t28744.15\n2-2200\tGST owing\t\t9382.70\n2-2500\tVan loan\t\t34060.00\n3-1000\tOwner shares\t\t50000.00\n3-2000\tRetained earnings\t\t126843.71';
+let rowsIn = null;
+const guess = (code, name) => { const n = name.toLowerCase(), hit = ACC.find((a) => a[0] !== 'g' && (a[1].toLowerCase() === n || code.endsWith(a[0]))); return hit ? hit[0] : /receiv|debtor/.test(n) ? '1200' : /payab|creditor/.test(n) ? '2100' : /cheque|bank/.test(n) ? '1100' : ''; };
+function pasteView(txt) { rowsIn = null; $('#p-t').textContent = 'Paste the trial balance'; $('#p-b').innerHTML = `<div class="ui-field"><label class="ui-label" for="p-x">Code, name, debit and credit, copied from a spreadsheet</label><textarea class="ui-textarea ui-mono" id="p-x" rows="9" autofocus wrap="off"></textarea><p class="ui-error" id="p-e" hidden>${ui.icon('alert', 'sm')}<span>No rows with an amount in there. Copy the table with its four columns.</span></p></div>`; $('#p-x').value = txt || ''; $('#p-f').innerHTML = '<button class="ui-btn ui-btn--ghost is-start" id="p-ex">Fill in an example</button><button class="ui-btn ui-btn--primary" id="p-next">Match accounts</button>'; }
+function mapView() { const miss = rowsIn.filter((x) => !x.to).length, ord = [...rowsIn].sort((a, b) => !!a.first - !!b.first || 0).sort((a, b) => (b.first ? 1 : 0) - (a.first ? 1 : 0)); $('#p-t').textContent = miss ? `${miss} account${miss > 1 ? 's' : ''} to match` : 'All accounts are matched';
+  $('#p-b').innerHTML = `<ul class="map">${ord.map((x) => `<li><span class="ui-two"><span>${esc(x.name)}</span><small>${esc(x.code)}</small></span><span class="ui-num">${m(x.d || -x.c)}</span><span class="ui-select"><select data-m="${rowsIn.indexOf(x)}" aria-label="Goes to, ${esc(x.name)}" ${x.to ? '' : 'aria-invalid="true"'}><option value="">Choose an account</option>${ACC.filter((a) => a[0] !== 'g').map((a) => `<option value="${a[0]}" ${x.to === a[0] ? 'selected' : ''}>${a[0]} ${a[1]}</option>`).join('')}<option value="skip" ${x.to === 'skip' ? 'selected' : ''}>Leave out</option></select></span></li>`).join('')}</ul>`;
+  $('#p-f').innerHTML = `<button class="ui-btn" id="p-back">Back</button><button class="ui-btn ui-btn--primary" id="p-use" ${miss ? 'disabled' : ''}>Fill in the balances</button>`; }
+$('#paste').addEventListener('change', (e) => { const k = e.target.dataset.m; if (k === undefined) return; rowsIn[k].to = e.target.value; const miss = rowsIn.filter((x) => !x.to).length; e.target.toggleAttribute('aria-invalid', !e.target.value); $('#p-t').textContent = miss ? `${miss} account${miss > 1 ? 's' : ''} to match` : 'All accounts are matched'; $('#p-use').disabled = !!miss; });
+document.addEventListener('ui:change', (e) => { if (e.target.id === 'start-box') when(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.inv) { sub = { c: d.inv, rows: L[d.inv].map((x) => [...x]) }; if (!sub.rows.length) sub.rows.push(['', 0]); $('#inv-t').textContent = d.inv === '1200' ? 'Unpaid customer invoices' : 'Unpaid supplier bills'; cells(); $$('#inv-c input').forEach((i) => { i.readOnly = locked; }); $('#inv-add').hidden = $('#inv-ok').hidden = locked; ui.open('inv', b); }
+  else if (b.id === 'inv-add') { sub.rows.push(['', 0]); cells(); const i = $$('#inv-c [data-f="0"]'); i[i.length - 1].focus(); }
+  else if (d.rm) { sub.rows.splice(+d.rm, 1); cells(); $('#inv-add').focus(); }
+  else if (b.id === 'inv-ok') { L[sub.c] = sub.rows.filter((x) => x[0] || x[1]); const s = sub.c === '1200' ? 0 : 1, t = list(sub.c); if (t !== r2(Math.abs(V[sub.c][0] - V[sub.c][1]))) { V[sub.c] = s ? [0, t] : [t, 0]; $$(`#sheet input[data-c="${sub.c}"]`).forEach((i) => ui.write(i, V[sub.c][i.dataset.s] ? m(V[sub.c][i.dataset.s]) : '')); } sums(); ui.close('inv'); }
+  else if (b.id === 'paste-open') { pasteView(''); ui.open('paste', b); }
+  else if (b.id === 'p-ex') { $('#p-x').value = EX; $('#p-next').focus(); }
+  else if (b.id === 'p-next') { const r = $('#p-x').value.trim().split(/\r?\n/).map((l) => l.split(/\t|;/).map((x) => x.trim())).filter((x) => x.length > 2 && ((num(x[2]) || 0) || (num(x[3] || '') || 0))); $('#p-e').hidden = !!r.length; if (!r.length) return $('#p-x').focus(); rowsIn = r.map((x) => { const to = guess(x[0], x[1]); return { code: x[0], name: x[1], d: num(x[2]) || 0, c: num(x[3] || '') || 0, to, first: !to }; }); mapView(); ui.settle($('#p-f')); ($('#p-b [aria-invalid]') || $('#p-use')).focus(); }
+  else if (b.id === 'p-back') { const t = rowsIn.map((x) => [x.code, x.name, x.d || '', x.c || ''].join('\t')).join('\n'); pasteView(t); $('#p-x').focus(); }
+  else if (b.id === 'p-use') { const old = JSON.stringify(V); Object.keys(V).forEach((k) => { V[k] = [0, 0]; }); let n = 0; rowsIn.forEach((x) => { if (V[x.to]) { V[x.to][0] = r2(V[x.to][0] + x.d); V[x.to][1] = r2(V[x.to][1] + x.c); n++; } }); ui.close('paste'); build(); ui.toast(`${n} balances filled in`, { action: 'Undo', onAction() { V = JSON.parse(old); build(); } }); }
+  else if (b.id === 'save') { if (b.textContent === 'Save for later') return ui.toast('Kept. Nothing is booked until both sides are equal'); locked = true; build(); ui.settle($('#bar')); $('#unlock').focus(); ui.toast(`Opening balances booked. Days before ${day(D.fromIso($('#start-box').uiValue || '2027-01-01'))} are locked`); }
+  else if (b.id === 'unlock') { locked = false; build(); ui.settle($('#bar')); $('#save').focus(); } });
+document.addEventListener('ui:state', () => { locked = false; V = {}; ACC.forEach((a) => { if (a[0] !== 'g') V[a[0]] = [...FULL[a[0]]]; }); L = { 1200: INV.map((x) => [...x]), 2100: BILL.map((x) => [...x]) }; const s = ui.state, fill = () => L[1200].push(['Pellrowe Interiors', 6520]);
+  if (s === 'default') V[3200] = [0, 0]; if (s === 'empty') { Object.keys(V).forEach((k) => { V[k] = [0, 0]; }); L = { 1200: [], 2100: [] }; } if (s === 'equal') fill(); if (s === 'saved') { fill(); locked = true; }
+  build(); queueMicrotask(() => { when(); if (s === 'match-accounts') setTimeout(() => { $('#paste-open').click(); $('#p-ex').click(); $('#p-next').click(); }, 0); }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy settings from another till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: var(--page, 760px); margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } ul.bare, ol.bare { list-style: none; padding: 0; }
+[tabindex="-1"]:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pic { display: block; } .pic .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .pic .bd { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .pp { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 640px) { .acts > .ui-btn { min-height: 44px; } }
+.page { --page: 920px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 16px; align-items: end; } .pair > .ui-icon { margin-bottom: 8px; }
+.diff td { vertical-align: middle; } .diff .to { font-weight: var(--fw-medium); } .diff td { overflow-wrap: anywhere; }
+.diff .was { color: var(--text-muted); }
+.foot { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0; border-top: 1px solid var(--line-press); display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; } .foot p { flex: 1 1 240px; }
+@media (max-width: 680px) { .diff .was span::before { content: "Now: "; } .diff .to::before { content: "After: "; font-weight: var(--fw-regular); }  }
+@media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 12px; } .pair > .ui-icon { display: none; } .foot .ui-btn { width: 100%; } .foot p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#tills">Till settings</a></li><li aria-current="page">Copy</li></ol></nav><div class="ui-pagehead__title"><h1 id="h">Copy settings to another till</h1></div></header>
+  <div class="pair">
+    <div class="ui-field"><label class="ui-label" for="from">Copy from</label><span class="ui-select"><select id="from"></select></span></div>
+    <i data-ui-icon="arrow-right"></i>
+    <div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to"></select></span></div>
+  </div>
+  <div id="note" hidden></div>
+  <div id="body">
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow diff"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Copy all of them"></th><th>Setting</th><th id="h-was"></th><th id="h-new"></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+  <div class="ui-empty" id="same" hidden><i data-ui-icon="check-circle"></i><h3 id="same-t"></h3><p>There is nothing to copy.</p></div>
+  <div class="foot" id="foot" data-ui-foot><p class="ui-muted" id="keep"></p><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<script>
+/* The same shop in every option: Alder & Finch Homewares, an invented shop in Fitzroy with four tills:
+   Front counter, Back counter, Gift desk and Market stall. It is Monday 28 December, 9:10 am. Makers and models are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const land = (el) => { el.tabIndex = -1; el.focus(); }; /* after a step the focus goes to the new title, never to a button that does something */
+
+const NAMES = { front: 'Front counter', back: 'Back counter', gift: 'Gift desk', stall: 'Market stall' };
+const SET = [['start', 'Opens with'], ['stock', 'Stock left on products'], ['when', 'Receipt after a sale'], ['logo', 'Logo on the receipt'], ['msg', 'Message at the end'], ['width', 'Paper width'], ['pin', 'Asks for staff PIN'], ['email', 'Asks for customer’s email'], ['reason', 'Asks why a price changed']];
+const thanks = 'Thank you. Returns within 30 days with this receipt.';
+const START = () => ({
+  front: { start: 'Product tiles', stock: 'Yes', when: 'Ask the customer', logo: 'Yes', msg: thanks, width: '80 mm', pin: 'Yes', email: 'No', reason: 'Yes' },
+  back: { start: 'Barcode search', stock: 'Yes', when: 'Ask the customer', logo: 'Yes', msg: thanks, width: '80 mm', pin: 'Yes', email: 'Yes', reason: 'Yes' },
+  gift: { start: 'Product tiles', stock: 'No', when: 'Print every time', logo: 'Yes', msg: 'Gift receipt. Swap or return within 60 days.', width: '80 mm', pin: 'No', email: 'No', reason: 'No' },
+  stall: { start: 'Amount keypad', stock: 'No', when: 'Only when asked', logo: 'No', msg: thanks, width: '58 mm', pin: 'No', email: 'No', reason: 'Yes' } });
+/* paper width belongs to the printer that stands there, so it starts unticked */
+const OWN = { width: 'Depends on the printer there' };
+let data = START(), pick = new Set();
+const from = $('from'), to = $('to');
+const opts = (sel, value, not) => { sel.innerHTML = Object.entries(NAMES).map(([k, t]) => `<option value="${k}" ${k === value ? 'selected' : ''} ${k === not ? 'disabled' : ''}>${t}</option>`).join(''); };
+const diffs = () => SET.filter(([k]) => data[from.value][k] !== data[to.value][k]);
+function load(a, b) { opts(from, a, b); opts(to, b, a); pick = new Set(diffs().map(([k]) => k).filter((k) => !OWN[k])); draw(); }
+function draw() {
+  const list = diffs(), same = SET.length - list.length;
+  $('h-was').textContent = `${NAMES[to.value]} now`; $('h-new').textContent = 'After copying';
+  $('rows').innerHTML = list.map(([k, t]) => `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${k}" aria-label="Copy ${esc(t)}" ${pick.has(k) ? 'checked' : ''}></td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(t)}</span>${OWN[k] ? `<small>${OWN[k]}</small>` : ''}</span></td><td class="was" data-m="meta"><span>${esc(data[to.value][k])}</span></td><td data-m="status" data-new="${k}"></td></tr>`).join('');
+  $('body').hidden = !list.length; $('foot').hidden = !list.length; $('same').hidden = !!list.length;
+  $('same-t').textContent = `${NAMES[from.value]} and ${NAMES[to.value]} are set up the same`;
+  $('keep').textContent = `${same ? `${same} other ${same === 1 ? 'setting is' : 'settings are'} the same. ` : ''}Printers and cash drawer stay as they are.`;
+  count();
+}
+function count() {
+  const list = diffs(), n = list.filter(([k]) => pick.has(k)).length;
+  for (const [k] of list) { const c = $('rows').querySelector(`[data-new=${k}]`), on = pick.has(k); c.innerHTML = on ? `<span class="to">${esc(data[from.value][k])}</span>` : '<span class="ui-muted">Stays as it is</span>'; }
+  $('all').checked = n === list.length && n > 0; $('all').indeterminate = n > 0 && n < list.length;
+  $('go').textContent = n ? `Copy ${n} ${n === 1 ? 'setting' : 'settings'} to ${NAMES[to.value]}` : 'Tick a setting to copy'; $('go').disabled = !n;
+}
+$('rows').addEventListener('change', (e) => { if (e.target.checked) pick.add(e.target.value); else pick.delete(e.target.value); count(); });
+$('all').onchange = () => { pick = new Set($('all').checked ? diffs().map(([k]) => k) : []); $('rows').querySelectorAll('input').forEach((c) => { c.checked = pick.has(c.value); }); count(); };
+from.onchange = () => { $('note').hidden = true; load(from.value, to.value); }; to.onchange = () => { $('note').hidden = true; load(from.value, to.value); };
+$('go').onclick = async () => {
+  const a = from.value, b = to.value, was = { ...data[b] }, keys = diffs().map(([k]) => k).filter((k) => pick.has(k));
+  $('go').setAttribute('aria-busy', 'true'); await wait(700); $('go').removeAttribute('aria-busy');
+  keys.forEach((k) => { data[b][k] = data[a][k]; });
+  const late = ui.state === 'till-busy'; load(a, b); pick = new Set(); draw(); /* what was left out stays unticked */
+  $('note').hidden = false;
+  $('note').innerHTML = `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${keys.length} ${keys.length === 1 ? 'setting' : 'settings'} copied to ${NAMES[b]}</p><p>${late ? 'A sale is open there. They change when it is finished.' : 'It uses them from the next sale.'}</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>`;
+  $('undo').onclick = () => { data[b] = was; $('note').hidden = true; load(a, b); land($('h')); ui.say(`${NAMES[b]} is back as it was`); };
+  land($('note').querySelector('.ui-alert__title'));
+};
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  data = START(); const s = ui.state;
+  if (s === 'nothing-different') data.back = { ...data.front };
+  load('front', s === 'nothing-different' ? 'back' : 'gift');
+  if (s === 'till-busy') { $('note').hidden = false; $('note').innerHTML = `<div class="ui-alert">${icon('info')}<div class="ui-alert__body"><p>A sale is open at Gift desk. Its settings change when that sale is finished.</p></div></div>`; }
+  if (s === 'copied') $('go').click();
+}));
+</script>
+</body>
+</html>

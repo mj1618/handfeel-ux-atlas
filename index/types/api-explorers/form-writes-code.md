@@ -76,3 +76,4 @@ Form first, code below it. A bar at the bottom shows the line that changed last,
 - [Code with your values filled in](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/fill-in-your-values.md) in Code blocks and snippets: Type your key and account name once, and every example is ready to run.
 - [Step-by-step API quickstart](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/step-by-step-quickstart.md): Three calls that belong together. Run one, and its answer is filled into the next.
 - [App builders by prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-builders.md): Say what is needed in plain words and get a working page or tool.
+- Alternative to [Component playground with controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/component-playground.md) in Component previews: Pick a component, change its settings below it, and take the code that follows.

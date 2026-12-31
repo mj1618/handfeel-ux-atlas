@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role tag and points beside a name</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8); }
+.medal { position: relative; display: inline-grid; place-items: center; inline-size: var(--m, 88px); block-size: var(--m, 88px); flex: none; }
+.medal > .face { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.medal > .ui-icon { position: relative; inline-size: 40%; block-size: 40%; }
+.medal.is-locked { color: var(--text-muted); }
+.medal.is-locked .edge { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; stroke-dasharray: 5 5; }
+.thread { inline-size: min(100%, 720px); display: grid; }
+.post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--sp-3) var(--sp-4); padding-block: var(--sp-5); border-block-end: 1px solid var(--line); } .post:last-child { border: 0; }
+.post:first-child h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin-block-end: var(--sp-2); }
+.by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin-block-end: var(--sp-1); }
+.who { border: 0; background: none; padding: 0; color: inherit; font: inherit; font-weight: var(--fw-strong); cursor: pointer; text-align: start; overflow-wrap: anywhere; min-block-size: 28px; } .who:hover { text-decoration: underline; text-underline-offset: 3px; }
+.by .ui-small { font-variant-numeric: tabular-nums; }
+.role { display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: 24px; padding: 0 var(--sp-2); border-radius: var(--r-sm); font-size: var(--fs-13); font-weight: var(--fw-medium); border: 1px solid transparent; white-space: nowrap; }
+.role--given { background: var(--strong); color: var(--on-strong); } .role--earned { border-color: var(--line-field); } .role--here { background: var(--surface-2); }
+.role .ui-icon { inline-size: 14px; block-size: 14px; }
+#card { inline-size: 320px; max-inline-size: calc(100vw - 32px); --m: 40px; } #card > * + * { margin-block-start: var(--sp-4); }
+.head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3); align-items: center; } .head b { font-size: var(--fs-16); overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .facts b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; }
+.won { display: flex; gap: var(--sp-2); }
+@media (max-width: 640px) { #card { inline-size: 100%; max-inline-size: none; } .stage { padding: var(--sp-2) var(--sp-4); place-items: start stretch; } .who { min-block-size: 44px; } .post { grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="thread" id="thread"></div></main>
+<div class="ui-popover ui-popover--sheet" id="card" popover aria-label="Profile"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* Medals: the shape says what kind of thing was done, the metal says the level. They keep their colours in every theme, so these do not come from the theme. */
+const METAL = { bronze: ['236,184,140', '170,104,62', '92,48,20'], silver: ['240,243,247', '160,169,182', '58,66,80'], gold: ['255,228,140', '212,152,36', '104,66,4'], one: ['112,158,166', '44,84,94', '255,255,255'] };
+const WORD = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', one: '' };
+const flame = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 2.2c.5 3-4.9 4.9-4.9 9.7a4.6 4.6 0 0 0 9.2 0c0-1.9-.9-3-1.7-4-.3 1.3-.9 2-1.7 2.3.5-2.9-.1-6-.9-8z" fill="none"/></svg>';
+const lobes = Array.from({ length: 73 }, (_, i) => { const a = i / 72 * Math.PI * 2, r = 44 + 2.6 * Math.cos(a * 12); return `${(50 + r * Math.sin(a)).toFixed(1)} ${(50 - r * Math.cos(a)).toFixed(1)}`; }).join('L');
+const SHAPE = { learn: 'M50 5 88 27v46L50 95 12 73V27z', forum: `M${lobes}z`, streak: 'M50 4c12 8 25 11 38 11v33c0 24-16 39-38 48C28 87 12 72 12 48V15c13 0 26-3 38-11z' };
+const icon = (n) => (n === 'flame' ? flame : ui.icon(n));
+let medals = 0;
+function medal(b, locked = false) {
+  const d = SHAPE[b.kind], id = `md${medals++}`;
+  if (locked) return `<span class="medal is-locked" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><path class="edge" d="${d}" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+  const [hi, lo, ink] = METAL[b.metal ?? 'one'].map((c) => `rgb(${c})`);
+  return `<span class="medal" style="color:${ink}" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1=".2" x2=".8" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="${lo}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" transform="translate(8 8) scale(.84)" fill="${lo}" fill-opacity=".28" stroke="${hi}" stroke-width="1.8" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+}
+/* given = somebody gave the role. earned = it came from points. here = only true in this conversation. */
+const ROLE = { staff: ['given', 'Staff', 'shield', 'Works for us. Answers are official.'], mod: ['given', 'Moderator', 'shield', 'Chosen by staff. May hide posts and close questions.'], top: ['earned', 'Top helper', 'star', 'Among the 50 people with the most accepted answers this year. May edit answers.'], asker: ['here', 'Asked this', '', ''], fresh: ['here', 'New here', '', 'Joined less than 30 days ago.'] };
+const PEOPLE = {
+  malik: { name: 'Malik Osei', in: 'MO', c: 3, role: 'asker', points: 35, since: 'March 2026', answers: 2, won: [] },
+  ines: { name: 'Ines Halloran', in: 'IH', c: 1, role: 'staff', points: 0, since: '2021', answers: 1204, won: [] },
+  priya: { name: 'Priya Raghunathan', in: 'PR', c: 5, role: 'top', points: 1840, since: 'September 2026', answers: 27, won: [{ kind: 'forum', icon: 'thumb-up', metal: 'silver' }, { kind: 'forum', icon: 'help', metal: 'bronze' }, { kind: 'streak', icon: 'flame', metal: 'gold' }] },
+  tom: { name: 'Tomasz Lind', in: 'TL', c: 2, role: 'mod', points: 6120, since: '2023', answers: 311, won: [{ kind: 'forum', icon: 'thumb-up', metal: 'gold' }] },
+  jo: { name: 'Jo Achterberg', in: 'JA', c: 6, role: 'fresh', points: 5, since: 'last week', answers: 0, won: [] },
+  long: { name: 'Maximiliane Featherstonehaugh-Oyelaran', in: 'MF', c: 4, role: 'top', points: 128400, since: '2020', answers: 4310, won: [] },
+};
+const POSTS = [['malik', '2 hours ago', 'We paid a customer back in January for a sale from November. Which year does the refund go in?', 'How do I record a refund from last year?'], ['ines', '1 hour ago', 'In the year you paid it back. Use a credit note with the January date and link it to the old invoice.'], ['priya', '50 minutes ago', 'And check the tax code on the credit note. It has to match the one on the invoice.'], ['jo', '20 minutes ago', 'Thanks, I had the same question.']];
+const MORE = [['tom', '10 minutes ago', 'I moved two replies about payroll to their own question.'], ['long', '5 minutes ago', 'If the year is already closed, ask your accountant before you change anything in it.']];
+const short = (n) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n.toLocaleString('en-AU'));
+const tag = (r) => (ROLE[r] ? `<span class="role role--${ROLE[r][0]}">${ROLE[r][2] ? ui.icon(ROLE[r][2]) : ''}${ROLE[r][1]}</span>` : '');
+const face = (p, size = '') => `<span class="ui-avatar ui-avatar--${p.c} ${size}" aria-hidden="true">${p.in}</span>`;
+function draw(posts, plain) { $('#thread').innerHTML = posts.map(([id, when, text, title]) => { const p = PEOPLE[id]; return `<article class="post">${face(p)}<div>${title ? `<h1>${title}</h1>` : ''}<div class="by"><button class="who" type="button" data-p="${id}" aria-haspopup="dialog">${p.name}</button>${plain ? '' : tag(p.role)}${!plain && p.points >= 100 ? `<span class="ui-small ui-muted">${short(p.points)} points</span>` : ''}<span class="ui-small ui-muted">${when}</span></div><p>${text}</p></div></article>`; }).join(''); }
+function card(b) { const p = PEOPLE[b.dataset.p], r = ROLE[p.role]; $('#card').innerHTML = `<div class="head">${face(p, 'ui-avatar--lg')}<span><b>${p.name}</b><br><span class="ui-small ui-muted">Here since ${p.since}</span></span></div>${r[3] ? `<div>${tag(p.role)}<p class="ui-small" style="margin-block-start: var(--sp-2)">${r[3]}</p></div>` : ''}<div class="facts">${p.role === 'staff' ? '' : `<span><b>${p.points.toLocaleString('en-AU')}</b><span class="ui-small ui-muted">points</span></span>`}<span><b>${p.answers.toLocaleString('en-AU')}</b><span class="ui-small ui-muted">accepted answers</span></span></div>${p.won.length ? `<div class="won" role="img" aria-label="${p.won.length} badges">${p.won.map((m) => medal(m)).join('')}</div>` : ''}<button class="ui-btn ui-btn--block" type="button" id="see">See profile</button>`; $('#see').onclick = () => { ui.hide($('#card')); ui.toast(`Opens the profile of ${p.name}`); }; ui.show($('#card'), b, { align: 'start' }); }
+$('#thread').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) card(b); });
+document.addEventListener('ui:state', () => { const v = ui.state; draw(v === 'every-role' ? [...POSTS, ...MORE] : POSTS, v === 'no-roles'); if (v === 'profile') queueMicrotask(() => card($('[data-p="priya"]'))); });
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Till settings with a receipt preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: var(--page, 760px); margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } ul.bare, ol.bare { list-style: none; padding: 0; }
+[tabindex="-1"]:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pic { display: block; } .pic .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .pic .bd { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .pp { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 640px) { .acts > .ui-btn { min-height: 44px; } }
+.page { --page: 1080px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 64px; align-items: start; }
+.set { display: grid; gap: 32px; min-width: 0; margin: 0; padding: 0; border: 0; } .set section { display: grid; gap: 16px; } .set h2 { font-size: var(--fs-16); line-height: 24px; }
+.side { position: sticky; top: 24px; display: grid; gap: 16px; }
+.slip { width: 100%; max-width: 300px; margin-inline: auto; padding: 24px 20px; font-size: var(--fs-13); line-height: 20px; transition: max-width var(--dur-2) var(--ease-out); } .slip.is-narrow { max-width: 228px; padding-inline: 14px; }
+.slip .c { text-align: center; } .slip .logo { width: 40px; height: 40px; margin: 0 auto 8px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--surface); font-weight: var(--fw-strong); }
+.slip hr { border: 0; border-top: 1px dashed var(--text-muted); margin: 10px 0; } .slip .l { display: flex; gap: 12px; justify-content: space-between; } .slip .l span:first-child { min-width: 0; } .slip .l span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; } .slip .sum { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+.slip svg.bar { display: block; width: 150px; max-width: 100%; height: 34px; margin: 12px auto 2px; } .slip [hidden] { display: none; } .slip .msg { overflow-wrap: anywhere; white-space: pre-line; }
+.new { animation: new 1.2s var(--ease-out); } @keyframes new { from { background: color-mix(in oklab, var(--accent) 24%, transparent); } }
+.steps { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; text-align: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.see { display: none; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .see { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { .new { animation: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Till settings</h1></div>
+    <div class="ui-pagehead__actions see"><button class="ui-btn" data-ui-dialog="sheet"><i data-ui-icon="receipt"></i>See receipt</button></div>
+  </header>
+  <div class="ui-tabs" role="tablist" aria-label="Till" id="tabs">
+    <button class="ui-tab" role="tab" aria-controls="panel" data-value="front">Front counter</button>
+    <button class="ui-tab" role="tab" aria-controls="panel" data-value="back">Back counter</button>
+    <button class="ui-tab" role="tab" aria-controls="panel" data-value="gift">Gift desk</button>
+    <button class="ui-tab" role="tab" aria-controls="panel" data-value="stall">Market stall</button>
+  </div>
+  <div id="panel">
+    <div class="ui-alert" id="note" hidden style="margin-bottom:24px"><i data-ui-icon="info"></i><div class="ui-alert__body"><p id="note-t"></p></div></div>
+    <div class="cols">
+      <form id="f" novalidate>
+        <fieldset class="set" id="set"><legend class="ui-sr">Settings of this till</legend>
+          <section aria-labelledby="h1"><h2 id="h1">Prints</h2>
+            <div class="ui-field"><label class="ui-label" for="when">Receipt after a sale</label><span class="ui-select"><select id="when" name="when"><option value="always">Print every time</option><option value="ask">Ask the customer</option><option value="never">Only when staff press Print</option></select></span></div>
+            <fieldset class="ui-choices"><legend>On the receipt</legend>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="logo"><span>Logo</span></label>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="address"><span>Address and phone</span></label>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="served"><span>Who served</span></label>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="code"><span>Barcode for returns</span></label></fieldset>
+            <div class="ui-field"><label class="ui-label" for="msg">Message at the end <span class="ui-label__hint" id="left"></span></label><textarea class="ui-textarea" id="msg" name="msg" rows="2" maxlength="120"></textarea></div>
+            <div class="ui-field"><label class="ui-label" for="width">Paper width</label><span class="ui-select"><select id="width" name="width"><option value="80">80 mm</option><option value="58">58 mm</option></select></span></div>
+          </section>
+          <section aria-labelledby="h2"><h2 id="h2">Asks</h2>
+            <fieldset class="ui-choices"><legend class="ui-sr">Asks during a sale</legend>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="pin"><span class="ui-choice__text"><span>Staff PIN</span><span class="ui-small ui-muted">Before each sale</span></span></label>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="email"><span class="ui-choice__text"><span>Customer’s email</span><span class="ui-small ui-muted">After payment, and it can be skipped</span></span></label>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="reason"><span class="ui-choice__text"><span>Reason for a discount</span><span class="ui-small ui-muted">Only when staff change a price</span></span></label></fieldset>
+          </section>
+          <section aria-labelledby="h3"><h2 id="h3">Shows</h2>
+            <div class="ui-field"><label class="ui-label" for="start">Opens with</label><span class="ui-select"><select id="start" name="start"><option value="tiles">Product tiles</option><option value="scan">Barcode search</option><option value="keypad">Amount keypad</option></select></span></div>
+            <fieldset class="ui-choices"><legend class="ui-sr">Shown on the till</legend>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="stock"><span>Stock left on each product</span></label>
+              <label class="ui-choice"><input class="ui-check" type="checkbox" name="sound"><span>Sound when a scan works</span></label></fieldset>
+          </section>
+        </fieldset>
+        <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+      </form>
+      <aside class="side" aria-label="Receipt preview"><div id="slot"><div class="ui-paper slip" id="slip"></div></div><p class="steps" id="steps"></p></aside>
+    </div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="sheet-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sheet-t">Receipt</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="slot2"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body"><p id="ask-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-ui-close="discard">Discard</button><button class="ui-btn" data-ui-close>Stay here</button><button class="ui-btn ui-btn--primary" data-ui-close="save" autofocus>Save</button></div></dialog>
+<script>
+/* The same shop in every option: Alder & Finch Homewares, an invented shop in Fitzroy with four tills:
+   Front counter, Back counter, Gift desk and Market stall. It is Monday 28 December, 9:10 am. Makers and models are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const land = (el) => { el.tabIndex = -1; el.focus(); }; /* after a step the focus goes to the new title, never to a button that does something */
+
+const NAMES = { front: 'Front counter', back: 'Back counter', gift: 'Gift desk', stall: 'Market stall' };
+const base = { when: 'ask', logo: true, address: true, served: true, code: true, msg: 'Thank you. Returns within 30 days with this receipt.', width: '80', pin: true, email: false, reason: true, start: 'tiles', stock: true, sound: true };
+const saved = { front: { ...base }, back: { ...base, start: 'scan', email: true }, gift: { ...base, when: 'always', served: false, msg: 'Gift receipt. Swap or return within 60 days.' }, stall: { ...base, when: 'never', logo: false, width: '58', start: 'keypad', stock: false, pin: false } };
+const locked = ui.state === 'no-permission', off = { stall: true }; /* tills that are not online now */
+const form = $('f'), slip = $('slip'), tabs = $('tabs');
+let till = 'front';
+const read = () => Object.fromEntries([...form.elements].filter((e) => e.name).map((e) => [e.name, e.type === 'checkbox' ? e.checked : e.value]));
+const changes = () => { const now = read(); return Object.keys(now).filter((k) => now[k] !== saved[till][k]); };
+/* the slip is built once and then only shown, hidden or reworded, so the part that changed can light up */
+const BARS = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2];
+let x = 0; const bars = BARS.map((w, i) => { const r = i % 2 ? '' : `<rect x="${x}" width="${w}" height="20"/>`; x += w; return r; }).join('');
+slip.innerHTML = `<div class="logo c" data-p="logo">A&amp;F</div><p class="c"><b>Alder &amp; Finch Homewares</b></p><p class="c" data-p="address">214 Gertrude Street, Fitzroy<br>(03) 5550 0142</p><hr>
+<div class="l"><span>Linen tea towel, 2 at $18</span><span>36.00</span></div><div class="l"><span>Stoneware mug, oat</span><span>28.00</span></div><hr>
+<div class="l sum"><span>Total</span><span>$64.00</span></div><div class="l"><span>Includes GST</span><span>5.82</span></div><hr>
+<p>Mon 28 Dec 2026, 9:10 am</p><p data-p="served">Served by Priya</p><div data-p="code"><svg class="bar" viewBox="0 0 ${x} 20" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${bars}</svg><p class="c">R-20418</p></div><p class="c msg" data-p="msg" style="margin-top:12px"></p>`;
+const flash = (el) => { el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); };
+function paint(light) {
+  const v = read();
+  for (const el of slip.querySelectorAll('[data-p]')) {
+    const k = el.dataset.p, show = k === 'msg' ? !!v.msg.trim() : v[k];
+    if (light === k && show) flash(el);
+    el.hidden = !show; if (k === 'msg') el.textContent = v.msg.trim();
+  }
+  slip.classList.toggle('is-narrow', v.width === '58');
+  const order = [v.pin && 'Staff PIN', 'Sale', 'Payment', v.email && 'Email', { always: 'Receipt prints', ask: 'Receipt?', never: '' }[v.when]].filter(Boolean);
+  $('steps').innerHTML = `<b class="ui-sr">At each sale: </b>${order.map((s) => `<span>${s}</span>`).join(icon('chevron-right', 'sm'))}`;
+  $('left').textContent = `${120 - v.msg.length} left`;
+  const n = locked ? 0 : changes().length;
+  $('bar').hidden = !n; $('bar-t').textContent = `${n} unsaved ${n === 1 ? 'change' : 'changes'}`;
+}
+function fill(which) {
+  till = which;
+  for (const e of form.elements) if (e.name) { if (e.type === 'checkbox') e.checked = saved[till][e.name]; else e.value = saved[till][e.name]; }
+  const n = locked ? 'Only a manager can change till settings. Ask Imogen Hale.' : off[till] ? `${NAMES[till]} is offline. What you save here reaches it when it is back on.` : '';
+  $('note').hidden = !n; $('note-t').textContent = n; $('set').disabled = locked; paint();
+}
+function save() {
+  Object.assign(saved[till], read()); paint();
+  ui.toast(off[till] ? `Saved. ${NAMES[till]} gets it when it is back online` : `Saved for ${NAMES[till]}`, { kind: 'good', replace: true });
+}
+form.addEventListener('input', (e) => paint(e.target.name)); form.addEventListener('change', (e) => paint(e.target.name));
+form.addEventListener('submit', (e) => { e.preventDefault(); save(); });
+$('undo').onclick = () => { fill(till); $('when').focus(); ui.say('Changes discarded'); };
+let next = '';
+tabs.addEventListener('ui:change', (e) => {
+  const to = e.detail.value; if (to === till) return;
+  if (locked || !changes().length) return fill(to);
+  next = to; tabs.querySelectorAll('[role=tab]').forEach((t) => { const on = t.dataset.value === till; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  $('ask-t').textContent = `Save changes to ${NAMES[till]}?`; const n = changes().length; $('ask-p').textContent = `${n} ${n === 1 ? 'change is' : 'changes are'} not saved yet.`; ui.open('ask');
+});
+$('ask').addEventListener('close', () => {
+  const a = $('ask').returnValue; $('ask').returnValue = ''; if (!a) return;
+  if (a === 'save') save();
+  fill(till); const t = tabs.querySelector(`[data-value=${next}]`); fill(next); t.click(); t.focus();
+});
+$('sheet').addEventListener('ui:open', () => $('slot2').append(slip)); $('sheet').addEventListener('close', () => $('slot').append(slip));
+fill('front');
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (ui.state === 'till-offline') tabs.querySelector('[data-value=stall]').click();
+  if (ui.state === 'unsaved') { form.elements.code.checked = false; $('msg').value = 'Thank you. Summer sale starts Saturday.'; paint('msg'); }
+}));
+</script>
+</body>
+</html>

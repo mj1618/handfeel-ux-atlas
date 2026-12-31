@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate payouts by month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 760px; margin-inline: auto; gap: 28px; padding-block: 32px; }
+  h2 { font-size: var(--fs-16); line-height: 24px; } .top h1 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); } .top b.big { display: block; font-size: 40px; line-height: 48px; font-variant-numeric: tabular-nums; }
+  .top .ui-btn { margin-top: 12px; } .top progress { margin-top: 12px; max-width: 360px; }
+  .months { list-style: none; margin: 8px 0 0; padding: 0; } .months > li { border-top: 1px solid var(--line); } .months > li:last-child { border-bottom: 1px solid var(--line); }
+  .m { width: 100%; font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 4px; min-height: 60px; } .m:hover { background: var(--wash-1); }
+  .m .ui-icon { transition: transform var(--dur-2) var(--ease-out); } .m[aria-expanded="true"] .ui-icon { transform: rotate(90deg); } .m > b { font-variant-numeric: tabular-nums; font-size: var(--fs-16); }
+  .sum { padding: 4px 4px 20px 36px; display: grid; gap: 16px; } .sum table { width: 100%; border-collapse: collapse; } .sum td { padding: 6px 0; vertical-align: top; overflow-wrap: anywhere; } .sum td + td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 16px; } .sum small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sum tfoot td { border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); padding-top: 10px; }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; } .sum { padding-left: 4px; } .top .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="top" id="top"></section>
+  <section id="list"><h2>By month</h2><ul class="months" id="months"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="bank"><form method="dialog" id="bf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Where should we pay you?</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="b1">Account name</label><input class="ui-input" id="b1" autocomplete="off" autofocus></div><div class="ui-field"><label class="ui-label" for="b2">BSB</label><input class="ui-input" id="b2" inputmode="numeric" autocomplete="off" placeholder="000-000"></div><div class="ui-field"><label class="ui-label" for="b3">Account number</label><input class="ui-input" id="b3" inputmode="numeric" autocomplete="off" aria-describedby="b-e"></div><p class="ui-error" id="b-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save account</button></div></form></dialog>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // month, clicks, orders, sales, returned sales, state, date, reference
+  const M = [['December', 906, 48, 4126, 0, 'open', 'Mon 15 Feb'], ['November', 1120, 52, 4959, 275, 'next', 'Fri 15 Jan'], ['October', 870, 39, 3310, 189, 'paid', 'Tue 15 Dec', 'FH-1022'], ['September', 642, 27, 2204, 0, 'paid', 'Mon 16 Nov', 'FH-0981'], ['August', 410, 14, 1180, 95, 'paid', 'Thu 15 Oct', 'FH-0940']];
+  let open, st;
+  const pay = (m) => Math.round((m[3] - m[4]) * 10) / 100;
+  const say = (m) => m[5] === 'open' ? 'Still counting. Orders can be returned until 30 Jan' : m[5] === 'next' ? st === 'no-bank-account' ? 'Waiting for your bank account' : `Arrives ${m[6]}` : `Paid ${m[6]}`;
+  function headline(focus) {
+    const t = $('top'), n = M[1];
+    if (st === 'no-payouts-yet') t.innerHTML = `<h1 id="t" tabindex="-1">Your first payout</h1><b class="big">$0.00</b><p>Orders from December are paid on Mon 15 Feb, once they can no longer be returned.</p>`;
+    else if (st === 'below-the-minimum') t.innerHTML = '<h1 id="t" tabindex="-1">Saved up so far</h1><b class="big">$31.20</b><p>We pay from $50.00. This stays yours and moves to the next month.</p><progress class="ui-progress" max="50" value="31.2" aria-label="31.20 of 50 dollars"></progress>';
+    else t.innerHTML = `<h1 id="t" tabindex="-1">Next payout</h1><b class="big">${ui.money(pay(n))}</b><p>${st === 'no-bank-account' ? 'Ready since 15 December. Tell us where to send it.' : 'For November. Arrives on <b>Fri 15 Jan</b> in your account ending 204.'}</p>${st === 'no-bank-account' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="bank">Add bank account</button>' : ''}`;
+    if (focus) $('t').focus();
+  }
+  function months() {
+    const rows = st === 'no-payouts-yet' ? [] : st === 'below-the-minimum' ? [['November', 96, 4, 312, 0, 'low', '']] : M; $('list').hidden = !rows.length;
+    $('months').innerHTML = rows.map((m, i) => `<li><button class="m" aria-expanded="${open === i}" aria-controls="m${i}" data-i="${i}">${ui.icon('chevron-right')}<span class="ui-two ui-two--wrap"><span>${m[0]}</span><small>${m[5] === 'low' ? 'Below $50.00, moves to December' : say(m)}</small></span><b>${ui.money(pay(m))}</b></button><div class="sum" id="m${i}" ${open === i ? '' : 'hidden'}><table><tbody><tr><td>${m[2]} orders<small>From ${m[1].toLocaleString('en-AU')} clicks</small></td><td>${ui.money(m[3])}</td></tr>${m[4] ? `<tr><td>Returned orders<small>Sent back within 30 days</small></td><td>${ui.money(-m[4])}</td></tr>` : ''}<tr><td>Sales that count</td><td>${ui.money(m[3] - m[4])}</td></tr></tbody><tfoot><tr><td>Your 10%</td><td>${ui.money(pay(m))}</td></tr></tfoot></table>${m[5] === 'paid' ? `<div class="ui-spread"><span class="ui-small ui-muted">Bank reference ${m[7]}</span><button class="ui-btn" data-st="${m[0]}">${ui.icon('download')}Statement</button></div>` : ''}</div></li>`).join('');
+  }
+  $('months').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.st) { const m = M.find((x) => x[0] === b.dataset.st), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`Month,Clicks,Orders,Sales,Returned,Your 10%\n${m[0]},${m[1]},${m[2]},${m[3]},${m[4]},${pay(m)}\n`], { type: 'text/csv' })); a.download = `${m[0].toLowerCase()}-statement.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast(`Saved ${a.download}`); return; }
+    const on = b.getAttribute('aria-expanded') !== 'true'; document.querySelectorAll('.m').forEach((x) => { const o = x === b && on; x.setAttribute('aria-expanded', o); $(x.getAttribute('aria-controls')).hidden = !o; });
+  });
+  $('bf').addEventListener('submit', (e) => { const bad = !$('b1').value.trim() ? ['b1', 'Write the name on the account'] : $('b2').value.replace(/\D/g, '').length !== 6 ? ['b2', 'A BSB has 6 digits'] : !/^\d{5,9}$/.test($('b3').value.replace(/\s/g, '')) ? ['b3', 'An account number has 5 to 9 digits'] : null; ['b1', 'b2', 'b3'].forEach((k) => $(k).setAttribute('aria-invalid', !!bad && bad[0] === k)); $('b-e').hidden = !bad; if (bad) { e.preventDefault(); $('b-e').querySelector('span').textContent = bad[1]; $(bad[0]).focus(); return; } const l = $('b3').value.replace(/\s/g, '').slice(-3); st = 'default'; headline(true); months(); $('top').querySelector('p').innerHTML = `For November. Arrives on <b>Fri 15 Jan</b> in your account ending ${l}.`; ui.toast('Bank account saved'); });
+  document.addEventListener('ui:state', () => { st = ui.state; open = st === 'month-open' ? 1 : null; headline(); months(); });
+</script>
+</body>
+</html>

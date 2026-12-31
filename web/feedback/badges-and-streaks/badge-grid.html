@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge grid with locked ones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8); }
+.medal { position: relative; display: inline-grid; place-items: center; inline-size: var(--m, 88px); block-size: var(--m, 88px); flex: none; }
+.medal > .face { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.medal > .ui-icon { position: relative; inline-size: 40%; block-size: 40%; }
+.medal.is-locked { color: var(--text-muted); }
+.medal.is-locked .edge { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; stroke-dasharray: 5 5; }
+.wrap { inline-size: min(100%, 960px); display: grid; gap: var(--sp-6); align-content: center; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.top h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+section { display: grid; gap: var(--sp-3); }
+section[hidden] { display: none; }
+ul { list-style: none; padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); }
+.cell { inline-size: 100%; block-size: 100%; display: grid; justify-items: center; align-content: start; gap: var(--sp-1); padding: var(--sp-4) var(--sp-2); border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; min-inline-size: 0; }
+.cell:hover { background: var(--wash-1); } .cell:active { background: var(--wash-3); }
+.cell .medal { margin-block-end: var(--sp-2); }
+.cell b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.cell small, .row small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+.cell .ui-progress { inline-size: 72px; margin-block: var(--sp-1); }
+.rows { border-block-start: 1px solid var(--line); }
+.rows li { border-block-end: 1px solid var(--line); }
+.row { inline-size: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(96px, 140px); align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-2); border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; --m: 44px; }
+.row:hover { background: var(--wash-1); }
+.row > span:nth-child(2) { display: grid; } .row b { font-weight: var(--fw-strong); }
+.row .end { display: grid; gap: var(--sp-1); justify-items: end; text-align: end; } .row .ui-progress { inline-size: 100%; }
+.one { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; --m: 136px; padding-block: var(--sp-2) var(--sp-4); }
+.one h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.steps { inline-size: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-2); --m: 52px; margin-block-start: var(--sp-2); padding-block-start: var(--sp-4); border-block-start: 1px solid var(--line); }
+.steps li { display: grid; justify-items: center; gap: var(--sp-1); font-size: var(--fs-13); line-height: var(--lh-13); }
+.one .ui-progress { inline-size: min(100%, 240px); }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stage { place-items: start stretch; padding: var(--sp-5) var(--sp-4); } .cell { padding: var(--sp-3) var(--sp-1); --m: 72px; } .row { grid-template-columns: auto minmax(0, 1fr) 84px; gap: var(--sp-3); padding-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="wrap">
+  <div class="top"><h1>Badges</h1><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="grid">Grid</button><button aria-pressed="false" data-value="list">List</button></span></div>
+  <section id="have" aria-labelledby="h1"><h2 id="h1"></h2><ul></ul></section>
+  <section id="todo" aria-labelledby="h2"><h2 id="h2"></h2><ul></ul></section>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="one" aria-labelledby="oneName"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><span class="ui-dialog__title" id="oneTitle"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="one" id="body"></div></div><div class="ui-dialog__foot" id="foot"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* Medals: the shape says what kind of thing was done, the metal says the level. They keep their colours in every theme, so these do not come from the theme. */
+const METAL = { bronze: ['236,184,140', '170,104,62', '92,48,20'], silver: ['240,243,247', '160,169,182', '58,66,80'], gold: ['255,228,140', '212,152,36', '104,66,4'], one: ['112,158,166', '44,84,94', '255,255,255'] };
+const WORD = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', one: '' };
+const flame = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 2.2c.5 3-4.9 4.9-4.9 9.7a4.6 4.6 0 0 0 9.2 0c0-1.9-.9-3-1.7-4-.3 1.3-.9 2-1.7 2.3.5-2.9-.1-6-.9-8z" fill="none"/></svg>';
+const lobes = Array.from({ length: 73 }, (_, i) => { const a = i / 72 * Math.PI * 2, r = 44 + 2.6 * Math.cos(a * 12); return `${(50 + r * Math.sin(a)).toFixed(1)} ${(50 - r * Math.cos(a)).toFixed(1)}`; }).join('L');
+const SHAPE = { learn: 'M50 5 88 27v46L50 95 12 73V27z', forum: `M${lobes}z`, streak: 'M50 4c12 8 25 11 38 11v33c0 24-16 39-38 48C28 87 12 72 12 48V15c13 0 26-3 38-11z' };
+const icon = (n) => (n === 'flame' ? flame : ui.icon(n));
+let medals = 0;
+function medal(b, locked = false) {
+  const d = SHAPE[b.kind], id = `md${medals++}`;
+  if (locked) return `<span class="medal is-locked" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><path class="edge" d="${d}" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+  const [hi, lo, ink] = METAL[b.metal ?? 'one'].map((c) => `rgb(${c})`);
+  return `<span class="medal" style="color:${ink}" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1=".2" x2=".8" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="${lo}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" transform="translate(8 8) scale(.84)" fill="${lo}" fill-opacity=".28" stroke="${hi}" stroke-width="1.8" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+}
+/* have = when it was earned. steps = the levels, now = how many so far. */
+const ALL = [
+  { id: 'answers', name: 'Helpful answers', kind: 'forum', icon: 'thumb-up', metal: 'silver', how: 'Have your answers accepted by the person who asked.', have: '2026-12-28', steps: [5, 25, 100], now: 27, unit: 'answers', share: '12% of learners' },
+  { id: 'course', name: 'Bookkeeping basics', kind: 'learn', icon: 'flag', how: 'Finish every lesson of the course and pass the last quiz.', have: '2026-12-19', share: '31% of learners' },
+  { id: 'month', name: '30-day streak', kind: 'streak', icon: 'flame', metal: 'gold', how: 'Do a lesson on 30 days in a row.', have: '2026-12-02', share: '8% of learners' },
+  { id: 'marks', name: 'Full marks', kind: 'learn', icon: 'star', metal: 'bronze', how: 'Get every answer in a quiz right.', have: '2026-11-21', steps: [1, 10, 50], now: 3, unit: 'quizzes', share: '44% of learners' },
+  { id: 'question', name: 'Good question', kind: 'forum', icon: 'help', metal: 'bronze', how: 'Ask a question that others find useful too.', have: '2026-10-08', steps: [1, 5, 20], now: 2, unit: 'questions', share: '26% of learners' },
+  { id: 'first', name: 'First lesson', kind: 'learn', icon: 'play', how: 'Finish your first lesson.', have: '2026-09-14', share: '92% of learners' },
+  { id: 'hundred', name: '100 lessons', kind: 'learn', icon: 'list-check', how: 'Finish 100 lessons, in any course.', goal: 100, now: 82, unit: 'lessons', go: 'Go to my lessons' },
+  { id: 'courses', name: 'Five courses', kind: 'learn', icon: 'layers', how: 'Finish five courses.', goal: 5, now: 3, unit: 'courses', go: 'Go to my courses' },
+  { id: 'welcome', name: 'Warm welcome', kind: 'forum', icon: 'smile', how: 'Answer the first question of somebody new.', goal: 10, now: 4, unit: 'newcomers', go: 'See open questions' },
+  { id: 'long', name: '100-day streak', kind: 'streak', icon: 'flame', how: 'Do a lesson on 100 days in a row.', goal: 100, now: 12, unit: 'days', go: 'Do today\'s lesson' },
+  { id: 'notes', name: 'Note taker', kind: 'learn', icon: 'edit', how: 'Write notes in 20 lessons.', goal: 20, now: 0, unit: 'lessons', go: 'Go to my lessons' },
+  { id: 'hidden', name: 'Hidden badge', kind: 'forum', icon: 'lock', hidden: true, how: 'You find out what it is for when you earn it.' },
+];
+let list = [], view = 'grid';
+const day = (s) => { const d = ui.date.fromIso(s); return ui.date.iso(ui.date.today()) === s ? 'Today' : `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const word = (b) => WORD[b.metal ?? 'one'], bar = (b, max, label = b.name) => `<progress class="ui-progress" max="${max}" value="${b.now}" aria-label="${label}"></progress>`;
+function item(b) {
+  const got = !!b.have, sub = got ? (word(b) ? `${word(b)}, ${day(b.have).replace('Today', 'today')}` : day(b.have)) : b.hidden ? 'A surprise' : `${b.now} of ${b.goal}`;
+  if (view === 'grid') return `<li><button class="cell" data-b="${b.id}">${medal(b, !got)}<b>${b.name}</b>${!got && !b.hidden ? bar(b, b.goal) : ''}<small>${sub}</small></button></li>`;
+  return `<li><button class="row" data-b="${b.id}">${medal(b, !got)}<span><b>${b.name}</b><small>${b.how}</small></span><span class="end">${!got && !b.hidden ? bar(b, b.goal) : ''}<small>${sub}</small></span></button></li>`;
+}
+function draw() {
+  const have = list.filter((b) => b.have).sort((a, b) => b.have.localeCompare(a.have)), todo = list.filter((b) => !b.have).sort((a, b) => !!a.hidden - !!b.hidden || b.now / b.goal - a.now / a.goal);
+  for (const [id, items, title] of [['have', have, `Earned (${have.length})`], ['todo', todo, `Still to earn (${todo.length})`]]) { const s = document.getElementById(id); s.hidden = !items.length; $('h2', s).textContent = title; const ul = $('ul', s); ul.className = view === 'grid' ? 'grid' : 'rows'; ul.innerHTML = items.map(item).join(''); }
+}
+function show(b) {
+  const got = !!b.have, next = b.steps?.find((n) => n > b.now), METALS = ['bronze', 'silver', 'gold'];
+  $('#oneTitle').textContent = got ? 'Earned' : b.hidden ? 'Hidden' : 'Still to earn';
+  $('#body').innerHTML = `${medal(b, !got)}<h2 id="oneName">${b.name}${word(b) ? `, ${word(b).toLowerCase()}` : ''}</h2><p>${b.how}</p>${got ? `<p class="ui-small ui-muted">${ui.date.text(ui.date.fromIso(b.have))}. ${b.share} have it.</p>` : ''}${b.goal ? `${bar(b, b.goal)}<p class="ui-num">${b.now} of ${b.goal} ${b.unit}</p>` : ''}${b.steps ? `<ul class="steps">${b.steps.map((n, i) => `<li>${medal({ ...b, metal: METALS[i] }, n > b.now)}<span>${WORD[METALS[i]]}</span><span class="ui-muted ui-num">${n > b.now ? (n === next ? `${b.now} of ${n}` : n) : `${n} ${b.unit}`}</span></li>`).join('')}</ul>` : ''}`;
+  $('#foot').innerHTML = got ? `<button class="ui-btn" data-ui-copy="https://learn.example/badges/priya/${b.id}">${ui.icon('link')}Copy link to share</button>` : b.go ? `<button class="ui-btn ui-btn--primary" id="go" data-ui-close>${b.go}</button>` : '<button class="ui-btn" data-ui-close>Close</button>';
+  $('#go')?.addEventListener('click', () => ui.toast(`Opens: ${b.go.replace(/^(Go to|See|Do) /, '')}`));
+  ui.open('one');
+}
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-b]'); if (c) show(list.find((b) => b.id === c.dataset.b)); });
+$('#view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; view = s === 'list' ? 'list' : 'grid'; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
+  list = s === 'none-yet' ? ALL.map((b) => ({ ...b, have: undefined, metal: undefined, steps: undefined, now: 0, goal: b.goal ?? b.steps?.[0] ?? (b.id === 'month' ? 30 : b.id === 'course' ? 24 : 1), unit: b.unit ?? (b.id === 'month' ? 'days' : 'lessons'), go: b.go ?? 'Go to my lessons' })).sort((a, b) => (a.id === 'first' ? -1 : b.id === 'first' ? 1 : 0)) : ALL;
+  draw(); if (s === 'open') queueMicrotask(() => show(ALL[0]));
+});
+</script>
+</body>
+</html>

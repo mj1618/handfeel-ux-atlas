@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elmfield College: apply for Year 7</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.wrap { --w: 640px; } .site .wrap { --w: 1120px; } .ui-steps { margin: 28px 0 32px; }
+.dob { display: grid; grid-template-columns: 72px 72px 96px; gap: 8px; } .dob label { display: grid; gap: 4px; font-size: var(--fs-13); color: var(--text-muted); } fieldset { border: 0; padding: 0; margin: 0; } legend { padding: 0; font-weight: var(--fw-medium); margin-bottom: 6px; }
+.nav { display: flex; gap: 8px; margin-top: 32px; align-items: center; } .saved { margin-left: auto; }
+.paper { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--line); align-items: center; } .paper:last-child { border-bottom: 1px solid var(--line); } .paper > .ui-icon { color: var(--text-muted); } .paper.is-in > .ui-icon { color: var(--good); } .paper .ui-error { grid-column: 2 / -1; } .paper p { overflow-wrap: anywhere; }
+.file { position: relative; } .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 0; } .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sum { padding: 20px 0; border-top: 1px solid var(--line); } .sum .ui-heading { margin: 0 0 8px; } .person2 { margin-top: 28px; }
+.next li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .paper { grid-template-columns: 20px minmax(0, 1fr); } .paper .act { grid-column: 2; margin-top: 4px; } .nav .ui-btn--primary { flex: 1; } .saved { display: none; } .next li { grid-template-columns: 88px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Elmfield College</a></div></header>
+<main class="wrap"><div id="top"><h1>Apply for Year 7 in 2028</h1><p class="lead">About 10 minutes. Closes Friday 15 January 2027.</p><ol class="ui-steps" id="steps"></ol></div><form id="v" novalidate></form></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const crest = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h22v11c0 6-5 10-11 12C8 24 3 20 3 14Z" fill="currentColor"/><path d="M14 20v-9m0 4c-4 0-5-2-5-5 3 0 5 1 5 5Zm0-2c0-3 2-5 5-5 0 4-2 5-5 5Z" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', crest));
+/* this option */
+const STEPS = ['Child', 'Parents', 'Papers', 'Check and send'], KEY = 'elmfield-form';
+const PAPERS = [['birth', 'Birth certificate', 'Or passport'], ['home', 'Proof of address', 'A bill or lease from the last 3 months'], ['report', 'Latest school report', 'All pages']];
+const SAMPLE = { first: 'Mila', last: 'Novak', day: '14', month: '3', year: '2016', street: '14 Banksia Street, Alder Bay 3228', school: 'Alder Bay Primary School', sib: 'yes', sibname: 'Leo Novak, 8B', p1: 'Petra Novak', r1: 'Mother', e1: 'petra.novak@post.example', m1: '0491 570 156', files: { birth: 'mila-birth-certificate.pdf, 1.2 MB', home: 'power-bill-november.pdf, 240 KB' } };
+let d = { files: {} }, step = 0, reached = 0, keep = false;
+const save = () => { if (!keep) return; try { localStorage.setItem(KEY, JSON.stringify({ d, step, reached })); } catch {} const s = $('.saved'); if (s) s.textContent = 'Saved on this device'; };
+const RADIO = (name, val, text) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${val}" ${d[name] === val ? 'checked' : ''}><span>${text}</span></label>`;
+const REL = (id) => `<div class="ui-field is-half"><label class="ui-label" for="${id}">Relationship to the child</label><span class="ui-select"><select id="${id}">${['Mother', 'Father', 'Step-parent', 'Grandparent', 'Foster carer', 'Legal guardian'].map((r) => `<option ${d[id] === r ? 'selected' : ''}>${r}</option>`).join('')}</select></span></div>`;
+const parent = (n) => `<div class="ui-fields">${F('p' + n, 'Full name', { v: d['p' + n], cls: 'is-half', a: 'autocomplete="name"' })}${REL('r' + n)}${F('e' + n, 'Email', { v: d['e' + n], cls: 'is-half', a: 'type="email" autocomplete="email"' })}${F('m' + n, 'Mobile', { v: d['m' + n], cls: 'is-half', a: 'type="tel" autocomplete="tel"' })}</div>`;
+const VIEW = [
+  () => `<div class="ui-fields">${F('first', 'First name', { v: d.first, cls: 'is-half', help: 'As on the birth certificate' })}${F('last', 'Family name', { v: d.last, cls: 'is-half' })}
+    <fieldset class="ui-field"><legend>Date of birth</legend><div class="dob">${[['day', 'Day', 2], ['month', 'Month', 2], ['year', 'Year', 4]].map(([i, l, n]) => `<label>${l}<input class="ui-input" id="${i}" inputmode="numeric" maxlength="${n}" value="${esc(d[i] || '')}" aria-describedby="year-e"></label>`).join('')}</div><p class="ui-error" id="year-e" hidden></p></fieldset>
+    ${F('street', 'Home address', { v: d.street, a: 'autocomplete="street-address"' })}${F('school', 'School now', { v: d.school })}
+    <fieldset class="ui-field"><legend>Is a brother or sister already at Elmfield?</legend><div class="ui-row" style="gap:24px">${RADIO('sib', 'yes', 'Yes')}${RADIO('sib', 'no', 'No')}</div><p class="ui-error" id="sib-e" hidden></p></fieldset>
+    <div id="sibbox" class="ui-field" ${d.sib === 'yes' ? '' : 'hidden'}>${F('sibname', 'Name and class', { v: d.sibname })}</div>${F('needs', 'Anything we should know to support your child?', { v: d.needs, area: 1, opt: 1, help: 'This never lowers the chance of a place.' })}</div>`,
+  () => `${parent(1)}<div id="second">${d.two ? `<div class="person2"><div class="ui-heading"><h2>Second parent or carer</h2><button class="ui-btn ui-btn--sm" type="button" data-two="0">Remove</button></div>${parent(2)}</div>` : '<button class="ui-btn" type="button" data-two="1" style="margin-top:20px"><i data-ui-icon="plus"></i>Add another parent or carer</button>'}</div>`,
+  () => `<p class="ui-muted" style="margin-bottom:16px">A clear photo is fine. You can also add papers later, until 15 January.</p><ul id="papers">${PAPERS.map(paper).join('')}</ul>`,
+  () => { const miss = PAPERS.filter(([k]) => !d.files[k]); const block = (n, t, rows) => `<section class="sum"><div class="ui-heading"><h2>${t}</h2><button class="ui-btn ui-btn--sm" type="button" data-go="${n}" aria-label="Change ${t.toLowerCase()}">Change</button></div><dl class="ui-dl ui-dl--start">${rows.filter((r) => r[1]).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></section>`;
+    return `${miss.length ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:24px">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Still missing: ${miss.map((m) => m[1].toLowerCase()).join(', ')}</p><p>You can send now and add ${miss.length > 1 ? 'them' : 'it'} until 15 January.</p></div><button class="ui-btn ui-btn--sm" type="button" data-go="2">Add</button></div>` : ''}
+    ${block(0, 'Child', [['Name', `${d.first || ''} ${d.last || ''}`], ['Born', d.year ? ui.date.text(new Date(+d.year, d.month - 1, +d.day)) : ''], ['Address', d.street], ['School now', d.school], ['Sibling here', d.sib === 'yes' ? d.sibname : 'No'], ['Support', d.needs]])}
+    ${block(1, 'Parents', [['Name', d.p1], ['Relationship', d.r1 || 'Mother'], ['Email', d.e1], ['Mobile', d.m1], ['Second parent', d.two ? d.p2 : '']])}
+    ${block(2, 'Papers', PAPERS.map(([k, n]) => [n, d.files[k] || 'Missing']))}
+    <div class="sum"><label class="ui-choice"><input class="ui-check" type="checkbox" id="true"><span>What I wrote is true, and I may apply for this child.</span></label><p class="ui-error" id="true-e" hidden></p></div>`; },
+];
+function paper([k, n, h]) { const f = d.files[k]; return `<li class="paper ${f ? 'is-in' : ''}" data-k="${k}">${ui.icon(f ? 'check-circle' : 'circle')}<div><h3>${n}</h3><p class="ui-small ui-muted">${f ? esc(f) : h}</p></div><div class="act">${f ? `<button class="ui-btn ui-btn--sm" type="button" data-drop="${k}" aria-label="Remove ${n.toLowerCase()}">Remove</button>` : `<label class="ui-btn file"><i data-ui-icon="upload"></i>Add file<input type="file" accept=".pdf,image/*" data-file="${k}" aria-label="Add ${n.toLowerCase()}"></label>`}</div><p class="ui-error" hidden></p></li>`; }
+function draw(focus) {
+  $('#top').hidden = false; reached = Math.max(reached, step);
+  $('#steps').innerHTML = STEPS.map((s, i) => i === step ? `<li aria-current="step">${s}</li>` : i <= reached ? `<li class="is-done"><a href="#x" data-go="${i}">${s}</a></li>` : `<li>${s}</li>`).join('');
+  $('#v').innerHTML = VIEW[step]() + `<div class="nav">${step ? '<button class="ui-btn ui-btn--lg" type="button" data-go="' + (step - 1) + '">Back</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--lg">${step < 3 ? 'Next: ' + STEPS[step + 1].toLowerCase() : 'Send application'}</button><span class="saved ui-small ui-muted"></span></div>`;
+  save(); if (focus) { top1(); ui.settle($('#v .nav')); ui.say(`Step ${step + 1} of 4, ${STEPS[step]}`); }
+}
+const need = { first: 'Write the first name', last: 'Write the family name', street: 'Write the home address', school: 'Write the name of the school, or "None"', sibname: 'Write the name of the brother or sister', p1: 'Write your full name', p2: 'Write the full name' };
+function test(id) { const v = (d[id] || '').trim();
+  if (need[id]) return fault(id, v ? '' : need[id]);
+  if (/^e\d/.test(id)) return fault(id, /^\S+@\S+\.\S{2,}$/.test(v) ? '' : 'Write the whole address, like name@post.example');
+  if (/^m\d/.test(id)) return fault(id, v.replace(/\D/g, '').length >= 8 ? '' : 'Write a number we can call, at least 8 digits');
+  if (id === 'year') { const y = +d.year, b = new Date(y, d.month - 1, +d.day), ok = d.day && d.month && y > 1900 && b.getDate() === +d.day; const t = !ok ? 'Write day, month and year, like 14 3 2016' : y < 2014 || y > 2017 ? 'Year 7 in 2028 is for children born in 2014 to 2017. Check the year.' : ''; ['day', 'month'].forEach((i) => t && !ok && !d[i] ? $('#' + i).setAttribute('aria-invalid', 'true') : $('#' + i).removeAttribute('aria-invalid')); return fault('year', t); }
+  return true; }
+function sent() { $('#top').hidden = true; try { localStorage.removeItem(KEY); } catch {} keep = false; const miss = PAPERS.filter(([k]) => !d.files[k]);
+  $('#v').innerHTML = `<h1>${esc(d.first || 'Your child')}'s application is sent</h1><p class="lead">Number <b class="ui-num">EC-0417</b>. A copy goes to ${esc(d.e1 || 'your email')}.</p><h2 style="margin:32px 0 12px">What happens now</h2><ul class="next">${miss.length ? `<li><b class="ui-num">By 15 January</b><span>You add: ${miss.map((m) => m[1].toLowerCase()).join(', ')}</span></li>` : ''}<li><b class="ui-num">12 February</b><span>We tell you if there is a place</span></li><li><b class="ui-num">26 February</b><span>Your last day to accept it</span></li></ul><p style="margin-top:28px"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#x" data-leave="The status page">See where it stands</a></p>`; top1(); }
+$('#v').addEventListener('input', (e) => { const t = e.target; if (t.type === 'file') return; const k = t.name || t.id; if (!k || k === 'true') return; d[k] = t.value; save(); if (t.getAttribute('aria-invalid')) test(['day', 'month'].includes(k) ? 'year' : k); if (k === 'sib') { $('#sibbox').hidden = d.sib !== 'yes'; $('#sib-e').hidden = true; } });
+$('#v').addEventListener('focusout', (e) => { const i = e.target.id; if (i && e.target.value && i !== 'true' && !['day', 'month'].includes(i)) test(i); });
+$('#v').addEventListener('change', (e) => { const k = e.target.dataset.file, f = k && e.target.files[0]; if (!f) return; const row = e.target.closest('li');
+  if (f.size > 10e6) { const p = $('.ui-error', row); p.hidden = false; p.innerHTML = `${ui.icon('alert', 'sm')}<span>${esc(f.name)} is over 10 MB. Take a photo of the page instead.</span>`; return; }
+  d.files[k] = `${f.name}, ${f.size > 1e6 ? (f.size / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1e3)) + ' KB'}`; row.outerHTML = paper(PAPERS.find((p) => p[0] === k)); $(`[data-drop="${k}"]`).focus(); save(); ui.say('Added ' + f.name); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go],[data-two],[data-drop]'); if (!b) return; e.preventDefault();
+  if (b.dataset.go) { step = +b.dataset.go; draw(1); } else if (b.dataset.two) { d.two = b.dataset.two === '1'; draw(); $(d.two ? '#p2' : '[data-two]').focus(); } else { const k = b.dataset.drop; delete d.files[k]; b.closest('li').outerHTML = paper(PAPERS.find((p) => p[0] === k)); $(`[data-file="${k}"]`).focus(); save(); } });
+$('#v').addEventListener('submit', (e) => { e.preventDefault(); let ok = true;
+  if (step === 0) { ok = ['first', 'last', 'year', 'street', 'school', ...(d.sib === 'yes' ? ['sibname'] : [])].map(test).every(Boolean); if (!d.sib) { const p = $('#sib-e'); p.hidden = false; p.innerHTML = `${ui.icon('alert', 'sm')}<span>Choose yes or no</span>`; ok = false; } }
+  if (step === 1) ok = ['p1', 'e1', 'm1', ...(d.two ? ['p2', 'e2', 'm2'] : [])].map(test).every(Boolean);
+  if (step === 3) { ok = $('#true').checked; fault('true', ok ? '' : 'Tick this to send'); }
+  if (!ok) { ($('main [aria-invalid="true"]') || $('main [name="sib"]')).focus(); return; }
+  if (step === 3) sent(); else { step++; draw(1); } });
+document.addEventListener('ui:state', () => { const s = ui.state; keep = s === 'default'; reached = 0; step = 0;
+  if (keep) { d = { files: {} }; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) ({ d, step, reached } = o); } catch {} return draw(); }
+  d = structuredClone(SAMPLE); step = { parents: 1, papers: 2, check: 3 }[s] || 0; if (s === 'errors') { d = { files: {}, first: 'Mila', day: '31', month: '2', year: '2016' }; draw(); $('#v').requestSubmit(); } else if (s === 'sent') sent(); else draw(); });
+</script>
+</body>
+</html>

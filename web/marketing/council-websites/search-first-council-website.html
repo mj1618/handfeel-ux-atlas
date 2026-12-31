@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Bay Council: search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.wrap { --w: 720px; } .site .wrap { --w: 1120px; } main { padding-top: 14vh; } main.is-on { padding-top: 32px; } h1 { font-size: 40px; line-height: 46px; margin-bottom: 24px; } .is-on h1 { font-size: 24px; line-height: 30px; margin-bottom: 12px; }
+.big { min-height: 64px; } .big .ui-input { font-size: var(--fs-20); } .eg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+.ans { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; margin-top: 24px; } .ans strong { display: block; font-size: 28px; line-height: 34px; letter-spacing: -.018em; margin: 4px 0 8px; } .ans .ui-row { margin-top: 20px; flex-wrap: wrap; }
+.rest { margin-top: 24px; } .rest button { appearance: none; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: var(--text); width: 100%; text-align: left; padding: 14px 0; display: grid; grid-template-columns: minmax(0, 1fr) 20px; cursor: pointer; align-items: center; } .rest button:hover b { text-decoration: underline; } .rest button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; } .rest b { font-size: var(--fs-16); font-weight: 500; }
+@media (max-width: 640px) { main { padding-top: 40px; } main.is-on { padding-top: 20px; } h1 { font-size: 30px; line-height: 36px; } .ans { padding: 18px 16px; } .ans strong { font-size: 24px; line-height: 30px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Alder Bay Council</a><a class="end ui-link ui-link--quiet" href="tel:+61355504000">(03) 5550 4000</a></div></header>
+<main class="wrap" id="m"><h1>What do you need from the council?</h1><div class="ui-control ui-control--xl big"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="What do you need?" placeholder="Bins, rates, a permit" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+<div class="eg" id="eg"><span class="ui-muted">People ask today:</span><button class="ui-btn ui-btn--sm" data-q="bin day">bin day</button><button class="ui-btn ui-btn--sm" data-q="harbour road closed">Harbour Road closed</button><button class="ui-btn ui-btn--sm" data-q="parking permit">parking permit</button><button class="ui-btn ui-btn--sm" data-q="pool open">pool open</button></div><div id="out"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const mark = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="currentColor"/><path d="M5 16q3-3 6 0t6 0 6 0M7 20.500q2.300-2.300 4.700 0t4.700 0 4.700 0M14 12V5m0 0 4 5h-4" fill="none" stroke="var(--on-accent)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', mark));
+/* this option */
+const D = [ // title, answer, explanation, button, other words
+  ['Bin day', 'Most streets: tomorrow, Tuesday 29 December', 'Rubbish and recycling, out by 6:00 am. Harbour side is on Thursday, and New Year\'s Day bins move to Saturday.', 'Check my street', 'bins rubbish trash garbage waste recycling collection collected pick up when'],
+  ['Missed bin', 'Tell us, and we come back within 2 days', 'Leave the bin out. Wait until 4:00 pm on the day before you report it.', 'Report a missed bin', 'bins rubbish not collected forgotten missed emptied'],
+  ['Bulky rubbish pick-up', 'Two a year are free', 'Sofas, fridges, mattresses. The next free pick-up is Wednesday 6 January.', 'Book a pick-up', 'sofa couch fridge mattress furniture dump hard rubbish waste tip'],
+  ['Resident parking permit', '$45 a year for each car', 'For streets with zone signs, two cars at most. It works as soon as you pay.', 'Get a permit', 'parking car park permit resident zone street visitor'],
+  ['Disabled parking permit', 'Free, with a form from your doctor', 'It takes 5 working days. It is valid all over the state for 3 years.', 'Get the form', 'parking blue badge wheelchair disability permit car'],
+  ['Pay or question a parking fine', 'You have 28 days', 'Have the notice number ready. Asking us to look again stops the clock.', 'Pay a fine', 'parking ticket fine infringement appeal penalty car'],
+  ['Pay your rates', 'Next part is due on Sunday 28 February', 'Online, by bank or at the post office. Trouble paying? We can split it.', 'Pay now', 'rates bill tax property pay money council tax'],
+  ['Harbour Road', 'Closed until Friday 8 January', 'A water pipe is being replaced between Quay Street and Mill Street. Buses 4 and 11 stop at the library.', 'See the detour', 'road closed roadworks harbour traffic detour street works bus'],
+  ['Outdoor pool', 'Open today, 10:00 am to 6:00 pm', 'Under 16 swims free until 31 January. Adults pay $6.50.', 'Pool hours', 'pool swim swimming open hours free kids'],
+  ['Library', 'Closed today, opens tomorrow at 9:00 am', '8 Quay Street. The returns box is open day and night.', 'Library hours', 'library book books open hours return'],
+  ['Pothole or broken street light', 'Tell us where, we look within 2 working days', 'A photo helps. In danger, call us at any hour.', 'Report it', 'report pothole hole road light lamp broken damage footpath'],
+  ['Building a fence', 'No permit up to 2 metres high', 'At a street corner the limit is 1.2 metres. Talk to your neighbour first, you share the cost.', 'Read the fence rules', 'fence wall build permit neighbour planning height'],
+  ['Register a dog or cat', '$32 a year, by the time it is 3 months old', 'You need the microchip number. Desexed animals pay half.', 'Register a pet', 'dog cat pet animal register microchip puppy'],
+];
+const near = (a, b) => { if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, n = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else { if (++n > 1) return false; if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; } else if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; } } } return n + (a.length - i) + (b.length - j) <= 1; };
+const SKIP = new Set('a an the my is it to for of in on at i do how what where can get need want when with'.split(' '));
+function find(v) { const w = v.toLowerCase().match(/[a-z0-9]+/g)?.filter((x) => !SKIP.has(x)) || []; if (!w.length) return []; return D.map((d) => { const t = d[0].toLowerCase().match(/[a-z]+/g), o = d[4].split(' '); let s = 0; for (const x of w) s += t.some((y) => y.startsWith(x)) ? 3 : o.some((y) => y.startsWith(x)) ? 2 : [...t, ...o].some((y) => near(x, y)) ? 1.500 : 0; return [s / w.length, d]; }).filter((r) => r[0] >= 1).sort((a, b) => b[0] - a[0]).slice(0, 5).map((r) => r[1]); }
+let hits = [], sel = 0, timer; const q = $('#q');
+function show() { const v = q.value.trim(); $('#m').classList.toggle('is-on', !!v); $('#eg').hidden = !!v; if (!v) { $('#out').innerHTML = ''; return; }
+  if (!hits.length) { $('#out').innerHTML = `<div class="ans"><p class="ui-muted">Nothing for "${esc(v)}"</p><strong>Ask a person: (03)&nbsp;5550&nbsp;4000</strong><p>Somebody answers day and night. Or try one plain word, like "tree" or "noise".</p></div>`; return; }
+  const a = hits[sel]; $('#out').innerHTML = `<article class="ans"><h2 tabindex="-1" id="ah" style="font-size:16px;line-height:24px">${a[0]}</h2><strong>${a[1]}</strong><p>${a[2]}</p><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="do">${a[3]}</button></div></article>${hits.length > 1 ? `<div class="rest"><h2 class="ui-muted" style="font-size:14px;line-height:20px;margin-bottom:8px">Or did you mean</h2>${hits.map((d, i) => i === sel ? '' : `<button data-i="${i}"><b>${d[0]}</b>${ui.icon('chevron-right', 'sm')}</button>`).join('')}</div>` : ''}`; }
+const run = () => { hits = find(q.value); sel = 0; show(); clearTimeout(timer); if (q.value.trim()) timer = setTimeout(() => ui.say(hits.length ? `${hits[0][0]}: ${hits[0][1]}. ${hits.length - 1} more` : 'Nothing found. Call (03) 5550 4000.'), 700); };
+q.addEventListener('input', run); q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && hits.length) $('#ah').focus(); if (e.key === 'Escape') { q.value = ''; run(); } });
+$('#m').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.q) { q.value = b.dataset.q; run(); q.focus(); } else if (b.dataset.i) { sel = +b.dataset.i; show(); $('#ah').focus(); scrollTo(0, 0); } else if (b.id === 'do') { const a = hits[sel]; b.classList.remove('ui-btn--primary'); ui.toast(`"${a[3]}" opens here on the real site`); } });
+document.addEventListener('ui:state', () => { q.value = { answer: 'bin day', misspelt: 'parkng permitt', nothing: 'swimming licence for horses' }[ui.state] || ''; if (ui.state === 'nothing') q.value = 'horoscope'; run(); });
+</script>
+</body>
+</html>

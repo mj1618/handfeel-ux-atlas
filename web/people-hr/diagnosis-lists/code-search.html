@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosis code search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 180px; min-width: 0; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin: 0; } .line > .ui-icon { flex: none; margin-top: 1px; }
+.code { font-family: var(--font-mono); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* what is recorded for this visit */
+.visit { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-2); } .visit ol { list-style: none; margin: 0; padding: 0; } .visit li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .visit li > span { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 720px; }
+.hits { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .hits .ui-listbox { position: static; border: 0; box-shadow: none; max-height: none; padding: 4px; width: auto; background: none; } .hits[hidden] { display: none; }
+.hits .ui-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 8px 12px; min-height: 52px; } .hits .ui-option b { font-weight: var(--fw-strong); } .hits .ui-option small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .hits mark { font: inherit; }
+.none { padding: var(--sp-5); display: grid; gap: var(--sp-3); justify-items: start; } .none p { margin: 0; }
+.find { display: grid; gap: var(--sp-2); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="find"><div class="ui-field"><label class="h1" for="q">Find a diagnosis</label>
+    <div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="l" aria-autocomplete="list" placeholder="Everyday word, short form or code" autocomplete="off" spellcheck="false" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <p class="quiet" id="did" hidden></p>
+    <div class="hits" id="hits"><div class="ui-listbox" id="l" role="listbox" aria-label="Diagnoses"></div><div class="none" id="none" hidden></div></div></div>
+  <section class="visit" id="visit" aria-label="Diagnoses for this visit"></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, S = ui.state, D = ui.date;
+const PATIENT = 'Harriet Lindqvist, 58';
+/* Real codes and titles from ICD-10-CM 2026. [code, what people call it, official title] */
+const CODES = Object.fromEntries([
+  ['I10', 'High blood pressure', 'Essential (primary) hypertension'], ['I21.9', 'Heart attack', 'Acute myocardial infarction, unspecified'], ['I25.2', 'Heart attack in the past', 'Old myocardial infarction'],
+  ['I25.10', 'Coronary artery disease', 'Atherosclerotic heart disease of native coronary artery without angina pectoris'], ['I48.91', 'Atrial fibrillation', 'Unspecified atrial fibrillation'], ['I50.9', 'Heart failure', 'Heart failure, unspecified'],
+  ['E11.9', 'Type 2 diabetes', 'Type 2 diabetes mellitus without complications'], ['E11.65', 'Type 2 diabetes with high sugar', 'Type 2 diabetes mellitus with hyperglycemia'], ['E11.22', 'Type 2 diabetes with kidney disease', 'Type 2 diabetes mellitus with diabetic chronic kidney disease'], ['E10.9', 'Type 1 diabetes', 'Type 1 diabetes mellitus without complications'], ['R73.03', 'Prediabetes', 'Prediabetes'],
+  ['E78.00', 'High cholesterol', 'Pure hypercholesterolemia, unspecified'], ['E78.5', 'High blood fats', 'Hyperlipidemia, unspecified'], ['E03.9', 'Underactive thyroid', 'Hypothyroidism, unspecified'], ['E66.9', 'Obesity', 'Obesity, unspecified'], ['E55.9', 'Low vitamin D', 'Vitamin D deficiency, unspecified'], ['D50.9', 'Iron deficiency anaemia', 'Iron deficiency anemia, unspecified'],
+  ['J45.909', 'Asthma', 'Unspecified asthma, uncomplicated'], ['J45.30', 'Mild persistent asthma', 'Mild persistent asthma, uncomplicated'], ['J44.9', 'COPD', 'Chronic obstructive pulmonary disease, unspecified'], ['J00', 'Common cold', 'Acute nasopharyngitis [common cold]'], ['J06.9', 'Upper airway infection', 'Acute upper respiratory infection, unspecified'], ['J02.9', 'Sore throat', 'Acute pharyngitis, unspecified'], ['J01.90', 'Sinus infection', 'Acute sinusitis, unspecified'], ['J20.9', 'Acute bronchitis', 'Acute bronchitis, unspecified'], ['J30.1', 'Hay fever', 'Allergic rhinitis due to pollen'], ['J18.9', 'Pneumonia', 'Pneumonia, unspecified organism'], ['R05.1', 'Cough, new', 'Acute cough'],
+  ['M17.11', 'Knee arthritis, right', 'Unilateral primary osteoarthritis, right knee'], ['M17.12', 'Knee arthritis, left', 'Unilateral primary osteoarthritis, left knee'], ['M17.0', 'Knee arthritis, both', 'Bilateral primary osteoarthritis of knee'], ['M25.561', 'Knee pain, right', 'Pain in right knee'], ['M25.562', 'Knee pain, left', 'Pain in left knee'], ['M54.50', 'Low back pain', 'Low back pain, unspecified'], ['M54.2', 'Neck pain', 'Cervicalgia'], ['M10.9', 'Gout', 'Gout, unspecified'], ['S93.401A', 'Sprained ankle, right', 'Sprain of unspecified ligament of right ankle, initial encounter'], ['S93.402A', 'Sprained ankle, left', 'Sprain of unspecified ligament of left ankle, initial encounter'],
+  ['G43.909', 'Migraine', 'Migraine, unspecified, not intractable, without status migrainosus'], ['R51.9', 'Headache', 'Headache, unspecified'], ['R42', 'Dizziness', 'Dizziness and giddiness'], ['R07.9', 'Chest pain', 'Chest pain, unspecified'], ['R53.83', 'Tiredness', 'Other fatigue'], ['F41.9', 'Anxiety', 'Anxiety disorder, unspecified'], ['F41.1', 'Generalised anxiety', 'Generalized anxiety disorder'], ['F32.A', 'Depression', 'Depression, unspecified'], ['G47.33', 'Sleep apnoea', 'Obstructive sleep apnea (adult) (pediatric)'],
+  ['K21.9', 'Acid reflux', 'Gastro-esophageal reflux disease without esophagitis'], ['K59.00', 'Constipation', 'Constipation, unspecified'], ['N39.0', 'Urinary infection', 'Urinary tract infection, site not specified'], ['H66.91', 'Ear infection, right', 'Otitis media, unspecified, right ear'], ['H66.92', 'Ear infection, left', 'Otitis media, unspecified, left ear'], ['L20.9', 'Eczema', 'Atopic dermatitis, unspecified'], ['L70.0', 'Acne', 'Acne vulgaris'], ['L03.115', 'Skin infection, right leg', 'Cellulitis of right lower limb'], ['L03.116', 'Skin infection, left leg', 'Cellulitis of left lower limb'], ['Z00.00', 'Yearly check-up', 'Encounter for general adult medical examination without abnormal findings'], ['Z23', 'Vaccination', 'Encounter for immunization']
+].map(([c, say, title]) => [c, { code: c, say, title }]));
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+
+/* ---- this option ---- */
+/* Words people say, short forms doctors type, and the words of the official title all lead to the same code. */
+const ALSO = { I10: 'hypertension htn bp raised blood pressure', 'I21.9': 'mi ami coronary infarct', 'I25.2': 'previous mi old infarct', 'I25.10': 'cad ihd blocked arteries heart disease', 'I48.91': 'af afib irregular heartbeat', 'I50.9': 'chf hf weak heart', 'E11.9': 't2dm t2 dm sugar sugar diabetes', 'E11.65': 't2dm uncontrolled poorly controlled', 'E11.22': 't2dm ckd nephropathy', 'E10.9': 't1dm insulin dependent', 'E78.00': 'lipids', 'E78.5': 'hld lipids cholesterol', 'E03.9': 'low thyroid slow thyroid', 'D50.9': 'ida low iron anemia', 'J44.9': 'copd emphysema smokers lung', J00: 'cold runny nose', 'J06.9': 'uri cold urti', 'J02.9': 'throat infection pharyngitis', 'J45.909': 'wheeze', 'J30.1': 'pollen allergy', 'M17.11': 'oa knee osteoarthritis worn knee', 'M17.12': 'oa knee osteoarthritis worn knee', 'M17.0': 'oa knees osteoarthritis worn knees', 'M54.50': 'lbp backache lumbago', 'M54.2': 'stiff neck', 'S93.401A': 'twisted ankle', 'S93.402A': 'twisted ankle', 'R42': 'vertigo lightheaded', 'R53.83': 'fatigue exhausted', 'F41.9': 'worry anxious', 'F41.1': 'gad', 'F32.A': 'low mood depressed', 'G47.33': 'osa snoring', 'K21.9': 'gerd gord heartburn', 'N39.0': 'uti urine infection', 'H66.91': 'earache aom', 'H66.92': 'earache aom', 'L20.9': 'itchy skin dermatitis', 'Z00.00': 'physical annual exam', 'Z23': 'flu shot jab', 'J18.9': 'lung infection' };
+const ALL = Object.values(CODES).map((c) => ({ ...c, also: ALSO[c.code] || '', words: `${c.say} ${ALSO[c.code] || ''} ${c.title}`.toLowerCase().replace(/[(),]/g, ' ').split(/\s+/).filter(Boolean) }));
+const RECENT = ['I10', 'E11.9', 'J00', 'M54.50'];
+const far = (a, b) => { const m = [...Array(a.length + 1).keys()]; for (let j = 1; j <= b.length; j += 1) { let p = m[0]; m[0] = j; for (let i = 1; i <= a.length; i += 1) { const t = m[i]; m[i] = Math.min(m[i] + 1, m[i - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return m[a.length]; };
+function search(text) {
+  const q = text.trim().toLowerCase(), bare = q.replace(/\./g, '');
+  if (/^[a-z]\d/.test(bare)) return { hits: ALL.filter((c) => c.code.replace('.', '').toLowerCase().startsWith(bare)).sort((a, b) => a.code.localeCompare(b.code)) };
+  const ws = q.split(/\s+/).filter((w) => !['the', 'a', 'of', 'in', 'my', 'and'].includes(w));
+  const score = (c) => { let s = 0; for (const w of ws) { const say = c.say.toLowerCase().split(/[\s,]+/); if (say.includes(w)) s += 6; else if (c.also.split(' ').includes(w)) s += 5; else if (say.some((x) => x.startsWith(w))) s += 4; else if (c.words.some((x) => x.startsWith(w))) s += 2; else return 0; } return s + (c.say.toLowerCase().startsWith(q) ? 5 : 0) + (RECENT.includes(c.code) ? 1 : 0); };
+  const run = () => ALL.map((c) => [score(c), c]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).map(([, c]) => c);
+  let hits = run(); if (hits.length || !ws.length) return { hits };
+  const vocab = [...new Set(ALL.flatMap((c) => c.words))]; let fixed = false;
+  ws.forEach((w, i) => { if (vocab.some((v) => v.startsWith(w)) || w.length < 4) return; const best = vocab.filter((v) => Math.abs(v.length - w.length) < 3).map((v) => [far(w, v), v]).sort((a, b) => a[0] - b[0])[0]; if (best && best[0] <= (w.length > 6 ? 2 : 1)) { ws[i] = best[1]; fixed = true; } });
+  if (fixed) { hits = run(); if (hits.length) return { hits, instead: ws.join(' ') }; } return { hits: [] };
+}
+let visit = S === 'chosen' ? ['I10', 'E11.9'] : S === 'offline' ? ['I10'] : [], free = [];
+const q = $('q'), l = $('l'); let words = '';
+const row = (c) => { const on = visit.includes(c.code), hit = (t) => words ? ui.mark(t, words) : esc(t); return `<div class="ui-option" role="option" data-code="${c.code}" ${on ? 'aria-disabled="true"' : ''}><span><b>${hit(c.say)}</b>${c.say === c.title ? '' : `<small>${hit(c.title)}</small>`}</span><span class="code">${on ? 'Added' : hit(c.code)}</span></div>`; };
+const nav = ui.listbox(q, l, { first: true, pick: (o) => add(o.dataset.code) });
+function draw() {
+  const text = q.value.trim(), off = S === 'offline'; let r = { hits: [] }; words = text;
+  if (text && !off) { r = search(text); if (r.instead) words = r.instead; }
+  const show = text && !off ? r.hits.slice(0, 7) : RECENT.map((c) => CODES[c]);
+  $('did').hidden = !(r.instead || !text || off); $('did').innerHTML = off ? 'No connection, so only your recent codes are here.' : r.instead ? `Showing <b>${esc(r.instead)}</b>` : 'You used lately';
+  l.hidden = !show.length; l.innerHTML = show.map(row).join('') + (r.hits.length > 7 ? `<p class="quiet" style="padding:8px 12px">${r.hits.length - 7} more. Add a word, such as left, right or old.</p>` : '');
+  $('none').hidden = !!show.length; $('none').innerHTML = show.length ? '' : `<p>No code for <b>${esc(text)}</b>.</p><button class="ui-btn" id="keep">${icon('plus', 'sm')}Record these words without a code</button>`; if ($('keep')) $('keep').onclick = keep;
+  nav.refresh(); clearTimeout(draw.t); draw.t = setTimeout(() => text && ui.say(show.length ? `${r.hits.length} found` : 'Nothing found'), 500);
+}
+function list() { const n = visit.length + free.length; $('visit').hidden = !n; $('visit').innerHTML = `<h2 class="h2">For this visit</h2><ol>${visit.map((c, i) => `<li><span class="code">${c}</span><span>${CODES[c].say}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Remove ${CODES[c].say}">${icon('x', 'sm')}</button></li>`).join('')}${free.map((t, i) => `<li><span class="ui-badge ui-badge--warn">No code</span><span>${esc(t)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-free="${i}" aria-label="Remove ${esc(t)}">${icon('x', 'sm')}</button></li>`).join('')}</ol>`; }
+const snap = () => { const a = [...visit], b = [...free]; return () => { visit = a; free = b; list(); draw(); }; };
+function add(code) { if (visit.includes(code)) return; const undo = snap(); visit.push(code); q.value = ''; q.dispatchEvent(new Event('input')); list(); q.focus(); ui.toast(`${CODES[code].say} added`, { action: 'Undo', onAction: undo }); }
+function keep() { const undo = snap(), t = q.value.trim(); free.push(t); q.value = ''; q.dispatchEvent(new Event('input')); list(); q.focus(); ui.toast(`“${t}” recorded. Someone has to code it later`, { action: 'Undo', onAction: undo }); }
+$('visit').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const undo = snap(); if (b.dataset.off) visit.splice(+b.dataset.off, 1); else free.splice(+b.dataset.free, 1); list(); draw(); q.focus(); ui.toast('Removed', { action: 'Undo', onAction: undo }); });
+q.addEventListener('input', draw); q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; q.dispatchEvent(new Event('input')); } });
+q.value = { default: 'heart attack', 'spelling-mistake': 'diabetis', 'short-form': 'htn', 'by-code': 'M17', 'nothing-found': 'broken heart strings' }[S] || ''; list(); addEventListener('load', () => q.dispatchEvent(new Event('input'))); draw();
+</script>
+</body>
+</html>

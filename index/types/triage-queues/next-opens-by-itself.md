@@ -89,3 +89,4 @@ One column. The bar at the bottom has the next title on top and the two buttons 
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/why-its-here.md): One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Application review (reader view)](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms/application-review.md) in School forms for parents: Staff read one child at a time, give points beside it and offer a place or the waiting list.

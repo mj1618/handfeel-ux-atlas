@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table options in a side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; }
+.tb { max-width: 1000px; margin-inline: auto; padding: 24px 32px 40px; }
+.tb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.tb-bar .end { margin-left: auto; }
+.tb-main { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 32px; align-items: start; }
+.sheet.ui-paper { max-width: none; width: 100%; margin: 0; padding: 32px; display: block; }
+.sheet h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 16px; }
+.doc { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: var(--lh-14); }
+.doc :is(td, th) { padding: 10px 12px; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.doc :is(td, th):nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.para { margin: 20px 0 0; padding: 10px 12px; }
+@media (max-width: 860px) { .tb-main { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) {
+  .tb { padding: 12px 12px 32px; } .sheet.ui-paper { padding: 16px 12px; }
+  .doc :is(td, th) { padding: 10px 6px; }
+}
+.inks { display: flex; gap: 8px; }
+.ink.ui-paper { width: 32px; height: 32px; max-width: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); box-shadow: none; display: grid; place-items: center; cursor: pointer; }
+.ink span { width: 16px; height: 16px; border-radius: 50%; }
+.ink.ui-paper[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+@media (pointer: coarse), (max-width: 640px) { .ink.ui-paper { width: 44px; height: 44px; } .ink span { width: 20px; height: 20px; } }
+.side { display: grid; gap: 20px; }
+.side h3 { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); margin: 0 0 8px; }
+.side .ui-segment { display: flex; } .side .ui-segment > button { flex: 1; padding-inline: 6px; }
+.rows label { display: flex; justify-content: space-between; align-items: center; min-height: 40px; gap: 12px; cursor: pointer; }
+.rows label.is-off { color: var(--text-muted); cursor: default; }
+@media (max-width: 860px) { .side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; } .side .rows { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } }
+@media (max-width: 640px) { .side { grid-template-columns: minmax(0, 1fr); } .side > * { grid-column: 1; } .side .rows { gap: 0 20px; } .rows label { min-height: 44px; font-size: var(--fs-14); } }
+</style>
+</head>
+<body>
+<main class="tb">
+  <div class="tb-bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" aria-label="Undo" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" aria-label="Redo" disabled><i data-ui-icon="redo"></i></button></div>
+  <div class="tb-main">
+    <div class="sheet ui-paper">
+      <h2>Quote for Harrow Street Dental</h2>
+      <table class="doc" id="doc" aria-label="Prices"></table>
+    </div>
+    <section class="side" aria-label="Table options">
+      <div class="rows" id="parts">
+        <label><span>Heading row</span><input class="ui-switch" type="checkbox" role="switch" data-part="head"></label>
+        <label><span>Total row</span><input class="ui-switch" type="checkbox" role="switch" data-part="total"></label>
+        <label><span>Heading column</span><input class="ui-switch" type="checkbox" role="switch" data-part="first"></label>
+        <label><span>Shade every other row</span><input class="ui-switch" type="checkbox" role="switch" data-part="band"></label>
+        <label><span>Outline</span><input class="ui-switch" type="checkbox" role="switch" data-part="outline"></label>
+      </div>
+      <div><h3 id="l1">Lines</h3><span class="ui-segment" role="group" aria-labelledby="l1" data-set="lines"><button type="button" data-value="none">None</button><button type="button" data-value="rows">Rows</button><button type="button" data-value="cols">Columns</button><button type="button" data-value="grid">Both</button></span></div>
+      <div><h3 id="l2">Row height</h3><span class="ui-segment" role="group" aria-labelledby="l2" data-set="pad"><button type="button" data-value="6">Compact</button><button type="button" data-value="10">Normal</button><button type="button" data-value="16">Roomy</button></span></div>
+      <div><h3>Colour</h3><div class="inks" id="tones" role="group" aria-label="Colour"></div></div>
+    </section>
+  </div>
+</main>
+<script>
+const DATA = [
+  ['Service', 'Hours', 'Rate', 'Amount'],
+  ['Website design', '24', '$140', '$3,360'],
+  ['Set-up and testing', '16', '$140', '$2,240'],
+  ['Staff training', '8', '$120', '$960'],
+  ['Support, first month', '10', '$95', '$950'],
+  ['Total', '58', '', '$7,510'],
+];
+const $ = (id) => document.getElementById(id);
+// A look is a set of rules: which lines, how the heading stands out, which colour. It is worked out for any table.
+const TONES = { blue: ['Blue', 'var(--accent)'], green: ['Green', 'var(--good)'], orange: ['Orange', 'var(--accent-2)'], grey: ['Grey', 'var(--text-muted)'] };
+const tone = (k) => k === 'grey' ? 'var(--text-muted)' : `oklch(from ${TONES[k][1]} .43 c h)`, tint = (k, n) => `color-mix(in oklab, ${TONES[k][1]} ${n}%, var(--surface))`;
+const GREY = 'var(--line-field)', INK = 'var(--text)';
+/** Dress a table. parts: head, total, first, band. mini: a small picture without words. */
+function dress(table, look, parts, mini) {
+  const rows = [...table.rows], R = rows.length, C = rows[0].cells.length, t = look.tone, col = look.ink ? tone(t) : GREY, W = (n) => n ? `${n === 'double' ? '3px double' : `${n}px solid`} ${n === 'double' || n > 1 ? (look.ink ? tone(t) : INK) : col}` : '0 none';
+  const top = (r) => r === 0 || r === R ? (r === R && parts.total && look.sum ? W(look.sum) : W(look.outer)) : r === 1 && parts.head ? W(look.headline || look.rows) : r === R - 1 && parts.total ? W(look.totalline || look.rows) : W(look.rows);
+  rows.forEach((row, r) => [...row.cells].forEach((x, c) => {
+    const head = parts.head && r === 0, total = parts.total && r === R - 1, body = !head && !total, i = r - (parts.head ? 1 : 0);
+    const bg = head && look.head === 'solid' ? tone(t) : head && look.head === 'soft' ? tint(t, 16) : total && look.head && look.head !== 'bold' ? tint(t, 16) : body && parts.band && i % 2 === (look.bandAt ?? 1) ? tint(t, 9) : '';
+    Object.assign(x.style, { borderTop: top(r), borderBottom: top(r + 1), borderLeft: W(c ? look.cols : look.outer), borderRight: W(c === C - 1 ? look.outer : look.cols), background: bg, color: head && look.head === 'solid' ? 'var(--surface)' : '', fontWeight: head || total || (parts.first && !c) ? 600 : 400 });
+    if (mini) x.firstElementChild.style.background = head && look.head === 'solid' ? 'var(--surface)' : head || total || (parts.first && !c) ? 'var(--text-muted)' : 'var(--line-field)';
+  }));
+}
+const mini = (rows = 5, cols = 4) => `<table class="mini" aria-hidden="true">${`<tr>${'<td><i></i></td>'.repeat(cols)}</tr>`.repeat(rows)}</table>`;
+/** The real table. A heading row and a first column are headings in the document too, not only bold. */
+function build(table, parts) {
+  table.innerHTML = DATA.map((row, r) => `<tr>${row.map((x, c) => { const head = parts.head && r === 0, side = parts.first && c === 0; return head ? `<th scope="col">${ui.escape(x)}</th>` : side ? `<th scope="row">${ui.escape(x)}</th>` : `<td>${ui.escape(x)}</td>`; }).join('')}</tr>`).join('');
+}
+const toneRow = (now) => Object.entries(TONES).map(([k, [n]]) => `<button type="button" class="ink ui-paper" data-tone="${k}" aria-pressed="${k === now}" aria-label="${n}" data-ui-tip="${n}"><span style="background:${tone(k)}"></span></button>`).join('');
+let now = { head: true, total: true, first: false, band: true, outline: false, lines: 'rows', pad: '10', tone: 'blue' };
+$('tones').innerHTML = toneRow(now.tone);
+const past = [], next = [];
+const keep = () => { past.push(JSON.stringify(now)); next.length = 0; };
+const back = (from, to, word) => { if (!from.length) return; to.push(JSON.stringify(now)); now = JSON.parse(from.pop()); paint(); ui.say(word); };
+$('undo').onclick = () => back(past, next, 'Undone'); $('redo').onclick = () => back(next, past, 'Done again');
+document.addEventListener('keydown', (e) => { if (e.target.closest('input[type=text], dialog')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); $('redo').click(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); $('undo').click(); } });
+const history_ = () => { $('undo').disabled = !past.length; $('redo').disabled = !next.length; };
+function paint() {
+  const n = now, line = (k) => n.lines === k || n.lines === 'grid' ? 1 : 0;
+  build($('doc'), n); dress($('doc'), { tone: n.tone, head: 'soft', rows: line('rows'), cols: line('cols'), outer: n.outline ? 1 : 0, headline: 2, totalline: 2, ink: false }, n);
+  $('doc').querySelectorAll('td, th').forEach((c) => { c.style.paddingBlock = `${n.pad}px`; });
+  document.querySelectorAll('[data-part]').forEach((x) => { x.checked = n[x.dataset.part]; });
+  document.querySelectorAll('[data-set]').forEach((s) => s.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === n[s.dataset.set])));
+  document.querySelectorAll('[data-tone]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tone === n.tone)); history_();
+}
+const set = (k, v) => { if (now[k] === v) return; keep(); now[k] = v; paint(); };
+$('parts').onchange = (e) => set(e.target.dataset.part, e.target.checked);
+document.querySelectorAll('[data-set]').forEach((s) => s.addEventListener('ui:change', (e) => set(s.dataset.set, e.detail.value)));
+$('tones').onclick = (e) => { const b = e.target.closest('[data-tone]'); if (b) set('tone', b.dataset.tone); };
+if (ui.state === 'full-grid') Object.assign(now, { lines: 'grid', outline: true, band: false, tone: 'grey', pad: '6' });
+if (ui.state === 'bare') Object.assign(now, { lines: 'none', head: false, total: false, band: false });
+if (ui.state === 'heading-column') Object.assign(now, { first: true, band: false, total: false, tone: 'green', pad: '16' });
+paint();
+</script>
+</body>
+</html>

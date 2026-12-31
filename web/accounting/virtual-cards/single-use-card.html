@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-use card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 480px; margin: 0 auto; padding: var(--sp-10) var(--sp-5) 88px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin: 0; } .line > .ui-icon { flex: none; margin-top: 1px; } .line.is-good .ui-icon { color: var(--good); } .line.is-bad .ui-icon { color: var(--bad); }
+/* the card */
+.plastic { display: grid; align-content: space-between; gap: var(--sp-5); box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 22px 24px; border-radius: 16px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--sp-3); min-width: 0; } .plastic b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; min-width: 0; }
+.plastic .no { font-size: clamp(17px, 5.2vw, 22px); line-height: 30px; letter-spacing: .04em; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+/* number, date and code, in the order a shop asks for them */
+.det { margin: 0; border-top: 1px solid var(--line); }
+.det > div { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 56px; border-bottom: 1px solid var(--line); }
+.det dt { color: var(--text-muted); font-size: var(--fs-13); } .det dd { margin: 0; min-width: 0; font-variant-numeric: tabular-nums; } .det .val { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+/* what the shop does, so that the card can be tried */
+.shop { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .shop .ui-btn { min-width: 0; max-width: 100%; white-space: normal; height: auto; min-height: var(--h-sm); padding-block: 4px; text-align: left; } .shop p { margin: 0; flex: 1 1 100%; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 88px; gap: var(--sp-5); } .det > div { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 6px 0; } .det dt { grid-column: 1; } .det dd { grid-column: 1; } .det > div > :last-child:not(dd) { grid-column: 2; grid-row: 1 / 3; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 440px; } #main { display: grid; gap: var(--sp-5); }
+.ask { display: grid; gap: var(--sp-5); } .big { height: 64px; } .big .ui-input { height: 100%; font-size: 28px; font-weight: var(--fw-strong); } .big .ui-control__affix { font-size: 24px; }
+.sum { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); } .plastic { aspect-ratio: 2.1; }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="h1" id="h" tabindex="-1">Single-use card</h1><div id="main"></div></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, S = ui.state;
+const OWNER = 'Pell and Rowe Studio', HIDE = 30;
+/* Invented numbers: none of them is a real card. */
+const NUMBERS = { 4417: ['4000 0621 7735 4417', '09/29', '318'], 2290: ['4000 0621 1048 2290', '02/29', '774'], 7731: ['4000 0621 9930 7731', '11/28', '205'], 5502: ['4000 0621 4486 5502', '06/29', '961'], '0846': ['4000 0621 2217 0846', '04/28', '430'], 6120: ['4000 0621 8054 6120', '12/27', '557'], 3384: ['4000 0621 5179 3384', '12/29', '082'], 9058: ['4000 0621 3362 9058', '12/29', '649'] };
+/* Copy, say so on the button itself, and be honest when it did not work. */
+async function copy(text, btn, what) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; (btn.closest('dialog') || document.body).append(t); t.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); btn.focus(); }
+  if (!ok) return ui.toast(`Could not copy the ${what}. Show it and type it in.`, { kind: 'bad' });
+  const was = btn.dataset.was ?? (btn.dataset.was = btn.innerHTML); clearTimeout(btn.t);
+  btn.innerHTML = btn.classList.contains('ui-btn--icon') ? icon('check') : `${icon('check')}Copied`; btn.classList.add('ui-btn--done'); ui.say(`Copied the ${what}`);
+  btn.t = setTimeout(() => { btn.innerHTML = was; btn.classList.remove('ui-btn--done'); }, 2000);
+}
+/* "Is it you?": asked once, then not again for five minutes. In this demo any four digits are right, 0000 is wrong. */
+let okUntil = 0, tries = 3;
+const known = () => Date.now() < okUntil;
+function readCode(input, { right, wrong, blocked }) {
+  const four = input.value.replace(/\D/g, ''); if (input.value !== four) input.value = four;
+  if (four.length < 4) return;
+  if (four !== '0000') { okUntil = Date.now() + 300000; tries = 3; input.value = ''; return right(); }
+  input.value = ''; tries -= 1; if (tries) wrong(`That is not it. ${tries === 1 ? 'One try' : `${tries} tries`} left`); else blocked();
+}
+function askCode(why, right, blocked) {
+  if (known()) return right();
+  $('pass')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="pass" aria-labelledby="pass-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pass-t">${esc(why)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="pass-i">Your 4-digit passcode</label><input class="ui-input ui-input--code" id="pass-i" type="password" inputmode="numeric" autocomplete="off" maxlength="4" autofocus aria-describedby="pass-e pass-h"><p class="ui-error" id="pass-e" role="alert" hidden>${icon('alert', 'sm')}<span></span></p><p class="ui-help" id="pass-h">Demo: any four digits work, 0000 is wrong.</p></div></div></dialog>`);
+  const i = $('pass-i'), e = $('pass-e');
+  i.addEventListener('input', () => { if (i.value) { e.hidden = true; i.removeAttribute('aria-invalid'); }
+    readCode(i, { right() { ui.close('pass'); right(); }, wrong(t) { e.hidden = false; e.lastElementChild.textContent = t; i.setAttribute('aria-invalid', 'true'); }, blocked() { ui.close('pass'); blocked?.(); } }); });
+  ui.open('pass');
+}
+/* Counts down, and stands still while the page is out of sight or in a picture. */
+function countdown(seconds, tick, end) { let left = seconds; tick(left); const t = setInterval(() => { if (hf.preview) return; left -= 1; tick(left); if (left <= 0) { clearInterval(t); end(); } }, 1000); return { stop: () => clearInterval(t), more() { left = seconds; tick(left); } }; }
+
+/* ---- this option ---- */
+const MAX = 500, SHOP = 'Tallowood Print'; let step = 'ask', limit = 90, left = '', paid = 0, no = [];
+const [NO, EXP, CVC] = NUMBERS[6120];
+const plastic = (off) => `<div class="plastic ${off ? 'is-off' : ''}"><div><b>${off || 'Works once'}</b><span>Virtual card</span></div><div><span>${off ? '' : `Up to ${ui.money(limit)}`}</span><span>•••• 6120</span></div></div>`;
+const shop = (a) => `<div class="shop"><p>Demo: be the shop</p>${a.map((n) => `<button class="ui-btn ui-btn--sm" data-charge="${n}">Charge ${ui.money(n)}</button>`).join('')}</div>`;
+const log = () => no.length ? `<ul class="log" role="status">${no.map((t) => `<li class="line is-bad">${icon('x-circle')}<span>${t}</span></li>`).join('')}</ul>` : '';
+function draw(focus) {
+  $('h').textContent = { ask: 'Single-use card', ready: 'Your card is ready', used: 'Paid, and the card is closed', closed: left }[step];
+  $('main').innerHTML = step === 'ask' ? `<form class="ask" id="f" novalidate><div class="ui-field"><label class="ui-label" for="a">What is the most it may cost?</label><div class="ui-control big"><span class="ui-control__affix">$</span><input class="ui-input" id="a" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="a-h a-e" ${focus ? 'autofocus' : ''}></div><p class="ui-help" id="a-h">Add a little for delivery. What is not used stays in your account.</p><p class="ui-error" id="a-e" hidden>${icon('alert', 'sm')}<span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Get card</button><p class="quiet">It closes after one payment, or after 24 hours.</p></form>`
+    : step === 'ready' ? `${plastic()}<dl class="det">${[['Card number', NO, 'card number'], ['Expires', EXP, 'expiry date'], ['Security code', CVC, 'security code']].map(([l, v, w]) => `<div><dt>${l}</dt><dd class="val">${v}</dd><button class="ui-btn ui-btn--sm" data-w="${w}" data-v="${v}" aria-label="Copy ${w}">${icon('copy', 'sm')}Copy</button></div>`).join('')}</dl>${log()}<div class="ui-spread"><p class="quiet">Unused, it closes tomorrow at 2:41 pm.</p><button class="ui-btn ui-btn--link" id="close">Close it now</button></div>${shop([84.2, 120])}`
+    : step === 'used' ? `<div><p class="sum">${ui.money(paid)}</p><p class="quiet">${SHOP}, today. ${ui.money(limit - paid)} was not used and stays in your account.</p></div>${plastic('Closed')}${log()}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="again">Get another card</button>${shop([84.2])}`
+    : `${plastic('Closed')}<p class="quiet">Nothing was paid with it.</p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="again">Get another card</button>`;
+  if (step === 'ask') { $('a').value = limit ? ui.money(limit, '') : ''; $('f').onsubmit = submit; $('a').oninput = () => { if (!$('a-e').hidden && !problem()) say(''); }; if (focus) $('a').focus(); } else if (focus) { $('h').focus(); ui.settle($('main')); }
+}
+const amount = () => { const n = Number($('a').value.replace(/[$,\s]/g, '')); return $('a').value.trim() && Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
+const problem = () => { const n = amount(); return !(n > 0) ? 'Write an amount, such as 90' : n > MAX ? `You can make a card for up to ${ui.money(MAX)}. Ask Malik Osei for more` : ''; };
+function say(t) { $('a-e').hidden = !t; $('a-e').lastElementChild.textContent = t; if (t) $('a').setAttribute('aria-invalid', 'true'); else $('a').removeAttribute('aria-invalid'); }
+function submit(e) { e.preventDefault(); const p = problem(); say(p); if (p) return $('a').focus(); limit = amount(); $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { step = 'ready'; no = []; draw(true); }, 500); }
+function charge(n) { if (step === 'used') { no = [`${ui.money(n)} at ${SHOP} was declined just now. The card was already closed.`]; draw(); return $('main').querySelector('[data-charge]').focus(); }
+  if (n > limit) { no = [`${ui.money(n)} at ${SHOP} was declined. The card pays up to ${ui.money(limit)} and still works.`]; draw(); return $('main').querySelector(`[data-charge="${n}"]`).focus(); }
+  paid = n; no = []; step = 'used'; draw(true); }
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w) copy(b.dataset.w === 'card number' ? b.dataset.v.replace(/ /g, '') : b.dataset.v, b, b.dataset.w); if (b.dataset.charge) charge(+b.dataset.charge); if (b.id === 'again') { step = 'ask'; limit = 0; no = []; draw(true); } if (b.id === 'close') { step = 'closed'; left = 'The card is closed'; draw(true); } });
+if (S === 'ready') step = 'ready'; if (S === 'used' || S === 'charged-again') { step = 'used'; paid = 84.2; } if (S === 'too-much') { step = 'ready'; no = [`$120.00 at ${SHOP} was declined. The card pays up to $90.00 and still works.`]; }
+if (S === 'charged-again') no = [`$84.20 at ${SHOP} was declined just now. The card was already closed.`]; if (S === 'not-used') { step = 'closed'; left = 'Closed after 24 hours'; }
+draw(); if (S === 'over-limit') { $('a').value = '900.00'; say(problem()); }
+</script>
+</body>
+</html>

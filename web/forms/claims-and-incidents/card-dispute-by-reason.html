@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute a card payment, by reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus { outline: 0; } p { margin: 0; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; } .thumb { position: relative; width: 112px; } .thumb > img, .thumb > svg { display: block; width: 112px; height: 84px; object-fit: cover; border-radius: var(--r-md); background: var(--surface-2); } .thumb > .ui-btn { position: absolute; top: 4px; right: 4px; background: var(--surface); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 24px 64px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); } .wrap > section { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); } .wrap > section[hidden] { display: none; } h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .chosen { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .chosen > .ui-two { flex: 1; } .ui-list__row[aria-disabled] { color: var(--text-muted); }
+  .facts { display: grid; gap: 4px; padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); } .proofs { list-style: none; margin: 0; padding: 0; } .proofs li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--line); } .proofs li > .ok { flex: none; } .proofs li > span[id] { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .pick { position: relative; overflow: hidden; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; } .go { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 480px) { .wrap { padding: 20px 16px 40px; gap: 24px; } .go .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="form">
+  <h1 tabindex="-1" id="h">Which payment is wrong?</h1>
+  <section id="s-pay"><div class="ui-card"><ul class="ui-list" id="pays"></ul></div><p class="ui-small ui-muted">Business card ending 4471</p></section>
+  <div class="chosen" id="chosen" hidden></div>
+  <section id="s-why" hidden><h2 id="why-h">What is wrong with it?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="why-h" id="why"></div></section>
+  <section id="s-more" hidden aria-live="polite"></section>
+  <section id="s-send" hidden><div class="ui-field"><p class="ui-error" id="send-e" hidden></p></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send dispute</button></div><p class="ui-muted" id="after"></p></section>
+</main>
+<main class="wrap" id="done" hidden></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, money = ui.money; const err = (id, text) => { const box = $(id); box.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; box.hidden = !text; };
+  const PAYS = [{ id: 'van1', who: 'Quayside Van Hire', day: '2026-12-23', at: '3:12 pm', sum: 418, line: 'QVH*BRUNSWICK' }, { id: 'van2', who: 'Quayside Van Hire', day: '2026-12-23', at: '3:14 pm', sum: 418, line: 'QVH*BRUNSWICK' }, { id: 'soft', who: 'Kestrel Software', day: '2026-12-22', at: '1:00 am', sum: 49, line: 'KESTREL SW' }, { id: 'chair', who: 'Marlow Office Chairs', day: '2026-12-03', at: '11:26 am', sum: 640, line: 'MARLOW CHAIRS' }, { id: 'park', who: 'Union Street Parking', day: '2026-08-14', at: '9:05 am', sum: 24, line: 'UNION ST PARK', old: true }];
+  const date = (s) => { const d = ui.date.fromIso(s); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const WHY = [['twice', 'I was charged twice'], ['amount', 'The amount is wrong'], ['never', 'It never came'], ['bad', 'It is broken or not what I ordered'], ['ended', 'I had cancelled it'], ['unknown', 'I do not know this payment']];
+  const asked = '<fieldset class="ui-choices" data-asked><legend>Have you asked the business for the money back?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="asked" value="yes"><span>Yes, and it did not help</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="asked" value="no"><span>Not yet</span></label></fieldset><p class="ui-help" id="asked-tip" hidden>Ask them first if you can. It is often quicker, and you can still dispute this until <span data-last></span>.</p>';
+  const field = (id, label, body) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label>${body}<p class="ui-error" id="${id}-e" hidden></p></div>`;
+  const dateBox = (id, label, extra = '') => field(id, label, `<div class="ui-control" data-ui-date><input class="ui-input" id="${id}" ${extra}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>`);
+  const MORE = {
+    twice: { html: (p) => { const twin = PAYS.find((x) => x !== p && x.who === p.who && x.sum === p.sum); return twin ? `<div class="facts"><b>We found the other one</b><span>${money(p.sum)} on ${date(p.day)} at ${PAYS[0].at}</span><span>${money(p.sum)} on ${date(p.day)} at ${PAYS[1].at}</span></div>` : field('second', 'When was the other payment?', '<input class="ui-input" id="second" autocomplete="off">'); }, need: ['second'], proof: [] },
+    amount: { html: () => field('agreed', 'What should it have been?', '<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="agreed" inputmode="decimal" autocomplete="off"></div>'), need: ['agreed'], proof: [['Receipt or invoice with the right amount', true]] },
+    never: { html: () => dateBox('due', 'When should it have come?') + asked, need: ['due'], proof: [['Order confirmation', true], ['Emails with the business', false]] },
+    bad: { html: () => field('wrong', 'What is wrong with it?', '<textarea class="ui-textarea" id="wrong" rows="3"></textarea>') + asked, need: ['wrong'], proof: [['Photo of what you got', true], ['Order confirmation', false]] },
+    ended: { html: () => dateBox('ended', 'When did you cancel?', 'data-max="2026-12-28"'), need: ['ended'], proof: [['Message that confirms it', true]] },
+    unknown: { html: (p) => `<div class="facts"><b>What we know about it</b><span>“${p.line}” is ${p.who}</span><span>${date(p.day)} at ${p.at}, paid with the card in the machine</span><span>Malik Osei has this card</span></div><div class="go"><button class="ui-btn ui-btn--lg" type="button" id="remember">Now I remember it</button><button class="ui-btn ui-btn--lg ui-btn--toggle" type="button" id="still" aria-pressed="false">I still do not know it</button></div>`, need: [], proof: [], gate: true } };
+  let pay = null, why = null, files = {};
+  $('why').innerHTML = WHY.map(([v, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${v}"><span>${t}</span></label>`).join('');
+  $('pays').innerHTML = PAYS.map((p) => `<li>${p.old ? `<div class="ui-list__row" aria-disabled="true"><span class="ui-two ui-two--wrap"><span>${p.who}</span><small>${date(p.day)}. Too old: the limit is 120 days</small></span><span class="ui-list__end"><span class="ui-num">${money(p.sum)}</span></span></div>` : `<button class="ui-list__row" type="button" data-pay="${p.id}"><span class="ui-two"><span>${p.who}</span><small>${date(p.day)}, ${p.at}</small></span><span class="ui-list__end"><span class="ui-num">${money(p.sum)}</span>${ui.icon('chevron-right', 'sm')}</span></button>`}</li>`).join('');
+  function choosePay(id) { pay = PAYS.find((p) => p.id === id); $('s-pay').hidden = true; $('chosen').hidden = false; $('s-why').hidden = false; $('h').textContent = 'Dispute this payment'; $('chosen').innerHTML = `<span class="ui-two"><b>${pay.who}</b><small>${date(pay.day)}, ${pay.at}</small></span><b class="ui-num">${money(pay.sum)}</b><button class="ui-btn ui-btn--link" type="button" id="other">Change</button>`; $('other').onclick = back; }
+  function back() { pay = null; why = null; $('s-pay').hidden = false; for (const x of ['chosen', 's-why', 's-more', 's-send']) $(x).hidden = true; $('why').querySelectorAll('input').forEach((i) => { i.checked = false; }); $('h').textContent = 'Which payment is wrong?'; $('pays').querySelector('button').focus(); }
+  function chooseWhy(v) { why = v; files = {}; const m = MORE[v]; $('s-more').hidden = false; $('s-more').innerHTML = m.html(pay) + (m.proof.length ? `<div><h2>Proof</h2><ul class="proofs">${m.proof.map(([t, must], i) => `<li><span id="pf${i}">${t}${must ? '' : ' <span class="ui-muted">(optional)</span>'}</span><label class="ui-btn ui-btn--sm pick">Add<input type="file" data-file="${i}" aria-label="Add: ${t}"></label></li>`).join('')}</ul></div>` : ''); ui.enhance($('s-more'));
+    $('s-send').hidden = !!m.gate; err('send-e', ''); say(); $('s-more').querySelectorAll('[data-last]').forEach((x) => { x.textContent = date(ui.date.iso(ui.date.addDays(ui.date.fromIso(pay.day), 120))); });
+    $('remember')?.addEventListener('click', () => finish(false)); $('still')?.addEventListener('click', () => { $('still').setAttribute('aria-pressed', 'true'); $('s-send').hidden = false; $('send').scrollIntoView({ block: 'nearest' }); });
+    $('s-more').querySelectorAll('[name=asked]').forEach((r) => r.addEventListener('change', () => { $('asked-tip').hidden = r.value !== 'no'; })); }
+  function say() { $('send').textContent = why === 'unknown' ? 'Block the card and send' : 'Send dispute'; $('after').textContent = `You get ${money(pay.sum)} back by 31 December, for now. ${pay.who} can answer until 27 January, and we decide by 11 February.${why === 'unknown' ? ' A new card comes by 4 January.' : ''}`; }
+  $('pays').addEventListener('click', (e) => { const b = e.target.closest('[data-pay]'); if (b) { choosePay(b.dataset.pay); ui.settle($('s-why')); $('why').querySelector('input').focus({ focusVisible: false }); scrollTo(0, 0); } });
+  $('why').addEventListener('change', (e) => chooseWhy(e.target.value));
+  $('s-more').addEventListener('change', (e) => { const el = e.target; if (el.dataset.file && el.files[0]) { attach(+el.dataset.file, el.files[0].name); } }); $('s-more').addEventListener('input', (e) => { if (e.target.id) { if ($(`${e.target.id}-e`)) err(`${e.target.id}-e`, ''); e.target.removeAttribute('aria-invalid'); } });
+  function attach(i, name) { files[i] = name; const li = $(`pf${i}`).parentElement; $(`pf${i}`).innerHTML = `${MORE[why].proof[i][0]}<br><span class="ui-small ui-muted">${ui.escape(name)}</span>`; li.querySelector('label').firstChild.data = 'Replace'; if (!li.querySelector('.ok')) li.insertAdjacentHTML('afterbegin', `<span class="ok">${ui.icon('check')}</span>`); err('send-e', ''); }
+  $('send').onclick = () => { const m = MORE[why]; let first = null; for (const id of m.need) { const el = $(id); if (el && !el.value.trim()) { err(`${id}-e`, id === 'agreed' ? 'Enter the amount you agreed on.' : id === 'wrong' ? 'Say in a sentence what is wrong.' : 'Enter the day, roughly is fine.'); el.setAttribute('aria-invalid', 'true'); first ??= el; } }
+    const lack = m.proof.find(([, must], i) => must && !files[i]); err('send-e', lack ? `Add this first: ${lack[0].toLowerCase()}. Without it we cannot get the money back.` : ''); first ??= lack ? $('s-more').querySelector(`[data-file="${m.proof.indexOf(lack)}"]`) : null; if (first) { first.focus(); return; }
+    if ($('s-more').querySelector('[aria-invalid=true]')) { $('s-more').querySelector('[aria-invalid=true]').focus(); return; } $('send').setAttribute('aria-busy', 'true'); setTimeout(() => finish(true), 700); };
+  function finish(sent) { $('form').hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').innerHTML = sent ? `<h1 tabindex="-1">${money(pay.sum)} is on its way back, for now</h1><ol class="ui-timeline"><li class="is-done"><span>Dispute D-7731 sent</span><time>Today</time></li><li class="is-now"><b>${money(pay.sum)} back on your card</b><time>By Thursday 31 December</time></li><li class="is-next"><span>${pay.who} can answer</span><time>Until 27 January</time></li><li class="is-next"><span>We decide. If they are right, they get the ${money(pay.sum)}</span><time>By 11 February</time></li></ol>${why === 'unknown' ? '<p><b>The card ending 4471 is blocked.</b> A new one comes by 4 January.</p>' : ''}<div class="go"><button class="ui-btn ui-btn--lg" type="button" id="new">Back to payments</button></div>` : `<h1 tabindex="-1">Good. Nothing was sent</h1><p>The payment to ${pay.who} stays as it is.</p><div class="go"><button class="ui-btn ui-btn--lg" type="button" id="new">Back to payments</button></div>`; $('done').querySelector('h1').focus(); ui.settle($('done')); $('new').onclick = () => { $('done').hidden = true; $('form').hidden = false; $('send').removeAttribute('aria-busy'); back(); }; }
+  const OPEN = { 'charged-twice': ['van1', 'twice'], 'never-came': ['chair', 'never'], 'do-not-know-it': ['van1', 'unknown'], sent: ['van1', 'twice'] }[S];
+  if (OPEN) { choosePay(OPEN[0]); document.querySelector(`[name=why][value=${OPEN[1]}]`).checked = true; chooseWhy(OPEN[1]); if (S === 'sent') finish(true); }
+});
+</script>
+</body>
+</html>

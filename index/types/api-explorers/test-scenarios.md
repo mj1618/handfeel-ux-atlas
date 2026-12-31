@@ -73,3 +73,4 @@ The list fills the screen. Choosing a case opens it as its own page with "All sc
 - [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
 - [API workbench with saved requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/request-workbench.md): Your saved requests on the left. Type any address and body, press Send, and read the answer.
 - [Grouped error list](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/grouped-errors.md) in Logs, errors and traces: The same fault is one line, with how many people it hit, since when, and who has it.
+- Alternative to [Test and live mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/test-live-switch.md) in Sample data and going live: A switch in the top bar shows the same screens with test data or with real data.

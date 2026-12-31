@@ -88,6 +88,7 @@ Areas become folding rows with their tasks right under them, one open at a time.
 - [Shared onboarding plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/shared-between-people.md): Every task has a person and a date, and both companies see the same page.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - Alternative to [DNS record verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/copy-and-check.md) in Connecting and verifying domains, banks and email: Copy the records to your domain host, and each is checked and compared on its own.
+- Alternative to [Go-live checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/go-live-checklist.md) in Sample data and going live: A short list of checks, each with its proof; when all are passed, you go live yourself.
 
 ## Tested by agents, not by people
 

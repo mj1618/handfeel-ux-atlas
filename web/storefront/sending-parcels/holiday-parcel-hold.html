@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop deliveries while you are away</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 960px; }
+.two { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px 56px; align-items: start; } .two .ui-cal { max-width: 100%; }
+.par li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); } .par li:last-child { border-bottom: 1px solid var(--line); } .par .q { grid-column: 1; } .par .does { grid-row: 1 / 3; grid-column: 2; align-self: center; text-align: right; } .par .need { grid-column: 1 / -1; margin-top: 8px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="edit" id="form" class="g" style="gap:28px" novalidate><h1 tabindex="-1">When are you away?</h1>
+  <div class="two"><div class="g"><div class="ui-cal" id="cal" data-ui-calendar data-mode="range" data-months="1" data-value="2027-01-04/2027-01-15" data-min="2026-12-29"></div><p class="ui-error" id="cal-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="g" style="gap:24px"><div><h2 id="span" aria-live="polite"></h2><p id="back"></p></div>
+      <section class="g" style="gap:8px"><h2>Your parcels on the way</h2><ul class="par" id="par"></ul></section>
+      <fieldset class="ui-choices"><legend>Parcels that waited</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="home" checked><span>Bring them all together when I am back</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="then" value="shop"><span>I pick them up at Corner News</span></label></fieldset>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save"></button></div></div></div></form>
+<div data-view="on" hidden class="g" style="gap:24px;max-width:640px"><div><h1 tabindex="-1" id="o-h"></h1><p class="lead" id="o-lead"></p></div><ul class="par" id="o-par"></ul><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="edit">Change the dates</button><button class="ui-btn ui-btn--lg" type="button" id="early" data-ui-dialog="end">I am back early</button></div></div>
+<div data-view="ended" hidden class="g" style="gap:24px"><div><h1 tabindex="-1">Deliveries are on again</h1><p class="lead" id="e-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="new">Plan another stop</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="end"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Start deliveries again?</h2></div><div class="ui-dialog__body"><p>Parcels come from tomorrow, Tuesday 29 December.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep the stop</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Start again</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+const MAX = 30, PAR = [['Harrow Street Homewares', '2026-12-30'], ['Bellbird Books', '2027-01-05'], ['Okafor and Daughters Hardware', '2027-01-14']], FRESH = ['Riverside Flowers', '2027-01-08', true];
+let a = '2027-01-04', b = '2027-01-15', list = PAR, fresh = '';
+const F = ui.date.fromIso, OFF = d => d.getDay() === 0 || ui.date.iso(d) === '2027-01-01';
+const next = () => { let d = ui.date.addDays(F(b), 1); while (OFF(d)) d = ui.date.addDays(d, 1); return ui.date.iso(d); };
+const days = () => Math.round((F(b) - F(a)) / 864e5) + 1, inside = d => d >= a && d <= b, waits = () => list.filter(p => inside(p[1]) && !p[2]);
+const shop = () => document.querySelector('[name=then]:checked').value === 'shop';
+const does = (p, on) => !inside(p[1]) ? `Arrives ${day(p[1])}` : p[2] ? (fresh ? fresh : 'Cannot wait') : shop() ? 'Corner News' : `Comes ${day(next())}`;
+const rows = on => list.map(p => `<li><span>${p[0]}</span><span class="q">Was due ${day(p[1])}</span><span class="does">${does(p)}</span>${p[2] && inside(p[1]) && !on ? `<div class="need g"><p>Flowers do not last. What should we do?</p><div class="acts"><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-fresh="To number 24" aria-pressed="${fresh === 'To number 24'}">Give them to number 24</button><button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-fresh="Back to sender" aria-pressed="${fresh === 'Back to sender'}">Send them back</button></div></div>` : ''}</li>`.replace(p[1] < a || p[1] > b ? 'Was due' : 'Was due', inside(p[1]) ? 'Was due' : 'Due')).join('');
+function draw() { if (!b) { $('span').textContent = `Away from ${day(a, true)}`; $('back').textContent = 'Now press your last day away.'; $('save').textContent = 'Stop deliveries'; $('save').disabled = true; return; }
+  const long = days() > MAX; $('cal-e').hidden = !long; $('cal-e').lastElementChild.textContent = `We keep parcels for up to ${MAX} days. This is ${days()}.`; $('save').disabled = long;
+  $('span').textContent = `No deliveries ${day(a)} to ${day(b)}`; $('back').textContent = `They start again on ${day(next(), true)}.`; $('par').innerHTML = rows(); $('save').textContent = `Stop deliveries for ${days()} day${days() === 1 ? '' : 's'}`; }
+$('cal').addEventListener('ui:change', e => { [a, b] = (e.detail.value || '').split('/'); if (!a) return; if (e.detail.done === false) b = ''; draw(); });
+$$('[name=then]').forEach(r => r.addEventListener('change', draw));
+$('par').addEventListener('click', e => { const x = e.target.closest('[data-fresh]'); if (x) { fresh = x.dataset.fresh; draw(); $$('[data-fresh]').find(y => y.dataset.fresh === fresh).focus(); } });
+function on(pressed) { const n = waits().length; $('o-h').textContent = `No deliveries from ${day(a, true)} to ${day(b, true)}`; $('o-lead').textContent = `${n ? `${n} parcel${n > 1 ? 's wait' : ' waits'} for you. ` : ''}Deliveries start again on ${day(next(), true)}.`; $('o-par').innerHTML = rows(true); view('on', pressed); }
+$('form').addEventListener('submit', e => { e.preventDefault(); if (list.some(p => p[2] && inside(p[1])) && !fresh) { const x = $$('[data-fresh]')[0]; x.focus(); ui.toast('First choose what happens to the flowers', { kind: 'warn' }); return; } on(true); });
+$('edit').onclick = () => view('edit', true); $('new').onclick = () => view('edit', true);
+$('end').addEventListener('close', () => { if ($('end').returnValue === 'yes') { const n = waits().length; $('e-lead').textContent = n ? 'Everything comes on its first planned day, from tomorrow.' : 'From tomorrow, Tuesday 29 December.'; view('ended', true); } });
+document.addEventListener('ui:state', () => { const s = ui.state; a = '2027-01-04'; b = '2027-01-15'; fresh = ''; list = s === 'cannot-wait' ? [...PAR.slice(0, 2), FRESH] : s === 'nothing-coming' ? [] : PAR; if (s === 'too-long') b = '2027-02-12';
+  queueMicrotask(() => { $('cal').uiSet?.(`${a}/${b}`); draw(); if (!list.length) $('par').innerHTML = '<li><span class="ui-muted">Nothing yet. Anything new will wait.</span></li>'; }); draw(); view('edit'); if (s === 'stopped') on(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounding box labelling</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8); }
+.pic { display: block; inline-size: 100%; block-size: auto; border-radius: var(--r-lg); }
+.board { position: relative; border-radius: var(--r-lg); user-select: none; -webkit-user-select: none; min-inline-size: 0; }
+.board:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.edit { inline-size: min(100%, 1180px); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-6); align-items: start; }
+.side { display: grid; gap: var(--sp-4); min-inline-size: 0; }
+.bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .bar h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin-inline-end: auto; }
+@media (max-width: 860px) { .edit { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .stage { padding: var(--sp-4); place-items: start stretch; } }
+.board { touch-action: none; } .board.is-draw { cursor: crosshair; }
+.over { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.shape { fill: color-mix(in srgb, var(--paint-white) 14%, transparent); stroke: var(--paint-white); stroke-width: 3; vector-effect: non-scaling-stroke; cursor: pointer; } .halo { fill: none; stroke: color-mix(in srgb, var(--paint-edge) 65%, transparent); stroke-width: 6; vector-effect: non-scaling-stroke; pointer-events: none; }
+.shape:focus { outline: none; } .shape.is-on { fill: color-mix(in srgb, var(--paint-white) 26%, transparent); cursor: move; } .shape:focus-visible { stroke-width: 5; stroke: var(--accent); }
+.is-draw .shape { cursor: crosshair; }
+.grip { position: absolute; translate: -50% -50%; inline-size: 28px; block-size: 28px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: grab; touch-action: none; } .grip::before { content: ''; inline-size: 12px; block-size: 12px; border-radius: 50%; background: var(--paint-white); border: 2px solid var(--paint-edge); } .grip:focus-visible { outline: 3px solid var(--accent); border-radius: 50%; outline-offset: -4px; }
+.edit { grid-template-columns: minmax(0, 1fr) 264px; }
+.board.is-draw .box { cursor: crosshair; }
+.box { fill: color-mix(in srgb, var(--k) 16%, transparent); stroke: var(--k); stroke-width: 3; vector-effect: non-scaling-stroke; cursor: move; } .box:focus { outline: none; } .box.is-on, .box:focus-visible { stroke-width: 5; }
+.tag { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 1px 6px; background: var(--paint-ink); color: var(--paint-white); font-size: var(--fs-13); line-height: 22px; font-weight: var(--fw-medium); pointer-events: none; border-radius: var(--r-sm); white-space: nowrap; margin: 4px; overflow: hidden; }
+.sw { inline-size: 12px; block-size: 12px; border-radius: 3px; background: var(--k); flex: none; border: 1px solid color-mix(in srgb, var(--paint-white) 60%, transparent); }
+.cross { stroke: var(--paint-edge); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 5 4; pointer-events: none; }
+.classes { display: grid; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.classes button { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-block-size: 48px; padding: 0 var(--sp-3) 0 var(--sp-4); border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .classes button + button { border-block-start: 1px solid var(--line); } .classes button:hover { background: var(--wash-1); } .classes button[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); } .classes .sw { inline-size: 16px; block-size: 16px; }
+.bar h1 small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); margin-inline-start: var(--sp-2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.end { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { .edit { grid-template-columns: minmax(0, 1fr); } .classes { grid-template-columns: 1fr 1fr; } .classes button { border: 0 !important; grid-template-columns: 16px minmax(0, 1fr); } .classes .ui-kbd { display: none; } .bar h1 { inline-size: 100%; } .bar .ui-btn--primary { margin-inline-start: auto; } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="edit" id="edit">
+  <div class="bar"><h1 id="title"></h1><button class="ui-btn ui-btn--ghost" id="undo" type="button" data-ui-key="mod+z"><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn" id="nothing" type="button">Nothing to label</button><button class="ui-btn ui-btn--primary" id="submit" type="button" data-ui-key="s" data-ui-tip-key="s">Save and next</button></div>
+  <div class="board is-draw" id="board" tabindex="0"></div>
+  <div class="side"><p id="ask" class="ui-small"></p><div class="classes" id="classes" role="group" aria-label="What to draw"></div><button class="ui-btn ui-btn--danger-quiet" id="del" type="button"><i data-ui-icon="trash"></i>Remove this box</button></div>
+</div><div class="end" id="end" hidden><i data-ui-art="done"></i><h1 tabindex="-1">Batch finished</h1><p id="sum"></p><button class="ui-btn ui-btn--primary" id="again" type="button">Get 200 more photos</button></div></main>
+<script>
+/* Paint that lies on a photo or belongs to a drawing: the same in every theme. */
+for (const [k, v] of Object.entries({ '--paint-white': [255, 255, 255], '--paint-edge': [20, 24, 30], '--paint-ink': [24, 28, 34] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+/* Drawn sample photos of a furniture shop. A photo keeps its colours in every theme, so these do not come from the theme. */
+const P = { wall: '229,222,211', wall2: '206,197,183', floor: '196,160,122', floor2: '164,126,90', sofa: '74,107,112', sofa2: '53,82,88', sofa3: '96,130,134', wood: '150,102,62', wood2: '112,72,42', brass: '196,158,86', shade: '246,232,202', leaf: '78,116,78', leaf2: '56,90,62', pot: '226,214,196', pot2: '196,180,158', rug: '222,206,180', rug2: '176,96,66', clay: '190,108,76', clay2: '160,84,58', paper: '250,247,240', ink: '46,42,38', dark: '40,28,18', sky: '216,228,232', sun: '255,246,224' };
+const tone = (k, a = 1) => `rgba(${P[k]},${a})`;
+const shadow = (w, h = 14) => `<ellipse cx="0" cy="2" rx="${w}" ry="${h}" fill="${tone('dark', 0.28)}" filter="url(#soft)"/>`;
+const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="soft" x="-20%" y="-150%" width="140%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="gw" x2="1" y2=".5"><stop offset="0" stop-color="${tone('sun')}"/><stop offset=".55" stop-color="${tone('wall')}"/><stop offset="1" stop-color="${tone('wall2')}"/></linearGradient>
+<linearGradient id="gf" x2="0" y2="1"><stop offset="0" stop-color="${tone('floor')}"/><stop offset="1" stop-color="${tone('floor2')}"/></linearGradient>
+<linearGradient id="gs" x2="0" y2="1"><stop offset="0" stop-color="${tone('sofa3')}"/><stop offset="1" stop-color="${tone('sofa')}"/></linearGradient>
+<linearGradient id="gc" x2="0" y2="1"><stop offset="0" stop-color="${tone('clay')}"/><stop offset="1" stop-color="${tone('clay2')}"/></linearGradient>
+<linearGradient id="gl" x2="0" y2="1"><stop offset="0" stop-color="${tone('paper')}"/><stop offset="1" stop-color="${tone('shade')}"/></linearGradient>
+<linearGradient id="gp" x2="1"><stop offset="0" stop-color="${tone('paper')}"/><stop offset="1" stop-color="${tone('pot2')}"/></linearGradient>
+<radialGradient id="gg"><stop offset="0" stop-color="${tone('sun', 0.95)}"/><stop offset="1" stop-color="${tone('sun', 0)}"/></radialGradient></defs></svg>`;
+/* Each thing stands on 0,0 at the middle of its foot. BOX is its outline: left, top, width, height. */
+const BOX = { sofa: [-270, -212, 540, 212], armchair: [-125, -218, 250, 218], lamp: [-72, -470, 144, 470], table: [-140, -96, 280, 96], plant: [-86, -262, 172, 262], picture: [-85, -210, 170, 210], pendant: [-80, -90, 160, 90], stool: [-55, -110, 110, 110], rug: [-400, -60, 800, 120] };
+const THING = {
+  rug: () => `<ellipse rx="400" ry="60" fill="${tone('rug')}"/><ellipse rx="372" ry="51" fill="none" stroke="${tone('rug2')}" stroke-width="5"/><ellipse rx="300" ry="38" fill="none" stroke="${tone('rug2', 0.45)}" stroke-width="3" stroke-dasharray="14 10"/>`,
+  sofa: () => `${shadow(262)}<path d="M-222-18h14l-5 18h-9zM208-18h14v18h-9z" fill="${tone('wood2')}"/><rect x="-236" y="-212" width="472" height="150" rx="26" fill="url(#gs)"/><path d="M0-206v110" stroke="${tone('sofa2')}" stroke-width="3"/><rect x="-222" y="-112" width="221" height="56" rx="15" fill="${tone('sofa3')}"/><rect x="1" y="-112" width="221" height="56" rx="15" fill="${tone('sofa3')}"/><path d="M-214-60h428" stroke="${tone('sofa2')}" stroke-width="5"/><rect x="-236" y="-60" width="472" height="44" rx="10" fill="${tone('sofa')}"/><rect x="-270" y="-150" width="58" height="136" rx="24" fill="url(#gs)"/><rect x="212" y="-150" width="58" height="136" rx="24" fill="url(#gs)"/><rect x="-196" y="-182" width="88" height="78" rx="16" fill="url(#gc)" transform="rotate(-9 -152 -143)"/><rect x="118" y="-178" width="84" height="74" rx="16" fill="${tone('shade')}" transform="rotate(8 160 -141)"/>`,
+  armchair: () => `${shadow(112, 12)}<path d="M-92-40l-10 40h9l16-40zM92-40l10 40h-9l-16-40z" fill="${tone('wood2')}"/><rect x="-92" y="-218" width="184" height="160" rx="46" fill="url(#gc)"/><rect x="-100" y="-84" width="200" height="52" rx="9" fill="${tone('clay2')}"/><rect x="-84" y="-104" width="168" height="46" rx="15" fill="${tone('clay')}"/><rect x="-125" y="-142" width="44" height="106" rx="20" fill="url(#gc)"/><rect x="81" y="-142" width="44" height="106" rx="20" fill="url(#gc)"/>`,
+  lamp: (on = true) => `${shadow(54, 8)}${on ? '<circle cy="-385" r="190" fill="url(#gg)" opacity=".8"/>' : ''}<rect x="-46" y="-12" width="92" height="12" rx="6" fill="${tone('brass')}"/><rect x="-4" y="-350" width="8" height="342" fill="${tone('brass')}"/><path d="M-42-470h84l30 122q-72 14-144 0z" fill="${on ? 'url(#gl)' : tone('pot2')}"/><path d="M-72-348q72 14 144 0" fill="none" stroke="${tone('brass')}" stroke-width="4"/>`,
+  table: () => `${shadow(118, 10)}<path d="M-100-78l-18 78h11l24-78zM100-78l18 78h-11l-24-78z" fill="${tone('wood2')}"/><ellipse cy="-80" rx="140" ry="16" fill="${tone('wood2')}"/><ellipse cy="-84" rx="140" ry="15" fill="${tone('wood')}"/><path d="M-62-96h70l5 9h-80z" fill="${tone('paper')}"/><path d="M-62-92h72" stroke="${tone('clay')}" stroke-width="3"/>`,
+  plant: () => `${shadow(52, 9)}<g fill="${tone('leaf')}"><path d="M-4-80Q-30-190-84-214q-6 78 72 142zM4-80q12-120 66-162 26 90-56 168z"/><path d="M-2-78Q-14-206 2-262q36 74 10 186z" fill="${tone('leaf2')}"/><path d="M-8-74q-40-60-78-48 14 52 74 56zM8-74q38-62 78-42-16 48-74 50z"/></g><path d="M-46-84h92l-12 84h-68z" fill="url(#gp)"/><path d="M-46-84h92l-2 12h-88z" fill="${tone('pot2')}"/>`,
+  picture: () => `<rect x="-85" y="-210" width="170" height="210" fill="${tone('wood')}"/><rect x="-77" y="-202" width="154" height="194" fill="${tone('paper')}"/><rect x="-56" y="-178" width="112" height="146" fill="${tone('sky')}"/><circle cx="18" cy="-134" r="19" fill="${tone('clay')}"/><path d="M-56-86q36-34 62-8t50-8v70H-56z" fill="${tone('leaf')}"/><path d="M-56-62q40-20 112 6v24H-56z" fill="${tone('sofa')}"/>`,
+  pendant: () => `<path d="M0-400V-88" stroke="${tone('ink')}" stroke-width="4"/><path d="M-22-90h44q56 26 58 78 0 12-80 12t-80-12q2-52 58-78z" fill="url(#gc)"/><ellipse cy="-8" rx="70" ry="7" fill="${tone('sun')}"/>`,
+  stool: () => `${shadow(48, 8)}<path d="M-36-94l-14 94h9l20-94zM36-94l14 94h-9l-20-94z" fill="${tone('wood2')}"/><rect x="-55" y="-110" width="110" height="20" rx="10" fill="${tone('wood')}"/>`,
+};
+const place = ([k, x, y, s = 1, arg]) => `<g transform="translate(${x} ${y}) scale(${s})">${THING[k](arg)}</g>`;
+/** A photo, 1200 by 800: wall, floor and the things in it from back to front. */
+const photo = (things, { floor = 560 } = {}) => `<path d="M0 0h1200v800H0z" fill="url(#gw)"/><path d="M0 ${floor}h1200v${800 - floor}H0z" fill="url(#gf)"/><path d="M0 ${floor + 52}h1200M0 ${floor + 124}h1200M260 ${floor}v52M820 ${floor}v52M520 ${floor + 52}v72M1040 ${floor + 52}v72M150 ${floor + 124}v200M720 ${floor + 124}v200" stroke="${tone('wood2', 0.22)}" stroke-width="2.5"/><path d="M0 ${floor - 22}h1200v22H0z" fill="${tone('paper')}"/>${things.map(place).join('')}`;
+const boxOf = ([k, x, y, s = 1]) => { const b = BOX[k]; return { x: Math.round(x + b[0] * s), y: Math.round(y + b[1] * s), w: Math.round(b[2] * s), h: Math.round(b[3] * s) }; };
+const ROOM = [['picture', 420, 300, 1], ['picture', 610, 300, 1], ['lamp', 160, 640, 1.08], ['rug', 600, 700, 1.05], ['sofa', 520, 640, 1.06], ['plant', 1090, 600, 1.15], ['armchair', 930, 690, 1.05], ['table', 560, 740, 1.12]];
+document.body.insertAdjacentHTML('afterbegin', DEFS);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const typing = (e) => e.target.matches?.('input:not([type=radio]):not([type=checkbox]), textarea, select');
+/** Where the pointer is on the photo, in its own 1200 by 800 units. */
+const spot = (e, el) => { const r = el.getBoundingClientRect(); return { x: clamp(Math.round((e.clientX - r.left) / r.width * 1200), 0, 1200), y: clamp(Math.round((e.clientY - r.top) / r.height * 800), 0, 800) }; };
+/** Follows one pointer from press to lift. */
+function follow(e, move, end) { const id = e.pointerId, m = (v) => { if (v.pointerId === id) move(v); }, u = (v) => { if (v.pointerId !== id) return; removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); end?.(v, v.type === 'pointercancel'); }; addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u); }
+const STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+const CLASSES = [['sofa', 'Sofa', '--c1'], ['armchair', 'Armchair', '--c2'], ['table', 'Table', '--c3'], ['lamp', 'Lamp', '--c4'], ['plant', 'Plant', '--c5'], ['picture', 'Picture', '--c6']];
+const cls = (id) => CLASSES.find((c) => c[0] === id), SCENES = [ROOM, [['pendant', 720, 170, 1.1], ['rug', 640, 700, 0.8], ['armchair', 380, 680, 1.3], ['stool', 660, 690, 1.2], ['plant', 1000, 640, 1.35], ['picture', 380, 290, 1]], [['picture', 760, 330, 1.2], ['sofa', 700, 660, 1.2], ['lamp', 220, 680, 1.15], ['stool', 1110, 690, 1.1]]];
+/** Eight handles would be too many for a finger: the four corners are enough. */
+const corners = (b) => [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]];
+/** The box between a corner that stays and the point that moves. It may be pulled across to the other side. */
+function between(b, o, x, y) { Object.assign(b, { x: Math.min(x, o[0]), y: Math.min(y, o[1]), w: Math.max(8, Math.abs(x - o[0])), h: Math.max(8, Math.abs(y - o[1])) }); }
+function shift(b, dx, dy, from = b) { b.x = clamp(from.x + dx, 0, 1200 - b.w); b.y = clamp(from.y + dy, 0, 800 - b.h); }
+let boxes = [], on = 0, kind = 'sofa', next = 1, photoNo = 13, total = 0, past = [], live = null, cross = null;
+const one = () => boxes.find((b) => b.id === on), snap = () => { past.push(JSON.stringify({ boxes, kind })); if (past.length > 100) past.shift(); };
+$('#board').insertAdjacentHTML('beforeend', '<svg class="pic" viewBox="0 0 1200 800" role="img" aria-label="Photo to label" id="pic"></svg><svg class="over" viewBox="0 0 1200 800" id="over"></svg><div id="top"></div>');
+$('#classes').innerHTML = CLASSES.map(([id, name, k], i) => `<button type="button" data-c="${id}" style="--k:var(${k})"><span class="sw"></span><span>${name}</span><kbd class="ui-kbd">${i + 1}</kbd></button>`).join('');
+/* On a box too narrow for the word only the colour stays, so that tags never cover the neighbour. */
+const wide = (b) => b.w / 1200 * $('#board').clientWidth > cls(b.c)[1].length * 8 + 34;
+function shapes() {
+  const all = live ? [...boxes, live] : boxes;
+  $('#over').innerHTML = (cross ? `<path class="cross" d="M0 ${cross.y}H1200M${cross.x} 0V800"/>` : '') + [...all].sort((a, b) => b.w * b.h - a.w * a.h).map((b) => `<rect class="halo" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/><rect class="box ${b.id === on ? 'is-on' : ''}" style="--k:var(${cls(b.c)[2]})" data-b="${b.id}" tabindex="0" role="button" aria-label="${cls(b.c)[1]}, box" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`).join('');
+  const o = one(); $('#top').innerHTML = all.map((b) => `<span class="tag" style="--k:var(${cls(b.c)[2]});left:${b.x / 12}%;top:${b.y / 8}%"><span class="sw"></span>${wide(b) ? cls(b.c)[1] : ''}</span>`).join('') + (o && !live ? corners(o).map(([x, y], i) => `<span class="grip" data-g="${i}" style="left:${x / 12}%;top:${y / 8}%"></span>`).join('') : '');
+}
+function draw(focus) {
+  shapes(); const o = one(), act = o ? o.c : kind; $$('#classes button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.c === act); });
+  $('#ask').textContent = o ? 'This box is a' : `Drag a box around each ${cls(kind)[1].toLowerCase()}`; $('#del').hidden = !o; $('#undo').disabled = !past.length; $('#nothing').hidden = boxes.length > 0; $('#submit').hidden = !boxes.length;
+  $('#title').innerHTML = `Photo ${photoNo} <small>of 200</small>`; $('#board').setAttribute('aria-label', `Photo ${photoNo}, ${boxes.length} boxes. Enter adds a box, Tab goes through them`); if (focus) $(`[data-b="${on}"]`)?.focus();
+}
+function setKind(id) { const o = one(); if (o) { if (o.c !== id) { snap(); o.c = id; } } else kind = id; draw(!!o); }
+function remove() { const o = one(); if (!o) return; snap(); boxes = boxes.filter((b) => b !== o); on = 0; draw(); $('#board').focus(); ui.say(`${cls(o.c)[1]} removed`); }
+function undo() { if (!past.length) return; const s = JSON.parse(past.pop()); boxes = s.boxes; kind = s.kind; on = 0; draw(); ui.say('Undone'); if ($('#undo').disabled) $('#board').focus(); }
+$('#board').addEventListener('pointerdown', (e) => {
+  if (e.button) return; const p = spot(e, $('#board')), g = e.target.closest('[data-g]'), hit = e.target.closest('[data-b]'); e.preventDefault(); let done = false; const first = () => { if (!done) { snap(); done = true; } };
+  if (g) { const o = one(); const stay = corners(o)[(+g.dataset.g + 2) % 4]; follow(e, (v) => { first(); const q = spot(v, $('#board')); between(o, stay, q.x, q.y); shapes(); }, () => draw(true)); return; }
+  if (hit && +hit.dataset.b === on) { const o = one(), from = { ...o }; follow(e, (v) => { first(); const q = spot(v, $('#board')); shift(o, q.x - p.x, q.y - p.y, from); shapes(); }, () => draw(true)); return; }
+  /* A drag always draws, also when it starts on another box: things overlap. A press without a drag selects. */
+  live = null; const id = next; follow(e, (v) => { const q = spot(v, $('#board')); cross = q; const r = { id, c: kind, x: Math.min(p.x, q.x), y: Math.min(p.y, q.y), w: Math.abs(q.x - p.x), h: Math.abs(q.y - p.y) }; if (r.w > 11 || r.h > 11) { on = 0; live = r; } shapes(); }, (v, off) => { const r = live; live = null; if (r && !off && r.w > 11 && r.h > 11) { snap(); next++; boxes.push(r); on = 0; ui.say(`${cls(kind)[1]} added`); draw(); $('#board').focus({ focusVisible: false }); } else { on = hit && !r ? +hit.dataset.b : 0; draw(!!on); if (!on) $('#board').focus({ focusVisible: false }); } });
+});
+$('#board').addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType !== 'mouse') return; cross = e.target.closest('[data-g]') || (on && +e.target.dataset?.b === on) ? null : spot(e, $('#board')); let c = $('#over .cross'); if (!cross) { c?.remove(); return; } if (!c) { shapes(); c = $('#over .cross'); } c.setAttribute('d', `M0 ${cross.y}H1200M${cross.x} 0V800`); });
+$('#board').addEventListener('pointerleave', () => { cross = null; $('#over .cross')?.remove(); });
+$('#board').addEventListener('focusin', (e) => { const id = +e.target.dataset?.b; if (id && id !== on && e.target.matches(':focus-visible')) { on = id; draw(true); } });
+$('#classes').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { setKind(b.dataset.c); b.focus(); } }); $('#del').addEventListener('click', remove); $('#undo').addEventListener('click', undo);
+function load(n) { boxes = []; past = []; on = 0; next = 1; photoNo = n; $('#pic').innerHTML = photo(SCENES[(n - 13) % 3]); draw(); }
+function save() { total += boxes.length; if (photoNo >= 200) { $('#edit').hidden = true; $('#end').hidden = false; $('#sum').textContent = `200 photos, ${618 + total} boxes.`; $('#end h1').focus(); return; } load(photoNo + 1); $('#board').focus({ focusVisible: false }); ui.settle($('.bar')); ui.say(`Photo ${photoNo}`); }
+$('#submit').addEventListener('click', save); $('#nothing').addEventListener('click', save); $('#again').addEventListener('click', () => { $('#end').hidden = true; $('#edit').hidden = false; load(13); });
+addEventListener('resize', shapes);
+addEventListener('keydown', (e) => {
+  if (typing(e) || e.metaKey || e.ctrlKey || e.altKey || $('#edit').hidden) return; const n = +e.key, o = one(), st = STEP[e.key], inBoard = $('#board').contains(document.activeElement);
+  if (n >= 1 && n <= 6) { setKind(CLASSES[n - 1][0]); return; } if (e.key === 'Escape') { on = 0; draw(); $('#board').focus(); return; }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && o) { e.preventDefault(); remove(); return; }
+  if (!inBoard) return; if (o && st) { e.preventDefault(); snap(); const k = 10; if (e.shiftKey) { o.w = clamp(o.w + st[0] * k, 12, 1200 - o.x); o.h = clamp(o.h + st[1] * k, 12, 800 - o.y); } else shift(o, st[0] * k, st[1] * k); draw(true); }
+  if (e.key === 'Enter' && document.activeElement === $('#board')) { e.preventDefault(); snap(); boxes.push({ id: next, c: kind, x: 500, y: 330, w: 200, h: 140 }); on = next++; draw(true); }
+});
+document.addEventListener('ui:state', () => { const v = ui.state; $('#edit').hidden = false; $('#end').hidden = true; total = 0; kind = 'sofa'; load(v === 'nothing' ? 14 : 13); if (v === 'nothing') { $('#pic').innerHTML = photo([]); return; }
+  if (v === 'last') { load(200); } if (v === 'empty') return; const put = (i, c) => boxes.push({ id: next++, c, ...boxOf(SCENES[(photoNo - 13) % 3][i]) }); if (v === 'last') { put(0, 'lamp'); put(2, 'armchair'); put(4, 'plant'); put(5, 'picture'); kind = 'table'; draw(); return; } put(4, 'sofa'); put(6, 'armchair'); put(2, 'lamp'); kind = 'table'; if (v === 'selected') { on = 2; } if (v === 'all') { put(7, 'table'); put(5, 'plant'); put(0, 'picture'); put(1, 'picture'); } if (v === 'finished') { photoNo = 200; save(); return; } draw(); });
+</script>
+</body>
+</html>

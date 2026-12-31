@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Height and weight fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 40px 48px; align-items: start; }
+  .stage > section { min-width: 0; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } }
+
+  .pair { display: grid; gap: var(--sp-3); }
+  .m__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin-bottom: 6px; }
+  .m__top .ui-label { margin: 0; font-size: var(--fs-16); }
+  .m__top .ui-segment > button { height: 26px; padding: 0 10px; font-size: var(--fs-13); }
+  .m__boxes { display: flex; gap: 8px; }
+  .m__boxes .ui-control { flex: 1 1 0; min-width: 0; height: 48px; }
+  .m__boxes .ui-control .ui-input.ui-input { font-size: var(--fs-20); text-align: left; min-width: 0; font-variant-numeric: tabular-nums; }
+  .m__msg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 50px; padding-top: 6px; align-content: start; }
+  .m__msg p { margin: 0; } .m__msg .ui-btn { padding: 0; height: 22px; }
+  .why { margin: 0; padding: 0; border: 0; } .why legend { padding: 0 0 6px; color: var(--text-muted); }
+  .why + .ui-btn { padding: 0; margin-top: 4px; }
+  @media (pointer: coarse), (max-width: 640px) { .m__top .ui-segment > button { min-height: 36px; padding: 0 12px; } .m__msg .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section><h2 class="cap">Centimetres and kilograms</h2><div class="pair" id="metric"></div></section>
+  <section><h2 class="cap">Feet and inches, stones and pounds</h2><div class="pair" id="imperial"></div></section>
+  <section><h2 class="cap">Weight may be skipped, with a reason</h2><div class="pair" id="skip"></div></section>
+</main>
+<script>
+  const LB = 0.45359237, IN = 2.54;
+  const one = (v) => +v.toFixed(1), split = (v, per, n) => { const t = Math.round(v / per); return [Math.floor(t / n), t % n]; };
+  /** Heights are kept in centimetres and weights in kilograms. A unit only says how a size is written and read. */
+  const UNITS = {
+    cm: { menu: 'cm', parts: ['cm'], long: ['centimetres'], write: (v) => [one(v)], read: ([a]) => a },
+    ft: { menu: 'ft, in', parts: ['ft', 'in'], long: ['feet', 'inches'], write: (v) => split(v, IN, 12), read: ([a, b]) => (a * 12 + b) * IN },
+    kg: { menu: 'kg', parts: ['kg'], long: ['kilograms'], write: (v) => [one(v)], read: ([a]) => a },
+    lb: { menu: 'lb', parts: ['lb'], long: ['pounds'], write: (v) => [Math.round(v / LB)], read: ([a]) => a * LB },
+    st: { menu: 'st', parts: ['st', 'lb'], long: ['stones', 'pounds'], write: (v) => split(v, LB, 14), read: ([a, b]) => (a * 14 + b) * LB },
+  };
+  const text = (unit, v) => UNITS[unit].write(v).map((n, i) => `${n} ${UNITS[unit].parts[i]}`).join(' ');
+  const number = (s) => { s = s.trim().replace(',', '.'); return s === '' ? null : /^\d*\.?\d+$/.test(s) ? +s : NaN; };
+
+  /** The line under a field and its buttons. What stays the same is left in place, so a press on a button still counts when leaving the field checks it again. */
+  const say = (msg) => {
+    const p = document.createElement('p'); msg.append(p);
+    return (bad, words, acts = []) => {
+      p.className = bad ? 'ui-error' : 'ui-help'; const s = document.createElement('span'); s.textContent = words; p.innerHTML = bad ? ui.icon('alert', 'sm') : ''; p.append(s);
+      const had = [...msg.querySelectorAll('button')], keep = acts.map(([label]) => had.find((b) => b.textContent === label)); had.forEach((b) => { if (!keep.includes(b)) b.remove(); });
+      acts.forEach(([label, go], i) => { const b = keep[i] ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label }); b.onclick = go; if (!keep[i]) msg.append(b); });
+    };
+  };
+
+  const LIMIT = { height: [50, 250], weight: [2, 350] }, OTHER = { cm: 'ft', ft: 'cm', kg: 'lb', lb: 'kg', st: 'kg' };
+  let ids = 0;
+
+  function field(host, { name, units, unit, value = null, typed, skip, skipped }) {
+    const id = 'f' + ++ids, kind = name.toLowerCase(), root = document.createElement('div');
+    root.innerHTML = `
+      <div class="m" role="group" aria-labelledby="${id}l">
+        <div class="m__top"><label class="ui-label" id="${id}l" for="${id}0">${name}</label>
+          <span class="ui-segment" role="group" aria-label="Unit for ${kind}">${units.map((u) => `<button type="button" data-value="${u}" aria-pressed="${u === unit}">${UNITS[u].menu}</button>`).join('')}</span></div>
+        <div class="m__in"><div class="m__boxes"></div><div class="m__msg" id="${id}m"></div></div>
+        ${skip ? `<div class="m__skip" hidden><fieldset class="ui-choices why"><legend>Why are you leaving it out?</legend>${['I do not know it', 'I cannot be weighed', 'I would rather not say'].map((r, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}r" value="${i}"><span>${r}</span></label>`).join('')}</fieldset><button type="button" class="ui-btn ui-btn--link" data-back>Give my ${kind} instead</button></div>` : ''}
+      </div>`;
+    host.append(root);
+    const $ = (s) => root.querySelector(s), boxes = $('.m__boxes'), msg = $('.m__msg'); let wrong = false; const inputs = () => [...boxes.querySelectorAll('input')];
+
+    const line = say(msg);
+    function tell(kindOf, words, acts = []) {
+      line(kindOf === 'bad', words, acts);
+      inputs().forEach((x) => (kindOf === 'bad' ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid')));
+      wrong = kindOf === 'bad'; if (wrong) ui.say(words);
+    }
+    const leave = () => (skip ? [['Skip weight', () => { away(true); root.querySelector('.why input').focus(); }]] : []);
+    const same = (v) => tell('help', `Same as ${text(OTHER[unit], v)}`, leave());
+    const empty = () => tell('help', { cm: 'For example 168', ft: 'For example 5 ft 6 in', kg: 'For example 64.5', lb: 'For example 142', st: 'For example 10 st 2 lb' }[unit], leave());
+
+    function draw() {
+      const now = value === null ? [] : UNITS[unit].write(value); wrong = false;
+      boxes.innerHTML = UNITS[unit].parts.map((p, i) => `<div class="ui-control"><input class="ui-input ui-input--num" id="${id}${i}" inputmode="${unit === 'cm' || unit === 'kg' ? 'decimal' : 'numeric'}" autocomplete="off" aria-label="${name}, ${UNITS[unit].long[i]}" aria-describedby="${id}m" value="${now[i] ?? ''}"><span class="ui-control__affix" aria-hidden="true">${p}</span></div>`).join('');
+      root.querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === unit));
+    }
+    function take(v, u = unit) { value = v; unit = u; draw(); same(v); inputs()[0].focus(); inputs()[0].select(); }
+
+    function check() {
+      const n = inputs().map((x) => number(x.value)), [lo, hi] = LIMIT[kind];
+      if (n.every((x) => x === null)) { value = null; return empty(); }
+      if (n.some(Number.isNaN)) return tell('bad', 'Use numbers only', leave());
+      const [a, b] = [n[0] ?? 0, n[1] ?? 0], v = UNITS[unit].read([a, b]);
+      if (unit === 'cm' && a >= 0.5 && a < 2.6) return tell('bad', `${a} cm is too small for a height.`, [[`I meant ${one(a * 100)} cm`, () => take(a * 100)]]);
+      if (unit === 'cm' && a >= 3 && a < 8) { const f = Math.floor(a), i = Math.min(11, +(String(a).split('.')[1] ?? 0)), h = UNITS.ft.read([f, i]); return tell('bad', `${a} cm is too small for a height.`, [[`I meant ${f} ft ${i} in`, () => take(h, 'ft')]]); }
+      if (unit === 'ft' && a >= 50 && a <= 250) return tell('bad', `${a} ft is too much for a height.`, [[`I meant ${a} cm`, () => take(a, 'cm')]]);
+      if (unit === 'ft' && b >= 12) return tell('bad', 'Inches go from 0 to 11');
+      if (unit === 'st' && b >= 14) return tell('bad', 'Pounds go from 0 to 13');
+      if (unit === 'ft' && a % 1 && n[1] === null && v >= lo && v <= hi) { const [f, i] = String(a).split('.'), h = UNITS.ft.read([+f, Math.min(11, +i)]); value = v; return tell('help', `${a} ft is ${text('ft', v)}.`, [[`I meant ${f} ft ${Math.min(11, +i)} in`, () => take(h)]]); }
+      if (v < lo || v > hi) return tell('bad', `Enter a ${kind} from ${text(unit, lo)} to ${text(unit, hi)}`);
+      const shown = value === null ? [] : UNITS[unit].write(value);
+      if (!(shown[0] === a && (shown[1] ?? 0) === b)) value = v; // unchanged figures keep the exact size, so going to and fro does not drift
+      same(value);
+    }
+    function change(u) {
+      if (u === unit) return; const was = unit, had = value, typed = wrong && inputs()[0].value; unit = u;
+      if (typed) { value = null; draw(); inputs()[0].value = typed; return check(); } // a figure that was wrong in the old unit may be right in this one
+      draw();
+      if (had === null) return empty();
+      const raw = UNITS[was].write(had), meant = UNITS[u].parts.length === 1 && raw.length === 1 ? raw[0] : null, v = meant === null ? null : UNITS[u].read([meant]), [lo, hi] = LIMIT[kind];
+      tell('help', `Same as ${text(was, had)}`, v !== null && v >= lo && v <= hi ? [[`I meant ${meant} ${u}`, () => take(v)]] : leave());
+      ui.say(`${text(u, had)}, the same as ${text(was, had)}`);
+    }
+    function away(yes) { $('.m__in').hidden = yes; $('.m__skip').hidden = !yes; $('.ui-segment').hidden = yes; }
+
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('.ui-segment button'); if (b) change(b.dataset.value);
+      if (e.target.closest('[data-back]')) { away(false); inputs()[0].focus(); }
+    });
+    boxes.addEventListener('focusout', (e) => { if (!boxes.contains(e.relatedTarget)) check(); });
+    boxes.addEventListener('keydown', (e) => { if (e.key === 'Enter') { check(); e.target.select(); } });
+    draw(); value === null ? empty() : same(value);
+    if (typed) { inputs().forEach((x, i) => { x.value = typed[i] ?? ''; }); check(); }
+    if (skipped) { away(true); root.querySelector(`.why input[value="${skipped - 1}"]`).checked = true; }
+    return { change };
+  }
+
+  const id = (x) => document.getElementById(x), S = ui.state, H = { name: 'Height', units: ['cm', 'ft'] }, W = { name: 'Weight', units: ['kg', 'lb', 'st'] }, none = S === 'empty';
+  field(id('metric'), { ...H, unit: 'cm', value: none ? null : 168, typed: S === 'did-you-mean' ? ['1.68'] : S === 'out-of-range' ? ['1680'] : null });
+  const w = field(id('metric'), { ...W, unit: 'kg', value: none ? null : 64.5, typed: S === 'out-of-range' ? ['645'] : null });
+  if (S === 'unit-changed') w.change('lb');
+  field(id('imperial'), { ...H, unit: 'ft', value: none ? null : 66 * IN, typed: S === 'did-you-mean' ? ['168', ''] : S === 'out-of-range' ? ['5', '14'] : null });
+  field(id('imperial'), { ...W, unit: 'st', value: none ? null : 142 * LB });
+  field(id('skip'), { ...H, unit: 'cm', value: none ? null : 181 });
+  field(id('skip'), { ...W, unit: 'kg', skip: true, skipped: none ? 0 : 3 });
+</script>
+</body>
+</html>

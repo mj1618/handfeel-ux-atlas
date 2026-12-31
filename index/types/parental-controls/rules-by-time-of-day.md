@@ -85,3 +85,4 @@ The same week, with signs instead of names in narrow blocks. The list below has 
 - [Daily screen time limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/daily-time-limits.md): A bar for each day of the week; drag it up or down. School days move together.
 - [Time limits per app](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/app-time-limits.md): All apps with today’s use; for each one choose minutes a day, always allowed or blocked.
 - [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md): Let a business say when it is open and when people can book.
+- Alternative to [If-then access rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/conditional-access-rule.md) in Company devices and access rules: A form that reads as a sentence: if this person, device and place, then ask, limit or block.

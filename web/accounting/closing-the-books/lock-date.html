@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 760px; margin: 0 auto; }
+.say { margin: 0; font-size: 24px; line-height: 36px; font-weight: 600; text-wrap: balance; }
+.months { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; }
+.months button { position: relative; min-width: 0; min-height: 68px; padding: 8px 2px; border: 0; border-right: 1px solid var(--line); background: var(--surface); color: var(--text); font: 500 13px/20px var(--font-ui); cursor: pointer; display: grid; justify-items: center; align-content: center; gap: 4px; }
+.months button:last-child { border-right: 0; }
+.months button:hover { background: var(--wash-1); }
+.months button.is-shut { background: var(--strong); color: var(--on-strong); border-color: color-mix(in oklab, var(--on-strong) 25%, var(--strong)); }
+.months button.is-new { background: var(--wash-accent); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+.months button.is-off { box-shadow: inset 0 0 0 1px var(--warn); }
+.months button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.months button.is-shut:focus-visible { outline-color: var(--on-strong); }
+.months .ui-icon { width: 16px; height: 16px; }
+.months button[disabled] { color: var(--text-muted); cursor: default; background: var(--surface-2); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.what { border-top: 1px solid var(--line); padding-top: 20px; }
+.what ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.what li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.what li .ui-two { flex: 1 1 180px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pick { display: grid; gap: 8px; }
+@media (max-width: 640px) { .what li .ui-two { flex: 1 1 calc(100% - 110px); } .months { grid-template-columns: repeat(4, minmax(0, 1fr)); } .months button { min-height: 56px; border-bottom: 1px solid var(--line); } .fields { grid-template-columns: 1fr; } .say { font-size: 20px; line-height: 30px; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Lock date</h1></div><p class="ui-pagehead__lead">Marlow Office Supplies</p></header>
+  <p class="say" id="say" aria-live="polite"></p>
+  <div class="months" id="months" role="group" aria-label="Lock up to the end of a month"></div>
+  <div class="fields">
+    <div class="ui-field"><label class="ui-label" for="all">Locked for the team, up to</label>
+      <div class="ui-control" data-ui-date id="all-box"><input class="ui-input" id="all" data-value="2026-10-31" data-max="2026-12-28" aria-describedby="all-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
+      <p class="ui-help" id="all-h">Your two accountants can still change these months.</p></div>
+    <div class="ui-field"><label class="ui-label" for="hard">Locked for everybody, up to</label>
+      <div class="ui-control" data-ui-date id="hard-box"><input class="ui-input" id="hard" data-value="2026-06-30" data-max="2026-12-28" aria-describedby="hard-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
+      <p class="ui-help" id="hard-h">Usually the last year your tax return is lodged for.</p></div>
+  </div>
+  <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  <section class="what" id="what" hidden></section>
+  <div class="acts" id="acts"></div>
+  <p class="ui-small ui-muted" id="last"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="bill" data-ui-strict><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">New bill</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <dl class="ui-dl"><dt>Supplier</dt><dd>Harbour Freight</dd><dt>Amount</dt><dd class="ui-num">$920.00</dd></dl>
+    <div class="ui-field"><label class="ui-label" for="b-date">Bill date</label><div class="ui-control" data-ui-date id="b-box"><input class="ui-input" id="b-date" data-value="2026-10-14" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div id="b-choice" aria-live="polite"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="b-save">Save bill</button></div>
+</dialog>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, D = ui.date;
+const day = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const mon = (iso) => D.MONTHS[D.fromIso(iso).getMonth()];
+const end = (y, m) => D.iso(new Date(y, m + 1, 0));
+const next = (iso) => D.iso(D.addDays(D.fromIso(iso), 1));
+const MONTHS = Array.from({ length: 12 }, (_, i) => { const y = 2026 + (i > 5 ? 1 : 0), m = (6 + i) % 12; return { end: end(y, m), name: D.MONTHS[m], y }; });
+const COUNT = { '2026-07-31': 188, '2026-08-31': 201, '2026-09-30': 176, '2026-10-31': 209, '2026-11-30': 214, '2026-12-31': 163 };
+const TODAY = D.iso(D.today());
+let saved, want, drafts, hist;
+const box = { all: $('#all-box'), hard: $('#hard-box') };
+function draw() {
+  const ch = want.all !== saved.all || want.hard !== saved.hard, up = want.all > saved.all, down = want.all < saved.all;
+  $('#say').textContent = want.all ? `${ch ? 'Will be locked' : 'Locked'} up to ${day(want.all)}` : 'Nothing is locked';
+  $('#months').innerHTML = MONTHS.map((x) => { const shut = saved.all >= x.end, will = want.all >= x.end, off = x.end > '2026-12-31' || x.end > TODAY;
+    return `<button type="button" data-end="${x.end}" ${off ? 'disabled' : ''} aria-pressed="${will}" class="${shut && will ? 'is-shut' : will ? 'is-new' : shut ? 'is-off' : ''}" aria-label="${x.name} ${x.y}, ${shut ? 'locked' : 'open'}${shut !== will ? (will ? ', will be locked' : ', will be opened') : ''}">${ui.icon(will ? 'lock' : 'calendar', 'sm')}<span>${x.name.slice(0, 3)}</span></button>`; }).join('');
+  const bad = want.hard > want.all ? `The date for everybody cannot be after ${day(want.all)}` : want.bad ? 'Write the date like 30 Nov 2026' : '';
+  $('#err').hidden = !bad; $('#err span').textContent = bad;
+  const left = up ? drafts.filter((d) => d.date <= want.all && d.date > saved.all) : [], w = $('#what');
+  const entries = Object.entries(COUNT).filter(([e]) => e > (up ? saved.all : want.all) && e <= (up ? want.all : saved.all)).reduce((s, [, n]) => s + n, 0);
+  w.hidden = !ch || !!bad;
+  if (ch && !bad) w.innerHTML = up ? (left.length ? `<div class="ui-heading"><h2>${left.length} draft${left.length > 1 ? 's' : ''} would be stuck</h2></div><p class="ui-muted" style="margin:0">Post ${left.length > 1 ? 'them' : 'it'}, or move ${left.length > 1 ? 'them' : 'it'} to ${day(next(want.all))}.</p><ul>${left.map((d) => `<li><span class="ui-two"><span>${esc(d.name)}</span><small>${day(d.date)}</small></span><span class="ui-num">${ui.money(d.sum)}</span><button class="ui-btn ui-btn--sm" data-post="${d.id}">Post</button><button class="ui-btn ui-btn--sm" data-move="${d.id}">Move</button></li>`).join('')}</ul>`
+      : `<p style="margin:0"><b>${entries} entries</b> can no longer be changed by the team. No drafts are left in these months.</p>`)
+    : down ? `<div class="ui-field"><label class="ui-label" for="why">Why open these months again?</label><input class="ui-input" id="why" value="${esc(want.why || '')}" aria-describedby="why-h"><p class="ui-help" id="why-h">${entries} entries can be changed again. The reason is kept in the history.</p></div>`
+    : `<p style="margin:0">Nobody, you included, can change anything up to <b>${day(want.hard)}</b>. Only support can undo this.</p>`;
+  const nm = MONTHS.find((x) => x.end > saved.all && x.end <= TODAY);
+  $('#acts').innerHTML = ch ? `<button class="ui-btn ui-btn--primary" id="save" ${bad || left.length ? 'disabled' : ''}>${down ? 'Open again' : up ? 'Lock up to ' + day(want.all) : 'Save'}</button><button class="ui-btn" id="undo">Cancel</button>` : `${nm ? `<button class="ui-btn ui-btn--primary" data-lock="${nm.end}">Lock ${nm.name}</button>` : ''}${saved.all ? `<button class="ui-btn" id="try">Try to add a bill in ${mon(saved.all)}</button>` : ""}`;
+  $('#last').textContent = hist;
+}
+function set(k, v) { want[k] = v; want.bad = false; box[k].uiSet(v); draw(); }
+document.addEventListener('ui:change', (e) => {
+  const k = e.target === box.all ? 'all' : e.target === box.hard ? 'hard' : e.target.id === 'b-box' ? 'bill' : ''; if (!k) return;
+  if (k === 'bill') return billCheck();
+  want.bad = !!e.detail.bad; if (!e.detail.bad && e.detail.value) want[k] = e.detail.value; draw();
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'why') { want.why = e.target.value; } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.end) { const shut = want.all === d.end && saved.all !== d.end; set('all', shut ? saved.all : d.end); $(`[data-end="${d.end}"]`).focus(); }
+  else if (d.lock) { set('all', d.lock); ui.settle($('#acts')); ($('#what button') || $('#save')).focus(); }
+  else if (d.post || d.move) { const x = drafts.find((q) => q.id == (d.post || d.move)); drafts = drafts.filter((q) => q !== x); const to = next(want.all); draw(); ui.settle($('#what')); ui.settle($('#acts'));
+    ui.toast(d.post ? `${x.name} posted` : `${x.name} moved to ${day(to)}`, { action: 'Undo', onAction() { drafts.push(x); drafts.sort((a, c) => a.id - c.id); draw(); } }); ($('#what button') || $('#save')).focus(); }
+  else if (b.id === 'undo') { ui.settle($('#acts')); want = { ...saved }; box.all.uiSet(saved.all); box.hard.uiSet(saved.hard); draw(); ($('#try') || $('#all')).focus(); }
+  else if (b.id === 'save') {
+    if (want.all < saved.all && !(want.why || '').trim()) { const f = $('#why'); f.setAttribute('aria-invalid', 'true'); $('#why-h').textContent = 'Write a reason first, for whoever checks the books.'; $('#why-h').className = 'ui-error'; return f.focus(); }
+    const old = { ...saved }, oh = hist, hard = want.hard !== saved.hard; hist = `${want.all < saved.all ? 'Opened back to ' + day(want.all) : 'Changed'} by Imogen Kerr today, 2:41 pm${want.all < saved.all ? '. Reason: ' + want.why.trim() : ''}`; saved = { all: want.all, hard: want.hard }; want = { ...saved }; draw(); ui.settle($('#acts')); ($('#try') || $('#all')).focus();
+    ui.toast(`Locked up to ${day(saved.all)}`, hard ? {} : { action: 'Undo', onAction() { saved = old; want = { ...old }; hist = oh; box.all.uiSet(old.all); draw(); } }); }
+  else if (b.id === 'try') { const d0 = D.fromIso(saved.all); $('#b-box').uiSet(D.iso(new Date(d0.getFullYear(), d0.getMonth(), 14))); billCheck(); ui.open('bill', b); }
+  else if (b.id === 'b-save') { const v = $('#b-box').uiValue; if (!v) return $('#b-date').focus(); const shut = v <= saved.all, how = shut && document.querySelector('[name=how]:checked').value; ui.close('bill');
+    ui.toast(!shut ? `Bill saved for ${day(v)}` : how === 'next' ? `Bill saved, booked on ${day(next(saved.all))}` : 'Sent to Imogen. The bill waits as a draft'); }
+});
+function billCheck() { const v = $('#b-box').uiValue, shut = v && v <= saved.all, hard = shut && v <= saved.hard;
+  $('#b-choice').innerHTML = shut ? `<fieldset class="ui-choices"><legend>${mon(v)} is locked. What now?</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="next" checked><span class="ui-choice__text"><span>Book it on ${day(next(saved.all))}</span><span class="ui-small ui-muted">The bill keeps its date</span></span></label>
+    ${hard ? '' : `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="ask"><span class="ui-choice__text"><span>Ask Imogen to book it in ${mon(v)}</span><span class="ui-small ui-muted">She can still change this month</span></span></label>`}</fieldset>` : ''; }
+document.addEventListener('ui:state', () => {
+  saved = { all: '2026-10-31', hard: '2026-06-30' }; want = { ...saved }; hist = 'Last changed by Imogen Kerr on 12 November';
+  drafts = [{ id: 1, name: 'Bill from Harbour Freight', date: '2026-11-18', sum: 920 }, { id: 2, name: 'Invoice to Bellbird Primary School', date: '2026-11-27', sum: 926 }];
+  const s = ui.state; if (s === 'nothing-locked') { saved = { all: '', hard: '' }; want = { ...saved }; hist = 'Nobody has set a lock date yet'; }
+  if (s === 'drafts-in-the-way') want.all = '2026-11-30'; if (s === 'open-again') want.all = '2026-09-30';
+  draw();
+  queueMicrotask(() => { box.all.uiSet(want.all); box.hard.uiSet(want.hard); if (s === 'blocked-bill') setTimeout(() => $('#try').click(), 0); });
+});
+</script>
+</body>
+</html>

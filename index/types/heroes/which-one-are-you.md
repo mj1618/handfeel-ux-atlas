@@ -79,9 +79,9 @@ Cards become three rows with an arrow at the right, all on the first screen toge
 - [Audience split home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
 - [Text-only hero](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/words-first.md): One very large sentence, a line under it and one button. No picture at all.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- Alternative to [Accountant website with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/adviser-websites/accountant-website-with-prices.md) in Websites for lawyers, accountants and consultants: Say what you run, your sales and your staff; three monthly prices change at once and one fits.
 - Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.
 - Alternative to [Three doors: need, give, help out](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/three-doors-need-give-help.md) in Charity websites: Three big pictures ask what brings you here. Each opens a short page for that person.
-- Alternative to [Solutions index by trade and problem](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages/solutions-index.md) in Solution pages: Pick your trade and what you want to fix; the page that fits both appears beside it.
 
 ## Tested by agents, not by people
 

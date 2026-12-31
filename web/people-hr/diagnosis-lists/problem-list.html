@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 180px; min-width: 0; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin: 0; } .line > .ui-icon { flex: none; margin-top: 1px; }
+.code { font-family: var(--font-mono); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* what is recorded for this visit */
+.visit { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-2); } .visit ol { list-style: none; margin: 0; padding: 0; } .visit li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); } .visit li > span { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.probs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.probs > li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 150px auto; gap: 0 var(--sp-4); align-items: center; padding: var(--sp-3) 0; min-height: 60px; box-sizing: border-box; border-bottom: 1px solid var(--line); }
+.probs b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .probs .quiet { font-size: var(--fs-13); } .past b { font-weight: var(--fw-regular); }
+.acts { display: flex; align-items: center; gap: var(--sp-1); justify-content: flex-end; }
+.secs { display: grid; gap: var(--sp-8); } .sec { display: grid; gap: var(--sp-3); }
+.checked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.state { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .state.is-unknown { border-style: dashed; border-color: var(--line-field); } .state .row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .probs > li { grid-template-columns: minmax(0, 1fr) auto; } .probs > li > :nth-child(2) { grid-column: 1; grid-row: 2; } .probs > li > :nth-child(3) { grid-column: 1; grid-row: 2; padding-left: 78px; } .acts { grid-column: 2; grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Problem list</h1><p class="quiet">Harriet Lindqvist, born 3 Mar 1968</p></div><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Add problem</button></header>
+  <div class="secs" id="main"></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item" data-do="back"><i data-ui-icon="undo"></i><span>It is active again</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="wrong"><i data-ui-icon="trash"></i><span>Entered by mistake</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button"></button><form id="ef" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t">Add problem</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body form">
+    <div class="ui-field" id="pick-f"><label class="ui-label" for="p">Problem</label><div class="ui-combo" data-ui-combo id="p-c"><div class="ui-control"><input class="ui-input" id="p" placeholder="Name or code" autocomplete="off" autofocus aria-describedby="p-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show problems"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Problems" id="p-l"></div></div><p class="ui-error" id="p-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a problem from the list</span></p></div>
+    <div id="dup" hidden></div>
+    <div class="ui-field"><label class="ui-label" for="since">Since <span class="ui-label__hint">Optional, a year is enough</span></label><input class="ui-input" id="since" maxlength="20" autocomplete="off" placeholder="2019 or March 2019"></div>
+    <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" maxlength="90" autocomplete="off"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ed-go">Add to list</button></div></form></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, S = ui.state, D = ui.date;
+const PATIENT = 'Harriet Lindqvist, 58';
+/* Real codes and titles from ICD-10-CM 2026. [code, what people call it, official title] */
+const CODES = Object.fromEntries([
+  ['I10', 'High blood pressure', 'Essential (primary) hypertension'], ['I21.9', 'Heart attack', 'Acute myocardial infarction, unspecified'], ['I25.2', 'Heart attack in the past', 'Old myocardial infarction'],
+  ['I25.10', 'Coronary artery disease', 'Atherosclerotic heart disease of native coronary artery without angina pectoris'], ['I48.91', 'Atrial fibrillation', 'Unspecified atrial fibrillation'], ['I50.9', 'Heart failure', 'Heart failure, unspecified'],
+  ['E11.9', 'Type 2 diabetes', 'Type 2 diabetes mellitus without complications'], ['E11.65', 'Type 2 diabetes with high sugar', 'Type 2 diabetes mellitus with hyperglycemia'], ['E11.22', 'Type 2 diabetes with kidney disease', 'Type 2 diabetes mellitus with diabetic chronic kidney disease'], ['E10.9', 'Type 1 diabetes', 'Type 1 diabetes mellitus without complications'], ['R73.03', 'Prediabetes', 'Prediabetes'],
+  ['E78.00', 'High cholesterol', 'Pure hypercholesterolemia, unspecified'], ['E78.5', 'High blood fats', 'Hyperlipidemia, unspecified'], ['E03.9', 'Underactive thyroid', 'Hypothyroidism, unspecified'], ['E66.9', 'Obesity', 'Obesity, unspecified'], ['E55.9', 'Low vitamin D', 'Vitamin D deficiency, unspecified'], ['D50.9', 'Iron deficiency anaemia', 'Iron deficiency anemia, unspecified'],
+  ['J45.909', 'Asthma', 'Unspecified asthma, uncomplicated'], ['J45.30', 'Mild persistent asthma', 'Mild persistent asthma, uncomplicated'], ['J44.9', 'COPD', 'Chronic obstructive pulmonary disease, unspecified'], ['J00', 'Common cold', 'Acute nasopharyngitis [common cold]'], ['J06.9', 'Upper airway infection', 'Acute upper respiratory infection, unspecified'], ['J02.9', 'Sore throat', 'Acute pharyngitis, unspecified'], ['J01.90', 'Sinus infection', 'Acute sinusitis, unspecified'], ['J20.9', 'Acute bronchitis', 'Acute bronchitis, unspecified'], ['J30.1', 'Hay fever', 'Allergic rhinitis due to pollen'], ['J18.9', 'Pneumonia', 'Pneumonia, unspecified organism'], ['R05.1', 'Cough, new', 'Acute cough'],
+  ['M17.11', 'Knee arthritis, right', 'Unilateral primary osteoarthritis, right knee'], ['M17.12', 'Knee arthritis, left', 'Unilateral primary osteoarthritis, left knee'], ['M17.0', 'Knee arthritis, both', 'Bilateral primary osteoarthritis of knee'], ['M25.561', 'Knee pain, right', 'Pain in right knee'], ['M25.562', 'Knee pain, left', 'Pain in left knee'], ['M54.50', 'Low back pain', 'Low back pain, unspecified'], ['M54.2', 'Neck pain', 'Cervicalgia'], ['M10.9', 'Gout', 'Gout, unspecified'], ['S93.401A', 'Sprained ankle, right', 'Sprain of unspecified ligament of right ankle, initial encounter'], ['S93.402A', 'Sprained ankle, left', 'Sprain of unspecified ligament of left ankle, initial encounter'],
+  ['G43.909', 'Migraine', 'Migraine, unspecified, not intractable, without status migrainosus'], ['R51.9', 'Headache', 'Headache, unspecified'], ['R42', 'Dizziness', 'Dizziness and giddiness'], ['R07.9', 'Chest pain', 'Chest pain, unspecified'], ['R53.83', 'Tiredness', 'Other fatigue'], ['F41.9', 'Anxiety', 'Anxiety disorder, unspecified'], ['F41.1', 'Generalised anxiety', 'Generalized anxiety disorder'], ['F32.A', 'Depression', 'Depression, unspecified'], ['G47.33', 'Sleep apnoea', 'Obstructive sleep apnea (adult) (pediatric)'],
+  ['K21.9', 'Acid reflux', 'Gastro-esophageal reflux disease without esophagitis'], ['K59.00', 'Constipation', 'Constipation, unspecified'], ['N39.0', 'Urinary infection', 'Urinary tract infection, site not specified'], ['H66.91', 'Ear infection, right', 'Otitis media, unspecified, right ear'], ['H66.92', 'Ear infection, left', 'Otitis media, unspecified, left ear'], ['L20.9', 'Eczema', 'Atopic dermatitis, unspecified'], ['L70.0', 'Acne', 'Acne vulgaris'], ['L03.115', 'Skin infection, right leg', 'Cellulitis of right lower limb'], ['L03.116', 'Skin infection, left leg', 'Cellulitis of left lower limb'], ['Z00.00', 'Yearly check-up', 'Encounter for general adult medical examination without abnormal findings'], ['Z23', 'Vaccination', 'Encounter for immunization']
+].map(([c, say, title]) => [c, { code: c, say, title }]));
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), day = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+
+/* ---- this option ---- */
+const mk = (id, code, since, note = '', ended = '') => ({ id, code, name: CODES[code].say, since, note, ended });
+let items = S === 'none-known' || S === 'not-asked' ? [] : [mk(1, 'E11.9', '2019', 'Metformin. Last HbA1c 7.1%, Nov 2026'), mk(2, 'I10', '2016', 'Last reading 138/84'), mk(3, 'M17.11', 'Mar 2024', 'Waiting for the knee clinic'), mk(4, 'E78.00', '2016')];
+let past = items.length ? [mk(8, 'J18.9', 'Feb 2023', '', 'Mar 2023'), mk(9, 'D50.9', '2009', '', '2011')] : [];
+if (S === 'many') [['F41.9', '2018'], ['G47.33', '2021'], ['K21.9', '2015'], ['G43.909', '1990'], ['E66.9', '2014'], ['J30.1', '1985'], ['L20.9', '1972'], ['E03.9', '2012'], ['I25.10', '2025'], ['M54.50', '2020']].forEach(([c, y], i) => items.push(mk(20 + i, c, y, c === 'I25.10' ? 'Seen each year by the heart clinic at Northside Hospital, next letter due in April' : '')));
+let checked = S === 'not-asked' ? '' : S === 'none-known' ? '18 Aug 2026' : '3 Nov 2026', uid = 60, editing = null, target = null, picked = '';
+const TODAY = day(D.iso(D.today()));
+const snap = () => { const a = items.map((x) => ({ ...x })), b = past.map((x) => ({ ...x })), c = checked; return () => { items = a; past = b; checked = c; draw(); }; };
+const row = (x, old) => `<li data-id="${x.id}"><div><b>${esc(x.name)}</b>${x.note && !old ? `<p class="quiet">${esc(x.note)}</p>` : ''}</div><span class="code">${x.code}</span><span class="quiet">${old ? `${x.since ? `${x.since} to ` : 'Ended '}${x.ended}` : x.since ? `Since ${esc(x.since)}` : ''}</span><span class="acts">${old ? '' : `<button class="ui-btn ui-btn--sm" data-end aria-label="Resolve ${esc(x.name)}">Resolve</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${x.id}" aria-label="More for ${esc(x.name)}">${icon('more')}</button></span></li>`;
+let openPast = S === 'past-open';
+function draw() {
+  $('new').hidden = !items.length && !past.length;
+  $('main').innerHTML = !items.length && !past.length ? (checked ? `<section class="state"><h2 class="h2 line">${icon('check-circle')}No known problems</h2><p class="quiet">Asked on ${checked}.</p><div class="row"><button class="ui-btn ui-btn--primary" data-add>Add problem</button><button class="ui-btn" data-ok>Asked again today, still none</button></div></section>`
+    : `<section class="state is-unknown"><h2 class="h2 line">${icon('help')}Nobody has asked yet</h2><p class="quiet">An empty list does not mean she is healthy.</p><div class="row"><button class="ui-btn ui-btn--primary" data-add>Add problem</button><button class="ui-btn" data-ok>Asked, there are none</button></div></section>`)
+    : `<section class="sec" aria-label="Active problems"><h2 class="h2">Active <span class="ui-count">${items.length}</span></h2>${items.length ? `<ul class="probs">${items.map((x) => row(x)).join('')}</ul>` : '<p class="quiet">Nothing active now.</p>'}<div class="checked"><p class="quiet">Last checked with her on ${checked}</p>${checked === TODAY ? `<span class="ui-btn ui-btn--sm ui-btn--done">${icon('check', 'sm')}Checked today</span>` : '<button class="ui-btn ui-btn--sm" data-ok>Still right today</button>'}</div></section>
+      ${past.length ? `<div class="ui-accordion"><details id="past" ${openPast ? 'open' : ''}><summary>Past problems (${past.length})</summary><ul class="probs past">${past.map((x) => row(x, true)).join('')}</ul></details></div>` : ''}`;
+  ui.enhance($('main')); if ($('past')) $('past').ontoggle = () => { openPast = $('past').open; };
+}
+$('p-l').innerHTML = Object.values(CODES).map((c) => `<div class="ui-option" role="option" data-value="${c.code}" data-label="${c.say}"><span class="ui-two"><span>${c.say}</span><small>${c.title}</small></span><span class="ui-option__end code">${c.code}</span></div>`).join('');
+const family = (c) => c.slice(0, 3);
+function dup() { const same = !editing && picked && items.find((x) => x.code === picked), near = !editing && !same && picked && ['E11', 'J45'].includes(family(picked)) && items.find((x) => family(x.code) === family(picked)); $('dup').hidden = !same && !near; $('ed-go').textContent = editing ? 'Save' : near ? 'Replace it' : 'Add to list'; $('ed-go').disabled = !!same;
+  $('dup').innerHTML = same ? `<p class="line">${icon('info')}<span><b>${esc(same.name)}</b> is already on the list.</span></p>` : near ? `<p class="line">${icon('info')}<span>This replaces <b>${esc(near.name)}</b> (${near.code}). The date and note stay.</span></p>` : ''; if (near && !$('since').value) $('since').value = near.since; if (near && !$('note').value) $('note').value = near.note; return near; }
+$('p-c').addEventListener('ui:change', (e) => { picked = e.detail.value || ''; $('p-e').hidden = true; $('p').removeAttribute('aria-invalid'); dup(); });
+function edit(x) { editing = x; picked = x ? x.code : ''; $('ed-t').textContent = x ? `Edit ${x.name}` : 'Add problem'; $('p-c').uiSet(picked); $('since').value = x ? x.since : ''; $('note').value = x ? x.note : ''; $('p-e').hidden = true; $('p').removeAttribute('aria-invalid'); dup(); ui.open('ed'); }
+$('ef').onsubmit = (e) => { e.preventDefault(); if (!picked) { $('p-e').hidden = false; $('p').setAttribute('aria-invalid', 'true'); return $('p').focus(); } const undo = snap(), near = dup(), c = CODES[picked], data = { code: c.code, name: c.say, since: $('since').value.trim(), note: $('note').value.trim() }; let x = editing || near;
+  if (x) { x = [...items, ...past].find((y) => y.id === x.id); Object.assign(x, data); } else { x = { id: ++uid, ended: '', ...data }; items.push(x); } ui.close('ed'); draw(); ui.toast(editing ? 'Changes saved' : near ? `Now ${c.say}` : `${c.say} added`, { action: 'Undo', onAction: undo }); setTimeout(() => $('main').querySelector(`[data-more="${x.id}"]`)?.focus()); };
+$('new').onclick = () => edit(null);
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = +b.closest('[data-id]')?.dataset.id;
+  if ('add' in b.dataset) edit(null); if ('more' in b.dataset) { target = id; const old = past.some((x) => x.id === id); $('more').querySelector('[data-do=back]').hidden = !old; }
+  if ('ok' in b.dataset) { const undo = snap(); checked = TODAY; draw(); ui.toast(items.length || past.length ? 'Marked as checked today' : 'Recorded: no known problems', { action: 'Undo', onAction: undo }); ($('new').hidden ? $('main').querySelector('button') : $('new')).focus(); }
+  if ('end' in b.dataset) { const undo = snap(), i = items.findIndex((x) => x.id === id), [x] = items.splice(i, 1); x.ended = 'Dec 2026'; past.unshift(x); draw(); ui.toast(`${x.name} moved to past problems`, { action: 'Undo', onAction: undo, ms: 10000 }); ui.settle($('main')); ($('main').querySelectorAll('.sec [data-more]')[Math.min(i, items.length - 1)] || $('new')).focus(); } });
+$('more').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const all = [...items, ...past], x = all.find((y) => y.id === target); if (!x) return; if (b.dataset.do === 'edit') return setTimeout(() => edit(x)); const undo = snap(); items = items.filter((y) => y !== x); past = past.filter((y) => y !== x); if (b.dataset.do === 'back') { x.ended = ''; items.push(x); } draw(); ui.toast(b.dataset.do === 'back' ? `${x.name} is active again` : `${x.name} removed. The change stays in the history`, { action: 'Undo', onAction: undo, ms: 10000 }); setTimeout(() => $('new').hidden || $('new').focus()); });
+draw();
+if (S === 'adding' || S === 'replaces-another') addEventListener('load', () => { edit(null); if (S === 'replaces-another') { $('p-c').uiSet('E11.22'); picked = 'E11.22'; dup(); } });
+</script>
+</body>
+</html>

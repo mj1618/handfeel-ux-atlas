@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided photos of the damage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } h1:focus { outline: 0; } p { margin: 0; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 8px; } .thumb { position: relative; width: 112px; } .thumb > img, .thumb > svg { display: block; width: 112px; height: 84px; object-fit: cover; border-radius: var(--r-md); background: var(--surface-2); } .thumb > .ui-btn { position: absolute; top: 4px; right: 4px; background: var(--surface); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } .cam { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; } .cam[hidden] { display: none; }
+  .view { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); } .view > svg, .view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .view.is-blur > .shot { filter: blur(5px); } .view .guide { pointer-events: none; }
+  .view.is-flash::after { content: ""; position: absolute; inset: 0; background: var(--surface); animation: flash var(--dur-3) var(--ease-out) forwards; } @keyframes flash { to { opacity: 0; } }
+  .under { display: grid; gap: 12px; justify-items: center; padding-top: 16px; text-align: center; min-height: 148px; align-content: start; } .shutter { width: 68px; height: 68px; border-radius: 50%; border: 4px solid var(--surface); box-shadow: 0 0 0 3px var(--primary); background: var(--primary); cursor: pointer; } .shutter:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); } .shutter:active { scale: .94; } .shutter:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .list button { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 6px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list button[aria-current] { background: var(--wash-accent); } .list .mini { display: grid; place-items: center; width: 72px; height: 48px; overflow: hidden; border-radius: var(--r-sm); border: 1px dashed var(--line-field); color: var(--text-muted); } .mini.has { border-style: solid; } .mini > img, .mini > svg:not(.ui-icon) { width: 100%; height: 100%; object-fit: cover; }
+  .pick { position: relative; overflow: hidden; } .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; } .grid figure { margin: 0; display: grid; gap: 6px; } .grid figure > :first-child { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-md); } .grid figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .stack { display: grid; gap: 20px; justify-items: start; } .stack[hidden] { display: none; } .stack > .grid { width: 100%; }
+  @media (max-width: 760px) { .wrap { padding: 16px; gap: 14px; } .cam { grid-template-columns: minmax(0, 1fr); gap: 12px; } .view { aspect-ratio: 4 / 3; } .list { grid-auto-flow: column; grid-auto-columns: 1fr; order: -1; } .list button { grid-template-columns: minmax(0, 1fr); padding: 4px; } .list .mini { width: 100%; height: 44px; } .list .name, .list .tick { display: none; } h1 { font-size: 22px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="cam" id="cam"><div><div class="ui-spread" style="align-items:baseline;margin-bottom:12px;flex-wrap:nowrap"><h1 id="title" tabindex="-1"></h1><span class="ui-muted ui-num" id="count"></span></div><div class="view" id="view"></div><div class="under" id="under"></div></div><ol class="list" id="list" aria-label="Photos to take"></ol></section>
+  <section class="stack" id="ready" hidden><h1 tabindex="-1" id="ready-t"></h1><p class="ui-muted">Fernlea Insurance looks at them for claim CL-20418. You hear by Tuesday 29 December, 5 pm.</p><div class="grid" id="grid"></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="send"></button></section>
+  <section class="stack" id="sent" hidden><h1 tabindex="-1" id="sent-t"></h1><p>Next: a damage assessor looks at them. You hear by Tuesday 29 December, 5 pm.</p><button class="ui-btn" id="again">Look at the photos</button></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* Drawn stand-ins for photos of the van */
+  const VAN = `<path d="M40 150V62a14 14 0 0 1 14-14h150c10 0 18 5 23 13l22 36 26 9c9 3 13 9 13 18v26z" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/><path d="M196 62h8c6 0 10 3 13 8l15 27h-36z" style="fill:var(--wash-3);stroke:var(--text);stroke-width:2"/><path d="M184 50v98M120 50v98" style="stroke:var(--line-field);stroke-width:1.5"/><rect x="40" y="136" width="248" height="14" style="fill:var(--wash-3)"/><g style="fill:var(--text)"><circle cx="90" cy="152" r="20"/><circle cx="240" cy="152" r="20"/></g><g style="fill:var(--surface-2)"><circle cx="90" cy="152" r="9"/><circle cx="240" cy="152" r="9"/></g>`;
+  const DENT = `<path d="M58 92l16 9-6 9 20 8-9 8 19 5" style="fill:none;stroke:var(--bad);stroke-width:3.5;stroke-linejoin:round"/><ellipse cx="78" cy="110" rx="27" ry="21" style="fill:color-mix(in oklab, var(--text) 14%, transparent)"/>`;
+  const GROUND = `<rect width="320" height="200" style="fill:var(--surface-2)"/><path d="M0 168h320v32H0z" style="fill:var(--wash-3)"/>`;
+  const PIC = { side: GROUND + VAN + DENT, back: `${GROUND}<g transform="translate(326 0) scale(-1 1)">${VAN}</g>`, dent: `${GROUND}<g transform="translate(-92 -208) scale(3.1)">${VAN}${DENT}</g>`,
+    plate: `${GROUND}<rect x="20" y="20" width="280" height="150" rx="10" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/><rect x="86" y="78" width="148" height="48" rx="6" style="fill:var(--surface);stroke:var(--text);stroke-width:3"/><text x="160" y="112" text-anchor="middle" style="fill:var(--text);font:600 27px var(--font-mono)">1KT 4QX</text>`,
+    place: `${GROUND}<path d="M20 30h280v112H20z" style="fill:var(--surface);stroke:var(--line-field);stroke-width:2"/><path d="M44 58h92v84H44zM156 58h92v84h-92z" style="fill:var(--wash-3)"/><text x="160" y="50" text-anchor="middle" style="fill:var(--text);font:600 15px var(--font-ui)">Loading bay</text><g transform="translate(20 72) scale(.6)">${VAN}${DENT}</g>` };
+  const pic = (k, label) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${PIC[k]}</svg>`;
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const outline = '<path d="M40 150V62a14 14 0 0 1 14-14h150c10 0 18 5 23 13l22 36 26 9c9 3 13 9 13 18v26z"';
+  const SHOTS = [
+    { k: 'side', name: 'Left side', do: 'Take the whole left side', tip: 'Step back until the van fits the outline.', guide: `${outline} GS/>` },
+    { k: 'back', name: 'Right side', do: 'Take the whole right side', tip: 'Walk round the van. The outline is now the other way.', guide: `<g transform="translate(326 0) scale(-1 1)">${outline} GS/></g>` },
+    { k: 'dent', name: 'The damage', do: 'Take the damage from close up', tip: 'Stand one metre away, with the dent in the circle.', guide: '<circle cx="150" cy="133" r="62" GS/>' },
+    { k: 'plate', name: 'Number plate', do: 'Take the number plate', tip: 'All letters inside the box.', guide: '<rect x="70" y="64" width="180" height="76" rx="8" GS/>' },
+    { k: 'place', name: 'The place', do: 'Take the place it happened', tip: 'The van and what is around it.', guide: '', optional: true }];
+  const got = SHOTS.map(() => null); let at = 0, tries = 0, bad = false, blocked = S === 'camera-blocked';
+  const still = (g, i) => (g.url ? `<img class="shot" src="${g.url}" alt="${SHOTS[i].name}">` : pic(g.k, SHOTS[i].name).replace('<svg', '<svg class="shot"')), need = () => SHOTS.findIndex((s, i) => !got[i] && !s.optional);
+  const choose = (text, cls = '') => `<label class="ui-btn ${cls} pick">${ui.icon('upload')}${text}<input type="file" accept="image/*" aria-label="${text}"></label>`;
+  function paint(focus) { const s = SHOTS[at]; $('title').textContent = s.do; $('count').textContent = `${at + 1} of ${SHOTS.length}`; $('view').classList.toggle('is-blur', bad);
+    $('view').innerHTML = blocked ? `<div class="ui-empty">${ui.icon('image')}<h3>The camera is turned off for this site</h3><p>Allow it in the browser settings, or choose photos you already have.</p></div>` : `${got[at] && !bad ? still(got[at], at) : pic(s.k, `What the camera sees: ${s.name}`).replace('<svg', '<svg class="shot"')}${s.guide && !bad && !got[at] ? `<svg class="guide" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${['stroke:var(--surface);stroke-width:7', 'stroke:var(--accent);stroke-width:3.5;stroke-dasharray:9 6'].map((c) => s.guide.replace('GS', `style="fill:none;${c}"`)).join('')}</svg>` : ''}`;
+    $('under').innerHTML = blocked ? choose('Choose a photo', 'ui-btn--primary ui-btn--lg') : bad ? `<p role="alert"><b>This one is blurred.</b> Hold the phone still and tap the damage to focus.</p><div class="ui-row ui-row--wrap" style="justify-content:center"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="retry">Take it again</button><button class="ui-btn ui-btn--lg" data-a="keep">Use it anyway</button></div>`
+      : got[at] ? `<div class="ui-row ui-row--wrap" style="justify-content:center"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="next">${need() < 0 ? 'Look at all photos' : 'Next photo'}</button><button class="ui-btn ui-btn--lg" data-a="retake">Take it again</button></div>` : `<p>${s.tip}</p><button class="shutter" data-a="shoot" aria-label="Take the photo: ${s.name}"></button><div class="ui-row ui-row--wrap" style="justify-content:center">${choose('Choose a photo instead', 'ui-btn--ghost ui-btn--sm')}${s.optional ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="skip">Skip this one</button>' : ''}</div>`;
+    $('list').innerHTML = SHOTS.map((x, i) => `<li><button type="button" data-i="${i}"${i === at ? ' aria-current="step"' : ''} aria-label="${x.name}, ${got[i] ? 'taken' : x.optional ? 'optional' : 'to take'}"><span class="mini${got[i] ? ' has' : ''}">${got[i] ? still(got[i], i) : `<span class="ui-num">${i + 1}</span>`}</span><span class="ui-two name"><span>${x.name}</span>${x.optional ? '<small>Optional</small>' : ''}</span><span class="tick">${got[i] ? ui.icon('check', 'sm') : ''}</span></button></li>`).join('');
+    if (focus) ($('under').querySelector('[data-a]') || $('under').querySelector('input'))?.focus({ preventScroll: true }); }
+  function flash() { $('view').classList.remove('is-flash'); void $('view').offsetWidth; $('view').classList.add('is-flash'); setTimeout(() => $('view').classList.remove('is-flash'), 400); }
+  function advance() { bad = false; tries = 0; const later = SHOTS.findIndex((s, i) => i > at && !got[i]), n = later >= 0 ? later : SHOTS.findIndex((s, i) => !got[i] && !s.optional); if (n < 0) { review(); return; } at = n; paint(true); ui.settle($('under')); }
+  function shoot() { const s = SHOTS[at]; flash(); if (s.k === 'dent' && tries === 0 && S !== 'ready') { tries = 1; bad = true; paint(true); ui.settle($('under')); return; } got[at] = { k: s.k }; ui.say(`${s.name} taken`); advance(); }
+  function review() { $('cam').hidden = true; $('sent').hidden = true; $('ready').hidden = false; const n = got.filter(Boolean).length; $('ready-t').textContent = `${n} photos, ready to send`; $('send').textContent = `Send ${n} photos`; $('grid').innerHTML = got.map((g, i) => (g ? `<figure>${still(g, i)}<figcaption><span>${SHOTS[i].name}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-redo="${i}" aria-label="Take ${SHOTS[i].name.toLowerCase()} again">Take again</button></figcaption></figure>` : '')).join(''); $('ready-t').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('ready')); }
+  $('under').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'shoot') shoot(); else if (a === 'retry') { bad = false; paint(true); ui.settle($('under')); } else if (a === 'keep') { got[at] = { k: SHOTS[at].k }; advance(); } else if (a === 'next' || a === 'skip') { if (a === 'skip' && need() < 0) review(); else advance(); } else if (a === 'retake') { got[at] = null; tries = 1; paint(true); ui.settle($('under')); } });
+  $('under').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f) { got[at] = { url: URL.createObjectURL(f) }; advance(); } });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; bad = false; paint(); $('list').querySelector('[aria-current]').focus({ preventScroll: true }); } });
+  $('grid').addEventListener('click', (e) => { const b = e.target.closest('[data-redo]'); if (b) { at = +b.dataset.redo; got[at] = null; tries = 1; $('ready').hidden = true; $('cam').hidden = false; paint(true); ui.settle($('under')); } });
+  $('send').onclick = () => { const b = $('send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); $('ready').hidden = true; $('sent').hidden = false; $('sent-t').textContent = `${got.filter(Boolean).length} photos sent`; $('sent-t').focus(); }, 800); }; $('again').onclick = review;
+  if (S === 'blurred') { got[0] = { k: 'side' }; got[1] = { k: 'back' }; at = 2; tries = 1; bad = true; } if (S === 'ready') SHOTS.forEach((s, i) => { got[i] = { k: s.k }; }); paint(); if (S === 'ready') review();
+});
+</script>
+</body>
+</html>

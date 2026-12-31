@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair a card reader with a code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: var(--page, 760px); margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } ul.bare, ol.bare { list-style: none; padding: 0; }
+[tabindex="-1"]:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pic { display: block; } .pic .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .pic .bd { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .pp { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 640px) { .acts > .ui-btn { min-height: 44px; } }
+.page { --page: 880px; }
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: center; }
+.reader { width: 232px; margin-inline: auto; padding: 16px 16px 20px; border: 2px solid var(--text); border-radius: 28px; background: var(--surface-2); display: grid; gap: 16px; }
+.screen { min-height: 196px; padding: 16px 12px; border-radius: 12px; background: var(--strong); color: var(--on-strong); display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; font-size: var(--fs-13); line-height: 20px; text-wrap: balance; } .screen b { font: var(--fw-strong) var(--fs-32)/40px var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: .02em; white-space: nowrap; } .screen .big { font-size: var(--fs-20); line-height: 28px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px; } .keys i { height: 14px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line-press); }
+.side { display: grid; gap: 24px; min-width: 0; } .side .ui-input--code { max-width: 280px; } .side h1 { font-size: var(--fs-24); line-height: 32px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .reader { width: 200px; padding: 12px 12px 14px; border-radius: 22px; gap: 10px; } .screen { min-height: 132px; } .keys { gap: 5px 10px; } .keys i { height: 8px; } .side .ui-input--code { max-width: none; } .side .acts > .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#devices">Printers and devices</a></li><li aria-current="page">Add a card reader</li></ol></nav>
+  <div class="two">
+    <div class="reader" role="group" aria-label="The card reader"><div class="screen" id="screen"></div><div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="side" id="side"></div>
+  </div>
+</main>
+<script>
+/* The same shop in every option: Alder & Finch Homewares, an invented shop in Fitzroy with four tills:
+   Front counter, Back counter, Gift desk and Market stall. It is Monday 28 December, 9:10 am. Makers and models are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const land = (el) => { el.tabIndex = -1; el.focus(); }; /* after a step the focus goes to the new title, never to a button that does something */
+
+const CODES = ['482917', '306551', '771804']; let n = 0, tries = 0;
+const spaced = (c) => `${c.slice(0, 3)} ${c.slice(3)}`;
+const screen = (html) => { $('screen').innerHTML = html; };
+const codeScreen = () => screen(`<span>Type this code on the till</span><b>${spaced(CODES[n])}</b>`);
+const side = $('side');
+function code(error = '') {
+  codeScreen();
+  side.innerHTML = `<h1 id="t">Type the code on the reader</h1><form class="ui-stack" id="f" novalidate><div class="ui-field"><label class="ui-label" for="c">6-digit code</label><input class="ui-input ui-input--code" id="c" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="e"><p class="ui-error" id="e" ${error ? '' : 'hidden'}>${icon('alert', 'sm')}<span id="e-t">${error}</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="go">Pair reader</button></div></form><details><summary style="min-height:44px;align-content:center">No code on the reader?</summary><p style="padding-top:8px">Hold its green key for 3 seconds. Still nothing? Charge it for 10 minutes first.</p></details>`;
+  const c = $('c'), fail = (t) => { $('e').hidden = false; $('e-t').textContent = t; c.setAttribute('aria-invalid', 'true'); c.focus(); c.select(); ui.say(t); };
+  if (error) c.setAttribute('aria-invalid', 'true');
+  c.addEventListener('input', () => { $('e').hidden = true; c.removeAttribute('aria-invalid'); });
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault(); if ($('go').getAttribute('aria-busy') === 'true') return;
+    const v = c.value.replace(/\D/g, '');
+    if (v.length < 6) return fail(v ? `The code has 6 digits, this has ${v.length}` : 'Type the 6 digits on the reader');
+    $('go').setAttribute('aria-busy', 'true'); screen('<span class="ui-spinner" role="img" aria-label="Connecting"></span><span>Connecting</span>'); await wait(1000);
+    $('go').removeAttribute('aria-busy');
+    if (v === CODES[n]) return place();
+    if (n && v === CODES[n - 1]) { codeScreen(); return fail('That code has run out. The reader shows a new one'); }
+    if (++tries >= 3) { tries = 0; n = (n + 1) % CODES.length; codeScreen(); return fail('Not the right code. The reader now shows a new one'); }
+    codeScreen(); fail('Not the code on the reader. Check the digits');
+  });
+}
+function place() {
+  screen(`<span class="big">Pelloe P2</span><span>Look at the till</span>`);
+  side.innerHTML = `<h1 id="t">Pelloe P2 found. Which till?</h1><form class="ui-stack" id="f"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="t">${[['Front counter', 'No card reader yet'], ['Back counter', 'Replaces the reader there'], ['Gift desk', 'No card reader yet'], ['Market stall', 'No card reader yet']].map(([t, s], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="till" value="${t}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('')}</div><div class="acts"><button class="ui-btn ui-btn--primary">Use at this till</button></div></form>`;
+  land($('t')); ui.settle(side);
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); ready(new FormData(e.target).get('till')); });
+}
+function ready(till) {
+  screen(`<span class="big">Ready</span><span>${till}</span>`);
+  side.innerHTML = `<div class="ui-stack ui-stack--sm"><h1 id="t">${till} takes cards now</h1><p class="ui-muted">The reader connects by itself each morning.</p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="test">Try it without a charge</button><button class="ui-btn" id="more">Pair another reader</button></div><p id="r" role="status" hidden></p>`;
+  land($('t')); ui.settle(side);
+  $('more').onclick = () => { n = (n + 1) % CODES.length; code(); land($('t')); ui.settle(side); };
+  $('test').onclick = async () => { $('test').setAttribute('aria-busy', 'true'); screen('<span class="big">Tap any card</span><span>Test, no charge</span>'); await wait(2000); screen(`<span class="big">Card read</span><span>Nothing charged</span>`); $('test').removeAttribute('aria-busy'); $('r').hidden = false; $('r').textContent = 'A card was read. Nothing was charged.'; await wait(2500); if ($('r')) screen(`<span class="big">Ready</span><span>${till}</span>`); };
+}
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; n = 0; tries = 0;
+  if (s === 'code-ran-out') { n = 1; code('That code has run out. The reader shows a new one'); $('c').value = '482917'; }
+  else if (s === 'wrong-code') { code('Not the code on the reader. Check the digits'); $('c').value = '482971'; }
+  else if (s === 'choose-till') place(); else if (s === 'paired') ready('Front counter'); else code();
+}));
+</script>
+</body>
+</html>

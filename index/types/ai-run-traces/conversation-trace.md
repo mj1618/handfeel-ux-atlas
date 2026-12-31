@@ -74,3 +74,4 @@ The same column with smaller edges. Lines and steps are at least 44 px high.
 - [Trace tree with step details](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/trace-tree.md): All steps as a tree on the left. Choose one to read what went in, what came out and what it cost.
 - [Thinking indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
 - [Session replays and heat maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays.md): See where people got stuck on a page.
+- Alternative to [Assistant conversation log](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports/assistant-conversation-log.md) in AI assistant reports: The bad conversations wait in their own list; open one and fix the marked answer.

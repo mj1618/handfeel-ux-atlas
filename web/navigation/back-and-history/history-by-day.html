@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History page by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 760px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.find { display: flex; gap: var(--sp-3); } .find .ui-control { flex: 1; min-width: 0; } .find .when { flex: 0 1 180px; }
+.day { display: grid; } .day h2 { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); } .day h2 .ui-btn { color: var(--text-muted); font-weight: var(--fw-regular); }
+.row { display: flex; align-items: center; border-bottom: 1px solid var(--line); } .row:hover { background: var(--wash-1); } .row .ui-btn { color: var(--text-muted); }
+.it { flex: 1; min-width: 0; display: grid; grid-template-columns: 76px 20px minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 52px; padding: 6px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .it:focus-visible { outline-offset: -2px; } .it time { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .it .ui-icon { color: var(--text-muted); } .it .ui-two > span { font-weight: var(--fw-medium); }
+#days { display: grid; gap: var(--sp-6); }
+@media (max-width: 640px) { .it { grid-template-columns: 66px minmax(0, 1fr); } .it > .ui-icon { display: none; } .find { flex-wrap: wrap; } .find .ui-control:first-child { flex: 1 1 100%; } .find .when { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg" id="hist"><h1>History</h1>
+  <div class="find" id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Customer, invoice, quote" aria-label="Search history" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="ui-control when" data-ui-date id="day"><input class="ui-input" aria-label="Go to a day" placeholder="Go to a day" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div id="days"></div></main>
+<main class="pg" id="rec" hidden></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+/* what one person opened in the last two weeks, visit by visit. It is Monday 28 December, 11:58 am */
+const ICON = { Customer: 'building', Invoice: 'receipt', Quote: 'file', Report: 'chart', Project: 'folder', Product: 'box', Settings: 'gear' }, NOW = 718;
+const K = { I: 'Invoice', C: 'Customer', Q: 'Quote', R: 'Report', P: 'Project', D: 'Product', S: 'Settings' };
+/* days ago, name of the visit, then: start in minutes, kind, name, whose, seconds column is how often */
+const VISITS = `0|Cold room fit-out|702 P Cold room fit-out;Bellbird Foods|706 Q Quote Q-310;Bellbird Foods|709 D Steel shelving, 2 m|715 Q Quote Q-310;Bellbird Foods
+0|Who owes money|544 R Who owes money|549 I INV-2181;Cedar Lane Bakery|553 C Cedar Lane Bakery|558 I INV-2176;Bellbird Foods|561 C Bellbird Foods|571 R Who owes money
+4|Quote for Harbour Fitness|850 C Harbour Fitness|853 Q Quote Q-309;Harbour Fitness|861 D Rubber floor tiles|864 D Wall mirrors, 3 m|870 Q Quote Q-298;Harbour Fitness|874 Q Quote Q-309;Harbour Fitness|888 C Harbour Fitness
+4|Invoices of the week|555 I INV-2190;Cedar Lane Bakery|559 I INV-2189;Linden Architects International|562 I INV-2188;Delta Freight|566 R Sales in December
+5|Delta Freight|910 C Delta Freight|914 I INV-2188;Delta Freight|921 P Loading dock repair;Delta Freight
+5|Tax settings|620 S Tax rates|624 S Invoice template|633 I INV-2187;Fairview Hotel
+6|Fairview Hotel|600 C Fairview Hotel|604 I INV-2187;Fairview Hotel|611 I INV-2142;Fairview Hotel|618 Q Quote Q-307;Fairview Hotel
+7|Month so far|545 R Sales in December|551 R Who owes money|560 C Okafor and Daughters
+11|Quote for Linden Architects|840 C Linden Architects International|846 Q Quote Q-305;Linden Architects International|858 D Desk frame, height-adjustable
+12|Stock check|580 D Steel shelving, 2 m|583 D Rubber floor tiles|590 D Desk frame, height-adjustable`.split('\n').map((l, v) => { const [ago, title, ...pages] = l.split('|'); return { v, ago: +ago, title, pages: pages.map((p, i) => { const [, t, k, name, of] = p.match(/^(\d+) (\w) ([^;]+)(?:;(.+))?$/); return { id: `${v}-${i}`, v, ago: +ago, t: +t, kind: K[k], name, of }; }) }; });
+const clock = (t) => `${(Math.floor(t / 60) + 11) % 12 + 1}:${String(t % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`;
+const dayOf = (ago) => { const d = ui.date.addDays(ui.date.today(), -ago); return (ago === 0 ? 'Today, ' : ago === 1 ? 'Yesterday, ' : '') + `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`; };
+const what = (p) => p.kind + (p.of ? `, ${p.of}` : '');
+/* one line per page and day: opened again on the same day moves it up and counts */
+let LOG = []; for (const p of VISITS.flatMap((v) => v.pages)) { const same = LOG.find((x) => x.ago === p.ago && x.name === p.name); if (same) { same.n++; same.t = Math.max(same.t, p.t); } else LOG.push({ ...p, n: 1 }); } LOG.sort((a, b) => a.ago - b.ago || b.t - a.t);
+let show = 8;
+function draw() {
+  const q = $('#q').value.trim(), hit = LOG.filter((p) => ui.matches(`${p.name} ${what(p)}`, q)), days = [...new Set(hit.map((p) => p.ago))], vis = q ? days : days.filter((d) => d < show);
+  $('#find').hidden = !LOG.length;
+  $('#days').innerHTML = !LOG.length ? `<div class="ui-empty"><h3>Nothing here yet</h3><p>Customers, invoices and quotes you open turn up here for 90 days. Only you see them.</p></div>` : !hit.length ? `<div class="ui-empty"><h3>Nothing for “${esc(q)}”</h3><p>History goes back 90 days. Older things are in the search of the whole app.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear search</button></div></div>`
+    : vis.map((d) => `<section class="day" data-day="${d}"><h2 tabindex="-1"><span>${dayOf(d)}</span>${q ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-rm-day="${d}" aria-label="Remove all of ${dayOf(d)}">Remove day</button>`}</h2>${hit.filter((p) => p.ago === d).map((p) => `<div class="row"><button class="it" data-open="${p.id}"><time>${clock(p.t)}</time>${ui.icon(ICON[p.kind])}<span class="ui-two ui-two--wrap"><span>${ui.mark(p.name, q)}</span><small>${ui.mark(what(p), q)}${p.n > 1 ? `, opened ${p.n} times` : ''}</small></span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${p.id}" aria-label="Remove ${esc(p.name)} from history">${ui.icon('x', 'sm')}</button></div>`).join('')}</section>`).join('') + (!q && days.length > vis.length ? '<div><button class="ui-btn" id="more">Show earlier days</button></div>' : '');
+}
+function remove(out, text, next) { const was = LOG; LOG = LOG.filter((p) => !out(p)); draw(); (next && $(next) || $('#q')).focus({ preventScroll: true }); ui.toast(text, { action: 'Undo', onAction() { LOG = was; draw(); } }); }
+/* opening something shows it, and the way back returns to the same place */
+let y = 0, from = '';
+function openPage(p) { y = scrollY; from = p.id; $('#hist').hidden = true; $('#rec').hidden = false; $('#rec').innerHTML = `<p><button class="ui-btn ui-btn--ghost" id="tohist" style="margin-left:-12px">${ui.icon('arrow-left', 'sm')}History</button></p><div><h1 id="rh" tabindex="-1">${esc(p.name)}</h1><p class="ui-muted">${esc(what(p))}</p></div>`; scrollTo(0, 0); $('#rh').focus(); }
+$('#rec').addEventListener('click', (e) => { if (!e.target.closest('#tohist')) return; $('#rec').hidden = true; $('#hist').hidden = false; scrollTo(0, y); $(`[data-open="${from}"]`)?.focus({ preventScroll: true }); });
+$('#days').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const p = LOG.find((x) => x.id === (b.dataset.open || b.dataset.rm));
+  if (b.dataset.open) openPage(p);
+  if (b.dataset.rm) { const all = $$('[data-rm]'), n = all[all.indexOf(b) + 1] || all[all.indexOf(b) - 1]; remove((x) => x === p, `Removed ${p.name}`, n && `[data-rm="${n.dataset.rm}"]`); }
+  if (b.dataset.rmDay) remove((x) => x.ago === +b.dataset.rmDay, `Removed ${dayOf(+b.dataset.rmDay)}`, '.day h2');
+  if (b.id === 'more') { show = 91; const n = $$('.day').length; draw(); $$('.day h2')[n]?.focus(); } if (b.id === 'clear') { $('#q').value = ''; draw(); $('#q').focus(); }
+});
+$('#q').addEventListener('input', draw);
+$('#day').addEventListener('ui:change', (e) => { if (!e.detail.value) return; const ago = Math.round((ui.date.today() - ui.date.fromIso(e.detail.value)) / 864e5); $('#q').value = ''; show = 91; draw(); const days = $$('.day').map((d) => +d.dataset.day), best = days.find((d) => d >= ago) ?? days.at(-1), el = $(`[data-day="${best}"]`); el.scrollIntoView({ block: 'start' }); $('h2', el).focus({ preventScroll: true }); if (best !== ago) ui.toast(`Nothing on that day. This is the ${best > ago ? 'last day before it' : 'first day kept'}`); });
+if (ui.state === 'empty') LOG = []; $('#q').value = { search: 'Harbour', 'nothing-found': 'Kestrel' }[ui.state] || '';
+draw();
+</script>
+</body>
+</html>

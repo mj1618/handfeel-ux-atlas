@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table style gallery with small previews</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; }
+.tb { max-width: 1000px; margin-inline: auto; padding: 24px 32px 40px; }
+.tb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.tb-bar .end { margin-left: auto; }
+.tb-main { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 32px; align-items: start; }
+.sheet.ui-paper { max-width: none; width: 100%; margin: 0; padding: 32px; display: block; }
+.sheet h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 16px; }
+.doc { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: var(--lh-14); }
+.doc :is(td, th) { padding: 10px 12px; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.doc :is(td, th):nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.para { margin: 20px 0 0; padding: 10px 12px; }
+@media (max-width: 860px) { .tb-main { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) {
+  .tb { padding: 12px 12px 32px; } .sheet.ui-paper { padding: 16px 12px; }
+  .doc :is(td, th) { padding: 10px 6px; }
+}
+.mini { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mini td { padding: 0 4px; height: 13px; } .mini i { display: block; height: 2px; border-radius: 1px; }
+.doc :is(td, th) { transition: background-color var(--dur-1); }
+.inks { display: flex; gap: 8px; }
+.ink.ui-paper { width: 32px; height: 32px; max-width: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); box-shadow: none; display: grid; place-items: center; cursor: pointer; }
+.ink span { width: 16px; height: 16px; border-radius: 50%; }
+.ink.ui-paper[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+@media (pointer: coarse), (max-width: 640px) { .ink.ui-paper { width: 44px; height: 44px; } .ink span { width: 20px; height: 20px; } }
+.gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.pick { display: grid; gap: 6px; padding: 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: var(--lh-13); text-align: center; cursor: pointer; min-width: 0; }
+.pick .ui-paper { max-width: none; width: 100%; margin: 0; padding: 8px; display: block; border-radius: 4px; }
+.pick:hover { background: var(--wash-1); }
+.pick[aria-checked=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); font-weight: var(--fw-strong); }
+.parts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 20px; }
+.undo { margin-left: auto; gap: 0; }
+@media (max-width: 860px) {
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: -12px; padding: 4px 12px 8px; } .pick { flex: 0 0 128px; scroll-snap-align: center; }
+}
+@media (max-width: 640px) { .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; } .undo { order: 1; margin: 0 0 0 auto; } }
+</style>
+</head>
+<body>
+<main class="tb">
+  <div class="gallery" id="gallery" role="radiogroup" aria-label="Table style"></div>
+  <div class="parts" role="group" aria-label="Parts of the table">
+    <label class="ui-choice"><input class="ui-check" type="checkbox" data-part="head"><span>Heading row</span></label>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" data-part="total"><span>Total row</span></label>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" data-part="band"><span>Banded rows</span></label>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" data-part="first"><span>First column</span></label>
+    <span class="ui-row undo"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" aria-label="Undo" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" aria-label="Redo" disabled><i data-ui-icon="redo"></i></button></span>
+    <div class="inks" id="tones" role="group" aria-label="Colour"></div>
+  </div>
+  <div class="sheet ui-paper">
+      <h2>Quote for Harrow Street Dental</h2>
+      <table class="doc" id="doc" aria-label="Prices"></table>
+    </div>
+</main>
+<script>
+const DATA = [
+  ['Service', 'Hours', 'Rate', 'Amount'],
+  ['Website design', '24', '$140', '$3,360'],
+  ['Set-up and testing', '16', '$140', '$2,240'],
+  ['Staff training', '8', '$120', '$960'],
+  ['Support, first month', '10', '$95', '$950'],
+  ['Total', '58', '', '$7,510'],
+];
+const $ = (id) => document.getElementById(id);
+// A look is a set of rules: which lines, how the heading stands out, which colour. It is worked out for any table.
+const TONES = { blue: ['Blue', 'var(--accent)'], green: ['Green', 'var(--good)'], orange: ['Orange', 'var(--accent-2)'], grey: ['Grey', 'var(--text-muted)'] };
+const tone = (k) => k === 'grey' ? 'var(--text-muted)' : `oklch(from ${TONES[k][1]} .43 c h)`, tint = (k, n) => `color-mix(in oklab, ${TONES[k][1]} ${n}%, var(--surface))`;
+const GREY = 'var(--line-field)', INK = 'var(--text)';
+/** Dress a table. parts: head, total, first, band. mini: a small picture without words. */
+function dress(table, look, parts, mini) {
+  const rows = [...table.rows], R = rows.length, C = rows[0].cells.length, t = look.tone, col = look.ink ? tone(t) : GREY, W = (n) => n ? `${n === 'double' ? '3px double' : `${n}px solid`} ${n === 'double' || n > 1 ? (look.ink ? tone(t) : INK) : col}` : '0 none';
+  const top = (r) => r === 0 || r === R ? (r === R && parts.total && look.sum ? W(look.sum) : W(look.outer)) : r === 1 && parts.head ? W(look.headline || look.rows) : r === R - 1 && parts.total ? W(look.totalline || look.rows) : W(look.rows);
+  rows.forEach((row, r) => [...row.cells].forEach((x, c) => {
+    const head = parts.head && r === 0, total = parts.total && r === R - 1, body = !head && !total, i = r - (parts.head ? 1 : 0);
+    const bg = head && look.head === 'solid' ? tone(t) : head && look.head === 'soft' ? tint(t, 16) : total && look.head && look.head !== 'bold' ? tint(t, 16) : body && parts.band && i % 2 === (look.bandAt ?? 1) ? tint(t, 9) : '';
+    Object.assign(x.style, { borderTop: top(r), borderBottom: top(r + 1), borderLeft: W(c ? look.cols : look.outer), borderRight: W(c === C - 1 ? look.outer : look.cols), background: bg, color: head && look.head === 'solid' ? 'var(--surface)' : '', fontWeight: head || total || (parts.first && !c) ? 600 : 400 });
+    if (mini) x.firstElementChild.style.background = head && look.head === 'solid' ? 'var(--surface)' : head || total || (parts.first && !c) ? 'var(--text-muted)' : 'var(--line-field)';
+  }));
+}
+const mini = (rows = 5, cols = 4) => `<table class="mini" aria-hidden="true">${`<tr>${'<td><i></i></td>'.repeat(cols)}</tr>`.repeat(rows)}</table>`;
+/** The real table. A heading row and a first column are headings in the document too, not only bold. */
+function build(table, parts) {
+  table.innerHTML = DATA.map((row, r) => `<tr>${row.map((x, c) => { const head = parts.head && r === 0, side = parts.first && c === 0; return head ? `<th scope="col">${ui.escape(x)}</th>` : side ? `<th scope="row">${ui.escape(x)}</th>` : `<td>${ui.escape(x)}</td>`; }).join('')}</tr>`).join('');
+}
+const toneRow = (now) => Object.entries(TONES).map(([k, [n]]) => `<button type="button" class="ink ui-paper" data-tone="${k}" aria-pressed="${k === now}" aria-label="${n}" data-ui-tip="${n}"><span style="background:${tone(k)}"></span></button>`).join('');
+const LOOKS = {
+  none: { name: 'No lines' }, rows: { name: 'Row lines', rows: 1, headline: 2, totalline: 1 }, grid: { name: 'Grid', rows: 1, cols: 1, outer: 1 }, box: { name: 'Box', outer: 1, headline: 1, totalline: 1 },
+  ledger: { name: 'Ledger', headline: 1, totalline: 1, sum: 'double', outer: 0 }, soft: { name: 'Soft heading', head: 'soft', rows: 1 }, softgrid: { name: 'Soft heading, grid', head: 'soft', rows: 1, cols: 1, outer: 1 }, solid: { name: 'Dark heading', head: 'solid', rows: 1, totalline: 2, ink: true },
+  solidgrid: { name: 'Dark heading, grid', head: 'solid', rows: 1, cols: 1, outer: 1, ink: true }, cols: { name: 'Column lines', cols: 1, headline: 2, totalline: 2, ink: true },
+};
+let now = { look: 'solid', tone: 'blue', parts: { head: true, total: true, band: true, first: false } }, trying = null, timer;
+$('gallery').innerHTML = Object.entries(LOOKS).map(([id, l]) => `<button type="button" class="pick" role="radio" data-look="${id}"><span class="ui-paper">${mini()}</span><span>${l.name}</span></button>`).join('');
+$('tones').innerHTML = toneRow(now.tone);
+const past = [], next = [];
+const keep = () => { past.push(JSON.stringify(now)); next.length = 0; };
+const back = (from, to, word) => { if (!from.length) return; to.push(JSON.stringify(now)); now = JSON.parse(from.pop()); paint(); ui.say(word); };
+$('undo').onclick = () => back(past, next, 'Undone'); $('redo').onclick = () => back(next, past, 'Done again');
+document.addEventListener('keydown', (e) => { if (e.target.closest('input[type=text], dialog')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); $('redo').click(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); $('undo').click(); } });
+const history_ = () => { $('undo').disabled = !past.length; $('redo').disabled = !next.length; };
+const show = () => dress($('doc'), { ...LOOKS[trying ?? now.look], tone: now.tone }, now.parts);
+function paint() {
+  build($('doc'), now.parts); show(); history_();
+  document.querySelectorAll('[data-look]').forEach((b) => { const on = b.dataset.look === now.look; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; dress(b.querySelector('table'), { ...LOOKS[b.dataset.look], tone: now.tone }, now.parts, true); });
+  document.querySelectorAll('[data-part]').forEach((x) => { x.checked = now.parts[x.dataset.part]; });
+  document.querySelectorAll('[data-tone]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tone === now.tone));
+}
+const use = (id) => { clearTimeout(timer); trying = null; if (id !== now.look) { keep(); now.look = id; ui.say(`${LOOKS[id].name} is on the table`); } paint(); };
+const attempt = (id, wait) => { clearTimeout(timer); timer = setTimeout(() => { trying = id; show(); }, wait); };
+$('gallery').onclick = (e) => { const b = e.target.closest('[data-look]'); if (b) use(b.dataset.look); };
+$('gallery').onpointerover = (e) => { const b = e.target.closest('[data-look]'); if (b && e.pointerType === 'mouse') attempt(b.dataset.look, 120); };
+$('gallery').onpointerleave = () => attempt(null, 60);
+$('gallery').onfocusout = (e) => { if (!$('gallery').contains(e.relatedTarget)) attempt(null, 0); };
+$('gallery').onkeydown = (e) => {
+  const all = [...$('gallery').children], i = all.indexOf(e.target.closest('[data-look]')), five = getComputedStyle($('gallery')).display === 'grid' ? 5 : 1, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: five, ArrowUp: -five }[e.key];
+  if (e.key === 'Escape') { attempt(null, 0); all.find((b) => b.dataset.look === now.look).focus(); return; }
+  if (!d) return; e.preventDefault(); const b = all[i + d]; if (b) { b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); attempt(b.dataset.look, 0); }
+};
+document.querySelector('.parts').onchange = (e) => { const p = e.target.dataset.part; if (p) { keep(); now.parts[p] = e.target.checked; paint(); } };
+$('tones').onclick = (e) => { const b = e.target.closest('[data-tone]'); if (b && b.dataset.tone !== now.tone) { keep(); now.tone = b.dataset.tone; paint(); } };
+if (ui.state === 'ledger') now = { look: 'ledger', tone: 'grey', parts: { head: true, total: true, band: false, first: false } };
+if (ui.state === 'no-heading') now = { look: 'grid', tone: 'grey', parts: { head: false, total: false, band: false, first: true } };
+if (ui.state === 'green') now = { look: 'softgrid', tone: 'green', parts: { head: true, total: true, band: true, first: true } };
+paint();
+const on = $('gallery').querySelector('[aria-checked=true]'); if (innerWidth <= 860) $('gallery').scrollLeft = on.offsetLeft - innerWidth / 2 + 64;
+</script>
+</body>
+</html>

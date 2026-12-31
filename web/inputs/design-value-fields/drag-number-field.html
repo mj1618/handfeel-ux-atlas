@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag a number to change it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .stage { max-width: 920px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: center; } .work > * { min-width: 0; }
+  .art { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: var(--surface-2); }
+  .hint { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 760px) { .stage { padding: 20px 16px 32px; gap: 32px; } .work { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .num { position: relative; gap: 0; padding: 0; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .num .grip { flex: none; display: grid; place-items: center; align-self: stretch; grid-auto-flow: column; gap: 3px; min-width: 32px; padding: 0 8px; border-right: 1px solid var(--line); border-radius: var(--r-md) 0 0 var(--r-md); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .grip::before, .grip::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; rotate: -45deg; } .grip::after { rotate: 135deg; }
+  .num:hover .grip { color: var(--text); } .num input { flex: 1; min-width: 0; width: 100%; padding: 0; text-align: right; font-variant-numeric: tabular-nums; cursor: ew-resize; }
+  .num input:focus { cursor: text; user-select: text; -webkit-user-select: text; } .num .ui-control__affix { padding: 0 10px 0 4px; }
+  .num.is-drag { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .num .delta { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50%; padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .num.is-off, .num.is-off input { cursor: not-allowed; color: var(--text-muted); }
+  .pull { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } .forms .ui-field { min-width: 0; }
+  html.is-pulling, html.is-pulling * { cursor: ew-resize !important; }
+  .panel { display: grid; gap: 16px; } #say { min-height: 40px; }
+  @media (max-width: 760px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="work" aria-label="Size of the banner">
+    <svg class="art" viewBox="0 0 560 340" role="img" aria-label="The shape you are changing"><g id="art"></g></svg>
+    <div class="panel">
+      <div class="fields" id="main"></div>
+      <p class="hint" id="say" role="status"></p>
+    </div>
+  </section>
+  <section aria-labelledby="c2"><h2 class="cap" id="c2">Other forms</h2><div class="forms" id="forms"></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, clean = (v) => Math.round(v * 100) / 100, show = (v) => String(clean(v)).replace('-', '\u2212');
+  const HINT = matchMedia('(pointer: coarse)').matches ? 'Drag a number sideways, or tap it to type.' : `Drag a number sideways, or click it to type. Shift is 10 times faster, ${/Mac/.test(navigator.platform) ? 'Option' : 'Alt'} 10 times finer.`;
+  const F = {
+    w: { name: 'Width', grip: 'W', unit: 'px', min: 40, max: 520, v: S === 'mixed' ? [180, 260] : [S === 'at-the-limit' ? 520 : 360] },
+    h: { name: 'Height', grip: 'H', unit: 'px', min: 40, max: 300, v: S === 'mixed' ? [200, 200] : [200] },
+    r: { name: 'Corner radius', grip: '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16V9a5 5 0 0 1 5-5h7"/></svg>', unit: 'px', min: 0, max: 100, v: S === 'mixed' ? [16, 16] : [16] },
+    b: { name: 'Border', grip: '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor"><path stroke-width="1" d="M3 5h14"/><path stroke-width="2" d="M3 10h14"/><path stroke-width="3" d="M3 15h14"/></svg>', unit: 'px', min: 0, max: 20, v: S === 'mixed' ? [2, 2] : [2] },
+    lh: { name: 'Line height', unit: '', min: 0.8, max: 3, step: 0.1, v: [1.4], cap: 'Drag the label' },
+    rot: { name: 'Rotation', grip: '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.5 6.5A7 7 0 1 0 17 11M16 3v4h-4"/></svg>', unit: '°', min: -180, max: 180, v: [15] },
+    mix: { name: 'Text size', grip: 'T', unit: 'px', min: 8, max: 96, v: [14, 24] },
+    off: { name: 'Depth', grip: 'D', unit: 'px', min: 0, max: 90, v: [12], off: true },
+  };
+  const past = []; /* one entry for each finished change, however long the drag was */
+  function draw() {
+    const n = F.w.v.length, room = 560 / n;
+    $('art').innerHTML = F.w.v.map((w, i) => { const W = n > 1 ? w * .94 : w, h = F.h.v[i], x = room * i + (room - W) / 2, y = (340 - h) / 2;
+      return `<rect x="${x}" y="${y}" width="${W}" height="${h}" rx="${Math.min(F.r.v[i], h / 2, W / 2)}" style="fill:color-mix(in oklab, var(--accent) 16%, var(--surface));stroke:var(--accent);stroke-width:${F.b.v[i]}"/>`; }).join('');
+  }
+  function paint(k) {
+    const f = F[k], same = f.v.every((v) => v === f.v[0]), el = f.input; f.same = same;
+    if (document.activeElement !== el || !f.typed) el.value = same ? show(f.v[0]) : '';
+    el.placeholder = same ? '' : 'Mixed'; el.setAttribute('aria-valuetext', same ? `${show(f.v[0])}${f.unit === 'px' ? ' pixels' : f.unit}` : 'Mixed');
+    if (same) el.setAttribute('aria-valuenow', clean(f.v[0])); else el.removeAttribute('aria-valuenow'); draw();
+  }
+  const say = (t) => { $('say').textContent = t || HINT; };
+  const fit = (f, v) => Math.min(f.max, Math.max(f.min, clean(v)));
+  function put(k, list, asked) {
+    const f = F[k]; f.v = list.map((v) => fit(f, v));
+    const over = list.some((v) => v > f.max), under = list.some((v) => v < f.min);
+    say(over ? `${f.name}: ${show(f.max)}${f.unit} is the most.${asked ? ` You typed ${asked}.` : ''}` : under ? `${f.name}: ${show(f.min)}${f.unit} is the least.${asked ? ` You typed ${asked}.` : ''}` : ''); paint(k);
+  }
+  const keep = (k, before) => { if (String(before) !== String(F[k].v)) past.push([k, before]); };
+
+  function make(k, box) {
+    const f = F[k]; f.step ??= 1; const id = `f-${k}`, above = !f.grip;
+    box.insertAdjacentHTML('beforeend', `<div class="ui-field"><label class="ui-label${above ? ' pull' : ''}" for="${id}">${f.name}${above ? ' <span class="ui-label__hint" aria-hidden="true">↔</span>' : ''}</label>
+      <div class="ui-control num${f.off ? ' is-off' : ''}">${above ? '' : `<span class="grip" aria-hidden="true">${f.grip}</span>`}<input class="ui-input" id="${id}" role="spinbutton" inputmode="${f.min < 0 ? 'text' : 'decimal'}" autocomplete="off" aria-valuemin="${f.min}" aria-valuemax="${f.max}"${f.off ? ' disabled' : ''}>${f.unit ? `<span class="ui-control__affix">${f.unit}</span>` : '<span class="ui-control__affix"></span>'}</div></div>`);
+    const field = box.lastElementChild, ctl = field.querySelector('.num'), input = f.input = field.querySelector('input'); paint(k); if (f.off) return;
+    const handles = above ? [ctl, field.querySelector('label')] : [ctl]; let d = null, swallow = false;
+    for (const h of handles) {
+      h.addEventListener('pointerdown', (e) => { if (e.button || (document.activeElement === input && e.target === input)) return; d = { x: e.clientX, y: e.clientY, last: e.clientX, from: [...f.v], sum: 0, on: false }; h.setPointerCapture(e.pointerId); });
+      /* the press must not open the field for typing before we know that it is no drag */
+      h.addEventListener('mousedown', (e) => { if (!(document.activeElement === input && e.target === input)) e.preventDefault(); });
+      h.addEventListener('pointermove', (e) => { if (!d) return;
+        if (!d.on) { if (Math.abs(e.clientX - d.x) < 3) return; d.on = true; d.last = e.clientX; finish(); ctl.classList.add('is-drag'); document.documentElement.classList.add('is-pulling'); ctl.insertAdjacentHTML('beforeend', '<span class="delta" aria-hidden="true">0</span>'); }
+        const speed = f.step * (e.shiftKey ? 10 : e.altKey ? .1 : 1); d.sum += (e.clientX - d.last) * speed; d.last = e.clientX;
+        const grid = f.step * (e.altKey ? .1 : 1), by = Math.round(d.sum / grid) * grid; put(k, d.from.map((v) => v + by));
+        const got = clean(f.v[0] - d.from[0]); ctl.querySelector('.delta').textContent = `${got > 0 ? '+' : ''}${show(got)}`; });
+      h.addEventListener('pointerup', () => { if (!d) return; const was = d; stop(); if (was.on) { swallow = true; setTimeout(() => { swallow = false; }); keep(k, was.from); ui.say(`${f.name} ${input.getAttribute('aria-valuetext')}`); } else { input.focus(); input.select(); } });
+      h.addEventListener('pointercancel', () => { if (d) { const was = d; stop(); if (was.on) put(k, was.from); } });
+      h.addEventListener('click', (e) => { if (swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
+    }
+    const stop = () => { d = null; ctl.classList.remove('is-drag'); document.documentElement.classList.remove('is-pulling'); ctl.querySelector('.delta')?.remove(); };
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && d?.on) { e.preventDefault(); const was = d.from; stop(); put(k, was); } });
+    function finish() { if (!f.typed) return; f.typed = false; const text = input.value.trim(), n = Number(text.replace('\u2212', '-').replace(',', '.').replace(/[^\d.+-]/g, '')); const before = [...f.v];
+      if (!text || Number.isNaN(n) || !/\d/.test(text)) { paint(k); say(text ? `“${text}” is not a number, so ${f.name.toLowerCase()} stays as it was.` : ''); return; }
+      put(k, f.v.map(() => n), show(n)); keep(k, before); }
+    input.addEventListener('focus', () => { if (!f.typed) input.select(); }); input.addEventListener('input', () => { f.typed = true; }); input.addEventListener('blur', finish);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { finish(); input.select(); }
+      else if (e.key === 'Escape' && f.typed) { f.typed = false; paint(k); input.select(); say(''); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); finish(); const before = [...f.v], by = f.step * (e.shiftKey ? 10 : e.altKey ? .1 : 1) * (e.key === 'ArrowUp' ? 1 : -1); put(k, f.v.map((v) => v + by)); keep(k, before); input.select(); }
+    });
+  }
+  addEventListener('keydown', (e) => { if (!ui.isKey(e, 'mod+z') || Object.values(F).some((f) => f.typed)) return; const last = past.pop(); if (last) { e.preventDefault(); put(last[0], last[1]); say(`Undone. ${F[last[0]].name} is back.`); if (document.activeElement === F[last[0]].input) F[last[0]].input.select(); } });
+  for (const k of ['w', 'h', 'r', 'b']) make(k, $('main')); for (const k of ['lh', 'rot', 'mix', 'off']) make(k, $('forms'));
+  $('forms').children[3].insertAdjacentHTML('beforeend', '<p class="ui-help">Locked with the layer</p>'); $('forms').children[2].insertAdjacentHTML('beforeend', '<p class="ui-help">Two texts, 14 and 24. A drag moves both.</p>');
+  say(''); if (S === 'at-the-limit') put('w', [900], '900'); if (S === 'typing') F.w.input.focus();
+});
+</script>
+</body>
+</html>

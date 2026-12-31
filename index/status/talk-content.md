@@ -368,7 +368,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Close a thread `close-a-thread` | component | 33 | mapped |  | 0 of 3 | Stops new replies while the thread stays readable, now or at a set time |
 | Post by several people `collaboration-post` | flow | 33 | mapped |  | 0 of 3 | One post published under two or more names after each has agreed |
 | Fold-away part in a text `collapsible-block` | component | 33 | built | `accordions` | 0 of 2 | Hide details in a document until opened |
-| Points, ranks and roles in a community `community-reputation` | component | 33 | mapped |  | 0 of 3 | Show who is trusted and what they may do |
+| Points, ranks and roles in a community `community-reputation` | component | 33 | built | `badges-and-streaks` | 2 of 3 | Show who is trusted and what they may do |
 | Fields at the top of a page `document-properties-block` | component | 33 | reviewed | `team-wiki-pages` | 1 of 2 | Owner, state and date of a page, usable in lists |
 | Who opened my document `document-tracking` | screen | 33 | reviewed | `share-dialogs` | 1 of 3 | See if and how long a sent paper was read |
 | Sender and authenticity details `email-sender-details` | component | 33 | mapped |  | 0 of 3 | Show who really sent a mail and whether it can be trusted |
@@ -381,7 +381,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Black out text `redaction` | screen | 33 | reviewed | `file-viewers` | 1 of 5 | Hide names before a paper is passed on |
 | TV programme guide `tv-programme-guide` | page | 33 | built | `streaming-homes` | 1 of 4 | Grid of channels by time with what is on now |
 | Upgrade guide `upgrade-guide` | page | 33 | reviewed | `changelog-pages` | 1 of 1 | Move from an old version to the new one |
-| Border picker `border-picker` | component | 32 | mapped |  | 0 of 3 | Choose which sides of a cell, table or paragraph get a line, and how it looks |
+| Border picker `border-picker` | component | 32 | built | `table-borders-and-styles` | 3 of 3 | Choose which sides of a cell, table or paragraph get a line, and how it looks |
 | Client photo gallery `client-photo-gallery` | page | 32 | mapped |  | 0 of 6 | Give a customer pictures to pick from and download |
 | E-book reader `ebook-reader` | screen | 32 | mapped |  | 0 of 4 | Read a whole book with your place kept |
 | Mark own post as sensitive `own-content-rating` | component | 32 | mapped |  | 0 of 4 | The person who posts says that it holds nudity, violence or a spoiler, so others can filter it |
@@ -390,7 +390,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Play queue `play-queue` | component | 32 | reviewed | `video-pages` | 1 of 2 | See and change what plays next |
 | Presenter view `presenter-view` | screen | 32 | mapped |  | 0 of 2 | Notes, next slide and clock for the speaker only |
 | Screen recorder `screen-recorder` | screen | 32 | built | `uploads` | 1 of 6 | Record the screen with your voice |
-| Table style gallery `table-style-gallery` | component | 32 | mapped |  | 0 of 2 | Give a whole table a ready look, with parts to switch on or off |
+| Table style gallery `table-style-gallery` | component | 32 | built | `table-borders-and-styles` | 3 of 3 | Give a whole table a ready look, with parts to switch on or off |
 | Accessibility check panel `accessibility-check-panel` | component | 31 | mapped |  | 0 of 3 | Faults with their place and the rule behind them |
 | Bulk rename `bulk-rename` | screen | 31 | mapped |  | 0 of 2 | Rename many files by a rule, with a preview |
 | Export or archive a conversation `chat-export` | flow | 31 | mapped |  | 0 of 3 | Take a chat out as a file, for records or proof |

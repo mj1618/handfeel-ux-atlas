@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a person to look again</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; }
+.facts { border-top: 1px solid var(--line); } .facts > li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; } .facts .q { grid-column: 2; } .facts .ui-btn { grid-column: 3; grid-row: 1 / 3; align-self: center; } .facts > li > svg { margin-top: 1px; color: var(--text-muted); } .facts .bad > svg { color: var(--bad); } .facts .bad b { font-weight: var(--fw-strong); } .facts b { font-weight: var(--fw-regular); }
+.fix { grid-column: 2 / -1; display: grid; gap: 16px; padding: 12px 0 8px; max-width: 420px; } .ui-drop b { font-weight: var(--fw-medium); }
+@media (max-width: 640px) { .facts .bad:not(.is-open) > .ui-btn { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 8px; } .fix { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main>
+<div data-view="no" class="g" style="gap:28px"><div><h1 tabindex="-1">You have too many staff for the free place</h1><p class="lead">That is what we have on record. Is it wrong? A person looks at it again.</p></div>
+  <ul class="facts" id="facts"><li class="bad" id="row"><i data-ui-icon="x-circle"></i><b>34 staff</b><span class="q">The limit is 19. From the business register, July 2025.</span><button class="ui-btn ui-btn--primary" type="button" id="wrong">This is wrong</button>
+      <form id="fix" class="fix" hidden novalidate><div class="ui-field "><label class="ui-label" for="staff">How many staff do you have now?</label><input class="ui-input" id="staff" aria-describedby="staff-e" inputmode="numeric" autocomplete="off"><p class="ui-error" id="staff-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="why">What changed? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" rows="2" maxlength="300"></textarea></div>
+        <div class="ui-field"><label class="ui-drop ui-drop--sm"><i data-ui-icon="paperclip"></i><b id="f-n">Add proof, such as a payroll page</b><input type="file" id="file" aria-label="Add proof, such as a payroll page"></label><p class="ui-help">Not a must, but it makes the answer faster.</p></div>
+        <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Ask Malik to look again</button><button class="ui-btn ui-btn--lg" type="button" id="leave">Cancel</button></div></form></li>
+    <li><i data-ui-icon="check"></i><b>In Victoria</b><span class="q">6 King Street, Fitzroy</span></li><li><i data-ui-icon="check"></i><b>Trading for at least 12 months</b><span class="q">Since March 2019</span></li></ul>
+  <p class="q">All correct? You can still <a class="ui-link" href="#paid" id="paid">take a paid place for $480</a>.</p></div>
+<div data-view="sent" hidden class="g" style="gap:24px"><div><h1 tabindex="-1">Malik looks at it by Tuesday 5 January</h1><p class="lead" id="s-lead"></p></div><p>We keep a place for you until then. The answer comes by email to priya@northside.example.</p><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="undo">Take it back</button></div></div>
+<div data-view="yes" hidden class="g" style="gap:24px"><div><h1 tabindex="-1">You were right. The free place is yours</h1><p class="lead">Malik Osei checked your payroll page: 12 staff. We corrected our record.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="on">Carry on with my application</button></div></div>
+<div data-view="stays" hidden class="g" style="gap:24px"><div><h1 tabindex="-1">It stays a no, and here is why</h1><p class="lead">Malik Osei counted 23 people on your payroll page. Casual staff count too, and the limit is 19.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="paid2">Take a paid place, $480</button><button class="ui-btn ui-btn--lg" type="button" id="up">Ask his manager</button></div><p class="q">You can ask Rosa Lindqvist, who had no part in this, until Friday 29 January.</p></div>
+<div data-view="there" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="t-h"></h1><p class="lead" id="t-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="back"><i data-ui-icon="arrow-left"></i>Back</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+let now = 'no', file = '';
+const fix = on => { $('fix').hidden = !on; $('wrong').hidden = on; $('row').classList.toggle('is-open', on); };
+$('wrong').onclick = () => { fix(true); $('staff').focus(); ui.settle($('fix')); }; $('leave').onclick = () => { fix(false); $('wrong').focus(); };
+document.addEventListener('ui:files', e => { file = e.detail.files[0]?.name ?? ''; if (file) $('f-n').textContent = file; });
+const sent = pressed => { $('s-lead').textContent = `You said: ${$('staff').value} staff, not 34.${file ? ` With ${file}.` : ''}`; now = 'sent'; view('sent', pressed); };
+$('fix').addEventListener('submit', e => { e.preventDefault(); const v = $('staff').value.trim(), n = +v; if (!wrong($('staff'), !/^\d+$/.test(v) || !n ? 'Write a number, such as 12' : n > 19 ? `${n} is still over the limit of 19, so asking again would not help` : '')) return $('staff').focus(); const b = $('fix').querySelector('.ui-btn--primary'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); sent(true); }, 500); });
+$('undo').onclick = () => { now = 'no'; view('no', true); ui.toast('Taken back. Nobody looks at it now'); };
+const there = (h, l) => { $('t-h').textContent = h; $('t-lead').textContent = l; view('there', true); };
+[$('paid'), $('paid2')].forEach(b => { b.onclick = e => { e.preventDefault(); there('Paid place, Tuesday evenings', '$480 for each person, from 12 January. 5 places left.'); }; });
+$('up').onclick = () => there('Rosa Lindqvist looks at it by Friday 8 January', 'She gets everything you sent, so you do not write it again.'); $('on').onclick = () => there('Question 3 of 5', 'You are back where you stopped. Nothing was lost.'); $('back').onclick = () => view(now, true);
+document.addEventListener('ui:state', () => { const s = ui.state; now = 'no'; fix(s === 'correcting'); view('no'); if (s === 'being-looked-at') { $('staff').value = 12; file = 'payroll-november.pdf'; sent(); } if (s === 'answer-changed') { now = 'yes'; view('yes'); } if (s === 'answer-stays') { now = 'stays'; view('stays'); } });
+</script>
+</body>
+</html>

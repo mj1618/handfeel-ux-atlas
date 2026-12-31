@@ -95,6 +95,7 @@ It sits above the bottom bar, 56 px high: the customer, "Invoice not finished", 
 - [Small form dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Docked windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
+- Alternative to [History grouped by visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/history-by-visit.md) in Back, forward and history: Pages opened in one sitting are one entry with a name, and Continue takes you back in.
 
 ## Tested by agents, not by people
 

@@ -75,3 +75,4 @@ Paper and button first, the label below. No printer? stands beside the button be
 
 - [Return without an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-without-an-account.md) in Returns and refunds: Order number and email open the return. No sign-in, and a return number at the end.
 - [QR return code without printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/qr-return-code.md): One large code on your phone. The counter scans it and prints the label.
+- Alternative to [Parcel booking form with sizes in pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/parcel-booking-form.md) in Sending and redirecting parcels: Pick a size from pictures, then address, hand over and pay, with the price always in view.

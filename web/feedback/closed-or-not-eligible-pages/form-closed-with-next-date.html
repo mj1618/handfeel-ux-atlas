@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications are closed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; }
+.next { display: grid; gap: 2px; } .next b { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; }
+.foot { padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; justify-items: start; }
+@media (max-width: 640px) { .next b { font-size: 28px; line-height: 34px; } }
+</style>
+</head>
+<body>
+<main>
+<div class="g" style="gap:28px" data-view="closed"><div><h1 tabindex="-1" id="h"></h1><p class="lead" id="lead"></p></div>
+  <div class="next" id="next"><span id="n-t"></span><b id="n-d"></b><span class="q" id="n-q"></span></div>
+  <div class="acts" id="acts"></div>
+  <div class="foot"><button class="ui-link" type="button" id="mine-b" style="border:0;background:none;padding:0;cursor:pointer;font:inherit;min-height:24px" aria-expanded="false" aria-controls="mine">Already applied? See where it is</button>
+    <form id="mine" class="g" hidden novalidate style="width:min(400px,100%)"><div class="ui-field "><label class="ui-label" for="mail">Email you applied with</label><input class="ui-input" id="mail" aria-describedby="mail-e" type="email" autocomplete="email"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="acts"><button class="ui-btn">Show my application</button></div><div id="found" role="status"></div></form>
+    <p class="q">Questions? Call Malik Osei on <a class="ui-link" href="tel:+61355500142">(03) 5550 0142</a>, weekdays 9 am to 5 pm.</p></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+const CAL = `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="cal">${ui.icon('calendar')}Add to my calendar</button>`;
+// Each reason has its own sentence. "Closed" alone makes people think that they missed something.
+const WHY = {
+  default: ['Applications are closed', 'You could apply for the free bookkeeping course until Friday 18 December.', 'You can apply again from', 'Monday 1 February 2027', 'For the course that starts on Tuesday 6 April', CAL],
+  full: ['The course is full', 'All 20 places on the free bookkeeping course were taken by Friday 11 December, so we closed early.', 'You can apply again from', 'Monday 1 February 2027', 'For the course that starts on Tuesday 6 April. Last time it took 9 days to fill', CAL],
+  'not-open-yet': ['Applications are not open yet', 'You are early for the free bookkeeping course that starts on Tuesday 6 April.', 'You can apply from', 'Monday 1 February 2027, 9 am', 'Until Friday 12 March', CAL],
+  'no-next-date': ['Applications are closed', 'You could apply for the free bookkeeping course until Friday 18 December.', 'Next course', 'No date yet', 'We decide by Friday 29 January and put the date on this page', '<button class="ui-btn ui-btn--lg" type="button" data-ui-copy="https://harrow.example/bookkeeping">Copy the address of this page</button>'],
+  'ended-for-good': ['We no longer run this course', 'The last free bookkeeping course ended in November 2026.', 'Instead', 'Online bookkeeping lessons', 'Free, 6 lessons of 20 minutes, start any time', '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="lessons">Start the first lesson</button>'] };
+document.addEventListener('ui:state', () => { const w = WHY[ui.state] ?? WHY.default; ['h', 'lead', 'n-t', 'n-d', 'n-q'].forEach((id, i) => { $(id).textContent = w[i]; }); $('acts').innerHTML = w[5]; if (ui.state === 'already-applied') { open(true); $('mail').value = 'priya@northside.example'; look(); } });
+$('acts').addEventListener('click', e => { if (e.target.closest('#cal')) { const at = ui.state === 'not-open-yet' ? 'Applications open' : 'Apply again', ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Harrow//EN', 'BEGIN:VEVENT', 'UID:bookkeeping-2027@harrow.example', 'DTSTAMP:20261228T000000Z', 'DTSTART;VALUE=DATE:20270201', `SUMMARY:${at}: free bookkeeping course`, 'URL:https://harrow.example/bookkeeping', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'apply-1-february.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast('Calendar file saved. Open it to add Monday 1 February', { kind: 'good' }); }
+  if (e.target.closest('#lessons')) ui.toast('Lesson 1 opens here'); });
+const open = on => { $('mine').hidden = !on; $('mine-b').setAttribute('aria-expanded', on); };
+$('mine-b').onclick = () => { open($('mine').hidden); if (!$('mine').hidden) $('mail').focus(); };
+const look = () => { const v = $('mail').value.trim(); $('found').innerHTML = ''; if (!wrong($('mail'), /^\S+@\S+\.\S+$/.test(v) ? '' : 'Write the whole address, such as priya@northside.example')) return $('mail').focus(); $('found').innerHTML = /^priya@/i.test(v) ? '<p><b>We have it.</b> Sent on Monday 14 December. You hear from us by Friday 8 January.</p>' : `<p>No application from ${esc(v)}. Try another address, or call us.</p>`; };
+$('mine').addEventListener('submit', e => { e.preventDefault(); look(); });
+</script>
+</body>
+</html>

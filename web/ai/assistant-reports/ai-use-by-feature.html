@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What AI is used for, and what it costs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .page { width: min(1200px, 100% - 64px); margin-inline: auto; padding-block: 28px 72px; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; } .head h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 860px) { .page { width: calc(100% - 32px); padding-top: 16px; } .head { margin-bottom: 16px; } .head > div:first-child { flex-basis: 100%; } .head h1 { font-size: 22px; line-height: 29px; } }
+  .f { border-top: 1px solid var(--line); } .f:last-child { border-bottom: 1px solid var(--line); } .f h2 { font-size: inherit; line-height: inherit; } .f h2 button { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 14px 0; display: grid; grid-template-columns: 220px minmax(0, 1fr) 90px 150px 20px; gap: 24px; align-items: center; cursor: pointer; } .f h2 button:hover { background: var(--wash-1); } .f .nm { font-size: 16px; line-height: 22px; font-weight: 600; } .f small { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); font-weight: 400; } .bar { height: 22px; border-radius: 3px; background: color-mix(in oklab, var(--c1) 26%, var(--surface)); display: block; min-width: 3px; } .bar i { display: block; height: 100%; border-radius: 3px; background: var(--c1); } .f .c { text-align: right; font-size: 16px; font-weight: 600; } .f .k { font-weight: 400; } .f [aria-expanded="true"] > .ui-icon { transform: rotate(180deg); } .is-off .bar i { background: transparent; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; margin-bottom: 8px; } .key span { display: inline-flex; gap: 8px; align-items: center; } .key .bar { width: 14px; height: 14px; display: block; } .key .bar i { width: 100%; } .low { color: var(--bad); font-weight: 600; }
+  .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; padding: 4px 0 24px; } .in h3 { font-size: 14px; line-height: 20px; margin: 0 0 8px; font-weight: 600; } .in .r { display: grid; grid-template-columns: 110px minmax(0, 1fr) 70px; gap: 12px; align-items: center; padding: 5px 0; } .in .r i { height: 8px; border-radius: 3px; background: var(--c1); display: block; } .in .r .num { text-align: right; } .set { display: grid; gap: 14px; align-content: start; }
+  @media (max-width: 860px) { .f h2 button { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 8px 12px; padding: 14px 0; } .f .bar { grid-column: 1 / -1; grid-row: 2; } .f .k { grid-column: 1 / -1; grid-row: 3; } .f h2 .ui-icon { grid-column: 3; grid-row: 1; } .f .k small { display: inline; margin-left: 10px; } .in { grid-template-columns: minmax(0, 1fr); padding-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><div><h1 id="h"></h1><p class="muted" id="sub"></p></div><span class="ui-segment" role="group" aria-label="Order" id="ord"><button aria-pressed="true" data-value="cost">By cost</button><button aria-pressed="false" data-value="kept">By what was thrown away</button></span></header>
+  <p class="key"><span><span class="bar"><i></i></span>Used by your team</span><span><span class="bar"></span>Thrown away</span></p>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, whole = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => `${Math.round(a / b * 100)}%`;
+/* ---- this option ---- */
+/* What the staff of Brightwell Supplies used AI for in December. "Kept" means: sent, published or saved. */
+const F = [
+  { id: 'reply', name: 'Replies to customers', cost: 142.3, uses: 1940, kept: 84, teams: [['Support', 142.3]], model: 'small' },
+  { id: 'product', name: 'Product texts', cost: 112.6, uses: 341, kept: 38, teams: [['Marketing', 106.4], ['Sales', 6.2]], model: 'large', small: 48 },
+  { id: 'sum', name: 'Summaries', cost: 64.5, uses: 452, kept: 91, teams: [['Sales', 33.9], ['Support', 26.5], ['Warehouse', 2.1], ['Marketing', 2]], model: 'small' },
+  { id: 'image', name: 'Pictures', cost: 38.7, uses: 71, kept: 22, teams: [['Marketing', 38.7]], model: 'large', small: 11 },
+  { id: 'inv', name: 'Reading invoices', cost: 36.2, uses: 264, kept: 97, teams: [['Finance', 36.2]], model: 'small' },
+  { id: 'ask', name: 'Questions about sales', cost: 8.9, uses: 91, kept: 66, teams: [['Sales', 6.1], ['Finance', 2.8]], model: 'small' } ].map((f) => ({ ...f, on: true }));
+let ord = ui.state === 'by-thrown-away' ? 'kept' : 'cost', open = ui.state === 'feature-open' ? 'product' : null; const lost = (f) => f.cost * (1 - f.kept / 100), max = Math.max(...F.map((f) => f.cost));
+if (ui.state === 'switched-off') F.find((f) => f.id === 'image').on = false;
+const per = (f) => `${ui.money(f.cost / (f.uses * f.kept / 100))} for each one kept`;
+function draw() {
+  const l = [...F].sort((a, b) => ord === 'cost' ? b.cost - a.cost : lost(b) - lost(a)), t = l[0], sum = F.reduce((n, f) => n + f.cost, 0), gone = F.reduce((n, f) => n + lost(f), 0);
+  $('#h').textContent = ord === 'cost' ? `${t.name} cost most: ${ui.money(t.cost)}` : `${ui.money(gone)} went into work nobody used`; $('#sub').textContent = `${ui.money(sum)} for AI in December, used ${whole(F.reduce((n, f) => n + f.uses, 0))} times`;
+  $('#list').innerHTML = l.map((f) => `<section class="f ${f.on ? '' : 'is-off'}" data-f="${f.id}"><h2><button type="button" id="b-${f.id}" aria-expanded="${open === f.id}" aria-controls="p-${f.id}"><span class="nm">${f.name}<small>${f.on ? `${whole(f.uses)} times` : 'Switched off today'}</small></span><span class="bar" style="width:${f.cost / max * 100}%"><i style="width:${f.kept}%"></i></span><span class="c num">${ui.money(f.cost)}</span><span class="k"><span class="${f.kept < 50 ? 'low' : ''}">${f.kept}% kept</span><small>${per(f)}</small></span>${icon('chevron-down')}</button></h2><div class="in" id="p-${f.id}" ${open === f.id ? '' : 'hidden'}><div><h3>Who</h3>${f.teams.map(([n, c]) => `<div class="r"><span>${n}</span><i style="width:${c / f.teams[0][1] * 100}%"></i><span class="num">${ui.money(c)}</span></div>`).join('')}</div><div class="set"></div></div></section>`).join('');
+  F.forEach(set);
+}
+function set(f) {
+  const el = $(`#p-${f.id} .set`); el.innerHTML = `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" ${f.on ? 'checked' : ''}><span class="ui-choice__text"><span>Everybody can use it</span><span class="ui-small ui-muted">Off hides the button for all teams</span></span></label>${f.small ? `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-m ${f.model === 'small' ? 'checked' : ''}><span class="ui-choice__text"><span>Use the smaller model</span><span class="ui-small ui-muted">Would save about $${f.small} a month. Look at ten results first.</span></span></label>` : ''}`;
+  const [a, b] = $$('input', el); a.onchange = () => { f.on = a.checked; const s = $(`[data-f="${f.id}"]`); s.classList.toggle('is-off', !f.on); $('.nm small', s).textContent = f.on ? `${whole(f.uses)} times` : 'Switched off today'; ui.toast(`${f.name} ${f.on ? 'is on again' : 'is off for everybody'}`, { action: 'Undo', onAction() { a.checked = !a.checked; a.onchange(); } }); };
+  if (b) b.onchange = () => { f.model = b.checked ? 'small' : 'large'; ui.toast(`${f.name} ${b.checked ? 'uses the smaller model from now on' : 'uses the large model again'}`); };
+}
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('h2 button'); if (!b) return; const id = b.closest('.f').dataset.f; open = open === id ? null : id; $$('.f').forEach((s) => { const on = s.dataset.f === open; $('h2 button', s).setAttribute('aria-expanded', on); $('.in', s).hidden = !on; }); });
+$('#ord').addEventListener('ui:change', (e) => { ord = e.detail.value; open = null; draw(); }); $$('#ord button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === ord)); draw();
+</script>
+</body>
+</html>

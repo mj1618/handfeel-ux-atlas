@@ -79,3 +79,4 @@ Each person is a block: name, days away, then the three buttons.
 - [Seat pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-pool.md): Seats bought, in use and free on top; give or take back a seat in each row below.
 - [Offboard a member](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
 - [Seat types per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-types.md): Set Full, Light or View for each person, and see what they lose and what the bill becomes.
+- Alternative to [AI use by person or team](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports/ai-use-by-person.md) in AI assistant reports: A table of people or teams: what they use AI for, days used, cost and limit.

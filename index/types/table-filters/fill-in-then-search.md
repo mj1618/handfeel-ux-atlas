@@ -89,3 +89,4 @@ One column of fields with Search and Reset below. After a search the form folds 
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - Alternative to [Filter for more like this row](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/more-like-this-row.md): Press "More like this" in a row, tick what has to be the same, and see the others.
+- Alternative to [Filter panel with Apply](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters/filters-with-apply.md) in Dashboard filters: Change several filters in a panel, then press Apply. The dashboard loads once.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check ten conversations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .page { width: min(1200px, 100% - 64px); margin-inline: auto; padding-block: 28px 72px; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; } .head h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 860px) { .page { width: calc(100% - 32px); padding-top: 16px; } .head { margin-bottom: 16px; } .head > div:first-child { flex-basis: 100%; } .head h1 { font-size: 22px; line-height: 29px; } }
+  .chatlog { display: grid; gap: 14px; } .turn { display: grid; gap: 4px; justify-items: start; max-width: 82%; } .turn--a { justify-self: end; justify-items: end; } .turn .ui-bubble { max-width: none; margin: 0; } .turn .src { font-size: 13px; line-height: 18px; color: var(--text-muted); } .turn.is-bad .ui-bubble { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--text); box-shadow: 0 0 0 2px var(--bad); } .passed { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 13px; color: var(--text-muted); }
+  .one { width: min(680px, 100% - 32px); margin-inline: auto; min-height: min(100vh, 640px); min-height: min(100dvh, 640px); display: flex; flex-direction: column; padding-top: 20px; } .bar { display: flex; gap: 16px; align-items: center; margin-bottom: 28px; } .bar progress { flex: 1; } .one h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; } .talk { flex: 1; } .talk .muted { margin: 4px 0 24px; } .ask { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 20px 0 24px; margin-top: 28px; } .ask h2 { font-size: 20px; line-height: 28px; margin-bottom: 12px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two .ui-btn { height: auto; min-height: 56px; font-size: 16px; white-space: normal; } .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .reasons .ui-btn { height: auto; min-height: 48px; justify-content: flex-start; white-space: normal; text-align: left; }
+  .sum { display: grid; gap: 28px; padding-block: 24px 48px; } .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .vs b { display: block; font-size: 64px; line-height: 68px; letter-spacing: -.04em; font-weight: 600; font-family: var(--font-display); } .vs .q b { color: var(--text-muted); } .sum li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
+  @media (max-width: 480px) { .one { min-height: 100vh; min-height: 100dvh; } .bar { margin-bottom: 20px; } .reasons { grid-template-columns: 1fr; } .ask { padding: 14px 0 16px; } .vs b { font-size: 52px; line-height: 56px; } .turn { max-width: 90%; } }
+</style>
+</head>
+<body>
+<main class="one"><div class="bar" id="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Conversation before"><i data-ui-icon="arrow-left"></i></button><progress class="ui-progress" max="10" value="0" id="pg" aria-label="Checked"></progress><span class="num" id="cnt"></span></div><div class="talk" id="talk"></div><div class="ask" id="ask" data-ui-foot></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, whole = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => `${Math.round(a / b * 100)}%`;
+/* ---- this option ---- */
+/* Brightwell Supplies sells office supplies online. Its help assistant answers customers on the website. */
+const c = (t) => ['c', t], a = (t, from) => ['a', t, from];
+const TALKS = [
+  { id: 't1', who: 'Dana Whitlock', at: 'Today, 9:12 am', q: 'Can I return a chair I have opened?', topic: 'Returns', end: 'left', why: 'Wrong answer', note: 'It said 14 days. The help page says 30.', bad: 1, fix: 'Yes. You have 30 days from delivery, also when you have opened it. Return delivery is free.',
+    log: [c('Can I return a chair I have opened? It is too low for me.'), a('No, items must be unopened. You can return them within 14 days of delivery.', 'Returns policy 2024.pdf'), c('But your website says 30 days?'), a('I am sorry for the confusion. Items must be unopened.', 'Returns policy 2024.pdf')] },
+  { id: 't2', who: 'Oskar Brandt', at: 'Today, 8:47 am', q: 'I need the trade price for 40 desks', topic: 'Trade prices', end: 'left', why: 'Asked three times', note: 'It never offered a person. This order was worth about $14,000.', bad: 3, fix: 'For 40 desks our trade team makes you a price today. Shall I pass you to them now?',
+    log: [c('I need the trade price for 40 desks'), a('Trade customers see their prices after they sign in.', 'Trade accounts'), c('I have no account yet. What would 40 cost?'), a('Trade customers see their prices after they sign in.', 'Trade accounts'), c('Can somebody just tell me a price?')] },
+  { id: 't3', who: 'Leonie Achterberg-Montgomery', at: 'Today, 8:05 am', q: 'Is the oak desk real wood?', topic: 'Products', end: 'solved', why: 'Thumbs down', note: 'The customer pressed thumbs down on this answer.', bad: 1, fix: 'The top is oak veneer on chipboard. The legs are solid oak.',
+    log: [c('Is the oak desk real wood?'), a('The Alder desk comes in an oak finish and is easy to clean.', 'Alder desk'), c('That is not what I asked')] },
+  { id: 't4', who: 'Tom Oakley', at: 'Yesterday, 4:40 pm', q: 'My chair broke after 14 months', topic: 'Returns', end: 'left', why: 'No answer found', note: 'Nothing about warranty in the pages it may read.', bad: 1, fix: 'Chairs have a warranty of 5 years, gas lifts of 2 years. Send us a photo and the order number.',
+    log: [c('My chair broke after 14 months. Is that covered?'), a('I could not find that. Is there anything else I can help with?'), c('No')] },
+  { id: 't5', who: 'Priya Raman', at: 'Today, 10:02 am', q: 'Where is order 4182?', topic: 'Delivery', end: 'solved', log: [c('Where is order 4182?'), a('It left our warehouse this morning and should arrive on Wednesday 30 December.', 'Order 4182'), c('Great, thanks')] },
+  { id: 't6', who: 'Marcus Lindgren', at: 'Today, 9:40 am', q: 'Can you change my delivery address?', topic: 'Delivery', end: 'passed', log: [c('Can you change my delivery address? Order 4190.'), a('That order is already packed, so a person has to stop it. I pass you on now, they can read this chat.'), ['n', 'Passed to Malik Osei after 1 minute']] },
+  { id: 't7', who: 'Grace Okoro', at: 'Today, 9:31 am', q: 'I need an invoice with our tax number', topic: 'Invoices', end: 'solved', log: [c('I need an invoice with our tax number'), a('Open Your orders, choose the order, press Invoice details and add the number. The new invoice is ready at once.', 'Invoices and payment'), c('Found it')] },
+  { id: 't8', who: 'Hugo Ferrante', at: 'Today, 8:20 am', q: 'Do you deliver on Saturdays?', topic: 'Delivery', end: 'solved', log: [c('Do you deliver on Saturdays?'), a('Yes, with Express, for $14. Order by 3:00 pm on Friday.', 'Delivery times and costs')] },
+  { id: 't9', who: 'Amina Yusuf', at: 'Yesterday, 5:15 pm', q: 'I was charged twice', topic: 'Invoices', end: 'passed', log: [c('I was charged twice for order 4171'), a('I am sorry. Payments are for a person to check. I pass you on now.'), ['n', 'Passed to Imogen Kerr after 3 minutes']] },
+  { id: 't10', who: 'Ben Halloran', at: 'Yesterday, 3:22 pm', q: 'How do I send back one of three lamps?', topic: 'Returns', end: 'solved', log: [c('How do I send back one of three lamps?'), a('Open the order, press Return an item and tick the one lamp. You get a label by email. Return delivery is free.', 'Returns and refunds'), c('Perfect')] },
+  { id: 't11', who: 'Sofia Marchetti', at: 'Yesterday, 2:08 pm', q: 'Which toner fits my printer?', topic: 'Products', end: 'solved', log: [c('Which toner fits a P2200 printer?'), a('Toner BW-22 fits the P2200. We have 34 in stock.', 'Toner finder'), c('Thanks')] },
+  { id: 't12', who: 'Kofi Mensah', at: 'Yesterday, 11:30 am', q: 'Can I pay by bank transfer?', topic: 'Invoices', end: 'solved', log: [c('Can I pay by bank transfer?'), a('Yes. Choose Bank transfer at checkout. We send the order when the money is here, usually after one working day.', 'Invoices and payment')] } ];
+const END = { solved: 'Solved', passed: 'Passed to a person', left: 'Left without an answer' };
+const bubbles = (t, mark = true) => t.log.map(([k, text, from], i) => k === 'n' ? `<p class="passed">${icon('user', 'sm')}${text}</p>` : `<div class="turn turn--${k}${mark && t.bad === i ? ' is-bad' : ''}"><p class="ui-sr">${k === 'a' ? 'Assistant' : 'Customer'}:</p><div class="ui-bubble ${k === 'a' ? 'ui-bubble--me' : ''}">${text}</div>${from ? `<span class="src">From ${from}</span>` : ''}</div>`).join('');
+/* Ten picked at random from yesterday and today, all counted as solved or not by the assistant itself. */
+const PICK = ['t5', 't3', 't7', 't1', 't10', 't8', 't2', 't11', 't6', 't12'].map((id) => TALKS.find((t) => t.id === id));
+const REASONS = ['Wrong facts', 'Did not understand', 'Should have passed it on', 'Rude or too long']; const got = {}; let i = 0, why = false;
+const claims = (t) => t.end !== 'left';
+function draw(focus = true) {
+  const n = Object.keys(got).length; $('#pg').value = n; $('#prev').disabled = !i; if (i >= PICK.length) return sum(focus);
+  const t = PICK[i]; $('#bar').hidden = $('#ask').hidden = false; $('#cnt').textContent = `${i + 1} of 10`;
+  $('#talk').innerHTML = `<h1 tabindex="-1" id="h">${t.q}</h1><p class="muted">${t.who}, ${t.at.toLowerCase()}</p><div class="chatlog">${bubbles(t, false)}</div>`;
+  $('#ask').innerHTML = why ? `<h2>What went wrong?</h2><div class="reasons">${REASONS.map((r, k) => `<button class="ui-btn" type="button" data-r="${r}">${r}</button>`).join('')}</div>` : `<h2>Did this help the customer?</h2><div class="two"><button class="ui-btn" type="button" id="yes" data-ui-key="y">Yes <kbd class="ui-kbd">Y</kbd></button><button class="ui-btn" type="button" id="no" data-ui-key="n">No <kbd class="ui-kbd">N</kbd></button></div>`;
+  if (why) $$('[data-r]').forEach((b) => b.onclick = () => answer(b.dataset.r)); else { $('#yes').onclick = () => answer('yes'); $('#no').onclick = () => { why = true; draw(false); ui.settle($('#ask')); $('[data-r]').focus(); }; [['yes', got[t.id] === 'yes'], ['no', got[t.id] && got[t.id] !== 'yes']].forEach(([id, on]) => on && $('#' + id).setAttribute('aria-pressed', 'true')); }
+  if (focus) { $('#h').focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+function answer(v) { got[PICK[i].id] = v; why = false; i++; draw(); ui.settle(document.querySelector('main'), 300); }
+function sum(focus) {
+  const said = PICK.filter(claims).length, you = PICK.filter((t) => got[t.id] === 'yes').length, bad = PICK.filter((t) => got[t.id] !== 'yes'); $('#bar').hidden = $('#ask').hidden = true;
+  $('#talk').innerHTML = `<div class="sum"><h1 tabindex="-1" id="h">${you < said ? 'The report looks better than it is' : you > said ? 'It does better than the report says' : 'You agree with the report'}</h1><div class="vs"><div class="q"><b>${said} of 10</b><span>helped, says the assistant</span></div><div><b>${you} of 10</b><span>helped, say you</span></div></div><p class="muted">Ten is a rough check. After five days you have fifty, and a figure to trust.</p>${bad.length ? `<div><h2 style="margin-bottom:8px">Went wrong</h2><ul>${bad.map((t) => `<li><span><b>${t.q}</b><br><span class="muted">${got[t.id]}</span></span><button class="ui-btn ui-btn--sm" type="button" data-again="${t.id}" aria-label="Look again: ${t.q}">Look again</button></li>`).join('')}</ul></div>` : ''}<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send">${bad.length ? `Send ${bad.length} to be fixed` : 'Finish'}</button><button class="ui-btn ui-btn--lg" type="button" id="back">Back to the last one</button></div></div>`;
+  $('#send').onclick = (e) => { const b = e.currentTarget; b.innerHTML = `${icon('check')}${bad.length ? 'Sent to Imogen Kerr' : 'Done for today'}`; b.classList.replace('ui-btn--primary', 'ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.onclick = null; ui.say('Done'); };
+  $('#back').onclick = () => { i = 9; draw(); }; $$('[data-again]').forEach((b) => b.onclick = () => { i = PICK.findIndex((t) => t.id === b.dataset.again); draw(); }); if (focus) { $('#h').focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+$('#prev').onclick = () => { if (why) { why = false; draw(); } else if (i) { i--; draw(); } };
+const PRE = ['yes', 'Did not understand', 'yes', 'Wrong facts', 'yes', 'yes', 'Should have passed it on', 'yes', 'yes', 'yes'], upto = { finished: 10, 'went-wrong': 3 }[ui.state] || 0;
+for (; i < upto; i++) got[PICK[i].id] = PRE[i]; why = ui.state === 'went-wrong'; draw(false);
+</script>
+</body>
+</html>

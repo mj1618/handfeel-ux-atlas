@@ -93,7 +93,7 @@ One column. The letters become a strip that scrolls sideways, stays on top and m
 - [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md): Shows every category with its count. Pick one to see the entries.
 - Alternative to [All collections page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-category-pages/all-collections.md) in Shop categories: menu and pages: Every category of the shop on one page, as pictures, in groups or from A to Z.
 - Alternative to [A to Z glossary](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/a-to-z-glossary.md) in Glossary pages: All terms on one page under their letter, with letters at the top to jump.
-- Alternative to [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-list.md) in Partner, sponsor and referral pages: A sentence for each sponsor: what it pays for, who it is, and a link.
+- Alternative to [Government services by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/government-services-by-topic.md) in Council and government websites: Nine topics, then what it is about, then the services. No office names on the way.
 
 ## Tested by agents, not by people
 

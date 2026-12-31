@@ -250,23 +250,23 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Random or suggest button `random-button` | element | 34 | mapped |  | 0 of 2 | Gives another suggestion or a chance pick |
 | Record button `record-button` | element | 34 | reviewed | `hold-slide-lock-voice-note` | 0 of 2 | Starts and stops a recording, plainly |
 | Salary or rate field `salary-field` | component | 34 | mapped |  | 0 of 2 | An amount with its period, or a range |
-| Drag a number to change it `scrub-number` | component | 34 | mapped |  | 0 of 4 | Pull sideways on a number, or click to type |
-| Height and weight field `body-measure-field` | component | 33 | mapped |  | 0 of 5 | Give a body measure in the units you think in |
+| Drag a number to change it `scrub-number` | component | 34 | built | `design-value-fields` | 1 of 5 | Pull sideways on a number, or click to type |
+| Height and weight field `body-measure-field` | component | 33 | built | `height-weight-age-fields` | 3 of 5 | Give a body measure in the units you think in |
 | Clock `clock` | element | 33 | mapped |  | 0 of 11 | The time now, here or in several places |
 | Dial `dial` | component | 33 | reviewed | `month-duration-dial` | 0 of 6 | Turn a round control to set a value |
-| Gradient editor `gradient-picker` | component | 33 | mapped |  | 0 of 4 | Set colours along a blend and its direction |
-| Age field `age-field` | component | 32 | mapped |  | 0 of 3 | Ask for an age, or ages of several people |
-| Angle field `angle-field` | component | 32 | mapped |  | 0 of 2 | Set a direction in degrees |
+| Gradient editor `gradient-picker` | component | 33 | built | `design-value-fields` | 3 of 5 | Set colours along a blend and its direction |
+| Age field `age-field` | component | 32 | built | `height-weight-age-fields` | 3 of 3 | Ask for an age, or ages of several people |
+| Angle field `angle-field` | component | 32 | built | `design-value-fields` | 1 of 3 | Set a direction in degrees |
 | Moving picture with pause `animated-image` | element | 32 | built | `videos-in-pages` | 1 of 2 | A short loop people can stop |
 | Colour sample with its code `colour-sample` | element | 32 | built | `brand-kits` | 1 of 3 | Shows one colour with a name or code to copy |
-| Drawing field `drawing-field` | component | 32 | mapped |  | 1 of 2 | Answer with a sketch or marks on a picture |
+| Drawing field `drawing-field` | component | 32 | built | `image-labelling` | 2 of 3 | Answer with a sketch or marks on a picture |
 | Eyedropper `eyedropper` | element | 32 | reviewed | `colour-pickers` | 0 of 3 | Take a colour from anything on screen |
 | Picture with a full text version `long-image-description` | component | 32 | mapped |  | 0 of 3 | Gives a complex picture in words nearby |
 | On-screen keyboard `onscreen-keyboard` | component | 32 | built | `on-screen-keyboards` | 5 of 7 | Type by touching drawn keys |
-| Opacity slider `opacity-control` | element | 32 | mapped |  | 0 of 1 | Sets how see-through something is |
+| Opacity slider `opacity-control` | element | 32 | built | `design-value-fields` | 1 of 1 | Sets how see-through something is |
 | Two logos together `partner-lockup` | element | 32 | mapped |  | 0 of 2 | Shows two bodies that share one service |
 | Vehicle plate or VIN field `plate-field` | component | 32 | mapped |  | 0 of 4 | Type a plate or chassis number and see the vehicle |
-| Ruler picker `ruler-picker` | component | 32 | mapped |  | 0 of 3 | Slide a ruler under a mark to set an amount |
+| Ruler picker `ruler-picker` | component | 32 | built | `height-weight-age-fields` | 2 of 3 | Slide a ruler under a mark to set an amount |
 | Button that acts by itself `timed-button` | component | 32 | mapped |  | 0 of 2 | Runs when its time is up unless stopped |
 | Cron field `cron-field` | component | 31 | built | `repeat-rules` | 2 of 4 | Write a machine schedule and read it back in words |
 | Amount with frequency `amount-with-frequency` | component | 30 | mapped |  | 0 of 1 | An amount and how often it is paid |

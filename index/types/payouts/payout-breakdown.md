@@ -73,6 +73,7 @@ The same ladder in one column. The order table turns into cards: number and amou
 
 - phone: Same ladder in one column, opened from the payout notification.
 - desktop: The export as a spreadsheet with one line per sale, fee and refund.
+- Equivalent to [Affiliate payouts by month](https://mj1618.github.io/handfeel-ux-atlas/index/types/tracked-links/affiliate-payouts-by-month.md) in Tracked links and affiliate earnings: Next payout and its day on top, then each month; open one to see the sum.
 
 ## Also consider
 

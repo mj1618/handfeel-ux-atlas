@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back button with a list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 760px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.app { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .bar .ui-btn[aria-disabled="true"] { color: var(--text-muted); background: var(--surface-2); border-color: var(--line); cursor: default; } .bar nav { display: flex; gap: var(--sp-1); margin-left: var(--sp-4); min-width: 0; }
+.page { padding: var(--sp-6); display: grid; gap: var(--sp-5); align-content: start; min-height: 380px; } .page .kind { color: var(--text-muted); }
+.go { width: 100%; display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .go:hover { background: var(--wash-1); } .go .ui-icon { flex: none; color: var(--text-muted); } .go span { flex: 1; min-width: 0; } .go small { color: var(--text-muted); font-size: var(--fs-13); }
+.links { display: grid; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .bar { padding: var(--sp-2) var(--sp-3); } .bar nav { margin-left: auto; } }
+.bar .held { background: var(--wash-3); } #back, #fwd { touch-action: manipulation; -webkit-touch-callout: none; user-select: none; } .bar .ui-btn-group { flex: none; }
+.ui-menu.was { width: 340px; } .was .ui-menu__item { min-height: 48px; } .was .ui-menu__item > .ui-icon { color: var(--text-muted); } .was .ui-menu__label { font-size: var(--fs-13); }
+.page { min-height: 560px; }
+@media (max-width: 640px) { .ui-menu.was { width: 100vw; } }
+</style>
+</head>
+<body>
+<main class="pg"><div class="app"><div class="bar">
+  <span class="ui-btn-group" id="grp"><button class="ui-btn ui-btn--lg ui-btn--icon" id="back"><i data-ui-icon="arrow-left"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" id="fwd"><i data-ui-icon="arrow-right"></i></button><button class="ui-btn ui-btn--lg ui-btn--icon" id="more" aria-label="Pages you came from" aria-haspopup="menu" aria-expanded="false"><i data-ui-icon="chevron-down sm"></i></button></span>
+  <nav aria-label="Main"><button class="ui-btn ui-btn--ghost" data-go="customers">Customers</button><button class="ui-btn ui-btn--ghost" data-go="owes">Reports</button></nav></div><div class="page" id="page"></div></div></main>
+<div class="ui-menu ui-menu--sheet was" id="was" popover aria-label="Pages"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+/* a small accounting app: eight pages that link to each other */
+const ICON = { Customer: 'building', Invoice: 'receipt', Quote: 'file', Report: 'chart', Project: 'folder', Product: 'box', List: 'users' };
+const PAGE = {
+  customers: { name: 'Customers', kind: 'List', to: ['bell', 'cedar', 'okafor', 'delta', 'fair', 'linden'] },
+  owes: { name: 'Who owes money', kind: 'Report', facts: [['Overdue', '$7,916.00'], ['Customers', '2']], to: ['inv76', 'inv81', 'cedar'] },
+  bell: { name: 'Bellbird Foods', kind: 'Customer', facts: [['Contact', 'Priya Raman'], ['Owes now', '$3,676.00']], to: ['inv76', 'q310', 'cold'] },
+  cedar: { name: 'Cedar Lane Bakery', kind: 'Customer', facts: [['Contact', 'Sofia Marino'], ['Owes now', '$4,240.00']], to: ['inv81', 'owes'] },
+  okafor: { name: 'Okafor and Daughters', kind: 'Customer', facts: [['Contact', 'Ada Okafor'], ['Owes now', '$0.00']], to: ['customers'] },
+  delta: { name: 'Delta Freight', kind: 'Customer', facts: [['Contact', 'Omar Haddad'], ['Owes now', '$0.00']], to: ['customers'] },
+  fair: { name: 'Fairview Hotel', kind: 'Customer', facts: [['Contact', 'Chloe Martin'], ['Owes now', '$0.00']], to: ['customers'] },
+  linden: { name: 'Linden Architects International', kind: 'Customer', facts: [['Contact', 'Paul Weber'], ['Owes now', '$0.00']], to: ['customers'] },
+  inv76: { name: 'INV-2176', kind: 'Invoice', of: 'Bellbird Foods', facts: [['Amount', '$3,676.00'], ['Due', '25 December, 3 days ago']], to: ['bell', 'cold'] },
+  inv81: { name: 'INV-2181', kind: 'Invoice', of: 'Cedar Lane Bakery', facts: [['Amount', '$4,240.00'], ['Due', '21 December, 7 days ago']], to: ['cedar', 'owes'] },
+  q310: { name: 'Quote Q-310', kind: 'Quote', of: 'Bellbird Foods', facts: [['Amount', '$18,450.00'], ['Open until', '15 January']], to: ['shelf', 'bell'] },
+  cold: { name: 'Cold room fit-out', kind: 'Project', of: 'Bellbird Foods', facts: [['Hours so far', '46'], ['Ends', '30 January']], to: ['q310', 'inv76'] },
+  shelf: { name: 'Steel shelving, 2 m', kind: 'Product', facts: [['Price', '$310.00'], ['In stock', '24']], to: ['q310'] } };
+const sub = (k) => PAGE[k].kind + (PAGE[k].of ? `, ${PAGE[k].of}` : '');
+const link = (k) => `<button class="go" data-go="${k}">${ui.icon(ICON[PAGE[k].kind])}<span>${esc(PAGE[k].name)}</span><small>${PAGE[k].kind}</small></button>`;
+let filter = '';
+function page(k) {
+  const p = PAGE[k];
+  if (k === 'customers') { $('#page').innerHTML = `<h1 id="ph" tabindex="-1">Customers</h1><div class="ui-control"><i class="ui-icon"></i><input class="ui-input" type="search" id="filter" aria-label="Find a customer" placeholder="Find a customer" value="${esc(filter)}"></div><div class="links" id="hits"></div>`; $('#page i').replaceWith(document.createRange().createContextualFragment(ui.icon('search'))); hits(); $('#filter').oninput = (e) => { filter = e.target.value; hits(); }; return; }
+  $('#page').innerHTML = `<div><h1 id="ph" tabindex="-1">${esc(p.name)}</h1><p class="kind">${esc(sub(k))}</p></div><dl class="ui-dl ui-dl--start">${p.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div class="links">${p.to.map(link).join('')}</div>`;
+}
+function hits() { const l = PAGE.customers.to.filter((k) => ui.matches(PAGE[k].name, filter)); $('#hits').innerHTML = l.map(link).join('') || '<p class="ui-muted" style="padding:12px 8px">No customer by that name.</p>'; }
+let stack = [['owes', 96], ['cedar', 91], ['inv81', 88], ['customers', 52], ['bell', 50], ['q310', 31], ['shelf', 24], ['cold', 12], ['inv76', 0]].map(([k, m]) => ({ k, m })), at = 8;
+if (ui.state === 'forward-list') at = 4; if (ui.state === 'first-page') { stack = [{ k: 'customers', m: 0 }]; at = 0; }
+const when = (m) => m < 1 ? 'just now' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+const list = (d) => (d < 0 ? stack.slice(0, at).map((s, i) => [s, i]).reverse() : stack.slice(at + 1).map((s, i) => [s, at + 1 + i])).slice(0, 10);
+function draw() {
+  page(stack[at].k); document.title = PAGE[stack[at].k].name;
+  for (const [id, d, w] of [['back', -1, 'Back'], ['fwd', 1, 'Forward']]) { const t = stack[at + d], b = $('#' + id); b.setAttribute('aria-disabled', !t); b.setAttribute('aria-label', t ? `${w} to ${PAGE[t.k].name}. Hold for a list` : `${w}, nothing there`); }
+  $('#more').setAttribute('aria-disabled', stack.length < 2);
+}
+function jump(i) { if (!stack[i]) return; at = i; draw(); scrollTo(0, 0); ui.say(PAGE[stack[at].k].name); }
+function open(k) { if (k === stack[at].k) return; stack = [...stack.slice(0, at + 1), { k, m: 0 }]; at++; draw(); scrollTo(0, 0); $('#ph').focus(); }
+const m = $('#was');
+function menu(d, by) {
+  const l = list(d); if (!l.length) return;
+  m.innerHTML = `<div class="ui-menu__label">${d < 0 ? 'Go back to' : 'Go forward to'}</div>` + l.map(([s, i]) => `<button class="ui-menu__item" data-to="${i}">${ui.icon(ICON[PAGE[s.k].kind])}<span class="ui-two"><span>${esc(PAGE[s.k].name)}</span><small>${esc(sub(s.k))}</small></span><span class="ui-menu__end">${when(s.m)}</span></button>`).join('');
+  ui.show(m, by, { from: $('#grp') });
+}
+m.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) { ui.hide(m); jump(+b.dataset.to); $('#back').focus(); } });
+m.addEventListener('toggle', (e) => $('#more').setAttribute('aria-expanded', e.newState === 'open'));
+for (const [id, d] of [['back', -1], ['fwd', 1]]) {
+  const b = $('#' + id); let timer = 0, held = false;
+  const end = () => { clearTimeout(timer); b.classList.remove('held'); };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; held = false; if (!list(d).length) return; b.classList.add('held'); timer = setTimeout(() => { held = true; }, 450); });
+  b.addEventListener('pointerup', () => { end(); if (held) setTimeout(() => menu(d, b)); }); for (const t of ['pointercancel', 'pointerleave']) b.addEventListener(t, () => { end(); if (t === 'pointerleave' && !b.matches(':active')) return; held = false; });
+  b.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!held) menu(d, b); });
+  b.addEventListener('click', () => { if (held) held = false; else jump(at + d); });
+  b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); menu(d, b); } });
+}
+$('#more').onclick = () => { if (m.matches(':popover-open')) ui.hide(m); else menu(at ? -1 : 1, $('#more')); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) open(b.dataset.go); });
+addEventListener('keydown', (e) => { const d = ui.isKey(e, 'alt+left') || ui.isKey(e, 'mod+[') ? -1 : ui.isKey(e, 'alt+right') || ui.isKey(e, 'mod+]') ? 1 : 0; if (d) { e.preventDefault(); jump(at + d); } });
+draw();
+if (['default', 'forward-list'].includes(ui.state)) addEventListener('load', () => setTimeout(() => menu(ui.state === 'default' ? -1 : 1, ui.state === 'default' ? $('#back') : $('#fwd')), 60));
+</script>
+</body>
+</html>

@@ -86,6 +86,7 @@ In a sheet from the bottom with the button fixed under it. Handles are 24 px in 
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Quick filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 - Alternative to [Range slider you can drag whole](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/drag-the-whole-span.md): Drag the block and both ends move together; the length stays the same.
+- Alternative to [Small charts as filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboard-filters/chart-slicer.md) in Dashboard filters: Small charts show how orders spread. Drag a range or press a bar to filter by it.
 
 ## Tested by agents, not by people
 

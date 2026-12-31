@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices grouped by problem</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 960px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.pg { max-width: 760px; }
+.group { display: grid; gap: var(--sp-3); padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+.group__head { display: flex; gap: var(--sp-3) var(--sp-5); align-items: start; justify-content: space-between; flex-wrap: wrap; } .group__head > div { flex: 1 1 280px; min-width: 0; } .group__head h2 { font-size: var(--fs-20); line-height: 28px; } .group__head p { color: var(--text-muted); }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; } .rows .ui-icon { flex: none; color: var(--text-muted); } .rows .who { flex: 1; min-width: 0; overflow-wrap: anywhere; } .rows .when { color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+.group .ui-row { align-items: center; justify-content: space-between; } .group .ui-status { white-space: normal; min-width: 0; }
+.fine { padding-top: var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); }
+@media (max-width: 640px) { .group__head .ui-btn { width: 100%; } .rows .code { display: none; } }
+</style>
+</head>
+<body>
+<main class="pg"><h1 id="h" tabindex="-1"></h1><div id="groups" class="pg" style="padding:0;margin:0"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+/* 52 devices of one shop company: the ones with a problem are written out, the rest are fine */
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' }, CODE = { Laptop: 'LT', Phone: 'PH', Tablet: 'TB', 'Card reader': 'CR' };
+const PROBLEM = {
+  lost: { name: 'Reported lost', bad: true }, enc: { name: 'Disk is not encrypted', bad: true }, os: { name: 'System is out of date', bad: true },
+  lock: { name: 'No screen lock', bad: true }, quiet: { name: 'Not seen for a month', bad: false } };
+const DAY = 1440, DEVICES = [
+  ['Phone', 31, 'Omar Haddad', 'lost', 2 * DAY], ['Laptop', 14, 'Priya Raman', 'enc', 4], ['Laptop', 22, 'Daniel Osei', 'enc', 95], ['Laptop', 9, 'Wilhelmina van der Straaten-Okonkwo', 'enc', DAY],
+  ['Phone', 18, 'Tom Baker', 'os', 12], ['Tablet', 3, 'Fitzroy shop floor', 'os', 2], ['Laptop', 27, 'Sofia Marino', 'os', 180], ['Phone', 40, 'Lena Vogel', 'lock', 25],
+  ['Laptop', 5, 'Victor Hale', 'quiet', 41 * DAY], ['Tablet', 7, 'Nobody', 'quiet', 63 * DAY], ['Phone', 11, 'Kate Dolan', 'quiet', 34 * DAY], ['Card reader', 6, 'Brunswick till 2', 'quiet', 37 * DAY],
+  ...'Mara Lindqvist|Anna Kowalski|Joe Carter|Mark Ellison|Grace Mensah|Nora Quinn|Sanjay Thapa|Chloe Martin|Isaac Cole|Helen Frost|Luca Ferri|Emily Tran|Zara Hussain|Freya Lind|Ben Ashby|Maria Santos'.split('|').flatMap((p, i) => [['Laptop', 50 + i, p, '', 3 + i * 7], ['Phone', 50 + i, p, '', 1 + i * 11]]),
+  ...['Fitzroy till 1', 'Fitzroy till 2', 'Fitzroy front door', 'Brunswick till 1', 'Brunswick front door', 'Warehouse desk'].map((p, i) => ['Card reader', i, p, '', 1 + i]), ['Tablet', 1, 'Brunswick shop floor', '', 6], ['Tablet', 2, 'Warehouse desk', '', 9],
+].map(([kind, n, who, problem, min]) => ({ id: `${CODE[kind]}-${String(n).padStart(3, '0')}`, kind, who, problem, min }));
+const ago = (m) => m < 60 ? `${m} min ago` : m < DAY ? `${Math.round(m / 60)} h ago` : m < 2 * DAY ? 'Yesterday' : `${Math.round(m / DAY)} days ago`;
+const first = (who) => who.split(' ')[0];
+const GROUPS = [
+  ['lost', 'was reported lost', 'were reported lost', 'Whoever has it can still open mail and files.', (n) => 'Lock it now', () => 'Locked. It takes effect when the phone is next online.'],
+  ['enc', 'has no disk encryption', 'have no disk encryption', 'If one is stolen, its files can be read.', (n) => `Ask ${n} people to turn it on`, (n) => `Asked ${n} people by email. We remind them on Thursday.`],
+  ['os', 'misses security updates', 'miss security updates', 'Everything since 3 November is missing.', (n) => `Update ${n} devices tonight`, (n) => `${n} devices update tonight at 11 pm.`],
+  ['lock', 'has no screen lock', 'have no screen lock', 'Anybody who picks it up can use it.', (n) => 'Ask Lena to set a code', () => 'Asked Lena by email. We remind her on Thursday.'],
+  ['quiet', 'has not been seen for a month', 'have not been seen for a month', 'They may be off, lost or in a drawer.', (n) => 'Make a check list', () => 'The list is in your tasks: “Find 4 devices”.']];
+const done = {};
+if (ui.state === 'some-done') { done.lost = done.enc = true; }
+if (ui.state === 'all-safe') DEVICES.forEach((d) => d.problem = '');
+function draw() {
+  const open = GROUPS.filter(([k]) => DEVICES.some((d) => d.problem === k) && !done[k]), left = open.reduce((n, [k]) => n + DEVICES.filter((d) => d.problem === k).length, 0), any = DEVICES.some((d) => d.problem);
+  $('#h').textContent = left ? `${many(left, 'device')} ${left === 1 ? 'needs' : 'need'} something from you` : any ? 'Everything is on its way' : 'All 52 devices are safe';
+  $('#groups').innerHTML = GROUPS.map(([k, one, more, why, act, did]) => {
+    const list = DEVICES.filter((d) => d.problem === k), n = list.length; if (!n) return '';
+    const what = n === 1 ? list[0].kind.toLowerCase() : new Set(list.map((d) => d.kind)).size === 1 ? list[0].kind.toLowerCase() + 's' : 'devices';
+    return `<section class="group" data-k="${k}"><div class="group__head"><div><h2>${n} ${what} ${n === 1 ? one : more}</h2><p>${done[k] ? '' : why}</p></div>${done[k] ? '' : `<button class="ui-btn${open[0][0] === k ? ' ui-btn--primary' : ''}" data-do="${k}">${act(n)}</button>`}</div>
+      ${done[k] ? `<p class="ui-row"><span class="ui-status ui-status--part">${did(n)}</span> <button class="ui-btn ui-btn--link" data-undo="${k}">Undo</button></p>` : `<ul class="rows">${list.map((d) => `<li>${ui.icon(ICON[d.kind])}<span class="who">${esc(d.who)}</span><span class="when"><span class="code">${d.kind} ${d.id}, </span>${ago(d.min).toLowerCase()}</span></li>`).join('')}</ul>`}</section>`; }).join('') + (any ? `<p class="fine">The other ${DEVICES.filter((d) => !d.problem).length} devices are safe.</p>` : '<p class="fine">Checked 4 minutes ago. You get an email when that changes.</p>');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do], [data-undo]'); if (!b) return;
+  const k = b.dataset.do || b.dataset.undo; done[k] = !!b.dataset.do; draw();
+  $(`[data-k="${k}"] button`)?.focus(); ui.settle($('#groups')); if (done[k]) ui.say($(`[data-k="${k}"] .ui-status`).textContent);
+});
+draw();
+</script>
+</body>
+</html>

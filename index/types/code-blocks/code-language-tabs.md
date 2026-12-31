@@ -78,3 +78,4 @@ A select with the language name replaces the tabs, so all languages are one pres
 - [Two-column API reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.
 - [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md): Switch between sections of the same page or record.
 - Alternative to [Install command to copy](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-command.md) in Download pages: One line for your terminal with a Copy button, for each system and package tool.
+- Alternative to [Preview and code tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/preview-code-tabs.md) in Component previews: One frame with two tabs: the live component, or its code.

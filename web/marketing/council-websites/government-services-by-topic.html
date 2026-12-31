@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder State Government: services</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; align-items: end; } h1 { font-size: 36px; line-height: 42px; }
+.topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 32px; } .topics button, .col button { appearance: none; border: 0; background: none; font: inherit; color: var(--text); text-align: left; width: 100%; cursor: pointer; } .topics button { border-top: 1px solid var(--line-press); padding: 18px 0 22px; display: grid; gap: 4px; align-content: start; height: 100%; } .topics b { font-size: var(--fs-20); line-height: 26px; letter-spacing: -.01em; } .topics button:hover b, .col button:hover { text-decoration: underline; } .topics button:focus-visible, .col button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.cols { display: grid; grid-template-columns: 220px 260px minmax(0, 1fr); margin-top: 28px; border-top: 1px solid var(--line); min-height: 460px; } .col { padding: 20px 24px 20px 0; } .col + .col { border-left: 1px solid var(--line); padding-left: 24px; } .col h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .col button { padding: 9px 10px; margin-left: -10px; border-radius: var(--r-md); } .col button[aria-current] { background: var(--wash-accent); font-weight: 600; }
+.pages li { border-top: 1px solid var(--line); padding: 12px 0; } .pages button { margin: 0; padding: 2px 0; font-size: var(--fs-16); font-weight: 500; line-height: 24px; } .pages li:first-child { border: 0; padding-top: 0; }
+.svc { max-width: 660px; } .svc .facts { margin: 24px 0; } .svc h1 { margin-top: 12px; } .gov { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 28px; } .back { display: none; }
+@media (max-width: 860px) { .head { grid-template-columns: minmax(0, 1fr); gap: 20px; } h1 { font-size: 28px; line-height: 34px; } .topics { grid-template-columns: minmax(0, 1fr); margin-top: 24px; } .topics button { padding: 14px 0; } .topics b { font-size: 18px; line-height: 24px; } .cols { grid-template-columns: minmax(0, 1fr); min-height: 0; margin-top: 16px; } .col { display: none; padding: 16px 0; } .col.is-on { display: block; } .col + .col { border: 0; padding-left: 0; } .col button { min-height: 44px; margin-left: 0; } .col .back { display: inline-flex; width: auto; margin: 0 0 8px -12px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x" id="home">Alder State Government</a></div></header>
+<main class="wrap" id="m"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const mark = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="currentColor"/><path d="M5 16q3-3 6 0t6 0 6 0M7 20.500q2.300-2.300 4.700 0t4.700 0 4.700 0M14 12V5m0 0 4 5h-4" fill="none" stroke="var(--on-accent)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', mark));
+/* this option */
+const p = (t, w, f) => ({ t, w, f }), T = [
+  ['Driving and transport', 'Licence, registration, public transport', { 'Driver licence': [p('Renew your driver licence', 'Takes 5 minutes, $62 for 5 years', [['Cost', '$62.00 for 5 years, $131.00 for 10'], ['You need', 'Licence number and a card'], ['Ready', 'Card in the post within 10 days']]), p('Replace a lost licence', 'Use a digital one the same day'), p('Book a driving test', 'Next free day: 11 January'), p('Change your address', 'Free')], 'Car registration': [p('Renew registration', 'By card, for 3, 6 or 12 months'), p('Sell or buy a car', 'Both do their part online'), p('Check a number plate', 'Is it registered, until when')], 'Trains and buses': [p('Get a travel card', 'Adults, students, seniors'), p('Ask for money back', 'When a train was over 30 minutes late')] }],
+  ['Work and money', 'Help between jobs, tax, small business', { 'Looking for work': [p('Get help between jobs', 'Payments and courses'), p('Free courses', 'Care, building, IT')], 'Paying the state': [p('Land tax', 'Who pays and how much'), p('Pay in parts', 'When a bill is too much at once')], 'Small business': [p('Start a business', 'Name, licence, tax in one form'), p('Grants for small firms', 'Three are open')] }],
+  ['Housing and renting', 'Bond, rent rises, buying a first home', { Renting: [p('Lodge or get back a bond', 'Free, about 3 days'), p('Is my rent rise allowed?', 'Four questions'), p('Repairs the owner will not do', 'What you can ask for')], 'Buying a home': [p('First home grant', 'Up to $10,000')], 'No place to stay': [p('A bed for tonight', 'Call 1800 555 0110 at any hour')] }],
+  ['Births, deaths and marriages', 'Certificates, names, weddings', { Certificates: [p('Get a birth certificate', '$54, by post in 7 days'), p('Get a marriage certificate', '$54')], Changes: [p('Change your name', 'Adults and children'), p('Register a birth', 'Within 60 days')] }],
+  ['Schools and children', 'Childcare, enrolling, support', { Schools: [p('Apply for a school place', 'By 15 January'), p('School dates', 'Terms and holidays')], 'Small children': [p('Find childcare', 'By suburb, with free places')] }],
+  ['Health and care', 'Hospitals, disability, older people', { 'Getting care': [p('Hospital waiting times', 'Now, near you'), p('Free dentist for children', 'Up to 17 years')], 'Help at home': [p('Carer payment', 'Who can get it')] }],
+  ['Law and safety', 'Report a crime, fines, courts', { Police: [p('Report something stolen', 'Get a number for your insurance')], Fines: [p('Pay or question a fine', 'Within 28 days')] }],
+  ['Land, water and parks', 'Fishing, camping, fire rules', { Outdoors: [p('Fishing licence', '$12 for a month'), p('Book a camp site', '64 parks')], Fire: [p('May I light a fire today?', 'By place')] }],
+  ['Having your say', 'Voting, complaints, open plans', { Voting: [p('Enrol to vote', 'From 16 years')], Complaints: [p('Complain about a service', 'Answer within 20 days')] }]];
+let t = -1, s = '', pg = null;
+const facts = (x) => x.f || [['Cost', 'Free'], ['You need', 'Your name, address and an ID'], ['Answer', 'By email within 5 working days']];
+function draw(focus) {
+  if (t < 0) $('#m').innerHTML = `<div class="head"><h1>Services and information</h1><div class="ui-combo" data-ui-combo id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" aria-label="Search all services" placeholder="Search all services"></div><div class="ui-listbox" role="listbox" aria-label="Services">${T.flatMap((x, i) => Object.entries(x[2]).flatMap(([k, l]) => l.map((y, j) => `<div class="ui-option" role="option" data-value="${i}|${k}|${j}"><span class="ui-two"><span>${y.t}</span><small>${x[0]}</small></span></div>`))).join('')}</div></div></div><div class="topics">${T.map((x, i) => `<button data-t="${i}"><b>${x[0]}</b><span class="ui-muted">${x[1]}</span></button>`).join('')}</div><div class="gov"><span class="ui-muted">The government itself</span><a class="ui-link" href="#x" data-leave="The department&#39;s site">Departments</a><a class="ui-link" href="#x" data-leave="Government news">News</a><a class="ui-link" href="#x" data-leave="Open plans">Open plans to comment on</a></div>`;
+  else if (pg) $('#m').innerHTML = `<div class="svc"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-b="0">All topics</a></li><li><a href="#x" data-b="1">${T[t][0]}</a></li><li><a href="#x" data-b="2">${s}</a></li></ol></nav><h1>${pg.t}</h1><p class="lead">${pg.w}</p><dl class="ui-dl ui-dl--start facts">${facts(pg).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start now</button><p class="ui-muted" style="margin-top:24px">Not online? Any service centre can do it with you. Find one: 13 00 55.</p></div>`;
+  else { const subs = T[t][2]; $('#m').innerHTML = `<h1>${T[t][0]}</h1><div class="cols"><nav class="col" aria-label="Topics"><h2>Topics</h2>${T.map((x, i) => `<button data-t="${i}" ${i === t ? 'aria-current="true"' : ''}>${x[0]}</button>`).join('')}</nav><nav class="col ${s ? '' : 'is-on'}" aria-label="${T[t][0]}"><button class="back ui-btn ui-btn--ghost" data-b="0"><i data-ui-icon="chevron-left"></i>All topics</button><h2>What is it about?</h2>${Object.keys(subs).map((k) => `<button data-s="${k}" ${k === s ? 'aria-current="true"' : ''}>${k}</button>`).join('')}</nav><section class="col ${s ? 'is-on' : ''}" aria-live="polite">${s ? `<button class="back ui-btn ui-btn--ghost" data-b="1"><i data-ui-icon="chevron-left"></i>${T[t][0]}</button><h2>${s}</h2><ul class="pages">${subs[s].map((x, i) => `<li><button data-p="${i}">${x.t}</button><p class="ui-muted">${x.w}</p></li>`).join('')}</ul>` : '<p class="ui-muted">Choose one on the left to see its services.</p>'}</section></div>`; }
+  if (focus === 'top') top1(); else if (focus) $(focus)?.focus(); }
+const wide = () => innerWidth > 860, push = () => history.pushState({ t, s, i: pg ? T[t][2][s].indexOf(pg) : -1 }, '');
+$('#m').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v) return; const [a, b, c] = v.split('|'); t = +a; s = b; pg = T[t][2][s][c]; push(); draw('top'); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-t],[data-s],[data-p],[data-b],#home,#go'); if (!b) return; if (b.tagName === 'A') e.preventDefault();
+  if (b.id === 'go') { b.setAttribute('aria-disabled', 'true'); b.textContent = 'Opens the form'; return ui.toast('The form starts here on the real site'); }
+  if (b.id === 'home' || b.dataset.b === '0') { t = -1; s = ''; pg = null; push(); return draw('top'); }
+  if (b.dataset.b === '1') { s = ''; pg = null; push(); return draw('top'); } if (b.dataset.b === '2') { pg = null; push(); return draw('top'); }
+  if (b.dataset.t) { t = +b.dataset.t; s = ''; pg = null; push(); return draw('top'); }
+  if (b.dataset.s) { s = b.dataset.s; push(); return draw(wide() ? `[data-s="${s}"]` : 'top'); }
+  pg = T[t][2][s][b.dataset.p]; push(); draw('top'); });
+addEventListener('popstate', (e) => { const o = e.state || { t: -1, s: '', i: -1 }; t = o.t; s = o.s; pg = o.i >= 0 ? T[t][2][s][o.i] : null; draw('top'); });
+document.addEventListener('ui:state', () => { t = -1; s = ''; pg = null; if (ui.state !== 'default') { t = 0; s = 'Driver licence'; } if (ui.state === 'service-page') pg = T[0][2][s][0]; draw(); });
+</script>
+</body>
+</html>

@@ -74,3 +74,4 @@ The same dialog in the middle, at almost full width, both buttons side by side.
 
 - [Alert dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
 - [Flags as badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/flag-badges.md): Warnings stand as badges beside the name: red to act on, amber for care, plain to know.
+- Alternative to [Blocking interaction alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-stop-dialog.md) in Medicines and interaction warnings: Signing opens a dialog: do not give these together. Order something else, or give a reason.

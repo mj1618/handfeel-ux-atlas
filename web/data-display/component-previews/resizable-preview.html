@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resizable preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.page { max-width: 1040px; margin: 0 auto; padding: var(--sp-8); }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.cap { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.frame { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.stage { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp-3); min-height: 200px; padding: var(--sp-8) var(--sp-5); background: var(--surface); }
+.src { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--bg); font: 400 var(--fs-13)/22px var(--font-mono); tab-size: 2; } .src code { font: inherit; padding: 0; background: none; } .src:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } h1 { font-size: 22px; } }
+
+/* ---- this option ---- */
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-4); } .head h1 { margin-right: auto; } .wide { min-width: 58px; text-align: right; color: var(--text-muted); }
+.room { position: relative; padding: 0 24px 0 0; border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; }
+.view { position: relative; width: 100%; } .scale { transform-origin: 0 0; } .paper { container-type: inline-size; min-height: 440px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.pull { position: absolute; top: 0; bottom: 0; left: 100%; display: grid; place-items: center; width: 24px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; } .pull::after { content: ""; width: 6px; height: 48px; border-radius: 3px; background: var(--line-field); } .pull:hover::after, .pull.is-held::after { background: var(--accent); } .pull:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-md); }
+.slide { display: none; }
+/* the example itself: it answers to the width of its frame, not of the window */
+.b { padding: 16px; } .b__head { display: grid; gap: 12px; } .b__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .b__do { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .b__figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; } .b__figs div { min-width: 0; } .b__figs dt { color: var(--text-muted); font-size: var(--fs-13); } .b__figs dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.b__rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .b__rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .b__rows li > :nth-child(2) { grid-row: 2; color: var(--text-muted); font-size: var(--fs-13); } .b__rows .ui-num { text-align: right; }
+@container (min-width: 480px) { .b { padding: 24px; } .b__head { display: flex; align-items: center; justify-content: space-between; } .b__do { display: flex; } }
+@container (min-width: 720px) { .b { padding: 32px; } .b__figs { grid-template-columns: repeat(4, 1fr); } .b__rows li { grid-template-columns: minmax(0, 1fr) 160px 120px; padding: 12px 0; } .b__rows li > :nth-child(2) { grid-row: auto; font-size: var(--fs-14); } }
+@media (max-width: 860px) { .room { padding-right: 0; } .pull { display: none; } .slide { display: flex; align-items: center; gap: 12px; margin-top: var(--sp-3); } .slide input { flex: 1; min-width: 0; } }
+@media (max-width: 480px) { .head .ui-segment { flex: 1; } .head .ui-segment > button { flex: 1; } .head h1 { flex: 1 0 60%; } }
+</style>
+</head>
+<body>
+<main class="page"><div class="head"><h1>Invoice overview</h1><button class="ui-btn" data-ui-copy="#src"><i data-ui-icon="copy"></i>Copy code</button><span class="ui-segment" role="group" aria-label="Width" id="size"><button data-value="375">Phone</button><button data-value="768">Tablet</button><button data-value="full">Full</button></span><output class="wide ui-num" id="wide"></output></div>
+  <div class="room" id="room"><div class="view" id="view"><div class="scale" id="scale"><div class="paper"><div class="b">
+    <div class="b__head"><h2>Invoices</h2><div class="b__do"><button class="ui-btn">Export</button><button class="ui-btn ui-btn--primary">New invoice</button></div></div>
+    <dl class="b__figs"><div><dt>Overdue</dt><dd>$1,816.40</dd></div><div><dt>Due this week</dt><dd>$975.00</dd></div><div><dt>Due later</dt><dd>$5,540.00</dd></div><div><dt>Paid this month</dt><dd>$3,132.50</dd></div></dl>
+    <ul class="b__rows"><li><span>Pellrowe Property Management Group</span><span>Due 18 December</span><span class="ui-num">$1,816.40</span></li><li><span>Okafor and Daughters</span><span>Due 30 December</span><span class="ui-num">$975.00</span></li><li><span>Bellbird Primary School</span><span>Due 8 January</span><span class="ui-num">$4,290.00</span></li></ul></div></div></div>
+    <button class="pull" id="pull" role="slider" aria-label="Width of the preview" aria-orientation="horizontal"></button></div></div>
+  <div class="slide"><label for="slide">Width</label><input class="ui-range" type="range" id="slide" min="320" max="1200" step="5"></div><span id="src" hidden></span></main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+/** Colours for a piece of markup: names of parts, texts and comments. Nothing else. */
+const paint = (code) => { let out = '', at = 0; for (const m of code.matchAll(/(\/\/[^\n]*|<!--[\s\S]*?-->)|("[^"\n]*")|(<\/?[A-Za-z][\w.]*|\/?>|\b(?:import|from|const|return|await|async|function|export)\b)/g)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; } return out + ui.escape(code.slice(at)); };
+/** A box of code is a stop for the Tab key only when it scrolls. */
+const watchScroll = new ResizeObserver((list) => list.forEach(({ target: p }) => { const wide = p.scrollWidth > p.clientWidth + 1; if (wide) { p.tabIndex = 0; p.setAttribute('role', 'region'); } else { p.removeAttribute('tabindex'); p.removeAttribute('role'); } }));
+/** Live examples answer: a button with data-try works for a second, says it is done, and is itself again. */
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (!b || b.dataset.on) return; const was = b.innerHTML; b.dataset.on = 1; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); b.innerHTML = `${ui.icon('check')}${b.dataset.try}`; ui.say(b.dataset.try); setTimeout(() => { b.innerHTML = was; delete b.dataset.on; }, 1600); }, 900); });
+
+/* ---- this option ---- */
+$('#src').textContent = '<Page>\n  <Page.Head title="Invoices">\n    <Button>Export</Button>\n    <Button kind="primary">New invoice</Button>\n  </Page.Head>\n  <Stats items={totals} columns={{ base: 2, wide: 4 }} />\n  <InvoiceList items={invoices} stackBelow={720} />\n</Page>';
+const room = $('#room'), view = $('#view'), scale = $('#scale'), pull = $('#pull'), MIN = 320; const small = () => matchMedia('(max-width: 860px)').matches;
+let want = { phone: 375, tablet: 768 }[ui.state] ?? (innerWidth < 640 ? 375 : 'full');
+const space = () => room.clientWidth - (small() ? 0 : 24), most = () => small() ? 1200 : space();
+const width = () => want === 'full' ? most() : Math.max(MIN, Math.min(most(), want));
+/* On a narrow screen a wider preview is drawn smaller, so it is always seen whole. */
+function draw() {
+  const w = Math.round(width()), z = Math.min(1, space() / w); view.style.width = `${w * z}px`; scale.style.width = `${w}px`; scale.style.transform = z < 1 ? `scale(${z})` : ''; view.style.height = z < 1 ? `${scale.offsetHeight * z}px` : '';
+  $('#wide').textContent = `${w} px`; $$('#size button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'full' ? want === 'full' : String(want) === b.dataset.value));
+  pull.setAttribute('aria-valuemin', MIN); pull.setAttribute('aria-valuemax', most()); pull.setAttribute('aria-valuenow', w); pull.setAttribute('aria-valuetext', `${w} pixels`); if (+$('#slide').value !== w) { $('#slide').value = w; }
+}
+const to = (w) => { want = w >= most() ? 'full' : Math.max(MIN, Math.round(w)); draw(); };
+$('#size').addEventListener('ui:change', (e) => { want = e.detail.value === 'full' ? 'full' : +e.detail.value; draw(); ui.say(`${Math.round(width())} pixels wide`); });
+pull.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); pull.focus(); pull.setPointerCapture(e.pointerId); pull.classList.add('is-held'); const from = e.clientX, w = width(), move = (m) => to(w + m.clientX - from), end = () => { pull.classList.remove('is-held'); pull.removeEventListener('pointermove', move); }; pull.addEventListener('pointermove', move); pull.addEventListener('lostpointercapture', end, { once: true }); });
+pull.addEventListener('dblclick', () => { want = 'full'; draw(); });
+pull.addEventListener('keydown', (e) => { const by = e.shiftKey ? 50 : 10, w = { ArrowLeft: width() - by, ArrowDown: width() - by, ArrowRight: width() + by, ArrowUp: width() + by, Home: MIN, End: most() }[e.key]; if (w === undefined) return; e.preventDefault(); to(w); });
+$('#slide').addEventListener('input', (e) => to(+e.target.value)); new ResizeObserver(draw).observe(room); draw();
+</script>
+</body>
+</html>

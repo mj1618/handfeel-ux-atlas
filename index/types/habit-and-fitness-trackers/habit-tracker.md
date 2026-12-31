@@ -79,3 +79,4 @@ The name stands above the small circles; today’s circle sits at the right edge
 - [Mood tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-tracker.md) in Food, mood and health diaries: Press one face a day; a calendar fills up and shows what goes with your good days.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
 - Alternative to [Water tracker with a filling glass](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/water-tracker.md): Press the glass, mug or bottle you drank and the big glass fills to your goal.
+- Alternative to [Streak counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/streak-counter.md) in Badges, ranks and streaks: Days in a row as one big number, the last seven days as dots, and today's button.

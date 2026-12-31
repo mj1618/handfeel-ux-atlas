@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text offer, first reply wins</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 920px; margin-inline: auto; gap: 24px; padding-block: 32px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; display: flex; gap: 10px; align-items: center; } h1 .ui-icon { color: var(--good); flex: none; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .head { display: grid; gap: 4px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+  .rows { list-style: none; margin: 8px 0 0; padding: 0; } .rows li { border-top: 1px solid var(--line); } .rows li:last-child { border-bottom: 1px solid var(--line); }
+  .rows label, .rows .r { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 4px; cursor: pointer; }
+  .rows .r { grid-template-columns: minmax(0, 1fr) auto; cursor: default; min-height: 60px; } .rows .won { font-weight: var(--fw-strong); }
+  .end { text-align: right; display: inline-flex; gap: 6px; align-items: center; } .won .end .ui-icon { color: var(--good); }
+  .msg { min-height: 128px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; } .acts .ui-btn { flex: 1 1 auto; } .rows label { min-height: 56px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="sub"></p></header>
+  <form id="compose" class="two" hidden>
+    <section><h2 id="to">Who gets the text</h2><ul class="rows" id="who" aria-labelledby="to"></ul></section>
+    <section class="ui-stack">
+      <div class="ui-field"><label class="ui-label" for="msg">Text message</label><textarea class="ui-textarea msg" id="msg" aria-describedby="msg-h"></textarea><p class="ui-help" id="msg-h">[Name] becomes each person’s first name.</p></div>
+      <div class="ui-field"><label class="ui-label" for="until">Offer ends</label><span class="ui-select"><select id="until"><option>12:00 pm</option><option selected>12:30 pm</option><option>1:00 pm</option></select></span></div>
+      <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send</button></div>
+    </section>
+  </form>
+  <section id="live" hidden><h2 id="live-h">Replies</h2><ul class="rows" id="replies" aria-labelledby="live-h"></ul><div class="acts" id="after" style="margin-top:20px"></div></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const P = [
+    { id: 1, n: 'Hannah Whitlock', d: 'Cut and colour, now Fri 8 Jan', on: 1 },
+    { id: 2, n: 'Daniel Okoro', d: 'Colour touch-up, now Tue 12 Jan', on: 1 },
+    { id: 3, n: 'Mei-Ling Castellanos-Fairweather', d: 'Cut, not booked yet', on: 1 },
+    { id: 4, n: 'Tom Brandt', d: 'Cut, now Wed 6 Jan', on: 1 },
+    { id: 5, n: 'Aisha Rahman', d: 'Mornings only', on: 0 },
+    { id: 6, n: 'Ben Achterberg', d: 'Asked yesterday, did not reply', on: 0 }];
+  const SAY = { wait: 'No reply yet', no: 'Cannot come', yes: 'Said yes first', gone: 'Told it is gone', late: 'Said yes later, told it is gone', stop: 'Told it is off', none: 'Did not reply' };
+  const text = () => `Hi [Name], a time opened up today at 2:00 pm with Priya at Marlow Hair. Reply YES by ${$('until').value} and it is yours. The first yes gets it. If not, your booking stays as it is.`;
+  let st, to, r, timers = [], own = false;
+  const later = (ms, f) => timers.push(setTimeout(f, ms)), stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const count = () => { const n = document.querySelectorAll('#who input:checked').length; $('send').textContent = n === 1 ? 'Send to 1 person' : `Send to ${n} people`; if (n) $('err').hidden = true; };
+  function compose(ids) {
+    stop(); st = 'compose'; $('compose').hidden = false; $('live').hidden = true;
+    $('h').textContent = 'Offer today, 2:00 pm'; $('sub').textContent = '90 minutes with Priya. The first person to say yes gets it.';
+    $('who').innerHTML = P.map((p) => `<li><label><input class="ui-check" type="checkbox" value="${p.id}" ${ids.includes(p.id) ? 'checked' : ''}><span class="ui-two"><span>${p.n}</span><small>${p.d}</small></span></label></li>`).join('');
+    if (!own) $('msg').value = text(); count();
+  }
+  function live(focus) {
+    const won = to.find((p) => r[p.id] === 'yes'), wait = to.filter((p) => r[p.id] === 'wait').length;
+    $('compose').hidden = true; $('live').hidden = false;
+    const u = $('until').value;
+    $('h').innerHTML = won ? `${ui.icon('check-circle')}<span>${won.n} has the 2:00 pm</span>` : st === 'over' ? 'Nobody took the 2:00 pm' : st === 'stopped' ? 'The offer is off' : `Waiting for ${wait === 1 ? '1 reply' : `${wait} replies`}`;
+    $('sub').textContent = won ? `Booked with Priya. ${won.d.includes('now') ? `The old time, ${won.d.split('now ')[1]}, is free again.` : ''}` : st === 'over' ? `The offer ended at ${u}. The time is still free.` : st === 'stopped' ? 'Everybody was told. The time is still free.' : `Sent 11:42 am. The offer ends at ${u}. The first yes is booked by itself.`;
+    $('replies').innerHTML = to.map((p) => { const k = r[p.id]; return `<li class="${k === 'yes' ? 'won' : ''}"><div class="r"><span class="ui-two"><span>${p.n}</span><small>${p.d}</small></span><span class="end ui-small ${k === 'yes' ? '' : 'ui-muted'}">${k === 'yes' ? ui.icon('check', 'sm') : ''}${SAY[k]}</span></div></li>`; }).join('');
+    $('after').innerHTML = won ? '<button class="ui-btn" data-do="undo">Undo the booking</button>' : st === 'over' || st === 'stopped' ? '<button class="ui-btn ui-btn--primary" data-do="again">Ask other people</button>' : '<button class="ui-btn" data-do="stop">Take the offer back</button>';
+    if (focus) $('h').focus();
+  }
+  function start(ids) {
+    to = P.filter((p) => ids.includes(p.id)); r = {}; to.forEach((p) => { r[p.id] = 'wait'; }); st = 'live'; live(true);
+    const has = (i) => r[i] === 'wait' && st === 'live', win = to.find((p) => p.id === 1) || to.find((p) => p.id !== 2 && p.id < 5);
+    later(2200, () => { if (has(2)) { r[2] = 'no'; live(); ui.say('Daniel Okoro cannot come'); } });
+    if (win) later(4600, () => { if (!has(win.id)) return; to.forEach((p) => { if (r[p.id] === 'wait') r[p.id] = 'gone'; }); r[win.id] = 'yes'; st = 'won'; live(); ui.say(`${win.n} said yes and is booked for 2:00 pm`); later(3000, () => { if (st === 'won' && r[4] === 'gone') { r[4] = 'late'; live(); } }); });
+    else later(6000, () => { to.forEach((p) => { if (r[p.id] === 'wait') r[p.id] = 'none'; }); st = 'over'; live(); ui.say('The offer ended. Nobody took it.'); });
+  }
+  $('who').addEventListener('change', count);
+  $('msg').addEventListener('input', () => { own = true; });
+  $('until').addEventListener('change', () => { if (!own) $('msg').value = text(); else $('msg').value = $('msg').value.replace(/by \d+:\d\d [ap]m/, `by ${$('until').value}`); });
+  $('compose').addEventListener('submit', (e) => { e.preventDefault(); const ids = [...document.querySelectorAll('#who input:checked')].map((x) => +x.value), bad = !ids.length ? 'Tick at least one person' : !$('msg').value.trim() ? 'Write the message first' : ''; $('err').hidden = !bad; if (bad) { $('err').querySelector('span').textContent = bad; (ids.length ? $('msg') : $('who').querySelector('input')).focus(); return; } start(ids); });
+  $('after').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset.do; stop();
+    if (d === 'stop') { to.forEach((p) => { if (r[p.id] === 'wait') r[p.id] = 'stop'; }); st = 'stopped'; live(true); }
+    if (d === 'undo') { const w = to.find((p) => r[p.id] === 'yes'); r[w.id] = 'stop'; st = 'stopped'; live(true); ui.toast(`${w.n} was told and has the old time back`); }
+    if (d === 'again') { const done = to.map((p) => p.id); compose(P.filter((p) => !done.includes(p.id)).map((p) => p.id)); $('h').focus(); }
+    ui.settle($('after'));
+  });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; stop(); own = false; $('until').value = '12:30 pm'; $('err').hidden = true; compose([1, 2, 3, 4]); if (s === 'default') return;
+    to = P.slice(0, 4); r = { waiting: { 1: 'wait', 2: 'no', 3: 'wait', 4: 'wait' }, taken: { 1: 'yes', 2: 'no', 3: 'gone', 4: 'late' }, 'nobody-replied': { 1: 'none', 2: 'no', 3: 'none', 4: 'no' } }[s]; st = { waiting: 'live', taken: 'won', 'nobody-replied': 'over' }[s]; if (r) live();
+  });
+</script>
+</body>
+</html>

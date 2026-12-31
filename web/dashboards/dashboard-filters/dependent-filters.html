@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependent dropdown filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1200px; margin: 0 auto; padding: 24px 32px 32px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .now { margin: 2px 0 0; color: var(--text-muted); } .now b { color: var(--text); font-weight: var(--fw-medium); }
+  .board { display: grid; gap: 28px; min-width: 0; } .board[aria-busy="true"] { color: var(--text-muted); }
+  .board .ui-stat dd { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .board .ui-stat small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+  .two h2 { margin: 0 0 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; font-variant-numeric: tabular-nums; }
+  .bars i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--c1); min-width: 2px; }
+  @media (max-width: 760px) { .page { padding: 16px 16px 24px; gap: 20px; } .two { grid-template-columns: minmax(0, 1fr); } }
+
+  .fbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 12px 0; border-block: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+  .f { display: grid; gap: 4px; min-width: 0; } .f > span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .f .ui-btn { min-width: 176px; justify-content: space-between; height: var(--h-lg); min-height: 40px; max-width: 100%; } .f .ui-btn > span { overflow: hidden; text-overflow: ellipsis; }
+  .f .ui-btn.is-set { background: var(--wash-accent); border-color: var(--primary); }
+  .fbar__end { margin-left: auto; display: flex; gap: 8px; }
+  .ui-menu__item { min-width: 200px; } .ui-menu__item[aria-checked="false"] .ui-icon:first-child { visibility: hidden; }
+  @media (max-width: 760px) { .fbar { display: grid; grid-template-columns: 1fr 1fr; position: static; } .f .ui-btn { min-width: 0; width: 100%; } .fbar__end { display: contents; } #reset { order: 9; grid-column: 1 / -1; } .fbar__end .ui-btn { align-self: end; } }
+
+  .chain { align-items: end; } .chain .f { flex: 0 1 220px; } .chain .f .ui-btn { width: 100%; min-width: 0; } .chain .sep { height: 40px; display: grid; place-items: center; color: var(--text-muted); }
+  .moved { flex: 1 0 100%; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-13); }  .moved .ui-btn { padding: 0; }
+  @media (max-width: 760px) { .fbar.chain { grid-template-columns: minmax(0, 1fr); gap: 8px; } .chain .sep { display: none; } .chain .f { grid-template-columns: 64px minmax(0, 1fr); align-items: center; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Sales, last 30 days</h1>
+  <div class="fbar chain" role="group" aria-label="Filters for the whole dashboard">
+    <div class="f"><span id="state-l">State</span><button class="ui-btn" type="button" id="state" data-ui-menu="state-m" aria-describedby="state-l"><span></span><i data-ui-icon="chevron-down sm"></i></button></div><span class="sep" aria-hidden="true"><i data-ui-icon="chevron-right sm"></i></span>
+    <div class="f"><span id="shop-l">Shop</span><button class="ui-btn" type="button" id="shop" data-ui-menu="shop-m" aria-describedby="shop-l"><span></span><i data-ui-icon="chevron-down sm"></i></button></div><span class="sep" aria-hidden="true"><i data-ui-icon="chevron-right sm"></i></span>
+    <div class="f"><span id="till-l">Till</span><button class="ui-btn" type="button" id="till" data-ui-menu="till-m" aria-describedby="till-l"><span></span><i data-ui-icon="chevron-down sm"></i></button></div>
+    <div class="fbar__end"><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="reset" hidden>Reset</button></div>
+    <p class="moved" id="moved" role="status" hidden></p>
+  </div>
+  <div class="ui-menu ui-menu--sheet" id="state-m" popover aria-label="State"></div><div class="ui-menu ui-menu--sheet" id="shop-m" popover aria-label="Shop"></div><div class="ui-menu ui-menu--sheet" id="till-m" popover aria-label="Till"></div>
+  <div class="board" id="board"></div>
+</main>
+<script>
+  const STATES = { vic: 'Victoria', nsw: 'New South Wales', tas: 'Tasmania', sa: 'South Australia' };
+  const SHOPS = [['geelong', 'Geelong', 'vic', 1.32], ['ballarat', 'Ballarat', 'vic', 0.94], ['bendigo', 'Bendigo', 'vic', 0.81], ['newcastle', 'Newcastle', 'nsw', 1.18], ['wollongong', 'Wollongong', 'nsw', 0.9], ['hobart', 'Hobart', 'tas', 1.05], ['launceston', 'Launceston', 'tas', 0.62], ['adelaide', 'Adelaide', 'sa', 1.41]].map(([id, name, state, size]) => ({ id, name, state, size }));
+  const CATS = { furniture: 'Furniture', lighting: 'Lighting', kitchen: 'Kitchen', textiles: 'Textiles' }, CHANNELS = { shop: 'In the shop', online: 'Online' }, TILLS = { front: 'Front till', back: 'Back till', collect: 'Pick-up desk' };
+  const BINS = [.13, .2, .19, .15, .11, .08, .06, .04, .025, .015], STEP = 50; // share of orders by value, in steps of $50
+  const SEASON = [.82, .8, .9, .92, .98, .9, .88, .93, 1, 1.08, 1.3, 1.42], WEEK = [.9, .72, .78, .86, 1, 1.2, 1.54], MONTHS = ui.date.MONTHS.map((m) => m.slice(0, 3));
+  const hash = (...k) => { let h = 2166136261; for (const c of k.join('|')) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) / 2 ** 32; };
+  const FIRST = Date.UTC(2025, 0, 1), day = (iso) => Math.round((Date.parse(iso + 'T00:00:00Z') - FIRST) / 864e5), TODAY = day('2026-12-28');
+  const DAYS = Array.from({ length: TODAY + 1 }, (_, i) => { const d = new Date(FIRST + i * 864e5); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), w: d.getUTCDay() }; });
+  for (const s of SHOPS) {
+    const norm = (keys, base) => { const r = keys.map((k, i) => base[i] * (0.7 + 0.6 * hash(s.id, k))), t = r.reduce((a, b) => a + b); return Object.fromEntries(keys.map((k, i) => [k, r[i] / t])); };
+    s.cats = norm(Object.keys(CATS), [.22, .24, .31, .23]); s.channels = norm(Object.keys(CHANNELS), [.7, .3]); s.tills = norm(Object.keys(TILLS), [.55, .27, .18]); s.bins = Object.values(norm(BINS.map((_, i) => 'v' + i), BINS));
+    s.days = DAYS.map((d, i) => 19 * s.size * SEASON[d.m] * WEEK[d.w] * (d.y === 2026 ? 1.07 : 1) * (0.8 + 0.4 * hash(s.id, i)));
+  }
+  /** Adds up what is chosen. An empty or missing list means all of them. */
+  function sum(f) {
+    const has = (list, k) => !list?.length || list.includes(k), part = (shares, list) => Object.entries(shares).reduce((t, [k, v]) => t + (has(list, k) ? v : 0), 0);
+    const [from, to] = f.span, [lo, hi] = f.value ?? [0, 500], out = { orders: 0, sales: 0, days: [] };
+    for (let i = from; i <= to; i++) out.days.push(0);
+    for (const s of SHOPS) {
+      if (!has(f.shops, s.id) || (f.state && s.state !== f.state)) continue;
+      let n = 0, money = 0; s.bins.forEach((v, b) => { const a = Math.max(lo, b * STEP), z = Math.min(hi, (b + 1) * STEP); if (z > a) { const p = v * (z - a) / STEP; n += p; money += p * (a + z) / 2; } });
+      const k = part(s.cats, f.cats) * part(s.channels, f.channels) * part(s.tills, f.tills);
+      for (let i = Math.max(0, from); i <= to; i++) if (has(f.week, DAYS[i].w)) { const o = s.days[i] * k; out.orders += o * n; out.sales += o * money; out.days[i - from] += o * money; }
+    }
+    return out;
+  }
+  const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU'), whole = (n) => Math.round(n).toLocaleString('en-AU');
+  const span = (a, b) => [day(a), Math.min(TODAY, day(b))], dayText = (i) => `${DAYS[i].d} ${MONTHS[DAYS[i].m]}`;
+  const names = (list, all, none) => { const n = list.map((k) => all[k]); return !n.length ? none : n.length === 1 ? n[0] : n.length === 2 ? n.join(' and ') : `${n.length} ${none.split(' ').slice(2).join(' ')}`; };
+  const SHOP = Object.fromEntries(SHOPS.map((s) => [s.id, s.name]));
+
+  /** The dashboard itself: three figures, sales over time, one list. The filters above only change `f`. */
+  function board(el, f, { by = 'cats', title, rows, note = '' } = {}) {
+    if (!el.firstChild) el.innerHTML = '<dl class="ui-stats"></dl><div class="two"><section><h2></h2><figure class="ui-chart"></figure></section><section><h2></h2><ul class="bars"></ul></section></div>';
+    const [from, to] = f.span, now = sum(f), back = from >= 365 ? sum({ ...f, span: [from - 365, to - 365] }) : null, was = (k) => (back ? `<span class="ui-delta">${k} a year ago</span>` : ''), avg = (x) => (x.orders ? x.sales / x.orders : 0);
+    el.querySelector('.ui-stats').innerHTML = [['Sales', cash(now.sales), back && cash(back.sales)], ['Orders', whole(now.orders), back && whole(back.orders)], ['Average order', cash(avg(now)), back && cash(avg(back))]].map(([a, b, c]) => `<div class="ui-stat"><dt>${a}</dt><dd>${b} ${c ? was(c) : ''}</dd></div>`).join('') + note;
+    const long = to - from + 1, labels = [], values = [], unit = long > 120 ? 'month' : long > 45 ? 'week' : 'day';
+    now.days.forEach((v, k) => { const d = DAYS[from + k]; if (!k || unit === 'day' || (unit === 'week' ? k % 7 === 0 : d.d === 1)) { labels.push(unit === 'month' ? MONTHS[d.m] + (long > 370 ? ` ${String(d.y).slice(2)}` : '') : `${d.d} ${MONTHS[d.m]}`); values.push(0); } values[values.length - 1] += v; });
+    const [h1, h2] = el.querySelectorAll('h2'); h1.textContent = `Sales by ${unit}`; ui.chart(el.querySelector('figure'), { type: 'bar', format: 'money', title: h1.textContent, labels, series: [{ name: 'Sales', values: values.map(Math.round) }], height: 210 });
+    const list = rows ? rows(f) : (by === 'cats' ? Object.entries(CATS).filter(([k]) => !f.cats?.length || f.cats.includes(k)).map(([k, n]) => [n, sum({ ...f, cats: [k] }).sales]) : SHOPS.filter((s) => (!f.shops?.length || f.shops.includes(s.id)) && (!f.state || s.state === f.state)).map((s) => [s.name, sum({ ...f, shops: [s.id] }).sales])).sort((a, b) => b[1] - a[1]), most = Math.max(1, ...list.map((r) => r[1]));
+    h2.textContent = title ?? (by === 'cats' ? 'Sales by category' : 'Sales by shop'); el.querySelector('.bars').innerHTML = list.map(([n, v]) => `<li><span>${n}</span><span>${cash(v)}</span><i style="width:${(100 * v) / most}%"></i></li>`).join('');
+  }
+  const id = (x) => document.getElementById(x), S = ui.state;
+  const SPANS = { week: ['Last 7 days', TODAY - 6], month: ['Last 30 days', TODAY - 29], december: ['December 2026', day('2026-12-01')], quarter: ['This quarter', day('2026-10-01')], year: ['This year', day('2026-01-01')] };
+
+  /** A filter button and its menu. One choice closes it; ticks keep it open. */
+  const opt = (key, words, on, many) => `<button type="button" class="ui-menu__item" role="menuitem${many ? 'checkbox' : 'radio'}" aria-checked="${on}" data-v="${key}">${ui.icon('check')}<span>${words}</span></button>`;
+
+  let pick = { state: S === 'nothing-chosen' ? '' : 'vic', shop: S === 'default' || S === 'all-three' ? 'geelong' : '', till: S === 'all-three' ? 'front' : '' };
+  const every = (n) => (n === 1 ? 'The only shop' : n === 2 ? 'Both shops' : `All ${n} shops`);
+  const of = (state) => SHOPS.filter((s) => !state || s.state === state), shopOf = (k) => SHOPS.find((s) => s.id === k);
+  function draw() {
+    const n = of(pick.state).length;
+    id('state-m').innerHTML = opt('', 'All states', !pick.state) + Object.entries(STATES).map(([k, v]) => opt(k, `${v}`, pick.state === k)).join('');
+    id('shop-m').innerHTML = opt('', pick.state ? every(n) + ` in ${STATES[pick.state]}` : 'All 8 shops', !pick.shop) + (pick.state ? '<div class="ui-menu__sep"></div>' + of(pick.state).map((s) => opt(s.id, s.name, pick.shop === s.id)).join('') : Object.entries(STATES).map(([k, v]) => `<div class="ui-menu__label">${v}</div>` + of(k).map((s) => opt(s.id, s.name, pick.shop === s.id)).join('')).join(''));
+    id('till-m').innerHTML = opt('', 'All tills', !pick.till) + Object.entries(TILLS).map(([k, v]) => opt(k, v, pick.till === k)).join('');
+    const words = { state: STATES[pick.state] ?? 'All states', shop: SHOP[pick.shop] ?? every(n), till: pick.shop ? TILLS[pick.till] ?? 'All tills' : 'Choose a shop first' };
+    for (const k in words) { id(k).firstElementChild.textContent = words[k]; id(k).classList.toggle('is-set', !!pick[k]); } id('till').disabled = !pick.shop; id('reset').hidden = !pick.state && !pick.shop;
+    const f = { state: pick.state, shops: pick.shop ? [pick.shop] : [], tills: pick.till ? [pick.till] : [], span: [TODAY - 29, TODAY] };
+    // The list always shows the next level down.
+    board(id('board'), f, pick.shop ? { title: `${SHOP[pick.shop]} by till`, rows: (q) => Object.entries(TILLS).filter(([k]) => !pick.till || k === pick.till).map(([k, v]) => [v, sum({ ...q, tills: [k] }).sales]).sort((a, b) => b[1] - a[1]) } : pick.state ? { by: 'shops', title: `${STATES[pick.state]} by shop` } : { title: 'Sales by state', rows: (q) => Object.entries(STATES).map(([k, v]) => [v, sum({ ...q, state: k }).sales]).sort((a, b) => b[1] - a[1]) });
+  }
+  function tell(words, undo) { const p = id('moved'); p.hidden = !words; p.textContent = words ?? ''; if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ui-btn ui-btn--link ui-btn--sm'; b.textContent = undo[0]; b.onclick = () => { pick = undo[1]; tell(); draw(); id('shop').focus(); }; p.append(b); } }
+  function set(k, v) {
+    const was = { ...pick }; tell();
+    if (k === 'state') { pick.state = v; if (pick.shop && v && shopOf(pick.shop).state !== v) { pick.shop = pick.till = ''; const n = of(v).length; tell(`${SHOP[was.shop]} is not in ${STATES[v]}, so you now see ${n === 1 ? 'the only shop' : n === 2 ? 'both shops' : `all ${n} shops`} there.`, [`Back to ${SHOP[was.shop]}`, was]); } }
+    if (k === 'shop') { if (v !== pick.shop) pick.till = ''; pick.shop = v; if (v) pick.state = shopOf(v).state; }
+    if (k === 'till') pick.till = v; draw();
+  }
+  for (const k of ['state', 'shop', 'till']) id(k + '-m').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; ui.hide(id(k + '-m')); set(k, b.dataset.v); });
+  id('reset').onclick = () => { pick = { state: '', shop: '', till: '' }; tell(); draw(); id('state').focus(); };
+  if (S === 'shop-dropped') { pick = { state: 'tas', shop: 'hobart', till: 'front' }; set('state', 'vic'); } else draw();
+</script>
+</body>
+</html>

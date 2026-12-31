@@ -126,10 +126,10 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Press and hover feedback `press-feedback` | element | 33 | mapped |  | 0 of 4 | Things react when pointed at, pressed or focused |
 | Reconnecting notice `reconnecting` | component | 33 | built | `sync-presence` | 1 of 3 | The live link broke and is being restored |
 | Answers while you write to support `suggested-answers` | component | 33 | built | `contact-pages` | 1 of 4 | Offers matching articles before the message is sent |
-| Achievement badge `achievement` | component | 32 | mapped |  | 0 of 10 | A thing earned, with date and level |
-| Not eligible page `not-eligible-page` | page | 32 | mapped |  | 0 of 2 | Stops people kindly and says what else they can do |
+| Achievement badge `achievement` | component | 32 | built | `badges-and-streaks` | 3 of 10 | A thing earned, with date and level |
+| Not eligible page `not-eligible-page` | page | 32 | built | `closed-or-not-eligible-pages` | 2 of 2 | Stops people kindly and says what else they can do |
 | Continue an interrupted job `resume-job` | component | 32 | mapped |  | 0 of 3 | Picks up an upload, import or run where it stopped |
-| Streak `streak` | component | 32 | mapped |  | 0 of 6 | Days in a row, and how to keep it going |
+| Streak `streak` | component | 32 | built | `badges-and-streaks` | 2 of 6 | Days in a row, and how to keep it going |
 | Mute an alert `mute-alert` | component | 31 | reviewed | `alert-watch` `notification-centres-on-panel` | 1 of 7 | Quiets one alert for a time, with a reason |
 | Used elsewhere warning `where-used` | component | 31 | mapped |  | 1 of 2 | What else depends on this before you change it |
 | Year in review `year-in-review` | flow | 31 | mapped |  | 0 of 7 | A playful look back at your own numbers |

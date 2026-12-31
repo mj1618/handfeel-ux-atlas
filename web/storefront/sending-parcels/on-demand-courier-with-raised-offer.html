@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a courier now</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 600px; }
+.offers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .offer { position: relative; display: grid; justify-items: center; gap: 2px; padding: 14px 6px; border: 1px solid var(--line-press); border-radius: var(--r-lg); text-align: center; cursor: pointer; } .offer input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .offer b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.offer:hover { border-color: var(--text-muted); } .offer:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .offer:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ride { display: grid; gap: 14px; padding: 16px 0; border-block: 1px solid var(--line); } .ride li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .ride svg { color: var(--text-muted); } .ride .q { grid-column: 2; }
+.look { display: flex; gap: 12px; align-items: center; } .big { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; }
+.van { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+@media (max-width: 640px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="order" hidden id="order" class="g" style="gap:24px" novalidate><div><h1 tabindex="-1">Send something across town now</h1><p class="lead">A courier picks it up and takes it straight there.</p></div>
+  <div class="ui-fields"><div class="ui-field "><label class="ui-label" for="from">Pick up at</label><input class="ui-input" id="from" aria-describedby="from-e" value="14 Harrow Street, Fitzroy" autocomplete="off"><p class="ui-error" id="from-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field "><label class="ui-label" for="to">Take it to</label><input class="ui-input" id="to" aria-describedby="to-e" value="22 Lygon Street, Brunswick" autocomplete="off"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <fieldset><legend class="ui-label" style="margin-bottom:8px">What fits it?</legend><div class="ui-choices ui-choices--list" id="kinds"></div></fieldset>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="find"></button></div></form>
+<div data-view="look" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" class="look"><span class="ui-spinner" aria-hidden="true"></span><span>Asking 5 couriers nearby</span></h1><p class="lead" id="l-lead"></p></div>
+  <div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-stop>Cancel, free</button></div></div>
+<form data-view="raise" hidden id="raise" class="g" style="gap:24px"><div><h1 tabindex="-1">Nobody has taken it yet. Offer more?</h1><p class="lead" id="r-lead"></p></div>
+  <fieldset><legend class="ui-sr">Your offer</legend><div class="offers" id="offers"></div></fieldset>
+  <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="offer"></button><button class="ui-btn ui-btn--lg" type="button" data-stop>Cancel, free</button></div>
+  <p class="q">The courier gets all of the extra. You pay when they have your parcel.</p>
+  <ul class="ride" id="ride"></ul></form>
+<div data-view="found" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" class="big">Malik is there in <span class="ui-num">6 min</span></h1><p class="lead" id="f-lead"></p></div>
+  <div class="van"><span class="ui-avatar ui-avatar--lg ui-avatar--2">MO</span><span class="ui-two ui-two--wrap"><span>Malik Osei</span><small id="f-van"></small></span><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="call" aria-label="Call Malik"><i data-ui-icon="phone"></i></button></div>
+  <ul class="ride" id="ride2"></ul><div class="acts"><button class="ui-btn ui-btn--danger-quiet ui-btn--lg" type="button" id="late-stop">Cancel, $5.00</button></div></div>
+<div data-view="none" hidden class="g" style="gap:24px"><div><h1 tabindex="-1">No courier is free right now</h1><p class="lead">We asked for 20 minutes and stopped. You have not paid anything.</p></div>
+  <div class="ui-choices"><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="plan">Pick it up tomorrow, 8 to 10 am, $9.90</button><button class="ui-btn ui-btn--lg" type="button" id="retry">Ask again now</button></div></div></div>
+<div data-view="end" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="e-h"></h1><p class="lead" id="e-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="start">Send something else</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+const KINDS = [['bike', 'Bike', 'Up to a shoe box, 5 kg', 9.5], ['car', 'Car', 'Up to a suitcase, 20 kg', 14.5], ['van', 'Van', 'Up to a sofa', 38]];
+// How long it usually takes at each extra, from the last 30 days on this route. No figure, no promise.
+const MORE = [[0, 'Keep waiting'], [2, 'Usually 10 min'], [4, 'Usually 5 min'], [6, 'Usually 2 min']], MOST = 12;
+let kind = 'car', extra = 0, pickd = 2, timer;
+const K = () => KINDS.find(k => k[0] === kind), price = (x = extra) => ui.money(K()[3] + x);
+$('kinds').innerHTML = KINDS.map(k => `<label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="${k[0]}" ${k[0] === kind ? 'checked' : ''}><span class="ui-choice__text"><span>${k[1]}</span><span class="ui-small ui-muted">${k[2]}</span></span><span class="ui-num" style="margin-left:auto">${ui.money(k[3])}</span></label>`).join('');
+const find = () => { $('find').textContent = `Find a courier, ${price(0)}`; }; $('kinds').addEventListener('change', e => { kind = e.target.value; find(); });
+const ride = id => { $(id).innerHTML = [['arrow-up', $('from').value, 'Pick up'], ['map-pin', $('to').value, 'Drop off, 4.2 km']].map(r => `<li>${ui.icon(r[0])}<span>${esc(r[1])}</span><span class="q">${r[2]}</span></li>`).join(''); };
+const go = (name, pressed) => { clearTimeout(timer); view(name, pressed); };
+function look(pressed) { $('l-lead').textContent = `Your offer is ${price()}. Most orders are taken within 3 minutes.`; go('look', pressed); timer = setTimeout(() => extra ? found(true) : raise(true), 3500); }
+const label = () => { $('offer').textContent = pickd ? `Offer ${price(extra + pickd)}` : `Keep waiting at ${price()}`; };
+function raise(pressed) { const can = MORE.filter(m => extra + m[0] <= MOST); if (!can.some(m => m[0] === pickd)) pickd = 0; $('r-lead').textContent = `5 couriers have seen it in 4 minutes. Your offer now is ${price()}.`;
+  $('offers').innerHTML = can.map(m => `<label class="offer"><input type="radio" name="extra" value="${m[0]}" ${m[0] === pickd ? 'checked' : ''}><b>${price(extra + m[0])}</b><span class="q">${m[1]}</span></label>`).join(''); label(); ride('ride'); go('raise', pressed); }
+$('offers').addEventListener('change', e => { pickd = +e.target.value; label(); });
+function found(pressed) { $('f-lead').textContent = `You pay ${price()} when he has your parcel.`; $('f-van').textContent = `${kind === 'bike' ? 'Red cargo bike' : kind === 'van' ? 'White van, 1AB 2CD' : 'Grey hatchback, 1AB 2CD'}. 4.9 from 312 trips`; ride('ride2'); go('found', pressed); if (pressed) ui.say('Malik has taken it and is there in 6 minutes'); }
+const end = (h, lead, pressed) => { $('e-h').textContent = h; $('e-lead').textContent = lead; go('end', pressed); };
+$('order').addEventListener('submit', e => { e.preventDefault(); const bad = ['from', 'to'].filter(i => !wrong($(i), /\d/.test($(i).value) ? '' : 'Write the street with its number')); if (bad.length) { $(bad[0]).focus(); return; } extra = 0; look(true); });
+$('raise').addEventListener('submit', e => { e.preventDefault(); if (pickd) { extra += pickd; look(true); } else { $('l-lead').textContent = `Your offer stays ${price()}. We ask until 10:40 am, then stop and tell you.`; go('look', true); timer = setTimeout(() => go('none', true), 6000); } });
+$$('[data-stop]').forEach(b => { b.onclick = () => end('Cancelled', 'You have not paid anything.', true); });
+$('late-stop').onclick = () => end('Cancelled', 'You paid $5.00, because Malik was already on his way.', true);
+$('call').onclick = () => ui.toast('Calling Malik'); $('retry').onclick = () => { extra = 0; look(true); }; $('start').onclick = () => { extra = 0; find(); go('order', true); };
+$('plan').onclick = () => end('Booked for tomorrow, 8 to 10 am', 'The courier brings the label. It arrives by Thursday 31 December.', true);
+document.addEventListener('ui:state', () => { const s = ui.state; extra = 0; pickd = 2; find(); if (s === 'order') go('order'); else if (s === 'searching') { look(); clearTimeout(timer); } else if (s === 'courier-found') { extra = 4; found(); } else if (s === 'nobody') go('none'); else raise(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streak counter with week dots and calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8); }
+.streak { inline-size: min(100%, 460px); display: grid; gap: var(--sp-6); padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.big { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); }
+.big svg { inline-size: 76px; block-size: 76px; }
+.big b { font-size: 84px; line-height: 1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.big span { font-size: var(--fs-20); line-height: var(--lh-20); }
+.fl { fill: var(--flame); } .fl2 { fill: var(--flame-core); } .is-out .fl { fill: var(--surface-2); stroke: var(--line-field); stroke-width: 1; } .is-out .fl2 { fill: none; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.week li { display: grid; justify-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+.week li.is-today { color: var(--text); font-weight: var(--fw-strong); }
+.dot { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 50%; border: 2px solid var(--line-field); color: var(--text-muted); }
+.dot.done { background: var(--flame); border-color: var(--flame); color: var(--on-flame); } .dot.frozen { --ice: color-mix(in oklab, var(--info) 24%, var(--surface)); background: var(--ice); border-color: var(--ice); color: var(--text); } .dot.missed { border-style: dashed; } .dot.before { border-color: var(--line); }
+.next { display: grid; gap: var(--sp-3); text-align: center; }
+.next .ui-btn { inline-size: 100%; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2) var(--sp-4); padding-block-start: var(--sp-4); border-block-start: 1px solid var(--line); }
+.foot span { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); }
+.month { display: grid; gap: var(--sp-3); } .month[hidden] { display: none; }
+.month header { display: flex; align-items: center; justify-content: space-between; }
+.month h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: var(--sp-1); text-align: center; }
+.days > span { font-size: var(--fs-12); color: var(--text-muted); padding-block: var(--sp-1); }
+.day { position: relative; block-size: 40px; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; isolation: isolate; padding: 0; }
+.day::before { content: ''; position: absolute; inset: 3px 0; z-index: -1; }
+.day.on::before { background: color-mix(in oklab, var(--flame) 26%, var(--surface)); } .day.fz::before { background: color-mix(in oklab, var(--info) 24%, var(--surface)); } .day.a::before { border-start-start-radius: 17px; border-end-start-radius: 17px; } .day.z::before { border-start-end-radius: 17px; border-end-end-radius: 17px; }
+.day.off::before { background: color-mix(in oklab, var(--info) 24%, var(--surface)); border-radius: 17px; }
+.day.now { font-weight: var(--fw-strong); } .day.now::after { content: ''; position: absolute; inline-size: 34px; block-size: 34px; inset: calc(50% - 17px) calc(50% - 17px); border: 2px solid var(--text); border-radius: 50%; }
+.day[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: var(--fw-strong); }
+.said { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2); min-block-size: 40px; font-size: var(--fs-13); }
+@media (prefers-reduced-motion: no-preference) { .pop { animation: pop 420ms var(--ease-spring); } @keyframes pop { from { transform: scale(.6); } } }
+@media (max-width: 640px) { .stage { padding: var(--sp-4); place-items: start stretch; } .streak { padding: var(--sp-6) var(--sp-4); } .day { block-size: 44px; } .foot .ui-btn { min-block-size: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage"><section class="streak" aria-labelledby="count">
+  <h1 class="big" id="count"></h1>
+  <ol class="week" id="week" aria-label="The last seven days"></ol>
+  <div class="next" id="next"></div>
+  <div class="foot"><span id="freezes"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="more" type="button" aria-expanded="false" aria-controls="month">See the month</button></div>
+  <div class="month" id="month" hidden><header><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><h2 id="mname" aria-live="polite"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="fwd" aria-label="Month after"><i data-ui-icon="chevron-right"></i></button></header><div class="days" id="days"></div><div class="said" id="said" aria-live="polite"></div></div>
+</section></main>
+<script>
+/* Paint that lies on a photo or belongs to a drawing: the same in every theme. */
+for (const [k, v] of Object.entries({ '--flame': [240, 122, 40], '--flame-core': [255, 205, 92], '--on-flame': [50, 20, 0] })) document.documentElement.style.setProperty(k, `rgb(${v})`);
+const $ = (s) => document.querySelector(s), D = ui.date, today = D.today(), at = (n) => D.addDays(today, n), key = (d) => D.iso(d), T = key(today);
+const flame = '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="fl" d="M25 3c2 9-13 14-13 27a13 14 0 0 0 26 0c0-6-3-9-5-12-1 4-3 6-5 7 2-8 1-16-3-22z"/><path class="fl2" d="M25 26c1 4-5 6-5 11a5.500 5.500 0 0 0 11 0c0-5-4-6-6-11z"/></svg>';
+const snow = '<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v14M4 6.500l12 7M16 6.500l-12 7" fill="none"/></svg>';
+let s, open = false, month, picked;
+/** Counts back from today: done days count, frozen days keep it going, the first other day ends it. An open today does not end it. */
+function count() { let n = 0; for (let i = s.days[T] ? 0 : -1; ; i--) { const v = s.days[key(at(i))]; if (v === 'done') n++; else if (v !== 'frozen') return n; } }
+const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+const MARK = { done: ui.icon('check', 'sm'), frozen: snow }, SAY = { done: 'done', frozen: 'covered by a freeze', off: 'planned day off' };
+function draw(pop) {
+  const n = count(), done = s.days[T] === 'done', lost = s.lost && !done;
+  $('#count').className = `big${n && !lost ? '' : ' is-out'}`; $('#count').innerHTML = `${flame}<b class="${pop ? 'pop' : ''}">${n}</b><span>${n === 1 ? 'day' : 'days'}<br>in a row</span>`;
+  $('#week').innerHTML = [-6, -5, -4, -3, -2, -1, 0].map((i) => { const d = at(i), v = s.days[key(d)], name = D.DAYS[(d.getDay() + 6) % 7] ?? ''; return `<li class="${i ? '' : 'is-today'}"><span class="dot ${v ?? (!i ? '' : s.best ? 'missed' : 'before')} ${pop && !i ? 'pop' : ''}">${MARK[v] ?? ''}</span><span>${i ? wd(d) : 'Today'}</span><span class="ui-sr">${SAY[v] ?? (!i ? 'still open' : s.best ? 'missed' : 'before you started')}</span></li>`; }).join('');
+  const had = document.activeElement?.closest('#next');
+  $('#next').innerHTML = done ? `<p class="ui-strong">Done for today</p><p class="ui-small ui-muted">${n < 30 ? `${days(30 - n)} to the 30-day badge.` : 'Come back tomorrow.'}</p>`
+    : lost ? `<p>Your streak of ${days(s.lost)} ended on Saturday.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="fix">Get it back: ${s.left === 1 ? '1 more lesson' : '2 lessons'} today</button><button class="ui-btn ui-btn--link" id="fresh">Start again from 1</button>`
+    : `<p>${s.late ? `<span class="ui-badge ui-badge--warn">2 h 50 min left today</span>` : n ? `One lesson today makes it ${n + 1}.` : 'One lesson a day keeps it going.'}</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="do">${n ? 'Do today\'s lesson' : 'Do your first lesson'}</button>${s.used ? '<p class="ui-small ui-muted">Yesterday was covered by a freeze.</p>' : ''}`;
+  if (had) { $('#next').tabIndex = -1; ($('#next button') ?? $('#next')).focus(); if (pop) ui.settle($('#next')); }
+  $('#freezes').innerHTML = `${snow}${s.freeze ? `${s.freeze} ${s.freeze === 1 ? 'freeze' : 'freezes'} for missed days` : 'No freezes left'}`; if (open) cal();
+}
+const wd = (d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+function cal() {
+  const y = month.getFullYear(), m = month.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, len = new Date(y, m + 1, 0).getDate(), live = (v) => v === 'done' || v === 'frozen', had = document.activeElement?.dataset?.d;
+  $('#mname').textContent = `${D.MONTHS[m]} ${y}`; $('#fwd').disabled = month > today; $('#prev').disabled = m === 10 && y === 2026;
+  $('#days').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<span aria-hidden="true">${d}</span>`).join('') + '<i></i>'.repeat(first) + Array.from({ length: len }, (_, i) => { const d = new Date(y, m, i + 1), k = key(d), v = s.days[k], col = (first + i) % 7, l = live(s.days[key(D.addDays(d, -1))]) && col, r = live(s.days[key(D.addDays(d, 1))]) && col < 6; return `<button type="button" class="day ${{ done: 'on', frozen: 'fz', off: 'off' }[v] ?? ''} ${live(v) && !l ? 'a' : ''} ${live(v) && !r ? 'z' : ''} ${k === T ? 'now' : ''}" data-d="${k}" aria-pressed="${k === picked}" aria-label="${D.text(d)}, ${SAY[v] ?? (k > T ? 'to come' : k === T ? 'today, still open' : 'no lesson')}">${i + 1}</button>`; }).join('');
+  if (had) document.querySelector(`[data-d="${had}"]`)?.focus();
+  const v = s.days[picked], d = picked && D.fromIso(picked), name = d && `${wd(d)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+  $('#said').innerHTML = !picked ? `<span>Longest streak: ${days(Math.max(s.best, count()))}</span><span class="ui-muted">Press a coming day to take it off</span>` : picked > T ? (v === 'off' ? `<span>${name}: day off. Your streak is safe.</span><button class="ui-btn ui-btn--sm" id="on" type="button">Undo</button>` : s.freeze ? `<span>${name}</span><button class="ui-btn ui-btn--sm" id="offday" type="button">Take this day off (1 freeze)</button>` : `<span>${name}: no freezes left. You get one after 7 days in a row.</span>`) : `<span>${name}: ${{ done: '1 lesson', frozen: 'no lesson, covered by a freeze' }[v] ?? (picked === T ? 'still open' : 'no lesson')}</span>`;
+}
+function finish(btn, then) { btn.setAttribute('aria-busy', 'true'); setTimeout(() => { then(); draw(true); ui.say(`${days(count())} in a row`); }, 700); }
+$('#next').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-busy')) return;
+  if (b.id === 'do') finish(b, () => { s.days[T] = 'done'; s.late = false; });
+  if (b.id === 'fix') finish(b, () => { if (--s.left) return; [-2, -1].forEach((i) => { s.days[key(at(i))] = 'frozen'; }); s.days[T] = 'done'; s.lost = 0; });
+  if (b.id === 'fresh') { s.lost = 0; draw(); } });
+const toggle = (on) => { open = on; $('#month').hidden = !on; $('#more').setAttribute('aria-expanded', on); $('#more').textContent = on ? 'Hide the month' : 'See the month'; if (on) { month = new Date(today.getFullYear(), today.getMonth(), 1); picked = ''; cal(); } };
+$('#more').addEventListener('click', () => { toggle(!open); if (open) $('#month').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+$('#prev').addEventListener('click', () => { month = D.addMonths(month, -1); picked = ''; cal(); }); $('#fwd').addEventListener('click', () => { month = D.addMonths(month, 1); picked = ''; cal(); });
+$('#days').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { picked = picked === b.dataset.d ? '' : b.dataset.d; cal(); } });
+$('#days').addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], c = [...document.querySelectorAll('[data-d]')], i = c.indexOf(document.activeElement); if (n && c[i + n]) { e.preventDefault(); c[i + n].focus(); } });
+$('#said').addEventListener('click', (e) => { if (e.target.id === 'offday') { s.days[picked] = 'off'; s.freeze--; } else if (e.target.id === 'on') { delete s.days[picked]; s.freeze++; } else return; const k = picked; draw(); document.querySelector(`[data-d="${k}"]`)?.focus(); });
+document.addEventListener('ui:state', () => {
+  const v = ui.state; s = { days: {}, freeze: 2, best: 31, lost: 0, late: false, used: false, left: 2 }; const fill = (a, b, w = 'done') => { for (let i = a; i <= b; i++) s.days[key(at(i))] = w; };
+  if (v !== 'first-day') { fill(-13, -1); fill(-4, -4, 'frozen'); fill(-48, -18); }
+  if (v === 'first-day') s.best = 0; if (v === 'late') s.late = true; if (v === 'done') s.days[T] = 'done';
+  if (v === 'frozen') { s.days[key(at(-1))] = 'frozen'; s.days[key(at(-14))] = 'done'; s.freeze = 1; s.used = true; }
+  if (v === 'ended') { delete s.days[key(at(-1))]; delete s.days[key(at(-2))]; s.days[key(at(-14))] = 'done'; s.lost = 11; s.freeze = 0; }
+  toggle(v === 'month'); draw();
+});
+</script>
+</body>
+</html>

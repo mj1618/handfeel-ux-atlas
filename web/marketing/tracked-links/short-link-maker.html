@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short link maker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 680px; margin-inline: auto; gap: 28px; padding-block: 48px; }
+  .make { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; } .make .ui-field { min-width: 0; } .make .ui-error, .make #long-h { grid-column: 1 / -1; }
+  .res { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; }
+  .short { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .short b { font-size: var(--fs-24); line-height: 32px; overflow-wrap: anywhere; min-width: 0; }
+  .to { overflow-wrap: anywhere; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qr { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; } .qr svg { width: 168px; height: 168px; display: block; } #code { flex: none; padding: 0; max-width: none; width: auto; border-radius: var(--r-sm); box-shadow: none; }
+  .edit { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
+  @media (max-width: 640px) { .ui-page { padding-block: 24px; } .make { grid-template-columns: minmax(0, 1fr); } .res { padding: 16px; } .short .ui-btn { width: 100%; } .acts .ui-btn { flex: 1 1 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <form class="make" id="f" novalidate>
+    <div class="ui-field"><label class="ui-label" for="long">Long link</label><input class="ui-input ui-input--xl" id="long" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a link" aria-describedby="long-e"></div>
+    <button class="ui-btn ui-btn--xl" id="go">Shorten</button>
+    <p class="ui-error" id="long-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  </form>
+  <section class="res" id="res" aria-label="Your short link" hidden>
+    <div class="short"><b id="s" tabindex="-1"></b><button class="ui-btn ui-btn--primary ui-btn--xl" id="copy"><i data-ui-icon="copy"></i>Copy</button></div>
+    <p class="ui-small ui-muted to" id="to"></p>
+    <p id="n"></p>
+    <div class="acts"><button class="ui-btn" id="b-edit" aria-expanded="false" aria-controls="edit"><i data-ui-icon="edit"></i>Change ending</button><button class="ui-btn" id="b-qr" aria-expanded="false" aria-controls="qr"><i data-ui-icon="grid"></i>QR code</button></div>
+    <form class="edit" id="edit" hidden novalidate>
+      <div class="ui-field"><label class="ui-label" for="end">Ending</label><div class="ui-control"><span class="ui-control__addon">fern.example/</span><input class="ui-input" id="end" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" aria-describedby="end-h end-e"></div><p class="ui-help" id="end-h">Letters, numbers and dashes. Once it is shared, the old ending keeps working.</p><p class="ui-error" id="end-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="acts"><button class="ui-btn">Save ending</button><button class="ui-btn ui-btn--ghost" type="button" id="e-no">Cancel</button></div>
+    </form>
+    <div class="qr" id="qr" hidden><span id="code" class="ui-paper"></span><div class="ui-stack ui-stack--sm"><p>Opens the same link, and is counted apart.</p><div class="acts"><button class="ui-btn" id="dl"><i data-ui-icon="download"></i>Download</button></div></div></div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), HOST = 'fern.example/';
+  // a real QR code: version 3, level L, byte mode, up to 53 characters
+  function qr(text) {
+    const N = 29, m = [...Array(N)].map(() => Array(N).fill(null)), put = (r, c, v) => { if (r >= 0 && c >= 0 && r < N && c < N) m[r][c] = v; };
+    [[0, 0], [0, 22], [22, 0]].forEach(([y, x]) => { for (let r = -1; r < 8; r += 1) for (let c = -1; c < 8; c += 1) { const e = Math.max(Math.abs(r - 3), Math.abs(c - 3)); put(y + r, x + c, e === 4 || e === 2 ? 0 : 1); } });
+    for (let r = -2; r < 3; r += 1) for (let c = -2; c < 3; c += 1) m[22 + r][22 + c] = Math.max(Math.abs(r), Math.abs(c)) === 1 ? 0 : 1;
+    for (let i = 8; i < 21; i += 1) { m[6][i] = 1 - (i % 2); m[i][6] = 1 - (i % 2); }
+    const F = '111011111000100'; // level L, mask 0
+    for (let i = 0; i < 15; i += 1) { const v = +F[i]; if (i < 6) m[8][i] = v; else if (i < 8) m[8][i + 1] = v; else if (i === 8) m[7][8] = v; else m[14 - i][8] = v; if (i < 7) m[28 - i][8] = v; else m[8][14 + i] = v; }
+    m[21][8] = 1;
+    let bits = `0100${text.length.toString(2).padStart(8, '0')}`; for (const ch of text) bits += ch.charCodeAt(0).toString(2).padStart(8, '0'); bits += '0000'; while (bits.length % 8) bits += '0';
+    const d = bits.match(/.{8}/g).map((b) => parseInt(b, 2)); for (let p = 0; d.length < 55; p += 1) d.push(p % 2 ? 17 : 236);
+    const ex = [], lg = []; for (let i = 0, x = 1; i < 255; i += 1) { ex[i] = x; lg[x] = i; x <<= 1; if (x > 255) x ^= 285; } const mul = (a, b) => a && b ? ex[(lg[a] + lg[b]) % 255] : 0;
+    let g = [1]; for (let i = 0; i < 15; i += 1) { const n = Array(g.length + 1).fill(0); g.forEach((c, j) => { n[j] ^= c; n[j + 1] ^= mul(c, ex[i]); }); g = n; }
+    const rem = [...d, ...Array(15).fill(0)]; for (let i = 0; i < 55; i += 1) { const k = rem[i]; if (k) g.forEach((c, j) => { rem[i + j] ^= mul(c, k); }); }
+    const all = [...d, ...rem.slice(55)].map((b) => b.toString(2).padStart(8, '0')).join(''); let k = 0, up = true;
+    for (let c = 28; c > 0; c -= 2) { if (c === 6) c = 5; for (let i = 0; i < N; i += 1) { const r = up ? 28 - i : i; for (const x of [c, c - 1]) if (m[r][x] === null) { m[r][x] = (+(all[k] || 0)) ^ ((r + x) % 2 === 0 ? 1 : 0); k += 1; } } up = !up; }
+    let p = ''; m.forEach((row, y) => row.forEach((v, x) => { if (v) p += `M${x + 4} ${y + 4}h1v1h-1z`; }));
+    return `<svg viewBox="0 0 37 37" role="img" aria-label="QR code for ${ui.escape(text)}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path d="${p}"/></svg>`;
+  }
+  const TAKEN = { sale: 'the winter sale', gift: 'gift cards', shop: 'the shop' };
+  const SEEN = { 'https://fernhill.example/collections/stoneware-dinner-sets': { end: 'stoneware', clicks: 312, made: '9 Dec' } };
+  let link;
+  const fail = (id, input, t) => { $(id).hidden = !t; $(id).querySelector('span').textContent = t || ''; input.toggleAttribute('aria-invalid', !!t); if (t) { input.setAttribute('aria-invalid', 'true'); input.focus(); } };
+  function draw() {
+    $('res').hidden = !link; $('go').classList.toggle('ui-btn--primary', !link); if (!link) return; const u = HOST + link.end;
+    $('s').textContent = u; $('to').textContent = `Goes to ${link.to}`; $('n').innerHTML = link.clicks ? `<b>${link.clicks} clicks</b> since ${link.made}. You already had a short link for this page.` : 'No clicks yet. They show here within a minute.'; $('code').innerHTML = qr(`https://${u}`);
+  }
+  const fold = (which) => { for (const k of ['edit', 'qr']) { const on = k === which && $(k).hidden; $(k).hidden = !on; $(`b-${k}`).setAttribute('aria-expanded', on); } if (!$('edit').hidden) { $('end').value = link.end; fail('end-e', $('end'), ''); $('end').focus(); $('end').select(); } };
+  function shorten(focus) {
+    let t = $('long').value.trim(); if (!t) return fail('long-e', $('long'), 'Paste a link first');
+    if (!/^[a-z]+:\/\//i.test(t)) t = `https://${t}`;
+    let u; try { u = new URL(t); } catch { u = null; }
+    if (!u || !/^https?:$/.test(u.protocol) || !/\.[a-z]{2,}$/i.test(u.hostname) || /\s/.test(t)) return fail('long-e', $('long'), 'This is not a web address. It looks like shop.example/page');
+    if (u.host === 'fern.example') return fail('long-e', $('long'), 'This is a short link already');
+    fail('long-e', $('long'), ''); const old = SEEN[u.href];
+    link = old ? { to: u.href, ...old } : { to: u.href, end: [...u.href].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36).slice(0, 5), clicks: 0 };
+    ['edit', 'qr'].forEach((k) => { $(k).hidden = true; $(`b-${k}`).setAttribute('aria-expanded', 'false'); }); draw(); if (focus) { $('copy').focus(); ui.say(`Short link ready: ${HOST}${link.end}`); }
+  }
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); shorten(true); });
+  $('copy').addEventListener('click', async () => { const b = $('copy'); try { await navigator.clipboard.writeText(`https://${HOST}${link.end}`); } catch { /* the demo may run without the right to copy */ } b.innerHTML = `${ui.icon('check')}Copied`; ui.say('Copied'); clearTimeout(b.t); b.t = setTimeout(() => { b.innerHTML = `${ui.icon('copy')}Copy`; }, 2000); });
+  $('b-edit').addEventListener('click', () => fold('edit')); $('b-qr').addEventListener('click', () => fold('qr')); $('e-no').addEventListener('click', () => { fold(''); $('b-edit').focus(); });
+  $('edit').addEventListener('submit', (e) => { e.preventDefault(); const v = $('end').value.trim().toLowerCase().replace(/\s+/g, '-');
+    if (!v) return fail('end-e', $('end'), 'Write an ending, or cancel to keep this one'); if (/[^a-z0-9-]/.test(v)) return fail('end-e', $('end'), 'Use only letters, numbers and dashes'); if (TAKEN[v]) return fail('end-e', $('end'), `“${v}” already goes to ${TAKEN[v]}. Try ${v}-jan`);
+    link.end = v; draw(); fold(''); $('copy').focus(); ui.say(`Now ${HOST}${v}`); });
+  $('dl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('code').innerHTML.replace('<path', `<rect width="37" height="37" fill="${getComputedStyle($('code')).backgroundColor}"/><path`)], { type: 'image/svg+xml' })); a.download = `${link.end}-qr.svg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast(`Saved ${link.end}-qr.svg`); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; link = null; fail('long-e', $('long'), ''); $('long').value = { empty: '', 'not-a-link': 'january sale page', 'made-before': 'https://fernhill.example/collections/stoneware-dinner-sets' }[s] ?? 'https://fernhill.example/sale/january?view=grid&sort=price';
+    if (s === 'empty') return draw(); shorten(false); if (!link) return; if (!link.clicks) { link.end = 'jan-sale'; draw(); }
+    if (s === 'qr') fold('qr'); if (s === 'ending-taken') { fold('edit'); $('end').value = 'sale'; $('edit').requestSubmit(); }
+  });
+</script>
+</body>
+</html>

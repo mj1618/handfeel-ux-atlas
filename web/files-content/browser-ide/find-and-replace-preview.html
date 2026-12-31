@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and replace in all files, with preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 980px; margin: 0 auto; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; } .ask .opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; } .ask input.ui-input { font-family: var(--font-mono); }
+.go { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; background: var(--surface); border-block: 1px solid var(--line); } .go p { margin: 0; flex: 1 1 240px; font-size: 16px; line-height: 24px; } .go b { font-weight: 600; }
+.file { border-bottom: 1px solid var(--line); padding: 8px 0 12px; } .file h2 { margin: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; line-height: 20px; font-weight: 600; } .file h2 label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; } .file h2 small { margin-left: auto; font-weight: 400; color: var(--text-muted); font-size: 13px; }
+.place { display: grid; grid-template-columns: 20px 32px minmax(0, 1fr); gap: 10px; padding: 6px 0; align-items: start; cursor: pointer; border-radius: var(--r-sm); } .place:hover { background: var(--wash-1); } .place .no { color: var(--text-muted); font: 13px/22px var(--font-mono); text-align: right; } .place .ui-check { margin-top: 2px; }
+.place code { display: block; background: none; padding: 0; border: 0; font: 13px/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .place del, .place ins { text-decoration: none; border-radius: 3px; padding: 1px 0; } .place del { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); text-decoration: line-through; text-decoration-color: var(--bad); } .place ins { margin-left: 2px; background: color-mix(in oklab, var(--good) 20%, var(--surface)); font-weight: 600; }
+.place.is-off code { color: var(--text-muted); } .place.is-off ins { display: none; } .place.is-off del { background: none; text-decoration: none; box-shadow: inset 0 -1px 0 var(--line-field); }
+.sec { margin: 8px 0 0; font-size: 16px; line-height: 24px; } .sec small { display: block; font-size: 13px; line-height: 20px; font-weight: 400; color: var(--text-muted); }
+.done { display: grid; gap: 16px; justify-items: start; padding: 24px 0; } .done h2 { margin: 0; font-size: 24px; line-height: 32px; outline: none; } .done ul { margin: 0; padding: 0; list-style: none; width: 100%; } .done li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); } .done p { margin: 0; display: flex; gap: 8px; align-items: center; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .ask { grid-template-columns: minmax(0, 1fr); } .go { position: fixed; inset: auto 0 0; padding: 12px 16px; border-bottom: 0; border-top-color: var(--line-press); } .go p { flex: 1 1 100%; font-size: 14px; line-height: 20px; } .go .ui-btn { flex: 1; } .wrap { padding-bottom: 130px; } .place { grid-template-columns: 24px 24px minmax(0, 1fr); gap: 8px; padding: 10px 0; } .place .ui-check { margin-top: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Find and replace</h1></div><p class="ui-pagehead__lead">In all files of shop-orders</p></header>
+  <div id="edit" class="ui-stack">
+    <div class="ask"><div class="ui-field"><label class="ui-label" for="from">Find</label><input class="ui-input" id="from" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="err"></div><div class="ui-field"><label class="ui-label" for="to">Replace with</label><input class="ui-input" id="to" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <p class="ui-error" id="err" hidden style="grid-column:1/-1"><i data-ui-icon="alert sm"></i><span></span></p>
+      <div class="opts"><label class="ui-choice"><input class="ui-check" type="checkbox" id="cap" checked><span>Match case</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="re"><span>Pattern, with $1 for groups</span></label></div></div>
+    <div class="go" id="go"><p id="sum" role="status"></p><button class="ui-btn" id="none">Untick all</button><button class="ui-btn ui-btn--primary" id="do"></button></div>
+    <div id="list"></div>
+  </div>
+  <div class="done" id="done" hidden></div>
+</main>
+<script>
+/* a small project that really runs: files, test runner, colours */
+const FILES = {
+'src/cart.js': `const { applyCoupon } = require('./coupons');
+const { shippingCost } = require('./shipping');
+
+function subtotal(items) {
+  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function cartTotal(items, { coupon, method } = {}) {
+  const goods = applyCoupon(subtotal(items), coupon);
+  return goods + shippingCost(goods, method);
+}
+
+module.exports = { subtotal, cartTotal };
+`,
+'src/coupons.js': `// Codes and what they take off, in percent
+const COUPONS = { WELCOME10: 10, TEAM25: 25 };
+
+function applyCoupon(total, code) {
+  if (!code) return total;
+  const percent = COUPONS[code.toUpperCase()];
+  if (!percent) throw new Error('Unknown coupon ' + code);
+  return total * (1 - percent / 100);
+}
+
+module.exports = { applyCoupon };
+`,
+'src/format.js': `function money(amount) {
+  return '$' + amount.toFixed(2);
+}
+
+function plural(count, word) {
+  return count === 1 ? '1 ' + word : count + ' ' + word + 's';
+}
+
+module.exports = { money, plural };
+`,
+'src/index.js': `const { cartTotal } = require('./cart');
+const { shippingCostText } = require('./shipping');
+const { money } = require('./format');
+
+const items = [
+  { name: 'Desk lamp', price: 45, quantity: 2 },
+  { name: 'Notebook', price: 5, quantity: 2 },
+];
+
+console.log('Order total ' + money(cartTotal(items)));
+console.log(shippingCostText(100));
+`,
+'src/invoice.js': `const { subtotal } = require('./cart');
+const { shippingCost } = require('./shipping');
+
+const round = (n) => Math.round(n * 100) / 100;
+
+function invoice(items, method) {
+  const goods = subtotal(items);
+  const shipping = shippingCost(goods, method);
+  const total = goods + shipping;
+  return { goods, shipping, gst: round(total / 11), total };
+}
+
+module.exports = { invoice };
+`,
+'src/shipping.js': `const { money } = require('./format');
+
+const FREE_FROM = 100;
+const RATES = { standard: 9.95, express: 18.5 };
+
+function shippingCost(total, method = 'standard') {
+  if (method === 'pickup') return 0;
+  if (total > FREE_FROM && method === 'standard') return 0;
+  return RATES[method];
+}
+
+function shippingCostText(total, method) {
+  const cost = shippingCost(total, method);
+  return cost === 0 ? 'Free shipping' : 'Shipping ' + money(cost);
+}
+
+module.exports = { shippingCost, shippingCostText };
+`,
+'test/cart.test.js': `const { subtotal, cartTotal } = require('../src/cart');
+
+const lamp = { price: 45, quantity: 2 };
+
+describe('cart', () => {
+  it('adds up price times quantity', () => {
+    expect(subtotal([lamp, { price: 5, quantity: 2 }])).toBe(100);
+  });
+  it('is zero for an empty cart', () => {
+    expect(subtotal([])).toBe(0);
+  });
+  it('adds shipping to a small order', () => {
+    expect(cartTotal([lamp])).toBe(99.95);
+  });
+});
+`,
+'test/coupons.test.js': `const { applyCoupon } = require('../src/coupons');
+
+describe('coupons', () => {
+  it('takes 10 percent off', () => {
+    expect(applyCoupon(50, 'WELCOME10')).toBe(45);
+  });
+  it('ignores upper and lower case', () => {
+    expect(applyCoupon(80, 'team25')).toBe(60);
+  });
+  it('rounds to whole cents', () => {
+    expect(applyCoupon(49.95, 'WELCOME10')).toBe(44.96);
+  });
+  it('refuses an unknown code', () => {
+    expect(() => applyCoupon(50, 'NOPE')).toThrow('Unknown coupon');
+  });
+});
+`,
+'test/format.test.js': `const { money, plural } = require('../src/format');
+
+describe('format', () => {
+  it('writes two decimals', () => {
+    expect(money(9.5)).toBe('$9.50');
+  });
+  it('writes one item without an s', () => {
+    expect(plural(1, 'item')).toBe('1 item');
+  });
+  it('writes several items with an s', () => {
+    expect(plural(3, 'item')).toBe('3 items');
+  });
+});
+`,
+'test/invoice.test.js': `const { invoice } = require('../src/invoice');
+
+describe('invoice', () => {
+  it('includes GST in the total', () => {
+    expect(invoice([{ price: 110, quantity: 1 }]).gst).toBe(10);
+  });
+  it('has no shipping from $100', () => {
+    const items = [{ price: 50, quantity: 2 }];
+    expect(invoice(items)).toEqual({ goods: 100, shipping: 0, gst: 9.09, total: 100 });
+  });
+});
+`,
+'test/shipping.test.js': `const { shippingCost, shippingCostText } = require('../src/shipping');
+
+describe('shipping', () => {
+  it('costs $9.95 below $100', () => {
+    expect(shippingCost(40)).toBe(9.95);
+  });
+  it('is free from $100', () => {
+    expect(shippingCost(100)).toBe(0);
+  });
+  it('always charges for express', () => {
+    expect(shippingCost(250, 'express')).toBe(18.5);
+  });
+  it('says free shipping in words', () => {
+    expect(shippingCostText(120)).toBe('Free shipping');
+  });
+});
+`,
+'package.json': `{
+  "name": "shop-orders",
+  "version": "2.4.0",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}
+`,
+'README.md': `# Shop orders
+
+Works out totals, coupons, shipping and invoices.
+
+- \`cartTotal(items)\` adds coupons and shipping
+- \`shippingCost(total)\` is 0 from $100
+
+Run the tests with \`npm test\`.
+`};
+function loader(files, extra, log) {
+  const cache = {};
+  const load = (path) => {
+    if (cache[path]) return cache[path].exports;
+    if (files[path] === undefined) throw new Error(`Cannot find ${path}`);
+    const mod = cache[path] = { exports: {} }, dir = path.split('/').slice(0, -1);
+    const req = (p) => { const a = [...dir]; for (const s of p.split('/')) { if (s === '..') a.pop(); else if (s !== '.') a.push(s); } const q = a.join('/'); return load(files[q] !== undefined ? q : q + '.js'); };
+    const names = Object.keys(extra || {});
+    try { new Function('module', 'exports', 'require', 'console', ...names, files[path])(mod, mod.exports, req, { log: (...x) => log && log.push(x.join(' ')) }, ...names.map((n) => extra[n])); } catch (e) { if (!e.where) e.where = path; throw e; }
+    return mod.exports;
+  };
+  return load;
+}
+const asText = (v, wide) => { if (typeof v === 'string') return `'${v}'`; if (v === undefined) return 'undefined'; if (typeof v === 'function') return 'function'; if (Array.isArray(v)) return '[' + v.map((x) => asText(x)).join(', ') + ']'; if (v && typeof v === 'object') { const e = Object.entries(v).map(([k, x]) => `${k}: ${asText(x)}`); return wide ? `{\n${e.map((x) => '  ' + x).join(',\n')}\n}` : `{ ${e.join(', ')} }`; } return String(v); };
+function runTests(files, pick) {
+  const out = [];
+  for (const file of Object.keys(files).filter((f) => /\.test\.js$/.test(f)).sort()) {
+    const tests = [], group = []; let seen = 0;
+    const need = (ok, exp, got, what) => { if (!ok) { const e = new Error(what || 'Expected and got differ'); Object.assign(e, { expected: exp, got, assert: true }); throw e; } };
+    const g = { describe: (n, f) => { group.push(n); f(); group.pop(); }, it: (n, f) => tests.push({ name: n, group: group.join(' '), f }),
+      expect: (got) => { seen++; return { toBe: (e) => need(Object.is(got, e), asText(e), asText(got)), toEqual: (e) => need(asText(got) === asText(e), asText(e, 1), asText(got, 1)),
+        toThrow: (t) => { let m = null; try { got(); } catch (e) { m = e.message; } need(m !== null && (!t || m.includes(t)), `an error with '${t || ''}'`, m === null ? 'no error' : `'${m}'`); } }; } };
+    try { loader(files, g)(file); } catch (e) { out.push({ id: file, file, name: 'File could not be loaded', group: '', ok: false, line: 1, message: `${e.message} (${e.where || file})`, broken: true, ms: 1 }); continue; }
+    for (const t of tests) {
+      const id = file + ' > ' + t.name; if (pick && !pick(id, file)) continue;
+      const r = { id, file, name: t.name, group: t.group, ok: true, ms: 1 + (id.length * 7) % 11 }; seen = 0;
+      const lines = files[file].split('\n'), at = lines.findIndex((l) => l.includes(`it('${t.name}'`)); r.line = at + 1;
+      try { t.f(); } catch (e) { r.ok = false; r.message = e.message; r.expected = e.expected; r.got = e.got; let n = Math.max(1, seen); for (let i = at; i < lines.length; i++) { if (lines[i].includes('expect(') && --n === 0) { r.line = i + 1; break; } } }
+      out.push(r);
+    }
+  }
+  return out;
+}
+const HL = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|var|function|return|if|else|throw|new|for|while|of|in|try|catch|typeof|null|undefined|true|false)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\()/g;
+function paint(text, path) {
+  if (/\.md$/.test(path || '')) return ui.escape(text).replace(/^(#.*)$/gm, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<span class="t-s">`$1`</span>');
+  let out = '', i = 0;
+  for (const m of text.matchAll(HL)) { out += ui.escape(text.slice(i, m.index)); const c = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="t-${c}">${ui.escape(m[0])}</span>`; i = m.index + m[0].length; }
+  return out + ui.escape(text.slice(i));
+}
+const base = (p) => p.split('/').pop();
+const SAVED_TIME = () => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], esc = ui.escape;
+let disk, places, off, old, timer;
+const n = (c, w) => `${c} ${w}${c === 1 ? '' : 's'}`;
+function find() {
+  const q = $('#from').value, to = $('#to').value, re = $('#re').checked; places = []; let r, bad = '';
+  try { r = q ? new RegExp(re ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), $('#cap').checked ? 'g' : 'gi') : null; } catch (e) { bad = 'This pattern is not finished. Close the bracket, or write \\( for a real one'; }
+  $('#err').hidden = !bad; $('#err span').textContent = bad; $('#from').setAttribute('aria-invalid', !!bad); if (bad) { r = null; }
+  if (r) Object.keys(disk).forEach((p) => disk[p].split('\n').forEach((x, i) => { for (const m of x.matchAll(r)) { if (!m[0]) break; const one = new RegExp(r.source, r.flags.replace('g', '') + 'y'); one.lastIndex = m.index; const now = re ? x.slice(m.index).replace(new RegExp(r.source, r.flags.replace('g', '')), (...a) => to.replace(/\$(\d)/g, (_, k) => a[+k] || '')).slice(0, x.length) : to; const rest = x.slice(m.index + m[0].length), neu = re ? now.slice(0, now.length - rest.length) : to;
+    const part = !re && ((/\w/.test(x[m.index - 1] || '') && /\w/.test(q[0])) || (/\w/.test(rest[0] || '') && /\w/.test(q[q.length - 1]))); const word = part ? (x.slice(0, m.index).match(/\w*$/)[0] + m[0] + rest.match(/^\w*/)[0]) : ''; places.push({ id: `${p}:${i}:${m.index}`, p, i, c: m.index, was: m[0], neu, x, part, word }); } }));
+  off = new Set(places.filter((x) => x.part).map((x) => x.id)); draw(!!r);
+}
+const on = () => places.filter((x) => !off.has(x.id));
+function sums() { const l = on(), f = new Set(l.map((x) => x.p)).size, to = $('#to').value; $('#go').hidden = !places.length; $('#sum').innerHTML = l.length ? `<b>${l.length} of ${n(places.length, 'place')}</b> in ${n(f, 'file')} will change` : 'Nothing is ticked'; const b = $('#do'); b.textContent = l.length ? (to ? `Replace ${l.length}` : `Delete ${n(l.length, 'place')}`) : 'Replace'; b.disabled = !l.length; b.className = 'ui-btn ' + (to ? 'ui-btn--primary' : 'ui-btn--danger'); $('#none').textContent = l.length ? 'Untick all' : 'Tick all';
+  $$('.place').forEach((r) => { const no = off.has(r.dataset.id); r.classList.toggle('is-off', no); r.querySelector('input').checked = !no; });
+  $$('[data-file]').forEach((c) => { const mine = places.filter((x) => x.p === c.dataset.file && !!x.part === (c.dataset.part === 'true')), k = mine.filter((x) => !off.has(x.id)).length; c.checked = k === mine.length; c.indeterminate = k > 0 && k < mine.length; }); }
+function block(list, part) { return [...new Set(list.map((x) => x.p))].map((p) => { const l = list.filter((x) => x.p === p); return `<section class="file"><h2><label><input class="ui-check" type="checkbox" data-file="${p}" data-part="${part}"><span>${esc(p)}</span></label><small>${n(l.length, 'place')}</small></h2>${l.map((x) => `<label class="place" data-id="${x.id}"><input class="ui-check" type="checkbox" aria-label="Line ${x.i + 1}: ${esc(x.was)}"><span class="no">${x.i + 1}</span><code>${esc(x.x.slice(0, x.c).trimStart())}<del>${esc(x.was)}</del><ins>${esc(x.neu)}</ins>${esc(x.x.slice(x.c + x.was.length))}</code></label>`).join('')}</section>`; }).join(''); }
+function draw(asked) { const a = places.filter((x) => !x.part), b = places.filter((x) => x.part), w = [...new Set(b.map((x) => x.word))];
+  $('#list').innerHTML = !asked ? '<p class="ui-muted">Every place appears here before anything changes.</p>' : !places.length ? `<p class="ui-muted">“${esc($('#from').value)}” is in no file.${$('#cap').checked ? ' Match case is on.' : ''}</p>` : block(a, false) + (b.length ? `<h2 class="sec" style="margin-top:24px">Part of a longer word<small>Not ticked, because these are other names: ${w.map(esc).join(', ')}</small></h2>${block(b, true)}` : ''); sums(); }
+['from', 'to'].forEach((k) => $('#' + k).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(find, 150); })); ['cap', 're'].forEach((k) => $('#' + k).addEventListener('change', find));
+$('#list').addEventListener('change', (e) => { const f = e.target.dataset.file, r = e.target.closest('.place'); const set = (id, v) => (v ? off.delete(id) : off.add(id)); if (f) places.filter((x) => x.p === f && !!x.part === (e.target.dataset.part === 'true')).forEach((x) => set(x.id, e.target.checked)); else if (r) set(r.dataset.id, e.target.checked); sums(); });
+function apply() { const l = on(); old = disk; disk = { ...disk }; [...new Set(l.map((x) => x.p))].forEach((p) => { const s = disk[p].split('\n'); l.filter((x) => x.p === p).sort((a, b) => b.i - a.i || b.c - a.c).forEach((x) => { s[x.i] = s[x.i].slice(0, x.c) + x.neu + s[x.i].slice(x.c + x.was.length); }); disk[p] = s.join('\n'); });
+  const files = [...new Set(l.map((x) => x.p))], was = new Set(runTests(old).filter((t) => !t.ok).map((t) => t.id)), bad = runTests(disk).filter((t) => !t.ok && !was.has(t.id)); $('#edit').hidden = true; const d = $('#done'); d.hidden = false;
+  d.innerHTML = `<h2 tabindex="-1">${n(l.length, 'place')} changed</h2><p style="${bad.length ? 'color:var(--bad)' : ''}">${ui.icon(bad.length ? 'alert' : 'check')}<span>${bad.length ? `${n(bad.length, 'more test')} ${bad.length === 1 ? 'fails' : 'fail'} than before. ${bad[0].broken ? esc(bad[0].message) : esc(bad[0].group + ' ' + bad[0].name)}` : 'The tests give the same result as before'}</span></p><ul>${files.map((p) => `<li><span>${esc(p)}</span><span class="ui-muted">${n(l.filter((x) => x.p === p).length, 'place')}</span></li>`).join('')}</ul><div class="acts"><button class="ui-btn ${bad.length ? 'ui-btn--primary' : ''}" id="undo">Undo all</button><button class="ui-btn" id="more">Replace something else</button></div>`; d.querySelector('h2').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(d); }
+function back() { $('#done').hidden = true; $('#edit').hidden = false; }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'do') apply(); else if (b.id === 'none') { const any = on().length; places.forEach((x) => (any ? off.add(x.id) : off.delete(x.id))); sums(); }
+  else if (b.id === 'undo') { disk = old; const keep = new Set(off); back(); find(); off = keep; sums(); ui.settle($('#go')); $('#do').focus(); ui.toast('Everything is as it was'); } else if (b.id === 'more') { back(); $('#from').value = $('#to').value = ''; find(); $('#from').focus(); } });
+document.addEventListener('ui:state', () => { disk = { ...FILES }; back(); const s = ui.state, set = (a, b, r) => { $('#from').value = a; $('#to').value = b; $('#re').checked = !!r; }; $('#cap').checked = true;
+  if (s === 'empty') set('', ''); else if (s === 'nothing-found') set('refundTotal', 'refund'); else if (s === 'pattern') set("toBe\\((\\d+)\\)", "toEqual($1)", 1); else set('shippingCost', 'deliveryCost'); find(); if (s === 'replaced') { off.clear(); apply(); } if (s === 'broke-a-test') { places.filter((x) => x.p === 'src/invoice.js').forEach((x) => off.add(x.id)); apply(); } });
+</script>
+</body>
+</html>

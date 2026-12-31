@@ -88,6 +88,7 @@ One column: comment, then before and after side by side, then the two buttons, h
 - [Suggested edits](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/suggested-edits.md): Change the text yourself. The owner accepts or declines each change.
 - [Assigned comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/comment-with-a-job.md): Name a person and a day in a comment; it stays on their list until it is done.
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
+- Alternative to [Which of two is better](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-labelling/pick-the-better-one.md) in Marking places on a picture: Two pictures side by side; press the better one with the left or right arrow.
 
 ## Tested by agents, not by people
 

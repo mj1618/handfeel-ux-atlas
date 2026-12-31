@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrition facts table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* shared by every option of this type */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1104px; margin-inline: auto; padding: 32px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 2px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .head h1 { font-size: 22px; } }
+/* this option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 32px 72px; align-items: start; } .cap { color: var(--text-muted); font-size: var(--fs-13); margin-bottom: 12px; }
+.nt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .nt th, .nt td { padding: 10px 0 10px 16px; text-align: right; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); vertical-align: top; } .nt th:first-child { text-align: left; padding-left: 0; } .nt thead th { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); vertical-align: bottom; } .nt thead b { display: block; color: var(--text); font-weight: var(--fw-medium); } .nt tbody th { font-weight: var(--fw-medium); } .nt .sub th { padding-left: 16px; font-weight: var(--fw-regular); } .nt td:nth-child(2) { font-weight: var(--fw-strong); } .nt td:nth-child(n+3), .nt small { color: var(--text-muted); } .nt small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.more { margin-top: 12px; }
+.label { border: 2px solid var(--text); padding: 10px 12px; font-variant-numeric: tabular-nums; } .label h2 { font-size: var(--fs-32); line-height: 36px; letter-spacing: -.02em; border-bottom: 1px solid var(--text); padding-bottom: 4px; } .label p { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; } .label .r { border-top: 1px solid var(--line-field); } .label .r b { font-weight: var(--fw-strong); } .label .in { padding-left: 16px; } .label .thick { border-top: 10px solid var(--text); } .label .mid { border-top: 5px solid var(--text); } .label .en { align-items: baseline; font-weight: var(--fw-strong); } .label .en span:first-child { font-size: var(--fs-20); line-height: 30px; } .label .en span:last-child { font-size: 28px; line-height: 34px; } .label .foot { display: block; font-size: var(--fs-13); line-height: var(--lh-13); padding-top: 8px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .label { max-width: 360px; } } @media (max-width: 480px) { .nt th, .nt td { padding-left: 10px; } .nt td { white-space: nowrap; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1>Roast vegetable lasagne</h1><p>800 g, serves 2</p></div></header><div class="two"><section aria-labelledby="c1"><h2 class="cap" id="c1">As a table on the page</h2><table class="nt"><thead><tr><th scope="col"><span class="ui-sr">Nutrient</span></th><th scope="col"><b>One serving</b>400 g</th><th scope="col"><b>100 g</b></th><th scope="col"><b>Of a day</b>one serving</th></tr></thead><tbody id="rows"></tbody><tbody id="vits" hidden></tbody></table><button class="ui-btn ui-btn--ghost more" id="more" aria-expanded="false" aria-controls="vits"></button><p class="ui-small ui-muted more" id="note"></p></section>
+<section aria-labelledby="c2"><h2 class="cap" id="c2">As the label on the pack</h2><div class="label" id="label"></div></section></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = (n, s) => String(ui.icon(n, s));
+/* per 100 g, and what an adult needs or should not pass in a day */
+const FIG = { kj: 522, kcal: 125, fat: 5.2, sat: 2.4, carb: 13.1, sugar: 3.6, fibre: 1.9, protein: 5.4, salt: .52 }, DAY = { kj: 8400, fat: 70, sat: 20, carb: 260, sugar: 90, fibre: 30, protein: 50, salt: 6 };
+const grams = (n) => (n < 1 && n > 0 ? n.toFixed(2).replace(/0$/, '') : n.toFixed(1)) + ' g', whole = (n) => Math.round(n).toLocaleString('en-AU'), share = (k, by) => Math.round(FIG[k] * by / DAY[k] * 100) + '%';
+const VITS = [['Vitamin A', 62, 'µg', 800], ['Vitamin B12', .2, 'µg', 2.5], ['Vitamin C', 6.4, 'mg', 80], ['Folate', 18, 'µg', 200], ['Calcium', 88, 'mg', 800], ['Iron', .7, 'mg', 14], ['Potassium', 210, 'mg', 2000]];
+const ROWS = [['Fat', 'fat'], ['of which saturated', 'sat', 1], ['Carbohydrate', 'carb'], ['of which sugars', 'sugar', 1], ['Fibre', 'fibre'], ['Protein', 'protein'], ['Salt', 'salt']];
+const gone = ui.state === 'figures-missing' ? ['fibre'] : [], S = 4; let open = ui.state === 'all-vitamins';
+const row = (n, a, b, c, sub) => `<tr class="${sub ? 'sub' : ''}"><th scope="row">${n}</th><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+$('#rows').innerHTML = row('Energy', `${whole(FIG.kj * S)} kJ<small>${FIG.kcal * S} kcal</small>`, `${FIG.kj} kJ<small>${FIG.kcal} kcal</small>`, share('kj', S)) + ROWS.map(([n, k, sub]) => gone.includes(k) ? row(n, '<small>Not given</small>', '<small>Not given</small>', '') : row(n, grams(FIG[k] * S), grams(FIG[k]), share(k, S), sub)).join('');
+const vit = (v, by, u) => `${+(v * by).toFixed(1)} ${u}`;
+$('#vits').innerHTML = VITS.map(([n, v, u, d]) => row(n, vit(v, S, u), vit(v, 1, u), Math.round(v * S / d * 100) + '%')).join('');
+function fold() { $('#vits').hidden = !open; $('#more').setAttribute('aria-expanded', open); $('#more').innerHTML = (open ? 'Hide vitamins and minerals' : `Show ${VITS.length} vitamins and minerals`) + icon(open ? 'chevron-up' : 'chevron-down', 'sm'); }
+$('#more').onclick = () => { open = !open; fold(); }; fold();
+if (ui.state === 'figures-missing') { $('#more').hidden = true; $('#vits').hidden = true; }
+$('#note').textContent = 'Of a day: for an adult who needs 8,400 kJ (2,000 kcal).' + (gone.length ? ' The maker has not given fibre, vitamins or minerals. That does not mean there are none.' : '');
+const l = (n, v, p, c = '') => `<p class="r ${c}"><span>${n} ${v}</span><b>${p}</b></p>`;
+$('#label').innerHTML = `<h2>Nutrition facts</h2><p>2 servings per pack</p><p><b>Serving size</b><b>400 g</b></p><p class="thick en"><span>Energy</span><span>${whole(FIG.kj * S)} kJ</span></p><p class="mid"><span></span><b>% of a day</b></p>` + ROWS.map(([n, k, sub]) => gone.includes(k) ? '' : l(sub ? n.replace('of which s', 'S') : `<b>${n}</b>`, grams(FIG[k] * S), share(k, S), sub ? 'in' : '')).join('') + (gone.length ? '' : VITS.map(([n, v, u, d], i) => l(n, vit(v, S, u), Math.round(v * S / d * 100) + '%', i ? '' : 'thick')).join('')) + '<p class="mid foot">One day is 8,400 kJ (2,000 kcal).</p>';
+</script>
+</body>
+</html>

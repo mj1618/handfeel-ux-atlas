@@ -90,6 +90,6 @@ Set insults, threats and the like to off, low, medium or high, and see which mes
 
 ## Often used with it
 
-[AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md)
+[AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [AI assistant reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-reports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=chatbot-builders. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.json

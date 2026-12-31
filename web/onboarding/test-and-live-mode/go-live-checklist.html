@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go-live checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__co { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; font-weight: var(--fw-strong); }
+.page { max-width: 960px; margin: 0 auto; padding: var(--sp-8); }
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+.ui-table td:last-child { width: 48px; text-align: right; }
+.due { display: none; }
+@media (max-width: 640px) { .due { display: inline; } .top { padding: 8px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .head h1 { font-size: 22px; } .ui-table td:last-child { width: auto; } }
+
+/* ---- this option ---- */
+.page { max-width: 720px; }
+.left { margin: 0 0 var(--sp-5); color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+.checks { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.check { padding: 14px 16px; } .check + .check { border-top: 1px solid var(--line); }
+.check__row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; min-height: 40px; } .check__row > .ui-icon { align-self: start; margin-top: 1px; color: var(--text-muted); }
+.check h2 { margin: 0; font-size: var(--fs-14); line-height: 22px; font-weight: var(--fw-strong); } .check p { margin: 0; } .check .proof { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.is-ok h2 { font-weight: var(--fw-regular); } .is-ok .check__row > .ui-icon { color: var(--good); } .is-bad .check__row > .ui-icon, .is-bad .proof { color: var(--bad); }
+.fix { display: flex; align-items: end; flex-wrap: wrap; gap: var(--sp-3); margin: 12px 0 4px 32px; } .fix .ui-field { flex: 1 1 220px; }
+.go { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-5); } .go p { flex: 1 1 260px; margin: 0; }
+.changes { margin: 0; padding: 0; list-style: none; } .changes li { display: flex; gap: 10px; padding: 6px 0; } .changes .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+.live { padding: var(--sp-8) 0; text-align: center; } .live > .ui-icon { display: block; margin: 0 auto; width: 40px; height: 40px; color: var(--good); } .live h2 { margin: var(--sp-3) 0 4px; font-size: var(--fs-24); line-height: 32px; } .live p { margin: 0 auto var(--sp-5); max-width: 44ch; } .live .ui-row { justify-content: center; }
+@media (max-width: 480px) { .check__row > .ui-btn { grid-column: 2; justify-self: start; margin-top: 8px; } .fix { margin-left: 0; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="top__co"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span class="ui-truncate">Harrow Street Interiors</span></span><span class="ui-badge" id="badge">Practice mode</span></header>
+<main class="page">
+  <div id="checking"><h1 class="ui-title" tabindex="-1" style="margin:0 0 4px;font-size:var(--fs-24);line-height:32px">Go live</h1><p class="left" id="left" role="status"></p>
+    <ol class="checks" id="checks"></ol>
+    <div class="go"><p class="ui-muted" id="why"></p><button class="ui-btn ui-btn--lg" id="go">Go live</button></div></div>
+  <div class="live" id="live" hidden></div>
+</main>
+<dialog class="ui-dialog" id="sure" aria-labelledby="sure-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t">Go live now?</h2></div>
+  <div class="ui-dialog__body"><ul class="changes"><li><i data-ui-icon="mail"></i><span><b>Invoices go to your customers</b>, no longer only to you</span></li><li><i data-ui-icon="trash"></i><span><b>Your 3 practice invoices are removed</b></span></li><li><i data-ui-icon="hash"></i><span><b>The next invoice is INV-0001</b></span></li><li><i data-ui-icon="check"></i><span>Your 12 customers, your design and your settings stay</span></li></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="sure-yes" autofocus>Go live</button></div>
+</dialog>
+<div class="ui-menu ui-menu--sheet" id="rowmenu" popover aria-label="Invoice"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="new" aria-labelledby="new-t">
+  <form id="new-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">New invoice</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="new-who">Customer</label><input class="ui-input" id="new-who" autocomplete="off" autofocus aria-describedby="new-who-e"><p class="ui-error" id="new-who-e" hidden><i data-ui-icon="alert sm"></i><span>Say who the invoice is for</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="new-amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="new-amount" inputmode="decimal" autocomplete="off" aria-describedby="new-amount-e"></div><p class="ui-error" id="new-amount-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount above 0, such as 250.00</span></p></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="new-ok">Save draft</button></div>
+  </form>
+</dialog>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const n = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+const STATUS = { draft: '<span class="ui-status">Draft</span>', sent: '<span class="ui-status ui-status--part">Sent</span>', late: '<span class="ui-badge ui-badge--bad">Overdue</span>', paid: '<span class="ui-status ui-status--done">Paid</span>' };
+const row = (v, tag = '') => `<tr data-no="${v.no}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="name">${ui.escape(v.who)}${tag}</span><small>${v.no}<span class="due">, due ${v.due}</span></small></span></td><td class="ui-num">${v.due}</td><td data-m="status">${STATUS[v.state]}</td><td class="is-num" data-m="end">${ui.money(v.amount)}</td><td data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="rowmenu" data-ui-align="end" data-row="${v.no}" aria-label="Actions for ${v.no}, ${ui.escape(v.who)}"><i data-ui-icon="more"></i></button></td></tr>`;
+const table = (list, tag = () => '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th>Status</th><th class="is-num">Amount</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody>${list.map((v) => row(v, tag(v))).join('')}</tbody></table></div>`;
+/** One menu for all rows: filled just before it opens. items(no) gives [icon, words, run]. */
+function rowMenu(items) {
+  const menu = document.getElementById('rowmenu'); let now = [];
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-row]'); if (!b) return; now = items(b.dataset.row); menu.innerHTML = now.map(([icon, words], i) => `<button class="ui-menu__item" data-i="${i}">${ui.icon(icon)}<span>${words}</span></button>`).join(''); }, true);
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const run = now[+b.dataset.i][2]; ui.hide(menu); run(); });
+}
+/** After the list was drawn again: the focus goes to the same row, or to what stands in for it. */
+const focusRow = (no, other) => ($(`[data-row="${no}"]`) ?? $(other) ?? $('h1')).focus({ preventScroll: true });
+/** The small form for a new invoice. done({ who, amount }) runs when it is right. */
+function newInvoice(done) {
+  const form = document.getElementById('new-form'), who = document.getElementById('new-who'), amount = document.getElementById('new-amount');
+  const check = (field, ok) => { field.setAttribute('aria-invalid', !ok); document.getElementById(`${field.id}-e`).hidden = ok; return ok; };
+  const value = () => Number(amount.value.replace(/[$,\s]/g, ''));
+  const right = { 'new-who': () => check(who, !!who.value.trim()), 'new-amount': () => check(amount, value() > 0) };
+  form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') right[e.target.id](); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const a = right['new-who'](), b = right['new-amount'](); if (!a || !b) { (a ? amount : who).focus(); return; } const made = { who: who.value.trim(), amount: value() }; ui.close('new'); form.reset(); done(made); });
+}
+
+/* ---- this option ---- */
+const s = ui.state, ready = ['ready', 'confirm', 'live', 'sent'].includes(s);
+const CHECKS = [
+  { id: 'business', name: 'Business details', state: 'ok', proof: 'Harrow Street Interiors Pty Ltd, 14 Wharf Lane, Fitzroy' },
+  s === 'failed' ? { id: 'bank', name: 'Bank account', state: 'bad', proof: 'The 1 cent test came back on 21 December: the account name does not match.', act: 'Correct it' } : { id: 'bank', name: 'Bank account', state: 'ok', proof: 'Our 1 cent test arrived in the account ending 4471 on 21 December' },
+  { id: 'people', name: 'A second person who can sign in', state: 'ok', proof: 'Malik Osei accepted on 22 December' },
+  { id: 'tax', name: 'Tax rate', state: 'open', proof: 'Printed on every invoice', act: 'Choose' },
+  { id: 'test', name: 'Test invoice', state: 'open', proof: 'We send one to accounts@harrowstreet.example', act: 'Send test' }];
+if (ready) { Object.assign(CHECKS[3], { state: 'ok', proof: 'GST 10%, chosen today' }); Object.assign(CHECKS[4], { state: 'ok', proof: 'Arrived at accounts@harrowstreet.example, today 9:42 am' }); }
+let open = s === 'choosing' ? 'tax' : '', live = s === 'live' || s === 'sent', sent = s === 'sent' ? { who: 'Lindqvist Dental' } : null;
+const FIX = {
+  tax: '<form class="fix" data-fix="tax"><div class="ui-field"><label class="ui-label" for="tax">Tax on your sales</label><span class="ui-select"><select id="tax"><option value="GST 10%">GST 10%</option><option value="No tax">No tax, we are not registered</option></select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><button class="ui-btn ui-btn--lg" type="button" data-shut>Cancel</button></form>',
+  bank: '<form class="fix" data-fix="bank"><div class="ui-field"><label class="ui-label" for="bank">Account name, as your bank writes it</label><input class="ui-input" id="bank" value="Harrow Interiors" autocomplete="off"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Test again</button><button class="ui-btn ui-btn--lg" type="button" data-shut>Cancel</button></form>' };
+const ICON = { ok: 'check-circle', open: 'circle', bad: 'x-circle' }, WORD = { ok: 'Done', open: 'To do', bad: 'Failed', busy: 'Checking' };
+const todo = () => CHECKS.filter((c) => c.state !== 'ok');
+
+const line = (c) => { const first = todo()[0]?.id === c.id && !open; return `<li class="check is-${c.state}" data-check="${c.id}"><div class="check__row">${c.state === 'busy' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ui.icon(ICON[c.state])}<div><h2>${c.name}<span class="ui-sr">, ${WORD[c.state]}</span></h2><p class="proof">${ui.escape(c.proof)}</p></div>${c.act && c.state !== 'ok' && c.state !== 'busy' && open !== c.id ? `<button class="ui-btn ${first ? 'ui-btn--primary' : ''}" data-act="${c.id}">${c.act}</button>` : ''}</div>${open === c.id ? FIX[c.id] : ''}</li>`; };
+function draw() {
+  const left = todo().length; $('#checking').hidden = live; $('#live').hidden = !live; $('#badge').textContent = live ? 'Live' : 'Practice mode';
+  if (live) { $('#live').innerHTML = `${ui.icon('check-circle')}<h2 tabindex="-1">${sent ? 'Your first invoice is on its way' : 'You are live'}</h2><p class="ui-muted">${sent ? `INV-0001 went to ${ui.escape(sent.who)}. From here on everything is real.` : 'Invoices now go to your customers. Until you send the first one, you can still go back.'}</p>${sent ? '' : '<div class="ui-row ui-row--wrap"><button class="ui-btn" id="undo">Back to practice mode</button><button class="ui-btn ui-btn--primary" data-ui-dialog="new">Send your first invoice</button></div>'}`; return; }
+  $('#left').textContent = left ? `${n(left, 'check')} left before invoices can go to customers` : 'Everything is checked. You can start.';
+  $('#checks').innerHTML = CHECKS.map(line).join(''); $('#why').textContent = left ? '' : 'You see what changes before anything happens.'; $('#why').hidden = !!left;
+  const go = $('#go'); go.classList.toggle('ui-btn--primary', !left); go.setAttribute('aria-disabled', !!left);
+}
+const find = (id) => CHECKS.find((c) => c.id === id);
+const focusNext = () => ($('[data-act]') ?? $('#go')).focus();
+function run(id, during, after, ms = 1600) { const c = find(id); open = ''; Object.assign(c, { state: 'busy', proof: during }); draw(); $('h1').focus({ preventScroll: true }); setTimeout(() => { Object.assign(c, { state: 'ok', proof: after }); draw(); const l = todo().length; ui.say(`${c.name}: done. ${l ? `${n(l, 'check')} left` : 'Everything is checked'}`); if (document.activeElement === $('h1')) focusNext(); }, ms); }
+$('#checks').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'), shut = e.target.closest('[data-shut]');
+  if (shut) { const id = open; open = ''; draw(); $(`[data-act="${id}"]`).focus(); }
+  if (!b) return; const id = b.dataset.act; if (id === 'test') run('test', 'Sending to accounts@harrowstreet.example', 'Arrived at accounts@harrowstreet.example, today 9:42 am'); else { open = id; draw(); document.getElementById(id).focus(); }
+});
+$('#checks').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const id = open; open = ''; draw(); $(`[data-act="${id}"]`).focus(); } });
+$('#checks').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.dataset.fix === 'tax') { const v = $('#tax').value; Object.assign(find('tax'), { state: 'ok', proof: `${v}, chosen today` }); open = ''; draw(); ui.say('Tax rate: done'); focusNext(); } else run('bank', 'Sending 1 cent to the account ending 4471', 'Our 1 cent test arrived in the account ending 4471 just now'); });
+$('#go').addEventListener('click', () => { const c = todo()[0]; if (!c) { ui.open('sure'); return; } ui.toast(`${c.name} comes first`); $(`[data-act="${c.id}"]`)?.focus(); });
+$('#sure-yes').addEventListener('click', () => { ui.close('sure'); live = true; draw(); $('#live h2').focus(); ui.settle($('#live')); });
+$('#live').addEventListener('click', (e) => { if (!e.target.closest('#undo')) return; live = false; draw(); $('#go').focus(); ui.toast('Back in practice mode. Your practice invoices are back too.'); });
+$('#new-t').textContent = 'Your first invoice'; $('#new-ok').textContent = 'Send invoice';
+newInvoice((v) => { sent = v; draw(); $('#live h2').focus(); });
+draw(); if (s === 'confirm') addEventListener('load', () => ui.open('sure'));
+</script>
+</body>
+</html>

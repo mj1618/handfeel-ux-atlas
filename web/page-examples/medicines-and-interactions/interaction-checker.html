@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug interaction checker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; }
+.sugg { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { border-bottom: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); align-items: start; } .rows h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .rows li > .ui-badge { justify-self: start; margin-top: 2px; } .rows li > div { display: grid; gap: var(--sp-1); }
+.sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+@media (max-width: 640px) { .rows li { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1">Do my medicines go together?</h1></header>
+  <div class="stack" style="gap:var(--sp-3)"><div class="ui-field"><label class="ui-label" for="add">Everything you take</label><div class="ui-combo" data-ui-combo data-ui-multi data-ui-create="Add “{}”, not in our list" id="combo"><div class="ui-control"><input class="ui-input" id="add" placeholder="Add a medicine" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="Medicines" id="opts"></div></div></div>
+    <div class="sugg"><span class="quiet">People forget:</span><button class="ui-btn ui-btn--sm" data-add="alcohol"><i data-ui-icon="plus sm"></i>Alcohol</button><button class="ui-btn ui-btn--sm" data-add="grapefruit"><i data-ui-icon="plus sm"></i>Grapefruit juice</button><button class="ui-btn ui-btn--sm" data-add="aspirin"><i data-ui-icon="plus sm"></i>Aspirin</button></div></div>
+  <section class="stack" style="gap:var(--sp-4)" id="res"><div class="sum"><h2 class="ui-title" id="sum" role="status"></h2><button class="ui-btn ui-btn--sm" id="print"><i data-ui-icon="printer"></i>Print for the pharmacist</button></div><div class="ui-alert ui-alert--warn" id="unk" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="unk-t"></p><p>We do not know it. Show the pack to your pharmacist.</p></div></div><ul class="rows" id="rows"></ul><p class="quiet" id="note">Do not stop a medicine because of this list. Ask your doctor or pharmacist first.</p></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Example data. A real product takes doses and clashes from a licensed medicines database. */
+const MEDS = {
+  warfarin: ['Warfarin', 'tablet', ['1 mg', '3 mg', '5 mg'], 'Stops blood clots'],
+  ramipril: ['Ramipril', 'capsule', ['1.25 mg', '2.5 mg', '5 mg', '10 mg'], 'Lowers blood pressure'],
+  metformin: ['Metformin', 'tablet', ['500 mg', '850 mg', '1,000 mg'], 'Lowers blood sugar'],
+  ibuprofen: ['Ibuprofen', 'tablet', ['200 mg', '400 mg'], 'Pain and swelling'],
+  paracetamol: ['Paracetamol', 'tablet', ['500 mg'], 'Pain and fever'],
+  aspirin: ['Aspirin', 'tablet', ['75 mg', '300 mg'], 'Thins the blood'],
+  amoxicillin: ['Amoxicillin', 'capsule', ['250 mg', '500 mg'], 'Antibiotic, a penicillin'],
+  clarithromycin: ['Clarithromycin', 'tablet', ['250 mg', '500 mg'], 'Antibiotic'],
+  omeprazole: ['Omeprazole', 'capsule', ['10 mg', '20 mg', '40 mg'], 'Less stomach acid'],
+  furosemide: ['Furosemide', 'tablet', ['20 mg', '40 mg'], 'Removes water'],
+  simvastatin: ['Simvastatin', 'tablet', ['10 mg', '20 mg', '40 mg'], 'Lowers cholesterol'],
+  salbutamol: ['Salbutamol', 'inhaler', ['100 micrograms'], 'Opens the airways'],
+  alcohol: ['Alcohol', '', [], ''], grapefruit: ['Grapefruit juice', '', [], ''],
+};
+/* level 3 do not combine, 2 take care, 1 good to know: [what happens, what to do] */
+const CLASH = {
+  'ibuprofen warfarin': [3, 'Serious bleeding, often in the stomach', 'Take paracetamol for the pain instead'],
+  'aspirin warfarin': [3, 'Serious bleeding', 'Take both only if a heart doctor has said so'],
+  'clarithromycin warfarin': [3, 'Warfarin gets much stronger, with a risk of bleeding', 'Ask for another antibiotic'],
+  'clarithromycin simvastatin': [3, 'Severe muscle damage', 'Stop simvastatin until the antibiotic is finished'],
+  'grapefruit simvastatin': [3, 'Muscle damage', 'Do not drink grapefruit juice'],
+  'ibuprofen ramipril': [2, 'Blood pressure rises and the kidneys work harder', 'Check blood pressure and kidneys after a week'],
+  'furosemide ramipril': [2, 'Blood pressure can drop at the first doses', 'Take the first dose at bedtime and get up slowly'],
+  'aspirin ibuprofen': [2, 'Aspirin protects the heart less, and the stomach suffers', 'Ask a pharmacist how far apart to take them'],
+  'alcohol warfarin': [2, 'Warfarin becomes stronger or weaker', 'One or two drinks at most, and never a lot at once'],
+  'alcohol metformin': [2, 'Blood sugar can fall too low', 'Drink little, and only with food'],
+  'alcohol ibuprofen': [2, 'The stomach can bleed', 'Leave out alcohol while in pain'],
+  'ibuprofen metformin': [1, 'Matters only when the kidneys are weak', 'Nothing for a few days of use'],
+  'metformin ramipril': [1, 'Blood sugar can fall a little more', 'Measure your blood sugar as usual'],
+  'paracetamol warfarin': [1, 'Warfarin can get a little stronger after several days', 'Have the blood tested after a week of daily use'],
+};
+const LEVEL = { 3: ['Do not combine', 'bad'], 2: ['Take care', 'warn'], 1: ['Good to know', ''] };
+const clash = (a, b) => { const c = CLASH[[a, b].sort().join(' ')]; return c && { a, b, level: c[0], what: c[1], fix: c[2] }; };
+const badge = (n) => `<span class="ui-badge${LEVEL[n][1] ? ` ui-badge--${LEVEL[n][1]}` : ''}">${LEVEL[n][0]}</span>`;
+const nameOf = (id) => MEDS[id][0];
+
+/* ---- this option ---- */
+const START = { 'one-medicine': ['warfarin'], 'no-known-clash': ['paracetamol', 'omeprazole'], empty: [], many: ['warfarin', 'ramipril', 'metformin', 'ibuprofen', 'aspirin', 'simvastatin', 'clarithromycin', 'alcohol', 'grapefruit'] };
+let mine = START[ui.state] || ['warfarin', 'ramipril', 'metformin', 'ibuprofen'], unknown = ui.state === 'unknown-product' ? ['Vitamost Plus'] : [];
+$('opts').innerHTML = Object.keys(MEDS).map((k) => `<div class="ui-option" role="option" aria-selected="${mine.includes(k)}" data-value="${k}"><span>${nameOf(k)}</span><svg class="ui-icon ui-option__check" aria-hidden="true"><use href="#i-check"/></svg></div>`).join('') + unknown.map((k) => `<div class="ui-option" role="option" aria-selected="true" data-value="${k}"><span>${k}</span></div>`).join('');
+const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+function draw() {
+  const l = mine.flatMap((a, i) => mine.slice(i + 1).map((b) => clash(a, b))).filter(Boolean).sort((a, b) => b.level - a.level), bad = l.filter((x) => x.level === 3).length;
+  $('sum').textContent = !mine.length ? 'Add what you take' : mine.length < 2 ? `Add one more to compare with ${low(nameOf(mine[0]))}` : bad ? `${bad} ${bad === 1 ? 'pair' : 'pairs'} you should not combine` : l.some((x) => x.level === 2) ? 'Nothing forbidden, but take care' : l.length ? 'Nothing to worry about' : 'No known clash';
+  $('rows').hidden = !l.length; $('rows').innerHTML = l.map((x) => `<li>${badge(x.level)}<div><h3>${nameOf(x.a)} and ${low(nameOf(x.b))}</h3><p class="p">${x.fix}.</p><p class="quiet">Why: ${low(x.what)}.</p></div></li>`).join('');
+  $('print').hidden = $('note').hidden = mine.length < 2; if (mine.length > 1 && !l.length) $('note').textContent = 'No known clash is no promise. New ones are still found: tell your pharmacist about everything you take.'; else $('note').textContent = 'Do not stop a medicine because of this list. Ask your doctor or pharmacist first.';
+  $('unk').hidden = !unknown.length; $('unk-t').textContent = `Not checked: ${unknown.join(', ')}`; document.querySelectorAll('[data-add]').forEach((b) => { b.hidden = mine.includes(b.dataset.add); }); document.querySelector('.sugg').hidden = !document.querySelector('[data-add]:not([hidden])');
+}
+$('combo').addEventListener('ui:change', (e) => { const all = e.detail.chosen || [], v = all.map((c) => c.value).filter((k) => MEDS[k]), gone = mine.filter((k) => !v.includes(k)); mine = v; unknown = all.filter((c) => !MEDS[c.value]).map((c) => c.label); draw(); if (gone.length === 1) ui.say(`${nameOf(gone[0])} removed`); });
+document.querySelector('.sugg').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; mine = [...mine, b.dataset.add]; $('combo').uiSet([...mine, ...unknown]); draw(); $('add').focus({ preventScroll: true }); });
+$('print').addEventListener('click', () => print());
+draw();
+</script>
+</body>
+</html>

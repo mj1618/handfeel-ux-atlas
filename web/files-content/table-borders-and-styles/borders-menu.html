@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borders menu in a toolbar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-paper { --ink-a: color-mix(in oklab, var(--accent) 80%, var(--text)); --ink-b: color-mix(in oklab, var(--bad) 85%, var(--text)); }
+body { min-height: 100vh; }
+.tb { max-width: 1000px; margin-inline: auto; padding: 24px 32px 40px; }
+.tb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.tb-bar .end { margin-left: auto; }
+.tb-main { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 32px; align-items: start; }
+.sheet.ui-paper { max-width: none; width: 100%; margin: 0; padding: 32px; display: block; }
+.sheet h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 16px; }
+.doc { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: var(--lh-14); }
+.doc :is(td, th) { padding: 10px 12px; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.doc :is(td, th):nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.para { margin: 20px 0 0; padding: 10px 12px; }
+@media (max-width: 860px) { .tb-main { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) {
+  .tb { padding: 12px 12px 32px; } .sheet.ui-paper { padding: 16px 12px; }
+  .doc :is(td, th) { padding: 10px 6px; }
+}
+.doc[role=grid] { user-select: none; -webkit-user-select: none; }
+.doc[role=grid] :is(td, th) { cursor: cell; }
+.is-sel { background: color-mix(in oklab, var(--accent) 11%, var(--surface)); }
+.doc :is(td, th):focus-visible, .para:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; border-radius: 0; }
+.para { cursor: pointer; }
+.doc-wrap { position: relative; }
+.grip { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; touch-action: none; display: none; }
+.grip::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+@media (pointer: coarse), (max-width: 640px) { .grip:not([hidden]) { display: block; } }
+.lines { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.line { height: 36px; padding: 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); display: grid; align-items: center; cursor: pointer; }
+.line:hover { background: var(--wash-1); }
+.line[aria-pressed=true], .ink.ui-paper[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.inks { display: flex; gap: 8px; }
+.ink.ui-paper { width: 36px; height: 36px; max-width: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); box-shadow: none; display: grid; place-items: center; cursor: pointer; }
+.ink span { width: 18px; height: 18px; border-radius: 50%; }
+@media (pointer: coarse), (max-width: 640px) { .line { height: 44px; } .ink.ui-paper { width: 44px; height: 44px; } }
+.hang { position: relative; margin-left: auto; }
+.panel { position: absolute; right: 0; top: calc(100% + 8px); width: 304px; z-index: 5; padding: 12px; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--edge, var(--line)), var(--shadow); }
+.sets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin: 0 -4px 12px; }
+.set { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; }
+.set:hover { background: var(--wash-1); }
+.set[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+.set:disabled { color: var(--text-muted); cursor: default; background: none; }
+.set .ui-icon { flex: none; }
+.panel .lines { margin: 12px 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.tb-main { min-height: 480px; }
+@media (max-width: 860px) { .tb-main { min-height: 0; } }
+@media (max-width: 640px) {
+  .panel { position: fixed; inset: auto 0 0; width: auto; border-radius: 16px 16px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .set { min-height: 44px; font-size: var(--fs-14); } .panel .lines { margin: 8px 0; padding-top: 8px; } .sets { margin-bottom: 8px; }
+  body.is-open { padding-bottom: 400px; }
+}
+</style>
+</head>
+<body>
+<main class="tb">
+  <div class="tb-bar" role="toolbar" aria-label="Table">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" aria-label="Undo" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" aria-label="Redo" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--ghost" id="whole">Select table</button>
+    <div class="hang" id="hang">
+      <span class="ui-btn-group">
+        <button class="ui-btn" id="again"></button>
+        <button class="ui-btn ui-btn--icon" id="more" aria-label="More borders" aria-expanded="false" aria-controls="panel"><i data-ui-icon="chevron-down sm"></i></button>
+      </span>
+      <div class="panel" id="panel" role="group" aria-label="Borders" hidden>
+        <div class="sets" id="sets"></div>
+        <div class="lines" id="kinds" role="group" aria-label="Line"></div>
+        <div class="inks" id="colours" role="group" aria-label="Colour"></div>
+      </div>
+    </div>
+  </div>
+  <div class="tb-main">
+    <div class="sheet ui-paper">
+      <h2>Quote for Harrow Street Dental</h2>
+      <div class="doc-wrap" id="wrap"><table class="doc" id="doc" role="grid" aria-multiselectable="true" aria-label="Prices"></table><span class="grip" id="g1"></span><span class="grip" id="g2"></span></div>
+      <p class="para" id="para" role="button" tabindex="0">Prices are in Australian dollars and hold until 31 January 2027.</p>
+    </div>
+  </div>
+</main>
+<script>
+const DATA = [
+  ['Service', 'Hours', 'Rate', 'Amount'],
+  ['Website design', '24', '$140', '$3,360'],
+  ['Set-up and testing', '16', '$140', '$2,240'],
+  ['Staff training', '8', '$120', '$960'],
+  ['Support, first month', '10', '$95', '$950'],
+  ['Total', '58', '', '$7,510'],
+];
+const $ = (id) => document.getElementById(id);
+// A line is a kind and a colour, written as "thin accent". Every line between two cells exists once.
+const KINDS = { thin: ['Thin', '1px solid'], medium: ['Medium', '2px solid'], thick: ['Thick', '3px solid'], dashed: ['Dashed', '1px dashed'], dotted: ['Dotted', '2px dotted'], double: ['Double', '3px double'] };
+const COLOURS = { text: ['Black', 'var(--text)'], 'text-muted': ['Grey', 'var(--line-field)'], accent: ['Blue', 'oklch(from var(--accent) .45 c h)'], bad: ['Red', 'oklch(from var(--bad) .5 c h)'] };
+const css = (line) => { if (!line) return '0 none'; const [k, c] = line.split(' '); return `${KINDS[k][1]} ${COLOURS[c][1]}`; };
+const words = (line) => { if (!line) return 'no line'; const [k, c] = line.split(' '); return `${KINDS[k][0].toLowerCase()} ${COLOURS[c][0].toLowerCase()} line`; };
+const R = DATA.length, C = DATA[0].length;
+const empty = () => ({ h: Array.from({ length: R + 1 }, () => Array(C).fill(null)), v: Array.from({ length: R }, () => Array(C + 1).fill(null)), p: { top: null, bottom: null, left: null, right: null } });
+let L = empty();
+const past = [], next = [];
+const copy = () => JSON.stringify(L);
+const keep = () => { past.push(copy()); next.length = 0; };
+const back = (from, to, word) => { if (!from.length) return; to.push(copy()); L = JSON.parse(from.pop()); paint(); ui.say(word); };
+const undo = () => back(past, next, 'Undone'), redo = () => back(next, past, 'Done again');
+const table = $('doc'), para = $('para');
+table.innerHTML = DATA.map((row, r) => `<tr>${row.map((x, c) => { const t = r === 0 ? 'th' : 'td'; return `<${t}${r ? '' : ' scope="col"'} data-r="${r}" data-c="${c}">${ui.escape(x)}</${t}>`; }).join('')}</tr>`).join('');
+const cell = (r, c) => table.rows[r].cells[c];
+function paintLines() {
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) Object.assign(cell(r, c).style, { borderTop: css(L.h[r][c]), borderBottom: css(L.h[r + 1][c]), borderLeft: css(L.v[r][c]), borderRight: css(L.v[r][c + 1]) });
+  if (para) for (const s of ['Top', 'Bottom', 'Left', 'Right']) para.style[`border${s}`] = css(L.p[s.toLowerCase()]);
+  $('undo').disabled = !past.length; $('redo').disabled = !next.length;
+}
+$('undo').onclick = undo; $('redo').onclick = redo;
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input, textarea')) return;
+  if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); }
+});
+const kindRow = (now) => Object.entries(KINDS).map(([k, [n, b]]) => `<button type="button" class="line" data-kind="${k}" aria-pressed="${k === now}" aria-label="${n} line" data-ui-tip="${n}"><span style="border-top:${b} currentColor"></span></button>`).join('');
+const colourRow = (now) => Object.entries(COLOURS).map(([k, [n, v]]) => `<button type="button" class="ink ui-paper" data-colour="${k}" aria-pressed="${k === now}" aria-label="${n}" data-ui-tip="${n}"><span style="background:${v}"></span></button>`).join('');
+const press = (box, attr, now) => box.querySelectorAll(`[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', b.dataset[attr] === now));
+// What is selected: a block of cells, or the paragraph.
+let sel = { r1: 5, c1: 0, r2: 5, c2: 3 }, from = [5, 0], to = [5, 3];
+const isPara = () => sel === 'para';
+const name = () => { if (isPara()) return 'Paragraph'; const { r1, c1, r2, c2 } = sel; if (r1 === 0 && c1 === 0 && r2 === R - 1 && c2 === C - 1) return 'Whole table'; const n = (r2 - r1 + 1) * (c2 - c1 + 1); return n === 1 ? '1 cell' : `${n} cells`; };
+function choose(a, b, focus) {
+  if (a === 'para') sel = 'para'; else { from = a; to = b; sel = { r1: Math.min(a[0], b[0]), c1: Math.min(a[1], b[1]), r2: Math.max(a[0], b[0]), c2: Math.max(a[1], b[1]) }; }
+  paint(); onselectcells(); if (focus) (isPara() ? para : cell(...to)).focus({ preventScroll: true });
+}
+const all = (focus) => choose([0, 0], [R - 1, C - 1], focus);
+function paintSelection() {
+  const inside = (r, c) => !isPara() && r >= sel.r1 && r <= sel.r2 && c >= sel.c1 && c <= sel.c2;
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const x = cell(r, c), on = inside(r, c); x.classList.toggle('is-sel', on); x.setAttribute('aria-selected', on); x.tabIndex = !isPara() && r === to[0] && c === to[1] ? 0 : isPara() && !r && !c ? 0 : -1; }
+  para.classList.toggle('is-sel', isPara()); para.setAttribute('aria-pressed', isPara());
+  const w = $('wrap').getBoundingClientRect();
+  [['g1', 'r1', 'c1', 'left', 'top'], ['g2', 'r2', 'c2', 'right', 'bottom']].forEach(([id, r, c, x, y]) => { const g = $(id); g.hidden = isPara(); if (g.hidden) return; const b = cell(sel[r], sel[c]).getBoundingClientRect(); g.style.left = `${b[x] - w.left}px`; g.style.top = `${b[y] - w.top}px`; });
+}
+addEventListener('resize', () => paintSelection());
+const at = (e) => { const x = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.dataset?.r); return x && [+x.dataset.r, +x.dataset.c]; };
+let drag = false;
+table.addEventListener('pointerdown', (e) => { const p = at(e); if (!p || e.button) return; if (e.pointerType === 'mouse') { drag = true; e.preventDefault(); choose(e.shiftKey ? from : p, p, true); } });
+table.addEventListener('click', (e) => { if (e.pointerType !== 'mouse') { const p = at(e); if (p) choose(p, p, true); } });
+addEventListener('pointermove', (e) => { if (drag) { const p = at(e); if (p && String(p) !== String(to)) choose(from, p, true); } });
+addEventListener('pointerup', () => { drag = false; });
+['g1', 'g2'].forEach((id) => { const g = $(id); let other; g.onpointerdown = (e) => { g.setPointerCapture(e.pointerId); other = id === 'g1' ? [sel.r2, sel.c2] : [sel.r1, sel.c1]; e.preventDefault(); }; g.onpointermove = (e) => { if (other) { const p = at(e); if (p && String(p) !== String(to)) choose(other, p); } }; g.onpointerup = g.onpointercancel = () => { other = null; }; });
+para.onclick = () => choose('para');
+para.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose('para'); } };
+table.addEventListener('keydown', (e) => {
+  const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (ui.isKey(e, 'mod+a')) { e.preventDefault(); all(true); return; }
+  if (!d) return; e.preventDefault();
+  const p = [Math.max(0, Math.min(R - 1, to[0] + d[0])), Math.max(0, Math.min(C - 1, to[1] + d[1]))];
+  choose(e.shiftKey ? from : p, p, true);
+});
+// The lines on one side of what is selected, as [row of lines, place] pairs.
+function edges(side) {
+  if (isPara()) return side in L.p ? [[L.p, side]] : [];
+  const { r1, c1, r2, c2 } = sel, out = [];
+  if (side === 'top' || side === 'bottom') for (let c = c1; c <= c2; c++) out.push([L.h[side === 'top' ? r1 : r2 + 1], c]);
+  if (side === 'left' || side === 'right') for (let r = r1; r <= r2; r++) out.push([L.v[r], side === 'left' ? c1 : c2 + 1]);
+  if (side === 'rows') for (let r = r1 + 1; r <= r2; r++) for (let c = c1; c <= c2; c++) out.push([L.h[r], c]);
+  if (side === 'cols') for (let r = r1; r <= r2; r++) for (let c = c1 + 1; c <= c2; c++) out.push([L.v[r], c]);
+  return out;
+}
+/** The line there is, null for none, "mixed" when they differ, undefined when there is no such side. */
+const lineOf = (side) => { const e = edges(side); if (!e.length) return undefined; const f = e[0][0][e[0][1]]; return e.every(([a, i]) => a[i] === f) ? f : 'mixed'; };
+const put = (side, line) => edges(side).forEach(([a, i]) => { a[i] = line; });
+const paint = () => { paintLines(); paintSelection(); onpaint(); };
+// A small picture of a set: faint dots where nothing changes, firm lines where a line goes.
+const LINES = { top: 'M3 3h14', bottom: 'M3 17h14', left: 'M3 3v14', right: 'M17 3v14', rows: 'M3 10h14', cols: 'M10 3v14' };
+const sideIcon = (sides, extra = '') => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${Object.values(LINES).join('')}" style="stroke-width:1;stroke-dasharray:1 2;opacity:.6"/><path d="${sides.map((s) => LINES[s]).join('')}${extra}" style="stroke-width:2"/></svg>`;
+const BOX = ['top', 'bottom', 'left', 'right'], EVERY = [...BOX, 'rows', 'cols'];
+const SETS = {
+  all: ['All borders', EVERY], none: ['No borders', []],
+  outside: ['Outside', BOX], inside: ['Inside', ['rows', 'cols']],
+  top: ['Top', ['top']], bottom: ['Bottom', ['bottom']],
+  left: ['Left', ['left']], right: ['Right', ['right']],
+  rows: ['Between rows', ['rows']], total: ['Total row', ['top', 'bottom']],
+};
+let kind = 'thin', colour = 'text', used = 'total', last = null;
+const line = () => `${kind} ${colour}`;
+const icon = (id) => sideIcon(SETS[id][1], id === 'total' ? 'M3 14h14' : '');
+$('sets').innerHTML = Object.entries(SETS).map(([id, [n]]) => `<button type="button" class="set" data-set="${id}">${icon(id)}<span>${n}</span></button>`).join('');
+$('kinds').innerHTML = kindRow(kind); $('colours').innerHTML = colourRow(colour);
+/** What a set would put on each side. The total row is fixed: thin above, double below. */
+const plan = (id) => id === 'total' ? { top: `thin ${colour}`, bottom: `double ${colour}` } : Object.fromEntries(SETS[id][1].map((s) => [s, line()]));
+const can = (id) => id === 'none' || !(isPara() && /all|total/.test(id)) && SETS[id][1].some((s) => lineOf(s) !== undefined);
+const isOn = (id) => {
+  if (id === 'none') return EVERY.every((s) => !lineOf(s));
+  const sides = SETS[id][1].filter((s) => lineOf(s) !== undefined); if (!sides.length) return false;
+  if (id === 'total') return /^thin/.test(lineOf('top') || '') && /^double/.test(lineOf('bottom') || '');
+  return sides.every((s) => lineOf(s) && lineOf(s) !== 'mixed');
+};
+function apply(id) {
+  if (!can(id)) return;
+  const off = id !== 'none' && Object.entries(plan(id)).every(([s, l]) => lineOf(s) === undefined || lineOf(s) === l);
+  keep();
+  if (id === 'none' || off) (id === 'none' ? EVERY : SETS[id][1]).forEach((s) => put(s, null)); else Object.entries(plan(id)).forEach(([s, l]) => put(s, l));
+  last = off || id === 'none' ? null : id; used = id; paint();
+  ui.say(`${SETS[id][0]}: ${off ? 'taken off' : 'set'} on ${name().toLowerCase()}`);
+}
+// Another line or colour also changes the set that was just put on.
+const restyle = () => { press($('kinds'), 'kind', kind); press($('colours'), 'colour', colour); if (last) { keep(); Object.entries(plan(last)).forEach(([s, l]) => put(s, l)); paint(); } };
+$('sets').onclick = (e) => { const b = e.target.closest('[data-set]'); if (b) apply(b.dataset.set); };
+$('kinds').onclick = (e) => { const b = e.target.closest('[data-kind]'); if (b) { kind = b.dataset.kind; if (last === 'total') last = null; restyle(); } };
+$('colours').onclick = (e) => { const b = e.target.closest('[data-colour]'); if (b) { colour = b.dataset.colour; restyle(); } };
+$('again').onclick = () => apply(can(used) ? used : 'outside');
+$('whole').onclick = () => all();
+function onselectcells() { last = null; }
+function onpaint() {
+  $('sets').querySelectorAll('.set').forEach((b) => { b.disabled = !can(b.dataset.set); b.setAttribute('aria-pressed', isOn(b.dataset.set)); });
+  const label = `${SETS[used][0]}`; if ($('again').dataset.for !== used) { $('again').dataset.for = used; $('again').innerHTML = `${icon(used)}<span>${label}</span>`; }
+}
+const open = (on, focus) => { $('panel').hidden = !on; $('more').setAttribute('aria-expanded', on); document.body.classList.toggle('is-open', on); if (focus) (on ? $('sets').querySelector('[aria-pressed=true]:not(:disabled)') || $('sets').firstElementChild : $('more')).focus({ preventScroll: true }); };
+$('more').onclick = (e) => open($('panel').hidden, !e.detail);
+$('panel').onkeydown = (e) => {
+  const d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key], row = e.target.closest('#sets, #kinds, #colours'); if (!d || !row) return;
+  e.preventDefault(); const step = row.id === 'sets' && /Up|Down/.test(e.key) ? 2 * d : d, b = [...row.children]; let i = b.indexOf(e.target) + step; while (b[i]?.disabled) i += step; b[i]?.focus();
+};
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('panel').hidden) open(false, true); });
+// The menu stays open while other cells are chosen, and closes on a press anywhere else.
+document.addEventListener('pointerdown', (e) => { if (!$('panel').hidden && !e.target.closest('#hang, .sheet, .tb-bar')) open(false); });
+// The start
+L.h = L.h.map((row, i) => row.map(() => i ? 'thin text-muted' : null)); L.h[5].fill('thin text'); L.h[6].fill('double text');
+if (ui.state === 'paragraph') { used = 'outside'; sel = 'para'; L.p = { top: 'thin text', bottom: 'thin text', left: 'thin text', right: 'thin text' }; last = 'outside'; }
+if (ui.state === 'whole-table') { sel = { r1: 0, c1: 0, r2: 5, c2: 3 }; from = [0, 0]; to = [5, 3]; used = 'all'; L.h.forEach((x) => x.fill('thin text')); L.v.forEach((x) => x.fill('thin text')); last = 'all'; }
+paint(); open(ui.state !== 'closed');
+</script>
+</body>
+</html>

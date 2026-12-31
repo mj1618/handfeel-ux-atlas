@@ -77,3 +77,4 @@ Each note stands above its lines, over the full width, and long lines wrap. "Cod
 - [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
 - [Runnable code example](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-blocks/runnable-code.md): Change the code on the page, press Run, and see the result beside it.
 - [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md): Say something about one thing, get an answer, and close the matter.
+- Alternative to [Preview beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/component-previews/preview-beside-code.md) in Component previews: Component on the left, code on the right; press a part to find its line.

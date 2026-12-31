@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM link builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 720px; margin-inline: auto; gap: 28px; padding-block: 32px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; }
+  .out { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; }
+  .url { font-size: var(--fs-16); line-height: 26px; overflow-wrap: anywhere; color: var(--text-muted); } .url b { color: var(--text); }
+  .out .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fix { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; } .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; } .grid { grid-template-columns: minmax(0, 1fr); } .out { padding: 16px; } .out .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <h1>Campaign link</h1>
+  <form class="grid" id="f" novalidate>
+    <div class="ui-field full"><label class="ui-label" for="page">Page</label><input class="ui-input" id="page" inputmode="url" autocomplete="off" spellcheck="false" placeholder="fernhill.example/page" aria-describedby="page-e"><p class="ui-error" id="page-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="src">Source</label><div class="ui-combo" id="c-src" data-ui-combo data-ui-create="Use “{}”"><div class="ui-control"><input class="ui-input" id="src" placeholder="Where people see it" aria-describedby="src-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show sources"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Sources used before"></div></div><p class="ui-help" id="src-h">Where people see it</p><div class="fix" id="clash" hidden><p class="ui-small" id="clash-t"></p><button class="ui-btn ui-btn--sm" type="button" id="clash-b"></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="med">Medium</label><span class="ui-select"><select id="med" aria-describedby="med-h"><option value="">Choose</option><option value="email">email</option><option value="social">social</option><option value="paid-social">paid-social</option><option value="cpc">cpc</option><option value="print">print</option><option value="affiliate">affiliate</option></select></span><p class="ui-help" id="med-h">What kind of place it is</p></div>
+    <div class="ui-field"><label class="ui-label" for="camp">Campaign</label><div class="ui-combo" id="c-camp" data-ui-combo data-ui-create="Use “{}”"><div class="ui-control"><input class="ui-input" id="camp" placeholder="What it is for" aria-describedby="camp-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show campaigns"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Campaigns"></div></div><p class="ui-help" id="camp-h">Same name in every link of the campaign</p></div>
+    <div class="ui-field"><label class="ui-label" for="con">Content <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="con" autocomplete="off" aria-describedby="con-h"><p class="ui-help" id="con-h">Tells two links in one email apart</p></div>
+  </form>
+  <section class="out" aria-label="Your link"><p class="url" id="url"></p><div class="acts"><button class="ui-btn ui-btn--primary" id="copy"><i data-ui-icon="copy"></i>Copy link</button><button class="ui-btn" id="short">Make it short</button><p class="ui-small ui-muted" id="miss"></p></div></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const SRC = [['newsletter', 'email', 41], ['instagram', 'social', 38], ['facebook', 'paid-social', 14], ['google', 'cpc', 9], ['shop-window', 'print', 2]], CAMP = [['january-sale', 'Started today'], ['gift-cards-december', '12 links'], ['spring-preview', '3 links']];
+  const SAME = { fb: 'facebook', 'face-book': 'facebook', ig: 'instagram', insta: 'instagram', 'news-letter': 'newsletter', email: 'newsletter', adwords: 'google', 'google-ads': 'google' };
+  const clean = (t) => t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let v, short;
+  $('c-src').querySelector('.ui-listbox').innerHTML = SRC.map((s) => `<div class="ui-option" role="option" data-value="${s[0]}"><span class="ui-option__text">${s[0]}</span><span class="ui-option__end">${s[2]} links</span></div>`).join('');
+  $('c-camp').querySelector('.ui-listbox').innerHTML = CAMP.map((s) => `<div class="ui-option" role="option" data-value="${s[0]}"><span class="ui-option__text">${s[0]}</span><span class="ui-option__end">${s[1]}</span></div>`).join('');
+  function page() { let t = $('page').value.trim(); if (!t) return { bad: '' }; if (!/^[a-z]+:\/\//i.test(t)) t = `https://${t}`; try { const u = new URL(t); if (/\s/.test(t) || !/\.[a-z]{2,}$/i.test(u.hostname)) throw 0; const had = [...u.searchParams.keys()].filter((k) => k.startsWith('utm_')); had.forEach((k) => u.searchParams.delete(k)); return { u, had: had.length }; } catch { return { bad: 'This is not a web address. It looks like fernhill.example/sale' }; } }
+  function draw() {
+    const p = page(), miss = [[p.u, 'page'], [v.src, 'source'], [v.med, 'medium'], [v.camp, 'campaign']].filter((x) => !x[0]).map((x) => x[1]), tags = [['source', v.src], ['medium', v.med], ['campaign', v.camp], ['content', v.con]].filter((x) => x[1]);
+    const base = p.u ? p.u.href.replace(/\?$/, '').replace(/#.*/, '') : 'https://…', hash = p.u ? p.u.hash : '', sep = base.includes('?') ? '&' : '?';
+    const full = base + tags.map(([k, x], i) => `${i ? '&' : sep}utm_${k}=${x}`).join('') + hash;
+    $('url').innerHTML = short ? '<b style="font-size:var(--fs-20)">fern.example/jan-news</b>' : ui.escape(base) + tags.map(([k, x], i) => `${i ? '&amp;' : sep.replace('&', '&amp;')}utm_${k}=<b>${ui.escape(x)}</b>`).join('') + ui.escape(hash);
+    $('url').dataset.copy = short ? 'https://fern.example/jan-news' : full;
+    $('miss').textContent = miss.length ? `Still needs ${miss.length > 1 ? `${miss.slice(0, -1).join(', ')} and ${miss.at(-1)}` : miss[0]}` : ''; for (const b of ['copy', 'short']) $(b).setAttribute('aria-disabled', !!miss.length); $('short').textContent = short ? 'Show the long link' : 'Make it short';
+    const s = SAME[v.src]; $('clash').hidden = !s; if (s) { $('clash-t').textContent = `You wrote “${s}” in ${SRC.find((x) => x[0] === s)[2]} links before.`; $('clash-b').textContent = `Use ${s}`; }
+  }
+  const set = (k, x) => { v[k] = x; short = false; if (k === 'src') { const m = SRC.find((s) => s[0] === x); if (m) { v.med = m[1]; $('med').value = m[1]; } } draw(); };
+  const name = (box, k) => $(box).addEventListener('ui:change', (e) => { const c = clean(e.detail.value || ''); if (e.detail.value && c !== e.detail.value) queueMicrotask(() => { ui.write($(k), c); }); set(k, c); });
+  name('c-src', 'src'); name('c-camp', 'camp');
+  $('med').addEventListener('change', () => set('med', $('med').value));
+  $('con').addEventListener('input', () => set('con', clean($('con').value))); $('con').addEventListener('change', () => { ui.write($('con'), clean($('con').value)); });
+  $('page').addEventListener('input', () => { short = false; if (!$('page-e').hidden && page().u) check(); draw(); });
+  function check() { const p = page(); $('page-e').hidden = !p.bad; $('page').setAttribute('aria-invalid', !!p.bad); $('page-e').querySelector('span').textContent = p.bad || ''; if (p.had) { ui.write($('page'), p.u.href); ui.toast('Took the old campaign tags off this address'); } }
+  $('page').addEventListener('change', () => { check(); draw(); });
+  $('clash-b').addEventListener('click', () => { const s = SAME[v.src]; $('c-src').uiSet(s); set('src', s); $('src').focus(); });
+  $('f').addEventListener('submit', (e) => e.preventDefault());
+  $('copy').addEventListener('click', async () => { if ($('copy').getAttribute('aria-disabled') === 'true') { const first = [[!page().u, 'page'], [!v.src, 'src'], [!v.med, 'med'], [!v.camp, 'camp']].find((x) => x[0]); $(first[1]).focus(); return; } try { await navigator.clipboard.writeText($('url').dataset.copy); } catch { /* no right to copy in a frame */ } $('copy').innerHTML = `${ui.icon('check')}Copied`; ui.say('Link copied'); setTimeout(() => { $('copy').innerHTML = `${ui.icon('copy')}Copy link`; }, 2000); });
+  $('short').addEventListener('click', () => { if ($('short').getAttribute('aria-disabled') === 'true') return; short = !short; draw(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; short = s === 'short'; v = { src: 'newsletter', med: 'email', camp: 'january-sale', con: '' }; $('page').value = 'https://fernhill.example/sale/january';
+    if (s === 'empty') { v = { src: '', med: '', camp: '', con: '' }; $('page').value = ''; } if (s === 'two-spellings') { v.src = 'fb'; v.med = 'paid-social'; } if (s === 'not-an-address') $('page').value = 'january sale';
+    $('med').value = v.med; $('con').value = v.con; check(); draw(); queueMicrotask(() => { for (const [b, k] of [['c-src', 'src'], ['c-camp', 'camp']]) { $(b).uiSet(v[k]); if (v[k] && $(k).value !== v[k]) $(k).value = v[k]; } }); });
+</script>
+</body>
+</html>

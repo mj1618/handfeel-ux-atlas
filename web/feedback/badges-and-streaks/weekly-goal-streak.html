@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly goal streak</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8); }
+.goal { inline-size: min(100%, 520px); display: grid; gap: var(--sp-6); padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.now { display: grid; justify-items: center; gap: var(--sp-4); text-align: center; }
+.ring { position: relative; inline-size: 196px; block-size: 196px; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; } .ring path { fill: none; stroke-width: 9; stroke-linecap: round; stroke: var(--surface-2); } .ring path.on { stroke: var(--primary); } .is-met .ring path.on { stroke: var(--good); }
+.ring b { display: block; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; } .ring small { font-size: var(--fs-14); color: var(--text-muted); }
+.now h1 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.now .ui-btn { min-inline-size: 220px; }
+.past { display: grid; gap: var(--sp-3); padding-block-start: var(--sp-5); border-block-start: 1px solid var(--line); }
+.past header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); }
+.past h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.bars { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--sp-2); align-items: end; block-size: 124px; list-style: none; margin: 0; padding: 0; }
+.bars li { display: grid; justify-items: center; gap: var(--sp-1); font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.bars i { display: block; inline-size: 100%; max-inline-size: 32px; min-block-size: 3px; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--line-field); }
+.bars .met i { background: var(--primary); } .bars .now-w i { background: var(--surface); border: 2px solid var(--primary); border-block-end: 0; } .bars .now-w.met i { background: var(--primary); } .bars .now-w { color: var(--text); font-weight: var(--fw-strong); } .bars .off i { background: none; border: 1px dashed var(--line-field); }
+.bars .ui-icon { color: var(--text); }
+.foot { display: flex; justify-content: center; }
+#pick { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-2); border: 0; margin: 0; padding: 0; } #pick legend { margin-block-end: var(--sp-3); }
+#pick label { position: relative; display: grid; place-items: center; block-size: 48px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-16); cursor: pointer; } #pick input { position: absolute; opacity: 0; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; cursor: pointer; } #pick label:has(:checked) { border-color: var(--primary); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } #pick label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.body { display: grid; gap: var(--sp-4); }
+@media (max-width: 640px) { .stage { padding: var(--sp-4); place-items: start stretch; } .goal { padding: var(--sp-6) var(--sp-4); } .bars { gap: var(--sp-1); } .bars li:nth-child(even) > span[aria-hidden] { visibility: hidden; } }
+</style>
+</head>
+<body>
+<main class="stage"><section class="goal" id="goal" aria-labelledby="title">
+  <div class="now"><div class="ring" id="ring"></div><h1 id="title" tabindex="-1"></h1><p class="ui-muted" id="why"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="do" type="button">Do a lesson</button></div>
+  <div class="past"><header><h2 id="run"></h2><span class="ui-small ui-muted">Days with a lesson</span></header><ol class="bars" id="bars"></ol></div>
+  <div class="foot"><button class="ui-btn ui-btn--ghost" type="button" data-ui-dialog="set">Change my goal</button></div>
+</section></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="set" aria-labelledby="setT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="setT">Weekly goal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body body"><fieldset id="pick"><legend>Days a week with a lesson</legend></fieldset><p class="ui-small ui-muted" id="from"></p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="rest"><span class="ui-choice__text"><span>Take next week off</span><span class="ui-small ui-muted">It does not count, and your streak goes on after it.</span></span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save" type="button">Save goal</button></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), today = ui.date.addDays(ui.date.today(), 3); /* a Thursday, in the middle of the week */
+const NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+let s;
+const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`, met = (w) => w.n >= w.goal, run = () => { let n = met({ n: s.now, goal: s.goal }) ? 1 : 0; for (const w of [...s.past].reverse()) { if (w.off) continue; if (!met(w)) break; n++; } return n; };
+function draw() {
+  const left = Math.max(0, s.goal - s.now), room = 7 - s.day - (s.todayDone ? 1 : 0), ok = !left, n = run(); $('#goal').classList.toggle('is-met', ok);
+  const seg = (i) => { const gap = s.goal > 1 ? 0.34 : 0, a = (i / s.goal) * Math.PI * 2 + gap / 2, b = ((i + 1) / s.goal) * Math.PI * 2 - gap / 2 - (s.goal === 1 ? 0.001 : 0), p = (t) => `${(50 + 43 * Math.sin(t)).toFixed(2)} ${(50 - 43 * Math.cos(t)).toFixed(2)}`; return `<path class="${i < s.now ? 'on' : ''}" d="M${p(a)}A43 43 0 ${b - a > Math.PI ? 1 : 0} 1 ${p(b)}"/>`; };
+  $('#ring').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${Array.from({ length: s.goal }, (_, i) => seg(i)).join('')}</svg><span><b>${s.now}</b><small>of ${days(s.goal)}</small></span>`;
+  $('#title').textContent = ok ? 'Goal reached this week' : s.missed ? 'A new week, a new start' : `${days(left)} to go this week`;
+  $('#why').textContent = ok ? (s.now > s.goal ? 'Anything more is extra.' : `${n} ${n === 1 ? 'week' : 'weeks'} in a row. The next one starts on Monday.`) : s.missed ? `Last week was ${s.past.at(-1).n} of ${s.past.at(-1).goal}. Too much? Lower your goal.` : room < left ? 'Not possible any more this week. What you do still counts in your history.' : room === left ? (left === 1 ? `Only ${NAMES[s.day]} is left.` : `You need every day from ${NAMES[s.day + (s.todayDone ? 1 : 0)]} to Sunday.`) : `Any ${left === 1 ? 'day' : days(left)} before Sunday night.`;
+  const b = $('#do'); b.className = `ui-btn ui-btn--lg ${ok || s.todayDone ? '' : 'ui-btn--primary'}`; b.textContent = s.todayDone ? 'Do another lesson' : 'Do a lesson';
+  $('#run').textContent = n ? `${n} ${n === 1 ? 'week' : 'weeks'} in a row` : 'Your last weeks';
+  const all = [...s.past, { n: s.now, goal: s.goal, now: true }]; $('#bars').innerHTML = all.map((w, i) => { const d = ui.date.addDays(today, -today.getDay() + 1 - 7 * (all.length - 1 - i)), name = w.now ? 'Now' : `${d.getDate()}/${d.getMonth() + 1}`; return `<li class="${w.now ? 'now-w' : ''} ${w.off ? 'off' : met(w) ? 'met' : ''}">${w.off ? '' : met(w) ? ui.icon('check', 'sm') : ''}<i style="block-size:${w.off ? 20 : w.n * 12}px" aria-hidden="true"></i><span aria-hidden="true">${name}</span><span class="ui-sr">${w.now ? 'This week' : `Week from ${name}`}: ${w.off ? 'week off' : `${w.n} of ${w.goal} days`}</span></li>`; }).join('');
+}
+$('#do').addEventListener('click', (e) => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (s.todayDone) ui.toast('Lesson done. Today already counts, so your week stays as it is.'); else { s.now++; s.todayDone = true; s.missed = false; draw(); ui.say($('#title').textContent); } }, 700); });
+$('#pick').insertAdjacentHTML('beforeend', [1, 2, 3, 4, 5, 6, 7].map((n) => `<label>${n}<input type="radio" name="g" value="${n}" aria-label="${days(n)}"></label>`).join(''));
+const hint = () => { const n = +$('#pick :checked').value; $('#from').textContent = n === s.goal && !s.next ? 'This is your goal now.' : 'Starts on Monday. This week keeps its goal, so a streak cannot be saved or lost by changing it.'; };
+$('#set').addEventListener('ui:open', () => { $(`#pick [value="${s.next ?? s.goal}"]`).checked = true; $('#rest').checked = !!s.rest; hint(); }); $('#pick').addEventListener('change', hint);
+$('#save').addEventListener('click', () => { const was = [s.next, s.rest], n = +$('#pick :checked').value; s.next = n === s.goal ? undefined : n; s.rest = $('#rest').checked; ui.close('set'); if (was[0] !== s.next || !!was[1] !== s.rest) ui.toast(s.rest ? 'Next week is off' : s.next ? `From Monday: ${days(s.next)} a week` : `Goal stays at ${days(s.goal)} a week`, { action: 'Undo', onAction() { [s.next, s.rest] = was; } }); });
+document.addEventListener('ui:state', () => {
+  const v = ui.state, w = (n, goal = 3) => ({ n, goal }); s = { goal: 3, now: 2, day: 3, todayDone: false, past: [w(3), w(2), w(3), w(4), { off: true, n: 0, goal: 3 }, w(3), w(5), w(3)] };
+  if (v === 'reached') { s.now = 3; s.todayDone = true; } if (v === 'tight') { s.now = 1; s.day = 5; } if (v === 'missed') { s.now = 0; s.day = 0; s.missed = true; s.past[7] = w(2); } if (v === 'every-day') { s.goal = 7; s.now = 3; s.past = [7, 7, 6, 7, 7, 7, 7, 7].map((n) => w(n, 7)); }
+  draw(); if (v === 'change-goal') queueMicrotask(() => ui.open('set'));
+});
+</script>
+</body>
+</html>

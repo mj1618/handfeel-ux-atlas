@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover list with to-dos</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.p1 { background: color-mix(in oklab, var(--warn) 13%, var(--surface)); } .p2 { background: color-mix(in oklab, var(--warn) 27%, var(--surface)); } .p3 { background: var(--bad); color: var(--surface); }
+.score { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--r-md); font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-press); } .score.s3 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .score.s2 { border: 3px solid var(--warn); } .score.none { border-style: dashed; color: var(--text-muted); }
+
+/* ---- this option ---- */
+.wrap { max-width: 920px; gap: var(--sp-5); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3) var(--sp-6); }
+.pts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .pt { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.2fr) 112px; gap: var(--sp-2) var(--sp-5); padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); align-items: start; } .pt h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; }
+.pt .st { display: grid; gap: var(--sp-1); justify-items: start; } .pt .st > span:first-child { font-weight: var(--fw-strong); } .pt > :last-child { justify-self: end; }
+.do { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); } .do label { display: grid; grid-template-columns: auto 64px minmax(0, 1fr); gap: var(--sp-2); align-items: start; min-height: 28px; line-height: 21px; cursor: pointer; } .do time { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); white-space: nowrap; } .do label:has(:checked) { color: var(--text-muted); } .do label:has(:checked) .w { text-decoration: line-through; }
+.if { display: flex; gap: var(--sp-2); margin: var(--sp-1) 0 0; font-size: var(--fs-13); line-height: 20px; } .if b { white-space: nowrap; }
+.byt .do label { grid-template-columns: auto 76px minmax(0, 1fr) minmax(0, 200px); padding: var(--sp-2) 0; min-height: 44px; align-items: center; } .byt li { border-bottom: 1px solid var(--line); } .byt .do { gap: 0; border-top: 1px solid var(--line-press); }
+.add { display: flex; gap: var(--sp-2); margin-top: var(--sp-1); } .add input { min-width: 0; }
+@media (max-width: 760px) { .pt { grid-template-columns: minmax(0, 1fr) auto; } .pt .st { grid-column: 1 / 3; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: var(--sp-3); } .pt > :nth-child(2), .pt > :nth-child(3), .pt > :nth-child(4) { grid-column: 1 / 3; justify-self: stretch; } .do label { min-height: 40px; align-items: center; } .byt .do label { grid-template-columns: auto 70px minmax(0, 1fr); } .byt .who { grid-column: 3; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><div><h1 class="h1" id="h" tabindex="-1" role="status"></h1><p class="quiet" id="sub">From Imogen Kerr, day shift, to Amara Osei. Ward 4 East, 3:00 pm</p></div><span class="ui-segment" role="group" aria-label="Order" id="by"><button data-value="patient">By patient</button><button data-value="time">To-dos by time</button></span></header>
+  <div id="out"></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Points as in the National Early Warning Score 2: [up to, points]. key, name, unit, steps, lowest and highest possible, jump worth a question */
+const SIGNS = [
+  ['resp', 'Breaths', 'a minute', [[8, 3], [11, 1], [20, 0], [24, 2], [999, 3]], 4, 60, 8],
+  ['spo2', 'Oxygen', '%', [[91, 3], [93, 2], [95, 1], [100, 0]], 50, 100, 5],
+  ['sys', 'Blood pressure', 'mmHg', [[90, 3], [100, 2], [110, 1], [219, 0], [999, 3]], 40, 280, 30],
+  ['pulse', 'Pulse', 'a minute', [[40, 3], [50, 1], [90, 0], [110, 1], [130, 2], [999, 3]], 20, 250, 30],
+  ['temp', 'Temperature', '°C', [[35, 3], [36, 1], [38, 0], [39, 1], [99, 2]], 30, 43, 1.5],
+];
+const WHO = { name: 'Walter Okonkwo-Hale', bed: 2, age: 78, why: 'Pneumonia, day 2' };
+const PAST = [
+  ['Sun', '2:00 pm', 17, 97, 136, 80, 78, 37.2, 2, 14], ['Sun', '6:00 pm', 18, 97, 134, 78, 80, 37.4, 2, 18], ['Sun', '10:00 pm', 18, 97, 132, 78, 84, 37.6, 2, 22],
+  ['Mon', '2:00 am', 18, 96, 130, 76, 82, 37.9, 1, 26], ['Mon', '6:00 am', 19, 96, 126, 74, 86, 37.8, 2, 30], ['Mon', '10:00 am', 20, 95, 124, 72, 90, 38.2, 3, 34], ['Mon', '12:00 pm', 20, 95, 120, 70, 92, 38.4, 3, 36],
+].map(([day, at, resp, spo2, sys, dia, pulse, temp, pain, h]) => ({ day, at, resp, spo2, sys, dia, pulse, temp, pain, h, awake: true, by: h < 24 ? 'Tomasz Lis' : h < 32 ? 'Amara Osei' : 'Imogen Kerr' }));
+const NOW = { day: 'Mon', at: '2:40 pm', resp: 22, spo2: 94, sys: 118, dia: 68, pulse: 96, temp: 38.6, pain: 4, h: 38.67, awake: true, by: 'Imogen Kerr' };
+const LAST = PAST.at(-1);
+const pts = (k, n) => { const s = SIGNS.find((x) => x[0] === k); return s && Number.isFinite(n) ? s[3].find(([to]) => n <= to)?.[1] ?? 0 : 0; };
+const total = (v) => SIGNS.reduce((a, [k]) => a + pts(k, v[k]), 0) + (v.awake === false ? 3 : 0) + (v.o2 ? 2 : 0);
+const full = (v) => SIGNS.every(([k]) => Number.isFinite(v[k]));
+const level = (v) => { const n = total(v), three = v.awake === false || SIGNS.some(([k]) => pts(k, v[k]) === 3); return n >= 7 ? ['s3', 'Call the emergency team now', 'Next check in 15 minutes'] : n >= 5 || three ? ['s2', 'Get a doctor within the hour', 'Next check in 1 hour'] : n ? ['s1', 'The nurse decides', 'Next check in 4 hours'] : ['s0', 'All as it should be', 'Next check in 12 hours']; };
+const show = (k, v) => !Number.isFinite(v[k]) ? '' : k === 'temp' ? v.temp.toFixed(1) : k === 'sys' ? `${v.sys}/${v.dia ?? ''}` : String(v[k]);
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+
+/* ---- this option ---- */
+const S = ui.state, LV = { 3: ['Unstable', 'bad'], 2: ['Watch', 'warn'], 1: ['Stable', ''] };
+let P = [
+  { bed: 7, name: 'Ioannis Papadimitriou', lv: 3, why: 'Heart failure, more water in the lungs since noon. Score 9, was 6.', iff: ['Oxygen below 90 %', 'call the emergency team'], todo: [['3:10 pm', 'Check on him, his last one is late'], ['3:30 pm', 'Second dose of furosemide'], ['6:00 pm', 'Weigh him and note what he drank']] },
+  { bed: 2, name: 'Walter Okonkwo-Hale', lv: 2, why: 'Pneumonia, day 2. Breathes faster, fever 38.6. Score 5, was 3.', iff: ['Oxygen below 92 %', 'call the emergency team'], todo: [['3:30 pm', 'Dr Marsh comes. Call again if not'], ['3:40 pm', 'Check, then every hour']] },
+  { bed: 11, name: 'Ruth Castellano', lv: 2, why: 'New hip, day 1. Dizzy when she stood up this morning.', iff: ['Bleeding through the dressing', 'call the surgeon'], todo: [['4:00 pm', 'Out of bed with two people'], ['8:00 pm', 'Injection against blood clots']] },
+  { bed: 5, name: 'Leilani Kealoha', lv: 1, why: 'Kidney infection, day 3. No fever since Sunday.', todo: [['8:00 pm', 'Last antibiotic by drip, tablets from tomorrow']] },
+  { bed: 1, name: 'Christopher Vandenberg-Oyelowo', lv: 1, why: 'Appendix out yesterday. Eats, walks, little pain.', todo: [] },
+].map((p) => ({ ...p, mine: false, todo: p.todo.map(([at, w]) => ({ at, w, done: false })) }));
+if (S === 'half-way') P[0].mine = P[1].mine = true; if (S === 'all-taken-over') P.forEach((p) => { p.mine = true; }); if (S === 'no-patients') P = [];
+let by = S === 'by-time' ? 'time' : 'patient', adding = null;
+const mins = (t) => { const [, h, m, x] = /(\d+):(\d+) (\w)/.exec(t); return (h % 12 + (x === 'p' ? 12 : 0)) * 60 + Number(m); };
+const box = (p, t, i, who) => `<li><label><input class="ui-check" type="checkbox" data-bed="${p.bed}" data-i="${i}" ${t.done ? 'checked' : ''}><time>${t.at}</time><span class="w">${esc(t.w)}</span>${who ? `<span class="who quiet">Bed ${p.bed}, ${esc(p.name)}</span>` : ''}</label></li>`;
+function draw() {
+  const n = P.filter((p) => p.mine).length, open = P.flatMap((p) => p.todo).filter((t) => !t.done).length;
+  $('h').textContent = !P.length ? 'Nobody to hand over' : n === P.length ? `All ${n} patients are yours` : n ? `${n} of ${P.length} taken over` : `${P.length} patients to take over`; $('by').hidden = !P.length; for (const b of $('by').children) b.setAttribute('aria-pressed', b.dataset.value === by);
+  $('out').className = by === 'time' ? 'byt' : '';
+  if (!P.length) { $('out').innerHTML = '<div class="ui-empty"><p>Patients appear here when the shift before writes a handover.</p></div>'; return; }
+  if (by === 'time') { const l = P.flatMap((p) => p.todo.map((t, i) => ({ p, t, i }))).sort((a, b) => mins(a.t.at) - mins(b.t.at)); $('out').innerHTML = `<ul class="do">${l.map((x) => box(x.p, x.t, x.i, true)).join('')}</ul><p class="quiet" style="margin-top:var(--sp-4)">${open} open until 11:00 pm</p>`; return; }
+  $('out').innerHTML = `<ul class="pts">${P.map((p) => `<li class="pt" id="b${p.bed}"><div class="st"><span>Bed ${p.bed}</span><span class="ui-badge${LV[p.lv][1] ? ` ui-badge--${LV[p.lv][1]}` : ''}">${LV[p.lv][0]}</span></div><div><h2>${esc(p.name)}</h2><p class="p">${p.why}</p></div><div>${p.todo.length ? `<ul class="do">${p.todo.map((t, i) => box(p, t, i)).join('')}</ul>` : '<p class="quiet">Nothing special to do</p>'}${p.iff ? `<p class="if"><span><b>If</b> ${p.iff[0].charAt(0).toLowerCase() + p.iff[0].slice(1)}: ${p.iff[1]}</span></p>` : ''}${adding === p.bed ? `<form class="add" data-add="${p.bed}"><input class="ui-input ui-input--sm" id="nw" placeholder="4:30 pm call his daughter" aria-label="New to-do, time first" autocomplete="off"><button class="ui-btn ui-btn--sm">Add</button></form>` : `<button class="ui-btn ui-btn--link" data-new="${p.bed}" aria-label="Add a to-do for ${esc(p.name)}">Add a to-do</button>`}</div><div>${p.mine ? `<span class="ui-status ui-status--done">Taken over</span>` : `<button class="ui-btn" data-take="${p.bed}" aria-label="Take over ${esc(p.name)}">Take over</button>`}</div></li>`).join('')}</ul>`;
+}
+const of = (b) => P.find((p) => p.bed === Number(b));
+$('by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+$('out').addEventListener('change', (e) => { const c = e.target; if (!c.dataset.i) return; const p = of(c.dataset.bed), t = p.todo[c.dataset.i]; t.done = c.checked; if (by === 'time') draw(), $('out').querySelector(`[data-bed="${p.bed}"][data-i="${c.dataset.i}"]`).focus(); });
+$('out').addEventListener('click', (e) => { const t = e.target.closest('[data-take]'), n = e.target.closest('[data-new]');
+  if (n) { adding = Number(n.dataset.new); draw(); $('nw').focus(); }
+  if (t) { const p = of(t.dataset.take); p.mine = true; draw(); const nx = $('out').querySelector('[data-take]'); (nx || $('h')).focus({ preventScroll: true }); if (nx) ui.settle(nx.closest('.pt')); ui.toast(`${p.name} is yours since 3:04 pm`, { action: 'Undo', onAction() { p.mine = false; draw(); } }); } });
+$('out').addEventListener('keydown', (e) => { if (e.key === 'Escape' && adding !== null && e.target.id === 'nw') { const b = adding; adding = null; draw(); $('out').querySelector(`[data-new="${b}"]`).focus(); } });
+$('out').addEventListener('submit', (e) => { e.preventDefault(); const p = of(e.target.dataset.add), s = $('nw').value.trim(), m = /^(\d{1,2})(?::?(\d{2}))?\s*(am|pm)?\s+(.+)$/i.exec(s); if (!m || m[1] < 1 || m[1] > 12 || (m[2] || 0) > 59) { $('nw').setAttribute('aria-invalid', 'true'); return ui.toast('Start with the time, such as 4:30 pm call his daughter', { kind: 'warn' }); } p.todo.push({ at: `${Number(m[1])}:${m[2] || '00'} ${(m[3] || 'pm').toLowerCase()}`, w: m[4].charAt(0).toUpperCase() + m[4].slice(1), done: false }); p.todo.sort((a, b) => mins(a.at) - mins(b.at)); adding = null; draw(); $('out').querySelector(`[data-new="${p.bed}"]`).focus(); });
+draw();
+</script>
+</body>
+</html>

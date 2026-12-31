@@ -207,7 +207,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Automatic planning `auto-schedule` | component | 33 | built | `reschedule-a-plan` | 3 of 3 | The computer fills the plan by rules; people correct it |
 | Change request `change-request` | flow | 33 | built | `work-requests` | 4 of 4 | A wish outside the plan with its cost and days, to agree or not |
 | Fix what an inspection found `corrective-action` | flow | 33 | built | `inspections` | 1 of 4 | A failed check becomes a job with owner, date and proof |
-| Next visit prompt `rebook-prompt` | component | 33 | mapped |  | 0 of 2 | Suggests the next appointment while the customer pays |
+| Next visit prompt `rebook-prompt` | component | 33 | built | `filling-appointment-gaps` | 2 of 2 | Suggests the next appointment while the customer pays |
 | Courts by the hour `court-grid` | component | 32 | built | `court-and-equipment-booking` | 3 of 3 | Free hours of courts, lanes or pitches side by side |
 | Where the crew is `crew-location-map` | screen | 32 | reviewed | `maps` | 1 of 1 | People or vans on a map with job and state |
 | Focus timer `focus-timer` | component | 32 | mapped |  | 0 of 3 | Work and rest in turns, tied to a task |
@@ -217,7 +217,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Publish a plan `publish-plan` | flow | 32 | built | `rosters` | 1 of 2 | Work on a draft plan, then tell only the people it changes |
 | Retrospective board `retrospective-board` | screen | 32 | built | `canvas-editors` | 1 of 4 | A team writes what went well and what to change, then votes |
 | Meeting room door screen `room-door-panel` | screen | 32 | mapped |  | 0 of 2 | Free or taken, until when, and book now |
-| Short-notice list for staff `short-notice-list` | screen | 32 | mapped |  | 0 of 2 | Who can come early when a slot opens, best match first |
+| Short-notice list for staff `short-notice-list` | screen | 32 | built | `filling-appointment-gaps` | 2 of 2 | Who can come early when a slot opens, best match first |
 | Finish a sprint `sprint-close` | flow | 32 | mapped |  | 0 of 2 | Say what was done and where unfinished work goes |
 | Date header of a timeline `timeline-date-axis` | component | 32 | built | `gantt` | 1 of 3 | Months, weeks and days above bars that stay while scrolling |
 | Venue page `venue-page` | page | 32 | mapped |  | 0 of 2 | A place with its rooms, size, way there and hire |

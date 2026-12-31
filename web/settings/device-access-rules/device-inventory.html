@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device inventory</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 960px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.find { display: flex; gap: var(--sp-3); flex-wrap: wrap; } .find .ui-control { flex: 1 1 240px; }
+tbody tr[data-id] { cursor: pointer; } .open { all: unset; cursor: pointer; display: block; padding-block: 3px; min-width: 0; font-weight: var(--fw-medium); } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.dev { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .dev > .ui-icon { flex: none; color: var(--text-muted); }
+.fine { color: var(--text-muted); } .more { justify-self: start; }
+.top { display: grid; gap: var(--sp-3); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); margin-bottom: var(--sp-5); } .top b { font-size: var(--fs-16); }
+.checks { list-style: none; margin: 0 0 var(--sp-5); padding: 0; display: grid; gap: var(--sp-3); } .checks li { display: flex; gap: var(--sp-3); align-items: center; } .checks .is-bad { color: var(--bad); font-weight: var(--fw-medium); } .checks li:not(.is-bad) .ui-icon { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header><h1>Devices</h1></header>
+  <div class="ui-alert ui-alert--warn" id="old" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This list is from 9:02 am</p><p>We could not reach the devices since then. Their state may have changed.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>
+  <div class="ui-figs" role="tablist" aria-label="Devices by state" id="figs"></div>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Person or device number" aria-label="Find a device" data-ui-key="/"></div>
+    <span class="ui-select"><select id="kind" aria-label="Kind of device"><option value="">All kinds</option><option>Laptop</option><option>Phone</option><option>Tablet</option><option>Card reader</option></select></span></div>
+  <div id="list" role="tabpanel" aria-label="Devices"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="erase">Erase device</button><button class="ui-btn" id="lock">Lock device</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body"><p id="sure-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="erase">Erase device</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+/* 52 devices of one shop company: the ones with a problem are written out, the rest are fine */
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' }, CODE = { Laptop: 'LT', Phone: 'PH', Tablet: 'TB', 'Card reader': 'CR' };
+const PROBLEM = {
+  lost: { name: 'Reported lost', bad: true }, enc: { name: 'Disk is not encrypted', bad: true }, os: { name: 'System is out of date', bad: true },
+  lock: { name: 'No screen lock', bad: true }, quiet: { name: 'Not seen for a month', bad: false } };
+const DAY = 1440, DEVICES = [
+  ['Phone', 31, 'Omar Haddad', 'lost', 2 * DAY], ['Laptop', 14, 'Priya Raman', 'enc', 4], ['Laptop', 22, 'Daniel Osei', 'enc', 95], ['Laptop', 9, 'Wilhelmina van der Straaten-Okonkwo', 'enc', DAY],
+  ['Phone', 18, 'Tom Baker', 'os', 12], ['Tablet', 3, 'Fitzroy shop floor', 'os', 2], ['Laptop', 27, 'Sofia Marino', 'os', 180], ['Phone', 40, 'Lena Vogel', 'lock', 25],
+  ['Laptop', 5, 'Victor Hale', 'quiet', 41 * DAY], ['Tablet', 7, 'Nobody', 'quiet', 63 * DAY], ['Phone', 11, 'Kate Dolan', 'quiet', 34 * DAY], ['Card reader', 6, 'Brunswick till 2', 'quiet', 37 * DAY],
+  ...'Mara Lindqvist|Anna Kowalski|Joe Carter|Mark Ellison|Grace Mensah|Nora Quinn|Sanjay Thapa|Chloe Martin|Isaac Cole|Helen Frost|Luca Ferri|Emily Tran|Zara Hussain|Freya Lind|Ben Ashby|Maria Santos'.split('|').flatMap((p, i) => [['Laptop', 50 + i, p, '', 3 + i * 7], ['Phone', 50 + i, p, '', 1 + i * 11]]),
+  ...['Fitzroy till 1', 'Fitzroy till 2', 'Fitzroy front door', 'Brunswick till 1', 'Brunswick front door', 'Warehouse desk'].map((p, i) => ['Card reader', i, p, '', 1 + i]), ['Tablet', 1, 'Brunswick shop floor', '', 6], ['Tablet', 2, 'Warehouse desk', '', 9],
+].map(([kind, n, who, problem, min]) => ({ id: `${CODE[kind]}-${String(n).padStart(3, '0')}`, kind, who, problem, min }));
+const ago = (m) => m < 60 ? `${m} min ago` : m < DAY ? `${Math.round(m / 60)} h ago` : m < 2 * DAY ? 'Yesterday' : `${Math.round(m / DAY)} days ago`;
+const first = (who) => who.split(' ')[0];
+let view = 'all', all = false, cur = null;
+const inView = (d, v) => v === 'all' || (v === 'bad' ? PROBLEM[d.problem]?.bad : v === 'quiet' ? d.problem === 'quiet' : false);
+const badge = (d) => d.erase ? '<span class="ui-badge">Will be erased</span>' : d.locked ? '<span class="ui-badge">Locked</span>' : d.problem ? `<span class="ui-badge ui-badge--${PROBLEM[d.problem].bad ? 'bad' : 'warn'}">${PROBLEM[d.problem].name}</span>${d.asked ? '<span class="ui-small ui-muted"> Asked today</span>' : ''}` : '<span class="fine">Safe</span>';
+function figs() {
+  const n = (v) => DEVICES.filter((d) => inView(d, v)).length;
+  $('#figs').innerHTML = [['all', 'All devices', ''], ['bad', 'Not safe', ' ui-fig--bad'], ['quiet', 'Not seen lately', '']].map(([v, t, c]) => `<button class="ui-fig${n(v) ? c : ''}" role="tab" data-value="${v}" aria-selected="${v === view}" aria-controls="list"><b>${n(v)}</b><span>${t}</span></button>`).join('');
+}
+function draw() {
+  const q = $('#q').value.trim(), k = $('#kind').value;
+  const hit = DEVICES.filter((d) => inView(d, view) && (!k || d.kind === k) && ui.matches(`${d.id} ${d.kind} ${d.who}`, q));
+  if (!DEVICES.length) { $('#list').innerHTML = `<div class="ui-empty">${ui.art('box')}<h3>No devices yet</h3><p>Send people the set-up link. Each device turns up here a minute after it is added.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-copy="https://devices.harlowfinch.example/add">Copy set-up link</button></div></div>`; return; }
+  if (!hit.length) { $('#list').innerHTML = `<div class="ui-empty"><h3>No device fits</h3><p>${q ? `Nothing for “${esc(q)}”${k ? ` among ${k.toLowerCase()}s` : ''}.` : 'Nothing of this kind here.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all devices</button></div></div>`; return; }
+  const show = all || q ? hit : hit.slice(0, 16);
+  $('#list').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Device</th><th>Used by</th><th>State</th><th class="is-num">Last contact</th></tr></thead><tbody>${show.map((d) => `<tr data-id="${d.id}"><td data-m="title"><span class="dev">${ui.icon(ICON[d.kind])}<button class="open">${ui.mark(`${d.kind} ${d.id}`, q)}</button></span></td><td data-m="meta">${ui.mark(d.who, q)}</td><td data-m="status">${badge(d)}</td><td class="is-num" data-m="end">${ago(d.min)}</td></tr>`).join('')}</tbody></table></div>${show.length < hit.length ? `<p style="margin-top:16px"><button class="ui-btn" id="more">Show all ${hit.length}</button></p>` : ''}`;
+}
+const FIX = { lost: (d) => [`Lock it now, so nobody can open it.`, 'Lock device'], enc: (d) => [`Somebody who finds this ${d.kind.toLowerCase()} can read its files.`, `Ask ${first(d.who)} to turn it on`], os: (d) => ['It misses the security fixes of 3 November and later.', `Ask ${first(d.who)} to update`], lock: (d) => ['Anybody who picks it up can use it.', `Ask ${first(d.who)} to set a code`], quiet: (d) => [`Last contact ${ago(d.min)}. It may be off, lost or in a drawer.`, d.who === 'Nobody' ? '' : `Ask ${first(d.who)} about it`] };
+function openOne(id) {
+  const d = cur = DEVICES.find((x) => x.id === id), p = PROBLEM[d.problem], [why, act] = d.problem ? FIX[d.problem](d) : [];
+  $('#one-t').textContent = `${d.kind} ${d.id}`;
+  const check = (key, ok, no) => `<li class="${d.problem === key ? 'is-bad' : ''}">${ui.icon(d.problem === key ? 'x-circle' : 'check')}<span>${d.problem === key ? no : ok}</span></li>`;
+  $('#one-b').innerHTML = `${p && !d.locked ? `<div class="top"><b>${p.name}</b><p>${why}</p>${d.asked ? `<p class="ui-muted">You asked ${esc(first(d.who))} today. The state changes by itself when it is done.</p>` : act ? `<div><button class="ui-btn ui-btn--primary" id="fix">${esc(act)}</button></div>` : ''}</div>` : d.locked ? `<div class="top"><b>Locked</b><p>It shows only a phone number to call. ${d.problem === 'lost' ? 'It takes effect the next time it is online.' : ''}</p></div>` : ''}
+    <ul class="checks">${check('enc', 'Disk is encrypted', 'Disk is not encrypted')}${check('os', 'System is up to date', 'System is out of date')}${check('lock', 'Screen lock is on', 'No screen lock')}</ul>
+    <dl class="ui-dl ui-dl--rows"><div><dt>Used by</dt><dd>${esc(d.who)}</dd></div><div><dt>Last contact</dt><dd>${ago(d.min)}</dd></div><div><dt>Belongs to</dt><dd>The company</dd></div><div><dt>Added</dt><dd>${ui.date.text(ui.date.addDays(ui.date.today(), -200 - DEVICES.indexOf(d) * 9))}</dd></div></dl>`;
+  $('#lock').hidden = d.locked || (d.problem === 'lost');
+}
+const redraw = () => { figs(); draw(); };
+function lock() { const d = cur; d.locked = true; ui.close('one'); redraw(); ui.toast(`${d.kind} ${d.id} is locked`, { action: 'Unlock', onAction() { d.locked = false; redraw(); } }); }
+$('#figs').addEventListener('ui:change', (e) => { view = e.detail.value; all = false; draw(); });
+$('#q').oninput = draw; $('#kind').onchange = draw;
+document.addEventListener('click', (e) => {
+  const row = e.target.closest('tr[data-id]'), id = e.target.closest('button')?.id;
+  if (row) { openOne(row.dataset.id); ui.open('one', $('.open', row)); }
+  if (id === 'more') { all = true; draw(); $$('.open')[16].focus(); }
+  if (id === 'clear') { $('#q').value = ''; $('#kind').value = ''; view = 'all'; redraw(); $('#q').focus(); }
+  if (id === 'lock') lock();
+  if (id === 'fix') { const d = cur; if (d.problem === 'lost') return lock(); d.asked = true; ui.close('one'); redraw(); ui.toast(`Asked ${d.who} by email`, { action: 'Undo', onAction() { d.asked = false; redraw(); } }); }
+  if (id === 'erase') { $('#sure-t').textContent = `Erase ${cur.kind} ${cur.id}?`; $('#sure-p').textContent = `Everything on it is deleted the next time it is online. You cannot get it back. ${cur.who} loses anything that was not saved to the company drive.`; ui.open('sure', e.target); }
+  if (id === 'retry') { const b = $('#retry'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { $('#old').hidden = true; ui.toast('The list is up to date'); }, 900); }
+});
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue !== 'erase') return; const d = cur; d.erase = true; ui.close('one'); redraw(); ui.toast(`${d.kind} ${d.id} will be erased when it is next online`); });
+if (ui.state === 'no-devices') DEVICES.length = 0;
+$('#old').hidden = ui.state !== 'out-of-date'; if (ui.state === 'no-devices') $$('#figs, .find').forEach((x) => x.hidden = true);
+if (ui.state === 'nothing-found') $('#q').value = 'Petersen';
+redraw();
+if (ui.state === 'device-open') addEventListener('load', () => { openOne('LT-014'); ui.open('one', $('tr[data-id="LT-014"] .open')); });
+</script>
+</body>
+</html>

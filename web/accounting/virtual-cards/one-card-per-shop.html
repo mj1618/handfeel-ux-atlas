@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One card per shop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 480px; margin: 0 auto; padding: var(--sp-10) var(--sp-5) 88px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.line { display: flex; align-items: flex-start; gap: 8px; margin: 0; } .line > .ui-icon { flex: none; margin-top: 1px; } .line.is-good .ui-icon { color: var(--good); } .line.is-bad .ui-icon { color: var(--bad); }
+/* the card */
+.plastic { display: grid; align-content: space-between; gap: var(--sp-5); box-sizing: border-box; width: 100%; aspect-ratio: 1.586; padding: 22px 24px; border-radius: 16px; background: var(--strong); color: var(--on-strong); font-variant-numeric: tabular-nums; }
+.plastic > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--sp-3); min-width: 0; } .plastic b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; min-width: 0; }
+.plastic .no { font-size: clamp(17px, 5.2vw, 22px); line-height: 30px; letter-spacing: .04em; }
+.plastic.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-press); }
+/* number, date and code, in the order a shop asks for them */
+.det { margin: 0; border-top: 1px solid var(--line); }
+.det > div { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 56px; border-bottom: 1px solid var(--line); }
+.det dt { color: var(--text-muted); font-size: var(--fs-13); } .det dd { margin: 0; min-width: 0; font-variant-numeric: tabular-nums; } .det .val { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+/* what the shop does, so that the card can be tried */
+.shop { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .shop .ui-btn { min-width: 0; max-width: 100%; white-space: normal; height: auto; min-height: var(--h-sm); padding-block: 4px; text-align: left; } .shop p { margin: 0; flex: 1 1 100%; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 88px; gap: var(--sp-5); } .det > div { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 6px 0; } .det dt { grid-column: 1; } .det dd { grid-column: 1; } .det > div > :last-child:not(dd) { grid-column: 2; grid-row: 1 / 3; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 880px; } .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.cards { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .cards > li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 40px minmax(0, 1.2fr) minmax(0, 1fr) auto auto auto; gap: 0 var(--sp-4); align-items: center; min-height: 48px; }
+.mini { display: grid; place-items: center; width: 40px; height: 27px; border-radius: 5px; background: var(--strong); color: var(--on-strong); } .is-off .mini { background: var(--surface-2); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--line-press); }
+.row b { font-weight: var(--fw-strong); } .use { display: grid; gap: 4px; font-variant-numeric: tabular-nums; } .use .ui-progress { width: 100%; }
+.news { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin: var(--sp-2) 0 0 56px; } .news .line { flex: 1 1 260px; } .news div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (min-width: 641px) { .news .small { display: none; } }
+@media (max-width: 640px) { .row { grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: var(--sp-2) var(--sp-3); } .use { grid-column: 1 / -1; grid-row: 2; } .row .copy { display: none; } .news { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><h1 class="h1">Virtual cards</h1><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New card</button></header>
+  <div id="main"></div>
+  <div class="shop" id="shop"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Copy card number</span></button><button class="ui-menu__item" data-do="limit"><i data-ui-icon="edit"></i><span>Change limit</span></button><button class="ui-menu__item" data-do="replace"><i data-ui-icon="refresh"></i><span>Replace the number</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="close"><i data-ui-icon="x-circle"></i><span>Close card</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ed" aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button"></button><form id="ef" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="a">Most it may spend each month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="decimal" autocomplete="off" autofocus aria-describedby="a-h a-e"></div><p class="ui-help" id="a-h"></p><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ed-go"></button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body"><p id="sure-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="sure-go"></button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, S = ui.state;
+const OWNER = 'Pell and Rowe Studio', HIDE = 30;
+/* Invented numbers: none of them is a real card. */
+const NUMBERS = { 4417: ['4000 0621 7735 4417', '09/29', '318'], 2290: ['4000 0621 1048 2290', '02/29', '774'], 7731: ['4000 0621 9930 7731', '11/28', '205'], 5502: ['4000 0621 4486 5502', '06/29', '961'], '0846': ['4000 0621 2217 0846', '04/28', '430'], 6120: ['4000 0621 8054 6120', '12/27', '557'], 3384: ['4000 0621 5179 3384', '12/29', '082'], 9058: ['4000 0621 3362 9058', '12/29', '649'] };
+/* Copy, say so on the button itself, and be honest when it did not work. */
+async function copy(text, btn, what) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; (btn.closest('dialog') || document.body).append(t); t.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); btn.focus(); }
+  if (!ok) return ui.toast(`Could not copy the ${what}. Show it and type it in.`, { kind: 'bad' });
+  const was = btn.dataset.was ?? (btn.dataset.was = btn.innerHTML); clearTimeout(btn.t);
+  btn.innerHTML = btn.classList.contains('ui-btn--icon') ? icon('check') : `${icon('check')}Copied`; btn.classList.add('ui-btn--done'); ui.say(`Copied the ${what}`);
+  btn.t = setTimeout(() => { btn.innerHTML = was; btn.classList.remove('ui-btn--done'); }, 2000);
+}
+/* "Is it you?": asked once, then not again for five minutes. In this demo any four digits are right, 0000 is wrong. */
+let okUntil = 0, tries = 3;
+const known = () => Date.now() < okUntil;
+function readCode(input, { right, wrong, blocked }) {
+  const four = input.value.replace(/\D/g, ''); if (input.value !== four) input.value = four;
+  if (four.length < 4) return;
+  if (four !== '0000') { okUntil = Date.now() + 300000; tries = 3; input.value = ''; return right(); }
+  input.value = ''; tries -= 1; if (tries) wrong(`That is not it. ${tries === 1 ? 'One try' : `${tries} tries`} left`); else blocked();
+}
+function askCode(why, right, blocked) {
+  if (known()) return right();
+  $('pass')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="pass" aria-labelledby="pass-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pass-t">${esc(why)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="pass-i">Your 4-digit passcode</label><input class="ui-input ui-input--code" id="pass-i" type="password" inputmode="numeric" autocomplete="off" maxlength="4" autofocus aria-describedby="pass-e pass-h"><p class="ui-error" id="pass-e" role="alert" hidden>${icon('alert', 'sm')}<span></span></p><p class="ui-help" id="pass-h">Demo: any four digits work, 0000 is wrong.</p></div></div></dialog>`);
+  const i = $('pass-i'), e = $('pass-e');
+  i.addEventListener('input', () => { if (i.value) { e.hidden = true; i.removeAttribute('aria-invalid'); }
+    readCode(i, { right() { ui.close('pass'); right(); }, wrong(t) { e.hidden = false; e.lastElementChild.textContent = t; i.setAttribute('aria-invalid', 'true'); }, blocked() { ui.close('pass'); blocked?.(); } }); });
+  ui.open('pass');
+}
+/* Counts down, and stands still while the page is out of sight or in a picture. */
+function countdown(seconds, tick, end) { let left = seconds; tick(left); const t = setInterval(() => { if (hf.preview) return; left -= 1; tick(left); if (left <= 0) { clearInterval(t); end(); } }, 1000); return { stop: () => clearInterval(t), more() { left = seconds; tick(left); } }; }
+
+/* ---- this option ---- */
+const MAX = 500, NEW = 'Waiting for its first shop';
+let cards = S === 'empty' ? [] : [
+  { id: 1, shop: 'Northlight Design', end: '4417', spent: 48, limit: 60, on: true, news: S === 'nothing-blocked' ? null : { shop: 'Zenwave Fitness', n: 49, when: 'yesterday' } },
+  { id: 2, shop: 'Harbour Hosting', end: '2290', spent: 112.4, limit: 150, on: true }, { id: 3, shop: 'Marlow Ads', end: '5502', spent: 300, limit: 300, on: true },
+  { id: 4, shop: 'Oakline Mail', end: '7731', spent: 0, limit: 30, on: true }, { id: 5, shop: 'Fernway Fonts', end: '0846', spent: 0, limit: 20, on: false }];
+if (S === 'many') ['Kettle Stock Photos', 'Tallowood Print', 'Bellbird Couriers and International Freight Forwarding', 'Quill Grammar', 'Sable Video', 'Junction Forms', 'Peppercorn Lunches', 'Atlas Maps', 'Lantern Surveys', 'Orchard Payroll'].forEach((s, i) => cards.push({ id: 20 + i, shop: s, end: String(1180 + i * 731), spent: i * 7.5, limit: 40 + i * 20, on: i !== 4 }));
+let target = null, uid = 50, pool = ['9058', '3384', '6120'];
+const secret = (c) => (NUMBERS[c.end] || [`4000 0621 3300 ${c.end}`])[0].replace(/ /g, '');
+function draw() {
+  $('main').innerHTML = cards.length ? `<ul class="cards">${cards.map((c) => { const full = c.shop && c.spent >= c.limit; return `<li class="${c.on ? '' : 'is-off'}" data-id="${c.id}"><div class="row"><span class="mini">${icon(!c.on ? 'pause' : c.shop ? 'lock' : 'clock', 'sm')}</span><span class="ui-two ui-two--wrap"><b>${esc(c.shop || NEW)}</b><small>•••• ${c.end}${c.on ? '' : ', paused'}</small></span>
+    <div class="use"><span><b>${ui.money(c.spent)}</b> <span class="ui-muted">of ${ui.money(c.limit)}${full ? ', full until 1 Jan' : ''}</span></span><progress class="ui-progress ${full ? 'ui-progress--warn' : ''}" max="${c.limit}" value="${c.spent}" aria-label="Spent this month"></progress></div>
+    <button class="ui-btn ui-btn--sm copy" data-copy aria-label="Copy number of the card for ${esc(c.shop || 'a new shop')}">${icon('copy', 'sm')}Copy number</button><input class="ui-switch" type="checkbox" role="switch" ${c.on ? 'checked' : ''} aria-label="${esc(c.shop || 'New card')} can be charged"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-more="${c.id}" aria-label="More for ${esc(c.shop || 'the new card')}">${icon('more')}</button></div>
+    ${c.news ? `<div class="news"><p class="line is-bad">${icon('x-circle')}<span><b>Blocked ${ui.money(c.news.n)} at ${c.news.shop}</b>, ${c.news.when}. This card only works at ${esc(c.shop)}.</span></p><div><button class="ui-btn ui-btn--sm" data-replace>Replace the number</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-ok>It was me</button></div></div>` : ''}
+    ${c.fresh ? `<div class="news"><p class="line ${c.shop ? 'is-good' : ''}">${icon(c.shop ? 'check-circle' : 'info')}<span>${c.shop ? `<b>Locked to ${esc(c.shop)}.</b> Nobody else can charge it.` : 'Copy the number and pay with it. The card then locks to that shop.'}</span></p>${c.shop ? '' : `<div class="small"><button class="ui-btn ui-btn--sm" data-copy>${icon('copy', 'sm')}Copy number</button></div>`}</div>` : ''}</li>`; }).join('')}</ul>`
+    : `<div class="ui-empty"><i data-ui-art="money"></i><h2 class="h2">One card for each shop</h2><p>If a number leaks, only that card is replaced. To end a subscription, close its card.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-new>New card</button></div></div>`;
+  ui.enhance($('main')); $('new').hidden = !cards.length;
+  const wait = cards.find((c) => !c.shop), lock = cards.find((c) => c.shop === 'Northlight Design');
+  $('shop').hidden = !cards.length; $('shop').innerHTML = `<p>Demo: be a shop</p>${wait ? `<button class="ui-btn ui-btn--sm" data-first="${wait.id}">Tallowood Print charges the new card $24.00</button>` : ''}${lock ? `<button class="ui-btn ui-btn--sm" data-wrong="${lock.id}">Zenwave Fitness charges Northlight's card $49.00</button>` : ''}`;
+}
+const find = (el) => cards.find((c) => c.id === +el.closest('[data-id]').dataset.id), btn = (c, sel) => $('main').querySelector(`[data-id="${c.id}"] ${sel}`);
+const snap = () => { const was = cards.map((c) => ({ ...c })); return () => { cards = was; draw(); }; };
+const copyNo = (c, b) => askCode('Copy the card number', () => { if (b) copy(secret(c), b, 'card number'); else navigator.clipboard?.writeText(secret(c)).then(() => ui.toast('Card number copied'), () => ui.toast('Could not copy the number', { kind: 'bad' })); }, () => ui.toast('Three wrong passcodes. Try again in 5 minutes', { kind: 'bad' }));
+function replace(c) { target = c; $('sure-t').textContent = `Replace the number for ${c.shop || 'this card'}?`; $('sure-p').textContent = `•••• ${c.end} stops working now. Give ${c.shop || 'the shop'} the new number before the next payment.`; $('sure-go').textContent = 'Replace the number'; $('sure').dataset.do = 'replace'; ui.open('sure'); }
+function close(c) { target = c; $('sure-t').textContent = `Close the card for ${c.shop || 'no shop yet'}?`; $('sure-p').textContent = `${c.shop || 'No shop'} can no longer charge you. The number cannot be opened again. To stop for a while, switch the card off instead.`; $('sure-go').textContent = 'Close card'; $('sure').dataset.do = 'close'; ui.open('sure'); }
+$('sure').addEventListener('close', () => { if ($('sure').returnValue !== 'yes') return; $('sure').returnValue = ''; const c = target; if ($('sure').dataset.do === 'close') { cards = cards.filter((x) => x !== c); draw(); ui.toast(`Closed the card for ${c.shop || 'a new shop'}`); $('main').querySelector('button')?.focus(); } else { c.end = pool[0]; pool.push(pool.shift()); c.news = null; draw(); ui.toast(`New number for ${c.shop}: •••• ${c.end}`); btn(c, '[data-copy]').focus(); } });
+function edit(c) { target = c; $('ed-t').textContent = c ? `Limit for ${c.shop || 'the new card'}` : 'New card'; $('a').value = c ? ui.money(c.limit, '') : ''; $('a-h').textContent = c ? `${ui.money(c.spent)} is spent this month.` : 'It locks to the first shop that charges it.'; $('ed-go').textContent = c ? 'Save limit' : 'Create card'; bad(''); ui.open('ed'); }
+const bad = (t) => { $('a-e').hidden = !t; $('a-e').lastElementChild.textContent = t; t ? $('a').setAttribute('aria-invalid', 'true') : $('a').removeAttribute('aria-invalid'); };
+$('ef').onsubmit = (e) => { e.preventDefault(); const n = Math.round(Number($('a').value.replace(/[$,\s]/g, '')) * 100) / 100; if (!(n > 0)) { bad('Write an amount, such as 60'); return $('a').focus(); } if (n > MAX) { bad(`You can give a card up to ${ui.money(MAX)}. Ask Malik Osei for more`); return $('a').focus(); }
+  const c = target, undo = snap(); ui.close('ed'); if (c) { c.limit = n; draw(); ui.toast(`Limit for ${c.shop || 'the new card'} is now ${ui.money(n)}`, { action: 'Undo', onAction: undo }); btn(c, '[data-more]').focus(); } else { const x = { id: ++uid, shop: '', end: pool[0], spent: 0, limit: n, on: true, fresh: true }; pool.push(pool.shift()); cards.forEach((y) => { y.fresh = false; }); cards.unshift(x); draw(); ui.say('Card created'); [...$('main').querySelectorAll(`[data-id="${x.id}"] [data-copy]`)].find((b) => b.offsetParent).focus(); } };
+$('new').onclick = () => edit(null);
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('new' in b.dataset) return edit(null); const c = find(b); if ('more' in b.dataset) target = c; if ('copy' in b.dataset) copyNo(c, b); if ('replace' in b.dataset) replace(c); if ('ok' in b.dataset) { const undo = snap(); c.news = null; draw(); btn(c, '[data-more]').focus(); ui.toast('Noted. For Zenwave Fitness, make a card of its own', { action: 'Undo', onAction: undo }); } });
+$('main').addEventListener('change', (e) => { if (!e.target.matches('.ui-switch')) return; const c = find(e.target); c.on = e.target.checked; draw(); btn(c, '.ui-switch').focus(); ui.say(c.on ? `${c.shop} can charge again` : `Paused. ${c.shop || 'Nobody'} cannot charge until you switch it on`); });
+$('more').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'), c = target; if (!b || !c) return; setTimeout(() => ({ copy: () => copyNo(c), limit: () => edit(c), replace: () => replace(c), close: () => close(c) })[b.dataset.do]()); });
+$('shop').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = cards.find((x) => x.id === +(b.dataset.first || b.dataset.wrong)); if (b.dataset.first) { if (!c.on || c.limit < 24) return ui.toast(c.on ? 'Declined: $24.00 is over the limit' : 'Declined: the card is paused', { kind: 'bad' }); c.shop = 'Tallowood Print'; c.spent = 24; ui.say('The card is locked to Tallowood Print'); } else { c.news = { shop: 'Zenwave Fitness', n: 49, when: 'just now' }; ui.say('Blocked 49 dollars at Zenwave Fitness'); } draw(); ($('shop').querySelector('button') || $('new')).focus({ preventScroll: true }); });
+if (S === 'new-card' || S === 'locked') cards.unshift({ id: 40, shop: S === 'locked' ? 'Tallowood Print' : '', end: '9058', spent: S === 'locked' ? 24 : 0, limit: 80, on: true, fresh: true });
+draw(); if (S === 'replace-number') addEventListener('load', () => replace(cards[0]));
+</script>
+</body>
+</html>

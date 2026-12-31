@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a nearby printer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: var(--page, 760px); margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } ul.bare, ol.bare { list-style: none; padding: 0; }
+[tabindex="-1"]:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pic { display: block; } .pic .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .pic .bd { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .pp { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 640px) { .acts > .ui-btn { min-height: 44px; } }
+.page { --page: 680px; }
+.look { display: flex; align-items: center; gap: 8px; min-height: 32px; } .look > span:last-of-type { flex: 1; min-width: 0; }
+.found { border-top: 1px solid var(--line); } .found > li { border-bottom: 1px solid var(--line); padding: 16px 0; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; animation: in var(--dur-3) var(--ease-out); }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.found b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .found .n { min-width: 0; overflow-wrap: anywhere; } .found .full { grid-column: 2 / -1; }
+.panel { display: grid; gap: 24px; } .hero { display: flex; align-items: center; gap: 20px; } .hero > .pic { flex: none; } .hero > div { min-width: 0; } .hero h2 { overflow-wrap: anywhere; }
+.tips { display: grid; gap: 12px; padding-left: 20px; }
+.end { padding-top: 8px; }
+@media (max-width: 520px) { .found > li { grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 12px; } .found .which { grid-column: 2 / -1; } }
+@media (prefers-reduced-motion: reduce) { .found > li { animation: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#devices">Front counter</a></li><li aria-current="page">Add a printer</li></ol></nav><div class="ui-pagehead__title"><h1>Add a printer</h1></div></header>
+  <section id="list" class="ui-stack">
+    <div class="look"><span class="ui-spinner ui-spinner--sm" id="spin" role="img" aria-label="Looking"></span><span class="ui-muted" id="say" role="status">Looking on Wi-Fi, Bluetooth and USB</span><button class="ui-btn ui-btn--sm" id="again" hidden>Look again</button></div>
+    <ul class="bare found" id="found" aria-label="Printers found"></ul>
+    <div id="none" class="ui-stack" hidden><h2 class="ui-title">No printer found</h2><ol class="tips"><li>Switch the printer on and wait for a steady light.</li><li>Put it on the same Wi-Fi as this till: <b>AlderFinch-Shop</b>.</li><li>Bluetooth printer? Hold its feed button until the light blinks.</li></ol><div class="acts"><button class="ui-btn ui-btn--primary" id="again2">Look again</button></div></div>
+    <div class="end"><p class="ui-muted">Not in the list? <button class="ui-link" data-ui-toggle="by" style="min-height:24px">Add it by address</button></p>
+      <form id="by" hidden novalidate style="padding-top:12px"><div class="ui-field"><label class="ui-label" for="ip">IP address</label><div style="display:flex;gap:8px"><input class="ui-input" id="ip" placeholder="192.168.1.64" autocomplete="off" aria-describedby="ip-e"><button class="ui-btn ui-btn--lg">Connect</button></div><p class="ui-error" id="ip-e" hidden><i data-ui-icon="alert sm"></i><span>Type four numbers with dots, like 192.168.1.64</span></p></div></form></div>
+  </section>
+  <section id="setup" class="panel" hidden></section>
+</main>
+<script>
+/* The same shop in every option: Alder & Finch Homewares, an invented shop in Fitzroy with four tills:
+   Front counter, Back counter, Gift desk and Market stall. It is Monday 28 December, 9:10 am. Makers and models are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const land = (el) => { el.tabIndex = -1; el.focus(); }; /* after a step the focus goes to the new title, never to a button that does something */
+const DEVICE = { /* small drawings, so a printer is known by its shape */
+  receipt: '<path class="pp" d="M15 4h18v14H15z"/><path class="bd" d="M8 18h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V21a3 3 0 0 1 3-3z"/><path class="ln" d="M13 24h22M20 9h8M20 13h8"/>',
+  label: '<path class="bd" d="M8 10h32a3 3 0 0 1 3 3v18H5V13a3 3 0 0 1 3-3z"/><path class="pp" d="M13 26h22v16H13z"/><path class="ln" d="M18 32v5M22 32v5M25 32v5M30 32v5"/>',
+  office: '<path class="pp" d="M13 5h22v12H13z"/><path class="bd" d="M6 17h36a2 2 0 0 1 2 2v14H4V19a2 2 0 0 1 2-2z"/><path class="pp" d="M11 28h26v15H11z"/><path class="ln" d="M17 34h14M17 38h9"/>',
+  reader: '<rect class="bd" x="12" y="4" width="24" height="40" rx="4"/><rect class="pp" x="16" y="9" width="16" height="12" rx="1"/><path class="ln" d="M18 28h.1M24 28h.1M30 28h.1M18 34h.1M24 34h.1M30 34h.1"/>',
+  drawer: '<path class="bd" d="M6 14h36v20H6z"/><path class="ln" d="M6 26h36M21 30h6"/>',
+  scanner: '<path class="bd" d="M8 8h26l4 6-4 6H24l-3 22h-9l3-22H8z"/><path class="ln" d="M42 9v10"/>' };
+const device = (kind, size = 40) => `<svg class="pic" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">${DEVICE[kind]}</svg>`;
+
+const PRINTERS = [
+  { id: 'r1', kind: 'receipt', name: 'Corvane R80', what: 'Receipt printer, Wi-Fi', job: 'receipts', twin: 1 },
+  { id: 'r2', kind: 'receipt', name: 'Corvane R80', what: 'Receipt printer, Wi-Fi', job: 'receipts', twin: 2 },
+  { id: 'l1', kind: 'label', name: 'Corvane L40', what: 'Label printer, USB', job: 'labels' },
+  { id: 'o1', kind: 'office', name: 'Tamsin 2400', what: 'Office printer, Wi-Fi', job: 'documents' }];
+const JOBS = [['receipts', 'Receipts'], ['labels', 'Price and shipping labels'], ['documents', 'Invoices and reports']];
+let run = 0;
+const row = (p) => `<li data-id="${p.id}">${device(p.kind, 48)}<span class="n"><b>${p.name}</b><br><span class="ui-muted">${p.what}</span></span><button class="ui-btn" data-add="${p.id}" aria-label="Add ${p.name}${p.twin ? `, number ${p.twin}` : ''}">Add</button>${p.twin ? `<span class="full which"><button class="ui-btn ui-btn--ghost ui-btn--sm" style="margin-left:-10px" data-which="${p.id}" aria-label="Which one is this? Number ${p.twin}">Which one is this?</button> <span class="ui-small" role="status" data-slip="${p.id}"></span></span>` : ''}</li>`;
+async function look(slow = true, head = 0) { /* head: how many have already turned up */
+  const me = ++run; $('found').innerHTML = ''; $('none').hidden = true; $('again').hidden = true; $('spin').hidden = false; $('found').hidden = false; $('say').hidden = false; $('say').textContent = 'Looking on Wi-Fi, Bluetooth and USB';
+  if (ui.state === 'searching') return;
+  if (ui.state === 'nothing-found') { await wait(slow ? 1600 : 0); if (me !== run) return; $('spin').hidden = true; $('say').hidden = true; $('found').hidden = true; $('none').hidden = false; return; }
+  for (const [i, p] of PRINTERS.entries()) { if (slow && i >= head) await wait(i ? 900 : 700); if (me !== run) return; $('found').insertAdjacentHTML('beforeend', row(p)); }
+  if (slow) await wait(900); if (me !== run) return;
+  $('spin').hidden = true; $('say').textContent = `${PRINTERS.length} printers found`; $('again').hidden = false;
+}
+const show = (step) => { $('list').hidden = step !== 'list'; $('setup').hidden = step === 'list'; };
+const hero = (p, title, line) => `<div class="hero">${device(p.kind, 88)}<div><h2 class="ui-title" id="t">${title}</h2><p class="ui-muted">${line}</p></div></div>`;
+async function connect(p) {
+  show('setup'); $('setup').innerHTML = hero(p, `Connecting to ${p.name}`, 'This takes a few seconds.') + '<div><span class="ui-spinner" role="img" aria-label="Connecting"></span></div>'; land($('t'));
+  await wait(1200);
+  if (ui.state === 'in-use') { ui.setState('default'); return busy(p); }
+  ready(p);
+}
+function busy(p) {
+  show('setup'); $('setup').innerHTML = hero(p, `${p.name} did not answer`, 'Another till may be printing on it. Wait until it stops, then try again.') + '<div class="acts"><button class="ui-btn ui-btn--primary" id="retry">Try again</button><button class="ui-btn" id="back">Choose another printer</button></div>';
+  $('retry').onclick = () => connect(p); $('back').onclick = back; land($('t'));
+}
+function ready(p) {
+  show('setup');
+  $('setup').innerHTML = hero(p, `${p.name} is connected`, 'Front counter prints on it from now on.') + `<fieldset class="ui-choices"><legend>What should it print?</legend>${JOBS.map(([v, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${v}" ${v === p.job ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><p class="ui-error" id="err" hidden>${icon('alert', 'sm')}<span>Tick at least one</span></p><div class="acts"><button class="ui-btn ui-btn--primary" id="test">Print a test page</button><button class="ui-btn" id="skip">Finish without a test</button></div>`;
+  const ticked = () => { const n = [...$('setup').querySelectorAll(':checked')].map((c) => JOBS.find(([v]) => v === c.value)[1].toLowerCase()); $('err').hidden = !!n.length; if (!n.length) $('setup').querySelector('input').focus(); return n; };
+  $('setup').onchange = () => { if ($('err')) $('err').hidden = true; };
+  $('test').onclick = async () => { const jobs = ticked(); if (!jobs.length) return; $('test').setAttribute('aria-busy', 'true'); await wait(1100); tested(p, jobs); };
+  $('skip').onclick = () => { const jobs = ticked(); if (jobs.length) done(p, jobs, false); };
+  land($('t'));
+}
+function tested(p, jobs) {
+  $('setup').innerHTML = hero(p, 'Did the test page come out?', `It says “Hello from Front counter”.`) + '<div class="acts"><button class="ui-btn ui-btn--primary" id="yes">Yes, it looks right</button><button class="ui-btn" id="no">No, or it looks wrong</button></div>';
+  ui.settle($('setup')); $('yes').onclick = () => done(p, jobs, true); $('no').onclick = () => wrong(p, jobs); land($('t'));
+}
+function wrong(p, jobs) {
+  $('setup').innerHTML = hero(p, 'Check these three, then print again', `At ${p.name}`) + '<ol class="tips"><li>The light is on and does not blink.</li><li>The lid is shut on both sides.</li><li>The paper comes up from under the roll. It prints on one side only.</li></ol><div class="acts"><button class="ui-btn ui-btn--primary" id="re">Print again</button><button class="ui-btn" id="skip">Finish without a test</button></div>';
+  ui.settle($('setup')); $('re').onclick = async () => { $('re').setAttribute('aria-busy', 'true'); await wait(1100); tested(p, jobs); }; $('skip').onclick = () => done(p, jobs, false); land($('t'));
+}
+function done(p, jobs, ok) {
+  $('setup').innerHTML = hero(p, `${p.name} is ready`, `Front counter prints ${new Intl.ListFormat('en').format(jobs)} here.${ok ? '' : ' Not tested yet.'}`) + '<div class="acts"><button class="ui-btn ui-btn--primary" id="fin">Done</button><button class="ui-btn" id="more">Add another printer</button></div>';
+  ui.settle($('setup')); $('fin').onclick = back; $('more').onclick = back; land($('t'));
+}
+function back() { show('list'); look(false); land(document.querySelector('h1')); }
+$('found').addEventListener('click', async (e) => {
+  const add = e.target.closest('[data-add]'), which = e.target.closest('[data-which]');
+  if (add) { run++; connect(PRINTERS.find((p) => p.id === add.dataset.add)); }
+  if (which) { const p = PRINTERS.find((q) => q.id === which.dataset.which); which.setAttribute('aria-busy', 'true'); await wait(700); which.removeAttribute('aria-busy'); $('found').querySelectorAll('[data-slip]').forEach((s) => { s.textContent = s.dataset.slip === p.id ? 'It is printing its name now' : ''; }); }
+});
+$('by').addEventListener('submit', (e) => { e.preventDefault(); const ok = /^(\d{1,3}\.){3}\d{1,3}$/.test($('ip').value.trim()) && $('ip').value.split('.').every((n) => +n < 256); $('ip-e').hidden = ok; $('ip').setAttribute('aria-invalid', !ok); if (!ok) return $('ip').focus(); run++; connect({ id: 'x', kind: 'receipt', name: 'Corvane R80', what: '', job: 'receipts' }); });
+$('ip').oninput = () => { $('ip-e').hidden = true; $('ip').removeAttribute('aria-invalid'); };
+$('again').onclick = () => look(); $('again2').onclick = () => { if (ui.state === 'nothing-found') ui.setState('default'); else look(); land(document.querySelector('h1')); };
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; if (s === 'connected') return ready(PRINTERS[0]); if (s === 'in-use') return busy(PRINTERS[0]);
+  show('list'); look(s !== 'nothing-found', 3);
+}));
+</script>
+</body>
+</html>

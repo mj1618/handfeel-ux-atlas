@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readings from the bedside monitor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.p1 { background: color-mix(in oklab, var(--warn) 13%, var(--surface)); } .p2 { background: color-mix(in oklab, var(--warn) 27%, var(--surface)); } .p3 { background: var(--bad); color: var(--surface); }
+.score { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--r-md); font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-press); } .score.s3 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .score.s2 { border: 3px solid var(--warn); } .score.none { border-style: dashed; color: var(--text-muted); }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; gap: var(--sp-5); }
+.id { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-4); align-items: center; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); } .id.is-bad { border: 2px solid var(--bad); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); } .c { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-1); align-content: start; min-height: 128px; } .c.is-doubt { border: 2px solid var(--warn); } .c h2 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .c .big { font-size: 36px; line-height: 44px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .c .big small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); letter-spacing: 0; } .c .ui-btn { justify-self: start; margin-top: var(--sp-1); }
+.hand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-5); align-items: start; }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; border-top: 1px solid var(--line); padding-top: var(--sp-5); } .foot p { flex: 1 1 200px; } .foot b { display: block; font-size: var(--fs-16); line-height: 24px; }
+.hand .ui-row { grid-column: 1 / -1; flex-wrap: wrap; } .wt { display: flex; gap: var(--sp-2); align-items: center; min-height: 44px; color: var(--text-muted); }
+@media (max-width: 640px) { .id { grid-template-columns: auto minmax(0, 1fr); } .id .ui-btn { grid-column: 1 / -1; } .c { padding: var(--sp-3); min-height: 116px; } .c .big { font-size: 26px; line-height: 36px; white-space: nowrap; } .c .big small { font-size: var(--fs-12); } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="h1" id="h" tabindex="-1"></h1>
+  <section class="id" id="id"><i data-ui-icon="monitor"></i><span class="ui-two ui-two--wrap"><b id="i-t"></b><small id="i-s"></small></span><button class="ui-btn" id="i-b"></button></section>
+  <div class="stack" id="main"><div class="grid" id="grid"></div>
+  <form class="stack" id="f" novalidate><div class="hand"><div class="ui-field"><label class="ui-label" for="resp">Breaths a minute</label><input class="ui-input ui-input--num" id="resp" inputmode="numeric" autocomplete="off" aria-describedby="e-resp"><button class="ui-btn ui-btn--link" type="button" id="count" style="justify-self:start"><i data-ui-icon="clock sm"></i><span id="ct">Count for 30 seconds</span></button><p class="ui-error" id="e-resp" hidden></p></div><div class="ui-field"><label class="ui-label" for="pain">Pain, 0 to 10</label><input class="ui-input ui-input--num" id="pain" inputmode="numeric" autocomplete="off" aria-describedby="e-pain"><p class="ui-error" id="e-pain" hidden></p></div><div class="ui-row"><span id="aw-l">Awake and clear?</span><span class="ui-segment" role="group" aria-labelledby="aw-l" id="aw"><button type="button" aria-pressed="true" data-value="yes">Yes</button><button type="button" aria-pressed="false" data-value="no">No</button></span></div></div>
+    <div class="foot"><span class="score" id="sc"></span><p class="p" id="todo" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Confirm and save</button></div></form></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Points as in the National Early Warning Score 2: [up to, points]. key, name, unit, steps, lowest and highest possible, jump worth a question */
+const SIGNS = [
+  ['resp', 'Breaths', 'a minute', [[8, 3], [11, 1], [20, 0], [24, 2], [999, 3]], 4, 60, 8],
+  ['spo2', 'Oxygen', '%', [[91, 3], [93, 2], [95, 1], [100, 0]], 50, 100, 5],
+  ['sys', 'Blood pressure', 'mmHg', [[90, 3], [100, 2], [110, 1], [219, 0], [999, 3]], 40, 280, 30],
+  ['pulse', 'Pulse', 'a minute', [[40, 3], [50, 1], [90, 0], [110, 1], [130, 2], [999, 3]], 20, 250, 30],
+  ['temp', 'Temperature', '°C', [[35, 3], [36, 1], [38, 0], [39, 1], [99, 2]], 30, 43, 1.5],
+];
+const WHO = { name: 'Walter Okonkwo-Hale', bed: 2, age: 78, why: 'Pneumonia, day 2' };
+const PAST = [
+  ['Sun', '2:00 pm', 17, 97, 136, 80, 78, 37.2, 2, 14], ['Sun', '6:00 pm', 18, 97, 134, 78, 80, 37.4, 2, 18], ['Sun', '10:00 pm', 18, 97, 132, 78, 84, 37.6, 2, 22],
+  ['Mon', '2:00 am', 18, 96, 130, 76, 82, 37.9, 1, 26], ['Mon', '6:00 am', 19, 96, 126, 74, 86, 37.8, 2, 30], ['Mon', '10:00 am', 20, 95, 124, 72, 90, 38.2, 3, 34], ['Mon', '12:00 pm', 20, 95, 120, 70, 92, 38.4, 3, 36],
+].map(([day, at, resp, spo2, sys, dia, pulse, temp, pain, h]) => ({ day, at, resp, spo2, sys, dia, pulse, temp, pain, h, awake: true, by: h < 24 ? 'Tomasz Lis' : h < 32 ? 'Amara Osei' : 'Imogen Kerr' }));
+const NOW = { day: 'Mon', at: '2:40 pm', resp: 22, spo2: 94, sys: 118, dia: 68, pulse: 96, temp: 38.6, pain: 4, h: 38.67, awake: true, by: 'Imogen Kerr' };
+const LAST = PAST.at(-1);
+const pts = (k, n) => { const s = SIGNS.find((x) => x[0] === k); return s && Number.isFinite(n) ? s[3].find(([to]) => n <= to)?.[1] ?? 0 : 0; };
+const total = (v) => SIGNS.reduce((a, [k]) => a + pts(k, v[k]), 0) + (v.awake === false ? 3 : 0) + (v.o2 ? 2 : 0);
+const full = (v) => SIGNS.every(([k]) => Number.isFinite(v[k]));
+const level = (v) => { const n = total(v), three = v.awake === false || SIGNS.some(([k]) => pts(k, v[k]) === 3); return n >= 7 ? ['s3', 'Call the emergency team now', 'Next check in 15 minutes'] : n >= 5 || three ? ['s2', 'Get a doctor within the hour', 'Next check in 1 hour'] : n ? ['s1', 'The nurse decides', 'Next check in 4 hours'] : ['s0', 'All as it should be', 'Next check in 12 hours']; };
+const show = (k, v) => !Number.isFinite(v[k]) ? '' : k === 'temp' ? v.temp.toFixed(1) : k === 'sys' ? `${v.sys}/${v.dia ?? ''}` : String(v[k]);
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+
+/* ---- this option ---- */
+const M = [['spo2', 'Oxygen', '%'], ['pulse', 'Pulse', 'a minute'], ['sys', 'Blood pressure', 'mmHg'], ['temp', 'Temperature', '°C']], S = ui.state;
+let v = { spo2: NOW.spo2, pulse: NOW.pulse, sys: NOW.sys, dia: NOW.dia, temp: NOW.temp }, doubt = '', busy = new Set(), saved = false, link = S === 'other-patient' ? 'other' : S === 'connection-lost' ? 'lost' : 'ok', timers = [], awake = true;
+if (S === 'weak-signal') { v.spo2 = 82; doubt = 'spo2'; } if (S !== 'default' && S !== 'weak-signal' && S !== 'saved') v = {};
+function draw() {
+  $('h').textContent = saved ? 'Saved to the record' : link === 'other' ? 'This monitor belongs to somebody else' : link === 'lost' ? 'The monitor does not answer' : busy.size ? 'Measuring' : doubt ? 'Measure one again' : 'Are these readings right?';
+  $('id').className = `id${link === 'other' ? ' is-bad' : ''}`; $('i-t').textContent = link === 'other' ? 'Ruth Castellano, bed 11' : 'Walter Okonkwo-Hale, bed 2'; $('i-s').textContent = link === 'other' ? 'Monitor 14 is still set to her. You are with Walter Okonkwo-Hale, bed 2.' : link === 'lost' ? 'Monitor 14, last heard from at 12:04 pm' : 'Monitor 14, wristband scanned at 2:38 pm'; $('i-b').textContent = link === 'other' ? 'Scan Walter’s wristband' : link === 'lost' ? 'Try again' : 'Measure all again'; $('i-b').className = `ui-btn${link === 'ok' ? '' : ' ui-btn--primary'}`; $('i-b').hidden = saved; $('main').hidden = link !== 'ok';
+  $('grid').innerHTML = M.map(([k, w, u]) => `<section class="c${doubt === k ? ' is-doubt' : ''}"><h2>${w}</h2>${busy.has(k) ? `<span class="wt"><span class="ui-spinner" role="img" aria-label="Measuring"></span>${k === 'sys' ? 'The cuff takes 30 seconds' : 'Measuring'}</span>` : v[k] === undefined ? '<span class="wt">Not measured</span>' : `<span class="big">${show(k, v)} <small>${u}</small></span><span class="quiet">${doubt === k ? 'Weak signal. Warm the finger, then measure again.' : `was ${show(k, LAST)} at 12:00 pm`}</span>`}${!busy.has(k) && !saved && (doubt === k || v[k] === undefined) ? `<button class="ui-btn ui-btn--sm" data-again="${k}" aria-label="Measure ${w.toLowerCase()} again">Measure again</button>` : ''}</section>`).join('');
+  tell();
+}
+function tell() { const all = { ...v, resp: num($('resp').value), awake }, ok = full(all) && !doubt && all.resp >= 4 && all.resp <= 60, l = level(all); $('sc').className = `score ${ok ? l[0] : 'none'}`; $('sc').textContent = ok ? total(all) : '?'; const t = saved ? `<b>${l[1]}</b><span class="ui-muted">${l[2]}. Kept: read by monitor 14, confirmed by you at 2:41 pm.</span>` : ok ? `<b>${l[1]}</b><span class="ui-muted">Nothing is in the record before you confirm.</span>` : `<b>No score yet</b><span class="ui-muted">${busy.size ? 'Waiting for the monitor.' : doubt ? 'A weak reading is not counted.' : 'Count the breaths. The monitor cannot.'}</span>`; if ($('todo').innerHTML !== t) $('todo').innerHTML = t; $('save').hidden = saved; $('resp').readOnly = $('pain').readOnly = saved; $('count').hidden = saved; }
+function measure(list) { timers.forEach(clearTimeout); timers = []; doubt = list.includes(doubt) ? '' : doubt; for (const k of list) { delete v[k]; busy.add(k); } draw(); list.forEach((k) => timers.push(setTimeout(() => { busy.delete(k); v[k] = NOW[k]; if (k === 'sys') v.dia = NOW.dia; draw(); if (!busy.size) { ui.say('All readings are in'); } }, { spo2: 1200, pulse: 900, temp: 1900, sys: 3200 }[k]))); }
+$('grid').addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (b) { measure([b.dataset.again]); $('h').focus({ preventScroll: true }); } });
+$('i-b').addEventListener('click', () => { link = 'ok'; measure(M.map((m) => m[0])); });
+let run = 0;
+$('count').addEventListener('click', () => { if (run) { clearInterval(run); run = 0; $('ct').textContent = 'Count for 30 seconds'; return $('resp').focus(); } let s = 30; const tick = () => { $('ct').textContent = s ? `${s} seconds left. Stop` : 'Time is up: type twice your count'; if (!s--) { clearInterval(run); run = 0; $('resp').focus(); ui.say('Time is up. Type twice your count.'); } }; tick(); run = setInterval(tick, 1000); });
+$('aw').addEventListener('ui:change', (e) => { awake = e.detail.value === 'yes'; tell(); });
+$('f').addEventListener('input', () => { $('e-resp').hidden = $('e-pain').hidden = true; tell(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (busy.size) return ui.toast('The monitor is still measuring'); if (doubt || M.some(([k]) => v[k] === undefined)) { $('grid').querySelector('[data-again]').focus(); return ui.toast('Measure the marked reading again first'); }
+  const r = num($('resp').value), p = num($('pain').value), a = !(r >= 4 && r <= 60), b = !(p >= 0 && p <= 10); $('e-resp').hidden = !a; $('e-pain').hidden = !b; $('e-resp').textContent = 'Count the breaths: from 4 to 60'; $('e-pain').textContent = 'Ask him: from 0 to 10'; $('resp').setAttribute('aria-invalid', a); $('pain').setAttribute('aria-invalid', b); if (a || b) return $(a ? 'resp' : 'pain').focus();
+  saved = true; draw(); $('h').focus(); ui.toast('6 readings saved', { action: 'Undo', onAction() { saved = false; draw(); } }); });
+if (S === 'saved') { $('resp').value = 22; $('pain').value = 4; saved = true; }
+if (S === 'measuring') { v = { pulse: 96 }; busy = new Set(['spo2', 'sys', 'temp']); }
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You cannot get the free place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; }
+.rows { border-top: 1px solid var(--line); } .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; } .rows .q { grid-column: 1; } .rows .ui-btn { grid-column: 2; grid-row: 1 / 3; }
+.alt { display: grid; gap: 14px; justify-items: start; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .alt h3 { font-size: var(--fs-20); line-height: 28px; } .alt .acts { width: 100%; }
+.fix { display: grid; gap: 12px; max-width: 320px; }
+</style>
+</head>
+<body>
+<main>
+<div data-view="no" class="g" style="gap:32px">
+  <div><h1 tabindex="-1" id="h">You cannot get the free place</h1><div class="lead" id="lead"></div>
+    <p style="margin-top:12px" id="ch-p"><button class="ui-btn" type="button" id="ch">Change my answer</button></p>
+    <form id="fix" class="fix" hidden novalidate style="margin-top:16px"><div class="ui-field "><label class="ui-label" for="staff">How many staff do you have?</label><input class="ui-input" id="staff" aria-describedby="staff-h staff-e" inputmode="numeric" autocomplete="off"><p class="ui-help" id="staff-h">Count people on your payroll, full or part time.</p><p class="ui-error" id="staff-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="acts"><button class="ui-btn">Check again</button><button class="ui-btn ui-btn--ghost" type="button" id="leave">Cancel</button></div></form></div>
+  <section class="g" style="gap:16px"><h2 id="i-h">What you can do instead</h2><div class="alt" id="best"></div><ul class="rows" id="more"></ul></section>
+</div>
+<div data-view="yes" hidden class="g" style="gap:24px"><div><h1 tabindex="-1">You can get the free place</h1><p class="lead" id="y-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="on">Carry on with my application</button></div></div>
+<div data-view="there" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="t-h"></h1><p class="lead" id="t-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="back"><i data-ui-icon="arrow-left"></i>Back</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+// The first is the nearest to what they came for. Each says what it costs and when, so nobody has to open it to find out.
+const A = { paid: ['Take a paid place on the same course', '$480 for each person. Tuesday evenings from 12 January, 5 places left.', 'Book a paid place'], call: ['Talk to a bookkeeper', 'Free, 45 minutes by phone. Next free time: tomorrow, 10 am.', 'Choose a time'], web: ['Learn online', 'Free, 6 lessons of 20 minutes. Start any time.', 'Start'], local: ['Ask your own state', 'New South Wales has a free course for businesses there, from 2 February.', 'See the course'] };
+let staff = 34, now = 'no';
+function draw(list) { const [k, ...rest] = list; $('best').innerHTML = `<div class="g" style="gap:4px"><h3>${A[k][0]}</h3><p>${A[k][1]}</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-to="${k}">${A[k][2]}</button></div>`; $('more').innerHTML = rest.map(r => `<li><span>${A[r][0]}</span><span class="q">${A[r][1]}</span><button class="ui-btn" type="button" data-to="${r}" aria-label="${A[r][2]}: ${A[r][0]}">${A[r][2]}</button></li>`).join(''); }
+const why = () => { $('lead').innerHTML = `<p>It is for businesses with fewer than 20 staff. You told us ${staff}.</p>`; };
+const fix = on => { $('fix').hidden = !on; $('ch-p').hidden = on; if (on) { $('staff').value = staff; wrong($('staff'), ''); $('staff').focus(); $('staff').select(); } };
+$('ch').onclick = () => fix(true); $('leave').onclick = () => { fix(false); $('ch').focus(); };
+$('fix').addEventListener('submit', e => { e.preventDefault(); const v = $('staff').value.trim(); if (!wrong($('staff'), /^\d+$/.test(v) && +v > 0 ? '' : 'Write a number, such as 12')) return $('staff').focus(); staff = +v; if (staff < 20) { $('y-lead').textContent = `You have ${staff} staff, and the limit is 19. Your other answers are kept.`; now = 'yes'; view('yes', true); } else { why(); fix(false); $('h').focus(); ui.say(`Still not possible with ${staff} staff`); ui.toast(`Still over the limit with ${staff} staff`); } });
+document.querySelector('main').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b) return; const a = A[b.dataset.to]; $('t-h').textContent = a[0]; $('t-lead').textContent = a[1] + ' Your name and business are filled in already.'; view('there', true); });
+$('on').onclick = () => { $('t-h').textContent = 'Question 3 of 5'; $('t-lead').textContent = 'You are back where you stopped. Nothing was lost.'; view('there', true); }; $('back').onclick = () => view(now, true);
+document.addEventListener('ui:state', () => { const s = ui.state; staff = 34; now = 'no'; fix(false); why(); draw(['paid', 'call', 'web']); view('no');
+  if (s === 'two-reasons') { $('lead').innerHTML = '<p>Two things do not fit:</p><ul style="list-style:disc;padding-left:20px;margin-top:6px"><li>It is for fewer than 20 staff. You told us 34.</li><li>You need 12 months of trading. You started in August 2026.</li></ul>'; $('ch').textContent = 'Change my answers'; }
+  if (s === 'wrong-region') { $('lead').innerHTML = '<p>It is for businesses in Victoria. Yours is in Albury, New South Wales.</p>'; $('ch-p').hidden = true; draw(['local', 'web']); }
+  if (s === 'eligible-after-all') { staff = 12; $('y-lead').textContent = 'You have 12 staff, and the limit is 19. Your other answers are kept.'; now = 'yes'; view('yes'); } });
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
-- Parts: bills-expenses, bank-reconciliation, financial-reports, company-cards, chart-of-accounts, pay-runs, tax-returns, expense-logs
+- Parts: bills-expenses, bank-reconciliation, financial-reports, company-cards, chart-of-accounts, tax-returns, expense-logs, closing-the-books
 
 ## CRM: contacts, deals, quotes
 
@@ -31,12 +31,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Booking: appointments, reservations, calendars
 
 - Screens: checkouts, baskets, slot-pickers, my-bookings-pages, rewards-referrals, point-of-sale, availability-results-pages, booking-reports
-- Parts: working-hours, payouts, travel-search-forms, seat-maps, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in
+- Parts: working-hours, payouts, seat-maps, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos
 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
-- Parts: bank-reconciliation, budgets-forecasts, company-cards, send-money, savings-goals, expense-logs, scheduled-payments, insurance-and-loans
+- Parts: budgets-forecasts, company-cards, send-money, savings-goals, expense-logs, scheduled-payments, insurance-and-loans, virtual-cards
 
 ## HR: staff, leave, rosters, pay
 
@@ -46,7 +46,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, social-dashboards
-- Parts: data-tables, trend-charts, share-dialogs, report-builders, funnel-retention-charts, live-charts, session-replays, customer-paths
+- Parts: data-tables, trend-charts, share-dialogs, funnel-retention-charts, live-charts, session-replays, customer-paths, dashboard-filters
 
 ## Content: articles, pages, media
 
@@ -55,8 +55,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Health: patients, records, appointments
 
-- Screens: slot-pickers, booking-screen, staff-booking-lists, people-directories, patient-forms, health-topic-pages, health-screen, health-record-pages
-- Parts: patient-records, booking-extras, queues-check-in, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers
+- Screens: slot-pickers, booking-screen, staff-booking-lists, patient-forms, health-topic-pages, health-screen, medicines-and-interactions, health-record-pages
+- Parts: patient-records, health-diaries, prescriptions, vaccinations-allergies, patient-lists, habit-and-fitness-trackers, vital-signs, diagnosis-lists
 
 ## Education: courses, lessons, students
 
@@ -66,9 +66,9 @@ For somebody starting a product. These types have options made for that kind of 
 ## Property: listings, tenants, viewings
 
 - Screens: approvals, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, bills-expenses, pipelines, gantt, map-parts, inspections, job-sheets, model-and-plan-viewers
+- Parts: getting-paid, bills-expenses, gantt, map-parts, inspections, job-sheets, model-and-plan-viewers, place-facts-and-photos
 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
-- Parts: address-fields, rates-zones, stock-control, purchase-requests, order-entry, inspections, repeat-deliveries, working-with-suppliers
+- Parts: address-fields, stock-control, purchase-requests, order-entry, inspections, repeat-deliveries, working-with-suppliers, sending-parcels

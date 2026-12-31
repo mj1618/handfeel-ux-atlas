@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoken handover, recorded and sorted</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.p1 { background: color-mix(in oklab, var(--warn) 13%, var(--surface)); } .p2 { background: color-mix(in oklab, var(--warn) 27%, var(--surface)); } .p3 { background: var(--bad); color: var(--surface); }
+.score { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--r-md); font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-press); } .score.s3 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .score.s2 { border: 3px solid var(--warn); } .score.none { border-style: dashed; color: var(--text-muted); }
+
+/* ---- this option ---- */
+.wrap { max-width: 960px; gap: var(--sp-6); }
+.two { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.mic { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; } .mic button.rec { width: 112px; height: 112px; border-radius: 50%; border: 0; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; cursor: pointer; } .mic button.rec .ui-icon { width: 44px; height: 44px; } .mic button.rec.is-on { background: var(--bad); color: var(--surface); } .rec:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; } .clock { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.part { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .part:first-child { padding-top: 0; } .part > .ui-icon { color: var(--text-muted); margin-top: 2px; } .part.is-in > .ui-icon { color: var(--good); } .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .part p { margin: 0; line-height: 22px; } .part mark { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); color: inherit; }
+.part h2 button { border: 0; background: none; font: inherit; color: inherit; padding: 0; cursor: pointer; min-height: 32px; text-align: left; } .part h2 button:hover { text-decoration: underline; }
+.dif { border: 2px solid var(--warn); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: var(--sp-3); margin-top: var(--sp-3); }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.play { display: grid; gap: var(--sp-3); } .play .ui-btn--xl { width: 100%; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .mic button.rec { width: 92px; height: 92px; } .btns .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="sub">Walter Okonkwo-Hale, bed 2. Score 5, was 3</p></header>
+  <div class="two"><section><div class="mic" id="mic"><button class="rec" id="rec"><i data-ui-icon="mic"></i></button><span class="clock" id="ck">0:00</span><p class="p ui-muted" id="hint"></p></div>
+    <div class="play" id="play"><button class="ui-btn ui-btn--primary ui-btn--xl" id="pl"></button><progress class="ui-progress" id="pg" max="100" value="0" aria-label="Heard"></progress><div class="ui-spread"><span class="ui-num" id="pt"></span><span class="ui-segment" role="group" aria-label="Speed" id="sp"><button data-value="1" aria-pressed="true">1×</button><button data-value="1.5" aria-pressed="false">1.5×</button><button data-value="2" aria-pressed="false">2×</button></span></div></div></section>
+    <section><div id="parts"></div><div class="btns" id="acts" style="margin-top:var(--sp-5)"></div></section></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Points as in the National Early Warning Score 2: [up to, points]. key, name, unit, steps, lowest and highest possible, jump worth a question */
+const SIGNS = [
+  ['resp', 'Breaths', 'a minute', [[8, 3], [11, 1], [20, 0], [24, 2], [999, 3]], 4, 60, 8],
+  ['spo2', 'Oxygen', '%', [[91, 3], [93, 2], [95, 1], [100, 0]], 50, 100, 5],
+  ['sys', 'Blood pressure', 'mmHg', [[90, 3], [100, 2], [110, 1], [219, 0], [999, 3]], 40, 280, 30],
+  ['pulse', 'Pulse', 'a minute', [[40, 3], [50, 1], [90, 0], [110, 1], [130, 2], [999, 3]], 20, 250, 30],
+  ['temp', 'Temperature', '°C', [[35, 3], [36, 1], [38, 0], [39, 1], [99, 2]], 30, 43, 1.5],
+];
+const WHO = { name: 'Walter Okonkwo-Hale', bed: 2, age: 78, why: 'Pneumonia, day 2' };
+const PAST = [
+  ['Sun', '2:00 pm', 17, 97, 136, 80, 78, 37.2, 2, 14], ['Sun', '6:00 pm', 18, 97, 134, 78, 80, 37.4, 2, 18], ['Sun', '10:00 pm', 18, 97, 132, 78, 84, 37.6, 2, 22],
+  ['Mon', '2:00 am', 18, 96, 130, 76, 82, 37.9, 1, 26], ['Mon', '6:00 am', 19, 96, 126, 74, 86, 37.8, 2, 30], ['Mon', '10:00 am', 20, 95, 124, 72, 90, 38.2, 3, 34], ['Mon', '12:00 pm', 20, 95, 120, 70, 92, 38.4, 3, 36],
+].map(([day, at, resp, spo2, sys, dia, pulse, temp, pain, h]) => ({ day, at, resp, spo2, sys, dia, pulse, temp, pain, h, awake: true, by: h < 24 ? 'Tomasz Lis' : h < 32 ? 'Amara Osei' : 'Imogen Kerr' }));
+const NOW = { day: 'Mon', at: '2:40 pm', resp: 22, spo2: 94, sys: 118, dia: 68, pulse: 96, temp: 38.6, pain: 4, h: 38.67, awake: true, by: 'Imogen Kerr' };
+const LAST = PAST.at(-1);
+const pts = (k, n) => { const s = SIGNS.find((x) => x[0] === k); return s && Number.isFinite(n) ? s[3].find(([to]) => n <= to)?.[1] ?? 0 : 0; };
+const total = (v) => SIGNS.reduce((a, [k]) => a + pts(k, v[k]), 0) + (v.awake === false ? 3 : 0) + (v.o2 ? 2 : 0);
+const full = (v) => SIGNS.every(([k]) => Number.isFinite(v[k]));
+const level = (v) => { const n = total(v), three = v.awake === false || SIGNS.some(([k]) => pts(k, v[k]) === 3); return n >= 7 ? ['s3', 'Call the emergency team now', 'Next check in 15 minutes'] : n >= 5 || three ? ['s2', 'Get a doctor within the hour', 'Next check in 1 hour'] : n ? ['s1', 'The nurse decides', 'Next check in 4 hours'] : ['s0', 'All as it should be', 'Next check in 12 hours']; };
+const show = (k, v) => !Number.isFinite(v[k]) ? '' : k === 'temp' ? v.temp.toFixed(1) : k === 'sys' ? `${v.sys}/${v.dia ?? ''}` : String(v[k]);
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+
+/* ---- this option ---- */
+const S = ui.state;
+const SAY = [
+  ['Situation', 'What is happening now?', 'Walter breathes faster, 22 a minute, and his fever is up to 38.6. His pulse is 69.', 9],
+  ['Background', 'What must one know about him?', 'He is 78 and came in on Sunday with pneumonia. He is on the second day of antibiotics. His daughter comes at five.', 12],
+  ['Assessment', 'What do you think is wrong?', 'I think the antibiotic does not work well enough.', 5],
+  ['Recommendation', 'What must be done, and by when?', 'Doctor Marsh sees him by half past three. Call her again if not. Check him every hour, and if his oxygen falls below 92, call the emergency team.', 14],
+];
+const LEN = SAY.reduce((a, s) => a + s[3], 0), WORDS = SAY.flatMap(([, , t], i) => t.split(' ').map((w) => [i, w]));
+let mode = { recording: 'rec', check: 'check', listen: 'listen', 'taken-over': 'done', 'no-microphone': 'off' }[S] || 'idle', n = mode === 'rec' ? 40 : ['check', 'listen', 'done'].includes(mode) ? WORDS.length : 0, fixed = ['listen', 'done'].includes(mode), t = mode === 'done' ? LEN : 0, playing = false, speed = 1, tick = 0, kept = false;
+const mm = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, starts = SAY.map((_, i) => SAY.slice(0, i).reduce((a, s) => a + s[3], 0));
+const sec = () => n / WORDS.length * LEN;
+function draw() {
+  const now = SAY.findLastIndex((_, i) => t >= starts[i]);
+  $('h').textContent = { idle: 'Tell Amara about Walter', rec: 'Listening', check: fixed ? 'Ready for Amara' : 'One figure does not fit', listen: 'Imogen about Walter', done: 'Walter is yours', off: 'The microphone is switched off' }[mode];
+  $('mic').hidden = !['idle', 'rec', 'off'].includes(mode); $('play').hidden = !$('mic').hidden; $('rec').classList.toggle('is-on', mode === 'rec'); $('rec').setAttribute('aria-label', mode === 'rec' ? 'Stop' : 'Start talking'); $('rec').innerHTML = ui.icon(mode === 'rec' ? 'stop' : 'mic'); $('ck').textContent = mm(sec()); $('ck').hidden = mode === 'off';
+  $('hint').textContent = mode === 'rec' ? 'Press to stop' : mode === 'off' ? 'Allow it in the browser, beside the address. Or write the handover instead.' : 'Press and talk. Say the four things on this page in any order.';
+  $('pl').innerHTML = `${ui.icon(playing ? 'pause' : 'play')}${playing ? 'Pause' : t >= LEN ? 'Hear it again' : t ? 'Go on' : `Listen, ${mm(LEN)}`}`; $('pl').className = `ui-btn ui-btn--xl${mode === 'listen' && t < LEN ? ' ui-btn--primary' : ''}`; $('pg').max = LEN; $('pg').value = t; $('pt').textContent = `${mm(t)} of ${mm(LEN)}`;
+  $('parts').innerHTML = SAY.map(([w, q, text, d], i) => { const said = WORDS.slice(0, n).filter((x) => x[0] === i).map((x) => x[1]).join(' '), all = said === text, listening = ['listen', 'done'].includes(mode); let h = esc(fixed && !kept ? said.replace('pulse is 69', 'pulse is 96') : said); if (listening && playing && now === i) h = `<mark>${h}</mark>`; return `<div class="part${(listening ? t >= starts[i] + d : all) ? ' is-in' : ''}">${ui.icon(listening ? (t >= starts[i] + d ? 'check-circle' : 'circle') : all ? 'check-circle' : 'circle')}<div><h2>${listening ? `<button data-at="${i}" aria-label="Play from ${w}">${w}</button>` : w}</h2><p class="${said ? '' : 'ui-muted'}">${h || q}</p>${i === 0 && mode === 'check' && !fixed ? `<div class="dif"><p><b>You said pulse 69. The record says 96</b>, measured at 2:40 pm.</p><div class="btns"><button class="ui-btn ui-btn--primary" data-fix="96">Use 96</button><button class="ui-btn" data-fix="69">69 is right</button></div></div>` : ''}</div></div>`; }).join('');
+  $('acts').innerHTML = mode === 'check' ? `<button class="ui-btn${fixed ? ' ui-btn--primary' : ''}" id="send">Send to Amara</button><button class="ui-btn" id="redo">Record again</button>` : mode === 'listen' ? `<button class="ui-btn${t >= LEN ? ' ui-btn--primary' : ''}" id="take">Take over Walter</button><button class="ui-btn" id="call">Call Imogen</button>` : mode === 'done' ? '<p class="p">Taken over at 3:04 pm. Imogen has been told.</p>' : mode === 'off' ? '<button class="ui-btn ui-btn--primary" id="retry">Try again</button><button class="ui-btn" id="write">Write it instead</button>' : '';
+}
+function stop() { clearInterval(tick); tick = 0; playing = false; }
+function record() { stop(); mode = 'rec'; n = 0; fixed = kept = false; draw(); tick = setInterval(() => { if (window.hf?.paused) return; n++; if (n >= WORDS.length) end(); else draw(); }, 180); }
+function end() { stop(); const miss = SAY.filter((_, i) => WORDS.slice(0, n).filter((x) => x[0] === i).length === 0); if (miss.length) { mode = 'idle'; n = 0; draw(); return ui.toast(`Still missing: ${miss.map((m) => m[0].toLowerCase()).join(', ')}. Record it again.`, { kind: 'warn' }); } n = WORDS.length; mode = 'check'; draw(); $('h').focus(); }
+function play(on) { stop(); if (on) { if (t >= LEN) t = 0; playing = true; tick = setInterval(() => { if (window.hf?.paused) return; t = Math.min(LEN, t + .25 * speed); if (t >= LEN) { stop(); ui.say('That was all'); } draw(); }, 250); } draw(); }
+$('rec').addEventListener('click', () => { if (mode === 'rec') end(); else if (mode === 'off') ui.toast('Still switched off. Allow the microphone first.'); else record(); });
+$('pl').addEventListener('click', () => play(!playing)); $('sp').addEventListener('ui:change', (e) => { speed = Number(e.detail.value); });
+$('parts').addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'), a = e.target.closest('[data-at]'); if (f) { fixed = true; kept = f.dataset.fix === '69'; draw(); $('send').focus(); ui.settle($('acts')); if (kept) ui.toast('Kept. Correct the record too, or Amara sees two figures.'); } if (a) { const i = Number(a.dataset.at); t = starts[i]; play(true); $('parts').querySelector(`[data-at="${i}"]`)?.focus(); } });
+$('acts').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (!id) return;
+  if (id === 'send') { if (!fixed) { $('parts').querySelector('[data-fix]').focus(); return ui.toast('Say first which pulse is right'); } stop(); mode = 'listen'; t = 0; draw(); $('h').focus(); ui.toast('Sent. This is what Amara gets.'); }
+  if (id === 'redo') { stop(); mode = 'idle'; n = 0; t = 0; draw(); $('rec').focus(); } if (id === 'retry') { mode = 'idle'; draw(); $('rec').focus(); } if (id === 'write') ui.toast('Opens the form with the four parts');
+  if (id === 'take') { if (t < LEN) return ui.toast('You have not heard all of it. Take over anyway?', { action: 'Take over', onAction: done }); done(); } if (id === 'call') ui.toast('Calling Imogen Kerr'); });
+function done() { stop(); mode = 'done'; draw(); $('h').focus(); }
+draw(); if (mode === 'rec') tick = setInterval(() => { if (window.hf?.paused) return; n++; if (n >= WORDS.length) end(); else draw(); }, 180);
+</script>
+</body>
+</html>

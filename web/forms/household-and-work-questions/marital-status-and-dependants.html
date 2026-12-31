@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marital status and dependants questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; background: var(--surface); }
+.q { max-width: 640px; margin-inline: auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.q > * { min-width: 0; }
+.q h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.q h1:focus { outline: none; }
+.lead { margin: 6px 0 0; color: var(--text-muted); }
+.q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q .ask { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); padding: 0; margin: 0 0 4px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .q { padding: 20px 16px 40px; gap: 24px; } .q h1 { font-size: 22px; } .go > .ui-btn--primary { flex: 1; } }
+.more { margin: 4px 0 4px 11px; padding: 4px 0 4px 20px; border-left: 1px solid var(--line); display: grid; gap: 16px; }
+.dep { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 170px) 40px; gap: 12px; align-items: start; }
+.dep .ui-btn--icon { align-self: start; margin-top: 26px; }
+.dep + .dep { padding-top: 16px; border-top: 1px solid var(--line); }
+.dep .ui-error { white-space: nowrap; }
+.yn { display: flex; gap: 24px; }
+@media (max-width: 640px) { .dep { grid-template-columns: 84px minmax(0, 1fr) 44px; } .dep > :first-child { grid-column: 1 / -1; } .more { margin-left: 0; padding-left: 14px; } }
+</style>
+</head>
+<body>
+<main class="q">
+  <h1 id="h" tabindex="-1">Your family</h1>
+  <form id="form" novalidate style="display:grid;gap:28px;grid-template-columns:minmax(0,1fr)">
+    <fieldset id="status"><legend class="ask">What is your relationship status?</legend><div class="ui-choices" id="statuses"></div></fieldset>
+    <fieldset id="kids"><legend class="ask">Do you have children or other dependants?</legend>
+      <p class="ui-help" id="kids-h" style="margin:0 0 8px">Anyone who relies on you for money or care, also part of the time.</p>
+      <div class="yn"><label class="ui-choice"><input class="ui-radio" type="radio" name="kids" id="kids-yes" value="yes" aria-describedby="kids-h"><span>Yes</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="kids" value="no"><span>No</span></label></div>
+      <div class="more" id="deps" hidden style="margin-top:12px"><div id="rows" style="display:grid;gap:16px"></div><div><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus sm"></i>Add another</button></div></div></fieldset>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button></div>
+  </form>
+  <section id="done" hidden><dl class="ui-dl ui-dl--rows" id="answers"></dl></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const icon = (n) => ui.icon(n, 'sm');
+/** Put a message under a field, or take it away. The field is described by it. */
+function fault(input, text) {
+  const id = `${input.id}-e`; let p = $(id); const f = input.closest('.ui-field, fieldset');
+  if (!text) { input.removeAttribute('aria-invalid'); if (p) { p.remove(); input.setAttribute('aria-describedby', (input.getAttribute('aria-describedby') || '').replace(id, '').trim()); if (!input.getAttribute('aria-describedby')) input.removeAttribute('aria-describedby'); } return false; }
+  if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = id; f.append(p); input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${id}`.trim()); }
+  p.innerHTML = `${icon('alert')}<span>${ui.escape(text)}</span>`; input.setAttribute('aria-invalid', true); return true;
+}
+const STATUS = [['single', 'Never married'], ['married', 'Married'], ['partner', 'Living with a partner'], ['separated', 'Separated'], ['divorced', 'Divorced'], ['widowed', 'Widowed'], ['private', 'Prefer not to say']];
+const PAIR = ['married', 'partner'];
+$('statuses').innerHTML = STATUS.map(([v, n]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="status" id="st-${v}" value="${v}"><span>${n}</span></label>`).join('');
+// One follow-up block for both answers with a partner. It moves under the answer that was chosen.
+const more = document.createElement('div'); more.className = 'more'; more.hidden = true;
+more.innerHTML = `<div class="ui-field"><label class="ui-label" for="pname">Your partner's full name</label><input class="ui-input" id="pname" autocomplete="off"></div><fieldset id="live"><legend class="ui-label">Do you live together?</legend><div class="yn"><label class="ui-choice"><input class="ui-radio" type="radio" name="live" id="live-yes" value="yes"><span>Yes</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="live" value="no"><span>No</span></label></div></fieldset>`;
+$('statuses').append(more);
+const val = (n) => document.querySelector(`input[name="${n}"]:checked`)?.value;
+const set = (n, v) => { const x = document.querySelector(`input[name="${n}"][value="${v}"]`); if (x) x.checked = true; };
+let n = 0;
+function addRow(name = '', age = '', when = 'all') {
+  const i = ++n, d = document.createElement('div'); d.className = 'dep'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Dependant');
+  d.innerHTML = `<div class="ui-field"><label class="ui-label" for="n${i}">Full name</label><input class="ui-input" id="n${i}" data-f="name" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="a${i}">Age</label><input class="ui-input" id="a${i}" data-f="age" inputmode="numeric" maxlength="4"></div><div class="ui-field"><label class="ui-label" for="w${i}">Lives with you</label><span class="ui-select"><select id="w${i}" data-f="when"><option value="all">All the time</option><option value="part">Part of the time</option><option value="no">No</option></select></span></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-drop aria-label="Remove this dependant" data-ui-tip="Remove">${icon('x')}</button>`;
+  $('rows').append(d); d.querySelector('[data-f=name]').value = name; d.querySelector('[data-f=age]').value = age; d.querySelector('select').value = when; return d;
+}
+function follow() {
+  const s = val('status'), pair = PAIR.includes(s); if (pair && $(`st-${s}`).closest('label').nextElementSibling !== more) $(`st-${s}`).closest('label').after(more); more.hidden = !pair;
+  const yes = val('kids') === 'yes'; $('deps').hidden = !yes; if (yes && !$('rows').children.length) addRow();
+}
+$('form').addEventListener('change', (e) => { if (e.target.type === 'radio') { follow(); fault(e.target.closest('fieldset').querySelector('input'), ''); } });
+$('form').addEventListener('focusout', (e) => { if (e.target.matches('.ui-input[aria-invalid]')) check(e.target); });
+const okAge = (t) => /^\d{1,3}$/.test(t.trim()) && +t <= 120;
+function check(x) {
+  if (x.id === 'pname') return fault(x, x.value.trim() ? '' : "Enter your partner's name");
+  if (x.dataset.f === 'name') return fault(x, x.value.trim() ? '' : 'Enter a name');
+  return fault(x, okAge(x.value) ? '' : x.value.trim() ? 'Use a number' : 'Enter an age');
+}
+$('add').onclick = () => addRow().querySelector('input').focus();
+$('rows').onclick = (e) => {
+  const b = e.target.closest('[data-drop]'); if (!b) return; const d = b.closest('.dep'), after = d.nextElementSibling, name = d.querySelector('input').value.trim();
+  d.remove(); if (!$('rows').children.length) { document.querySelector('[name=kids]:checked').checked = false; $('deps').hidden = true; $('kids-yes').focus(); } else (after || $('rows').lastElementChild).querySelector('input').focus();
+  if (name) ui.toast(`${name} removed`, { action: 'Undo', onAction() { if (after?.isConnected) after.before(d); else $('rows').append(d); set('kids', 'yes'); follow(); d.querySelector('input').focus(); } });
+};
+function submit() {
+  const bad = [], no = (x, t) => { if (fault(x, t)) bad.push(x); };
+  no($('st-single'), val('status') ? '' : 'Choose your status, or Prefer not to say');
+  if (!more.hidden) { if (check($('pname'))) bad.push($('pname')); no($('live-yes'), val('live') ? '' : 'Choose yes or no'); }
+  no($('kids-yes'), val('kids') ? '' : 'Choose yes or no');
+  if (!$('deps').hidden) $('rows').querySelectorAll('.ui-input').forEach((x) => { if (check(x)) bad.push(x); });
+  if (bad.length) { bad[0].focus(); return; }
+  const deps = val('kids') === 'yes' ? [...$('rows').children].map((d) => [...d.querySelectorAll('[data-f]')].map((x) => x.value.trim())) : [];
+  const row = (k, v, to) => `<div><dt>${k}</dt><dd>${v}</dd><button class="ui-btn ui-btn--link" type="button" data-to="${to}" aria-label="Change: ${k}">Change</button></div>`;
+  $('answers').innerHTML = row('Status', STATUS.find(([v]) => v === val('status'))[1], `st-${val('status')}`) + (more.hidden ? '' : row('Partner', `${ui.escape($('pname').value.trim())}, ${val('live') === 'yes' ? 'lives with you' : 'lives elsewhere'}`, 'pname')) + row('Dependants', deps.length ? deps.map(([a, b, w]) => `${ui.escape(a)}, ${b === '0' ? 'under 1' : +b}${{ part: ', part of the time', no: ', lives elsewhere' }[w] ?? ''}`).join('<br>') : 'None', 'kids-yes');
+  show(true);
+}
+const show = (done) => { $('form').hidden = done; $('done').hidden = !done; $('h').textContent = done ? 'Check your answers' : 'Your family'; if (done) $('h').focus(); };
+$('form').onsubmit = (e) => { e.preventDefault(); submit(); };
+$('answers').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) { show(false); $(b.dataset.to).focus(); } };
+if (ui.state !== 'no-answers' && ui.state !== 'single') { set('status', 'married'); $('pname').value = 'Daniel Nair'; set('live', 'yes'); set('kids', 'yes'); addRow('Maya Nair', '9'); addRow('Leela Raghunathan-Nair', '71', 'part'); }
+if (ui.state === 'single') { set('status', 'single'); set('kids', 'no'); }
+follow();
+if (ui.state === 'errors') { $('pname').value = ''; $('rows').querySelector('[data-f=age]').value = 'nine'; submit(); }
+if (ui.state === 'check-answers') submit();
+</script>
+</body>
+</html>

@@ -79,4 +79,5 @@ Latest news, then the contact, then older news. Date above headline.
 - [Blog list by year](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - Alternative to [Press release page](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-release.md): One piece of news: three key points, quotes to copy, a picture and whom to call.
+- Alternative to [Ministry or department website](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/ministry-website.md) in Council and government websites: The latest decision first, then news, the minister, open plans and contacts.
 - Alternative to [Press coverage list](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-coverage.md): What others wrote and said about you: three quotes, then every story with its date.

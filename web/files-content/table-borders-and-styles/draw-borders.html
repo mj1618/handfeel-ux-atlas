@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw borders with a pencil and an eraser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-paper { --ink-a: color-mix(in oklab, var(--accent) 80%, var(--text)); --ink-b: color-mix(in oklab, var(--bad) 85%, var(--text)); }
+body { min-height: 100vh; }
+.tb { max-width: 1000px; margin-inline: auto; padding: 24px 32px 40px; }
+.tb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.tb-bar .end { margin-left: auto; }
+.tb-main { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 32px; align-items: start; }
+.sheet.ui-paper { max-width: none; width: 100%; margin: 0; padding: 32px; display: block; }
+.sheet h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0 0 16px; }
+.doc { width: 100%; border-collapse: collapse; font-size: var(--fs-14); line-height: var(--lh-14); }
+.doc :is(td, th) { padding: 10px 12px; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.doc :is(td, th):nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
+.para { margin: 20px 0 0; padding: 10px 12px; }
+@media (max-width: 860px) { .tb-main { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) {
+  .tb { padding: 12px 12px 32px; } .sheet.ui-paper { padding: 16px 12px; }
+  .doc :is(td, th) { padding: 10px 6px; }
+}
+.lines { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.line { height: 36px; padding: 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); display: grid; align-items: center; cursor: pointer; }
+.line:hover { background: var(--wash-1); }
+.line[aria-pressed=true], .ink.ui-paper[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.inks { display: flex; gap: 8px; }
+.ink.ui-paper { width: 36px; height: 36px; max-width: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); box-shadow: none; display: grid; place-items: center; cursor: pointer; }
+.ink span { width: 18px; height: 18px; border-radius: 50%; }
+@media (pointer: coarse), (max-width: 640px) { .line { height: 44px; } .ink.ui-paper { width: 44px; height: 44px; } }
+.tb-main { display: block; }
+.tools { gap: 8px 16px; }
+.lines { grid-template-columns: repeat(6, 38px); }
+.doc-wrap { position: relative; }
+.doc { user-select: none; -webkit-user-select: none; }
+.pad { position: absolute; inset: -14px; outline: 0; }
+.pad.is-on { touch-action: none; cursor: crosshair; }
+.pad[hidden] { display: none; }
+.pad svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pad .guide { stroke: var(--line-field); stroke-width: 1; stroke-dasharray: 1 4; opacity: .7; }
+.pad .ghost { fill: color-mix(in oklab, var(--accent) 10%, transparent); stroke: var(--ink-a); stroke-width: 4; stroke-linecap: round; opacity: .85; }
+.pad.is-rub .ghost { stroke: var(--ink-b); fill: color-mix(in oklab, var(--bad) 10%, transparent); }
+.pad .dot { fill: var(--surface); stroke: var(--ink-a); stroke-width: 2.5; display: none; }
+.pad:focus-visible .dot { display: block; } .pad:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.hint { margin: 12px 0 0; min-height: 20px; }
+@media (max-width: 640px) { .lines { grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; } .tools > .ui-segment { width: 100%; } .tools > .ui-segment > button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="tb">
+  <div class="tb-bar tools" role="toolbar" aria-label="Draw borders">
+    <span class="ui-segment" role="group" aria-label="Tool" id="tools"><button type="button" data-value="pencil" aria-pressed="true"><i data-ui-icon="edit sm"></i>Line</button><button type="button" data-value="grid" aria-pressed="false"><i data-ui-icon="grid sm"></i>Grid</button><button type="button" data-value="eraser" aria-pressed="false"><svg class="ui-icon ui-icon--sm" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 17h9M3.6 12.4l8-8a1.5 1.5 0 0 1 2.1 0l2.9 2.9a1.5 1.5 0 0 1 0 2.1L9 17H6.500l-2.900-2.500a1.500 1.500 0 0 1 0-2.100zM8 8l5 5"/></svg>Eraser</button><button type="button" data-value="off" aria-pressed="false">Off</button></span>
+    <div class="lines" id="kinds" role="group" aria-label="Line"></div>
+    <div class="inks" id="colours" role="group" aria-label="Colour"></div>
+    <div class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" aria-label="Undo" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" aria-label="Redo" disabled><i data-ui-icon="redo"></i></button></div>
+  </div>
+  <div class="tb-main">
+    <div class="sheet ui-paper">
+      <h2>Quote for Harrow Street Dental</h2>
+      <div class="doc-wrap" id="wrap"><table class="doc" id="doc" aria-label="Prices"></table>
+        <div class="pad" id="pad" tabindex="0" role="application" aria-label="Drawing on the table" aria-describedby="hint"><svg aria-hidden="true"><g id="guides"></g><g id="ghost"></g><circle class="dot" id="dot" r="6"/></svg></div></div>
+    </div>
+    <p class="hint ui-small ui-muted" id="hint"></p>
+  </div>
+</main>
+<script>
+const DATA = [
+  ['Service', 'Hours', 'Rate', 'Amount'],
+  ['Website design', '24', '$140', '$3,360'],
+  ['Set-up and testing', '16', '$140', '$2,240'],
+  ['Staff training', '8', '$120', '$960'],
+  ['Support, first month', '10', '$95', '$950'],
+  ['Total', '58', '', '$7,510'],
+];
+const $ = (id) => document.getElementById(id);
+// A line is a kind and a colour, written as "thin accent". Every line between two cells exists once.
+const KINDS = { thin: ['Thin', '1px solid'], medium: ['Medium', '2px solid'], thick: ['Thick', '3px solid'], dashed: ['Dashed', '1px dashed'], dotted: ['Dotted', '2px dotted'], double: ['Double', '3px double'] };
+const COLOURS = { text: ['Black', 'var(--text)'], 'text-muted': ['Grey', 'var(--line-field)'], accent: ['Blue', 'oklch(from var(--accent) .45 c h)'], bad: ['Red', 'oklch(from var(--bad) .5 c h)'] };
+const css = (line) => { if (!line) return '0 none'; const [k, c] = line.split(' '); return `${KINDS[k][1]} ${COLOURS[c][1]}`; };
+const words = (line) => { if (!line) return 'no line'; const [k, c] = line.split(' '); return `${KINDS[k][0].toLowerCase()} ${COLOURS[c][0].toLowerCase()} line`; };
+const R = DATA.length, C = DATA[0].length;
+const empty = () => ({ h: Array.from({ length: R + 1 }, () => Array(C).fill(null)), v: Array.from({ length: R }, () => Array(C + 1).fill(null)), p: { top: null, bottom: null, left: null, right: null } });
+let L = empty();
+const past = [], next = [];
+const copy = () => JSON.stringify(L);
+const keep = () => { past.push(copy()); next.length = 0; };
+const back = (from, to, word) => { if (!from.length) return; to.push(copy()); L = JSON.parse(from.pop()); paint(); ui.say(word); };
+const undo = () => back(past, next, 'Undone'), redo = () => back(next, past, 'Done again');
+const table = $('doc'), para = $('para');
+table.innerHTML = DATA.map((row, r) => `<tr>${row.map((x, c) => { const t = r === 0 ? 'th' : 'td'; return `<${t}${r ? '' : ' scope="col"'} data-r="${r}" data-c="${c}">${ui.escape(x)}</${t}>`; }).join('')}</tr>`).join('');
+const cell = (r, c) => table.rows[r].cells[c];
+function paintLines() {
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) Object.assign(cell(r, c).style, { borderTop: css(L.h[r][c]), borderBottom: css(L.h[r + 1][c]), borderLeft: css(L.v[r][c]), borderRight: css(L.v[r][c + 1]) });
+  if (para) for (const s of ['Top', 'Bottom', 'Left', 'Right']) para.style[`border${s}`] = css(L.p[s.toLowerCase()]);
+  $('undo').disabled = !past.length; $('redo').disabled = !next.length;
+}
+$('undo').onclick = undo; $('redo').onclick = redo;
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input, textarea')) return;
+  if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); }
+});
+const kindRow = (now) => Object.entries(KINDS).map(([k, [n, b]]) => `<button type="button" class="line" data-kind="${k}" aria-pressed="${k === now}" aria-label="${n} line" data-ui-tip="${n}"><span style="border-top:${b} currentColor"></span></button>`).join('');
+const colourRow = (now) => Object.entries(COLOURS).map(([k, [n, v]]) => `<button type="button" class="ink ui-paper" data-colour="${k}" aria-pressed="${k === now}" aria-label="${n}" data-ui-tip="${n}"><span style="background:${v}"></span></button>`).join('');
+const press = (box, attr, now) => box.querySelectorAll(`[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', b.dataset[attr] === now));
+let kind = 'medium', colour = 'accent', tool = 'pencil', X = [], Y = [], spot = [5, 0], start = null, now = null, moved = false;
+const pad = $('pad');
+$('kinds').innerHTML = kindRow(kind); $('colours').innerHTML = colourRow(colour);
+const HINT = { pencil: 'Drag along an edge for a line, or across cells for a box.', grid: 'Drag across cells to give each one a border.', eraser: 'Drag along a line, or across cells, to rub lines out.', off: 'Choose Line, Grid or Eraser to change the borders.' };
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const measure = () => { const p = pad.getBoundingClientRect(); X = [...table.rows[0].cells].map((c) => c.getBoundingClientRect().left - p.left); X.push(table.rows[0].cells[C - 1].getBoundingClientRect().right - p.left); Y = [...table.rows].map((r) => r.getBoundingClientRect().top - p.top); Y.push(table.rows[R - 1].getBoundingClientRect().bottom - p.top); };
+const near = (list, n) => list.reduce((best, x, i) => Math.abs(x - n) < Math.abs(list[best] - n) ? i : best, 0);
+const point = (e) => { const p = pad.getBoundingClientRect(); return [e.clientX - p.left, e.clientY - p.top]; };
+/** The one edge closest to a point: ['h', r, c] or ['v', r, c]. */
+function closest([x, y]) {
+  const r = clamp(Y.findIndex((n) => n > y) - 1, 0, R - 1), c = clamp(X.findIndex((n) => n > x) - 1, 0, C - 1), row = y > Y[R] ? R - 1 : r, col = x > X[C] ? C - 1 : c;
+  return [['h', row, col, Math.abs(y - Y[row])], ['h', row + 1, col, Math.abs(Y[row + 1] - y)], ['v', row, col, Math.abs(x - X[col])], ['v', row, col + 1, Math.abs(X[col + 1] - x)]].sort((a, b) => a[3] - b[3])[0];
+}
+/** The edges between two corners of the grid: a line, a box, or everything in it. */
+function between([r1, c1], [r2, c2]) {
+  const out = [], [ra, rb] = [Math.min(r1, r2), Math.max(r1, r2)], [ca, cb] = [Math.min(c1, c2), Math.max(c1, c2)], full = tool !== 'pencil';
+  for (let r = ra; r <= rb; r++) if (full || r === ra || r === rb) for (let c = ca; c < cb; c++) out.push(['h', r, c]);
+  for (let c = ca; c <= cb; c++) if (full || c === ca || c === cb) for (let r = ra; r < rb; r++) out.push(['v', r, c]);
+  return out;
+}
+const marks = () => { if (!start || !now) return []; const a = [near(Y, start[1]), near(X, start[0])], b = [near(Y, now[1]), near(X, now[0])]; return String(a) === String(b) || !moved ? [closest(start)] : between(a, b); };
+const seg = ([d, r, c]) => d === 'h' ? `M${X[c]} ${Y[r]}H${X[c + 1]}` : `M${X[c]} ${Y[r]}V${Y[r + 1]}`;
+const ghost = (list) => { $('ghost').innerHTML = list.length ? `<path class="ghost" d="${list.map(seg).join('')}"/>` : ''; };
+function draw(list) {
+  const line = tool === 'eraser' ? null : `${kind} ${colour}`, get = ([d, r, c]) => L[d][r][c];
+  if (!list.length || list.every((m) => get(m) === line)) return;
+  keep(); list.forEach(([d, r, c]) => { L[d][r][c] = line; }); paint(); ui.say(line ? `${list.length} ${list.length === 1 ? 'line' : 'lines'} drawn` : 'Rubbed out');
+}
+pad.onpointerdown = (e) => { if (tool === 'off' || e.button) return; measure(); pad.setPointerCapture(e.pointerId); start = now = point(e); moved = false; ghost(marks()); };
+pad.onpointermove = (e) => { if (tool === 'off') return; if (!start) { if (e.pointerType === 'mouse') ghost([closest(point(e))]); return; } now = point(e); moved ||= Math.hypot(now[0] - start[0], now[1] - start[1]) > 8; ghost(marks()); };
+pad.onpointerup = () => { if (!start) return; const m = marks(); start = now = null; ghost([]); draw(m); };
+pad.onpointercancel = () => { start = now = null; ghost([]); };
+pad.onpointerleave = () => { if (!start) ghost([]); };
+const setTool = (t) => { tool = t; press($('tools'), 'value', t); paint(); };
+$('tools').addEventListener('ui:change', (e) => setTool(e.detail.value));
+$('kinds').onclick = (e) => { const b = e.target.closest('[data-kind]'); if (b) { kind = b.dataset.kind; press($('kinds'), 'kind', kind); if (!/pencil|grid/.test(tool)) setTool('pencil'); } };
+$('colours').onclick = (e) => { const b = e.target.closest('[data-colour]'); if (b) { colour = b.dataset.colour; press($('colours'), 'colour', colour); if (!/pencil|grid/.test(tool)) setTool('pencil'); } };
+pad.onkeydown = (e) => {
+  const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!d || tool === 'off') return; e.preventDefault();
+  const to = [clamp(spot[0] + d[0], 0, R), clamp(spot[1] + d[1], 0, C)];
+  if (e.shiftKey && String(to) !== String(spot)) draw(between(spot, to));
+  spot = to; place(); ui.say(`Row line ${spot[0]}, column line ${spot[1]}`);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') { if (start) { start = now = null; ghost([]); } else if (tool !== 'off') setTool('off'); return; }
+  if (e.target !== pad) return; const t = { l: 'pencil', g: 'grid', e: 'eraser' }[e.key.toLowerCase()]; if (t) setTool(t);
+});
+const place = () => { $('dot').setAttribute('cx', X[spot[1]]); $('dot').setAttribute('cy', Y[spot[0]]); };
+function paint() {
+  paintLines(); measure(); const on = tool !== 'off'; pad.classList.toggle('is-on', on); pad.classList.toggle('is-rub', tool === 'eraser'); pad.tabIndex = on ? 0 : -1; if (!on) ghost([]);
+  $('guides').innerHTML = on ? Y.map((y) => `<path class="guide" d="M${X[0]} ${y}H${X[C]}"/>`).join('') + X.map((x) => `<path class="guide" d="M${x} ${Y[0]}V${Y[R]}"/>`).join('') : '';
+  $('hint').textContent = HINT[tool]; place();
+}
+new ResizeObserver(() => paint()).observe(table);
+// The start
+L.h[1].fill('medium text'); [2, 3, 4].forEach((r) => L.h[r].fill('thin text-muted')); L.h[5].fill('thin text');
+if (ui.state === 'default' || ui.state === 'rubbing-out') { [1, 2].forEach((r) => { L.v[r][0] = L.v[r][C] = 'medium accent'; }); L.h[1].fill('medium accent'); L.h[3].fill('medium accent'); }
+if (ui.state === 'rubbing-out') tool = 'eraser'; if (ui.state === 'tool-off') tool = 'off';
+press($('tools'), 'value', tool); paint();
+if (ui.state === 'default') ghost([]);
+</script>
+</body>
+</html>

@@ -206,7 +206,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Register an app `register-app` | flow | 35 | built | `developer-apps` | 4 of 4 | Create an OAuth app with name, return address and rights |
 | Shortcut recorder `shortcut-recorder` | component | 35 | built | `settings-pages` | 1 of 5 | Press the keys you want and they are noted |
 | Claim a company domain `company-domain-claim` | flow | 34 | mapped |  | 1 of 3 | Proves a company owns its mail domain and brings those accounts under its rules |
-| Sample data switch `demo-data` | component | 34 | mapped |  | 0 of 2 | Fill with examples and take them out again |
+| Sample data switch `demo-data` | component | 34 | built | `test-and-live-mode` | 3 of 3 | Fill with examples and take them out again |
 | Forwarding address `inbound-email` | component | 34 | mapped |  | 0 of 2 | A mail address that turns messages into records |
 | Rules by customer type and item type `loan-rules-matrix` | screen | 34 | mapped |  | 0 of 2 | Sets limits, periods and fees for each pair of customer and item type |
 | Merge two accounts `merge-accounts` | flow | 34 | built | `account-changes` | 1 of 2 | One person or company has two accounts: join them |
@@ -215,11 +215,11 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Export and import of settings `settings-transfer` | flow | 34 | built | `account-changes` | 4 of 4 | Move a set-up to another account or device |
 | Two-person approval `two-person-approval` | component | 34 | built | `setting-changes` | 2 of 2 | Needs a second person |
 | Unit switch `unit-switch` | element | 34 | mapped |  | 0 of 3 | Show the same figures in other units or currency |
-| Conditional access rules `conditional-access` | page | 33 | mapped |  | 0 of 3 | If this person, device and place, then allow, ask more or block |
-| Device inventory `device-fleet` | page | 33 | mapped |  | 0 of 3 | Company devices with owner, state and last contact |
+| Conditional access rules `conditional-access` | page | 33 | built | `device-access-rules` | 4 of 4 | If this person, device and place, then allow, ask more or block |
+| Device inventory `device-fleet` | page | 33 | built | `device-access-rules` | 3 of 3 | Company devices with owner, state and last contact |
 | Accept an agreement for the company `dpa-signing` | flow | 33 | mapped |  | 0 of 3 | Someone with authority signs data or service terms |
 | Focus mode setup `focus-mode` | flow | 33 | reviewed | `notification-preferences` | 1 of 5 | Choose who and what may interrupt, and when |
-| Go-live check `go-live-request` | flow | 33 | mapped |  | 0 of 2 | Prove that a new account is ready, then leave trial mode |
+| Go-live check `go-live-request` | flow | 33 | built | `test-and-live-mode` | 2 of 2 | Prove that a new account is ready, then leave trial mode |
 | Maintenance mode `maintenance-mode` | component | 33 | mapped |  | 0 of 5 | Close the product to visitors for a while, with a message |
 | Mail and calendar accounts `online-accounts` | page | 33 | built | `sync-setup` | 1 of 2 | Add accounts whose mail, calendar or files show here |
 | Password check-up `password-checkup` | page | 33 | built | `password-vaults` | 1 of 4 | Which passwords are weak, used twice or leaked |
@@ -238,8 +238,8 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | History import choice `data-backfill` | component | 32 | built | `sync-setup` | 3 of 3 | How far back a new connection fetches data |
 | Settings for one item `per-item-settings` | component | 32 | reviewed | `settings-pages` | 1 of 3 | Own speed, alerts or view for one show, chat or project |
 | Policy acknowledgement `policy-acknowledgement` | flow | 32 | built | `terms-consent` | 1 of 3 | Staff confirm that they read a rule |
-| Till settings `pos-settings` | page | 32 | mapped |  | 0 of 2 | What a till shows, prints and asks |
-| Printer and hardware setup `printer-setup` | flow | 32 | mapped |  | 0 of 3 | Find a receipt, label or office printer and test it |
+| Till settings `pos-settings` | page | 32 | built | `till-setup` | 2 of 2 | What a till shows, prints and asks |
+| Printer and hardware setup `printer-setup` | flow | 32 | built | `till-setup` | 5 of 5 | Find a receipt, label or office printer and test it |
 | Redirect manager `redirects` | page | 32 | mapped |  | 0 of 3 | Send old addresses to new ones |
 | Restore from earlier copies `restore-browser` | screen | 32 | built | `storage-and-backups` | 1 of 4 | Go back through dates and take one thing out |
 | Saved signature settings `saved-signature` | component | 32 | built | `signature-fields` | 1 of 4 | Keep my signature or stamp for documents |

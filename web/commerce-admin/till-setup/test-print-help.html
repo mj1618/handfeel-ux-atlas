@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test print with help</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: var(--page, 760px); margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } ul.bare, ol.bare { list-style: none; padding: 0; }
+[tabindex="-1"]:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pic { display: block; } .pic .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .pic .bd { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .pp { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 640px) { .acts > .ui-btn { min-height: 44px; } }
+.page { --page: 800px; }
+.picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pick { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: 12px; padding: 20px 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); text-align: center; font-weight: var(--fw-medium); overflow-wrap: anywhere; min-width: 0; } .pick:hover { background: var(--wash-1); border-color: var(--text-muted); } .pick:active { background: var(--wash-2); } .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .pick .pic { width: 104px; height: 104px; }
+.fix { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: center; } .fix__pic { display: grid; place-items: center; background: var(--surface-2); border-radius: var(--r-lg); padding: 24px; } .fix__pic .pic { width: 100%; max-width: 180px; height: auto; } .fix__t { display: grid; gap: 12px; min-width: 0; } .fix__t .acts { padding-top: 12px; }
+.sum { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: 4px; }
+@media (max-width: 640px) { .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pick { padding: 12px 8px; gap: 8px; } .pick .pic { width: 84px; height: 84px; } .fix { grid-template-columns: minmax(0, 1fr); gap: 20px; } .fix__pic { padding: 16px; } .fix__pic .pic { max-width: 132px; } .fix .acts > .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#devices">Printers and devices</a></li><li aria-current="page">Test print</li></ol></nav><div class="ui-pagehead__title"><h1 id="h"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="stage"></div>
+</main>
+<script>
+/* The same shop in every option: Alder & Finch Homewares, an invented shop in Fitzroy with four tills:
+   Front counter, Back counter, Gift desk and Market stall. It is Monday 28 December, 9:10 am. Makers and models are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const land = (el) => { el.tabIndex = -1; el.focus(); }; /* after a step the focus goes to the new title, never to a button that does something */
+
+const P = 'Corvane R80';
+/* a printer with a slip coming out: what is on the slip is the whole difference */
+const slip = (inside, paper = '<path class="pp" d="M30 8h44v50H30z"/>') => `<svg class="pic" viewBox="0 0 104 104" aria-hidden="true">${paper}${inside}<path class="bd" d="M18 54h68a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V60a6 6 0 0 1 6-6z"/><path class="ln" d="M26 62h52"/><circle cx="80" cy="82" r="3" fill="var(--text)"/></svg>`;
+const words = (d, extra = '') => `<path class="ln" d="${d}" ${extra}/>`;
+const glyphs = (t, y) => `<text x="52" y="${y}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text)">${t}</text>`;
+const PIC = {
+  right: slip(words('M42 17h20M37 27h30M37 35h30M37 43h18')), nothing: slip('', ''), blank: slip(''),
+  cut: slip(`<g><svg x="31" y="9" width="42" height="44">${[['Alder & Finch', 13], ['Tea towel 36.00', 26], ['Total $64.00', 39]].map(([t, y]) => `<text x="6" y="${y}" font-size="11" font-weight="600" font-family="var(--font-ui)" fill="var(--text)">${t}</text>`).join('')}</svg></g>`), strange: slip(glyphs('Ã©$ß', 23) + glyphs('#¤%Ø', 35) + glyphs('¿§ÿ@', 47)),
+  faint: slip(words('M42 17h20M37 27h30M37 35h30M37 43h18', 'stroke-dasharray="2 5" opacity=".45"')) };
+const HOW = {
+  light: `<svg class="pic" viewBox="0 0 104 104" aria-hidden="true"><path class="bd" d="M12 36h80v44H12z"/><path class="ln" d="M22 46h48"/><circle cx="78" cy="64" r="5" fill="var(--accent)"/><path class="ln" d="M78 50v-3M90 64h3M88 54l2-2M68 54l-2-2"/><path class="ln" d="M12 70H4v20h20"/></svg>`,
+  lid: `<svg class="pic" viewBox="0 0 104 104" aria-hidden="true"><path class="bd" d="M10 54h84v36H10z"/><path class="ln" d="M14 54 30 16h64L90 54"/><circle class="pp" cx="54" cy="52" r="17"/><circle class="ln" cx="54" cy="52" r="5"/><path class="ln" d="M37 52v24"/></svg>`,
+  off: `<svg class="pic" viewBox="0 0 104 104" aria-hidden="true"><circle class="bd" cx="52" cy="52" r="34"/><path class="ln" stroke-width="4" d="M52 34v18M41 41a16 16 0 1 0 22 0"/></svg>`,
+  turn: `<svg class="pic" viewBox="0 0 104 104" aria-hidden="true"><circle class="pp" cx="52" cy="56" r="24"/><circle class="ln" cx="52" cy="56" r="7"/><path class="ln" d="M28 56v34M24 34a36 36 0 0 1 56 0M80 34V22M80 34H68"/></svg>`,
+  clean: `<svg class="pic" viewBox="0 0 104 104" aria-hidden="true"><path class="bd" d="M10 66h84v24H10z"/><path class="ln" d="M22 66h60" stroke-width="5"/><path class="pp" d="M36 34h34v24H36z"/><path class="ln" d="M22 46h6M78 46h6M53 34V16"/></svg>` };
+/* most likely first; "press" is a change the till can make itself */
+const FIX = {
+  nothing: [['light', 'Check that the light is on and steady', 'No light means no power. A blinking light means the lid is open or the paper is out.'], ['lid', 'Put in a roll and close the lid', 'Press the lid down on both sides until it clicks.'], ['off', 'Switch it off for 10 seconds', 'Then switch it on again and wait for the light to stay steady.']],
+  blank: [['turn', 'Turn the paper roll over', 'Receipt paper prints on one side only. The paper has to come up from under the roll.'], ['lid', 'Try a roll marked “thermal”', 'Plain paper stays white. Scratch it with a fingernail: thermal paper turns dark.']],
+  cut: [['cut', 'Use the narrow layout', 'The roll is 58 mm wide, but this till prints for 80 mm.', 'Change to 58 mm and print', 'Paper width is now 58 mm'], ['lid', 'Set the roll straight', 'A roll that sits at an angle prints past the edge. Press it flat and close the lid until it clicks.']],
+  strange: [['strange', 'Use the other printer language', 'The till sends one language and the printer reads another. The till can switch.', 'Switch language and print', 'Printer language switched'], ['off', 'Switch it off for 10 seconds', 'This clears a half-finished job. Then switch it on again.']],
+  faint: [['clean', 'Wipe the print bar', 'Switch it off, open the lid and wipe the dark bar with a dry, soft cloth.'], ['faint', 'Print darker', 'The till can ask for more heat. The paper costs the same.', 'Set to dark and print', 'Printing is now set to dark']] };
+const PICKS = [['right', 'It looks right'], ['nothing', 'Nothing'], ['blank', 'Blank paper'], ['cut', 'Text cut off'], ['strange', 'Strange characters'], ['faint', 'Too faint or striped']];
+const stage = $('stage'); let what = '', at = 0, tried = [];
+const head = (t, l = '') => { $('h').textContent = t; $('lead').textContent = l; $('lead').hidden = !l; };
+function ask(again) {
+  head('What came out of the printer?', again ? `Another test receipt went to ${P}.` : `A test receipt went to ${P} at Front counter.`);
+  stage.innerHTML = `<div class="picks">${PICKS.map(([k, t]) => `<button class="pick" data-pick="${k}">${PIC[k]}<span>${t}</span></button>`).join('')}</div>`;
+}
+async function print() { head('Printing a test receipt', `Look at ${P} at Front counter.`); stage.innerHTML = `<div class="fix"><div class="fix__pic">${PIC.right}</div><div><span class="ui-spinner" role="img" aria-label="Printing"></span></div></div>`; land($('h')); await wait(1300); }
+function fix() {
+  const [pic, title, why, press] = FIX[what][at];
+  head(title, why);
+  stage.innerHTML = `<div class="fix"><div class="fix__pic">${HOW[pic] || PIC[pic]}</div><div class="fix__t"><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="print">${press || 'Done, print again'}</button><button class="ui-btn ui-btn--lg" data-do="next">Try something else</button></div><p><button class="ui-link" data-do="ask">Back to the pictures</button></p></div></div>`;
+  land($('h')); ui.settle(stage);
+}
+function check(note) {
+  head('Is it right now?', note ? `${note}. A new test receipt is out.` : 'A new test receipt is out.');
+  stage.innerHTML = `<div class="fix"><div class="fix__pic">${PIC.right}</div><div class="fix__t"><p>It should look like this: whole lines, dark and readable.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="ok">Yes, it is right</button><button class="ui-btn ui-btn--lg" data-do="next">No, not yet</button></div></div></div>`;
+  land($('h')); ui.settle(stage);
+}
+function next() { tried.push(FIX[what][at][1]); if (++at < FIX[what].length) fix(); else help(); }
+function help() {
+  head('Let us help you with this one', 'You have tried everything that usually works.');
+  stage.innerHTML = `<div class="ui-stack"><div class="sum"><b>We send this along</b><p>${P}, Front counter, on shop Wi-Fi</p><p>What came out: ${PICKS.find(([k]) => k === what)[1].toLowerCase()}</p><p>Tried: ${[...new Set(tried)].map((t) => t[0].toLowerCase() + t.slice(1)).join('; ')}</p></div><div class="acts"><button class="ui-btn ui-btn--primary" data-do="send">Ask support to call</button><button class="ui-btn" data-do="ask">Start again</button></div><p class="ui-muted">Until then, receipts from Front counter can print at Back counter. <button class="ui-link" data-do="other">Print there for now</button></p></div>`;
+  land($('h')); ui.settle(stage);
+}
+function good() {
+  head(`${P} works`, 'Front counter prints receipts on it.');
+  stage.innerHTML = `<div class="fix"><div class="fix__pic">${PIC.right}</div><div class="fix__t"><div class="acts"><button class="ui-btn ui-btn--lg" data-do="again">Print another test</button></div></div></div>`; land($('h')); ui.settle(stage);
+}
+stage.addEventListener('click', async (e) => {
+  const p = e.target.closest('[data-pick]'), d = e.target.closest('[data-do]')?.dataset.do;
+  if (p) { what = p.dataset.pick; at = 0; tried = []; return what === 'right' ? good() : fix(); }
+  if (d === 'print') { const note = FIX[what][at][4]; await print(); check(note); }
+  if (d === 'next') next(); if (d === 'ok') good(); if (d === 'ask') { ask(); land($('h')); }
+  if (d === 'again') { await print(); ask(true); land($('h')); }
+  if (d === 'send') { e.target.closest('button').outerHTML = `<p role="status"><b>Support calls the shop today before 11 am</b> on (03) 5550 0142.</p>`; land($('h')); }
+  if (d === 'other') { e.target.closest('p').innerHTML = 'Front counter’s receipts now print at Back counter.'; ui.say('Receipts now print at Back counter'); land($('h')); }
+});
+document.addEventListener('ui:state', () => queueMicrotask(async () => {
+  const s = ui.state; ask();
+  if (s === 'one-fix') { what = 'blank'; at = 0; fix(); } if (s === 'till-can-fix') { what = 'cut'; at = 0; fix(); }
+  if (s === 'still-wrong') { what = 'nothing'; tried = FIX.nothing.map((f) => f[1]); help(); } if (s === 'works') good();
+}));
+</script>
+</body>
+</html>

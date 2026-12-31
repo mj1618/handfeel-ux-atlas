@@ -120,7 +120,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI grouping by meaning `ai-grouping` | component | 35 | built | `affinity-maps` | 3 of 3 | Sort loose notes, answers or tabs into named groups |
 | Build log `build-log` | component | 35 | reviewed | `log-explorers` | 1 of 3 | Read a run as it happens and find the line that failed |
 | File tree with states `code-file-tree` | component | 35 | reviewed | `trees-reordering` | 1 of 3 | Find a file and see which ones changed |
-| Preview with code `component-preview-code` | component | 35 | mapped |  | 0 of 3 | Live example and its code in one frame |
+| Preview with code `component-preview-code` | component | 35 | built | `component-previews` | 4 of 4 | Live example and its code in one frame |
 | Deploy a project `deploy-project` | flow | 35 | built | `releases` | 2 of 2 | From source to a live address |
 | Several agents side by side `parallel-agents` | component | 35 | built | `agent-controls` | 4 of 4 | Compare or watch agents that work at the same time |
 | Private data check before sending `private-data-check` | component | 35 | built | `prompt-checks` | 3 of 3 | Find names and numbers before they reach an AI |
@@ -132,7 +132,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Notes on a draft from an AI reader `ai-draft-notes` | component | 34 | mapped |  | 0 of 3 | An AI reads a whole text and leaves remarks beside it, each with a next step to take or ignore |
 | AI slide maker `ai-slide-maker` | flow | 34 | built | `ai-generators` | 3 of 3 | From a topic to an outline to slides |
 | Assistant tone and style settings `assistant-tone-settings` | component | 34 | built | `chatbot-builders` | 2 of 3 | Set how an assistant speaks, with a sample answer |
-| Conversation log of an assistant `bot-conversation-log` | screen | 34 | mapped |  | 1 of 2 | Read what an assistant told people, and find the bad ones |
+| Conversation log of an assistant `bot-conversation-log` | screen | 34 | built | `assistant-reports` | 3 of 3 | Read what an assistant told people, and find the bad ones |
 | Browser agent view `browser-agent-view` | screen | 34 | built | `agent-controls` | 2 of 4 | Watch an AI use web pages, stop it or take over |
 | Chatbot flow builder `chatbot-flow-builder` | screen | 34 | built | `chatbot-builders` | 3 of 3 | Draw what a bot asks and says next |
 | Contribution calendar `contribution-calendar` | component | 34 | built | `pattern-charts` | 1 of 2 | A year of activity as small squares |
@@ -150,26 +150,26 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Repository page `repository-page` | page | 34 | reviewed | `project-home-pages` | 0 of 2 | What a project is, its files and its last changes |
 | Request inspector `request-log` | screen | 34 | reviewed | `log-explorers` | 1 of 2 | One call: what was sent, what came back, how long |
 | Roll back `rollback` | flow | 34 | built | `releases` | 2 of 2 | Return to an earlier version fast and safely |
-| Search across files `search-across-files` | screen | 34 | mapped |  | 0 of 3 | Find each place in a project and change them safely |
+| Search across files `search-across-files` | screen | 34 | built | `browser-ide` | 2 of 4 | Find each place in a project and change them safely |
 | Stack trace `stack-trace` | component | 34 | reviewed | `log-explorers` | 0 of 2 | Find the own line that led to the fault |
 | Sync connection setup `sync-connection-setup` | flow | 34 | built | `integrations` | 1 of 1 | Choose both ends, tables and how often |
 | Agent picker `agent-picker` | component | 33 | built | `assistant-pickers` | 3 of 3 | Choose which assistant to ask |
 | Agent run controls `agent-run-controls` | component | 33 | built | `agent-controls` | 2 of 2 | Pause, resume or end a job that is running |
 | Guardrail settings `ai-guardrail-settings` | screen | 33 | built | `chatbot-builders` | 2 of 3 | Set topics an assistant must not touch and what it says then |
 | Change part of a picture with AI `inpainting` | component | 33 | built | `image-editors` | 1 of 4 | Paint over a spot and say what should be there |
-| Software test results `test-results` | screen | 33 | mapped |  | 0 of 3 | What failed, expected against got |
+| Software test results `test-results` | screen | 33 | built | `browser-ide` | 2 of 4 | What failed, expected against got |
 | AI avatar `agent-avatar` | element | 32 | mapped |  | 0 of 2 | A sign that this speaker is a machine, and which one |
 | Data clean-up suggestions `ai-cleanup-suggestions` | component | 32 | mapped |  | 1 of 5 | Find doubles, odd values and gaps and offer fixes |
 | Who wrote what: person or AI `ai-text-attribution` | component | 32 | reviewed | `writing-help` `ink-authorship-notes` | 1 of 2 | Show which passages a person wrote, and which nobody checked |
 | Artifact card in a chat `artifact-card` | element | 32 | reviewed | `ai-assistant-pages` | 1 of 3 | Small card that opens the thing the AI made |
-| Assistant performance report `assistant-analytics` | screen | 32 | mapped |  | 0 of 2 | How many talks an assistant solved, passed on or lost |
+| Assistant performance report `assistant-analytics` | screen | 32 | built | `assistant-reports` | 2 of 2 | How many talks an assistant solved, passed on or lost |
 | Comments on code lines `code-review-comments` | component | 32 | built | `code-reviews` | 1 of 4 | Talk about one line, offer a change, close the matter |
-| Component playground `component-playground` | component | 32 | mapped |  | 0 of 3 | Change a part's settings and see it |
-| Data labelling `data-labelling` | screen | 32 | mapped |  | 0 of 4 | Mark pictures or text so a machine can learn, fast and alike |
+| Component playground `component-playground` | component | 32 | built | `component-previews` | 3 of 3 | Change a part's settings and see it |
+| Data labelling `data-labelling` | screen | 32 | built | `image-labelling` | 4 of 4 | Mark pictures or text so a machine can learn, fast and alike |
 | Deployment progress `deploy-progress` | screen | 32 | reviewed | `long-jobs` `status-trackers-on-terminal` | 1 of 3 | Follow a version going out and stop it if it is bad |
 | Evaluation results by version `eval-matrix` | screen | 32 | built | `prompt-libraries` | 1 of 4 | Cases down, versions across, better and worse marked |
 | Event stream `event-stream` | screen | 32 | mapped |  | 0 of 2 | Events as they arrive, to check that sending works |
-| Code editor window `ide-layout` | layout | 32 | mapped |  | 0 of 3 | Files, code, terminal and tools in one window |
+| Code editor window `ide-layout` | layout | 32 | built | `browser-ide` | 2 of 4 | Files, code, terminal and tools in one window |
 | Image prompt options `image-prompt-options` | component | 32 | built | `ai-generators` | 2 of 3 | Set look, shape and number of pictures beside the words |
 | Incident page `incident-page` | page | 32 | reviewed | `status-pages` | 0 of 6 | Work on an outage together: state, roles, timeline |
 | Uptime check set-up `monitor-setup` | flow | 32 | mapped |  | 0 of 2 | Which address to watch, how often, and whom to tell |
@@ -180,8 +180,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Step settings `step-settings-panel` | component | 32 | reviewed | `automation-builders` | 1 of 2 | Fill in one step, with data from the steps before |
 | Token counter `token-counter` | element | 32 | built | `prompt-checks` | 3 of 3 | Size and price of a request while it is written |
 | Trace waterfall `trace-waterfall` | screen | 32 | reviewed | `log-explorers` | 1 of 4 | Where the time of one request went |
-| AI use by person or team `usage-by-person-ai` | screen | 32 | mapped |  | 0 of 2 | Who uses AI, for what, and what it costs |
-| Terminal in a page `web-terminal` | component | 32 | mapped |  | 0 of 3 | Type commands in the browser and read the replies |
+| AI use by person or team `usage-by-person-ai` | screen | 32 | built | `assistant-reports` | 2 of 2 | Who uses AI, for what, and what it costs |
+| Terminal in a page `web-terminal` | component | 32 | built | `browser-ide` | 3 of 3 | Type commands in the browser and read the replies |
 | Code run in an answer `code-in-answer` | component | 31 | mapped |  | 0 of 3 | See the code an AI wrote, its output and its chart in one reply |
 | Content origin details `content-origin-details` | component | 31 | mapped |  | 0 of 3 | Where a picture came from and what was changed |
 | Diagram from text `diagram-from-text` | component | 31 | mapped |  | 0 of 3 | Write lines, get a drawing |

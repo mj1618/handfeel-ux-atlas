@@ -97,6 +97,7 @@ One card for each change: time, name and field, then "Before" and "After" below 
 - [Toast with undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - Alternative to [Undo history](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/undo-list.md): A list of every step since you opened the page. Press one to go back to it.
+- Alternative to [History page by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/history-by-day.md) in Back, forward and history: Everything you opened, one list under a heading per day, with search and removal.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occupation question in your own words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; background: var(--surface); }
+.q { max-width: 640px; margin-inline: auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.q > * { min-width: 0; }
+.q h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.q h1:focus { outline: none; }
+.lead { margin: 6px 0 0; color: var(--text-muted); }
+.q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q .ask { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); padding: 0; margin: 0 0 4px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .q { padding: 20px 16px 40px; gap: 24px; } .q h1 { font-size: 22px; } .go > .ui-btn--primary { flex: 1; } }
+form { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.offer p { flex: 1 0 100%; margin: 0; font-weight: var(--fw-medium); }
+textarea { min-height: 84px; }
+</style>
+</head>
+<body>
+<main class="q">
+  <h1 id="h" tabindex="-1">Your work</h1>
+  <form id="form" novalidate>
+    <fieldset><legend class="ask">Are you working now?</legend><div class="ui-choices" id="now">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="now" value="employed" id="now-1"><span>Yes, for an employer</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="now" value="own"><span>Yes, for myself</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="now" value="before"><span>No, but I have worked before</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="now" value="never"><span>I have never worked</span></label></div></fieldset>
+    <div class="ui-field" data-work><label class="ui-label" for="title" id="title-l"></label><p class="ui-help" id="title-h">If you have several jobs, the one with the most hours.</p><input class="ui-input" id="title" autocomplete="organization-title" aria-describedby="title-h"><div class="offer" id="offer" hidden></div></div>
+    <div class="ui-field" data-work><label class="ui-label" for="does" id="does-l"></label><p class="ui-help" id="does-h">One sentence is enough, such as "Look after patients and give vaccines".</p><textarea class="ui-textarea" id="does" aria-describedby="does-h"></textarea></div>
+    <div class="ui-field" data-work><label class="ui-label" for="firm" id="firm-l"></label><input class="ui-input" id="firm" autocomplete="organization"></div>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button></div>
+  </form>
+  <section id="done" hidden><dl class="ui-dl ui-dl--rows" id="answers"></dl></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const icon = (n) => ui.icon(n, 'sm');
+/** Put a message under a field, or take it away. The field is described by it. */
+function fault(input, text) {
+  const id = `${input.id}-e`; let p = $(id); const f = input.closest('.ui-field, fieldset');
+  if (!text) { input.removeAttribute('aria-invalid'); if (p) { p.remove(); input.setAttribute('aria-describedby', (input.getAttribute('aria-describedby') || '').replace(id, '').trim()); if (!input.getAttribute('aria-describedby')) input.removeAttribute('aria-describedby'); } return false; }
+  if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = id; f.append(p); input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${id}`.trim()); }
+  p.innerHTML = `${icon('alert')}<span>${ui.escape(text)}</span>`; input.setAttribute('aria-invalid', true); return true;
+}
+// Titles that say too little on their own, with the fuller ones people mean most often.
+const VAGUE = { manager: ['Shop manager', 'Office manager', 'Project manager', 'Warehouse manager'], assistant: ['Office assistant', 'Shop assistant', 'Teaching assistant', 'Care assistant'], engineer: ['Software engineer', 'Civil engineer', 'Mechanical engineer', 'Electrical engineer'], driver: ['Truck driver', 'Bus driver', 'Delivery driver', 'Taxi driver'], teacher: ['Primary school teacher', 'High school teacher', 'Preschool teacher', 'Language teacher'], nurse: ['Practice nurse', 'Registered nurse', 'Enrolled nurse', 'Mental health nurse'], consultant: ['IT consultant', 'Management consultant', 'Recruitment consultant', 'Tax consultant'], officer: ['Police officer', 'Customer service officer', 'Payroll officer', 'Safety officer'], supervisor: ['Shop supervisor', 'Site supervisor', 'Cleaning supervisor', 'Kitchen supervisor'], technician: ['IT support technician', 'Dental technician', 'Laboratory technician', 'Lift technician'] };
+const GRADE = /[\s,(-]*\b(band|grade|level|class|step|tier)\s*[0-9ivx]+\b\)?/i;
+const now = () => document.querySelector('[name=now]:checked')?.value;
+const WORDS = { employed: ['What is your job title?', 'What do you mainly do?', 'Who do you work for?'], own: ['What work do you do?', 'What do you mainly do?', 'What is your business called?'], before: ['What was your last job title?', 'What did you mainly do?', 'Who did you work for?'] };
+let left = ''; // the title somebody chose to keep as it is
+function follow() { const w = WORDS[now()]; document.querySelectorAll('[data-work]').forEach((x) => { x.hidden = !w; }); if (w) ['title-l', 'does-l', 'firm-l'].forEach((id, i) => { $(id).textContent = w[i]; }); $('firm-l').innerHTML = `${ui.escape($('firm-l').textContent)}${now() === 'own' ? ' <span class="ui-label__hint">Optional</span>' : ''}`; }
+function offer() {
+  const t = $('title').value.trim(), box = $('offer'), kind = VAGUE[t.toLowerCase()], g = t.match(GRADE), chip = (x) => `<button class="ui-btn ui-btn--sm" type="button" data-use="${ui.escape(x)}">${ui.escape(x)}</button>`;
+  if (!t || t === left || (!kind && !g)) { box.hidden = true; return; }
+  const short = g && t.replace(GRADE, '').trim();
+  if (g && !short) { box.hidden = true; return; }
+  box.innerHTML = kind ? `<p>What kind of ${ui.escape(t.toLowerCase())}?</p>${kind.map(chip).join('')}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-keep>Just ${ui.escape(t.toLowerCase())}</button>` : `<p>We do not need the grade or level.</p>${chip(short)}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-keep>Keep it</button>`;
+  if (box.hidden) { box.hidden = false; ui.say(box.firstElementChild.textContent); }
+}
+let timer;
+$('title').oninput = () => { clearTimeout(timer); timer = setTimeout(offer, 600); fault($('title'), ''); };
+$('title').onchange = () => { clearTimeout(timer); offer(); };
+$('offer').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.use) ui.write($('title'), b.dataset.use); else left = $('title').value.trim(); clearTimeout(timer); $('offer').hidden = true; $('does').focus(); };
+$('now').onchange = () => { follow(); fault($('now-1'), ''); };
+['does', 'firm'].forEach((id) => { $(id).oninput = () => fault($(id), ''); });
+function submit() {
+  const w = now(), bad = [], no = (x, t) => { if (fault(x, t)) bad.push(x); };
+  no($('now-1'), w ? '' : 'Choose the one that fits best');
+  if (WORDS[w]) { no($('title'), $('title').value.trim() ? '' : 'Enter a job title, or what you call your work'); no($('does'), $('does').value.trim().length > 2 ? '' : 'Say in a few words what you do'); no($('firm'), w === 'own' || $('firm').value.trim() ? '' : 'Enter the name of the employer'); }
+  if (bad.length) { bad[0].focus(); return; }
+  const row = (k, v, to) => `<div><dt>${k}</dt><dd>${ui.escape(v)}</dd><button class="ui-btn ui-btn--link" type="button" data-to="${to}" aria-label="Change: ${k}">Change</button></div>`;
+  $('answers').innerHTML = row('Working now', document.querySelector('[name=now]:checked').nextElementSibling.textContent, 'now-1') + (WORDS[w] ? row(w === 'before' ? 'Last job' : 'Job', $('title').value.trim(), 'title') + row('Main tasks', $('does').value.trim(), 'does') + ($('firm').value.trim() ? row(w === 'own' ? 'Business' : 'Employer', $('firm').value.trim(), 'firm') : '') : '');
+  show(true);
+}
+const show = (d) => { $('form').hidden = d; $('done').hidden = !d; $('h').textContent = d ? 'Check your answers' : 'Your work'; if (d) $('h').focus(); };
+$('form').onsubmit = (e) => { e.preventDefault(); submit(); };
+$('answers').onclick = (e) => { const b = e.target.closest('[data-to]'); if (b) { show(false); const x = $(b.dataset.to); (x.type === 'radio' ? document.querySelector('[name=now]:checked') : x).focus(); } };
+document.querySelector(`[name=now][value=${{ 'last-job': 'before', 'never-worked': 'never' }[ui.state] || 'employed'}]`).checked = true;
+follow();
+if (!['errors', 'never-worked'].includes(ui.state)) { $('title').value = ui.state === 'grade-in-title' ? 'Practice nurse, level 2' : ui.state === 'last-job' || ui.state === 'check-answers' ? 'Practice nurse' : 'Nurse'; offer(); if (ui.state !== 'default') { $('does').value = 'Look after patients, give vaccines and run the asthma clinic'; $('firm').value = 'Wattle Grove Medical Centre'; } }
+if (ui.state === 'errors' || ui.state === 'check-answers') submit();
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal in a page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.app { height: 100vh; height: 100dvh; min-height: 420px; display: flex; flex-direction: column; }
+.top { flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--bg); } .tabs { display: flex; align-self: stretch; overflow-x: auto; min-width: 0; } 
+.tab { display: flex; align-items: center; flex: none; border-right: 1px solid var(--line); } .tab > button:first-child { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 14px; border: 0; background: none; color: var(--text-muted); font: 13px/20px var(--font-ui); cursor: pointer; } .tab.is-on { background: var(--surface); box-shadow: inset 0 2px 0 var(--accent); } .tab.is-on > button:first-child { color: var(--text); font-weight: 500; } .tab i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.push { margin-left: auto; flex: none; }
+.out { flex: 1; min-height: 0; overflow: auto; font: 13px/20px var(--font-mono); display: flex; flex-direction: column; outline-offset: -3px; } .out::before { content: ""; margin-top: auto; }
+.blk { position: relative; padding: 10px 20px 12px; border-top: 1px solid var(--line); } .blk.is-bad { box-shadow: inset 3px 0 0 var(--bad); }
+.blk header { display: flex; align-items: center; gap: 8px; min-height: 28px; } .blk header b { font-weight: 600; overflow-wrap: anywhere; } .blk header .st { color: var(--text-muted); font: 12px/18px var(--font-ui); margin-left: auto; white-space: nowrap; } .blk.is-bad .st { color: var(--bad); } .blk .tools { display: flex; gap: 2px; } 
+.blk pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } .blk pre > div { min-height: 20px; } .bad { color: var(--bad); } .good { color: var(--good); } .strong { font-weight: 600; } .dim, .p { color: var(--text-muted); }
+.ln { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; white-space: pre-wrap; overflow-wrap: anywhere; } .ln:hover { text-decoration-color: currentColor; }
+.in { flex: none; position: relative; border-top: 1px solid var(--line-press); padding: 10px 20px 14px; } .in form { display: flex; align-items: center; gap: 10px; margin: 0; font: 14px/24px var(--font-mono); } .in:focus-within { box-shadow: inset 0 2px 0 var(--accent); }
+.field { position: relative; flex: 1; min-width: 0; } .field input { position: relative; width: 100%; min-height: 32px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; outline: none; } .field input::placeholder { color: var(--text-muted); } .ghost { position: absolute; inset: 0; display: flex; align-items: center; white-space: pre; overflow: hidden; color: var(--text-muted); pointer-events: none; } .ghost span { visibility: hidden; }
+.sug { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; } .sug:empty { display: none; }
+.keys { display: none; } .hello { padding: 24px 20px; font-family: var(--font-ui); } .hello h2 { margin: 0 0 12px; font-size: 16px; line-height: 24px; } .hello .ui-btn { font-family: var(--font-mono); margin: 0 8px 8px 0; }
+.off { padding: 0 20px 12px; }
+@media (max-width: 760px) { .app { min-height: 0; } .blk, .in, .hello { padding-inline: 16px; } .field input { min-height: 40px; font-size: 16px; } .ghost { font-size: 16px; } .in { padding-bottom: 8px; } .keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 6px; } .keys .ui-btn { padding: 0 4px; font: 500 13px/20px var(--font-mono); min-width: 0; } .ln { min-height: 32px; } .blk .tools .again { display: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <h1 class="ui-sr">Terminal</h1>
+  <header class="top"><div class="tabs" id="tabs" role="group" aria-label="Terminals"></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="add" aria-label="New terminal"><i data-ui-icon="plus sm"></i></button><button class="ui-btn ui-btn--sm push" id="stop" hidden><i data-ui-icon="stop sm"></i>Stop</button></header>
+  <div class="out" id="out" role="log" aria-label="Commands and replies" tabindex="0"></div>
+  <div class="off" id="off" hidden></div>
+  <div class="in" id="in"><form id="f"><label class="ui-sr" for="cmd">Command</label><span class="p" aria-hidden="true">shop-orders $</span><div class="field"><div class="ghost" aria-hidden="true"><span id="g1"></span><b style="font-weight:400" id="g2"></b></div><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div></form><div class="sug" id="sug"></div>
+    <div class="keys" role="group" aria-label="Keys a phone lacks"><button class="ui-btn ui-btn--sm" data-k="Tab">Tab</button><button class="ui-btn ui-btn--sm" data-k="ArrowUp" aria-label="Command before">↑</button><button class="ui-btn ui-btn--sm" data-k="ArrowDown" aria-label="Command after">↓</button><button class="ui-btn ui-btn--sm" data-k="/">/</button><button class="ui-btn ui-btn--sm" data-k="-">-</button><button class="ui-btn ui-btn--sm" data-k="stop">Ctrl C</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg" id="file"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="file-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-code"><pre id="file-b" tabindex="0" style="max-height:60vh;overflow:auto"></pre></div></div></dialog>
+<script>
+/* a small project that really runs: files, test runner, colours */
+const FILES = {
+'src/cart.js': `const { applyCoupon } = require('./coupons');
+const { shippingCost } = require('./shipping');
+
+function subtotal(items) {
+  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function cartTotal(items, { coupon, method } = {}) {
+  const goods = applyCoupon(subtotal(items), coupon);
+  return goods + shippingCost(goods, method);
+}
+
+module.exports = { subtotal, cartTotal };
+`,
+'src/coupons.js': `// Codes and what they take off, in percent
+const COUPONS = { WELCOME10: 10, TEAM25: 25 };
+
+function applyCoupon(total, code) {
+  if (!code) return total;
+  const percent = COUPONS[code.toUpperCase()];
+  if (!percent) throw new Error('Unknown coupon ' + code);
+  return total * (1 - percent / 100);
+}
+
+module.exports = { applyCoupon };
+`,
+'src/format.js': `function money(amount) {
+  return '$' + amount.toFixed(2);
+}
+
+function plural(count, word) {
+  return count === 1 ? '1 ' + word : count + ' ' + word + 's';
+}
+
+module.exports = { money, plural };
+`,
+'src/index.js': `const { cartTotal } = require('./cart');
+const { shippingCostText } = require('./shipping');
+const { money } = require('./format');
+
+const items = [
+  { name: 'Desk lamp', price: 45, quantity: 2 },
+  { name: 'Notebook', price: 5, quantity: 2 },
+];
+
+console.log('Order total ' + money(cartTotal(items)));
+console.log(shippingCostText(100));
+`,
+'src/invoice.js': `const { subtotal } = require('./cart');
+const { shippingCost } = require('./shipping');
+
+const round = (n) => Math.round(n * 100) / 100;
+
+function invoice(items, method) {
+  const goods = subtotal(items);
+  const shipping = shippingCost(goods, method);
+  const total = goods + shipping;
+  return { goods, shipping, gst: round(total / 11), total };
+}
+
+module.exports = { invoice };
+`,
+'src/shipping.js': `const { money } = require('./format');
+
+const FREE_FROM = 100;
+const RATES = { standard: 9.95, express: 18.5 };
+
+function shippingCost(total, method = 'standard') {
+  if (method === 'pickup') return 0;
+  if (total > FREE_FROM && method === 'standard') return 0;
+  return RATES[method];
+}
+
+function shippingCostText(total, method) {
+  const cost = shippingCost(total, method);
+  return cost === 0 ? 'Free shipping' : 'Shipping ' + money(cost);
+}
+
+module.exports = { shippingCost, shippingCostText };
+`,
+'test/cart.test.js': `const { subtotal, cartTotal } = require('../src/cart');
+
+const lamp = { price: 45, quantity: 2 };
+
+describe('cart', () => {
+  it('adds up price times quantity', () => {
+    expect(subtotal([lamp, { price: 5, quantity: 2 }])).toBe(100);
+  });
+  it('is zero for an empty cart', () => {
+    expect(subtotal([])).toBe(0);
+  });
+  it('adds shipping to a small order', () => {
+    expect(cartTotal([lamp])).toBe(99.95);
+  });
+});
+`,
+'test/coupons.test.js': `const { applyCoupon } = require('../src/coupons');
+
+describe('coupons', () => {
+  it('takes 10 percent off', () => {
+    expect(applyCoupon(50, 'WELCOME10')).toBe(45);
+  });
+  it('ignores upper and lower case', () => {
+    expect(applyCoupon(80, 'team25')).toBe(60);
+  });
+  it('rounds to whole cents', () => {
+    expect(applyCoupon(49.95, 'WELCOME10')).toBe(44.96);
+  });
+  it('refuses an unknown code', () => {
+    expect(() => applyCoupon(50, 'NOPE')).toThrow('Unknown coupon');
+  });
+});
+`,
+'test/format.test.js': `const { money, plural } = require('../src/format');
+
+describe('format', () => {
+  it('writes two decimals', () => {
+    expect(money(9.5)).toBe('$9.50');
+  });
+  it('writes one item without an s', () => {
+    expect(plural(1, 'item')).toBe('1 item');
+  });
+  it('writes several items with an s', () => {
+    expect(plural(3, 'item')).toBe('3 items');
+  });
+});
+`,
+'test/invoice.test.js': `const { invoice } = require('../src/invoice');
+
+describe('invoice', () => {
+  it('includes GST in the total', () => {
+    expect(invoice([{ price: 110, quantity: 1 }]).gst).toBe(10);
+  });
+  it('has no shipping from $100', () => {
+    const items = [{ price: 50, quantity: 2 }];
+    expect(invoice(items)).toEqual({ goods: 100, shipping: 0, gst: 9.09, total: 100 });
+  });
+});
+`,
+'test/shipping.test.js': `const { shippingCost, shippingCostText } = require('../src/shipping');
+
+describe('shipping', () => {
+  it('costs $9.95 below $100', () => {
+    expect(shippingCost(40)).toBe(9.95);
+  });
+  it('is free from $100', () => {
+    expect(shippingCost(100)).toBe(0);
+  });
+  it('always charges for express', () => {
+    expect(shippingCost(250, 'express')).toBe(18.5);
+  });
+  it('says free shipping in words', () => {
+    expect(shippingCostText(120)).toBe('Free shipping');
+  });
+});
+`,
+'package.json': `{
+  "name": "shop-orders",
+  "version": "2.4.0",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}
+`,
+'README.md': `# Shop orders
+
+Works out totals, coupons, shipping and invoices.
+
+- \`cartTotal(items)\` adds coupons and shipping
+- \`shippingCost(total)\` is 0 from $100
+
+Run the tests with \`npm test\`.
+`};
+function loader(files, extra, log) {
+  const cache = {};
+  const load = (path) => {
+    if (cache[path]) return cache[path].exports;
+    if (files[path] === undefined) throw new Error(`Cannot find ${path}`);
+    const mod = cache[path] = { exports: {} }, dir = path.split('/').slice(0, -1);
+    const req = (p) => { const a = [...dir]; for (const s of p.split('/')) { if (s === '..') a.pop(); else if (s !== '.') a.push(s); } const q = a.join('/'); return load(files[q] !== undefined ? q : q + '.js'); };
+    const names = Object.keys(extra || {});
+    try { new Function('module', 'exports', 'require', 'console', ...names, files[path])(mod, mod.exports, req, { log: (...x) => log && log.push(x.join(' ')) }, ...names.map((n) => extra[n])); } catch (e) { if (!e.where) e.where = path; throw e; }
+    return mod.exports;
+  };
+  return load;
+}
+const asText = (v, wide) => { if (typeof v === 'string') return `'${v}'`; if (v === undefined) return 'undefined'; if (typeof v === 'function') return 'function'; if (Array.isArray(v)) return '[' + v.map((x) => asText(x)).join(', ') + ']'; if (v && typeof v === 'object') { const e = Object.entries(v).map(([k, x]) => `${k}: ${asText(x)}`); return wide ? `{\n${e.map((x) => '  ' + x).join(',\n')}\n}` : `{ ${e.join(', ')} }`; } return String(v); };
+function runTests(files, pick) {
+  const out = [];
+  for (const file of Object.keys(files).filter((f) => /\.test\.js$/.test(f)).sort()) {
+    const tests = [], group = []; let seen = 0;
+    const need = (ok, exp, got, what) => { if (!ok) { const e = new Error(what || 'Expected and got differ'); Object.assign(e, { expected: exp, got, assert: true }); throw e; } };
+    const g = { describe: (n, f) => { group.push(n); f(); group.pop(); }, it: (n, f) => tests.push({ name: n, group: group.join(' '), f }),
+      expect: (got) => { seen++; return { toBe: (e) => need(Object.is(got, e), asText(e), asText(got)), toEqual: (e) => need(asText(got) === asText(e), asText(e, 1), asText(got, 1)),
+        toThrow: (t) => { let m = null; try { got(); } catch (e) { m = e.message; } need(m !== null && (!t || m.includes(t)), `an error with '${t || ''}'`, m === null ? 'no error' : `'${m}'`); } }; } };
+    try { loader(files, g)(file); } catch (e) { out.push({ id: file, file, name: 'File could not be loaded', group: '', ok: false, line: 1, message: `${e.message} (${e.where || file})`, broken: true, ms: 1 }); continue; }
+    for (const t of tests) {
+      const id = file + ' > ' + t.name; if (pick && !pick(id, file)) continue;
+      const r = { id, file, name: t.name, group: t.group, ok: true, ms: 1 + (id.length * 7) % 11 }; seen = 0;
+      const lines = files[file].split('\n'), at = lines.findIndex((l) => l.includes(`it('${t.name}'`)); r.line = at + 1;
+      try { t.f(); } catch (e) { r.ok = false; r.message = e.message; r.expected = e.expected; r.got = e.got; let n = Math.max(1, seen); for (let i = at; i < lines.length; i++) { if (lines[i].includes('expect(') && --n === 0) { r.line = i + 1; break; } } }
+      out.push(r);
+    }
+  }
+  return out;
+}
+const HL = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|var|function|return|if|else|throw|new|for|while|of|in|try|catch|typeof|null|undefined|true|false)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\()/g;
+function paint(text, path) {
+  if (/\.md$/.test(path || '')) return ui.escape(text).replace(/^(#.*)$/gm, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<span class="t-s">`$1`</span>');
+  let out = '', i = 0;
+  for (const m of text.matchAll(HL)) { out += ui.escape(text.slice(i, m.index)); const c = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="t-${c}">${ui.escape(m[0])}</span>`; i = m.index + m[0].length; }
+  return out + ui.escape(text.slice(i));
+}
+const base = (p) => p.split('/').pop();
+const SAVED_TIME = () => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+/* a small shell over the project */
+const NAMES = ['help', 'ls', 'cat', 'grep', 'npm test', 'npm start', 'git status', 'pwd', 'echo', 'history', 'clear'];
+function Shell(get, history) {
+  const paths = () => Object.keys(get());
+  const near = (w) => { const d = (a, b) => { const m = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return m[a.length][b.length]; }; const c = NAMES.map((n) => n.split(' ')[0]).map((n) => [d(n, w), n]).sort((x, y) => x[0] - y[0])[0]; return c[0] < 3 ? c[1] : ''; };
+  return {
+    history,
+    complete(text) { const last = text.split(' ').pop(), head = text.slice(0, text.length - last.length), pool = head.trim() ? [...new Set(paths().flatMap((p) => p.includes('/') ? [p.split('/')[0] + '/', p] : [p]))] : NAMES; let hit = pool.filter((n) => n.startsWith(head.trim() ? last : text)); if (head.trim() === 'npm') hit = ['test', 'start'].filter((n) => n.startsWith(last)); if (!hit.length || !(last || head)) return { text, hits: [] }; let pre = hit[0]; hit.forEach((h) => { while (!h.startsWith(pre)) pre = pre.slice(0, -1); }); return { text: head + pre, hits: hit.length > 1 ? hit : [] }; },
+    run(line) { // gives { lines: [[text, kind, link]], code, stays }
+      const [cmd, ...a] = line.trim().split(/\s+/), f = get(), L = [], put = (t, k, link) => L.push([t, k, link]), res = (code) => ({ lines: L, code: code || 0 });
+      if (cmd === 'help') { [['ls src', 'files in a folder'], ['cat src/shipping.js', 'show a file'], ['grep shippingCost', 'find a word'], ['npm test', 'run the tests'], ['npm start', 'start the shop, Ctrl+C stops it'], ['git status', 'what has changed'], ['clear', 'empty the screen']].forEach(([x, y]) => put(x.padEnd(22) + y)); return res(); }
+      if (cmd === 'pwd') { put('/home/imogen/shop-orders'); return res(); }
+      if (cmd === 'echo') { put(a.join(' ').replace(/^["']|["']$/g, '')); return res(); }
+      if (cmd === 'history') { history.forEach((h, i) => put(String(i + 1).padStart(4) + '  ' + h)); return res(); }
+      if (cmd === 'ls') { const d = (a[0] || '').replace(/^\.\/?|\/$/g, ''), s = new Set(paths().filter((p) => !d || p.startsWith(d + '/')).map((p) => { const r = d ? p.slice(d.length + 1) : p; return r.includes('/') ? r.split('/')[0] + '/' : r; })); if (!s.size) { put(`ls: ${a[0]}: no such folder`, 'bad'); return res(1); } put([...s].join('   ')); return res(); }
+      if (cmd === 'cat') { if (!a[0]) { put('cat: say which file, such as cat README.md', 'bad'); return res(1); } if (f[a[0]] === undefined) { const h = paths().find((p) => p.endsWith(base(a[0]))); put(`cat: ${a[0]}: no such file${h ? `. Did you mean ${h}?` : ''}`, 'bad'); return res(1); } f[a[0]].trimEnd().split('\n').forEach((x) => put(x)); return res(); }
+      if (cmd === 'grep') { const w = (a.find((x) => !x.startsWith('-')) || '').replace(/^["']|["']$/g, ''); if (!w) { put('grep: say what to look for', 'bad'); return res(1); } paths().forEach((p) => f[p].split('\n').forEach((x, i) => { if (x.includes(w)) put(`${p}:${i + 1}: ${x.trim()}`, '', { path: p, line: i + 1 }); })); return res(L.length ? 0 : 1); }
+      if (cmd === 'git' && a[0] === 'status') { const ch = paths().filter((p) => f[p] !== FILES[p]); put('On branch free-shipping'); if (ch.length) ch.forEach((p) => put('  changed:  ' + p, '', { path: p, line: 1 })); else put('Nothing to commit'); return res(); }
+      if (cmd === 'npm' && a[0] === 'test') { const w = a.filter((x) => x !== '--')[1], r = runTests(f, w ? (id, file) => file.includes(w.replace(/.*\//, '')) : null), bad = r.filter((x) => !x.ok); if (!r.length) { put(`No test file matches “${w}”`, 'bad'); return res(1); }
+        [...new Set(r.map((x) => x.file))].forEach((p) => { const t = r.filter((x) => x.file === p), b = t.filter((x) => !x.ok).length; put(`${b ? 'FAIL' : 'pass'}  ${p}  ${b ? `${b} of ${t.length} failed` : `${t.length} tests`}`, b ? 'bad' : ''); });
+        bad.forEach((x) => { put(''); put(`${x.name}`, 'strong'); if (x.broken) put('  ' + x.message, 'bad'); else { put('  expected  ' + (x.expected || 'no error').replace(/\n\s*/g, ' ')); put('  got       ' + (x.got || x.message).replace(/\n\s*/g, ' '), 'bad'); } put(`  ${x.file}:${x.line}`, 'link', { path: x.file, line: x.line }); });
+        put(''); put(bad.length ? `${bad.length} failed, ${r.length - bad.length} passed` : `All ${r.length} tests passed`, bad.length ? 'bad' : 'good'); return res(bad.length ? 1 : 0); }
+      if (cmd === 'npm' && (a[0] === 'start' || a[1] === 'start')) { const log = []; try { loader(f, {}, log)('src/index.js'); log.forEach((x) => put(x)); } catch (e) { put(`${e.message} (${e.where})`, 'bad'); return res(1); } put('Shop is running on port 3000. Press Ctrl+C to stop.', 'good'); return { lines: L, code: 0, stays: true }; }
+      if (cmd === 'npm') { put(`npm: no script called “${a.join(' ')}”. There are test and start.`, 'bad'); return res(1); }
+      const n = near(cmd); put(`${cmd}: command not found.${n ? ` Did you mean ${n}?` : ' Type help for a list.'}`, 'bad'); return res(127);
+    } };
+}
+const $ = (s) => document.querySelector(s), esc = ui.escape, inp = $('#cmd'), OLD = ['ls src', 'git status', 'npm start', 'npm test'];
+let T, on, seq, ticks = [], offline;
+const cur = () => T[on];
+function fresh(name) { return { name, sh: Shell(() => FILES, [...OLD]), blocks: [], live: null, draft: '' }; }
+function html(b) { return `<section class="blk ${b.code && !b.running ? 'is-bad' : ''}" data-b="${b.id}" aria-label="${esc(b.cmd)}"><header><span class="p" aria-hidden="true">$</span><b>${esc(b.cmd)}</b><span class="st">${b.running ? 'running' : b.stopped ? 'stopped' : b.code ? 'failed, code ' + b.code : ''}</span><span class="tools"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-copy="${b.id}" aria-label="Copy the reply of ${esc(b.cmd)}" data-ui-tip="Copy reply">${ui.icon('copy', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm again" data-again="${b.id}" aria-label="Run ${esc(b.cmd)} again" data-ui-tip="Run again">${ui.icon('refresh', 'sm')}</button></span></header><pre>${b.lines.map(row).join('')}</pre></section>`; }
+const row = ([t, k, l]) => `<div class="${l ? '' : k || ''}">${l ? `<button type="button" class="ln" style="margin-left:${t.length - t.trimStart().length}ch" data-path="${l.path}" data-line="${l.line}">${esc(t.trimStart())}</button>` : esc(t)}</div>`;
+function draw() { const t = cur(); $('#out').innerHTML = t.blocks.length ? t.blocks.map(html).join('') : `<div class="hello"><h2>Try one of these</h2>${['npm test', 'ls src', 'grep shippingCost', 'help'].map((c) => `<button class="ui-btn ui-btn--sm" data-do="${c}">${c}</button>`).join('')}</div>`; tabs(); end(); }
+function tabs() { $('#tabs').innerHTML = T.map((t, i) => `<span class="tab ${i === on ? 'is-on' : ''}"><button data-tab="${i}" aria-current="${i === on}">${t.live ? '<i></i>' : ''}${esc(t.name)}${t.live ? '<span class="ui-sr">running</span>' : ''}</button>${T.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-shut="${i}" aria-label="Close ${esc(t.name)}">${ui.icon('x', 'sm')}</button>` : '<span style="width:8px"></span>'}</span>`).join(''); $('#stop').hidden = !cur().live; inp.disabled = !!offline; inp.placeholder = offline ? 'Not connected' : cur().live ? 'Ctrl+C stops the shop' : ''; }
+const end = () => { const o = $('#out'); o.scrollTop = o.scrollHeight; };
+function run(cmd) { const t = cur(); cmd = cmd.trim(); if (!cmd || offline) return; if (t.live) return ui.toast('The shop is still running here. Stop it, or open a new terminal', { kind: 'info' }); t.sh.history.push(cmd); at = -1; inp.value = ''; ghost(); if (cmd === 'clear') { t.blocks = []; return draw(); }
+  const r = t.sh.run(cmd), b = { id: ++seq, cmd, lines: r.lines, code: r.code, running: !!r.stays }; t.blocks.push(b); if (r.stays) { t.live = b; t.name = 'shop'; let n = 0; const id = setInterval(() => { if (n > 40) return clearInterval(id); add(t, b, [`GET ${['/cart', '/orders/4182', '/shipping?total=100', '/invoice/2046'][n++ % 4]}  200`, 'dim']); }, 2500); b.timer = id; ticks.push(id); } draw(); ui.say(r.lines.slice(-1).map((x) => x[0]).join('')); }
+function add(t, b, l) { b.lines.push(l); if (t !== cur()) return; const o = $('#out'), low = o.scrollHeight - o.scrollTop - o.clientHeight < 30, p = $(`[data-b="${b.id}"] pre`); if (p) p.insertAdjacentHTML('beforeend', row(l)); if (low) end(); }
+function stop() { const t = cur(), b = t.live; if (!b) { inp.value = ''; return ghost(); } clearInterval(b.timer); b.running = false; b.stopped = true; b.lines.push(['^C', 'dim']); t.live = null; t.name = 'Terminal'; draw(); inp.focus(); }
+/* the rest of the likely command, in grey */
+let at = -1, guess = '';
+function ghost() { const v = inp.value; $('#sug').innerHTML = ''; guess = v ? [...cur().sh.history].reverse().concat(NAMES).find((x) => x.startsWith(v) && x !== v) || '' : ''; $('#g1').textContent = v; $('#g2').textContent = guess.slice(v.length); }
+function tabKey() { const c = cur().sh.complete(inp.value); if (c.text !== inp.value) { inp.value = c.text; ghost(); } if (c.hits.length) $('#sug').innerHTML = c.hits.slice(0, 12).map((h) => `<button type="button" class="ui-btn ui-btn--sm" data-hit="${esc(h)}">${esc(h)}</button>`).join(''); }
+function old(d) { const h = cur().sh.history; if (!h.length) return; at = d < 0 ? (at < 0 ? h.length - 1 : Math.max(0, at - 1)) : at < 0 ? -1 : at + 1; if (at >= h.length) at = -1; inp.value = at < 0 ? '' : h[at]; ghost(); requestAnimationFrame(() => inp.setSelectionRange(inp.value.length, inp.value.length)); }
+inp.addEventListener('input', () => { at = -1; ghost(); });
+inp.addEventListener('keydown', (e) => { const k = e.key; if (k === 'ArrowUp') { e.preventDefault(); old(-1); } else if (k === 'ArrowDown') { e.preventDefault(); old(1); } else if (k === 'Tab' && !e.shiftKey && inp.value) { e.preventDefault(); tabKey(); } else if (k === 'ArrowRight' && guess && inp.selectionStart === inp.value.length) { e.preventDefault(); inp.value = guess; ghost(); } else if (e.ctrlKey && k.toLowerCase() === 'c' && inp.selectionStart === inp.selectionEnd) { e.preventDefault(); stop(); } else if (e.ctrlKey && k.toLowerCase() === 'l') { e.preventDefault(); if (!cur().live) { cur().blocks = []; draw(); } } });
+$('#f').onsubmit = (e) => { e.preventDefault(); run(inp.value); };
+document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key.toLowerCase() === 'c' && e.target !== inp && cur().live && !String(getSelection())) { e.preventDefault(); stop(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) { if (e.target.closest('.out') && !String(getSelection()) && matchMedia('(pointer:fine)').matches) inp.focus({ preventScroll: true }); return; } const d = b.dataset, find = (id) => cur().blocks.find((x) => x.id === +id);
+  if (d.tab) { cur().draft = inp.value; on = +d.tab; inp.value = cur().draft; ghost(); draw(); inp.focus(); } else if (b.id === 'add') { cur().draft = inp.value; T.push(fresh(`Terminal ${T.length + 1}`)); on = T.length - 1; inp.value = ''; ghost(); draw(); inp.focus(); }
+  else if (d.shut) { const i = +d.shut, t = T[i]; if (t.live) return ui.toast('The shop runs in there. Stop it first', { kind: 'info' }); T.splice(i, 1); on = Math.min(on > i ? on - 1 : on, T.length - 1); inp.value = cur().draft; draw(); inp.focus(); ui.toast('Terminal closed', { action: 'Undo', onAction() { T.splice(i, 0, t); on = i; draw(); } }); }
+  else if (d.do) { run(d.do); inp.focus(); } else if (d.again) { run(find(d.again).cmd); inp.focus(); } else if (d.copy) { const x = find(d.copy); if (navigator.clipboard) navigator.clipboard.writeText(x.lines.map((l) => l[0]).join('\n')).catch(() => {}); ui.toast('Reply copied'); }
+  else if (d.hit) { const p = inp.value.split(' '); p.pop(); inp.value = [...p, d.hit].join(' '); ghost(); inp.focus(); } else if (d.path) { $('#file-t').textContent = `${d.path}, line ${d.line}`; $('#file-b').innerHTML = FILES[d.path].split('\n').map((x, i) => `<div style="${i + 1 === +d.line ? 'background:var(--wash-accent)' : ''}"><span class="dim">${String(i + 1).padStart(3)}</span>  ${esc(x)}</div>`).join(''); ui.open('file', b); }
+  else if (b.id === 'stop' || d.k === 'stop') stop(); else if (d.k) { if (d.k === 'Tab') tabKey(); else if (d.k === 'ArrowUp') old(-1); else if (d.k === 'ArrowDown') old(1); else { inp.setRangeText(d.k, inp.selectionStart, inp.selectionEnd, 'end'); ghost(); } inp.focus(); }
+  else if (b.id === 'join') { offline = false; $('#off').hidden = true; tabs(); inp.focus(); ui.toast('Connected again. Everything is still here'); } });
+document.addEventListener('ui:state', () => { ticks.forEach(clearInterval); ticks = []; seq = 0; on = 0; offline = false; $('#off').hidden = true; inp.value = ''; T = [fresh('Terminal')]; const s = ui.state;
+  if (s !== 'empty') { run('git status'); run('npm test'); } if (s === 'running') run('npm start'); if (s === 'mistyped') run('gti status'); if (s === 'completing') { inp.value = 'cat src/'; ghost(); }
+  if (s === 'connection-lost') { offline = true; $('#off').hidden = false; $('#off').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">Connection lost</p><p>Commands that were running go on. Nothing on this page is gone.</p></div><button class="ui-btn ui-btn--sm" id="join">Connect again</button></div>`; }
+  draw(); ghost(); if (s === 'completing') tabKey(); });
+</script>
+</body>
+</html>

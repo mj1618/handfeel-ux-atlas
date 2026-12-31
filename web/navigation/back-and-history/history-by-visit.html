@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History grouped by visit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 760px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.visit { border-bottom: 1px solid var(--line); } .visit__head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; }
+.fold { flex: 1; min-width: 0; display: flex; gap: var(--sp-3); align-items: center; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 4px 0; } .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; } .fold b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .fold small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.trail { list-style: none; margin: 0 0 var(--sp-4) 9px; padding: 0 0 0 20px; border-left: 2px solid var(--line); } .trail button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 44px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .trail button:hover { background: var(--wash-1); } .trail time { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.day + .day { margin-top: var(--sp-6); } .day > h2 { color: var(--text-muted); font-size: var(--fs-14); padding-bottom: 4px; border-bottom: 1px solid var(--line); } .trail li:last-child b { font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="pg" id="hist"><h1>Pick up where you left off</h1>
+  <div class="ui-control" id="find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Something you opened" aria-label="Search your visits" data-ui-key="/"></div>
+  <div id="days"></div></main>
+<main class="pg" id="rec" hidden></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+/* what one person opened in the last two weeks, visit by visit. It is Monday 28 December, 11:58 am */
+const ICON = { Customer: 'building', Invoice: 'receipt', Quote: 'file', Report: 'chart', Project: 'folder', Product: 'box', Settings: 'gear' }, NOW = 718;
+const K = { I: 'Invoice', C: 'Customer', Q: 'Quote', R: 'Report', P: 'Project', D: 'Product', S: 'Settings' };
+/* days ago, name of the visit, then: start in minutes, kind, name, whose, seconds column is how often */
+const VISITS = `0|Cold room fit-out|702 P Cold room fit-out;Bellbird Foods|706 Q Quote Q-310;Bellbird Foods|709 D Steel shelving, 2 m|715 Q Quote Q-310;Bellbird Foods
+0|Who owes money|544 R Who owes money|549 I INV-2181;Cedar Lane Bakery|553 C Cedar Lane Bakery|558 I INV-2176;Bellbird Foods|561 C Bellbird Foods|571 R Who owes money
+4|Quote for Harbour Fitness|850 C Harbour Fitness|853 Q Quote Q-309;Harbour Fitness|861 D Rubber floor tiles|864 D Wall mirrors, 3 m|870 Q Quote Q-298;Harbour Fitness|874 Q Quote Q-309;Harbour Fitness|888 C Harbour Fitness
+4|Invoices of the week|555 I INV-2190;Cedar Lane Bakery|559 I INV-2189;Linden Architects International|562 I INV-2188;Delta Freight|566 R Sales in December
+5|Delta Freight|910 C Delta Freight|914 I INV-2188;Delta Freight|921 P Loading dock repair;Delta Freight
+5|Tax settings|620 S Tax rates|624 S Invoice template|633 I INV-2187;Fairview Hotel
+6|Fairview Hotel|600 C Fairview Hotel|604 I INV-2187;Fairview Hotel|611 I INV-2142;Fairview Hotel|618 Q Quote Q-307;Fairview Hotel
+7|Month so far|545 R Sales in December|551 R Who owes money|560 C Okafor and Daughters
+11|Quote for Linden Architects|840 C Linden Architects International|846 Q Quote Q-305;Linden Architects International|858 D Desk frame, height-adjustable
+12|Stock check|580 D Steel shelving, 2 m|583 D Rubber floor tiles|590 D Desk frame, height-adjustable`.split('\n').map((l, v) => { const [ago, title, ...pages] = l.split('|'); return { v, ago: +ago, title, pages: pages.map((p, i) => { const [, t, k, name, of] = p.match(/^(\d+) (\w) ([^;]+)(?:;(.+))?$/); return { id: `${v}-${i}`, v, ago: +ago, t: +t, kind: K[k], name, of }; }) }; });
+const clock = (t) => `${(Math.floor(t / 60) + 11) % 12 + 1}:${String(t % 60).padStart(2, '0')} ${t < 720 ? 'am' : 'pm'}`;
+const dayOf = (ago) => { const d = ui.date.addDays(ui.date.today(), -ago); return (ago === 0 ? 'Today, ' : ago === 1 ? 'Yesterday, ' : '') + `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`; };
+const what = (p) => p.kind + (p.of ? `, ${p.of}` : '');
+let V = VISITS, open = new Set([0]);
+function draw() {
+  const q = $('#q').value.trim(), hit = V.filter((v) => !q || v.pages.some((p) => ui.matches(`${p.name} ${what(p)}`, q)) || ui.matches(v.title, q));
+  $('#find').hidden = !V.length;
+  $('#days').innerHTML = !V.length ? '<div class="ui-empty"><h3>No visits yet</h3><p>Work for a while, then come back here. Each sitting becomes one entry you can continue.</p></div>' : !hit.length ? `<div class="ui-empty"><h3>Nothing for “${esc(q)}”</h3><p>Visits are kept for 90 days.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear search</button></div></div>`
+    : [...new Set(hit.map((v) => v.ago))].map((d) => `<section class="day"><h2>${dayOf(d)}</h2>${hit.filter((v) => v.ago === d).map((v) => { const o = q || open.has(v.v), a = v.pages[0], z = v.pages.at(-1), list = q ? v.pages.filter((p) => ui.matches(`${p.name} ${what(p)}`, q)) : v.pages, l = list.length ? list : v.pages; return `<article class="visit"><div class="visit__head"><button class="fold" data-fold="${v.v}" aria-expanded="${!!o}">${ui.icon('chevron-right', 'sm')}<span><b>${ui.mark(v.title, q)}</b><small>${clock(a.t)} to ${clock(z.t)}, ${many(v.pages.length, 'page')}</small></span></button><button class="ui-btn" data-open="${z.id}" aria-label="Continue ${esc(v.title)} at ${esc(z.name)}">Continue</button></div>${o ? `<ol class="trail">${l.map((p) => `<li><button data-open="${p.id}"><span class="ui-two ui-two--wrap"><span>${ui.mark(p.name, q)}</span><small>${ui.mark(what(p), q)}${p === z && !q ? '. You stopped here' : ''}</small></span><time>${clock(p.t)}</time></button></li>`).join('')}</ol>` : ''}</article>`; }).join('')}</section>`).join('');
+}
+/* opening something shows it, and the way back returns to the same place */
+let y = 0, from = '';
+function openPage(p) { y = scrollY; from = p.id; $('#hist').hidden = true; $('#rec').hidden = false; $('#rec').innerHTML = `<p><button class="ui-btn ui-btn--ghost" id="tohist" style="margin-left:-12px">${ui.icon('arrow-left', 'sm')}History</button></p><div><h1 id="rh" tabindex="-1">${esc(p.name)}</h1><p class="ui-muted">${esc(what(p))}</p></div>`; scrollTo(0, 0); $('#rh').focus(); }
+$('#rec').addEventListener('click', (e) => { if (!e.target.closest('#tohist')) return; $('#rec').hidden = true; $('#hist').hidden = false; scrollTo(0, y); $(`[data-open="${from}"]`)?.focus({ preventScroll: true }); });
+$('#days').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.fold) { const i = +b.dataset.fold; if ($('#q').value.trim()) return; open.has(i) ? open.delete(i) : open.add(i); draw(); $(`[data-fold="${i}"]`).focus({ preventScroll: true }); }
+  if (b.dataset.open) openPage(VISITS.flatMap((v) => v.pages).find((p) => p.id === b.dataset.open));
+  if (b.id === 'clear') { $('#q').value = ''; draw(); $('#q').focus(); }
+});
+$('#q').addEventListener('input', draw);
+if (ui.state === 'empty') V = []; $('#q').value = { search: 'mirrors', 'nothing-found': 'Kestrel' }[ui.state] || ''; if (ui.state === 'all-folded') open.clear();
+draw();
+</script>
+</body>
+</html>

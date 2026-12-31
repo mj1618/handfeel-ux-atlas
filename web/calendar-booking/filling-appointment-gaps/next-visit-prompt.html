@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next visit prompt at checkout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  .ui-page { width: 100%; max-width: 560px; margin-inline: auto; gap: 24px; padding-block: 40px; }
+  .pay { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); min-height: 44px; } .pay > .ui-icon { color: var(--good); }
+  .next { display: grid; gap: 20px; } .next h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); }
+  .when { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); display: block; margin-top: 4px; }
+  .ok { display: flex; gap: 8px; align-items: center; } .ok .ui-icon { color: var(--good); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .times { display: grid; gap: 16px; }
+  .times fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } .times legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 640px) { .ui-page { padding-block: 20px; } .when { font-size: var(--fs-24); line-height: 32px; } .acts .ui-btn { flex: 1 1 40%; } .acts .ui-btn--primary { flex: 1 0 100%; } .chips .ui-btn { flex: 1 1 28%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="pay" id="pay"></div>
+  <section class="next" id="next"></section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const D0 = ui.date.today(), wk = (n) => ui.date.addDays(D0, n * 7), day = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d).replace(/ \d{4}$/, '')}`;
+  // what is free with Priya, by weeks from now
+  const FREE = { 5: ['11:15 am', '2:00 pm', '4:30 pm'], 6: ['10:00 am', '2:00 pm', '3:45 pm'], 7: ['9:30 am', '2:00 pm'] };
+  let pick, mode, paid, timer, taken;
+  function pay() { $('pay').innerHTML = paid ? `${ui.icon('check-circle')}<span class="ui-two"><span>Paid</span><small>Hannah Whitlock, cut and colour</small></span><b class="ui-num">$185.00</b>` : '<span class="ui-spinner" role="img" aria-label="Waiting"></span><span class="ui-two"><span>Waiting for the card</span><small>Hannah Whitlock, cut and colour</small></span><b class="ui-num">$185.00</b>'; }
+  function draw(focus) {
+    const when = `${day(wk(pick.w))}, ${pick.t}`, n = $('next');
+    if (mode === 'ask') n.innerHTML = `<div><h1 id="q" tabindex="-1">Hannah’s next visit <b class="when">${when}</b></h1><p class="ui-muted">${taken ? 'Her usual 2:00 pm is taken. This is the nearest time with Priya.' : pick.w === 6 && pick.t === '2:00 pm' ? 'In 6 weeks with Priya, as the last three times.' : `In ${pick.w} weeks with Priya.`}</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="book">Book it</button><button class="ui-btn ui-btn--lg" data-do="other">Another time</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="no">Not now</button></div>`;
+    if (mode === 'other') n.innerHTML = `<h1 id="q" tabindex="-1"><b>When suits Hannah?</b></h1><div class="times">${[5, 6, 7].map((w) => `<fieldset><legend>In ${w} weeks, ${day(wk(w))}</legend><div class="chips">${FREE[w].filter((t) => !(taken && w === 6 && t === '2:00 pm')).map((t) => `<button class="ui-btn" data-w="${w}" data-t="${t}">${t}</button>`).join('')}</div></fieldset>`).join('')}</div><div class="acts"><button class="ui-btn ui-btn--ghost" data-do="back">Back</button></div>`;
+    if (mode === 'booked') n.innerHTML = `<div><h1 id="q" class="ok" tabindex="-1">${ui.icon('check-circle')}<span>Next visit booked</span></h1><b class="when">${when}</b><p class="ui-muted">With Priya. It is printed on the receipt, and a text goes out two days before.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="done">Next customer</button><button class="ui-btn ui-btn--lg" data-do="undo">Undo</button></div>`;
+    if (mode === 'no') n.innerHTML = `<div><h1 id="q" tabindex="-1"><b>No visit booked</b></h1><p class="ui-muted">Shall we send Hannah a text when it is time?</p></div><div class="ui-choices" role="radiogroup" aria-label="Reminder"><label class="ui-choice"><input class="ui-radio" type="radio" name="r" checked><span>Text her in 5 weeks, ${day(wk(5))}</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r"><span>Do not remind her</span></label></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="done">Next customer</button><button class="ui-btn ui-btn--lg" data-do="back">Book after all</button></div>`;
+    if (mode === 'end') n.innerHTML = '<div class="ui-empty"><h3 id="q" tabindex="-1">Ready for the next customer</h3><div class="ui-empty__actions"><button class="ui-btn" data-do="restart">Start again with Hannah</button></div></div>';
+    $('pay').hidden = mode === 'end';
+    if (focus) { $('q').focus(); ui.settle(n); }
+  }
+  const card = () => { clearTimeout(timer); timer = setTimeout(() => { paid = true; pay(); ui.say('Paid 185 dollars'); }, 5000); };
+  $('next').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.t) { pick = { w: +d.w, t: d.t }; mode = 'booked'; }
+    else if (d.do === 'done' && !paid) { ui.toast('The card has not gone through yet', { kind: 'warn' }); return; }
+    else if (d.do === 'restart') { start('default'); }
+    else mode = { book: 'booked', other: 'other', no: 'no', back: 'ask', undo: 'ask', done: 'end' }[d.do];
+    draw(true);
+  });
+  function start(s) { taken = s === 'usual-time-taken'; pick = { w: 6, t: taken ? '3:45 pm' : '2:00 pm' }; mode = { 'other-times': 'other', booked: 'booked', 'not-now': 'no' }[s] || 'ask'; paid = ['booked', 'not-now'].includes(s); pay(); if (!paid) card(); else clearTimeout(timer); }
+  document.addEventListener('ui:state', () => { start(ui.state); draw(); });
+</script>
+</body>
+</html>

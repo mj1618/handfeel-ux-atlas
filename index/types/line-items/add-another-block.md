@@ -86,6 +86,8 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Split a total with amount remaining](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/split-a-total.md): Type the total first, then share it over lines until “Left to place” is $0.00.
 - Alternative to [Names first, then questions about each](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/names-first.md): List everything by name in one go, then answer the same few questions for each, with its name in them.
+- Alternative to [Household members list](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/household-member-list.md) in Household and work questions: Add people one at a time in a small form. The list shows everyone, with Change and Remove.
+- Alternative to [Work history with gaps shown](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/work-history-with-gaps.md) in Household and work questions: A list of jobs under a time bar. Months that nothing covers are marked, with a button to fill them.
 
 ## Tested by agents, not by people
 

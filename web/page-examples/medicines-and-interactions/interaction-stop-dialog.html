@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaction alert that stops the order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 760px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.order { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+#stop { width: min(560px, calc(100vw - 32px)); }
+.head { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-6) var(--sp-6) 0; } .head .ui-icon { flex: none; width: 28px; height: 28px; margin-top: 2px; color: var(--bad); }
+.head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+.body { padding: var(--sp-3) var(--sp-6) var(--sp-6); display: grid; gap: var(--sp-5); } .acts { display: grid; gap: var(--sp-2); }
+#why { display: grid; gap: var(--sp-4); border-top: 1px solid var(--line); padding-top: var(--sp-5); } #why[hidden] { display: none; }
+@media (max-width: 640px) { .head { padding: var(--sp-5) var(--sp-4) 0; } .body { padding: var(--sp-3) var(--sp-4) var(--sp-5); } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1">New order for Grace Whitfield</h1><p class="quiet">71 years, allergic to penicillin. Takes warfarin, ramipril and metformin.</p></header>
+  <section class="order" aria-label="Order"><div class="row"><span class="ui-two ui-two--wrap"><b id="o-n"></b><small id="o-d"></small></span><span id="o-s"></span></div><div id="o-r" hidden class="p"></div><div class="row" id="o-a"><span class="quiet">Nothing is sent before you sign.</span><button class="ui-btn ui-btn--primary" id="sign">Sign order</button></div></section></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog" id="stop" role="alertdialog" data-ui-strict aria-labelledby="s-t" aria-describedby="s-w">
+  <div class="head"><i data-ui-icon="alert"></i><h2 id="s-t"></h2></div>
+  <div class="body"><p class="p" id="s-w"></p><dl class="ui-dl ui-dl--start" id="s-f"></dl>
+    <div class="acts" id="acts"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="swap" autofocus></button><button class="ui-btn ui-btn--lg ui-btn--block" id="drop"></button><button class="ui-btn ui-btn--ghost ui-btn--block ui-btn--fold" id="any" aria-expanded="false" aria-controls="why">Order it anyway</button></div>
+    <form id="why" hidden novalidate><fieldset class="ui-choices" id="rs"><legend>Why is it right for this patient?</legend></fieldset><div class="ui-field" id="ot" hidden><label class="ui-label" for="txt">Your reason</label><textarea class="ui-textarea" id="txt" rows="2"></textarea></div><p class="ui-error" id="err" hidden></p><button class="ui-btn ui-btn--danger ui-btn--lg ui-btn--block" id="go"></button></form></div>
+</dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Example data. A real product takes doses and clashes from a licensed medicines database. */
+const MEDS = {
+  warfarin: ['Warfarin', 'tablet', ['1 mg', '3 mg', '5 mg'], 'Stops blood clots'],
+  ramipril: ['Ramipril', 'capsule', ['1.25 mg', '2.5 mg', '5 mg', '10 mg'], 'Lowers blood pressure'],
+  metformin: ['Metformin', 'tablet', ['500 mg', '850 mg', '1,000 mg'], 'Lowers blood sugar'],
+  ibuprofen: ['Ibuprofen', 'tablet', ['200 mg', '400 mg'], 'Pain and swelling'],
+  paracetamol: ['Paracetamol', 'tablet', ['500 mg'], 'Pain and fever'],
+  aspirin: ['Aspirin', 'tablet', ['75 mg', '300 mg'], 'Thins the blood'],
+  amoxicillin: ['Amoxicillin', 'capsule', ['250 mg', '500 mg'], 'Antibiotic, a penicillin'],
+  clarithromycin: ['Clarithromycin', 'tablet', ['250 mg', '500 mg'], 'Antibiotic'],
+  omeprazole: ['Omeprazole', 'capsule', ['10 mg', '20 mg', '40 mg'], 'Less stomach acid'],
+  furosemide: ['Furosemide', 'tablet', ['20 mg', '40 mg'], 'Removes water'],
+  simvastatin: ['Simvastatin', 'tablet', ['10 mg', '20 mg', '40 mg'], 'Lowers cholesterol'],
+  salbutamol: ['Salbutamol', 'inhaler', ['100 micrograms'], 'Opens the airways'],
+  alcohol: ['Alcohol', '', [], ''], grapefruit: ['Grapefruit juice', '', [], ''],
+};
+/* level 3 do not combine, 2 take care, 1 good to know: [what happens, what to do] */
+const CLASH = {
+  'ibuprofen warfarin': [3, 'Serious bleeding, often in the stomach', 'Take paracetamol for the pain instead'],
+  'aspirin warfarin': [3, 'Serious bleeding', 'Take both only if a heart doctor has said so'],
+  'clarithromycin warfarin': [3, 'Warfarin gets much stronger, with a risk of bleeding', 'Ask for another antibiotic'],
+  'clarithromycin simvastatin': [3, 'Severe muscle damage', 'Stop simvastatin until the antibiotic is finished'],
+  'grapefruit simvastatin': [3, 'Muscle damage', 'Do not drink grapefruit juice'],
+  'ibuprofen ramipril': [2, 'Blood pressure rises and the kidneys work harder', 'Check blood pressure and kidneys after a week'],
+  'furosemide ramipril': [2, 'Blood pressure can drop at the first doses', 'Take the first dose at bedtime and get up slowly'],
+  'aspirin ibuprofen': [2, 'Aspirin protects the heart less, and the stomach suffers', 'Ask a pharmacist how far apart to take them'],
+  'alcohol warfarin': [2, 'Warfarin becomes stronger or weaker', 'One or two drinks at most, and never a lot at once'],
+  'alcohol metformin': [2, 'Blood sugar can fall too low', 'Drink little, and only with food'],
+  'alcohol ibuprofen': [2, 'The stomach can bleed', 'Leave out alcohol while in pain'],
+  'ibuprofen metformin': [1, 'Matters only when the kidneys are weak', 'Nothing for a few days of use'],
+  'metformin ramipril': [1, 'Blood sugar can fall a little more', 'Measure your blood sugar as usual'],
+  'paracetamol warfarin': [1, 'Warfarin can get a little stronger after several days', 'Have the blood tested after a week of daily use'],
+};
+const LEVEL = { 3: ['Do not combine', 'bad'], 2: ['Take care', 'warn'], 1: ['Good to know', ''] };
+const clash = (a, b) => { const c = CLASH[[a, b].sort().join(' ')]; return c && { a, b, level: c[0], what: c[1], fix: c[2] }; };
+const badge = (n) => `<span class="ui-badge${LEVEL[n][1] ? ` ui-badge--${LEVEL[n][1]}` : ''}">${LEVEL[n][0]}</span>`;
+const nameOf = (id) => MEDS[id][0];
+
+/* ---- this option ---- */
+const CASES = {
+  clash: { med: 'Ibuprofen 400 mg', use: '1 tablet, 3 times a day with food, for 5 days', title: 'Do not give ibuprofen with warfarin', why: 'Together they can cause serious bleeding, often in the stomach.', facts: [['Warfarin 3 mg', 'Every evening since March 2019'], ['Last clotting test', 'INR 2.6 on 21 December']], alt: ['Paracetamol 500 mg', '2 tablets, up to 4 times a day, for 5 days'], reasons: ['The benefit is greater, and I will test the blood in 3 days', 'Warfarin is stopped while she takes it', 'She has taken both before without trouble'] },
+  allergy: { med: 'Amoxicillin 500 mg', use: '1 capsule, 3 times a day, for 7 days', title: 'Grace is allergic to penicillin', why: 'Amoxicillin is a penicillin. Her last reaction was severe: her face swelled and she could not breathe.', facts: [['Reaction', 'June 2014, treated in hospital'], ['Noted by', 'Dr Helena Marsh']], alt: ['Doxycycline 100 mg', '2 capsules today, then 1 a day, for 7 days'], reasons: ['An allergy test since then was negative', 'She has taken amoxicillin since then without a reaction', 'The allergy was noted by mistake'] },
+};
+const c = CASES[ui.state === 'allergy' ? 'allergy' : 'clash'], short = (m) => m.split(' ')[0].toLowerCase();
+const show = (m, d) => { $('o-n').textContent = m; $('o-d').textContent = d; };
+let down = ui.state === 'could-not-check';
+function fill() {
+  $('s-t').textContent = down ? 'Could not check for clashes' : c.title; $('s-w').textContent = down ? 'The medicines database does not answer. That does not mean the order is safe.' : c.why;
+  $('s-f').innerHTML = down ? '<dt>She takes</dt><dd>Warfarin, ramipril, metformin</dd><dt>Allergic to</dt><dd>Penicillin</dd>' : c.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('swap').textContent = down ? 'Check again' : `Order ${short(c.alt[0])} instead`; $('drop').textContent = down ? 'Keep as a draft' : `Take ${short(c.med)} off the order`; $('any').textContent = down ? 'I have checked it myself' : 'Order it anyway'; $('go').textContent = `Order ${short(c.med)} anyway`;
+  $('rs').querySelectorAll('label').forEach((l) => l.remove()); $('rs').insertAdjacentHTML('beforeend', [...(down ? ['I looked up every medicine she takes'] : c.reasons), 'Another reason'].map((r, i, a) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="${i === a.length - 1 ? 'other' : esc(r)}"><span>${esc(r)}</span></label>`).join(''));
+  why(false);
+}
+function why(on) { $('why').hidden = !on; $('any').setAttribute('aria-expanded', on); $('err').hidden = true; $('ot').hidden = true; }
+function open(by) { fill(); ui.open('stop', by); ui.settle($('acts')); }
+function end(kind, reason) {
+  ui.close('stop'); $('o-s').innerHTML = kind === 'draft' ? '<span class="ui-badge">Draft</span>' : kind === 'gone' ? '<span class="ui-status ui-status--stopped">Taken off</span>' : '<span class="ui-status ui-status--done">Signed</span>';
+  $('o-r').hidden = !reason; $('o-r').innerHTML = reason ? `<b>Ordered in spite of a warning.</b> ${esc(reason)}. <span class="ui-muted">Seen by the pharmacist too.</span>` : '';
+  $('o-a').hidden = kind !== 'draft';
+  if (kind !== 'draft') ui.toast(kind === 'gone' ? `${c.med} is off the order` : `${$('o-n').textContent} is signed`, { action: 'Undo', onAction: start });
+}
+function start() { show(c.med, c.use); $('o-s').innerHTML = '<span class="ui-badge">Not signed</span>'; $('o-r').hidden = true; $('o-a').hidden = false; }
+$('sign').addEventListener('click', () => open($('sign')));
+$('swap').addEventListener('click', () => { if (down) { down = false; fill(); ui.settle($('acts')); return ui.say(c.title); } show(...c.alt); end('done'); });
+$('drop').addEventListener('click', () => end(down ? 'draft' : 'gone'));
+$('any').addEventListener('click', () => { why($('why').hidden); if (!$('why').hidden) $('rs').querySelector('input').focus(); });
+$('rs').addEventListener('change', (e) => { $('err').hidden = true; $('ot').hidden = e.target.value !== 'other'; if (!$('ot').hidden) $('txt').focus(); });
+$('why').addEventListener('submit', (e) => { e.preventDefault(); const r = $('rs').querySelector(':checked'), t = r && (r.value === 'other' ? $('txt').value.trim() : r.value); if (!t) { $('err').textContent = r ? 'Write your reason. The next doctor reads it.' : 'Choose a reason. It is kept with the order.'; $('err').hidden = false; return (r ? $('txt') : $('rs').querySelector('input')).focus(); } end('done', t); });
+start();
+if (ui.state === 'before-signing') { /* the order page alone */ } else if (ui.state === 'ordered-anyway') end('done', c.reasons[0]);
+else addEventListener('load', () => { open($('sign')); if (ui.state === 'give-a-reason') { why(true); $('rs').querySelector('input').focus(); } });
+</script>
+</body>
+</html>

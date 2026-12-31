@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age range choice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px 48px; align-items: start; }
+  .stage > section { min-width: 0; }
+  .cap { margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } }
+
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0 0 12px; font-size: var(--fs-16); font-weight: var(--fw-medium); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { position: relative; display: inline-flex; } .pill input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .pill span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  .pill:hover span { background: var(--wash-1); } .pill input:checked + span { background: var(--wash-accent); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); } .pill input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .yesno .pill { flex: 1; } .yesno .pill span { width: 100%; min-height: 52px; font-size: var(--fs-16); }
+  [data-bands="b"] { display: contents; }
+  .msg { min-height: 24px; margin: 12px 0 0; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section><h2 class="cap">As buttons</h2>
+    <form id="f1" novalidate><fieldset id="q1" aria-describedby="m1"><legend>How old are you?</legend><div class="pills" data-bands="a"></div></fieldset><p class="msg ui-help" id="m1">We only keep the range</p><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button></form></section>
+  <section><h2 class="cap">As a list</h2>
+    <fieldset class="ui-choices"><legend>How old are you?</legend><div data-bands="b"></div></fieldset></section>
+  <section><h2 class="cap">Only the limit that matters</h2>
+    <fieldset class="yesno"><legend>Are you 18 or older?</legend><div class="pills"><label class="pill"><input type="radio" name="c" value="yes"><span>Yes</span></label><label class="pill"><input type="radio" name="c" value="no"><span>No</span></label></div></fieldset><p class="msg ui-help" id="m3" role="status"></p></section>
+</main>
+<script>
+  const id = (x) => document.getElementById(x), S = ui.state, BANDS = ['Under 18', '18 to 24', '25 to 34', '35 to 44', '45 to 54', '55 to 64', '65 or older', 'Rather not say'];
+  document.querySelector('[data-bands="a"]').innerHTML = BANDS.map((b, i) => `<label class="pill"><input type="radio" name="a" value="${i}"><span>${b}</span></label>`).join('');
+  document.querySelector('[data-bands="b"]').innerHTML = BANDS.map((b, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="b" value="${i}"><span class="ui-num">${b}</span></label>`).join('');
+  const pick = (n, v) => { const x = document.querySelector(`input[name="${n}"][value="${v}"]`); x.checked = true; x.dispatchEvent(new Event('change', { bubbles: true })); };
+  const line = (bad, words) => { const m = id('m1'); m.className = `msg ${bad ? 'ui-error' : 'ui-help'}`; m.innerHTML = bad ? ui.icon('alert', 'sm') : ''; const s = document.createElement('span'); s.textContent = words; m.append(s); if (bad) ui.say(words); };
+  id('f1').addEventListener('submit', (e) => { e.preventDefault(); const on = document.querySelector('input[name="a"]:checked'); if (!on) { line(true, 'Choose an age range, or “Rather not say”'); document.querySelector('input[name="a"]').focus(); return; } line(false, `Saved: ${BANDS[on.value]}`); ui.say(`Saved: ${BANDS[on.value]}`); });
+  document.querySelector('[data-bands="a"]').addEventListener('change', () => line(false, 'We only keep the range'));
+  document.querySelectorAll('input[name="c"]').forEach((x) => x.addEventListener('change', () => { id('m3').textContent = x.value === 'no' ? 'You can still book. Bring an adult who can sign for you.' : ''; }));
+  if (S === 'default') { pick('a', 3); pick('b', 3); pick('c', 'yes'); }
+  if (S === 'under-the-limit') { pick('a', 0); pick('b', 0); pick('c', 'no'); }
+  if (S === 'none-chosen') queueMicrotask(() => id('f1').requestSubmit());
+</script>
+</body>
+</html>

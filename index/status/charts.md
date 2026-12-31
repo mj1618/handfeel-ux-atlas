@@ -156,13 +156,13 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Alert rules list `alert-rules-list` | screen | 32 | mapped |  | 0 of 2 | All rules, their state and when they last fired |
 | Calendar chart `calendar-chart` | component | 32 | built | `pattern-charts` | 1 of 1 | Values or icons on a calendar page |
 | Combined score card `combined-score-card` | component | 32 | built | `sales-targets` | 1 of 4 | One score from many things, with what raised or lowered it |
-| Dashboard variables `dashboard-variables` | component | 32 | mapped |  | 0 of 3 | Choices on top that swap server, region or customer everywhere |
+| Dashboard variables `dashboard-variables` | component | 32 | built | `dashboard-filters` | 3 of 4 | Choices on top that swap server, region or customer everywhere |
 | Dumbbell chart `dumbbell-chart` | component | 32 | built | `slope-and-dumbbell-charts` | 2 of 3 | The gap between two values for each item |
 | Logistics dashboard `logistics-dashboard` | page | 32 | reviewed | `logistics-screen` | 2 of 2 | Vehicles, parcels and delays |
 | Personal finance dashboard `personal-finance-dashboard` | page | 32 | reviewed | `bank-overview-pages` | 1 of 3 | Balance, spending and budgets of a person |
 | Platform admin dashboard `platform-admin-dashboard` | page | 32 | built | `admin-panels` | 1 of 3 | Clients, plans and income of a whole platform |
 | Rolling average chart `rolling-average-chart` | component | 32 | mapped |  | 0 of 2 | A smooth line over noisy daily values |
-| Slicer `slicer` | component | 32 | mapped |  | 0 of 6 | A filter that lives on the page as its own block |
+| Slicer `slicer` | component | 32 | built | `dashboard-filters` | 4 of 6 | A filter that lives on the page as its own block |
 | Slope chart `slope-chart` | component | 32 | built | `slope-and-dumbbell-charts` | 1 of 2 | How each item moved between two moments |
 | Stacked or grouped switch `stacked-or-grouped-switch` | element | 32 | built | `chart-tools` | 1 of 3 | Change how bars of several series stand |
 | Step line chart `step-line-chart` | component | 32 | mapped |  | 0 of 3 | A value that holds, then jumps, such as price or stock |

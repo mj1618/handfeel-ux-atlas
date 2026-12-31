@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year-end closing checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 860px; margin: 0 auto; }
+.big { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.big p { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; } .big div { flex: 1 1 300px; min-width: 0; } .big progress { width: 100%; margin-top: 10px; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps > li { border-bottom: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.head:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+.head .ui-two { flex: 1; } .head .t { font-weight: 500; white-space: normal; } .is-done .t { font-weight: 400; color: var(--text-muted); }
+.head .ui-two small { white-space: normal; }
+.tick { flex: none; width: 22px; height: 22px; border: 2px solid var(--line-field); border-radius: 50%; display: grid; place-items: center; color: var(--surface); }
+.is-done .tick { background: var(--text-muted); border-color: var(--text-muted); } .tick .ui-icon { width: 14px; height: 14px; }
+.is-wait .tick { border-style: dashed; }
+.body { padding: 0 0 20px 34px; display: grid; gap: 12px; } .body p { margin: 0; }
+.body ul { list-style: none; margin: 0; padding: 0; } .body ul li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); } .body ul li .ui-two { flex: 1 1 160px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.who { flex: none; }
+.group { margin: 0; padding: 20px 0 4px; font-size: 16px; line-height: 24px; }
+@media (max-width: 640px) { .body { padding-left: 0; } .body ul li .ui-two { flex: 1 1 calc(100% - 110px); } .big .ui-btn { width: 100%; } .ui-pagehead__title { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Close the year</h1></div>
+    <div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="Whose steps" id="whose"><button aria-pressed="true" data-value="all">Everybody</button><button aria-pressed="false" data-value="IK">Mine</button></span></div>
+    <p class="ui-pagehead__lead">1 July 2025 to 30 June 2026, Marlow Office Supplies</p></header>
+  <div class="big" id="big"></div>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="close"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Close the year to 30 June 2026?</h2></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl ui-dl--rows"><div><dt>Profit moved to retained earnings</dt><dd class="ui-num" id="c-profit"></dd></div><div><dt>Locked for everybody up to</dt><dd>30 Jun 2026</dd></div></dl><p>Ruth can open the year again until the tax return is lodged.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Close the year</button></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape;
+const P = { IK: ['Imogen Kerr', 1], MO: ['Malik Osei', 2], RA: ['Ruth Adeyemi, accountant', 4] };
+let T, who, openId, closed;
+const base = () => [
+  { id: 'bank', g: 'Check the balances', t: 'Bank accounts agree with the statements', who: 'IK', done: '3 of 3 agree at 30 June', auto: 1 },
+  { id: 'drafts', g: 'Check the balances', t: 'No drafts left in the year', who: 'IK', note: '2 drafts, $1,846.00', auto: 1, list: [{ n: 'Invoice to Bellbird Primary School', d: '26 June 2026', s: 926 }, { n: 'Bill from Harbour Freight', d: '29 June 2026', s: 920 }] },
+  { id: 'signed', g: 'Check the balances', t: 'Balance sheet accounts are signed off', who: 'MO', done: '9 of 9 approved', auto: 1 },
+  { id: 'stock', g: 'Check the balances', t: 'Stock count is entered', who: 'MO', done: '1,204 products, $88,410.00' },
+  { id: 'dep', g: 'Book the last entries', t: 'Book depreciation for the year', who: 'IK', note: '$14,260.00, from the asset register', lines: [['6400 Depreciation', 14260, 0], ['1610 Vans and equipment, depreciation', 0, 14260]] },
+  { id: 'debts', g: 'Book the last entries', t: 'Write off invoices nobody will pay', who: 'IK', done: 'Not needed this year' },
+  { id: 'wages', g: 'Book the last entries', t: 'Add wages owed at 30 June', who: 'MO', done: '$5,870.00 booked' },
+  { id: 'gst', g: 'Tax', t: 'GST returns match the books', who: 'IK', done: '4 of 4 match', auto: 1 },
+  { id: 'tax', g: 'Tax', t: 'Book the income tax', who: 'RA', note: 'Asked on 14 December, due 8 January', wait: 1 }];
+const left = () => T.filter((x) => !x.done);
+const profit = () => 157480 - (T.find((x) => x.id === 'dep').done ? 14260 : 0) - (T.find((x) => x.id === 'tax').done ? 35805 : 0);
+function draw() {
+  const l = left(), n = l.length;
+  $('#big').innerHTML = closed ? `<div><p>The year is closed</p><span class="ui-muted">${ui.money(profit())} moved to retained earnings. Everything up to 30 June 2026 is locked.</span></div><button class="ui-btn" id="again">Open again</button>`
+    : `<div><p aria-live="polite">${n ? `${n} step${n > 1 ? 's' : ''} left` : 'Ready to close'}</p><progress class="ui-progress" max="${T.length}" value="${T.length - n}" aria-label="Steps done">${T.length - n} of ${T.length}</progress></div><button class="ui-btn ${n ? '' : 'ui-btn--primary'}" id="go" data-ui-dialog="close" ${n ? 'disabled' : ''}>Close the year</button>`;
+  const vis = T.filter((x) => who === 'all' || x.who === who), row = (x) => {
+    const on = openId === x.id && !closed;
+    return `<li class="${x.done ? 'is-done' : x.wait ? 'is-wait' : ''}"><button class="head" aria-expanded="${on}" data-id="${x.id}"><span class="tick">${x.done ? ui.icon('check', 'sm') : ''}</span><span class="ui-two"><span class="t">${esc(x.t)}</span><small>${esc(x.done || x.note)}</small></span><span class="ui-avatar ui-avatar--sm ui-avatar--${P[x.who][1]} who" title="${P[x.who][0]}">${x.who}</span>${ui.icon(on ? 'chevron-up' : 'chevron-down', 'sm')}</button>${on ? body(x) : ''}</li>`; };
+  const o = vis.filter((x) => !x.done), d = vis.filter((x) => x.done);
+  $('#list').innerHTML = (o.length ? `<h2 class="group">To do</h2><ul class="steps">${o.map(row).join('')}</ul>` : closed ? '' : `<p class="group">${who === 'all' ? 'Every step is done' : 'You have nothing left to do'}</p>`) + (d.length ? `<h2 class="group">Done</h2><ul class="steps">${d.map(row).join('')}</ul>` : '');
+}
+function body(x) {
+  let h = '';
+  if (x.done) h = `<p class="ui-muted">${x.auto ? 'Checked by the system again each night. If a figure changes, this step opens again.' : `Done by ${P[x.who][0]}`}</p>${x.auto ? '' : `<div class="acts"><button class="ui-btn ui-btn--sm" data-un="${x.id}">Open again</button></div>`}`;
+  else if (x.list) h = `<ul>${x.list.map((q, i) => `<li><span class="ui-two"><span>${esc(q.n)}</span><small>${q.d}</small></span><span class="ui-num">${ui.money(q.s)}</span><button class="ui-btn ui-btn--sm" data-post="${i}">Post</button><button class="ui-btn ui-btn--sm" data-move="${i}">Move to July</button></li>`).join('')}</ul>`;
+  else if (x.lines) h = `<table class="ui-table ui-table--compact"><thead><tr><th>Account</th><th class="is-num">Debit</th><th class="is-num">Credit</th></tr></thead><tbody>${x.lines.map((q) => `<tr><td>${q[0]}</td><td class="is-num">${q[1] ? ui.money(q[1], '') : ''}</td><td class="is-num">${q[2] ? ui.money(q[2], '') : ''}</td></tr>`).join('')}</tbody></table><div class="acts"><button class="ui-btn ui-btn--primary" data-done="${x.id}" data-say="$14,260.00 booked on 30 June">Book it</button><button class="ui-btn ui-btn--ghost" data-done="${x.id}" data-say="Not needed this year">Not needed</button></div>`;
+  else if (x.wait) h = `<p>Waiting for ${P[x.who][0].split(',')[0]}. The tax estimate is $35,805.00.</p><div class="acts"><button class="ui-btn" data-remind>${x.reminded ? 'Reminded today' : 'Remind Ruth'}</button><button class="ui-btn ui-btn--ghost" data-done="${x.id}" data-say="$35,805.00 booked on 30 June">It is booked</button></div>`;
+  else h = `<div class="acts"><button class="ui-btn ui-btn--primary" data-done="${x.id}" data-say="${x.id === 'bank' ? '3 of 3 agree at 30 June' : 'Checked today'}">${x.id === 'bank' ? 'Match the payment again' : 'Mark as done'}</button></div>`;
+  return `<div class="body">${h}</div>`;
+}
+function finish(x, text) { const was = x.done; x.done = text; const nx = left().find((q) => !q.wait && (who === 'all' || q.who === who)) || null; openId = nx ? nx.id : null; draw(); ui.settle($('#list')); ui.settle($('#big'));
+  (nx ? $(`[data-id="${nx.id}"]`) : left().length ? $('#list .head') : $('#go')).focus(); ui.toast(`${x.t}: done`, { action: 'Undo', onAction() { x.done = was; openId = x.id; draw(); } }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.id) { openId = openId === d.id ? null : d.id; draw(); $(`[data-id="${d.id}"]`).focus(); }
+  else if (d.done) finish(T.find((x) => x.id === d.done), d.say);
+  else if (d.un) { const x = T.find((q) => q.id === d.un), was = x.done; x.done = ''; x.note = 'Opened again today'; draw(); $(`[data-id="${d.un}"]`).focus(); ui.toast(`${x.t}: open again`, { action: 'Undo', onAction() { x.done = was; draw(); } }); }
+  else if (d.post || d.move) { const x = T.find((q) => q.id === 'drafts'), i = +(d.post || d.move), q = x.list.splice(i, 1)[0]; if (!x.list.length) { x.done = 'No drafts'; x.keep = q; return finish2(x, q, i); } x.note = `1 draft, ${ui.money(x.list[0].s)}`; draw(); ui.settle($('#list')); $('.body button').focus(); undoDraft(x, q, i, d.post); }
+  else if ('remind' in d) { T.find((x) => x.wait).reminded = 1; draw(); $('[data-remind]').focus(); ui.toast('Ruth has been reminded by email'); }
+  else if (b.id === 'again') { closed = false; const x = T.find((q) => q.id === 'tax'); draw(); ui.settle($('#big')); $('#go').focus(); ui.toast('The year is open again'); } });
+function undoDraft(x, q, i) { ui.toast(`${q.n}: done`, { action: 'Undo', onAction() { x.list.splice(i, 0, q); x.done = ''; x.note = x.list.length > 1 ? '2 drafts, $1,846.00' : `1 draft, ${ui.money(q.s)}`; openId = x.id; draw(); } }); }
+function finish2(x, q, i) { const nx = left().find((z) => !z.wait && (who === 'all' || z.who === who)); openId = nx ? nx.id : null; draw(); ui.settle($('#list')); ui.settle($('#big')); (nx ? $(`[data-id="${nx.id}"]`) : left().length ? $('#list .head') : $('#go')).focus(); undoDraft(x, q, i); }
+$('#whose').addEventListener('ui:change', (e) => { who = e.detail.value; draw(); });
+$('#close').addEventListener('ui:open', () => { $('#c-profit').textContent = ui.money(profit()); });
+$('#close').addEventListener('close', () => { if ($('#close').returnValue !== 'yes') return; closed = true; openId = null; draw(); ui.settle($('#big')); $('#again').focus(); ui.say('The year is closed'); });
+document.addEventListener('ui:state', () => { T = base(); who = 'all'; closed = false; openId = 'drafts'; const all = () => { T[1].done = 'No drafts'; T[4].done = '$14,260.00 booked on 30 June'; T[8].done = '$35,805.00 booked on 30 June'; openId = null; };
+  if (ui.state === 'ready') all(); if (ui.state === 'closed') { all(); closed = true; }
+  if (ui.state === 'opened-again') { T[0].done = ''; T[0].note = 'Was done. A payment dated 28 June changed on 21 December'; openId = 'bank'; }
+  draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate demo company</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__co { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; font-weight: var(--fw-strong); }
+.page { max-width: 960px; margin: 0 auto; padding: var(--sp-8); }
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+.ui-table td:last-child { width: 48px; text-align: right; }
+.due { display: none; }
+@media (max-width: 640px) { .due { display: inline; } .top { padding: 8px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .head h1 { font-size: 22px; } .ui-table td:last-child { width: auto; } }
+
+/* ---- this option ---- */
+.shell { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; }
+.side { padding: var(--sp-5) var(--sp-4); border-right: 1px solid var(--line); background: var(--bg); }
+.side h2 { margin: 0 0 var(--sp-2) 12px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.cos { display: grid; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.co { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.co:hover { background: var(--wash-1); } .co[aria-current] { background: var(--surface); border-color: var(--line-press); } .co:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.co b { font-weight: var(--fw-strong); } .co .ui-two { min-width: 0; }
+.demo { justify-content: space-between; text-align: left; padding: 10px var(--sp-8); } .demo > p { flex: 1 1 260px; } .demo__do { display: flex; gap: var(--sp-2); }
+.demo .ui-btn { --_bg: transparent; --_fg: var(--on-strong); --_line: color-mix(in srgb, var(--on-strong) 45%, transparent); } .demo .ui-btn:focus-visible { outline-color: var(--on-strong); }
+@media (max-width: 860px) { .shell { display: block; min-height: 0; } .side { padding: var(--sp-3) var(--sp-4); border-right: 0; border-bottom: 1px solid var(--line); } .side h2 { display: none; } .cos { grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .co { height: 100%; padding: 8px 10px; } .co .ui-avatar, .co small { display: none; } .co:not([aria-current]) { border-color: var(--line); } .demo { padding: 10px var(--sp-4); } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="Companies"><h2>Your companies</h2><ul class="cos">
+    <li><button class="co" data-co="own"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span class="ui-two ui-two--wrap"><b>Harrow Street Interiors</b><small id="own-n"></small></span></button></li>
+    <li><button class="co" data-co="demo"><span class="ui-avatar ui-avatar--square" aria-hidden="true"><i data-ui-icon="layers sm"></i></span><span class="ui-two ui-two--wrap"><b>Demo company</b><small>Made-up data</small></span></button></li></ul></nav>
+  <div>
+    <div class="ui-banner demo" id="band" role="region" aria-label="Demo company"><p><b>This is the demo company.</b> Nothing here is real, and nobody gets an email.</p><span class="demo__do"><button class="ui-btn ui-btn--sm" id="reset">Start over</button></span></div>
+    <main class="page">
+      <div class="head"><h1 tabindex="-1">Invoices</h1><button class="ui-btn ui-btn--primary" data-ui-dialog="new"><i data-ui-icon="plus"></i>New invoice</button></div>
+      <div id="list"></div>
+    </main>
+  </div>
+</div>
+<dialog class="ui-dialog ui-dialog--sm" id="again" aria-labelledby="again-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="again-t">Start the demo company over?</h2></div>
+  <div class="ui-dialog__body"><p id="again-p"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep my changes</button><button class="ui-btn ui-btn--primary" id="again-yes">Start over</button></div>
+</dialog>
+<div class="ui-menu ui-menu--sheet" id="rowmenu" popover aria-label="Invoice"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="new" aria-labelledby="new-t">
+  <form id="new-form" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">New invoice</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="new-who">Customer</label><input class="ui-input" id="new-who" autocomplete="off" autofocus aria-describedby="new-who-e"><p class="ui-error" id="new-who-e" hidden><i data-ui-icon="alert sm"></i><span>Say who the invoice is for</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="new-amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="new-amount" inputmode="decimal" autocomplete="off" aria-describedby="new-amount-e"></div><p class="ui-error" id="new-amount-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount above 0, such as 250.00</span></p></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="new-ok">Save draft</button></div>
+  </form>
+</dialog>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const n = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+const STATUS = { draft: '<span class="ui-status">Draft</span>', sent: '<span class="ui-status ui-status--part">Sent</span>', late: '<span class="ui-badge ui-badge--bad">Overdue</span>', paid: '<span class="ui-status ui-status--done">Paid</span>' };
+const row = (v, tag = '') => `<tr data-no="${v.no}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="name">${ui.escape(v.who)}${tag}</span><small>${v.no}<span class="due">, due ${v.due}</span></small></span></td><td class="ui-num">${v.due}</td><td data-m="status">${STATUS[v.state]}</td><td class="is-num" data-m="end">${ui.money(v.amount)}</td><td data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="rowmenu" data-ui-align="end" data-row="${v.no}" aria-label="Actions for ${v.no}, ${ui.escape(v.who)}"><i data-ui-icon="more"></i></button></td></tr>`;
+const table = (list, tag = () => '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th>Status</th><th class="is-num">Amount</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody>${list.map((v) => row(v, tag(v))).join('')}</tbody></table></div>`;
+/** One menu for all rows: filled just before it opens. items(no) gives [icon, words, run]. */
+function rowMenu(items) {
+  const menu = document.getElementById('rowmenu'); let now = [];
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-row]'); if (!b) return; now = items(b.dataset.row); menu.innerHTML = now.map(([icon, words], i) => `<button class="ui-menu__item" data-i="${i}">${ui.icon(icon)}<span>${words}</span></button>`).join(''); }, true);
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const run = now[+b.dataset.i][2]; ui.hide(menu); run(); });
+}
+/** After the list was drawn again: the focus goes to the same row, or to what stands in for it. */
+const focusRow = (no, other) => ($(`[data-row="${no}"]`) ?? $(other) ?? $('h1')).focus({ preventScroll: true });
+/** The small form for a new invoice. done({ who, amount }) runs when it is right. */
+function newInvoice(done) {
+  const form = document.getElementById('new-form'), who = document.getElementById('new-who'), amount = document.getElementById('new-amount');
+  const check = (field, ok) => { field.setAttribute('aria-invalid', !ok); document.getElementById(`${field.id}-e`).hidden = ok; return ok; };
+  const value = () => Number(amount.value.replace(/[$,\s]/g, ''));
+  const right = { 'new-who': () => check(who, !!who.value.trim()), 'new-amount': () => check(amount, value() > 0) };
+  form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') right[e.target.id](); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const a = right['new-who'](), b = right['new-amount'](); if (!a || !b) { (a ? amount : who).focus(); return; } const made = { who: who.value.trim(), amount: value() }; ui.close('new'); form.reset(); done(made); });
+}
+
+/* ---- this option ---- */
+const FRESH = [
+  { no: 'INV-0148', who: 'Bellbird Primary School', due: '8 Jan', state: 'sent', amount: 4290 }, { no: 'INV-0147', who: 'Pellrowe Property Management Group', due: '18 Dec', state: 'late', amount: 1816.4 },
+  { no: 'INV-0146', who: 'Okafor and Daughters', due: '14 Jan', state: 'draft', amount: 975 }, { no: 'INV-0145', who: 'Tidewater Cafe', due: '12 Dec', state: 'paid', amount: 312.5 }, { no: 'INV-0144', who: 'Quince Street Dental', due: '9 Dec', state: 'paid', amount: 2180 }];
+const s = ui.state, start = () => ({ list: FRESH, next: 149, changes: 0 });
+const co = { demo: start(), own: { list: [], next: 1, changes: 0 } }; let at = s.startsWith('own') ? 'own' : 'demo';
+if (s === 'changed' || s === 'start-over') co.demo = { list: [{ no: 'INV-0149', who: 'Lindqvist Dental', due: '11 Jan', state: 'draft', amount: 1250 }, ...FRESH.map((v) => v.no === 'INV-0147' ? { ...v, state: 'paid' } : v)], next: 150, changes: 2 };
+if (s === 'own-filled') co.own = { list: [{ no: 'INV-0001', who: 'Lindqvist Dental', due: '11 Jan', state: 'sent', amount: 1250 }], next: 2, changes: 0 };
+
+function draw() {
+  const c = co[at]; $$('.co').forEach((b) => b.dataset.co === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); $('#band').hidden = at !== 'demo'; $('#band').style.display = at === 'demo' ? '' : 'none';
+  $('#own-n').textContent = co.own.list.length ? n(co.own.list.length, 'invoice') : 'No invoices yet'; $('#reset').textContent = c.changes ? `Undo my ${n(c.changes, 'change')}` : 'Start over';
+  $('#list').innerHTML = c.list.length ? table(c.list) : `<div class="ui-empty"><i data-ui-art="money"></i><h2 class="ui-title">No invoices yet</h2><p>This is your real company. What you write here can go to customers.</p><div class="ui-empty__actions"><button class="ui-btn" data-go="demo">Practise in the demo company</button></div></div>`;
+}
+function go(to) { if (to === at) return; at = to; draw(); ui.toast.clear(); scrollTo(0, 0); ui.say(to === 'demo' ? 'Demo company. Nothing here is real.' : 'Harrow Street Interiors, your real company'); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-co], [data-go]'); if (!b) return; go(b.dataset.co ?? b.dataset.go); if (b.dataset.go) $('h1').focus(); });
+const put = (no, now, said) => { const c = co[at]; c.list = now ? c.list.map((v) => v.no === no ? { ...v, ...now } : v) : c.list.filter((v) => v.no !== no); c.changes++; draw(); focusRow(no, '#list button'); ui.toast(said); };
+rowMenu((no) => { const v = co[at].list.find((x) => x.no === no); return [
+  v.state === 'draft' ? ['send', 'Send', () => put(no, { state: 'sent' }, at === 'demo' ? `${no} marked as sent. In the demo company nobody gets an email.` : `${no} sent to ${v.who}`)] : null,
+  v.state === 'sent' || v.state === 'late' ? ['check', 'Mark as paid', () => put(no, { state: 'paid' }, `${no} marked as paid`)] : null, ['trash', 'Delete', () => put(no, null, `${no} deleted`)]].filter(Boolean); });
+newInvoice(({ who, amount }) => { const c = co[at], no = `INV-${String(c.next++).padStart(4, '0')}`; c.list = [{ no, who, due: '11 Jan', state: 'draft', amount }, ...c.list]; c.changes++; draw(); focusRow(no); ui.toast(`${no} saved in ${at === 'demo' ? 'the demo company' : 'Harrow Street Interiors'}`); });
+$('#reset').addEventListener('click', () => { if (!co.demo.changes) { ui.toast('Nothing to undo: the demo company is as it was. It also starts over by itself every 28 days, next on 25 January.'); return; } ui.open('again'); });
+document.getElementById('again').addEventListener('ui:open', () => { $('#again-p').textContent = `Your ${n(co.demo.changes, 'change')} in the demo company will be gone, and the examples come back as they were. Your real company is not touched.`; });
+$('#again-yes').addEventListener('click', () => { ui.close('again'); co.demo = start(); draw(); $('h1').focus(); ui.toast('The demo company is as it was at the start'); });
+draw(); if (s === 'start-over') addEventListener('load', () => ui.open('again'));
+</script>
+</body>
+</html>

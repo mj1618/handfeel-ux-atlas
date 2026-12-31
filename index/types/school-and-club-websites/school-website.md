@@ -78,4 +78,5 @@ The six tasks are rows of 64 px and all stand on the first screen. The picture f
 ## Also consider
 
 - [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md) in Clinic websites: Eight big buttons for what patients come for: book, prescription, results, sick note and more.
+- [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md): Apply for a school place or say yes to a trip, and see what is still missing.
 - [This week at school](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites/this-week-at-school.md): The heading says what your class needs tomorrow. Below it are five days: bring, events, lunch.

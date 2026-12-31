@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request to go live</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); }
+.top__co { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; font-weight: var(--fw-strong); }
+.page { max-width: 960px; margin: 0 auto; padding: var(--sp-8); }
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-5); }
+.head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+.ui-table td:last-child { width: 48px; text-align: right; }
+.due { display: none; }
+@media (max-width: 640px) { .due { display: inline; } .top { padding: 8px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .head h1 { font-size: 22px; } .ui-table td:last-child { width: auto; } }
+
+/* ---- this option ---- */
+.page { max-width: 640px; } h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.lead { margin: 0 0 var(--sp-6); color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+.as { font-size: var(--fs-13); } .as > button { padding: 0 10px; }
+.answers { margin: 0 0 var(--sp-5); } .answers dd { text-align: right; overflow-wrap: anywhere; }
+.now { margin-bottom: var(--sp-6); } .ask { margin: 0 0 var(--sp-5); padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .ask b { display: block; } .ask p { margin: 0; }
+.foot { margin-top: var(--sp-6); }
+@media (max-width: 480px) { .seen { display: none; } .top__co .ui-truncate { font-size: var(--fs-13); } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="top__co"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span class="ui-truncate">Harrow Street Interiors</span></span>
+  <span class="ui-small ui-muted seen">Seen by</span><span class="ui-segment as" role="group" aria-label="See it as" id="as"><button data-value="you" aria-pressed="true">You</button><button data-value="reviewer" aria-pressed="false">Reviewer</button></span></header>
+<main class="page">
+  <section id="form-view" hidden><h1 tabindex="-1">Request to go live</h1><p class="lead">A person reads this and answers by the end of the next working day. Until then you can send 50 test invoices a day to your own team.</p>
+    <form class="ui-form" id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="what">What will you send invoices for?</label><textarea class="ui-textarea" id="what" rows="3" aria-describedby="what-h what-e"></textarea><p class="ui-help" id="what-h">One or two sentences are enough.</p><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what you sell</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="many">Invoices a month, about</label><span class="ui-select"><select id="many"><option>Up to 100</option><option>100 to 1,000</option><option>More than 1,000</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="when">First real invoice</label><div class="ui-control" data-ui-date><input class="ui-input" id="when" data-value="2027-01-04" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-form__foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Send request</button></div>
+    </form></section>
+  <section id="wait-view" hidden></section>
+  <section id="review-view" hidden></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="askfor" aria-labelledby="askfor-t"><form id="ask-form" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askfor-t">Ask for a change</h2></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="ask-text">What do you need from them?</label><textarea class="ui-textarea" id="ask-text" rows="3" autofocus aria-describedby="ask-e"></textarea><p class="ui-error" id="ask-e" hidden><i data-ui-icon="alert sm"></i><span>Write what they should change</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send question</button></div></form></dialog>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const n = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+const STATUS = { draft: '<span class="ui-status">Draft</span>', sent: '<span class="ui-status ui-status--part">Sent</span>', late: '<span class="ui-badge ui-badge--bad">Overdue</span>', paid: '<span class="ui-status ui-status--done">Paid</span>' };
+const row = (v, tag = '') => `<tr data-no="${v.no}"><td data-m="title"><span class="ui-two ui-two--wrap"><span class="name">${ui.escape(v.who)}${tag}</span><small>${v.no}<span class="due">, due ${v.due}</span></small></span></td><td class="ui-num">${v.due}</td><td data-m="status">${STATUS[v.state]}</td><td class="is-num" data-m="end">${ui.money(v.amount)}</td><td data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="rowmenu" data-ui-align="end" data-row="${v.no}" aria-label="Actions for ${v.no}, ${ui.escape(v.who)}"><i data-ui-icon="more"></i></button></td></tr>`;
+const table = (list, tag = () => '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th>Status</th><th class="is-num">Amount</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody>${list.map((v) => row(v, tag(v))).join('')}</tbody></table></div>`;
+/** One menu for all rows: filled just before it opens. items(no) gives [icon, words, run]. */
+function rowMenu(items) {
+  const menu = document.getElementById('rowmenu'); let now = [];
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-row]'); if (!b) return; now = items(b.dataset.row); menu.innerHTML = now.map(([icon, words], i) => `<button class="ui-menu__item" data-i="${i}">${ui.icon(icon)}<span>${words}</span></button>`).join(''); }, true);
+  menu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const run = now[+b.dataset.i][2]; ui.hide(menu); run(); });
+}
+/** After the list was drawn again: the focus goes to the same row, or to what stands in for it. */
+const focusRow = (no, other) => ($(`[data-row="${no}"]`) ?? $(other) ?? $('h1')).focus({ preventScroll: true });
+/** The small form for a new invoice. done({ who, amount }) runs when it is right. */
+function newInvoice(done) {
+  const form = document.getElementById('new-form'), who = document.getElementById('new-who'), amount = document.getElementById('new-amount');
+  const check = (field, ok) => { field.setAttribute('aria-invalid', !ok); document.getElementById(`${field.id}-e`).hidden = ok; return ok; };
+  const value = () => Number(amount.value.replace(/[$,\s]/g, ''));
+  const right = { 'new-who': () => check(who, !!who.value.trim()), 'new-amount': () => check(amount, value() > 0) };
+  form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') right[e.target.id](); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const a = right['new-who'](), b = right['new-amount'](); if (!a || !b) { (a ? amount : who).focus(); return; } const made = { who: who.value.trim(), amount: value() }; ui.close('new'); form.reset(); done(made); });
+}
+
+/* ---- this option ---- */
+const s = ui.state, box = (id) => document.getElementById(id);
+const filled = { what: 'Curtains, blinds and fitting for homes and schools in Melbourne.', many: '100 to 1,000', when: '4 Jan 2027' };
+let as = s === 'reviewer' ? 'reviewer' : 'you', now = { default: 'form', waiting: 'waiting', question: 'question', approved: 'approved', reviewer: 'waiting' }[s] ?? 'form';
+let sent = now === 'form' ? null : filled, ask = 'Which schools do you invoice, and do they pay by card or bank transfer?', reply = '';
+const answers = () => `<dl class="ui-dl ui-dl--rows answers"><div><dt>Sends invoices for</dt><dd>${ui.escape(sent.what)}</dd></div>${reply ? `<div><dt>Added later</dt><dd>${ui.escape(reply)}</dd></div>` : ''}<div><dt>Invoices a month</dt><dd>${sent.many}</dd></div><div><dt>First real invoice</dt><dd>${sent.when}</dd></div></dl>`;
+const step = (kind, words, time) => `<li class="${kind}">${kind === 'is-now' ? `<b>${words}</b>` : `<span>${words}</span>`}<time>${time}</time></li>`;
+const WAIT = {
+  waiting: () => `<h1 tabindex="-1">Waiting for an answer</h1><p class="lead">You hear from us by <b>tomorrow, 5 pm</b>, at priya@harrowstreet.example. Keep practising until then.</p><ol class="ui-timeline now">${step('is-done', 'Request sent', 'Today, 9:42 am')}${step('is-now', 'Tomas Reyes is reading it', 'By tomorrow, 5 pm')}${step('is-next', 'Live', 'As soon as it is approved')}</ol><details class="ui-accordion"><summary>What you sent</summary>${answers()}</details><div class="foot"><button class="ui-btn" id="back">Take the request back</button></div>`,
+  question: () => `<h1 tabindex="-1">Tomas has a question</h1><p class="lead">Answer it here and your request goes on where it was.</p><form id="answer" novalidate><div class="ask"><b>Tomas Reyes, today 2:15 pm</b><p>${ui.escape(ask)}</p></div><div class="ui-field"><label class="ui-label" for="reply">Your answer</label><textarea class="ui-textarea" id="reply" rows="3" aria-describedby="reply-e"></textarea><p class="ui-error" id="reply-e" hidden><i data-ui-icon="alert sm"></i><span>Write an answer first</span></p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Send answer</button></div></form>`,
+  approved: () => `<h1 tabindex="-1">You are live</h1><p class="lead">Tomas approved your request today at 3:20 pm.</p><dl class="ui-dl ui-dl--rows answers"><div><dt>Who gets your invoices</dt><dd>Anybody. Before: only your team</dd></div><div><dt>Invoices a day</dt><dd>1,000. Before: 50</dd></div><div><dt>The word TEST on invoices</dt><dd>Gone</dd></div></dl><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="first">Write your first invoice</button></div>` };
+const REVIEW = {
+  form: () => '<h1 tabindex="-1">No request</h1><p class="lead">Harrow Street Interiors has not asked to go live yet.</p>',
+  waiting: () => `<h1 tabindex="-1">Harrow Street Interiors wants to go live</h1><p class="lead">Asked today at 9:42 am by Priya Raghunathan. Answer by tomorrow, 5 pm.</p>${answers()}<dl class="ui-dl ui-dl--rows answers"><div><dt>Business number</dt><dd>Matches the public register</dd></div><div><dt>Test invoices</dt><dd>14 sent, none bounced</dd></div></dl><div class="foot ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="approve">Approve</button><button class="ui-btn ui-btn--lg" data-ui-dialog="askfor">Ask for a change</button></div>`,
+  question: () => `<h1 tabindex="-1">Waiting for Priya</h1><p class="lead">You asked: ${ui.escape(ask)}</p>${answers()}`,
+  approved: () => `<h1 tabindex="-1">Approved</h1><p class="lead">Harrow Street Interiors is live since today, 3:20 pm. Priya got an email.</p>${answers()}` };
+function draw(focus) {
+  const you = as === 'you'; $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === as));
+  $('#form-view').hidden = !(you && now === 'form'); $('#wait-view').hidden = !(you && now !== 'form'); $('#review-view').hidden = you;
+  if (you && now !== 'form') $('#wait-view').innerHTML = WAIT[now](); if (!you) $('#review-view').innerHTML = REVIEW[now]();
+  if (focus) { const v = $('main > section:not([hidden])'); $('h1', v).focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(v); }
+}
+const need = (field) => { const ok = !!field.value.trim(), e = box({ what: 'what-e', reply: 'reply-e', 'ask-text': 'ask-e' }[field.id]); field.setAttribute('aria-invalid', !ok); e.hidden = ok; if (!ok) field.focus(); return ok; };
+document.addEventListener('input', (e) => { if (e.target.matches('textarea[aria-invalid="true"]') && e.target.value.trim()) { e.target.setAttribute('aria-invalid', 'false'); e.target.parentElement.querySelector('.ui-error').hidden = true; } });
+$('#as').addEventListener('ui:change', (e) => { as = e.detail.value; draw(); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); if (!need(box('what')) || box('when').getAttribute('aria-invalid') === 'true') return; sent = { what: box('what').value.trim(), many: box('many').value, when: box('when').value || 'Not decided' }; now = 'waiting'; draw(true); });
+$('main').addEventListener('submit', (e) => { if (e.target.id !== 'answer') return; e.preventDefault(); if (!need(box('reply'))) return; reply = box('reply').value.trim(); now = 'waiting'; draw(true); ui.toast('Answer sent to Tomas'); });
+$('main').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'back') { now = 'form'; draw(true); ui.toast('Request taken back. Your answers are still filled in.'); if (!box('what').value) box('what').value = sent.what; } if (id === 'approve') { now = 'approved'; draw(true); } if (id === 'first') ui.toast('This opens an empty invoice. It will be INV-0001.'); });
+$('#ask-form').addEventListener('submit', (e) => { e.preventDefault(); if (!need(box('ask-text'))) return; ask = box('ask-text').value.trim(); ui.close('askfor'); now = 'question'; draw(true); });
+draw();
+</script>
+</body>
+</html>

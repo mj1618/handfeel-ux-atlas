@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge award pop-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-8); }
+.medal { position: relative; display: inline-grid; place-items: center; inline-size: var(--m, 88px); block-size: var(--m, 88px); flex: none; }
+.medal > .face { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.medal > .ui-icon { position: relative; inline-size: 40%; block-size: 40%; }
+.medal.is-locked { color: var(--text-muted); }
+.medal.is-locked .edge { fill: var(--surface); stroke: var(--line-field); stroke-width: 2; stroke-dasharray: 5 5; }
+.page { inline-size: min(100%, 440px); display: grid; gap: var(--sp-5); text-align: center; }
+.page h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+.kept { display: flex; align-items: center; gap: var(--sp-3); inline-size: 100%; padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: start; cursor: pointer; --m: 48px; }
+.kept:hover { background: var(--wash-1); } .kept .ui-two { flex: 1; min-inline-size: 0; } .kept[hidden] { display: none; }
+.try { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); padding-block-start: var(--sp-5); border-block-start: 1px solid var(--line); }
+.try p { inline-size: 100%; }
+#award { inline-size: min(100vw - 32px, 420px); }
+.won { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; padding: var(--sp-8) var(--sp-6) var(--sp-6); --m: 168px; }
+.won h2 { font-size: var(--fs-24); line-height: var(--lh-24); margin-block-start: var(--sp-4); }
+.won .acts { inline-size: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-block-start: var(--sp-5); }
+.many { display: flex; justify-content: center; gap: var(--sp-3); --m: 88px; inline-size: 100%; }
+.many > span { flex: 1; min-inline-size: 0; display: grid; justify-items: center; gap: var(--sp-2); font-size: var(--fs-13); line-height: var(--lh-13); }
+.record { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-4); inline-size: 100%; }
+.record b { display: block; font-size: 56px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.record .old b { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-regular); color: var(--text-muted); }
+.record small { font-size: var(--fs-13); color: var(--text-muted); }
+.card { inline-size: 100%; display: grid; justify-items: center; gap: var(--sp-1); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); --m: 112px; }
+.card b { margin-block-start: var(--sp-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .won.is-new .medal { animation: land 620ms var(--ease-spring) both; } .won.is-new .many > span:nth-child(2) .medal { animation-delay: 90ms; } .won.is-new .many > span:nth-child(3) .medal { animation-delay: 180ms; }
+  @keyframes land { from { transform: translateY(-18px) scale(.72) rotate(-14deg); opacity: 0; } }
+}
+@media (max-width: 640px) { .stage { padding: var(--sp-5) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="page">
+  <div><h1>Quiz finished</h1><p>9 of 10 answers right</p></div>
+  <button class="kept" id="kept" type="button"></button>
+  <a class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" href="#next" id="next">Next lesson</a>
+  <div class="try"><p class="ui-small ui-muted">See the pop-up for</p><button class="ui-btn ui-btn--sm" data-kind="badge">A new badge</button><button class="ui-btn ui-btn--sm" data-kind="record">A personal best</button><button class="ui-btn ui-btn--sm" data-kind="several">Three at once</button><button class="ui-btn ui-btn--sm" data-kind="small">A small badge</button></div>
+</div></main>
+<dialog class="ui-dialog" id="award" aria-labelledby="wonName"><div id="won" class="won"></div></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+/* Medals: the shape says what kind of thing was done, the metal says the level. They keep their colours in every theme, so these do not come from the theme. */
+const METAL = { bronze: ['236,184,140', '170,104,62', '92,48,20'], silver: ['240,243,247', '160,169,182', '58,66,80'], gold: ['255,228,140', '212,152,36', '104,66,4'], one: ['112,158,166', '44,84,94', '255,255,255'] };
+const WORD = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', one: '' };
+const flame = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 2.2c.5 3-4.9 4.9-4.9 9.7a4.6 4.6 0 0 0 9.2 0c0-1.9-.9-3-1.7-4-.3 1.3-.9 2-1.7 2.3.5-2.9-.1-6-.9-8z" fill="none"/></svg>';
+const lobes = Array.from({ length: 73 }, (_, i) => { const a = i / 72 * Math.PI * 2, r = 44 + 2.6 * Math.cos(a * 12); return `${(50 + r * Math.sin(a)).toFixed(1)} ${(50 - r * Math.cos(a)).toFixed(1)}`; }).join('L');
+const SHAPE = { learn: 'M50 5 88 27v46L50 95 12 73V27z', forum: `M${lobes}z`, streak: 'M50 4c12 8 25 11 38 11v33c0 24-16 39-38 48C28 87 12 72 12 48V15c13 0 26-3 38-11z' };
+const icon = (n) => (n === 'flame' ? flame : ui.icon(n));
+let medals = 0;
+function medal(b, locked = false) {
+  const d = SHAPE[b.kind], id = `md${medals++}`;
+  if (locked) return `<span class="medal is-locked" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><path class="edge" d="${d}" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+  const [hi, lo, ink] = METAL[b.metal ?? 'one'].map((c) => `rgb(${c})`);
+  return `<span class="medal" style="color:${ink}" aria-hidden="true"><svg class="face" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1=".2" x2=".8" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="${lo}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" transform="translate(8 8) scale(.84)" fill="${lo}" fill-opacity=".28" stroke="${hi}" stroke-width="1.8" stroke-linejoin="round"/></svg>${icon(b.icon)}</span>`;
+}
+const ANSWERS = { name: 'Helpful answers', kind: 'forum', icon: 'thumb-up', metal: 'silver' }, FULL = { name: 'Full marks', kind: 'learn', icon: 'star', metal: 'bronze' }, WEEK = { name: '7-day streak', kind: 'streak', icon: 'flame', metal: 'gold' }, FIRST = { name: 'First note', kind: 'learn', icon: 'edit' };
+const KIND = {
+  badge: { row: [ANSWERS, 'Helpful answers, silver', 'Earned just now'], html: () => `${medal(ANSWERS)}<h2 id="wonName">Helpful answers, silver</h2><p>25 of your answers were accepted.</p><p class="ui-small ui-muted">Gold is at 100.</p>` },
+  record: { row: [{ kind: 'learn', icon: 'trend-up', metal: 'gold' }, 'New personal best', '9 of 10, up from 7'], html: () => `<div class="record"><span class="old"><small>Before</small><b>7</b><small>14 Nov</small></span><i data-ui-icon="arrow-right"></i><span><small>Today</small><b>9</b><small>of 10 right</small></span></div><h2 id="wonName">New personal best</h2><p>Your best score in a Bank reconciliation quiz.</p>` },
+  several: { row: [ANSWERS, '3 badges', 'Earned just now'], html: () => `<div class="many">${[ANSWERS, FULL, WEEK].map((b) => `<span>${medal(b)}<span>${b.name}</span></span>`).join('')}</div><h2 id="wonName">You earned 3 badges</h2><p>They are all on your badges page.</p>` },
+};
+let kind = 'badge';
+const acts = (a, b) => `<div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="${a[0]}">${a[1]}</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="${b[0]}"${b[2] ?? ''}>${b[1]}</button></div>`;
+function keep() { const [m, name, sub] = KIND[kind].row; $('#kept').innerHTML = `${medal(m)}<span class="ui-two ui-two--wrap"><span class="ui-strong">${name}</span><small>${sub}</small></span>${ui.icon('chevron-right', 'sm')}`; }
+function award(k, isNew = true) { kind = k; keep(); $('#won').className = `won${isNew ? ' is-new' : ''}`; $('#won').innerHTML = KIND[k].html() + acts(['share', 'Share'], ['done', 'Continue', ' autofocus']); if (!$('#award').open) ui.open('award'); $('#done').focus(); if (isNew) ui.settle($('#won .acts')); }
+function share() {
+  const [m, name] = KIND[kind].row, link = `https://learn.example/b/${kind}-4f2`;
+  $('#won').className = 'won'; $('#won').innerHTML = `<div class="card">${medal(m)}<b>${name}</b><span class="ui-small ui-muted">Priya R., 28 Dec 2026</span></div><h2 id="wonName">This is what people see</h2><p class="ui-small ui-muted">Your first name and the badge. Not your score or your lessons.</p><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-ui-copy="${link}">Copy link</button></div>`; $('#back').focus();
+}
+$('#won').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'done') ui.close('award'); if (id === 'share') share(); if (id === 'back') award(kind, false); });
+$('#kept').addEventListener('click', () => award(kind, false));
+const small = () => { const t = ui.toast('First note: badge earned', { action: 'See it', ms: 8000, onAction() { ui.toast('Opens your badges page'); } }); return t; };
+$$('[data-kind]').forEach((b) => b.addEventListener('click', () => (b.dataset.kind === 'small' ? small() : award(b.dataset.kind))));
+$('#next').addEventListener('click', (e) => { e.preventDefault(); ui.toast('Opens the next lesson'); });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state; if ($('#award').open) ui.close('award'); kind = 'badge'; keep(); if (s === 'after') return; if (s === 'small') { small(); return; } if (s === 'share') { award('badge', false); share(); return; } award({ 'personal-best': 'record', several: 'several' }[s] ?? 'badge'); }));
+</script>
+</body>
+</html>

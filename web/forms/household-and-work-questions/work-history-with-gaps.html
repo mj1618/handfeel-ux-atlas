@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work history with gaps shown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; background: var(--surface); }
+.q { max-width: 640px; margin-inline: auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.q > * { min-width: 0; }
+.q h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.q h1:focus { outline: none; }
+.lead { margin: 6px 0 0; color: var(--text-muted); }
+.q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q .ask { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); padding: 0; margin: 0 0 4px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .q { padding: 20px 16px 40px; gap: 24px; } .q h1 { font-size: 22px; } .go > .ui-btn--primary { flex: 1; } }
+.bar { display: grid; gap: 6px; }
+.track { position: relative; height: 28px; border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; }
+.track i { position: absolute; top: 0; bottom: 0; background: var(--accent); box-shadow: 1px 0 0 var(--surface), -1px 0 0 var(--surface); }
+.track i.is-other { background: color-mix(in oklab, var(--text-muted) 65%, var(--surface)); }
+.track i.is-gap { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--warn) 45%, var(--surface)) 0 3px, var(--surface) 3px 8px); outline: 1px dashed var(--warn); outline-offset: -1px; box-shadow: none; }
+.years { position: relative; height: 18px; } .years span { position: absolute; top: 0; }
+.jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.jobs > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.jobs .what { flex: 1 1 240px; min-width: 0; display: grid; gap: 2px; } .jobs b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.jobs .gap { background: color-mix(in oklab, var(--warn) 9%, var(--surface)); margin-inline: -12px; padding-inline: 12px; }
+.jobs .gap b { color: var(--warn); }
+.acts { display: flex; gap: 16px; }
+.work { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.span { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.my { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 8px; margin-top: 4px; }
+.span legend { padding: 0; }
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } .why .ui-choice { min-height: 40px; align-items: center; }
+@media (max-width: 640px) { .span { grid-template-columns: minmax(0, 1fr); } .my { grid-template-columns: minmax(0, 1fr) 104px; } .why .ui-choice { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="q">
+  <div><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></div>
+  <section id="list" class="ui-stack ui-stack--lg">
+    <div class="bar" id="bar" role="img"><div class="track" id="track"></div><div class="years ui-small ui-muted" id="years"></div></div>
+    <ul class="jobs" id="jobs"></ul>
+    <div class="go"><button class="ui-btn ui-btn--lg" type="button" id="add"><i data-ui-icon="plus"></i>Add a job</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="next">Continue</button></div>
+  </section>
+  <form id="form" class="work" hidden novalidate>
+    <fieldset id="why-f"><legend class="ask">What were you doing?</legend><div class="why" id="why"></div></fieldset>
+    <div class="ui-field" data-job><label class="ui-label" for="title">Job title</label><input class="ui-input" id="title" autocomplete="off"></div>
+    <div class="ui-field" data-job><label class="ui-label" for="firm">Employer</label><input class="ui-input" id="firm" autocomplete="off"></div>
+    <div class="span"><fieldset><legend class="ui-label">From</legend><div class="my"><span class="ui-select"><select id="fm" aria-label="From month"></select></span><input class="ui-input" id="fy" inputmode="numeric" maxlength="4" aria-label="From year" placeholder="Year"></div></fieldset>
+      <fieldset id="to-f"><legend class="ui-label">To</legend><div class="my"><span class="ui-select"><select id="tm" aria-label="To month"></select></span><input class="ui-input" id="ty" inputmode="numeric" maxlength="4" aria-label="To year" placeholder="Year"></div></fieldset></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="still"><span id="still-t">I still work here</span></label>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save</button><button class="ui-btn ui-btn--lg" type="button" id="cancel">Cancel</button></div>
+  </form>
+  <section id="done" hidden><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">All 3 years are covered</p><p id="sum"></p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Change</button></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const icon = (n) => ui.icon(n, 'sm');
+/** Put a message under a field, or take it away. The field is described by it. */
+function fault(input, text) {
+  const id = `${input.id}-e`; let p = $(id); const f = input.closest('.ui-field, fieldset');
+  if (!text) { input.removeAttribute('aria-invalid'); if (p) { p.remove(); input.setAttribute('aria-describedby', (input.getAttribute('aria-describedby') || '').replace(id, '').trim()); if (!input.getAttribute('aria-describedby')) input.removeAttribute('aria-describedby'); } return false; }
+  if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = id; f.append(p); input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${id}`.trim()); }
+  p.innerHTML = `${icon('alert')}<span>${ui.escape(text)}</span>`; input.setAttribute('aria-invalid', true); return true;
+}
+// A month is one number: year times 12 plus the month. Everything is worked out in whole months.
+const M = ui.date.MONTHS, today = ui.date.today(), END = today.getFullYear() * 12 + today.getMonth(), START = END - 35, SPAN = 36;
+const ym = (y, m) => y * 12 + m - 1, short = (n) => `${M[n % 12].slice(0, 3)} ${Math.floor(n / 12)}`, range = (a, b) => b === null ? `${short(a)} to now` : a === b ? short(a) : `${short(a)} to ${short(b)}`;
+const months = (n) => { const y = Math.floor(n / 12), m = n % 12; return [y && `${y} ${y === 1 ? 'year' : 'years'}`, m && `${m} ${m === 1 ? 'month' : 'months'}`].filter(Boolean).join(' ') || '0 months'; };
+const WHY = ['Looking for work', 'Studying', 'Caring for someone', 'Parental leave', 'Travelling', 'Unwell or recovering', 'Volunteering', 'Something else'];
+const opts = `<option value="">Month</option>${M.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}`; $('fm').innerHTML = $('tm').innerHTML = opts;
+$('why').innerHTML = WHY.map((w, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" id="why-${i}" value="${w}"><span>${w}</span></label>`).join('');
+let last = 0, items = [], editing = null, kind = 'job';
+const job = (title, firm, a, b) => items.push({ id: ++last, title, firm, a, b }), other = (why, a, b) => items.push({ id: ++last, why, a, b });
+function gaps() { const out = []; let from = null; for (let n = START; n <= END + 1; n++) { const free = n <= END && !items.some((x) => x.a <= n && (x.b ?? END) >= n); if (free && from === null) from = n; if (!free && from !== null) { out.push([from, n - 1]); from = null; } } return out; }
+function draw() {
+  const g = gaps(), pos = (a, b) => { const x = Math.max(a, START), y = Math.min(b ?? END, END); return x > y ? 'display:none' : `left:${(x - START) / SPAN * 100}%;width:${(y - x + 1) / SPAN * 100}%`; };
+  $('track').innerHTML = items.map((x) => `<i class="${x.why ? 'is-other' : ''}" style="${pos(x.a, x.b)}"></i>`).join('') + g.map(([a, b]) => `<i class="is-gap" style="${pos(a, b)}"></i>`).join('');
+  $('years').innerHTML = [0, 12, 24].map((n) => `<span style="left:${n / SPAN * 100}%">${short(START + n)}</span>`).join('') + '<span style="right:0">Now</span>';
+  $('bar').setAttribute('aria-label', g.length ? `Not covered: ${g.map(([a, b]) => range(a, b)).join(', ')}` : 'All 3 years are covered');
+  const rows = [...items.map((x) => ({ at: x.b ?? 1e6, a: x.a, x })), ...g.map(([a, b]) => ({ at: b, a, gap: [a, b] }))].sort((p, q) => q.at - p.at || q.a - p.a), empty = !items.length;
+  $('jobs').innerHTML = rows.map(({ x, gap }) => gap ? (empty ? '' : `<li class="gap"><span class="what"><b>${months(gap[1] - gap[0] + 1)} not covered</b><span class="ui-small">${range(...gap)}</span></span><button class="ui-btn" type="button" data-gap="${gap}">Fill this gap</button></li>`) : `<li data-id="${x.id}"><span class="what"><b>${ui.escape(x.why || x.title)}</b><span class="ui-small ui-muted">${x.why ? '' : `${ui.escape(x.firm)}, `}${range(x.a, x.b)}</span></span><span class="acts"><button class="ui-btn ui-btn--link" type="button" data-do="edit" aria-label="Change ${ui.escape(x.why || x.title)}">Change</button><button class="ui-btn ui-btn--link" type="button" data-do="drop" aria-label="Remove ${ui.escape(x.why || x.title)}">Remove</button></span></li>`).join(''); $('jobs').hidden = empty;
+  $('next').hidden = empty; $('add').classList.toggle('ui-btn--primary', empty); $('add').lastChild.textContent = empty ? 'Add your latest job' : 'Add a job';
+  if (empty && !$('nojob')) $('add').insertAdjacentHTML('afterend', '<button class="ui-btn ui-btn--lg" type="button" id="nojob">I did not work in this time</button>'); if (!empty) $('nojob')?.remove();
+}
+function view(w, focus) { ['list', 'form', 'done'].forEach((x) => { $(x).hidden = x !== w; }); if (w !== 'form') { $('h').textContent = 'Your work in the last 3 years'; $('lead').textContent = `${short(START)} to now, paid or unpaid, also the short jobs.`; $('lead').hidden = w === 'done'; } if (w === 'list') draw(); if (focus) $('h').focus(); }
+const setDates = (a, b) => { [['fm', 'fy', a], ['tm', 'ty', b]].forEach(([m, y, n]) => { $(m).value = n == null ? '' : n % 12 + 1; $(y).value = n == null ? '' : Math.floor(n / 12); }); };
+function still() { $('to-f').hidden = $('still').checked; }
+function open(k, x, dates) {
+  kind = k; editing = x || null; ['title', 'firm', 'fm', 'fy', 'tm', 'ty', 'why-0'].forEach((id) => { fault($(id), ''); }); ['title', 'firm'].forEach((id) => { $(id).value = x?.[id] || ''; }); document.querySelectorAll('[name=why]').forEach((r) => { r.checked = r.value === x?.why; });
+  document.querySelectorAll('[data-job]').forEach((f) => { f.hidden = k !== 'job'; }); $('why-f').hidden = k === 'job'; $('still-t').textContent = k === 'job' ? 'I still work here' : 'Until now';
+  const [a, b] = x ? [x.a, x.b] : dates || [null, null]; setDates(a, b); $('still').checked = x ? x.b === null : dates ? b === END : false; still();
+  view('form'); $('h').textContent = x ? (k === 'job' ? 'Change this job' : 'Change this time') : k === 'job' ? 'Add a job' : range(...dates); $('lead').hidden = k === 'job' || !!x; $('lead').innerHTML = 'If you had a job then, <button class="ui-link" type="button" id="asjob">add the job</button> instead.'; (k === 'job' ? $('title') : $('why-0')).focus({ preventScroll: true });
+  const j = $('asjob'); if (j) j.onclick = () => open('job', null, dates);
+}
+function read(m, y, name) { const mm = +$(m).value, t = $(y).value.trim(), yy = +t; if (!mm) return [null, m, `Choose the month ${name}`]; if (!/^\d{4}$/.test(t) || yy < 1950) return [null, y, 'Enter the year with 4 digits']; const n = ym(yy, mm); return n > END ? [null, y, 'This is in the future'] : [n]; }
+function save() {
+  const bad = [], no = (x, t) => { if (fault(x, t)) bad.push(x); }; ['fm', 'fy', 'tm', 'ty'].forEach((x) => fault($(x), ''));
+  if (kind === 'job') { no($('title'), $('title').value.trim() ? '' : 'Enter the job title'); no($('firm'), $('firm').value.trim() ? '' : 'Enter the employer, or Self-employed'); } else no($('why-0'), document.querySelector('[name=why]:checked') ? '' : 'Choose the one that fits best');
+  const f = read('fm', 'fy', 'it started'), t = $('still').checked ? [null] : read('tm', 'ty', 'it ended'); if (f[1]) no($(f[1]), f[2]); if (t[1]) no($(t[1]), t[2]);
+  if (!bad.length && t[0] !== null && t[0] < f[0]) no($('ty'), 'The end is before the start');
+  if (bad.length) { bad[0].focus(); return; }
+  const x = kind === 'job' ? { title: $('title').value.trim(), firm: $('firm').value.trim(), a: f[0], b: t[0] } : { why: document.querySelector('[name=why]:checked').value, a: f[0], b: t[0] }; let id;
+  if (editing) { Object.assign(editing, x); id = editing.id; } else { id = ++last; items.push({ id, ...x }); }
+  view('list'); ui.settle($('list')); const g = gaps(); (document.querySelector('[data-gap]') || $('next')).focus(); ui.say(g.length ? `Saved. Still not covered: ${g.map((q) => range(...q)).join(', ')}` : 'Saved. All 3 years are covered');
+}
+$('form').onsubmit = (e) => { e.preventDefault(); save(); };
+$('still').onchange = still; $('cancel').onclick = () => { const id = editing?.id; view('list'); (id && document.querySelector(`[data-id="${id}"] [data-do=edit]`) || $('add')).focus(); };
+$('add').onclick = () => { const g = gaps(); open('job', null, items.length && g.length ? g[g.length - 1] : null); };
+$('list').addEventListener('click', (e) => { if (e.target.closest('#nojob')) open('other', null, [START, END]); });
+$('jobs').onclick = (e) => {
+  const g = e.target.closest('[data-gap]'), b = e.target.closest('[data-do]'); if (g) { open('other', null, g.dataset.gap.split(',').map(Number)); return; } if (!b) return;
+  const i = items.findIndex((x) => x.id === +b.closest('li').dataset.id), x = items[i]; if (b.dataset.do === 'edit') { open(x.why ? 'other' : 'job', x); return; }
+  items.splice(i, 1); draw(); $('add').focus(); ui.toast(`${x.why || x.title} removed`, { action: 'Undo', onAction() { items.splice(i, 0, x); draw(); } });
+};
+$('next').onclick = () => { const g = gaps(); if (g.length) { const b = document.querySelector('[data-gap]'); b.focus(); ui.toast(`Fill ${range(...g[g.length - 1])} to go on`, { kind: 'warn' }); return; } view('done', true); const n = items.filter((x) => !x.why).length; $('sum').textContent = `${n} ${n === 1 ? 'job' : 'jobs'}${items.length > n ? `, ${items.length - n} other ${items.length - n === 1 ? 'period' : 'periods'}` : ''}`; };
+$('again').onclick = () => view('list', true);
+if (ui.state !== 'first-job') { job('Practice nurse', 'Wattle Grove Medical Centre', ym(2025, 6), null); job('Registered nurse', 'Northside Hospital', ym(2022, 3), ym(2025, 1)); }
+if (ui.state === 'all-covered') other('Caring for someone', ym(2025, 2), ym(2025, 5));
+if (ui.state === 'two-jobs-at-once') { job('Weekend sales assistant', 'Harbour Street Pharmacy', ym(2024, 9), ym(2025, 8)); }
+view('list');
+if (ui.state === 'filling-a-gap') open('other', null, gaps()[0]);
+if (ui.state === 'errors') { open('job'); $('title').value = 'Nurse'; setDates(ym(2025, 6), ym(2024, 6)); save(); $('firm').value = 'Northside Hospital'; save(); }
+</script>
+</body>
+</html>

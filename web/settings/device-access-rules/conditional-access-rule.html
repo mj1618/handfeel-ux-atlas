@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If-then access rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 960px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.pg { max-width: 760px; }
+.rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rules li { display: flex; align-items: center; gap: var(--sp-4); border-bottom: 1px solid var(--line); min-height: 64px; } .rules .go { flex: 1; min-width: 0; padding: 10px 4px; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; display: grid; } .rules .go:hover b { text-decoration: underline; } .rules .go span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.rules li.is-off b { color: var(--text-muted); font-weight: var(--fw-regular); }
+.part { display: grid; grid-template-columns: 72px 1fr; gap: var(--sp-5); } .part > h2 { font-size: var(--fs-20); line-height: 36px; } .part + .part { padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+.lines { display: grid; gap: var(--sp-4); min-width: 0; } .line { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: var(--sp-3); } .line > label { font-weight: var(--fw-medium); } .line .ui-help, .line .ui-error { grid-column: 2; }
+.ends { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-4); } .says { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .acts { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .back { justify-self: start; padding-block: 6px; margin-block: -6px calc(-1 * var(--sp-4) - 6px); }
+@media (max-width: 640px) { .part { grid-template-columns: 1fr; gap: var(--sp-2); } .line { grid-template-columns: 1fr; gap: 4px; } .line .ui-help, .line .ui-error { grid-column: 1; } .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg" id="v-list" hidden><div class="head"><h1 id="lh" tabindex="-1">Access rules</h1><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>New rule</button></div><ul class="rules" id="rules"></ul><p class="ui-muted">When several rules fit, the strictest one wins.</p></main>
+<main class="pg" id="v-form">
+  <a class="ui-link back" href="#rules" id="back">All rules</a>
+  <h1 id="fh" tabindex="-1"></h1>
+  <form id="f" class="pg" style="padding:0;margin:0">
+    <div class="part"><h2>If</h2><div class="lines">
+      <div class="line"><label for="who">Who</label><span class="ui-select"><select id="who"><option value="all">Everyone</option><option value="admin">Admins</option><option value="shop">Shop staff</option><option value="fin">Finance team</option></select></span></div>
+      <div class="line"><label for="but">But not</label><div class="ui-combo" id="butbox" data-ui-combo data-ui-multi><div class="ui-control"><input class="ui-input" id="but" placeholder="Add a person"></div><div class="ui-listbox" role="listbox" aria-label="People" id="butlist"></div></div></div>
+      <div class="line"><label for="dev">Device</label><span class="ui-select"><select id="dev"><option value="any">Any device</option><option value="new">A device we have not seen before</option><option value="own">Their own device</option><option value="unsafe">A company device that is not safe</option></select></span></div>
+      <div class="line"><label for="where">Where</label><span class="ui-select"><select id="where"><option value="any">Anywhere</option><option value="out">Outside our offices and shops</option><option value="abroad">Outside Australia</option></select></span></div>
+      <div class="line"><label for="what">Opens</label><span class="ui-select"><select id="what"><option value="any">Anything</option><option value="pay">Payroll and bank</option><option value="set">Settings</option></select></span></div>
+    </div></div>
+    <div class="part"><h2 id="then">Then</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="then" id="act">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="code"><span class="ui-choice__text"><span>Ask for a code</span><span class="ui-small ui-muted">From the app on their phone, once per device and day</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="safe"><span class="ui-choice__text"><span>Only let safe company devices in</span><span class="ui-small ui-muted">Encrypted, up to date, with a screen lock</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="block"><span class="ui-choice__text"><span>Block</span><span class="ui-small ui-muted">They see your name and how to ask for access</span></span></label></div></div>
+    <div class="ends"><p class="says" id="says" aria-live="polite"></p><div class="ui-alert ui-alert--bad" id="out" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">This would lock you out too</p><p>You could not come back to change it.</p></div><button class="ui-btn ui-btn--sm" type="button" id="notme">Leave me out</button></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary" id="save">Turn on rule</button><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="del">Delete rule</button></div></div>
+  </form></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+/* the company's access rules and one way to work out what they do */
+const PEOPLE = ['Mara Lindqvist', 'Priya Raman', 'Daniel Osei', 'Omar Haddad', 'Sofia Marino', 'Tom Baker', 'Wilhelmina van der Straaten-Okonkwo'], ME = 'Mara Lindqvist';
+let RULES = [
+  { who: 'all', but: ['Omar Haddad'], dev: 'new', where: 'any', what: 'any', act: 'code', on: true }, { who: 'all', but: [], dev: 'any', where: 'any', what: 'pay', act: 'safe', on: true },
+  { who: 'all', but: [], dev: 'unsafe', where: 'out', what: 'any', act: 'block', on: true }, { who: 'shop', but: [], dev: 'any', where: 'out', what: 'any', act: 'block', on: false }];
+let at = 0;
+const W = { all: 'Everyone', admin: 'Admins', shop: 'Shop staff', fin: 'The finance team' }, D = { any: '', new: ' on a device we have not seen before', own: ' on their own device', unsafe: ' on a company device that is not safe' }, P = { any: '', out: ' outside our offices and shops', abroad: ' outside Australia' }, O = { any: '', pay: ' who opens payroll or the bank', set: ' who opens settings' }, A = { code: 'is asked for a code', safe: 'gets in only with a safe company device', block: 'is blocked' }, AM = { code: 'are asked for a code', safe: 'get in only with a safe company device', block: 'are blocked' };
+const names = (l) => l.length < 3 ? l.join(' and ') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+const plural = (r) => r.who === 'admin' || r.who === 'shop';
+const cond = (r) => `${plural(r) ? O[r.what].replace('opens', 'open') : O[r.what]}${D[r.dev]}${P[r.where]}`;
+const title = (r) => ({ code: 'Ask for a code', safe: 'Safe company devices only', block: 'Block' })[r.act] + ({ any: '', new: ' on new devices', own: ' on own devices', unsafe: ' on unsafe devices' })[r.dev] + P[r.where].replace(' our offices and shops', ' work places') + ({ any: '', pay: ' for payroll and bank', set: ' for settings' })[r.what];
+const says = (r) => `${W[r.who]}${r.but.length ? `, except ${names(r.but)},` : ''}${cond(r)} ${plural(r) ? AM[r.act] : A[r.act]}.`;
+const read = () => ({ who: $('#who').value, but: $('#butbox').uiValue ? [].concat($('#butbox').uiValue) : [], dev: $('#dev').value, where: $('#where').value, what: $('#what').value, act: $('input[name=a]:checked')?.value || 'code' });
+const locksMe = (r) => r.act === 'block' && ['all', 'admin'].includes(r.who) && r.dev === 'any' && r.where === 'any' && r.what !== 'pay' && !r.but.includes(ME);
+function tell() { const r = read(); $('#says').innerHTML = esc(says(r)).replace(/(is asked for a code|are asked for a code|gets? in only with a safe company device|is blocked|are blocked)/, '<b>$1</b>'); $('#out').hidden = !locksMe(r); $('#save').toggleAttribute('disabled', locksMe(r)); }
+function list() { $('#rules').innerHTML = RULES.map((r, i) => `<li class="${r.on ? '' : 'is-off'}"><button class="go" data-i="${i}"><b>${esc(title(r))}</b><span>${esc(says(r))}</span></button><input class="ui-switch" type="checkbox" role="switch" data-i="${i}" aria-label="${esc(title(r))}" ${r.on ? 'checked' : ''}></li>`).join('') || '<li><p class="ui-muted">No rules yet. Everyone with a password gets in from any device.</p></li>'; }
+function show(v, focus) { $('#v-list').hidden = v !== 'list'; $('#v-form').hidden = v !== 'form'; if (v === 'list') list(); if (focus) $(v === 'list' ? '#lh' : '#fh').focus(); scrollTo(0, 0); }
+function edit(i, focus = true) {
+  at = i; const r = RULES[i] || { who: 'all', but: [], dev: 'any', where: 'any', what: 'any', act: 'code' };
+  $('#fh').textContent = RULES[i] ? title(r) : 'New rule'; $('#save').textContent = RULES[i]?.on ? 'Save rule' : 'Turn on rule'; $('#del').hidden = !RULES[i];
+  for (const k of ['who', 'dev', 'where', 'what']) $('#' + k).value = r[k]; $(`input[value=${r.act}]`).checked = true; $('#butbox').uiSet(r.but); show('form', focus); tell();
+}
+$('#butlist').innerHTML = PEOPLE.map((p) => `<div class="ui-option" role="option" data-value="${p}"><span class="ui-option__text">${p}${p === ME ? ' (you)' : ''}</span>${ui.icon('check').replace('ui-icon', 'ui-icon ui-option__check')}</div>`).join('');
+$('#f').addEventListener('change', tell); $('#f').addEventListener('ui:change', tell);
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const r = { ...read(), on: true }, was = [...RULES], isNew = !RULES[at]; if (isNew) RULES.push(r); else RULES[at] = r; show('list', true); ui.settle($('#rules')); ui.toast(isNew ? 'Rule is on, from the next sign-in' : 'Rule saved', { action: 'Undo', onAction() { RULES = was; list(); } }); });
+$('#notme').onclick = () => { $('#butbox').uiSet([...read().but, ME]); tell(); $('#save').focus(); };
+$('#del').onclick = () => { const was = [...RULES]; RULES.splice(at, 1); show('list', true); ui.toast('Rule deleted', { action: 'Undo', onAction() { RULES = was; list(); } }); };
+$('#new').onclick = () => edit(-1); $('#cancel').onclick = () => show('list', true); $('#back').onclick = (e) => { e.preventDefault(); show('list', true); };
+$('#rules').addEventListener('click', (e) => { const b = e.target.closest('.go'); if (b) edit(+b.dataset.i); });
+$('#rules').addEventListener('change', (e) => { const r = RULES[+e.target.dataset.i]; r.on = e.target.checked; e.target.closest('li').classList.toggle('is-off', !r.on); ui.toast(`${title(r)}: ${r.on ? 'on' : 'off'}`); });
+addEventListener('load', () => queueMicrotask(() => { if (ui.state === 'all-rules') show('list'); else { edit(ui.state === 'new-rule' ? -1 : 0, false); if (ui.state === 'would-lock-you-out') { $('#dev').value = 'any'; $('input[value=block]').checked = true; tell(); } } }));
+</script>
+</body>
+</html>

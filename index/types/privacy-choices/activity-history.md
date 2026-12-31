@@ -90,6 +90,8 @@ The time goes to the second line of the entry, and the cross stays at the right 
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - Alternative to [Personal data overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/personal-data-overview.md): Every fact kept about you in a row: why, who sees it, and Correct or Delete.
+- Alternative to [History page by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/history-by-day.md) in Back, forward and history: Everything you opened, one list under a heading per day, with search and removal.
+- Alternative to [Clear history by time span](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/clear-history.md) in Back, forward and history: Choose the last hour, today, a week or everything, see how many pages go, and clear them.
 
 ## Tested by agents, not by people
 

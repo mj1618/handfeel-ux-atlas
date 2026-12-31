@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a medicine by name</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 640px; }
+.stack { gap: var(--sp-6); }
+.pills { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--sp-3); align-items: end; } .t + .t { margin-top: var(--sp-2); } #times { display: block; }
+.sum { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: flex; gap: var(--sp-4); align-items: center; flex-wrap: wrap; } .sum > .pic { width: 64px; flex: none; } .sum p { flex: 1 1 200px; } .sum b { display: block; font-size: var(--fs-16); line-height: 24px; }
+.mine { list-style: none; margin: 0; padding: 0; } .mine li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); align-items: center; }
+.ui-radio-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+#scan { justify-self: start; }
+@media (max-width: 640px) { .sum .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="stack" id="f" novalidate><h1 class="h1" tabindex="-1">Add a medicine</h1>
+    <div class="ui-field"><label class="ui-label" for="med">Name on the pack</label><div class="ui-combo" data-ui-combo data-ui-create="Not in the list: use “{}”" id="combo"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="med" placeholder="Such as ramipril" autocomplete="off"></div><div class="ui-listbox" role="listbox" aria-label="Medicines" id="opts"></div></div></div>
+    <div class="ui-alert ui-alert--info" id="dup" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="dup-t"></p><p>Has the strength changed? Then change that one, so you do not take it twice.</p></div><button class="ui-btn ui-btn--sm" type="button" id="dup-b">Show my medicines</button></div>
+    <div class="stack" id="rest" hidden>
+      <div class="ui-field" id="formf" hidden><label class="ui-label" for="form">What is it?</label><span class="ui-select"><select id="form"><option>tablet</option><option>capsule</option><option>spoon of liquid</option><option>drop</option><option>puff</option></select></span></div>
+      <div class="ui-field"><span class="ui-label" id="sl">Strength</span><div class="pills" role="group" aria-labelledby="sl" id="str"></div><div class="ui-control" id="ownf" hidden><input class="ui-input" id="own" placeholder="Such as 5 mg" aria-label="Strength"></div><p class="ui-error" id="se" hidden>Choose the strength. It is beside the name on the pack.</p></div>
+      <div class="ui-field"><label class="ui-label" for="often">When do you take it?</label><span class="ui-select"><select id="often"><option value="1">Once a day</option><option value="2">Twice a day</option><option value="3">3 times a day</option><option value="need">Only when I need it</option></select></span></div>
+      <div id="times"></div>
+      <div class="ui-field"><label class="ui-label" for="stock"><span id="stl"></span> <span class="ui-label__hint">Optional</span></label><input class="ui-input ui-input--num" id="stock" inputmode="numeric" style="max-width:140px"><p class="ui-help" id="lasts" role="status"></p></div>
+      <div class="sum"><span class="pic" id="pic"></span><p class="p" id="sum" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg">Add medicine</button></div>
+    </div></form>
+  <section class="stack" id="list" hidden><div class="head"><h1 class="h1" id="lt" tabindex="-1">My medicines</h1><button class="ui-btn" id="more"><i data-ui-icon="plus"></i>Add a medicine</button></div><div class="ui-alert ui-alert--bad" id="warn" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="w-t"></p><p id="w-p"></p></div></div><ul class="mine" id="mine"></ul></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Example data. A real product takes doses and clashes from a licensed medicines database. */
+const MEDS = {
+  warfarin: ['Warfarin', 'tablet', ['1 mg', '3 mg', '5 mg'], 'Stops blood clots'],
+  ramipril: ['Ramipril', 'capsule', ['1.25 mg', '2.5 mg', '5 mg', '10 mg'], 'Lowers blood pressure'],
+  metformin: ['Metformin', 'tablet', ['500 mg', '850 mg', '1,000 mg'], 'Lowers blood sugar'],
+  ibuprofen: ['Ibuprofen', 'tablet', ['200 mg', '400 mg'], 'Pain and swelling'],
+  paracetamol: ['Paracetamol', 'tablet', ['500 mg'], 'Pain and fever'],
+  aspirin: ['Aspirin', 'tablet', ['75 mg', '300 mg'], 'Thins the blood'],
+  amoxicillin: ['Amoxicillin', 'capsule', ['250 mg', '500 mg'], 'Antibiotic, a penicillin'],
+  clarithromycin: ['Clarithromycin', 'tablet', ['250 mg', '500 mg'], 'Antibiotic'],
+  omeprazole: ['Omeprazole', 'capsule', ['10 mg', '20 mg', '40 mg'], 'Less stomach acid'],
+  furosemide: ['Furosemide', 'tablet', ['20 mg', '40 mg'], 'Removes water'],
+  simvastatin: ['Simvastatin', 'tablet', ['10 mg', '20 mg', '40 mg'], 'Lowers cholesterol'],
+  salbutamol: ['Salbutamol', 'inhaler', ['100 micrograms'], 'Opens the airways'],
+  alcohol: ['Alcohol', '', [], ''], grapefruit: ['Grapefruit juice', '', [], ''],
+};
+/* level 3 do not combine, 2 take care, 1 good to know: [what happens, what to do] */
+const CLASH = {
+  'ibuprofen warfarin': [3, 'Serious bleeding, often in the stomach', 'Take paracetamol for the pain instead'],
+  'aspirin warfarin': [3, 'Serious bleeding', 'Take both only if a heart doctor has said so'],
+  'clarithromycin warfarin': [3, 'Warfarin gets much stronger, with a risk of bleeding', 'Ask for another antibiotic'],
+  'clarithromycin simvastatin': [3, 'Severe muscle damage', 'Stop simvastatin until the antibiotic is finished'],
+  'grapefruit simvastatin': [3, 'Muscle damage', 'Do not drink grapefruit juice'],
+  'ibuprofen ramipril': [2, 'Blood pressure rises and the kidneys work harder', 'Check blood pressure and kidneys after a week'],
+  'furosemide ramipril': [2, 'Blood pressure can drop at the first doses', 'Take the first dose at bedtime and get up slowly'],
+  'aspirin ibuprofen': [2, 'Aspirin protects the heart less, and the stomach suffers', 'Ask a pharmacist how far apart to take them'],
+  'alcohol warfarin': [2, 'Warfarin becomes stronger or weaker', 'One or two drinks at most, and never a lot at once'],
+  'alcohol metformin': [2, 'Blood sugar can fall too low', 'Drink little, and only with food'],
+  'alcohol ibuprofen': [2, 'The stomach can bleed', 'Leave out alcohol while in pain'],
+  'ibuprofen metformin': [1, 'Matters only when the kidneys are weak', 'Nothing for a few days of use'],
+  'metformin ramipril': [1, 'Blood sugar can fall a little more', 'Measure your blood sugar as usual'],
+  'paracetamol warfarin': [1, 'Warfarin can get a little stronger after several days', 'Have the blood tested after a week of daily use'],
+};
+const LEVEL = { 3: ['Do not combine', 'bad'], 2: ['Take care', 'warn'], 1: ['Good to know', ''] };
+const clash = (a, b) => { const c = CLASH[[a, b].sort().join(' ')]; return c && { a, b, level: c[0], what: c[1], fix: c[2] }; };
+const badge = (n) => `<span class="ui-badge${LEVEL[n][1] ? ` ui-badge--${LEVEL[n][1]}` : ''}">${LEVEL[n][0]}</span>`;
+const nameOf = (id) => MEDS[id][0];
+
+/* ---- this option ---- */
+/* A drawing of the medicine: shape, one or two colours, letters, a line to break it */
+const HUE = { White: '0.98 0 0', Yellow: '0.9 0.13 98', Orange: '0.78 0.15 62', Pink: '0.82 0.09 0', Red: '0.6 0.19 27', Brown: '0.55 0.08 55', Green: '0.72 0.12 150', Blue: '0.65 0.13 245', Grey: '0.75 0.005 250' };
+const SHAPES = { round: 'Round', oval: 'Oval', capsule: 'Capsule', long: 'Long', square: 'Square', liquid: 'Liquid', drops: 'Drops', inhaler: 'Inhaler', cream: 'Cream', injection: 'Injection' };
+function pill({ shape = 'round', c1 = 'White', c2 = c1, text = '', line = false }) {
+  const a = `oklch(${HUE[c1]})`, b = `oklch(${HUE[c2]})`, s = 'stroke="oklch(0.45 0.02 250)" stroke-width="1.5" stroke-linejoin="round"', dark = ['Red', 'Brown', 'Blue'].includes(c1), cut = `<path d="M60 18v44" ${s} stroke-width="2" opacity=".6"/>`;
+  const body = { round: `<circle cx="60" cy="40" r="28" fill="${a}" ${s}/>`, oval: `<ellipse cx="60" cy="40" rx="42" ry="25" fill="${a}" ${s}/>`, long: `<rect x="12" y="23" width="96" height="34" rx="17" fill="${a}" ${s}/>`, square: `<rect x="34" y="14" width="52" height="52" rx="9" fill="${a}" ${s}/>`,
+    capsule: `<path d="M60 22H29a18 18 0 0 0 0 36h31z" fill="${a}" ${s}/><path d="M60 22h31a18 18 0 0 1 0 36H60z" fill="${b}" ${s}/><path d="M28 29h24M68 29h24" stroke="oklch(1 0 0)" stroke-width="3" stroke-linecap="round" opacity=".55"/>`,
+    liquid: `<path d="M48 14h24v10l8 9v33a5 5 0 0 1-5 5H45a5 5 0 0 1-5-5V33l8-9z" fill="${a}" ${s}/><rect x="46" y="6" width="28" height="10" rx="2" fill="oklch(0.95 0 0)" ${s}/><rect x="40" y="42" width="40" height="18" fill="oklch(0.98 0 0)" ${s}/>`,
+    drops: `<path d="M60 10c12 17 20 26 20 37a20 20 0 0 1-40 0c0-11 8-20 20-37z" fill="${a}" ${s}/>`, inhaler: `<rect x="48" y="6" width="22" height="26" rx="4" fill="oklch(0.9 0 0)" ${s}/><path d="M44 24h30v46H26V52h18z" fill="${a}" ${s}/>`,
+    cream: `<path d="M20 24l64 6v20l-64 6z" fill="${a}" ${s}/><rect x="84" y="32" width="16" height="16" rx="3" fill="oklch(0.95 0 0)" ${s}/><path d="M20 20v40" ${s} stroke-width="4"/>`, injection: `<rect x="36" y="30" width="48" height="20" rx="3" fill="${a}" ${s}/><path d="M84 40h26M36 40H18M18 30v20M52 30v7M64 30v7" fill="none" ${s}/>` }[shape];
+  const plain = ['round', 'oval', 'long', 'square'].includes(shape), label = plain || shape === 'capsule' ? esc(text) : '';
+  return `<svg viewBox="0 0 120 80" role="img" aria-label="${SHAPES[shape]}, ${c1.toLowerCase()}${c2 !== c1 && shape === 'capsule' ? ` and ${c2.toLowerCase()}` : ''}">${body}${plain && line ? cut : ''}${label ? `<text x="${shape === 'capsule' ? 40 : 60}" y="${shape === 'capsule' ? 48 : 46}" text-anchor="middle" font-size="${label.length > 3 ? 12 : 16}" font-weight="600" fill="${dark ? 'oklch(1 0 0)' : 'oklch(0.3 0.02 250)'}">${label}</text>` : ''}</svg>`;
+}
+
+const LOOK = { ramipril: { shape: 'capsule', c1: 'Orange', c2: 'White' }, warfarin: { c1: 'Blue', line: true }, metformin: { shape: 'long' }, amoxicillin: { shape: 'capsule', c1: 'Red', c2: 'Yellow' }, omeprazole: { shape: 'capsule', c1: 'Pink', c2: 'Brown' }, ibuprofen: { c1: 'Pink' }, simvastatin: { shape: 'oval', c1: 'Pink' }, salbutamol: { shape: 'inhaler', c1: 'Blue' }, furosemide: { line: true } };
+const UNIT = { salbutamol: 'puff' }, START = { 1: ['8:00 am'], 2: ['8:00 am', '8:00 pm'], 3: ['8:00 am', '2:00 pm', '8:00 pm'] };
+let mine = [{ id: 'warfarin', name: 'Warfarin', str: '3 mg', say: '1 tablet at 6:00 pm' }, { id: 'metformin', name: 'Metformin', str: '500 mg', say: '1 tablet at 8:00 am and 6:00 pm' }], id = '', name = '', str = '';
+$('opts').innerHTML = Object.keys(MEDS).filter((k) => MEDS[k][1]).map((k) => `<div class="ui-option" role="option" data-value="${k}"><span class="ui-two"><span>${nameOf(k)}</span><small>${MEDS[k][3]}</small></span><span class="ui-option__end">${MEDS[k][1]}</span></div>`).join('');
+const unit = (n = 1) => { const u = id ? UNIT[id] || MEDS[id][1] : $('form').value; return n === 1 ? u : u.startsWith('spoon') ? u.replace('spoon', 'spoons') : `${u}s`; };
+const rows = () => [...$('times').querySelectorAll('.t')].map((r) => ({ at: r.querySelector('[data-ui-time] input').value.trim(), n: Math.max(1, Number(r.querySelector('[type=number]').value) || 1) }));
+const join = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+function choose(k, label) {
+  id = MEDS[k] ? k : ''; name = id ? nameOf(id) : label; str = ''; const has = mine.find((m) => m.name.toLowerCase() === (name || '').toLowerCase());
+  $('dup').hidden = !has; if (has) $('dup-t').textContent = `You already have ${has.name.toLowerCase()} ${has.str}`; $('rest').hidden = !name || !!has; if ($('rest').hidden) return;
+  $('formf').hidden = !!id; $('ownf').hidden = !!id; $('str').hidden = !id; $('own').value = ''; $('se').hidden = true;
+  if (id) { const s = MEDS[id][2]; if (s.length === 1) str = s[0]; $('str').innerHTML = s.map((x) => `<button class="ui-btn ui-btn--toggle" type="button" aria-pressed="${x === str}">${x}</button>`).join(''); }
+  times(); tell();
+}
+function times() { const o = $('often').value; $('times').hidden = o === 'need'; $('times').innerHTML = o === 'need' ? '' : START[o].map((t, i) => `<div class="t"><div class="ui-field"><label class="ui-label" for="t${i}">Time</label><div class="ui-combo" data-ui-time="15"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="t${i}" data-value="${t}" value="${t}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div><div class="ui-field"><label class="ui-label" for="n${i}">How many</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="n${i}" type="number" min="1" max="12" value="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div>`).join(''); }
+const plan = () => { const r = rows(); return $('often').value === 'need' ? 'Only when needed' : r.every((x) => x.n === r[0].n) ? `${r[0].n} ${unit(r[0].n)} at ${join(r.map((x) => x.at))}` : join(r.map((x) => `${x.n} at ${x.at}`)); };
+function tell() {
+  const n = Number($('stock').value), day = $('often').value === 'need' ? 0 : rows().reduce((a, x) => a + x.n, 0); $('stl').textContent = `How many ${unit(2)} do you have?`;
+  const d = Math.floor(n / day), last = day && D.addDays(D.today(), d - 1), warnOn = day && D.addDays(last, -7);
+  $('lasts').textContent = !(n > 0) || !day ? 'Then we tell you a week before they run out.' : d < 1 ? 'Not enough for one day.' : d > 7 ? `Enough until ${D.text(last)}. We remind you on ${D.text(warnOn)}.` : `Enough until ${D.text(last)}. Order more now.`;
+  $('sum').innerHTML = `<b>${esc(name)} ${esc(id ? str : $('own').value)}</b>${plan()}`; $('pic').innerHTML = pill(LOOK[id] || {});
+}
+function show(on) { $('f').hidden = on; $('list').hidden = !on; if (on) $('mine').innerHTML = mine.map((m) => `<li>${pill(LOOK[m.id] || {})}<span class="ui-two ui-two--wrap"><b>${esc(m.name)} ${esc(m.str)}</b><small>${esc(m.say)}</small></span></li>`).join(''); }
+$('combo').addEventListener('ui:change', (e) => { choose(e.detail.value, e.detail.chosen?.[0]?.label || $('med').value.trim()); });
+$('str').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; str = b.textContent; for (const x of $('str').children) x.setAttribute('aria-pressed', x === b); $('se').hidden = true; tell(); });
+$('often').addEventListener('change', () => { times(); tell(); }); $('form').addEventListener('change', tell); $('f').addEventListener('input', () => name && tell()); $('times').addEventListener('ui:change', tell);
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!name || $('rest').hidden) return $('med').focus(); if (!id) str = $('own').value.trim();
+  if (!str) { $('se').hidden = false; return (id ? $('str').firstElementChild : $('own')).focus(); } if ($('times').querySelector('[aria-invalid=true]')) return $('times').querySelector('[aria-invalid=true]').focus();
+  const c = id && mine.map((m) => m.id && clash(id, m.id)).filter(Boolean).sort((a, b) => b.level - a.level)[0], new1 = { id, name, str, say: plan() }; mine.push(new1); show(true);
+  $('warn').hidden = !(c && c.level === 3); if (c) { $('w-t').textContent = `Do not take ${name.toLowerCase()} with ${nameOf(c.b).toLowerCase()} yet`; $('w-p').textContent = `${c.what}. Call your pharmacist first.`; }
+  $('lt').focus(); ui.toast(`${name} added`, { action: 'Undo', onAction() { mine = mine.filter((m) => m !== new1); $('warn').hidden = true; show(true); } });
+});
+$('more').addEventListener('click', () => { $('combo').uiSet(''); $('med').value = ''; $('often').value = '1'; $('stock').value = ''; choose('', ''); show(false); $('med').focus(); });
+$('dup-b').addEventListener('click', () => { show(true); $('lt').focus(); });
+addEventListener('load', () => {
+  const s = ui.state, set = (k) => { $('combo').uiSet(k); choose(k); };
+  if (s === 'default' || s === 'only-when-needed') { set(s === 'default' ? 'ramipril' : 'paracetamol'); if (s === 'default') { str = '5 mg'; for (const x of $('str').children) x.setAttribute('aria-pressed', x.textContent === str); $('stock').value = 28; } else { $('often').value = 'need'; times(); } tell(); }
+  if (s === 'not-in-the-list') { $('med').value = 'Moss & Fern sleep drops'; choose('', 'Moss & Fern sleep drops'); $('form').value = 'drop'; tell(); }
+  if (s === 'already-have-it') set('metformin');
+  if (s === 'added') { mine.push({ id: 'ramipril', name: 'Ramipril', str: '5 mg', say: '1 capsule at 8:00 am' }); show(true); }
+});
+</script>
+</body>
+</html>

@@ -85,6 +85,8 @@ Swatches 36 px in targets of at least 44 by 52, still five in a row. A palette o
 - [Text colour menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
 - Alternative to [Icon picker with colour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/icon-and-colour-picker.md) in Emoji and icon pickers: A small set of matching icons with a colour, shown at once in the real list.
+- Alternative to [Gradient editor with stops on a bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-stop-bar.md) in Fields for design values: The gradient lies on a bar. Press it to add a colour, drag to move one, pull it off to remove.
+- Alternative to [Freeform gradient with colour points](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/gradient-colour-points.md) in Fields for design values: Click anywhere on the picture to put a colour there; the colours melt into each other.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household members list with change links</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; background: var(--surface); }
+.q { max-width: 640px; margin-inline: auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.q > * { min-width: 0; }
+.q h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.q h1:focus { outline: none; }
+.lead { margin: 6px 0 0; color: var(--text-muted); }
+.q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q .ask { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); padding: 0; margin: 0 0 4px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .q { padding: 20px 16px 40px; gap: 24px; } .q h1 { font-size: 22px; } .go > .ui-btn--primary { flex: 1; } }
+.people { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.people li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.people .who { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; }
+.people b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.acts { display: flex; gap: 16px; }
+.born { display: grid; grid-template-columns: 72px minmax(0, 1fr) 96px; gap: 12px; max-width: 360px; margin-top: 4px; }
+.born .ui-label { font-weight: 400; }
+.who-form { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+</style>
+</head>
+<body>
+<main class="q">
+  <div><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></div>
+  <section id="list" class="ui-stack ui-stack--lg">
+    <ul class="people" id="people"></ul>
+    <div class="go"><button class="ui-btn ui-btn--lg" type="button" id="add"><i data-ui-icon="plus"></i>Add a person</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="next">That is everyone</button></div>
+  </section>
+  <form id="form" class="who-form" hidden novalidate>
+    <div class="ui-field"><label class="ui-label" for="name">Full name</label><input class="ui-input" id="name" autocomplete="off"></div>
+    <div class="ui-field" id="rel-f"><label class="ui-label" for="rel">Relationship to you</label><span class="ui-select"><select id="rel"></select></span></div>
+    <fieldset id="born"><legend class="ui-label" style="padding:0">Date of birth</legend><div class="born">
+      <div><label class="ui-label" for="d">Day</label><input class="ui-input" id="d" inputmode="numeric" maxlength="2"></div>
+      <div><label class="ui-label" for="m">Month</label><span class="ui-select"><select id="m"></select></span></div>
+      <div><label class="ui-label" for="y">Year</label><input class="ui-input" id="y" inputmode="numeric" maxlength="4"></div></div></fieldset>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Add person</button><button class="ui-btn ui-btn--lg" type="button" id="cancel">Cancel</button></div>
+  </form>
+  <section id="done" hidden><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="total"></p><p id="names"></p></div><button class="ui-btn ui-btn--sm" id="again" type="button">Change</button></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const icon = (n) => ui.icon(n, 'sm');
+/** Put a message under a field, or take it away. The field is described by it. */
+function fault(input, text) {
+  const id = `${input.id}-e`; let p = $(id); const f = input.closest('.ui-field, fieldset');
+  if (!text) { input.removeAttribute('aria-invalid'); if (p) { p.remove(); input.setAttribute('aria-describedby', (input.getAttribute('aria-describedby') || '').replace(id, '').trim()); if (!input.getAttribute('aria-describedby')) input.removeAttribute('aria-describedby'); } return false; }
+  if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = id; f.append(p); input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${id}`.trim()); }
+  p.innerHTML = `${icon('alert')}<span>${ui.escape(text)}</span>`; input.setAttribute('aria-invalid', true); return true;
+}
+const REL = ['Husband or wife', 'Partner', 'Son or daughter', 'Stepchild', 'Foster child', 'Mother or father', 'Brother or sister', 'Grandchild', 'Grandparent', 'Other relative', 'Friend or housemate', 'Lodger', 'Carer'];
+const M = ui.date.MONTHS, today = ui.date.today();
+$('rel').innerHTML = `<option value="">Choose</option>${REL.map((r) => `<option>${r}</option>`).join('')}`;
+$('m').innerHTML = `<option value="">Choose</option>${M.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}`;
+let people = [{ id: 1, name: 'Priya Nair', you: true, born: '1985-04-12' }], editing = null, last = 1;
+const family = [{ name: 'Daniel Nair', rel: 'Husband or wife', born: '1983-09-03' }, { name: 'Maya Nair', rel: 'Son or daughter', born: '2017-06-21' }, { name: 'Leela Raghunathan-Nair', rel: 'Mother or father', born: '1955-01-30' }];
+const put = (p) => people.push({ ...p, id: ++last });
+const age = (iso) => { const [y, m, d] = iso.split('-').map(Number); return today.getFullYear() - y - (today.getMonth() + 1 < m || (today.getMonth() + 1 === m && today.getDate() < d) ? 1 : 0); };
+const when = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${M[m - 1]} ${y}`; };
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const heading = (t, lead, focus) => { $('h').textContent = t; $('lead').textContent = lead; $('lead').hidden = !lead; if (focus) $('h').focus(); };
+function view(which, focus) { $('list').hidden = which !== 'list'; $('form').hidden = which !== 'form'; $('done').hidden = which !== 'done'; if (which !== 'form') heading('Who lives in your home?', which === 'done' ? '' : 'Count babies, lodgers and anyone away for less than 6 months.', focus); if (which === 'list') draw(); }
+function draw() {
+  $('people').innerHTML = people.map((p) => `<li data-id="${p.id}"><span class="who"><b>${ui.escape(p.name)}</b><span class="ui-small ui-muted">${p.you ? 'You' : p.rel}, ${age(p.born) < 1 ? 'under 1' : age(p.born)}</span></span><span class="acts"><button class="ui-btn ui-btn--link" type="button" data-do="edit" aria-label="Change ${ui.escape(p.name)}">Change</button>${p.you ? '' : `<button class="ui-btn ui-btn--link" type="button" data-do="drop" aria-label="Remove ${ui.escape(p.name)}">Remove</button>`}</span></li>`).join('');
+  $('next').textContent = people.length === 1 ? 'I live alone' : 'That is everyone';
+}
+const editOf = (id) => document.querySelector(`[data-id="${id}"] [data-do=edit]`);
+function open(p) {
+  editing = p || null; ['name', 'd', 'y', 'rel', 'm'].forEach((k) => { $(k).value = ''; fault($(k), ''); }); $('rel-f').hidden = !!p?.you;
+  if (p) { const [y, m, d] = p.born.split('-').map(Number); $('name').value = p.name; $('rel').value = p.rel || ''; $('d').value = d; $('m').value = m; $('y').value = y; }
+  $('save').textContent = p ? 'Save changes' : 'Add person'; view('form'); heading(p ? (p.you ? 'Your details' : `Change ${p.name}`) : `Person ${people.length + 1}`, ''); $('name').focus();
+}
+$('add').onclick = () => open();
+$('cancel').onclick = () => { const id = editing?.id; view('list'); (id ? editOf(id) : $('add')).focus(); };
+$('people').onclick = (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const id = +b.closest('li').dataset.id, i = people.findIndex((p) => p.id === id), p = people[i];
+  if (b.dataset.do === 'edit') { open(p); return; }
+  people.splice(i, 1); draw(); editOf(people[Math.min(i, people.length - 1)].id).focus();
+  ui.toast(`${p.name} removed`, { action: 'Undo', onAction() { people.splice(Math.min(i, people.length), 0, p); draw(); } });
+};
+function birthday() { // one message for the three boxes, on the box that is wrong
+  const D = $('d').value.trim(), Y = $('y').value.trim(), d = +D, m = +$('m').value, y = +Y, days = m && y ? new Date(y, m, 0).getDate() : 31;
+  const t = !D && !m && !Y ? ['d', 'Enter the date of birth'] : !(d >= 1 && d <= 31) ? ['d', 'Enter the day, 1 to 31'] : !m ? ['m', 'Choose the month'] : !(y > 1900 && Y.length === 4) ? ['y', 'Enter the year with 4 digits'] : d > days ? ['d', `${M[m - 1]} ${y} has ${days} days`] : new Date(y, m - 1, d) > today ? ['y', 'This date is in the future'] : null;
+  ['d', 'm', 'y'].forEach((k) => fault($(k), t && t[0] === k ? t[1] : '')); return t && $(t[0]);
+}
+function save() {
+  const bad = [fault($('name'), $('name').value.trim() ? '' : 'Enter a name') && $('name'), !editing?.you && fault($('rel'), $('rel').value ? '' : 'Choose a relationship') && $('rel'), birthday()].filter(Boolean);
+  if (bad.length) { bad[0].focus(); return; }
+  const born = `${$('y').value.trim()}-${String($('m').value).padStart(2, '0')}-${String(+$('d').value).padStart(2, '0')}`, name = $('name').value.trim(), same = people.find((p) => p !== editing && p.name.toLowerCase() === name.toLowerCase() && p.born === born);
+  if (same) { fault($('name'), `${same.name}, born ${when(born)}, is already on the list`); $('name').focus(); return; }
+  const now = editing, p = { name, rel: $('rel').value, born }; if (now) Object.assign(now, now.you ? { name, born } : p); else put(p);
+  view('list'); ui.settle($('list')); (now ? editOf(now.id) : $('add')).focus(); ui.say(now ? `${name} saved` : `${name} added. ${count(people.length, 'person', 'people')} on the list`);
+}
+$('form').onsubmit = (e) => { e.preventDefault(); save(); };
+function finish() { const kids = people.filter((p) => age(p.born) < 18).length, big = people.length - kids; view('done', true); $('total').textContent = people.length === 1 ? 'You live alone' : `${people.length} people: ${count(big, 'adult', 'adults')}${kids ? ` and ${count(kids, 'child', 'children')}` : ''}`; $('names').textContent = people.map((p) => p.name).join(', '); }
+$('next').onclick = finish; $('again').onclick = () => view('list', true);
+if (ui.state !== 'only-you') family.forEach(put);
+if (ui.state === 'nine-people') ['Arun Nair|Brother or sister|1988-02-14', 'Sophie Tran|Other relative|1990-11-05', 'Isla Tran-Nair|Other relative|2026-10-02', 'Tom Whitfield|Lodger|1996-07-19', 'Grace Okonkwo|Carer|1979-12-28'].forEach((x) => { const [name, rel, born] = x.split('|'); put({ name, rel, born }); });
+view('list');
+if (ui.state === 'adding') open();
+if (ui.state === 'errors') { open(); $('name').value = 'Arun Nair'; $('d').value = '31'; $('m').value = '2'; $('y').value = '1988'; save(); }
+if (ui.state === 'finished') finish();
+</script>
+</body>
+</html>

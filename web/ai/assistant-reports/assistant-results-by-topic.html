@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the help assistant could not solve, by topic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .page { width: min(1200px, 100% - 64px); margin-inline: auto; padding-block: 28px 72px; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; } .head h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 860px) { .page { width: calc(100% - 32px); padding-top: 16px; } .head { margin-bottom: 16px; } .head > div:first-child { flex-basis: 100%; } .head h1 { font-size: 22px; line-height: 29px; } }
+  .bar3 { display: flex; height: 18px; gap: 2px; } .bar3 i { display: block; border-radius: 2px; } .bar3 .s { background: color-mix(in oklab, var(--text) 16%, var(--surface)); } .bar3 .p { background: color-mix(in oklab, var(--text) 42%, var(--surface)); } .bar3 .l { background: var(--bad); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 8px; font-size: 13px; } .key span { display: inline-flex; align-items: center; gap: 8px; } .key .bar3 { width: 14px; height: 14px; } .key .bar3 { align-items: stretch; } .key .bar3 i { flex: 1; }
+  .topic { border-top: 1px solid var(--line); } .topic:last-child { border-bottom: 1px solid var(--line); } .topic h2 { font-size: inherit; line-height: inherit; } .topic h2 button { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 16px 0; display: grid; grid-template-columns: 210px minmax(0, 1fr) 130px 20px; gap: 24px; align-items: center; cursor: pointer; } .topic h2 button:hover { background: var(--wash-1); } .topic .nm { font-size: 16px; line-height: 22px; font-weight: 600; } .topic .nm small, .topic .no small { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--text-muted); } .topic .no { text-align: right; font-weight: 400; } .topic .no b { font-size: 20px; line-height: 24px; } .topic [aria-expanded="true"] > .ui-icon { transform: rotate(180deg); }
+  .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; padding: 4px 0 24px; } .in h3 { font-size: 14px; line-height: 20px; margin: 0 0 8px; font-weight: 600; } .in .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 6px 0; } .in .r span:last-child { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--bad); } .in li { padding: 5px 0; } .do { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); } .do p { flex: 1 1 260px; } 
+  @media (max-width: 860px) { .topic h2 button { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 8px 12px; padding: 14px 0; } .topic .bar3 { grid-column: 1 / -1; grid-row: 2; } .topic h2 .ui-icon { grid-column: 3; grid-row: 1; } .in { grid-template-columns: minmax(0, 1fr); padding-inline: 0; } .do .ui-btn { flex: 1; } .head .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><div><h1 id="h"></h1><p class="muted" id="sub"></p></div><span class="ui-select"><select id="sort" aria-label="Order"><option value="l">Most lost first</option><option value="n">Most asked first</option><option value="d">Getting worse first</option></select></span></header>
+  <p class="key"><span><span class="bar3"><i class="s"></i></span>Solved</span><span><span class="bar3"><i class="p"></i></span>Passed to a person</span><span><span class="bar3"><i class="l"></i></span>Left without an answer</span></p>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, whole = (n) => Math.round(n).toLocaleString('en-AU'), pct = (a, b) => `${Math.round(a / b * 100)}%`;
+/* ---- this option ---- */
+/* 30 days of the help assistant of Brightwell Supplies, an online shop for office supplies. */
+const TOPICS = [
+  { id: 'delivery', name: 'Delivery and tracking', n: 412, s: 330, p: 58, l: 24, was: 78, why: [['Asked for an exact hour', 14], ['Parcel lost', 7], ['Other', 3]], ex: ['When exactly does the van come?', 'My parcel says delivered but it is not here'], act: 'Say that the courier sends a two-hour window at 8 am' },
+  { id: 'returns', name: 'Returns and refunds', n: 286, s: 143, p: 96, l: 47, was: 58, why: [['Got the old 14-day rule', 31], ['Wanted a refund at once', 11], ['Other', 5]], ex: ['Can I return a chair I have opened?', 'Your website says 30 days, you say 14'], act: 'Stop using Returns policy 2024.pdf' },
+  { id: 'invoices', name: 'Invoices and payment', n: 201, s: 165, p: 22, l: 14, was: 80, why: [['Charged twice', 9], ['Other', 5]], ex: ['I was charged twice', 'Where do I add our tax number?'], act: 'Pass “charged twice” to a person at once' },
+  { id: 'changes', name: 'Changing an order', n: 148, s: 52, p: 74, l: 22, was: 33, why: [['Order already packed', 15], ['Other', 7]], ex: ['Can you change my address?', 'Please add two more boxes'], act: 'Let it change orders that are not packed yet' },
+  { id: 'trade', name: 'Trade prices', n: 121, s: 33, p: 31, l: 57, was: 29, why: [['Has no account, wants a price', 44], ['Large order', 9], ['Other', 4]], ex: ['I need the trade price for 40 desks', 'What would 200 folders cost?'], act: 'Offer the trade team when somebody has no account' },
+  { id: 'products', name: 'Product questions', n: 116, s: 60, p: 27, l: 29, was: 50, why: [['Material or size not in the page', 21], ['Other', 8]], ex: ['Is the oak desk real wood?', 'How high does the chair go?'], act: 'Add materials and sizes to 38 product pages' } ];
+const ALL = TOPICS.reduce((o, t) => ({ n: o.n + t.n, s: o.s + t.s, p: o.p + t.p, l: o.l + t.l }), { n: 0, s: 0, p: 0, l: 0 });
+let sort = ui.state === 'getting-worse' ? 'd' : 'l', open = ui.state === 'topic-open' ? 'trade' : null; const fixed = new Set();
+const share = (t) => Math.round(t.s / t.n * 100), max = Math.max(...TOPICS.map((t) => t.n));
+const order = () => [...TOPICS].sort((a, b) => sort === 'd' ? (share(a) - a.was) - (share(b) - b.was) : b[sort] - a[sort]);
+function draw() {
+  const l = order(), t = l[0];
+  $('#h').textContent = sort === 'l' ? `${t.name} loses the most customers` : sort === 'n' ? `${t.name} is asked most` : `${t.name} got worse`;
+  $('#sub').textContent = `${whole(ALL.n)} conversations in 30 days. ${ALL.l} customers left without an answer.`;
+  $('#list').innerHTML = l.map((x) => { const d = share(x) - x.was, num = sort === 'l' ? [x.l, 'left'] : sort === 'n' ? [x.n, 'asked'] : [(d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), 'points solved']; return `<section class="topic"><h2><button type="button" id="b-${x.id}" data-t="${x.id}" aria-expanded="${open === x.id}" aria-controls="p-${x.id}"><span class="nm">${x.name}<small>${share(x)}% solved, was ${x.was}%</small></span><span class="bar3" style="width:${x.n / max * 100}%" role="img" aria-label="${x.s} solved, ${x.p} passed on, ${x.l} left"><i class="s" style="flex:${x.s}"></i><i class="p" style="flex:${x.p}"></i><i class="l" style="flex:${x.l}"></i></span><span class="no"><b class="num">${num[0]}</b><small>${num[1]}</small></span>${icon('chevron-down')}</button></h2><div class="in" id="p-${x.id}" ${open === x.id ? '' : 'hidden'}><div><h3>Why they left</h3>${x.why.map(([w, n]) => `<div class="r"><span>${w}</span><span class="num">${n}</span><span style="width:${n / x.why[0][1] * 100}%"></span></div>`).join('')}</div><div><h3>What they asked</h3><ul>${x.ex.map((q) => `<li>“${q}”</li>`).join('')}</ul></div><div class="do"></div></div></section>`; }).join('');
+  TOPICS.forEach(todo);
+}
+function todo(x) { const f = fixed.has(x.id), el = $(`#p-${x.id} .do`); el.innerHTML = f ? `<p class="ui-row">${icon('check-circle')}<span><b>On the list of fixes.</b> ${x.act}</span></p>` : `<p><b>Would help most:</b> ${x.act}</p><button class="ui-btn ui-btn--primary" type="button">Add to fixes</button>`; const b = $('button', el); if (b) b.onclick = () => { fixed.add(x.id); todo(x); $(`#b-${x.id}`).focus(); ui.toast('Added to the list of fixes', { action: 'Undo', onAction() { fixed.delete(x.id); todo(x); } }); }; }
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const id = b.dataset.t; open = open === id ? null : id; $$('[data-t]').forEach((x) => { const on = x.dataset.t === open; x.setAttribute('aria-expanded', on); $('#p-' + x.dataset.t).hidden = !on; }); });
+$('#sort').value = sort; $('#sort').onchange = (e) => { sort = e.target.value; open = null; draw(); }; draw();
+</script>
+</body>
+</html>

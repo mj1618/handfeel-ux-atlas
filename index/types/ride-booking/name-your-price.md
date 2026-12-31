@@ -79,3 +79,4 @@ The amount sits near the thumb. Answers come in below the map.
 
 - [Fixed price or by the meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/fixed-price-or-meter.md): Fixed, metered with a limit, or by the meter: three prices on one scale.
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
+- Alternative to [On-demand courier with a raised offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/on-demand-courier-with-raised-offer.md) in Sending and redirecting parcels: Couriers nearby are asked at once. If nobody takes it, you raise your offer or keep waiting.

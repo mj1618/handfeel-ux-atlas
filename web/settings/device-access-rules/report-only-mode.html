@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report-only mode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.pg { max-width: 960px; margin-inline: auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+.pg { max-width: 760px; }
+.head { display: grid; gap: var(--sp-2); } .head .ui-status { white-space: normal; } .head p { color: var(--text-muted); }
+.answer { display: grid; gap: var(--sp-4); padding-block: var(--sp-6); border-block: 1px solid var(--line); } .answer h2 { font-size: var(--fs-32); line-height: 38px; letter-spacing: -.02em; text-wrap: balance; } .answer p { max-width: 60ch; } .acts { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; }
+.hits { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .hits li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; border-bottom: 1px solid var(--line); } .hits .ui-two { flex: 1; min-width: 0; }
+.out { color: var(--text-muted); } .out .ui-avatar { visibility: hidden; }
+@media (max-width: 640px) { .answer h2 { font-size: 26px; line-height: 32px; } .answer .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="head"><span class="ui-status" id="state"></span><h1>Block sign-ins from outside Australia</h1></header>
+  <section class="answer" id="answer" aria-live="polite"></section>
+  <section id="who"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const HITS = [['Omar Haddad', 'OH', 41, 'Auckland', 'today 8:12 am'], ['Wilhelmina van der Straaten-Okonkwo', 'WS', 12, 'Rotterdam', 'yesterday'], ['Grace Mensah', 'GM', 6, 'Denpasar', '23 December'], ['Paperlane Accountants', 'PA', 3, 'Manila', '18 December'], ['Tom Baker', 'TB', 1, 'Singapore airport', '16 December']].map(([name, ini, n, place, last]) => ({ name, ini, n, place, last, out: false }));
+let mode = 'watch', since = 'Mon 14 December';
+if (ui.state === 'just-started') { HITS.length = 0; since = 'today'; } if (ui.state === 'nobody-hit') HITS.forEach((h) => h.out = true); if (ui.state === 'turned-on') { mode = 'on'; HITS[0].out = HITS[1].out = true; }
+function draw() {
+  const hit = HITS.filter((h) => !h.out), n = hit.length, out = HITS.length - n, fresh = ui.state === 'just-started';
+  $('#state').textContent = mode === 'on' ? 'On for everyone' : mode === 'off' ? 'Off' : `Only watching, since ${since}`; $('#state').className = `ui-status ${mode === 'on' ? 'ui-status--done' : mode === 'off' ? '' : 'ui-status--part'}`;
+  $('#answer').innerHTML = mode === 'on' ? `<h2>The rule is on</h2><p>${n ? `From now on ${n === 1 ? hit[0].name + ' is' : `these ${n} people are`} blocked when they sign in from outside Australia.` : 'It blocks nobody who signed in during the last two weeks.'}</p><div class="acts"><button class="ui-btn" id="watch">Go back to watching</button></div>`
+    : fresh ? `<h2>Nothing to show yet</h2><p>Come back in a week. By then most people have signed in at least once, and you see who this rule would have stopped.</p><div class="acts"><button class="ui-btn" id="on">Turn on without waiting</button></div>`
+    : n ? `<h2>${many(n, 'person', 'people')} would have been blocked</h2><p>Leave out whoever needs to get in. Then turn it on.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="on">Turn on and block ${n}</button></div>`
+    : `<h2>Nobody would be blocked</h2><p>All ${HITS.length} people who signed in from abroad are left out. Safe to turn on.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="on">Turn on</button></div>`;
+  $('#who').innerHTML = HITS.length ? `<h2>${mode === 'on' ? 'Who it is about' : 'Signed in from abroad'}</h2><ul class="hits">${HITS.map((h, i) => `<li class="${h.out ? 'out' : ''}"><span class="ui-avatar ui-avatar--${i % 6 + 1}">${h.ini}</span><span class="ui-two ui-two--wrap"><span>${esc(h.name)}</span><small>${h.out ? 'Left out: always gets in' : `${h.place}, ${many(h.n, 'time')}, last ${h.last}`}</small></span><button class="ui-btn ui-btn--sm" data-i="${i}" aria-label="${h.out ? 'Block' : 'Leave out'} ${esc(h.name)}">${h.out ? 'Put back' : 'Leave out'}</button></li>`).join('')}</ul>` : '';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) { const h = HITS[b.dataset.i]; h.out = !h.out; draw(); $(`[data-i="${b.dataset.i}"]`).focus(); }
+  if (b.id === 'on') { mode = 'on'; draw(); $('#watch').focus(); ui.settle($('#answer')); }
+  if (b.id === 'watch') { mode = 'watch'; draw(); $('#on').focus(); ui.settle($('#answer')); }
+});
+draw();
+</script>
+</body>
+</html>

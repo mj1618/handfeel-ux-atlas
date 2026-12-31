@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relationship questions, one pair at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-height: 100vh; background: var(--surface); }
+.q { max-width: 640px; margin-inline: auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.q > * { min-width: 0; }
+.q h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.q h1:focus { outline: none; }
+.lead { margin: 6px 0 0; color: var(--text-muted); }
+.q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.q .ask { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); padding: 0; margin: 0 0 4px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .q { padding: 20px 16px 40px; gap: 24px; } .q h1 { font-size: 22px; } .go > .ui-btn--primary { flex: 1; } }
+.count { display: grid; gap: 8px; } .count p { margin: 0; }
+.q h1.say { font-size: var(--fs-24); line-height: 1.35; }
+.say em { font-style: normal; border-bottom: 2px solid var(--line-field); color: var(--text-muted); padding: 0 4px; font-weight: 400; }
+.say em.is-in { color: var(--accent); border-color: var(--accent); font-weight: var(--fw-strong); }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.ways .ui-choice { min-height: 40px; align-items: center; }
+.pairs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pairs li { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .pairs span { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .ways { gap: 0 12px; } .ways .ui-choice { min-height: 48px; } .q h1.say { font-size: 22px; } .go > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="q">
+  <form id="ask" class="ui-stack ui-stack--lg" novalidate>
+    <div class="count"><p class="ui-small ui-muted" id="at"></p><progress class="ui-progress" id="bar" aria-label="Relationships answered"></progress></div>
+    <fieldset id="set"><legend style="padding:0;margin-bottom:12px"><h1 class="say" id="say" tabindex="-1"></h1></legend><div class="ways" id="ways"></div></fieldset>
+    <div id="odd" class="ui-alert ui-alert--warn" role="status" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="odd-t"></p></div></div>
+    <div class="go"><button class="ui-btn ui-btn--lg" type="button" id="prev">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Next</button></div>
+  </form>
+  <section id="all" class="ui-stack ui-stack--lg" hidden><h1 id="all-h" tabindex="-1">How everyone is related</h1><ul class="pairs" id="pairs"></ul><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="ok">Confirm</button></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const icon = (n) => ui.icon(n, 'sm');
+/** Put a message under a field, or take it away. The field is described by it. */
+function fault(input, text) {
+  const id = `${input.id}-e`; let p = $(id); const f = input.closest('.ui-field, fieldset');
+  if (!text) { input.removeAttribute('aria-invalid'); if (p) { p.remove(); input.setAttribute('aria-describedby', (input.getAttribute('aria-describedby') || '').replace(id, '').trim()); if (!input.getAttribute('aria-describedby')) input.removeAttribute('aria-describedby'); } return false; }
+  if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = id; f.append(p); input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${id}`.trim()); }
+  p.innerHTML = `${icon('alert')}<span>${ui.escape(text)}</span>`; input.setAttribute('aria-invalid', true); return true;
+}
+const WAYS = { spouse: 'husband or wife', partner: 'partner', parent: 'mother or father', step: 'step-parent', child: 'son or daughter', stepchild: 'stepchild', sibling: 'brother or sister', grandparent: 'grandparent', grandchild: 'grandchild', parentlaw: 'mother- or father-in-law', childlaw: 'son- or daughter-in-law', relative: 'other relative', none: 'not related' };
+const BACK = { parent: 'child', child: 'parent', step: 'stepchild', stepchild: 'step', grandparent: 'grandchild', grandchild: 'grandparent', parentlaw: 'childlaw', childlaw: 'parentlaw' };
+const turn = (w) => BACK[w] || w;
+const P = [['Priya', 41], ['Daniel', 43], ['Maya', 9], ['Leela', 71]], pairs = [];
+for (let b = 0; b < P.length; b++) for (let a = b + 1; a < P.length; a++) pairs.push([a, b]);
+let got = {}, at = 0, single = false;
+const rel = (a, b) => got[`${a}-${b}`] ?? (got[`${b}-${a}`] ? turn(got[`${b}-${a}`]) : undefined);
+// What follows from two answers: a is X of c, and c is Y of b, so a is probably Z of b.
+const LEADS = { 'child spouse': 'child', 'child partner': 'child', 'child child': 'grandchild', 'parent parent': 'grandparent', 'spouse parent': 'parent', 'partner parent': 'parent', 'spouse child': 'childlaw', 'parent spouse': 'parentlaw', 'child parent': 'sibling', 'sibling child': 'child', 'parent sibling': 'parent', 'sibling sibling': 'sibling' };
+const likely = (a, b) => { for (let c = 0; c < P.length; c++) if (c !== a && c !== b) { const z = LEADS[`${rel(a, c)} ${rel(c, b)}`]; if (z) return z; } return null; };
+const own = (n) => `${n}${n.endsWith('s') ? "'" : "'s"}`;
+const sentence = (a, b, w) => w === 'none' ? `${P[a][0]} and ${P[b][0]} are <em class="is-in">not related</em>` : `${P[a][0]} is ${own(P[b][0])} <em class="${w ? 'is-in' : ''}">${w ? WAYS[w] : '. . .'}</em>`;
+const value = () => document.querySelector('[name=way]:checked')?.value;
+function judge() {
+  const [a, b] = pairs[at], w = value(), gap = P[a][1] - P[b][1], need = /grand/.test(w) ? 28 : 13;
+  const odd = (/^(parent|grandparent)$/.test(w) && gap < need) || (/^(child|grandchild)$/.test(w) && -gap < need) || (/spouse|partner/.test(w) && Math.min(P[a][1], P[b][1]) < 16);
+  $('odd').hidden = !odd; if (odd) $('odd-t').textContent = `${P[a][0]} is ${P[a][1]} and ${P[b][0]} is ${P[b][1]}. Is this the right way round?`;
+}
+function ask(focus) {
+  $('ask').hidden = false; $('all').hidden = true; const [a, b] = pairs[at], w = got[`${a}-${b}`], hint = w ? null : likely(a, b);
+  $('at').textContent = `${at + 1} of ${pairs.length}`; $('bar').max = pairs.length; $('bar').value = at; $('say').innerHTML = sentence(a, b, w);
+  $('set').querySelector('.ui-error')?.remove();
+  $('ways').innerHTML = Object.entries(WAYS).map(([id, n]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" id="w-${id}" value="${id}"${id === w ? ' checked' : ''}><span>${n[0].toUpperCase()}${n.slice(1)}${id === hint ? ' <span class="ui-badge">Likely</span>' : ''}</span></label>`).join('');
+  $('odd').hidden = true; if (w) judge(); $('prev').hidden = !at && !single; $('prev').textContent = single ? 'Cancel' : 'Back'; $('go').textContent = single ? 'Save' : 'Next'; if (focus) { $('say').focus(); ui.settle($('ask')); }
+}
+function review(focus) {
+  single = false; $('ask').hidden = true; $('all').hidden = false;
+  $('pairs').innerHTML = pairs.map(([a, b], i) => `<li><span>${sentence(a, b, got[`${a}-${b}`]).replace(/<em[^>]*>/, '<b>').replace('</em>', '</b>')}</span><button class="ui-btn ui-btn--link" type="button" data-i="${i}" aria-label="Change ${P[a][0]} and ${P[b][0]}">Change</button></li>`).join('');
+  if (focus) $('all-h').focus();
+}
+$('ways').onchange = () => { const [a, b] = pairs[at]; $('say').innerHTML = sentence(a, b, value()); fault($('w-spouse'), ''); judge(); };
+$('ask').onsubmit = (e) => {
+  e.preventDefault(); const w = value(), [a, b] = pairs[at]; if (!w) { fault($('w-spouse'), 'Choose the relationship that fits best'); $('w-spouse').focus(); return; }
+  got[`${a}-${b}`] = w; const i = at; if (!single && at < pairs.length - 1) { at++; ask(true); } else if (single) { review(); document.querySelector(`[data-i="${i}"]`).focus(); } else review(true);
+};
+$('prev').onclick = () => { if (single) { const i = at; review(); document.querySelector(`[data-i="${i}"]`).focus(); } else { at--; ask(true); } };
+$('pairs').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; single = true; ask(true); } };
+$('ok').onclick = () => { $('ok').className = 'ui-btn ui-btn--done ui-btn--lg'; $('ok').setAttribute('aria-disabled', true); $('ok').innerHTML = `${icon('check')}Confirmed`; ui.say('Relationships confirmed'); };
+got = { '1-0': 'spouse' };
+if (ui.state === 'likely-answer') { got = { '1-0': 'spouse', '2-0': 'child', '3-0': 'parent' }; at = 3; }
+if (ui.state === 'wrong-way-round') { got['2-0'] = 'parent'; at = 1; }
+if (ui.state === 'next-pair') at = 1;
+if (ui.state === 'check-all') { got = { '1-0': 'spouse', '2-0': 'child', '3-0': 'parent', '2-1': 'child', '3-1': 'parentlaw', '3-2': 'grandparent' }; review(); } else ask();
+</script>
+</body>
+</html>

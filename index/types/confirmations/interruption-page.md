@@ -89,6 +89,7 @@ The same page. The panel fills the width, the heading is 24 px, the button takes
 - [Confirm only when unusual](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/ask-only-when-unusual.md): Ordinary deletions go at once. It asks only when something is unusual, and shows what.
 - [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Review and submit step](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
+- Alternative to [Blocking interaction alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/interaction-stop-dialog.md) in Medicines and interaction warnings: Signing opens a dialog: do not give these together. Order something else, or give a reason.
 
 ## Tested by agents, not by people
 

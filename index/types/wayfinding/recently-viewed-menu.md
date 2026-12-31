@@ -95,6 +95,7 @@ The button keeps its word and stays in the top bar. The menu comes up as a sheet
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - Alternative to [Recent list with pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/recent-with-pins.md) in Favourites and pins: A list of what you opened last. Press the pin and it stays on top.
 - Alternative to [Recently viewed](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/recently-viewed.md) in Related products and add-ons: A row of the products you opened before, newest first, with the full list in a drawer.
+- Alternative to [Back button with a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/back-button-with-list.md) in Back, forward and history: Hold the back arrow, or press the small one beside it, and pick from the last ten pages.
 
 ## Tested by agents, not by people
 

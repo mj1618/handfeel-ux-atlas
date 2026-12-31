@@ -78,3 +78,4 @@ Call the press contact stands right under the points. The full contact with copy
 - [Newsroom with press contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/newsroom.md): Latest news on top, older releases by date below, the press contact always beside it.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
+- Alternative to [Ministry or department website](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/ministry-website.md) in Council and government websites: The latest decision first, then news, the minister, open plans and contacts.

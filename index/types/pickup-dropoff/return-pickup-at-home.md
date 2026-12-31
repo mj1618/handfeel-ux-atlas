@@ -75,3 +75,4 @@ Five day tiles and three time tiles stay in one row each. The button is full wid
 
 - [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
 - [QR return code without printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/qr-return-code.md): One large code on your phone. The counter scans it and prints the label.
+- Alternative to [Courier pickup with day and time](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/courier-pickup-time.md) in Sending and redirecting parcels: Pick a day and a two-hour window; the courier comes to the door with the label.

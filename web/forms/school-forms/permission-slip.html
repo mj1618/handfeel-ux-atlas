@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elmfield College: permission slip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.wrap { width: min(var(--w, 1120px), 100% - 64px); margin-inline: auto; } .lead { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 8px; }
+.site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; min-width: 0; } .brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; } .site .end { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+a.end, .gov .ui-link, .svcs .ui-link { display: inline-block; padding-block: 6px; } .gov, .svcs { align-items: center; }
+main { padding-block: 40px 72px; }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 26px; line-height: 32px; } main { padding-block: 24px 56px; } .site .wrap { min-height: 56px; gap: 12px; } }
+/* this option */
+.wrap { --w: 1040px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; align-items: start; }
+.facts { margin-top: 28px; } .facts div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--fs-16); line-height: 24px; } .facts dt { color: var(--text-muted); } .facts small { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); }
+.slip { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; } .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; } .ask .ui-choice { font-size: var(--fs-16); }
+.part { margin-top: 24px; } .sign .ui-input { font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive; font-size: 24px; height: 56px; } .ui-btn--block { margin-top: 24px; } .done { display: grid; gap: 12px; justify-items: start; } .done .big { width: 32px; height: 32px; color: var(--good); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .facts { margin-top: 16px; } .facts div { padding: 10px 0; grid-template-columns: 64px minmax(0, 1fr); } .slip { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="#x">Elmfield College</a><span class="end ui-muted">Class 8B</span></div></header>
+<main class="wrap two"><section><h1>Trip to the Maritime Museum</h1><p class="lead">Wednesday 17 February 2027, all of class 8B</p>
+<dl class="facts"><div><dt>Leaves</dt><dd>8:45 am, bus from the front gate</dd></div><div><dt>Back</dt><dd>3:15 pm, in time for the last bell</dd></div><div><dt>Cost</dt><dd>$38.00 <small>Entry and bus</small></dd></div><div><dt>Bring</dt><dd>Lunch, water, a rain jacket</dd></div><div><dt>With</dt><dd>Mr Adeyemi and Ms Laurent <small>Two adults for 24 students</small></dd></div></dl></section>
+<form class="slip" id="s" novalidate></form></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const top1 = () => { scrollTo(0, 0); const h = $$('main h1').find((x) => x.offsetParent); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+/* one field with its label, help and error line */
+const F = (id, label, o = {}) => `<div class="ui-field ${o.cls || ''}"><label class="ui-label" for="${id}">${label}${o.opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label>${o.area ? `<textarea class="ui-textarea" id="${id}" aria-describedby="${id}-h ${id}-e">${esc(o.v || '')}</textarea>` : `<input class="ui-input" id="${id}" value="${esc(o.v || '')}" aria-describedby="${id}-h ${id}-e" ${o.a || ''}>`}<p class="ui-help" id="${id}-h" ${o.help ? '' : 'hidden'}>${o.help || ''}</p><p class="ui-error" id="${id}-e" hidden></p></div>`;
+const fault = (id, text) => { const f = document.getElementById(id), e = document.getElementById(id + '-e'); if (!f || !e) return !text; if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; return !text; };
+const firstFault = () => $('main [aria-invalid="true"]')?.focus();
+/* links that lead to another site or page: this demo is one page */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#x"]'); if (!a) return; e.preventDefault(); if (a.dataset.leave) ui.toast(`${a.dataset.leave}: opens here on the real site`); });
+const crest = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h22v11c0 6-5 10-11 12C8 24 3 20 3 14Z" fill="currentColor"/><path d="M14 20v-9m0 4c-4 0-5-2-5-5 3 0 5 1 5 5Zm0-2c0-3 2-5 5-5 0 4-2 5-5 5Z" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('.brand').forEach((b) => b.insertAdjacentHTML('afterbegin', crest));
+/* this option */
+let d = {}; const fresh = () => ({ tel: '0491 570 156', health: 'Asthma. Carries a blue inhaler.', pay: 'card', name: '' });
+const R = (n, v, t, sub) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${n}" value="${v}" ${d[n] === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${sub ? `<span class="ui-small ui-muted">${sub}</span>` : ''}</span></label>`;
+const label = () => d.pay === 'card' ? 'Sign and pay $38.00' : 'Sign';
+function ask() {
+  $('#s').innerHTML = `<h2 id="q">Can Leo go?</h2><p class="ui-muted">Answer by Wednesday 10 February. Yes needs your signature and $38.00.</p><div class="ask" role="radiogroup" aria-labelledby="q">${R('go', 'yes', 'Yes').replace('ui-choice"', 'ui-choice ui-choice--card"')}${R('go', 'no', 'No').replace('ui-choice"', 'ui-choice ui-choice--card"')}</div><div id="more"></div>`; more();
+}
+function more() {
+  $('#more').innerHTML = d.go === 'yes' ? `<div class="part ui-stack">${F('health', 'Health on the day', { v: d.health, area: 1, help: 'From our records. Change it if it is no longer right.' })}${F('tel', 'Phone we call on the day', { v: d.tel, a: 'type="tel" autocomplete="tel"' })}</div>
+    <fieldset class="ui-choices part"><legend>Pay $38.00</legend>${R('pay', 'card', 'Card ending 4471')}${R('pay', 'office', 'At the school office', 'By Wednesday 10 February')}${R('pay', 'help', 'I need help with the cost', 'Only the office sees this')}</fieldset>
+    <div class="part sign">${F('name', 'Sign with your full name', { v: d.name, a: 'autocomplete="name" spellcheck="false"' })}</div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">${label()}</button>`
+    : d.go === 'no' ? `<div class="part">${F('why', 'Reason', { v: d.why, opt: 1, help: 'Leo has lessons at school that day.' })}</div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Send: Leo stays at school</button>` : '';
+}
+function done() { const y = d.go === 'yes';
+  $('#s').innerHTML = `<div class="done">${ui.icon('check-circle').replace('ui-icon', 'ui-icon big')}<h2 tabindex="-1" id="dh">${y ? 'Leo is going' : 'Leo stays at school'}</h2><p>${!y ? 'Mr Adeyemi knows. Leo has lessons that day.' : d.pay === 'card' ? 'Signed and $38.00 paid. The receipt is in your email.' : d.pay === 'help' ? 'Signed. The office calls you about the cost this week. Leo can go either way.' : 'Signed. Please pay $38.00 at the office by Wednesday 10 February.'}</p>${y ? `<p class="ui-muted">Signed by ${esc(d.name)}, 28 December 2026</p>` : ''}<button class="ui-btn" type="button" id="again">Change the answer</button><p class="ui-small ui-muted">You can change it until 10 February.${y && d.pay === 'card' ? ' If Leo stays, you get the $38.00 back.' : ''}</p></div>`; }
+$('#s').addEventListener('input', (e) => { const t = e.target, k = t.name || t.id; d[k] = t.value; if (k === 'go') { more(); ui.say(d.go === 'yes' ? 'Check health and phone, pay and sign below' : 'Send your answer below'); } if (k === 'pay') $('#go').textContent = label(); if (t.getAttribute('aria-invalid')) fault(t.id, ''); });
+$('#s').addEventListener('submit', (e) => { e.preventDefault(); if (d.go === 'yes') { const a = fault('tel', d.tel.replace(/\D/g, '').length >= 8 ? '' : 'Write a number we can call'), b = fault('name', d.name.trim().includes(' ') ? '' : 'Write your first and family name'); if (!a || !b) return firstFault(); }
+  const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { done(); $('#dh').focus(); ui.settle($('#s')); }, d.pay === 'card' && d.go === 'yes' ? 700 : 250); });
+$('#s').addEventListener('click', (e) => { if (e.target.id === 'again') { ask(); $('[name="go"]:checked').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; d = fresh(); if (s === 'yes') d.go = 'yes'; if (s === 'signed') { Object.assign(d, { go: 'yes', name: 'Petra Novak' }); return done(); } if (s === 'said-no') { d.go = 'no'; return done(); }
+  if (s === 'closed') { $('#s').innerHTML = '<h2>The last day was 10 February</h2><p class="ui-muted" style="margin:8px 0 20px">We booked the bus for those who answered. Call us, there may still be a seat for Leo.</p><a class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" href="tel:+61355501720"><i data-ui-icon="phone"></i>Call (03) 5550 1720</a>'; return; } ask(); });
+</script>
+</body>
+</html>

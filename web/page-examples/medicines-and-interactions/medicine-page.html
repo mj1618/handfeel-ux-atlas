@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-4) var(--sp-6); } .top > div { flex: 1 1 280px; min-width: 0; }
+.dose { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); }
+.dose__h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+.big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-4) var(--sp-6); } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 2px 0 0; font-weight: var(--fw-strong); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); }
+.sec { display: grid; gap: var(--sp-3); align-content: start; }
+.no li::marker { color: var(--bad); }
+.ask { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); align-items: center; } .ans { display: grid; gap: var(--sp-1); justify-items: start; min-height: 44px; align-content: center; }
+@media (max-width: 720px) { .two, .ask { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ask { gap: var(--sp-3); } .dose { padding: var(--sp-4); } .big { font-size: 26px; line-height: 33px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1">Ibuprofen</h1><p class="p ui-muted">For pain, fever and swelling. Without a prescription.</p></div><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add to my medicines</button></header>
+  <div class="ui-alert ui-alert--bad" id="mine" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Do not take it: you take warfarin</p><p>Together they can cause serious bleeding. Take paracetamol for the pain, or ask your pharmacist.</p></div></div>
+  <section class="dose" aria-labelledby="dh"><div class="dose__h"><h2 class="h2" id="dh">How much an adult can take</h2><span class="ui-segment" role="group" aria-label="What you have" id="kind"><button data-value="200">200 mg</button><button data-value="400">400 mg</button><button data-value="gel">Gel</button></span></div>
+    <div role="status"><p class="big" id="big"></p></div><dl class="facts" id="facts"></dl></section>
+  <div class="two">
+    <section class="sec"><h2 class="h2">Do not take it if you</h2><ul class="list no"><li>have or had a stomach ulcer</li><li>are more than 20 weeks pregnant</li><li>got a rash or asthma from aspirin or a similar painkiller</li><li>have severe heart, liver or kidney disease</li></ul></section>
+    <section class="sec"><h2 class="h2">Stop and get help now if you</h2><ul class="list no"><li>vomit blood or have black stools</li><li>find it hard to breathe, or your face swells</li><li>have sudden strong stomach pain</li></ul><p><a class="ui-btn" href="#call"><i data-ui-icon="phone"></i>Call 000</a></p></section>
+  </div>
+  <section class="sec"><h2 class="h2">Can I take it with my other medicines?</h2><div class="ask"><div class="ui-field"><label class="ui-label" for="other">Medicine, or alcohol</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="other" placeholder="Such as warfarin"></div><div class="ui-listbox" role="listbox" aria-label="Medicines" id="opts"></div></div></div><div class="ans" id="ans" role="status"></div></div></section>
+  <section class="sec"><h2 class="h2">More about ibuprofen</h2><div class="ui-accordion" id="more">
+    <details><summary>Common side effects</summary><p>About 1 person in 100 or more gets a headache, feels dizzy or sick, or gets an upset stomach. Take it with food, and rest. Do not drive while you feel dizzy.</p></details>
+    <details id="much"><summary>I took too much</summary><p>Call the poisons line on 13 11 26 now, also if you feel well. Have the pack beside you. Do not drive yourself to hospital.</p></details>
+    <details><summary>I forgot a dose</summary><p>Take it when you remember, unless the next one is almost due. Never take two doses at once.</p></details>
+    <details><summary>Pregnancy and breastfeeding</summary><p>Paracetamol is the usual first choice in pregnancy. While breastfeeding you can take ibuprofen.</p></details>
+    <details><summary>How it works and how long it takes</summary><p>It slows the substances that cause pain and swelling. Tablets work after 20 to 30 minutes, gel after 1 to 2 days.</p></details></div>
+    <p class="quiet">Checked by pharmacists on 27 August 2026. Example text, not medical advice.</p></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Example data. A real product takes doses and clashes from a licensed medicines database. */
+const MEDS = {
+  warfarin: ['Warfarin', 'tablet', ['1 mg', '3 mg', '5 mg'], 'Stops blood clots'],
+  ramipril: ['Ramipril', 'capsule', ['1.25 mg', '2.5 mg', '5 mg', '10 mg'], 'Lowers blood pressure'],
+  metformin: ['Metformin', 'tablet', ['500 mg', '850 mg', '1,000 mg'], 'Lowers blood sugar'],
+  ibuprofen: ['Ibuprofen', 'tablet', ['200 mg', '400 mg'], 'Pain and swelling'],
+  paracetamol: ['Paracetamol', 'tablet', ['500 mg'], 'Pain and fever'],
+  aspirin: ['Aspirin', 'tablet', ['75 mg', '300 mg'], 'Thins the blood'],
+  amoxicillin: ['Amoxicillin', 'capsule', ['250 mg', '500 mg'], 'Antibiotic, a penicillin'],
+  clarithromycin: ['Clarithromycin', 'tablet', ['250 mg', '500 mg'], 'Antibiotic'],
+  omeprazole: ['Omeprazole', 'capsule', ['10 mg', '20 mg', '40 mg'], 'Less stomach acid'],
+  furosemide: ['Furosemide', 'tablet', ['20 mg', '40 mg'], 'Removes water'],
+  simvastatin: ['Simvastatin', 'tablet', ['10 mg', '20 mg', '40 mg'], 'Lowers cholesterol'],
+  salbutamol: ['Salbutamol', 'inhaler', ['100 micrograms'], 'Opens the airways'],
+  alcohol: ['Alcohol', '', [], ''], grapefruit: ['Grapefruit juice', '', [], ''],
+};
+/* level 3 do not combine, 2 take care, 1 good to know: [what happens, what to do] */
+const CLASH = {
+  'ibuprofen warfarin': [3, 'Serious bleeding, often in the stomach', 'Take paracetamol for the pain instead'],
+  'aspirin warfarin': [3, 'Serious bleeding', 'Take both only if a heart doctor has said so'],
+  'clarithromycin warfarin': [3, 'Warfarin gets much stronger, with a risk of bleeding', 'Ask for another antibiotic'],
+  'clarithromycin simvastatin': [3, 'Severe muscle damage', 'Stop simvastatin until the antibiotic is finished'],
+  'grapefruit simvastatin': [3, 'Muscle damage', 'Do not drink grapefruit juice'],
+  'ibuprofen ramipril': [2, 'Blood pressure rises and the kidneys work harder', 'Check blood pressure and kidneys after a week'],
+  'furosemide ramipril': [2, 'Blood pressure can drop at the first doses', 'Take the first dose at bedtime and get up slowly'],
+  'aspirin ibuprofen': [2, 'Aspirin protects the heart less, and the stomach suffers', 'Ask a pharmacist how far apart to take them'],
+  'alcohol warfarin': [2, 'Warfarin becomes stronger or weaker', 'One or two drinks at most, and never a lot at once'],
+  'alcohol metformin': [2, 'Blood sugar can fall too low', 'Drink little, and only with food'],
+  'alcohol ibuprofen': [2, 'The stomach can bleed', 'Leave out alcohol while in pain'],
+  'ibuprofen metformin': [1, 'Matters only when the kidneys are weak', 'Nothing for a few days of use'],
+  'metformin ramipril': [1, 'Blood sugar can fall a little more', 'Measure your blood sugar as usual'],
+  'paracetamol warfarin': [1, 'Warfarin can get a little stronger after several days', 'Have the blood tested after a week of daily use'],
+};
+const LEVEL = { 3: ['Do not combine', 'bad'], 2: ['Take care', 'warn'], 1: ['Good to know', ''] };
+const clash = (a, b) => { const c = CLASH[[a, b].sort().join(' ')]; return c && { a, b, level: c[0], what: c[1], fix: c[2] }; };
+const badge = (n) => `<span class="ui-badge${LEVEL[n][1] ? ` ui-badge--${LEVEL[n][1]}` : ''}">${LEVEL[n][0]}</span>`;
+const nameOf = (id) => MEDS[id][0];
+
+/* ---- this option ---- */
+const DOSE = { 200: ['1 or 2 tablets, up to 3 times a day', ['4 hours', '6 tablets', 'Always, or with milk', '10 days']], 400: ['1 tablet, up to 3 times a day', ['4 hours', '3 tablets', 'Always, or with milk', '10 days']], gel: ['A thin layer, up to 3 times a day', ['4 hours', '4 times', 'Makes no difference', '14 days']] };
+function dose(k) { const [t, f] = DOSE[k]; $('big').textContent = t; $('facts').innerHTML = ['Wait between doses', 'Most in 24 hours', 'With food', 'Longest without a doctor'].map((w, i) => `<div><dt>${w}</dt><dd>${f[i]}</dd></div>`).join(''); for (const b of $('kind').children) b.setAttribute('aria-pressed', b.dataset.value === k); }
+$('kind').addEventListener('ui:change', (e) => dose(e.detail.value)); dose('200');
+$('opts').innerHTML = Object.keys(MEDS).filter((k) => k !== 'ibuprofen').map((k) => `<div class="ui-option" role="option" data-value="${k}"><span class="ui-option__text">${nameOf(k)}</span></div>`).join('');
+function answer(k) { const c = k && clash('ibuprofen', k); $('ans').innerHTML = !k ? '' : c ? `${badge(c.level)}<p class="p"><b>${c.what}.</b> ${c.fix}.</p>` : `<p class="p"><b>No known clash with ${esc(nameOf(k).toLowerCase())}.</b> Tell your pharmacist about everything you take.</p>`; }
+$('combo').addEventListener('ui:change', (e) => answer(MEDS[e.detail.value] ? e.detail.value : ''));
+let added = false;
+$('add').addEventListener('click', () => { added = !added; $('add').innerHTML = added ? `${ui.icon('check')}In my medicines` : `${ui.icon('plus')}Add to my medicines`; if (added) ui.toast('Ibuprofen is in your medicines', { action: 'Undo', onAction() { $('add').click(); } }); });
+if (ui.state === 'clashes-with-mine') $('mine').hidden = false;
+if (ui.state === 'gel') dose('gel');
+if (ui.state === 'other-medicine') addEventListener('load', () => { $('combo').uiSet('ramipril'); answer('ramipril'); });
+if (ui.state === 'took-too-much') { $('much').open = true; addEventListener('load', () => $('much').scrollIntoView({ block: 'center' })); }
+</script>
+</body>
+</html>

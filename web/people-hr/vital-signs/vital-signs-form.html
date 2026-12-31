@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vital signs form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > *, .stack > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; }
+.list { margin: 0; padding-left: 20px; display: grid; gap: var(--sp-2); line-height: 21px; }
+.bad { color: var(--bad); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+.p1 { background: color-mix(in oklab, var(--warn) 13%, var(--surface)); } .p2 { background: color-mix(in oklab, var(--warn) 27%, var(--surface)); } .p3 { background: var(--bad); color: var(--surface); }
+.score { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--r-md); font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-press); } .score.s3 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .score.s2 { border: 3px solid var(--warn); } .score.none { border-style: dashed; color: var(--text-muted); }
+
+/* ---- this option ---- */
+.wrap { max-width: 720px; gap: var(--sp-5); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) 210px 96px 48px; gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+.r > label, .r > .lab { font-weight: var(--fw-medium); } .r .was { color: var(--text-muted); font-size: var(--fs-13); } .r .pt { justify-self: end; min-width: 32px; padding: 2px var(--sp-2); border-radius: var(--r-sm); text-align: center; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .r .pt:empty { visibility: hidden; }
+.r .msg { grid-column: 1 / -1; margin: 0; } .r .ui-input { font-size: var(--fs-16); }
+.hd { color: var(--text-muted); font-size: var(--fs-13); min-height: 28px; padding: 0; } .hd span:last-child { text-align: right; }
+.foot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); margin-top: -1px; padding: var(--sp-4) 0; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; } .foot p { flex: 1 1 180px; } .foot b { display: block; font-size: var(--fs-16); line-height: 24px; }
+.miss { flex: 1 1 100%; order: -1; }
+@media (max-width: 640px) { .r { grid-template-columns: minmax(0, 1fr) 148px 34px; gap: 0 var(--sp-3); padding: var(--sp-2) 0; } .r .was { grid-column: 1; grid-row: 2; } .r > :nth-child(2) { grid-row: 1 / 3; } .r .pt { grid-row: 1 / 3; grid-column: 3; } .hd { display: none; } .r .ui-control__affix { font-size: var(--fs-12); } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header><h1 class="h1" id="h">Walter Okonkwo-Hale</h1><p class="quiet">Bed 2, 78 years, pneumonia. Readings of today, 2:40 pm</p></header>
+  <form id="f" novalidate><div class="r hd" aria-hidden="true"><span></span><span>Now</span><span>12:00 pm</span><span>Points</span></div><div id="rows"></div>
+    <div class="r"><label for="pain">Pain, 0 to 10</label><input class="ui-input ui-input--num" id="pain" inputmode="numeric" autocomplete="off"><span class="was">was 3</span><span class="pt"></span><p class="msg" id="m-pain" hidden></p></div>
+    <div class="r"><span class="lab" id="aw-l">Awake and clear</span><span class="ui-segment" role="group" aria-labelledby="aw-l" id="aw"><button type="button" data-value="yes">Yes</button><button type="button" data-value="no">No</button></span><span class="was">was yes</span><span class="pt" id="p-aw"></span></div>
+    <div class="r"><label for="o2">Gets oxygen</label><span><input class="ui-switch" type="checkbox" role="switch" id="o2"></span><span class="was">was no</span><span class="pt" id="p-o2"></span></div>
+    <div class="foot"><span class="score" id="sc"></span><p class="p" id="todo" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="save">Save readings</button><div class="miss" id="miss" hidden><div class="ui-field"><label class="ui-label" for="why" id="miss-l"></label><span class="ui-select"><select id="why"><option value="">Choose why</option><option>He does not want it</option><option>He is asleep</option><option>The device does not work</option><option>Will be measured later</option></select></span></div></div></div></form></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+/* Points as in the National Early Warning Score 2: [up to, points]. key, name, unit, steps, lowest and highest possible, jump worth a question */
+const SIGNS = [
+  ['resp', 'Breaths', 'a minute', [[8, 3], [11, 1], [20, 0], [24, 2], [999, 3]], 4, 60, 8],
+  ['spo2', 'Oxygen', '%', [[91, 3], [93, 2], [95, 1], [100, 0]], 50, 100, 5],
+  ['sys', 'Blood pressure', 'mmHg', [[90, 3], [100, 2], [110, 1], [219, 0], [999, 3]], 40, 280, 30],
+  ['pulse', 'Pulse', 'a minute', [[40, 3], [50, 1], [90, 0], [110, 1], [130, 2], [999, 3]], 20, 250, 30],
+  ['temp', 'Temperature', '°C', [[35, 3], [36, 1], [38, 0], [39, 1], [99, 2]], 30, 43, 1.5],
+];
+const WHO = { name: 'Walter Okonkwo-Hale', bed: 2, age: 78, why: 'Pneumonia, day 2' };
+const PAST = [
+  ['Sun', '2:00 pm', 17, 97, 136, 80, 78, 37.2, 2, 14], ['Sun', '6:00 pm', 18, 97, 134, 78, 80, 37.4, 2, 18], ['Sun', '10:00 pm', 18, 97, 132, 78, 84, 37.6, 2, 22],
+  ['Mon', '2:00 am', 18, 96, 130, 76, 82, 37.9, 1, 26], ['Mon', '6:00 am', 19, 96, 126, 74, 86, 37.8, 2, 30], ['Mon', '10:00 am', 20, 95, 124, 72, 90, 38.2, 3, 34], ['Mon', '12:00 pm', 20, 95, 120, 70, 92, 38.4, 3, 36],
+].map(([day, at, resp, spo2, sys, dia, pulse, temp, pain, h]) => ({ day, at, resp, spo2, sys, dia, pulse, temp, pain, h, awake: true, by: h < 24 ? 'Tomasz Lis' : h < 32 ? 'Amara Osei' : 'Imogen Kerr' }));
+const NOW = { day: 'Mon', at: '2:40 pm', resp: 22, spo2: 94, sys: 118, dia: 68, pulse: 96, temp: 38.6, pain: 4, h: 38.67, awake: true, by: 'Imogen Kerr' };
+const LAST = PAST.at(-1);
+const pts = (k, n) => { const s = SIGNS.find((x) => x[0] === k); return s && Number.isFinite(n) ? s[3].find(([to]) => n <= to)?.[1] ?? 0 : 0; };
+const total = (v) => SIGNS.reduce((a, [k]) => a + pts(k, v[k]), 0) + (v.awake === false ? 3 : 0) + (v.o2 ? 2 : 0);
+const full = (v) => SIGNS.every(([k]) => Number.isFinite(v[k]));
+const level = (v) => { const n = total(v), three = v.awake === false || SIGNS.some(([k]) => pts(k, v[k]) === 3); return n >= 7 ? ['s3', 'Call the emergency team now', 'Next check in 15 minutes'] : n >= 5 || three ? ['s2', 'Get a doctor within the hour', 'Next check in 1 hour'] : n ? ['s1', 'The nurse decides', 'Next check in 4 hours'] : ['s0', 'All as it should be', 'Next check in 12 hours']; };
+const show = (k, v) => !Number.isFinite(v[k]) ? '' : k === 'temp' ? v.temp.toFixed(1) : k === 'sys' ? `${v.sys}/${v.dia ?? ''}` : String(v[k]);
+const num = (t) => { const s = String(t).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+
+/* ---- this option ---- */
+$('rows').innerHTML = SIGNS.map(([k, w, u]) => `<div class="r"><label for="${k}">${w}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${k}" inputmode="${k === 'temp' ? 'decimal' : 'numeric'}" autocomplete="off" aria-describedby="m-${k}">${k === 'sys' ? '<span class="ui-control__affix" aria-hidden="true">/</span><input class="ui-input ui-input--num" id="dia" inputmode="numeric" autocomplete="off" aria-label="Blood pressure, lower">' : ''}<span class="ui-control__affix">${u}</span></div><span class="was">was ${show(k, LAST)}</span><span class="pt" id="p-${k}"></span><p class="msg" id="m-${k}" hidden></p></div>`).join('');
+const ALL = [...SIGNS.map(([k]) => k).flatMap((k) => k === 'sys' ? ['sys', 'dia'] : [k]), 'pain'];
+const LIM = { dia: [20, 160, 'Lower pressure'], pain: [0, 10, 'Pain'] }; for (const [k, w, , , lo, hi] of SIGNS) LIM[k] = [lo, hi, w];
+let awake = true, asked = false;
+const val = () => { const v = { awake, o2: $('o2').checked }; for (const k of ALL) v[k] = num($(k).value); return v; };
+const wrong = (k, n) => $(k).value.trim() !== '' && !(n >= LIM[k][0] && n <= LIM[k][1]);
+function tell() {
+  const v = val(), ok = full(v) && !ALL.some((k) => wrong(k, v[k])), l = level(v);
+  for (const [k] of SIGNS) { const e = $('p-' + k), n = Number.isFinite(v[k]) && !wrong(k, v[k]) ? pts(k, v[k]) : null; e.textContent = n ?? ''; e.className = `pt p${n || 0}`; }
+  $('p-aw').textContent = awake ? 0 : 3; $('p-aw').className = `pt p${awake ? 0 : 3}`; $('p-o2').textContent = v.o2 ? 2 : 0; $('p-o2').className = `pt p${v.o2 ? 2 : 0}`; for (const b of $('aw').children) b.setAttribute('aria-pressed', (b.dataset.value === 'yes') === awake);
+  $('sc').className = `score ${ok ? l[0] : 'none'}`; $('sc').textContent = ok ? total(v) : '?'; const left = SIGNS.filter(([k]) => !Number.isFinite(v[k])).length;
+  const t = ok ? `<b>${l[1]}</b><span class="ui-muted">${l[2]}. The score was ${total(LAST)}.</span>` : `<b>No score yet</b><span class="ui-muted">${left ? `${left} ${left === 1 ? 'value is' : 'values are'} missing.` : 'One value cannot be right.'}</span>`; if ($('todo').innerHTML !== t) $('todo').innerHTML = t;
+  if (asked && !left) { $('miss').hidden = true; asked = false; }
+}
+function note(k) { const m = k === 'dia' ? 'sys' : k, v = val(), e = $('m-' + m), s = SIGNS.find((x) => x[0] === k), bad = wrong(k, v[k]), jump = !bad && s && Number.isFinite(v[k]) && Math.abs(v[k] - LAST[k]) >= s[6]; $(k).setAttribute('aria-invalid', bad); const cross = !bad && m === 'sys' && v.dia >= v.sys; e.hidden = !(bad || jump || cross); e.className = `msg ${bad || cross ? 'ui-error' : 'ui-help'}`; e.textContent = bad ? `${LIM[k][2]}: a number from ${LIM[k][0]} to ${LIM[k][1]}` : cross ? 'The first number must be the higher one' : jump ? `Much ${v[k] > LAST[k] ? 'higher' : 'lower'} than at 12:00 pm. Measure again if you are not sure.` : ''; return bad || cross; }
+for (const k of ALL) { $(k).addEventListener('change', () => note(k)); $(k).addEventListener('input', () => { if ($(k).getAttribute('aria-invalid') === 'true') note(k); }); }
+$('sys').addEventListener('keydown', (e) => { if (e.key === '/' || e.key === ' ') { e.preventDefault(); $('dia').focus(); } });
+$('f').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !ALL.includes(e.target.id)) return; e.preventDefault(); note(e.target.id); const n = ALL[ALL.indexOf(e.target.id) + 1]; (n ? $(n) : $('save')).focus(); });
+$('f').addEventListener('input', tell); $('aw').addEventListener('ui:change', (e) => { awake = e.detail.value === 'yes'; tell(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const bad = ALL.find((k) => note(k)); if (bad) return $(bad).focus(); const v = val(), gone = [...SIGNS.filter(([k]) => !Number.isFinite(v[k])).map((s) => s[1].toLowerCase()), ...(Number.isFinite(v.sys) && !Number.isFinite(v.dia) ? ['lower pressure'] : [])];
+  if (gone.length && !(asked && $('why').value)) { asked = true; $('miss-l').textContent = `Not measured: ${gone.join(', ')}. Why?`; $('miss').hidden = false; $('miss').scrollIntoView({ block: 'nearest' }); return $('why').focus(); }
+  const l = level(v); $('save').className = 'ui-btn ui-btn--lg ui-btn--done'; $('save').innerHTML = `${ui.icon('check')}Saved`; $('save').setAttribute('aria-disabled', 'true'); ui.toast(gone.length ? 'Saved without a score' : `Saved, score ${total(v)}. ${l[2]}.`, { action: 'Undo', onAction: fresh }); });
+function fresh() { $('save').className = 'ui-btn ui-btn--primary ui-btn--lg'; $('save').textContent = 'Save readings'; $('save').removeAttribute('aria-disabled'); }
+$('f').addEventListener('input', () => { if ($('save').classList.contains('ui-btn--done')) fresh(); });
+const put = (v) => { for (const k of ALL) $(k).value = v[k] === undefined ? '' : k === 'temp' ? v[k].toFixed(1) : v[k]; };
+const S = ui.state; put(S === 'empty' ? {} : S === 'not-measured' ? { ...NOW, sys: undefined, dia: undefined } : S === 'cannot-be-right' ? { ...NOW, pulse: 966 } : S === 'big-jump' ? { ...NOW, pulse: 148, spo2: 90 } : S === 'emergency' ? { ...NOW, resp: 26, spo2: 91, sys: 98, dia: 58 } : NOW);
+tell(); if (S === 'cannot-be-right') note('pulse'); if (S === 'big-jump') { note('pulse'); note('spo2'); } if (S === 'not-measured') $('f').requestSubmit();
+if (S === 'empty') $('resp').focus();
+</script>
+</body>
+</html>

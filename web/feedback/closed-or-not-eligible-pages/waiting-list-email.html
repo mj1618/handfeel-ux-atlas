@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the waiting list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: var(--w, 720px); margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; }
+main > *, main section > *, .two > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; } h1:focus, h2:focus { outline: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; align-content: start; } .g > * { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .acts > .ui-btn:not(.ui-btn--link) { flex: 1 1 100%; } .ui-link { overflow-wrap: anywhere; } }
+/* This option */
+main { --w: 640px; }
+.one { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: start; max-width: 480px; } .one .ui-btn { margin-top: calc(var(--lh-14, 20px) + 6px); }
+@media (max-width: 640px) { .one { grid-template-columns: minmax(0, 1fr); gap: 12px; } .one .ui-btn { margin: 0; } }
+</style>
+</head>
+<body>
+<main>
+<form data-view="ask" id="form" class="g" style="gap:24px" novalidate><div><h1 tabindex="-1" id="h"></h1><p class="lead" id="lead"></p></div>
+  <div class="one"><div class="ui-field "><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" aria-describedby="mail-e" type="email" autocomplete="email"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div><p class="q" id="small"></p></form>
+<div data-view="on" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="o-h"></h1><p class="lead" id="o-lead"></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="off"></button></div></div>
+<div data-view="offer" hidden class="g" style="gap:24px"><div><h1 tabindex="-1">A place is free for you</h1><p class="lead">Bookkeeping for small business, Tuesday evenings from 12 January. Take it by <b>tomorrow, 5 pm</b>. After that the next person gets it.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="yes">Take the place</button><button class="ui-btn ui-btn--lg" type="button" id="no">No, thank you</button></div></div>
+<div data-view="end" hidden class="g" style="gap:24px"><div><h1 tabindex="-1" id="e-h"></h1><p class="lead" id="e-lead"></p></div><div class="acts" id="e-acts"><button class="ui-btn ui-btn--lg" type="button" id="again">Join the waiting list again</button></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+const day = (iso, long) => { const d = ui.date.fromIso(iso); return `${long ? ui.date.DAYS[d.getDay()] : ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? ui.date.MONTHS[d.getMonth()] : ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+// One view at a time. After a press the heading of the new view gets the focus, and a double press does nothing.
+const view = (name, pressed) => { $$('[data-view]').forEach(v => { v.hidden = !v.dataset.view.split(' ').includes(name); }); if (pressed) { const v = $$('[data-view]').find(v => !v.hidden && v.querySelector('h1')); scrollTo(0, 0); v.querySelector('h1').focus(); ui.settle(v); } };
+const wrong = (input, text) => { const e = $(input.id + '-e'); input.toggleAttribute('aria-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; if (text) e.lastElementChild.textContent = text; return !text; };
+let closed = false, place = 5, mail = '';
+const text = () => { $('h').textContent = closed ? 'Applications are closed. Hear when they open' : 'The course is full. Join the waiting list'; $('lead').textContent = closed ? 'The next free bookkeeping course has no date yet. We expect it in autumn.' : '4 people are waiting. On the last course, 3 places came free.'; $('go').textContent = closed ? 'Email me' : 'Join the list'; $('small').textContent = closed ? 'One email on the day it opens. Nothing else.' : 'We write only when a place is free. You then have 24 hours to take it.'; };
+function on(pressed, was) { $('o-h').textContent = closed ? 'We email you on the day it opens' : was ? `You are already on the list, number ${place}` : `You are number ${place} on the list`; $('o-lead').textContent = `${closed ? 'To' : 'When it is your turn, we write to'} ${mail}.${closed ? '' : ' You then have 24 hours to take the place.'}`; $('off').textContent = closed ? 'Do not email me' : 'Leave the list'; view('on', pressed); }
+const end = (h, l, again, pressed) => { $('e-h').textContent = h; $('e-lead').textContent = l; $('e-acts').hidden = !again; view('end', pressed); };
+$('form').addEventListener('submit', e => { e.preventDefault(); const v = $('mail').value.trim(); if (!wrong($('mail'), /^\S+@\S+\.\S+$/.test(v) ? '' : 'Write the whole address, such as priya@northside.example')) return $('mail').focus();
+  const was = mail === v; mail = v; const b = $('go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); on(true, was); }, 500); });
+$('off').onclick = () => { const m = mail; mail = ''; view('ask', true); ui.toast(closed ? 'We will not email you' : 'You are off the list', { action: 'Undo', onAction() { mail = m; on(true); } }); };
+$('yes').onclick = () => end('The place is yours', 'Tuesday 12 January, 6 pm, 6 Albert Street, Fitzroy. The details are on their way to priya@northside.example.', false, true);
+$('no').onclick = () => end('We gave it to the next person', 'You are off the list. You can join again, at the end.', true, true);
+$('again').onclick = () => { mail = ''; view('ask', true); };
+document.addEventListener('ui:state', () => { const s = ui.state; closed = s === 'tell-me-when-it-opens'; mail = ''; $('mail').value = ''; text(); view('ask'); if (['on-the-list', 'already-on-it'].includes(s)) { mail = 'priya@northside.example'; on(false, s === 'already-on-it'); } if (s === 'place-offered') view('offer'); if (s === 'offer-ran-out') end('This place went to the next person', 'You had until yesterday, 5 pm. You can join the list again, at the end.', true); });
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a printer by IP address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: var(--page, 760px); margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+p, h1, h2, h3, ul, ol { margin: 0; } p { text-wrap: pretty; } ul.bare, ol.bare { list-style: none; padding: 0; }
+[tabindex="-1"]:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pic { display: block; } .pic .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .pic .bd { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .pic .pp { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 640px) { .acts > .ui-btn { min-height: 44px; } }
+.page { --page: 920px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 72px; align-items: start; }
+.addr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } #a { font-variant-numeric: tabular-nums; }
+.res { display: grid; gap: 20px; } .hit { display: flex; gap: 16px; align-items: center; } .hit > div { min-width: 0; } .hit h2 { overflow-wrap: anywhere; }
+.where { display: grid; gap: 16px; } .where h2 { font-size: var(--fs-14); line-height: 20px; }
+.slip { width: 100%; padding: 20px; font: var(--fs-13)/22px var(--font-mono); overflow-wrap: anywhere; } .slip div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; } .slip mark { background: color-mix(in oklab, var(--c4) 40%, var(--surface)); color: inherit; padding: 1px 4px; margin-right: -4px; border-radius: 3px; font-weight: 600; }
+details > .ui-fields { padding-top: 16px; } summary { cursor: pointer; min-height: 24px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } summary { min-height: 44px; align-content: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#add">Add a printer</a></li><li aria-current="page">By address</li></ol></nav><div class="ui-pagehead__title"><h1 id="h">Add a printer by address</h1></div></header>
+  <div class="two" id="two">
+    <div class="ui-stack ui-stack--lg">
+      <form id="f" novalidate class="ui-stack">
+        <div class="ui-field"><label class="ui-label" for="a">IP address or host name</label><div class="addr"><input class="ui-input" id="a" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.64" aria-describedby="e"><button class="ui-btn ui-btn--primary ui-btn--lg" id="check">Check</button></div><p class="ui-error" id="e" hidden><i data-ui-icon="alert sm"></i><span id="e-t"></span></p></div>
+        <details id="more"><summary>Protocol, port and queue</summary><div class="ui-fields">
+          <div class="ui-field is-half"><label class="ui-label" for="proto">Protocol</label><span class="ui-select"><select id="proto"><option>Find it for me</option><option>Raw (port 9100)</option><option>IPP (port 631)</option><option>LPD (port 515)</option></select></span></div>
+          <div class="ui-field is-half"><label class="ui-label" for="queue">Queue <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="queue" autocomplete="off" spellcheck="false"></div></div></details>
+      </form>
+      <section id="res" class="res" hidden></section>
+    </div>
+    <aside class="where" id="where" aria-labelledby="w"><h2 id="w">Where is the address?</h2><p>Switch the printer off. Hold its feed button, switch it on, and let go when paper comes out.</p>
+      <div class="ui-paper slip" role="img" aria-label="Example slip. The line IP address says 192.168.1.64"><div><span>Model</span><span>R80</span></div><div><span>Network</span><span>Wired</span></div><div><span>IP address</span><mark>192.168.1.64</mark></div><div><span>Mask</span><span>255.255.255.0</span></div></div></aside>
+  </div>
+</main>
+<script>
+/* The same shop in every option: Alder & Finch Homewares, an invented shop in Fitzroy with four tills:
+   Front counter, Back counter, Gift desk and Market stall. It is Monday 28 December, 9:10 am. Makers and models are invented. */
+const $ = (id) => document.getElementById(id);
+const esc = ui.escape, icon = ui.icon;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const land = (el) => { el.tabIndex = -1; el.focus(); }; /* after a step the focus goes to the new title, never to a button that does something */
+const DEVICE = { /* small drawings, so a printer is known by its shape */
+  receipt: '<path class="pp" d="M15 4h18v14H15z"/><path class="bd" d="M8 18h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V21a3 3 0 0 1 3-3z"/><path class="ln" d="M13 24h22M20 9h8M20 13h8"/>',
+  label: '<path class="bd" d="M8 10h32a3 3 0 0 1 3 3v18H5V13a3 3 0 0 1 3-3z"/><path class="pp" d="M13 26h22v16H13z"/><path class="ln" d="M18 32v5M22 32v5M25 32v5M30 32v5"/>',
+  office: '<path class="pp" d="M13 5h22v12H13z"/><path class="bd" d="M6 17h36a2 2 0 0 1 2 2v14H4V19a2 2 0 0 1 2-2z"/><path class="pp" d="M11 28h26v15H11z"/><path class="ln" d="M17 34h14M17 38h9"/>',
+  reader: '<rect class="bd" x="12" y="4" width="24" height="40" rx="4"/><rect class="pp" x="16" y="9" width="16" height="12" rx="1"/><path class="ln" d="M18 28h.1M24 28h.1M30 28h.1M18 34h.1M24 34h.1M30 34h.1"/>',
+  drawer: '<path class="bd" d="M6 14h36v20H6z"/><path class="ln" d="M6 26h36M21 30h6"/>',
+  scanner: '<path class="bd" d="M8 8h26l4 6-4 6H24l-3 22h-9l3-22H8z"/><path class="ln" d="M42 9v10"/>' };
+const device = (kind, size = 40) => `<svg class="pic" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">${DEVICE[kind]}</svg>`;
+
+/* Try 192.168.1.64 (receipt printer), 192.168.1.70 or office-printer.local (office printer), 192.168.1.80 (unknown model),
+   192.168.1.1 (not a printer), 10.0.0.5 (another network). Anything else does not answer. */
+const HITS = { '192.168.1.64': ['receipt', 'Corvane R80', 'Receipt printer, 80 mm'], '192.168.1.70': ['office', 'Tamsin 2400', 'Office printer, A4'], 'office-printer.local': ['office', 'Tamsin 2400', 'Office printer, A4'], '192.168.1.80': ['receipt', '', 'A printer answers, but it does not say what it is'] };
+const a = $('a'), res = $('res'); let run = 0;
+const fail = (t) => { $('e').hidden = false; $('e-t').textContent = t; a.setAttribute('aria-invalid', 'true'); a.focus(); };
+const clear = () => { run++; $('where').hidden = false; $('e').hidden = true; a.removeAttribute('aria-invalid'); res.hidden = true; $('check').removeAttribute('aria-busy'); $('check').classList.add('ui-btn--primary'); };
+function shape(v) { /* what is wrong with the text itself, before anything is asked on the network */
+  if (!v) return 'Type the address on the printer’s slip';
+  if (/^[\d.,\s]+$/.test(v)) { const p = v.split('.'); if (p.length !== 4 || p.some((x) => x === '')) return 'An address has four numbers with dots, like 192.168.1.64'; const big = p.find((x) => +x > 255); if (big) return `Each number goes up to 255. ${big} is too high`; return ''; }
+  return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9-]+)*$/i.test(v) ? '' : 'Use only letters, numbers, dots and dashes';
+}
+const trouble = (title, tips) => { res.hidden = false; res.innerHTML = `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title" id="rt">${title}</p><p>${tips}</p></div></div>`; land($('rt')); };
+async function check(quick) {
+  const v = a.value.trim().replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/^(\d+),(\d+),(\d+),(\d+)$/, '$1.$2.$3.$4').toLowerCase(); if (v !== a.value) ui.write(a, v);
+  clear(); const bad = shape(v); if (bad) return fail(bad);
+  const me = ++run; $('check').setAttribute('aria-busy', 'true'); ui.say(`Checking ${v}`); if (!quick) await wait(HITS[v] ? 900 : 2200); if (me !== run) return; $('check').removeAttribute('aria-busy');
+  if (v === '192.168.1.1') return trouble('That is not a printer', 'It is the shop’s Wi-Fi router. Take the address from the printer’s own slip.');
+  if (!HITS[v] && /^\d/.test(v) && !v.startsWith('192.168.1.')) return trouble('The printer is on another network', `This till is on 192.168.1.x and the printer on ${esc(v.split('.').slice(0, 3).join('.'))}.x. Connect both to AlderFinch-Shop.`);
+  if (!HITS[v]) return trouble(`Nothing answers at ${esc(v)}`, 'Check that the printer is on, then compare the address with the slip. It can change after a power cut.');
+  hit(v, HITS[v]);
+}
+function hit(v, [kind, name, what]) {
+  $('check').classList.remove('ui-btn--primary'); res.hidden = false; $('where').hidden = true; /* found: the slip has done its job */
+  res.innerHTML = `<div class="hit"><span id="pic">${device(kind, 64)}</span><div><h2 class="ui-title" id="rt">${name ? `${name} found` : 'Printer found'}</h2><p class="ui-muted">${what}</p></div></div><form class="ui-fields" id="g" novalidate>${name ? '' : `<div class="ui-field"><label class="ui-label" for="kind">What kind is it?</label><span class="ui-select"><select id="kind"><option value="receipt">Receipt printer, 80 mm</option><option value="receipt">Receipt printer, 58 mm</option><option value="label">Label printer</option><option value="office">Office printer, A4</option></select></span></div>`}<div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" value="${name ? `${name}, Front counter` : 'Printer, Front counter'}" autocomplete="off" aria-describedby="ne"><p class="ui-error" id="ne" hidden>${icon('alert', 'sm')}<span>Give it a name</span></p></div><div class="ui-field"><div class="acts"><button class="ui-btn ui-btn--primary">Add and print a test</button></div></div></form>`;
+  const kindEl = $('kind'); if (kindEl) kindEl.onchange = () => { $('pic').innerHTML = device(kindEl.value, 64); };
+  $('name').oninput = () => { $('ne').hidden = true; $('name').removeAttribute('aria-invalid'); };
+  $('g').addEventListener('submit', async (e) => { e.preventDefault(); const n = $('name').value.trim(); if (!n) { $('ne').hidden = false; $('name').setAttribute('aria-invalid', 'true'); $('name').focus(); return; } const b = e.submitter || $('g').querySelector('button'), k = kindEl ? kindEl.value : kind; b.setAttribute('aria-busy', 'true'); await wait(900); added(v, n, k); });
+  land($('rt')); ui.settle(res);
+}
+function added(v, n, kind) {
+  $('h').textContent = 'Printer added';
+  $('two').innerHTML = `<div class="ui-stack ui-stack--lg"><div class="hit">${device(kind, 64)}<div><h2 class="ui-title">${esc(n)}</h2><p class="ui-muted">${esc(v)}. Look for the test page.</p></div></div>${/^\d/.test(v) ? '<p>Ask whoever runs the shop’s Wi-Fi to reserve this address, or it can change after a power cut.</p>' : ''}<div class="acts" id="q"><button class="ui-btn ui-btn--primary" id="yes">It printed</button><button class="ui-btn" id="no">It did not print</button></div><div id="after" class="ui-stack" role="status"></div></div>`;
+  const another = '<div class="acts"><button class="ui-btn" id="another">Add another printer</button></div>';
+  $('two').onclick = async (e) => {
+    const id = e.target.closest('button')?.id;
+    if (id === 'yes') { $('h').textContent = 'Printer ready'; $('q').hidden = true; $('after').innerHTML = `<p>Front counter prints on it from now on.</p>${another}`; land($('h')); }
+    if (id === 'no') $('after').innerHTML = `<p>Check that paper is in and the lid is shut, then print again.</p><div class="acts"><button class="ui-btn" id="rep">Print again</button></div>`;
+    if (id === 'rep') { $('rep').setAttribute('aria-busy', 'true'); await wait(900); $('after').innerHTML = '<p>Another test page is printing now.</p>'; }
+    if (id === 'another') location.search = '';
+  };
+  land($('h')); ui.settle($('two'));
+}
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if ($('check').getAttribute('aria-busy') !== 'true') check(); });
+a.addEventListener('input', clear);
+const S = { 'printer-found': '192.168.1.64', 'no-answer': '192.168.1.46', 'other-network': '10.0.0.5', 'unknown-model': '192.168.1.80' };
+document.addEventListener('ui:state', () => queueMicrotask(() => { if (S[ui.state]) { a.value = S[ui.state]; check(true); } if (ui.state === 'mistyped') { a.value = '192.168.164'; check(true); } if (ui.state === 'added') added('192.168.1.64', 'Corvane R80, Front counter', 'receipt'); }));
+</script>
+</body>
+</html>
