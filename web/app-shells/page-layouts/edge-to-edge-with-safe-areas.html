@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edge to edge with safe areas</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: var(--fw-strong); min-width: 0; } .top nav { display: flex; gap: var(--sp-5); flex: 1; } .top nav a { color: var(--text-muted); text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  .top > button { margin-left: auto; flex: none; }
+  /* Show layout: each part gets a dashed line, its place in the order and its width */
+  .lay [data-lay] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 7px; }
+  .lay [data-lay]::after { content: attr(data-size); position: absolute; z-index: 3; top: -7px; right: -7px; translate: 0 -50%; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-left: 0; } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-right: 0; } .phone-only { display: none; }
+  @media (max-width: 859px) { .top { padding: 0 var(--sp-4); } .top nav { display: none; } }
+  @media (max-width: 640px) { .phone-only { display: inline; } .ui-pagehead h1 { white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex-basis: 100%; order: 5; margin-top: var(--sp-2); } .ui-pagehead__actions .ui-btn--primary, .ui-pagehead__actions .ui-btn--done { flex: 1; order: -1; } .ui-tablewrap .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0 !important; } }
+  /* ---- How far the camera, the corners and the home line reach in. On a real phone env() says it; --t --r --b --l stand in for it in the drawn phones ---- */
+  :root { --st: max(env(safe-area-inset-top, 0px), var(--t, 0px)); --sr: max(env(safe-area-inset-right, 0px), var(--r, 0px)); --sb: max(env(safe-area-inset-bottom, 0px), var(--b, 0px)); --sl: max(env(safe-area-inset-left, 0px), var(--l, 0px)); }
+  .upright { --t: 50px; --b: 30px; } .sideways { --l: 54px; --r: 54px; --b: 20px; } .without { --t: 0px; --r: 0px; --b: 0px; --l: 0px; }
+  .app { --edge-l: max(16px, var(--sl)); --edge-r: max(16px, var(--sr)); min-height: 100dvh; padding-bottom: calc(57px + var(--sb)); }
+  /* Colour and lines go to the edge. Padding keeps the words inside. */
+  .head, .tabs { background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
+  .head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(var(--st) + 6px) var(--edge-r) 6px var(--edge-l); border-bottom: 1px solid var(--line); } .head h1 { margin: 0; font-size: 22px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .tabs { position: fixed; inset: auto 0 0; z-index: 3; display: flex; padding: 0 var(--edge-r) var(--sb) var(--edge-l); border-top: 1px solid var(--line); } .tabs a { flex: 1; display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 56px; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; text-decoration: none; } .tabs a[aria-current] { color: var(--accent); font-weight: var(--fw-medium); } .tabs a:focus-visible { outline-offset: -3px; }
+  .list { margin: 0; padding: 0; list-style: none; } .day { margin: 0; padding: 8px var(--edge-r) 8px var(--edge-l); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .day.is-late { color: var(--bad); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+  .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 9px var(--edge-r) 9px var(--edge-l); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; scroll-margin: calc(var(--st) + 60px) 0 calc(var(--sb) + 64px); } .row:active, .row:hover { background: var(--wash-1); } .row:focus-visible { outline-offset: -3px; } .row .ui-two { flex: 1; min-width: 0; } .row .ui-num { color: var(--text-muted); }
+  .end { margin: 0; padding: 20px var(--edge-r) 24px var(--edge-l); text-align: center; color: var(--text-muted); font-size: var(--fs-13); }
+  /* The sheet: its colour reaches the glass edge, its button stands above the home line */
+  /* Under 560 px it fills the width, so the side inset counts in full; wider, only what still reaches into it */
+  .sheet { --off: max(0px, (100vw - 560px) / 2); width: 100%; max-width: 560px; max-height: calc(100dvh - var(--st) - 12px); margin: auto auto 0; padding: 20px max(20px, var(--sr) - var(--off)) calc(16px + var(--sb)) max(20px, var(--sl) - var(--off)); border: 0; border-radius: 20px 20px 0 0; background: var(--surface-float, var(--surface)); color: var(--text); overflow: auto; } .sheet::backdrop { background: var(--scrim); } .sheet h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .sheet p { margin: 4px 0 0; color: var(--text-muted); } .sheet div { display: grid; gap: 8px; margin-top: 20px; } .sideways .sheet div { grid-template-columns: 1fr 1fr; }
+  .sideways .tabs a { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; } .sideways .app { padding-bottom: calc(45px + var(--sb)); }
+  /* ---- The drawn phone: clock, camera and home line lie on top and take no press ---- */
+  .sim { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; font: var(--fw-strong) 15px/20px var(--font-ui); } .sim .cam { position: absolute; border-radius: 20px; background: var(--strong); } .sim .home { position: absolute; bottom: 8px; left: 50%; width: 130px; height: 5px; margin-left: -65px; border-radius: 3px; background: var(--text); } .sim .clock { position: absolute; top: 17px; left: 34px; } .sim .power { position: absolute; top: 20px; right: 30px; width: 25px; height: 13px; border: 1.5px solid var(--text); border-radius: 4px; } .sim .power::before { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; border-radius: 1.5px; background: var(--text); }
+  .upright .cam { top: 11px; left: 50%; width: 104px; height: 31px; margin-left: -52px; } .sideways .cam { left: 11px; top: 50%; width: 31px; height: 104px; margin-top: -52px; } .sideways :is(.clock, .power) { display: none; }
+  .safe-shown .sim::after { content: ""; position: absolute; inset: var(--st) var(--sr) var(--sb) var(--sl); outline: 2px dashed var(--accent); outline-offset: -2px; box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--accent) 26%, transparent); } .safe-shown .sim { overflow: clip; }
+  /* ---- On a wide screen: three phones side by side ---- */
+  .desk { background: var(--bg); } .desk > :not(.phones, .ui-toasts, [data-hf-live]) { display: none !important; } .phones { display: grid; grid-template-columns: 372px minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 14px 40px; max-width: 1240px; margin: 0 auto; padding: 16px 24px 20px; }
+  .phones > button { justify-self: end; grid-column: 1 / -1; } .phones figure { margin: 0; min-width: 0; } .phones figure:first-of-type { grid-row: 2 / span 2; } .phones figcaption { margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .phones b { color: var(--text); font-weight: var(--fw-medium); }
+  .phones iframe { display: block; width: 100%; height: var(--h); border: 6px solid var(--strong); border-radius: 46px; background: var(--surface); }
+  @media (max-width: 1040px) { .phones { grid-template-columns: minmax(0, 1fr); } .phones figure:first-of-type { grid-row: auto; max-width: 372px; } }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) { .head, .tabs { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+  @media (prefers-reduced-motion: no-preference) { .sheet[open] { animation: up var(--dur-3) var(--ease-out); } @keyframes up { from { translate: 0 40%; } } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="head"><h1>Orders</h1><button class="ui-btn ui-btn--sm" id="new"><i data-ui-icon="plus sm"></i>New order</button></header>
+  <main id="list"></main>
+  <nav class="tabs" aria-label="Main"><a href="#x" aria-current="page"><i data-ui-icon="inbox"></i><span>Orders</span></a><a href="#x"><i data-ui-icon="box"></i><span>Products</span></a><a href="#x"><i data-ui-icon="users"></i><span>Customers</span></a></nav>
+</div>
+<dialog class="sheet" id="order" aria-labelledby="order-name"><h2 id="order-name"></h2><p id="order-about"></p><div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pack">Mark as packed</button><button class="ui-btn ui-btn--xl ui-btn--block" id="shut">Close</button></div><span class="sim" aria-hidden="true" data-sim></span></dialog>
+<div class="sim" aria-hidden="true" data-sim></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const GROUPS = [['Late', [[4169, 'The Royal Australasian Society of Occupational Hygienists', 'Barton ACT', 31]]], ['Deliver by Tuesday 29 December', [[4176, 'Tern Street Dental', 'Hobart TAS', 13], [4175, 'Yarra Print Room', 'Richmond VIC', 20], [4174, 'Marchetti Accounting', 'Carlton VIC', 27], [4173, 'Lakeside Motel', 'Ballarat VIC', 3], [4172, 'Bellbird Primary School', 'Maitland NSW', 10], [4171, 'Red Gum Property', 'Albury NSW', 17]]], ['Deliver by Wednesday 30 December', [[4182, 'Harbour Bakery', 'Newcastle NSW', 27], [4180, 'Okafor Freight', 'Dandenong VIC', 16], [4179, 'Osei & Daughters Joinery', 'Geelong VIC', 23], [4178, 'Kingsford Medical Centre', 'Kingsford NSW', 30], [4177, 'Coastline Physiotherapy', 'Wollongong NSW', 6]]]];
+  const all = GROUPS.flatMap(([, l]) => l), packed = new Set(); let now = null;
+  const row = ([no, who, city, n]) => `<li><button class="row" type="button" data-no="${no}"><span class="ui-two ui-two--wrap"><b class="ui-strong">${ui.escape(who)}</b><small>#${no}, ${city}</small></span><span class="ui-num">${packed.has(no) ? 'Packed' : `${n} items`}</span></button></li>`;
+  $('list').innerHTML = GROUPS.map(([day, l], i) => `<h2 class="day${i ? '' : ' is-late'}">${day}</h2><ul class="list">${l.map(row).join('')}</ul>`).join('') + '<p class="end">12 orders to pack</p>';
+  const about = (no) => { now = all.find((o) => o[0] === no); $('order-name').textContent = `Order #${no}`; $('order-about').textContent = `${now[1]}, ${now[2]}. ${now[3]} items.`; $('pack').hidden = packed.has(no); };
+  $('list').addEventListener('click', (ev) => { const b = ev.target.closest('.row'); if (b) { about(+b.dataset.no); $('order').showModal(); } });
+  $('shut').addEventListener('click', () => $('order').close());
+  $('order').addEventListener('click', (ev) => { if (ev.target === $('order')) $('order').close(); });
+  $('pack').addEventListener('click', () => { packed.add(now[0]); $('order').close(); const b = document.querySelector(`[data-no="${now[0]}"]`); b.querySelector('.ui-num').textContent = 'Packed'; b.focus(); $('list').querySelector('.end').textContent = `${12 - packed.size} orders to pack`; ui.say(`Order ${now[0]} is packed`); });
+  $('new').addEventListener('click', () => ui.toast('This opens a new order.'));
+  document.querySelectorAll('[data-sim]').forEach((s) => { s.innerHTML = '<span class="clock">9:41</span><span class="cam"></span><span class="power"></span><span class="home"></span>'; });
+
+  /* In a drawn phone the name of the frame says how it is held. On a small screen this page is the phone. */
+  const root = document.documentElement, part = /^part-(\w+)(-without)?$/.exec(window.name), wide = innerWidth > 760 && innerHeight > 480, framed = wide && !part, off = ui.state === 'without-safe-areas';
+  const safe = (on) => root.classList.toggle('safe-shown', on);
+  if (framed) {
+    document.body.classList.add('desk');
+    const PHONES = [['upright', '', 'Upright', 'rows run on under both bars', 676], ['sideways', '', 'On its side', 'lines and colour reach the edge, words do not', 314], ['sideways', '-without', 'Without safe areas', 'words end up under the camera and the home line', 314]];
+    const box = document.createElement('div'); box.className = 'phones';
+    box.innerHTML = `<button class="ui-btn ui-btn--sm ui-btn--toggle" id="show-safe" data-ui-press aria-pressed="${ui.state === 'safe-areas-shown'}">Show safe areas</button>${PHONES.map(([how, no, name, what, h]) => `<figure style="--h:${h}px"><figcaption><b>${name}:</b> ${what}</figcaption><iframe name="part-${how}${off ? '-without' : no}" title="${name}" src="${location.pathname}?state=${ui.state}&amp;theme=${hf.theme}"></iframe></figure>`).join('')}`;
+    if (off) box.querySelectorAll('figcaption').forEach((c, i) => { c.innerHTML = `<b>${i ? 'On its side' : 'Upright'}, without safe areas:</b> words end up under the camera and the home line`; if (i === 2) c.parentElement.remove(); });
+    document.body.append(box);
+    box.querySelector('#show-safe').addEventListener('click', () => setTimeout(() => { const on = $('show-safe').getAttribute('aria-pressed') === 'true'; box.querySelectorAll('iframe').forEach((f) => f.contentWindow.postMessage({ safe: on }, '*')); }));
+    hf.on('theme', (t) => box.querySelectorAll('iframe').forEach((f) => f.contentWindow.hf?.setTheme(t)));
+  } else {
+    const hold = () => { const side = part ? part[1] === 'sideways' : innerWidth > innerHeight; root.classList.toggle('sideways', side); root.classList.toggle('upright', !side); };
+    hold(); if (!part) addEventListener('resize', hold);
+    document.body.classList.toggle('without', off || !!part?.[2]); if (off || part?.[2]) root.classList.add('without');
+    if (ui.state === 'safe-areas-shown') safe(true);
+    addEventListener('message', (ev) => { if (ev.source === parent && 'safe' in Object(ev.data)) safe(ev.data.safe); });
+    addEventListener('load', () => requestAnimationFrame(() => { scrollTo(0, ui.state === 'end-of-list' ? root.scrollHeight : part?.[1] === 'sideways' ? 22 : 58); if (ui.state === 'order-open') { about(4175); $('order').showModal(); } }));
+  }
+</script>
+</body>
+</html>

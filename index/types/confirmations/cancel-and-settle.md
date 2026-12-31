@@ -99,6 +99,7 @@ A sheet from the bottom that scrolls inside, with the footer always in view. The
 - [Refund by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md) in Returns and refunds: Type an amount or pick a common one, give a reason, and see what you keep.
 - [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
 - [Cancel subscription flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages/leave-without-a-fight.md) in Billing, payment methods and cancelling: One page with the end date, what changes, a pause as the other choice, and the button.
+- Alternative to [Close a project with a check of open work](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/close-project-checklist.md) in Project settings: Closing lists what is still open, and you say for each what happens to it.
 
 ## Tested by agents, not by people
 

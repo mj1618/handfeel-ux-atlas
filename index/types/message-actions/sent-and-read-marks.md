@@ -81,3 +81,4 @@ The same marks. The faces get a target of 44 px. The three forms stand under eac
 - [Typing indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/typing-indicator.md): Three dots in a bubble, or the name in words, show that somebody is writing.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 - [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md): Know that your work is safe and that nobody else is changing the same thing.
+- Alternative to [Sent mail log](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/sent-mail-log.md) in Subscriber lists: One row per mail with arrived, opened or failed. Open it to see why and send it again.

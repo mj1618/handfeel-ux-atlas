@@ -3,7 +3,7 @@
 
 Look around a filled example company first, then start your own account.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics
@@ -85,6 +85,7 @@ The strip takes two lines, with its buttons side by side, and scrolls away with 
 - [Set-up guide as home](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Connect your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/connect-your-data.md): Link the calendar, bank or shop you already use; your own records appear beside the button.
 - Alternative to [Intro carousel](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/swipe-through-intro.md): Swipe through three pages that show what the app does, or skip them at any time.
 
 ## Tested by agents, not by people

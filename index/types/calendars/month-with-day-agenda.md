@@ -3,7 +3,7 @@
 
 A small month with dots; choose a day and its events are listed beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Phones, side panels and half pages, and any product where the calendar is not the main thing.

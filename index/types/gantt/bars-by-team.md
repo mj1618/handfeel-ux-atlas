@@ -3,7 +3,7 @@
 
 One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A lead or owner with five to forty projects who asks what runs when, who is doing too much at once, and where a new project fits.
@@ -91,4 +91,5 @@ Lanes under each other as short lists: project name, dates, and a thin bar on on
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Project timeline with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
 - Alternative to [Progress against time](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages/progress-against-time.md) in Goals and project progress: A mark for today on every bar shows which projects have less work done than time gone.
-- Alternative to [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/lease-occupancy-timeline.md) in Property: homes, rents and repairs: A row per home across 15 months: who lives there, when it ends, and where it is empty.
+- Alternative to [Timeline zoom with overview strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/zoom-and-overview.md): A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all.
+- Alternative to [Marketing plan with budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/marketing-plan-with-budget.md) in Email campaigns and sequences: Campaigns as bars over six months, with the money of each month above them. Drag and it adds up.

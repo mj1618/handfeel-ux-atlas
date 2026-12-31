@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project settings page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ui-page { max-width: 1000px; margin-inline: auto; width: 100%; }
+h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.lay { display: grid; grid-template-columns: 176px minmax(0, 600px); gap: 56px; align-items: start; }
+.jump { position: sticky; top: 24px; display: grid; gap: 2px; margin-left: -12px; }
+.jump a { padding: 8px 12px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; }
+.jump a:hover { background: var(--wash-1); color: var(--text); } .jump a[aria-current] { background: var(--wash-2); color: var(--text); font-weight: var(--fw-medium); }
+form { display: grid; gap: var(--sp-10); min-width: 0; }
+section { display: grid; gap: var(--sp-5); scroll-margin-top: 24px; min-width: 0; }
+section + section { padding-top: var(--sp-8); border-top: 1px solid var(--line); }
+section > h2, .sech h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.sech { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.shift { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); }
+.ppl li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; } .ppl .ui-two { flex: 1; min-width: 0; }
+.ppl .ui-btn { flex: none; margin-right: -8px; } .fixed { flex: none; color: var(--text-muted); }
+.sts { display: flex; flex-wrap: wrap; gap: 6px 8px; } .sts li { padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; } .end + .end { padding-top: 16px; border-top: 1px solid var(--line); } .end b { font-weight: var(--fw-medium); }
+.ro textarea { background: var(--surface-2); } .ro .ui-savebar, .ro .edit { display: none; }
+@media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 20px; } .jump { position: static; display: flex; overflow-x: auto; margin: 0 -16px; padding: 0 8px; scrollbar-width: none; } .jump a { white-space: nowrap; padding: 11px 12px; } }
+@media (max-width: 480px) { .end { grid-template-columns: minmax(0, 1fr); gap: 8px; } .end .ui-btn { justify-self: start; margin-top: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#projects">Projects</a></li><li><a href="#project" id="crumb">Customer portal</a></li><li aria-current="page">Settings</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Project settings</h1></div>
+  </header>
+  <div id="note"></div>
+  <div class="lay">
+    <nav class="jump" aria-label="Parts of this page"><a href="#details" aria-current="true">Details</a><a href="#dates">Dates</a><a href="#people">People</a><a href="#work">Statuses and fields</a><a href="#close">Close or delete</a></nav>
+    <form id="form" data-ui-dirty="bar" novalidate>
+      <section id="details" aria-labelledby="h1"><h2 id="h1">Details</h2>
+        <div class="ui-field"><label class="ui-label" for="pname">Name</label><input class="ui-input" id="pname" value="Customer portal" maxlength="80" aria-describedby="pname-e"><p class="ui-error" id="pname-e" hidden><i data-ui-icon="alert sm"></i><span>Give the project a name</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="cust">Customer</label><span class="ui-select"><select id="cust"><option>Bellbird Energy</option><option>Okafor and Daughters</option><option>Pell Rowe Architects</option><option>Our own work</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="about">Description <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="about" rows="3">Customers see their bills, change their plan and report an outage without calling.</textarea></div>
+      </section>
+      <section id="dates" aria-labelledby="h2"><h2 id="h2">Dates</h2>
+        <div class="ui-fields">
+          <div class="ui-field is-half"><label class="ui-label" for="start">Starts</label><div class="ui-control" data-ui-date><input class="ui-input" id="start" data-value="2026-10-05"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the start"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field is-half"><label class="ui-label" for="due">Due</label><div class="ui-control" data-ui-date><input class="ui-input" id="due" data-value="2027-03-12"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the due date"><i data-ui-icon="calendar"></i></button></div></div>
+        </div>
+        <div class="shift" id="shift" hidden><label class="ui-choice"><input class="ui-check" type="checkbox" id="move" checked><span class="ui-choice__text"><span id="shift-t"></span><span class="ui-small ui-muted">Finished tasks keep their dates</span></span></label></div>
+      </section>
+      <section id="people" aria-labelledby="h3"><div class="sech"><h2 id="h3">People</h2><button class="ui-btn edit" type="button" data-ui-popover="add" data-ui-align="end">Add person</button></div>
+        <ul class="ppl" id="ppl"></ul>
+      </section>
+      <section id="work" aria-labelledby="h4"><div class="sech"><h2 id="h4">Statuses and fields</h2><a class="ui-btn edit" href="#statuses" data-next="Opens the page for statuses and fields">Edit</a></div>
+        <ul class="sts" aria-label="Statuses in order"><li>Backlog</li><li>To do</li><li>In progress</li><li>In review</li><li>Done</li><li>Cancelled</li></ul>
+        <p class="ui-small ui-muted">Tasks also have a priority, a component and an estimate.</p>
+      </section>
+      <section id="close" aria-labelledby="h5"><h2 id="h5">Close or delete</h2>
+        <div class="end"><div><b>Close the project</b><p class="ui-small ui-muted">It leaves everybody’s list and can only be read. You can open it again.</p></div><button class="ui-btn edit" type="button" data-ui-dialog="dlg-close" id="b-close">Close project</button></div>
+        <div class="end"><div><b>Delete the project</b><p class="ui-small ui-muted">61 tasks, 214 comments and 38 files are lost.</p></div><button class="ui-btn ui-btn--danger-quiet edit" type="button" data-ui-dialog="dlg-del">Delete project</button></div>
+      </section>
+      <div class="ui-savebar" id="bar" hidden><p>Changes not saved</p><button class="ui-btn" type="reset">Discard</button><button class="ui-btn ui-btn--primary">Save changes</button></div>
+    </form>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="add" popover aria-label="Add person"><form class="ui-stack" id="addf" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" placeholder="name@company.example" autocomplete="off" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary">Add to project</button></form></div>
+<div class="ui-menu ui-menu--sheet" id="role" popover></div>
+<dialog class="ui-dialog ui-dialog--sm" id="dlg-close"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Close Customer portal?</h2></div><div class="ui-dialog__body"><p>14 tasks are still open. They stay as they are and nobody is reminded of them.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it open</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Close project</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="dlg-del"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete Customer portal?</h2></div><div class="ui-dialog__body ui-stack"><p>61 tasks, 214 comments and 38 files go with it. Nobody can bring them back.</p><div class="ui-field"><label class="ui-label" for="sure">Type the project’s name to delete it</label><input class="ui-input" id="sure" autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="delgo" disabled>Delete project</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const { fromIso, text } = ui.date, form = $('#form');
+let people = [['Priya Raghunathan', 'priya@fernhill.example', 'Lead', 1], ['Malik Osei', 'malik@fernhill.example', 'Can edit', 2], ['Imogen Kaur', 'imogen@fernhill.example', 'Can edit', 3], ['Dana Whitlock', 'dana@bellbird.example', 'Can comment', 4]];
+const ROLES = [['Lead', 'Changes these settings'], ['Can edit', 'Works on tasks'], ['Can comment', 'Reads and comments']];
+let saved = { name: 'Customer portal', start: '2026-10-05', due: '2027-03-12' }, ro = false, who = 0;
+const ini = (n) => n.split(/[\s@.]+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+function drawPeople() { $('#ppl').innerHTML = people.map(([n, m, r, c], i) => `<li><span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${ini(n)}</span><span class="ui-two"><span>${E(n)}</span><small>${E(m)}</small></span>${ro ? `<span class="fixed">${r}</span>` : `<button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="role" data-ui-align="end" data-i="${i}" aria-label="${E(n)}: ${r}. Change">${r}<i data-ui-icon="chevron-down sm"></i></button>`}</li>`).join(''); }
+document.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-i]'); if (b) roleMenu(+b.dataset.i); }, true);
+document.addEventListener('keydown', (e) => { const b = e.target.closest?.('[data-i]'); if (b) roleMenu(+b.dataset.i); }, true);
+function roleMenu(i) { who = i; const lead = people[i][2] === 'Lead' && people.filter((p) => p[2] === 'Lead').length === 1;
+  $('#role').innerHTML = ROLES.map(([r, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r === people[i][2]}" data-r="${r}"><i data-ui-icon="check"></i><span class="ui-two"><span>${r}</span><small>${w}</small></span></button>`).join('') + `<div class="ui-menu__sep"></div>` + (lead ? '<div class="ui-menu__label">A project needs one lead. Make somebody else lead first.</div>' : '<button class="ui-menu__item ui-menu__item--danger" data-r="x"><i data-ui-icon="x"></i><span>Remove from project</span></button>'); }
+$('#role').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const old = people.map((p) => [...p]), n = people[who][0], r = b.dataset.r; ui.hide($('#role'));
+  if (r === 'x') people.splice(who, 1);
+  else { if (r === people[who][2]) return; const leads = people.filter((p) => p[2] === 'Lead'); if (people[who][2] === 'Lead' && leads.length === 1) { ui.toast('A project needs one lead. Make somebody else lead first.', { kind: 'warn' }); return; } if (r === 'Lead') people.forEach((p) => { if (p[2] === 'Lead') p[2] = 'Can edit'; }); people[who][2] = r; }
+  drawPeople(); ($(`#ppl [data-i="${Math.min(who, people.length - 1)}"]`))?.focus({ preventScroll: true });
+  ui.toast(r === 'x' ? `${n} is off the project` : r === 'Lead' ? `${n} is now the lead` : `${n}: ${r.toLowerCase()}`, { action: 'Undo', onAction() { people = old; drawPeople(); } }); });
+$('#addf').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#mail'), v = i.value.trim(), dup = people.some((p) => p[1] === v.toLowerCase()), bad = !/^\S+@\S+\.\S+$/.test(v);
+  $('#mail-e').hidden = !(bad || dup); i.setAttribute('aria-invalid', bad || dup); if (bad || dup) { $('#mail-e span').textContent = dup ? 'Already on this project' : 'Write a whole address, such as sam@company.example'; i.focus(); return; }
+  people.push([v, 'Invited just now', 'Can edit', 5]); drawPeople(); i.value = ''; ui.hide($('#add')); ui.toast(`Invitation sent to ${v}`, { kind: 'good' }); });
+const box = (id) => document.getElementById(id).closest('[data-ui-date]');
+function shift() { const v = box('start').uiValue; const n = v ? Math.round((fromIso(v) - fromIso(saved.start)) / 864e5) : 0; $('#shift').hidden = !n;
+  if (n) { const d = Math.abs(n), t = d % 7 ? `${d} ${d === 1 ? 'day' : 'days'}` : `${d / 7} ${d === 7 ? 'week' : 'weeks'}`; $('#shift-t').textContent = `Move the 14 open tasks ${t} ${n > 0 ? 'later' : 'earlier'} too`; } }
+form.addEventListener('ui:change', (e) => { if (e.target.matches('[data-ui-date]')) shift(); });
+form.addEventListener('submit', (e) => { e.preventDefault(); const n = $('#pname').value.trim(); $('#pname-e').hidden = !!n; $('#pname').setAttribute('aria-invalid', !n);
+  if (!n) { queueMicrotask(() => { $('#bar').hidden = false; }); $('#pname').focus(); return; }
+  if ($('[aria-invalid="true"]', $('#dates'))) return;
+  const moved = !$('#shift').hidden && $('#move').checked; $$('input:not([type=checkbox]),textarea', form).forEach((x) => { x.defaultValue = x.value; }); $$('option', form).forEach((o) => { o.defaultSelected = o.selected; });
+  saved = { name: n, start: box('start').uiValue, due: box('due').uiValue }; $('#crumb').textContent = n; $('#shift').hidden = true; $('#dlg-close h2').textContent = `Close ${n}?`; $('#dlg-del h2').textContent = `Delete ${n}?`; sure();
+  ui.toast(moved ? 'Saved. 14 open tasks have new dates.' : 'Project settings saved', { kind: 'good' }); });
+form.addEventListener('reset', () => setTimeout(() => { box('start').uiSet(saved.start); box('due').uiSet(saved.due); $('#shift').hidden = true; $('#pname-e').hidden = true; $('#pname').removeAttribute('aria-invalid'); }));
+const sure = () => { $('#delgo').disabled = $('#sure').value.trim().toLowerCase() !== saved.name.toLowerCase(); }; $('#sure').addEventListener('input', sure);
+$('#dlg-close').addEventListener('close', (e) => { if (e.target.returnValue === 'yes') { ui.setState('closed'); scrollTo(0, 0); $('#note button')?.focus(); } });
+$('#dlg-del').addEventListener('close', (e) => { $('#sure').value = ''; sure(); if (e.target.returnValue === 'yes') { $('main').innerHTML = `<div class="ui-empty"><i data-ui-icon="check"></i><h3 tabindex="-1">${E(saved.name)} is deleted</h3><p>Its tasks, comments and files are gone.</p><div class="ui-empty__actions"><a class="ui-btn" href="#projects">Back to projects</a></div></div>`; $('h3').focus(); } });
+$('#note').addEventListener('click', (e) => { if (e.target.closest('button')) { ui.setState('default'); ui.toast('Customer portal is open again', { kind: 'good' }); $('#b-close').focus(); } });
+function readOnly(on) { ro = on; document.body.classList.toggle('ro', on); $$('#details :is(input,textarea),#dates input').forEach((x) => { x.readOnly = on; }); $('#cust').disabled = on; $$('#dates button').forEach((b) => { b.disabled = on; }); if (on) $('#bar').hidden = true; drawPeople(); }
+document.addEventListener('ui:state', () => { const s = ui.state; readOnly(s === 'closed' || s === 'no-permission');
+  $('#note').innerHTML = s === 'closed' ? '<div class="ui-alert"><i data-ui-icon="archive"></i><div class="ui-alert__body"><p class="ui-alert__title">This project is closed</p><p>Closed today by you. Everything can be read, nothing can be changed.</p></div><button class="ui-btn">Open it again</button></div>' : s === 'no-permission' ? '<div class="ui-alert"><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Only the lead can change these settings</p><p>Ask Priya Raghunathan if something should be different.</p></div></div>' : '';
+  if (s === 'unsaved') setTimeout(() => { box('start').uiSet('2026-10-19'); shift(); $('#bar').hidden = false; }, 60);
+  if (s === 'name-missing') setTimeout(() => { $('#pname').value = ''; form.requestSubmit(); }, 60); });
+const links = $$('.jump a'); links.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const s = $(a.getAttribute('href')); s.scrollIntoView({ block: 'start' }); mark(a); lock = Date.now() + 400; const h = $('h2', s); h.tabIndex = -1; h.style.outline = 0; h.focus({ preventScroll: true }); }));
+let lock = 0; const mark = (a) => links.forEach((l) => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+addEventListener('scroll', () => { if (Date.now() < lock || !links[0].isConnected) return; const at = links.filter((a) => $(a.getAttribute('href')).getBoundingClientRect().top < 160); mark(innerHeight + scrollY > document.documentElement.scrollHeight - 4 && scrollY ? links.at(-1) : at.at(-1) || links[0]); }, { passive: true });
+// Neighbouring pages are not part of this demo
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-next]'); if (a) { e.preventDefault(); ui.toast(a.dataset.next); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier table with an example bill</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .r { text-align: right; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; } .head .sub { flex-basis: 100%; margin-top: -6px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+.h { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+.tt { display: grid; gap: 0; } .tr { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.15fr) 40px; gap: 0 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); } .has-fee .tr { grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr) 40px; } .tr--h { padding: 0 0 8px; border-color: var(--line-press); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.from { line-height: 36px; font-variant-numeric: tabular-nums; } .last { line-height: 36px; color: var(--text-muted); padding-left: 12px; } .tr .fee { display: none; } .has-fee .tr .fee { display: flex; } .tr .ui-error { grid-column: 1 / -1; margin-top: 6px; } .tr.is-hit .from { font-weight: var(--fw-strong); }
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 24px; } .foot { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-top: 14px; }
+.big { margin-top: 14px; font: var(--fw-strong) var(--fs-32)/40px var(--font-ui); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .side .ui-control { background: var(--surface); }
+.lines { display: grid; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-press); } .lines li { display: flex; gap: 12px; justify-content: space-between; } .lines li span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; } .drop { margin-top: 24px; }
+@media (max-width: 640px) { .tr { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 40px; gap: 0 8px; } .has-fee .tr { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 40px; gap: 8px; } .has-fee .tr .fee { grid-column: 3; grid-row: 2; } .has-fee .tr--h .fee { display: none; } .from, .last { line-height: 40px; } .how { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1>Team plan, price per user</h1><div class="end"><button class="ui-btn ui-btn--primary" type="button" id="save" data-ui-key="mod+s">Save tiers</button></div></header>
+  <div class="split">
+    <div>
+      <div id="tt" class="tt" role="group" aria-label="Tiers"></div>
+      <div class="foot"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add a tier</button><label class="ui-choice"><input class="ui-check" type="checkbox" id="fee"><span>Add a fixed fee per tier</span></label></div>
+      <fieldset style="margin-top:28px"><legend class="h">Which price counts?</legend><div class="how">
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="m" value="g" checked><span class="ui-choice__text"><b>Graduated</b><span class="ui-small ui-muted">Each user costs the price of the tier they fall in</span></span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="m" value="v"><span class="ui-choice__text"><b>Volume</b><span class="ui-small ui-muted">All users cost the price of the last tier reached</span></span></label></div></fieldset>
+      <div class="ui-alert ui-alert--warn drop" id="drop" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="drop-t"></p><p>With volume prices the bill can fall where a new tier starts.</p></div></div>
+    </div>
+    <aside class="side" aria-labelledby="bh"><h2 class="h" id="bh">Example bill</h2>
+      <p class="big" id="big"></p><p class="mute small" id="avg"></p>
+      <div class="ui-field" style="margin-top:12px"><label class="ui-label" for="q">If a customer has</label><div class="ui-control"><input class="ui-input ui-input--num" id="q" inputmode="numeric" value="64"><span class="ui-control__affix">users</span></div></div>
+      <ul class="lines small" id="lines"></ul></aside>
+  </div>
+</main>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const num = (s) => { const t = String(s).replace(/[,\s$%]/g, ''); return t === '' || !isFinite(+t) ? null : +t; };
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+// Larkdesk, Team plan: the price per user falls with the number of users. Only the end of a tier is typed; its start follows, so there is never a gap.
+let T = [{ to: 10, p: 39, f: 0 }, { to: 50, p: 34, f: 0 }, { to: 200, p: 29, f: 0 }, { to: null, p: 25, f: 0 }], mode = 'g';
+const start = (i) => i ? (T[i - 1].to ?? NaN) + 1 : 1, n0 = (n) => n.toLocaleString('en-AU');
+function rows() {
+  by('tt').innerHTML = `<div class="tr tr--h"><span>From</span><span>To</span><span>Price each</span><span class="fee">Fixed fee</span><span></span></div>` + T.map((t, i) => { const l = i === T.length - 1;
+    return `<div class="tr" data-i="${i}"><span class="from"></span>${l ? '<span class="last">and up</span>' : `<div class="ui-control"><input class="ui-input ui-input--num" data-k="to" inputmode="numeric" aria-label="Tier ${i + 1} ends at" value="${t.to ?? ''}"></div>`}<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-k="p" inputmode="decimal" aria-label="Price each in tier ${i + 1}" value="${t.p == null ? '' : ui.money(t.p, '')}"></div><div class="ui-control fee"><span class="ui-control__affix">+ $</span><input class="ui-input ui-input--num" data-k="f" inputmode="decimal" aria-label="Fixed fee in tier ${i + 1}" value="${ui.money(t.f, '')}"></div>${T.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-x="${i}" aria-label="Remove tier ${i + 1}"><i data-ui-icon="x sm"></i></button>` : ''}</div>`; }).join('');
+  calc();
+}
+const wrong = (i) => { const t = T[i], l = i === T.length - 1; if (!l && (t.to == null || t.to % 1)) return 'Type the last number of this tier'; if (!l && t.to < start(i)) return `Starts at ${n0(start(i))}, so it has to end at ${n0(start(i))} or more`; if (t.p == null || t.p < 0) return 'Type a price. Use 0 if it is free'; return ''; };
+function bill(q) {
+  if (mode === 'v') { const i = T.findIndex((t) => t.to == null || q <= t.to), t = T[i]; return [[`${n0(q)} at ${money(t.p)}`, q * t.p, i], ...(fee() && t.f ? [['Fixed fee', t.f, i]] : [])]; }
+  const out = []; T.forEach((t, i) => { const a = start(i); if (q < a) return; const n = Math.min(q, t.to ?? q) - a + 1; out.push([`${n0(n)} at ${money(t.p)}`, n * t.p, i]); if (fee() && t.f) out.push([`Fixed fee, tier ${i + 1}`, t.f, i]); }); return out;
+}
+const fee = () => by('fee').checked, tot = (q) => r2(bill(q).reduce((n, l) => n + l[1], 0));
+let shown = false;
+function calc(errors = shown) {
+  let bad = false; by('tt').classList.toggle('has-fee', fee());
+  all('.tr[data-i]').forEach((el) => { const i = +el.dataset.i, w = wrong(i); bad ||= !!w; const s = start(i); el.querySelector('.from').textContent = isNaN(s) ? '...' : n0(s);
+    let e = el.querySelector('.ui-error'); const bads = w && errors; all('input', el).forEach((x) => x.removeAttribute('aria-invalid')); if (!bads) { e?.remove(); return; } if (!e) { e = document.createElement('p'); e.className = 'ui-error'; el.append(e); } put(e, `${ui.icon('alert', 'sm')}<span>${w}</span>`); e.id = `e${i}`; const x = el.querySelector(w.includes('price') ? '[data-k="p"]' : '[data-k="to"]'); x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', e.id); });
+  const q = Math.floor(num(by('q').value) || 0); by('drop').hidden = true;
+  if (bad || q < 1) { by('big').textContent = '...'; by('avg').textContent = bad ? 'Finish the tiers to see the bill' : 'Type a number of users'; put(by('lines'), ''); return bad; }
+  const ls = bill(q), t = tot(q); by('big').textContent = money(t); by('avg').textContent = `a month before GST, ${money(t / q)} per user`;
+  put(by('lines'), ls.map((l) => `<li><span>${l[0]}</span><span>${money(l[1])}</span></li>`).join('')); all('.tr[data-i]').forEach((el) => el.classList.toggle('is-hit', ls.some((l) => l[2] === +el.dataset.i)));
+  if (mode === 'v') { const falls = T.filter((t) => t.to != null && tot(t.to + 1) < tot(t.to)).sort((a, b) => (tot(b.to) - tot(b.to + 1)) - (tot(a.to) - tot(a.to + 1))); if (falls.length) { const e = falls[0].to; by('drop').hidden = false; by('drop-t').textContent = `${n0(e + 1)} users pay ${money(tot(e + 1))}, less than ${n0(e)} users at ${money(tot(e))}`; } }
+  return false;
+}
+by('tt').addEventListener('input', (e) => { const el = e.target.closest('.tr'); T[el.dataset.i][e.target.dataset.k] = num(e.target.value); if (e.target.dataset.k === 'f') T[el.dataset.i].f ??= 0; calc(shown); fresh(); });
+by('tt').addEventListener('change', (e) => { const k = e.target.dataset.k, v = T[e.target.closest('.tr').dataset.i][k]; if (k !== 'to' && v != null) ui.write(e.target, ui.money(v, '')); shown = true; calc(); });
+by('tt').addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); const i = +e.target.closest('.tr').dataset.i, to = document.querySelector(`.tr[data-i="${i + (e.key === 'ArrowUp' ? -1 : 1)}"] [data-k="${e.target.dataset.k}"]`); if (to) { to.focus(); to.select(); } else if (e.key === 'Enter') by('add').click(); });
+by('tt').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const i = +b.dataset.x, was = T.map((t) => ({ ...t })); T.splice(i, 1); T[T.length - 1].to = null; rows(); fresh(); (document.querySelector(`[data-x="${Math.min(i, T.length - 1)}"]`) || by('add')).focus(); ui.toast(i === T.length ? 'Tier removed. The one before it now has no end.' : 'Tier removed. The next one starts earlier, so nothing is missing.', { action: 'Undo', onAction() { T = was; rows(); } }); });
+by('add').addEventListener('click', () => { const l = T.length - 1, a = start(l), to = l ? Math.max(a + 1, (a - 1) * 2) : 10, last = T[l]; T.splice(l, 0, { to, p: last.p, f: last.f }); last.p = last.p == null ? null : r2(last.p * 0.9); rows(); fresh(); const el = document.querySelector(`.tr[data-i="${l}"] [data-k="to"]`); el.focus(); el.select(); });
+by('fee').addEventListener('change', () => { if (fee() && T.every((t) => !t.f)) { T.forEach((t, i) => { t.f = i ? 0 : 20; }); rows(); document.querySelector('[data-k="f"]').focus(); } else calc(); fresh(); });
+all('[name=m]').forEach((r) => r.addEventListener('change', () => { mode = r.value; calc(); fresh(); }));
+by('q').addEventListener('input', () => calc());
+const fresh = () => { by('save').textContent = 'Save tiers'; by('save').removeAttribute('aria-disabled'); };
+by('save').addEventListener('click', () => { if (by('save').textContent === 'Saved') return; shown = true; if (calc(true)) { document.querySelector('.tr [aria-invalid]')?.focus(); return; } by('save').textContent = 'Saved'; by('save').setAttribute('aria-disabled', 'true'); ui.toast(`${some(T.length, 'tier')} saved for the Team plan`, { kind: 'good' }); });
+rows();
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'volume') { mode = 'v'; document.querySelector('[value="v"]').checked = true; by('q').value = '51'; calc(); } if (s === 'fixed-fee') { by('fee').checked = true; T.forEach((t, i) => { t.f = [20, 40, 90, 150][i]; }); rows(); } if (s === 'error') { T[1].to = 8; shown = true; rows(); } if (s === 'eight-tiers') { T = [10, 25, 50, 100, 250, 500, 1000, null].map((to, i) => ({ to, p: 39 - i * 2.5, f: 0 })); rows(); } });
+</script>
+</body>
+</html>

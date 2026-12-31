@@ -3,7 +3,7 @@
 
 A thin row on top holds help, phone, language and account; the main menu sits below it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, banks, insurers, councils and schools whose visitors look for a phone number, a language or their account.

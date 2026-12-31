@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segments by rule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .two { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .segs button { width: 100%; display: flex; gap: 12px; align-items: baseline; justify-content: space-between; min-height: 44px; padding: 11px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .segs button:hover { background: var(--wash-1); } .segs button[aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .segs span + span { color: var(--text-muted); font-weight: 400; }
+  .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+  .name { font-size: var(--fs-16); font-weight: var(--fw-strong); max-width: 340px; }
+  .rules { display: grid; gap: 8px; margin: var(--sp-4) 0; } .rule { display: grid; grid-template-columns: 170px 150px minmax(90px, 160px) auto; gap: 8px; align-items: center; justify-content: start; }
+  .rule .ui-btn { justify-self: start; } .all { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: var(--sp-5); }
+  .res { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: var(--sp-5); margin-top: var(--sp-5); }
+  .hits { margin-top: 8px; } .hits li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); } .hits .ui-two { flex: 1; min-width: 0; } .hits li > .ui-num { font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+  .acts { display: flex; gap: 8px; } #back { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two.is-open .segs, .two:not(.is-open) .seg { display: none; } #back { display: inline-flex; margin: -8px 0 8px -8px; } }
+  @media (max-width: 860px) { .wrap:has(.is-open) .head { display: none; } }
+  @media (max-width: 640px) { .rule { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); padding-bottom: 8px; } .rule > :first-child { grid-column: 1 / 3; } .rule > :last-child { grid-column: 3; grid-row: 1; } .rule > :nth-child(2) { grid-column: 1; } .rule > :nth-child(3) { grid-column: 2 / 4; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:1120px">
+  <div class="head"><h1>Segments</h1><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New segment</button></div>
+  <div class="two" id="two">
+    <nav aria-label="Segments"><ul class="plain segs" id="segs"></ul></nav>
+    <section class="seg" aria-label="Chosen segment">
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" id="back"><i data-ui-icon="arrow-left sm"></i>All segments</button>
+      <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input name" id="nm" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Give the segment a name</span></p></div>
+      <div class="all"><span>People who meet</span><span class="ui-segment" id="all" role="group" aria-label="How rules combine"><button type="button" data-value="all" aria-pressed="true">all rules</button><button type="button" data-value="any" aria-pressed="false">any rule</button></span></div>
+      <div class="rules" id="rules"></div>
+      <button class="ui-btn ui-btn--sm" id="add"><i data-ui-icon="plus sm"></i>Add a rule</button>
+      <div class="res"><div role="status"><p class="big"><span id="n"></span></p><p class="note" id="n2"></p></div><div class="acts" id="acts"></div></div>
+      <ul class="plain hits" id="hits"></ul>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" id="more" style="margin-top:8px"></button>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const F = 'Dana Tom Hye-jin Rafael Grace Liam Sofia Ahmed Bridget Kenji Isla Marcus Priyanka Owen Freya Mateo Naomi Callum Ingrid Yusuf Helen Diego Tamsin Arjun Chloe Viktor Leilani Patrick Anjali Simon Beatriz Declan Mei Oscar Rosalind Tariq Elena Hugo Wendy Samir'.split(' ');
+  const L = "Whitlock Ashdown Seo Duarte Mbeki Cartwright Lindqvist Rahimi O'Hara Morita Ferguson Bell Nair Castellano Holm Reyes Adler Baird Voss Demir Marsh Fuentes Pryce Mehta Laurent Novak Kealoha Doyle Rao Hartley Costa Byrne Tan Lindgren Quill Aziz Petrova Winter Grant Haddad".split(' ');
+  const T = 'Dental|Joinery|Studio|Plumbing|Accounting|Cycles|School|Pharmacy|Print|Design|Vets|Cafe|Law|Physio|Builders|Florist|Bakery|Optical|Travel|Motors'.split('|');
+  const CITY = ['Sydney', 'Melbourne', 'Brisbane', 'Newcastle', 'Hobart', 'Perth'], FROM = ['Website form', 'Checkout', 'Trade fair form', 'Phone order', 'Checkout'];
+  const PEOPLE = Array.from({ length: 1517 }, (_, i) => {
+    const f = F[i % 40], l = L[(i * 7 + Math.floor(i / 40)) % 40], t = T[(i * 3 + Math.floor(i / 20)) % 20], pos = (i * 997 + 5) % 1517, k = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
+    return { id: i, name: `${f} ${l}`, first: f, firm: `${l} ${t}`, mail: `${k(f)}@${k(l)}${k(t)}.example`, st: pos < 1248 ? 'ok' : pos < 1284 ? 'wait' : pos < 1498 ? 'out' : 'bad', from: FROM[(i * 7) % 5], since: 1 + Math.floor(i * .62), order: 1 + (i * 37) % 420, spent: 40 + ((i * 53) % 260) * 25, city: CITY[(i * 11 + Math.floor(i / 7)) % 6], open: Math.min((i * 29) % 210, Math.floor(i * .62)) };
+  });
+  Object.assign(PEOPLE[3], { name: 'Marguerite Okonkwo-Fitzgerald', first: 'Marguerite', firm: 'Northern Rivers Family Law', mail: 'marguerite.okonkwo-fitzgerald@northernriversfamilylaw.example' });
+  const day = (ago) => { const d = ui.date.addDays(ui.date.today(), -ago); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${p.id % 6 + 1}">${ui.escape(p.name.split(' ').map((x) => x[0]).join('').slice(0, 2))}</span>`;
+  const num = (n) => n.toLocaleString('en-AU');
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const FIELD = {
+    order: { name: 'Last order', ops: { more: 'more than', less: 'less than' }, unit: 'days ago', val: 180, get: (p) => p.order, fact: (p) => `Ordered ${day(p.order)}` },
+    spent: { name: 'Spent in total', ops: { more: 'more than', less: 'less than' }, unit: 'dollars', val: 2000, get: (p) => p.spent, fact: (p) => `$${num(p.spent)} spent` },
+    open: { name: 'Last opened a mail', ops: { less: 'less than', more: 'more than' }, unit: 'days ago', val: 30, get: (p) => p.open, fact: (p) => `Opened ${day(p.open)}` },
+    city: { name: 'City', ops: { is: 'is', not: 'is not' }, val: 'Sydney', get: (p) => p.city, fact: (p) => p.city }
+  };
+  let segs = [
+    { id: 1, name: 'No order for 6 months', all: true, rules: [['order', 'more', 180], ['spent', 'more', 500]] },
+    { id: 2, name: 'Big customers', all: true, rules: [['spent', 'more', 4000]] },
+    { id: 3, name: 'Sydney, ordered lately', all: true, rules: [['city', 'is', 'Sydney'], ['order', 'less', 60]] },
+    { id: 4, name: 'Reads our mail', all: true, rules: [['open', 'less', 30]] },
+    { id: 5, name: 'Hobart, big and quiet', all: true, rules: [['city', 'is', 'Hobart'], ['spent', 'more', 5000], ['order', 'more', 300]] }
+  ], cur = null, saved = '', n = 6;
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const test = (p, [f, op, v]) => { const x = FIELD[f].get(p); return op === 'more' ? x > +v : op === 'less' ? x < +v : op === 'is' ? x === v : x !== v; };
+  const match = (s) => { const r = s.rules.filter((x) => x[2] !== ''); return r.length ? PEOPLE.filter((p) => s.all ? r.every((x) => test(p, x)) : r.some((x) => test(p, x))) : []; };
+  const gets = (s) => match(s).filter((p) => p.st === 'ok');
+  const dirty = () => JSON.stringify(cur) !== saved;
+  const people = (k) => `${num(k)} ${k === 1 ? 'person' : 'people'}`;
+  function drawSegs() { $('segs').innerHTML = segs.map((s) => `<li><button data-id="${s.id}" ${cur && s.id === cur.id ? 'aria-current="true"' : ''}><span>${esc(s.name)}</span><span class="ui-num">${num(gets(s).length)}</span></button></li>`).join(''); }
+  function drawRules() {
+    $('rules').innerHTML = cur.rules.map(([f, op, v], i) => { const F = FIELD[f], sel = (k, label, o, x) => `<span class="ui-select"><select data-k="${k}" data-i="${i}" aria-label="${label}, rule ${i + 1}">${Object.entries(o).map(([a, b]) => `<option value="${a}" ${a === x ? 'selected' : ''}>${b}</option>`).join('')}</select></span>`;
+      return `<div class="rule">${sel(0, 'What', Object.fromEntries(Object.entries(FIELD).map(([a, b]) => [a, b.name])), f)}${sel(1, 'Comparison', F.ops, op)}${f === 'city' ? sel(2, 'City', Object.fromEntries(CITY.map((c) => [c, c])), v) : `<div class="ui-control">${f === 'spent' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" inputmode="numeric" data-k="2" data-i="${i}" value="${v}" aria-label="${F.name}, ${F.unit}, rule ${i + 1}">${f === 'spent' ? '' : '<span class="ui-control__affix">days ago</span>'}</div>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${i}" aria-label="Remove rule ${i + 1}" ${cur.rules.length < 2 ? 'hidden' : ''}><i data-ui-icon="x sm"></i></button></div>`; }).join('');
+    $('add').hidden = cur.rules.length > 4;
+  }
+  function result() {
+    const all = match(cur), g = gets(cur), off = all.length - g.length, d = dirty();
+    $('n').textContent = g.length ? `${people(g.length)}` : 'Nobody';
+    $('n2').textContent = all.length ? `A mail to this segment goes to them now.${off ? ` ${num(off)} more ${off === 1 ? 'fits' : 'fit'}, but ${off === 1 ? 'is' : 'are'} unsubscribed or cannot be reached.` : ''}` : 'No person meets these rules. Loosen one, or choose any rule.';
+    $('acts').innerHTML = d ? `<button class="ui-btn" data-a="undo">${cur.fresh ? 'Cancel' : 'Discard'}</button><button class="ui-btn ui-btn--primary" data-a="save">Save segment</button>` : g.length ? '<button class="ui-btn ui-btn--primary" data-a="write"><i data-ui-icon="mail"></i>Write to them</button>' : '';
+    const fact = (p) => cur.rules.filter((r) => test(p, r)).slice(0, 2).map((r) => FIELD[r[0]].fact(p)).join('<br>');
+    $('hits').innerHTML = g.slice(0, n).map((p) => `<li>${face(p)}<span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.mail)}</small></span><span class="ui-num">${fact(p)}</span></li>`).join('');
+    $('more').hidden = g.length <= n; $('more').textContent = `Show ${Math.min(25, g.length - n)} more`;
+  }
+  function choose(id, open) { cur = copy(segs.find((s) => s.id === id)); saved = JSON.stringify(cur); full(); if (open) { $('two').classList.add('is-open'); if (innerWidth <= 860) $('back').focus(); } }
+  function full() { n = 6; $('nm').value = cur.name; $('nm-e').hidden = true; $('nm').removeAttribute('aria-invalid'); $('all').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'all') === cur.all)); drawRules(); result(); drawSegs(); }
+  $('segs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const id = +b.dataset.id, was = dirty() ? copy(cur) : null; choose(id, true); if (was) ui.toast(`${was.name || 'New segment'} was not saved`, { action: 'Go back to it', onAction() { cur = was; saved = was.fresh ? '' : JSON.stringify(segs.find((x) => x.id === was.id)); full(); $('two').classList.add('is-open'); } }); };
+  $('back').onclick = () => { $('two').classList.remove('is-open'); $('segs').querySelector('[aria-current]')?.focus(); };
+  $('rules').addEventListener('input', (e) => { const { k, i } = e.target.dataset; if (k !== '2') return; cur.rules[i][2] = e.target.tagName === 'SELECT' ? e.target.value : e.target.value.replace(/\D/g, ''); result(); });
+  $('rules').addEventListener('change', (e) => { const { k, i } = e.target.dataset; if (k === '0') { const F = FIELD[e.target.value]; cur.rules[i] = [e.target.value, Object.keys(F.ops)[0], F.val]; drawRules(); $('rules').querySelector(`[data-k="0"][data-i="${i}"]`).focus(); } if (k === '1') cur.rules[i][1] = e.target.value; if (k !== '2') result(); });
+  $('rules').onclick = (e) => { const b = e.target.closest('[data-del]'); if (!b) return; cur.rules.splice(+b.dataset.del, 1); drawRules(); result(); $('add').focus(); };
+  $('add').onclick = () => { const f = Object.keys(FIELD).find((x) => !cur.rules.some((r) => r[0] === x)) || 'order'; cur.rules.push([f, Object.keys(FIELD[f].ops)[0], FIELD[f].val]); drawRules(); result(); $('rules').querySelector('.rule:last-child select').focus(); };
+  $('all').addEventListener('ui:change', (e) => { cur.all = e.detail.value === 'all'; result(); });
+  $('nm').oninput = () => { cur.name = $('nm').value; $('nm-e').hidden = true; $('nm').removeAttribute('aria-invalid'); result(); };
+  $('acts').onclick = (e) => { const a = e.target.closest('button')?.dataset.a; if (a === 'write') { const g = gets(cur).length; return ui.toast(`New mail to ${people(g)} in “${cur.name}”`); }
+    if (a === 'undo') { choose(cur.fresh ? segs[0].id : cur.id); if (innerWidth <= 860 && !$('two').querySelector('.seg').offsetParent) $('segs').querySelector('button').focus(); else $('nm').focus(); }
+    if (a === 'save') { if (!cur.name.trim()) { $('nm-e').hidden = false; $('nm').setAttribute('aria-invalid', 'true'); $('nm').focus(); return; } const i = segs.findIndex((s) => s.id === cur.id); delete cur.fresh; if (i < 0) segs.push(copy(cur)); else segs[i] = copy(cur); saved = JSON.stringify(cur); result(); drawSegs(); $('acts').querySelector('button')?.focus(); ui.toast('Saved. People join and leave by themselves.', { kind: 'good' }); } };
+  $('new').onclick = () => { cur = { id: Date.now(), name: '', all: true, rules: [['order', 'less', 90]], fresh: true }; saved = ''; full(); $('two').classList.add('is-open'); $('nm').focus(); };
+  $('more').onclick = () => { n += 25; result(); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { choose(1); if (ui.state === 'phone-list') $('two').classList.remove('is-open'); else if (ui.state !== 'default') $('two').classList.add('is-open'); if (ui.state === 'new') $('new').click(); if (ui.state === 'changed') { cur.rules[0][2] = 90; drawRules(); result(); } if (ui.state === 'nobody') { cur = { ...copy(segs[4]), rules: [['city', 'is', 'Hobart'], ['spent', 'more', 9000]] }; saved = JSON.stringify(cur); segs[4] = copy(cur); full(); } }));
+})();
+</script>
+</body>
+</html>

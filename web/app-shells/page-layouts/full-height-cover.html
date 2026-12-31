@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-height cover</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: var(--fw-strong); min-width: 0; } .top nav { display: flex; gap: var(--sp-5); flex: 1; } .top nav a { color: var(--text-muted); text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  .top > button { margin-left: auto; flex: none; }
+  /* Show layout: each part gets a dashed line, its place in the order and its width */
+  .lay [data-lay] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 7px; }
+  .lay [data-lay]::after { content: attr(data-size); position: absolute; z-index: 3; top: -7px; right: -7px; translate: 0 -50%; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-left: 0; } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-right: 0; } .phone-only { display: none; }
+  @media (max-width: 859px) { .top { padding: 0 var(--sp-4); } .top nav { display: none; } }
+  @media (max-width: 640px) { .phone-only { display: inline; } .ui-pagehead h1 { white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex-basis: 100%; order: 5; margin-top: var(--sp-2); } .ui-pagehead__actions .ui-btn--primary, .ui-pagehead__actions .ui-btn--done { flex: 1; order: -1; } .ui-tablewrap .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0 !important; } }
+  /* ---- The cover: what is left of the first screen, less a strip for the next part ---- */
+  :root { --peek: 60px; } @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .cover { position: relative; display: grid; align-items: center; overflow: clip; min-height: min(960px, max(260px, calc(100svh - 53px - var(--peek)))); background: var(--primary); color: var(--on-primary); }
+  .cover .in { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: var(--sp-10) var(--sp-6); min-width: 0; } .words { max-width: 540px; display: grid; gap: var(--sp-5); justify-items: start; }
+  .cover h1, .cover p { margin: 0; overflow-wrap: anywhere; } .cover h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.08; letter-spacing: -.024em; font-weight: var(--fw-strong); text-wrap: balance; } .cover p { font-size: 18px; line-height: 28px; max-width: 44ch; }
+  .cover .ui-btn { background: var(--surface); color: var(--text); border-color: transparent; } .cover :focus-visible { outline: 2px solid var(--on-primary); outline-offset: 3px; }
+  .scene { position: absolute; inset: 0 0 0 50%; } .scene svg { display: block; width: 100%; height: 100%; }
+  @media (min-width: 860px) { .scene svg { overflow: visible; } }
+  /* Words only */
+  .is-words .cover { background: var(--surface); color: var(--text); } .is-words .words { max-width: 760px; margin: 0 auto; justify-items: center; text-align: center; } .is-words .cover p { color: var(--text-muted); } .is-words .scene { display: none; }
+  .is-words .cover .ui-btn { background: var(--primary); color: var(--on-primary); } .is-words .cover :focus-visible { outline-color: var(--accent); } .is-words .next { border-top: 1px solid var(--line); }
+  /* Two doors: the whole half is the link */
+  .doors { display: none; } .is-doors .doors { display: grid; grid-template-rows: auto minmax(0, 1fr); } .is-doors .cover { display: none; } .doors h1 { margin: 0; padding: var(--sp-5) var(--sp-6); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-align: center; }
+  .doors { min-height: min(960px, max(260px, calc(100svh - 53px - var(--peek)))); } .doors > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .door { position: relative; display: grid; align-content: end; gap: var(--sp-1); min-width: 0; padding: var(--sp-8); overflow: clip; color: var(--on-primary); background: var(--primary); text-decoration: none; } .door + .door { color: var(--text); background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .door b { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; font-weight: var(--fw-strong); letter-spacing: -.018em; } .door span { max-width: 40ch; } .door .go { display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); font-weight: var(--fw-medium); } .door:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+  .door:focus-visible { outline: 3px solid var(--on-primary); outline-offset: -8px; } .door + .door:focus-visible { outline-color: var(--text); } .door svg.pic { position: absolute; inset: 8% 0 auto; margin: auto; width: 62%; height: 50%; }
+  /* The next part: its heading looks in at the bottom of the first screen */
+  .next { padding: 0 var(--sp-6) 72px; } .in2 { max-width: 1152px; margin: 0 auto; } .peek { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--peek); color: inherit; text-decoration: none; } .next h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-8); margin-top: var(--sp-5); } .three h3, .three p { margin: 0; } .three h3 { font-size: var(--fs-16); line-height: 24px; } .three p { color: var(--text-muted); margin-top: var(--sp-1); }
+  .apply { padding: 56px var(--sp-6); background: var(--surface-2); } .apply h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-20); line-height: 28px; } .apply form { max-width: 480px; display: grid; gap: var(--sp-2); } .apply .line { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .apply .ui-input { flex: 1 1 200px; min-width: 0; } .apply p { margin: 0; min-height: 20px; font-size: var(--fs-13); } .apply [hidden] { display: none; }
+  .more { padding: 56px var(--sp-6) 96px; } .more h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; } .end { padding: var(--sp-6); border-top: 1px solid var(--line); } #msg { outline: 0; } @media (max-width: 859px) { .more { padding: 40px var(--sp-4) 72px; } .end { padding: var(--sp-5) var(--sp-4); } }
+  .lay :is(.cover, .doors, .next)[data-lay] { outline-offset: -4px; } .lay :is(.cover, .doors, .next)[data-lay]::after { top: 6px; right: 8px; translate: none; }
+  @media (max-width: 859px) {
+    /* Words above, picture below: never words on a busy picture */
+    .cover { align-items: start; } .cover .in { padding: var(--sp-8) var(--sp-4) 0; } .cover { grid-template-rows: auto minmax(200px, 1fr); } .scene { position: relative; inset: auto; margin-top: var(--sp-6); } .is-words .cover { grid-template-rows: 1fr; align-items: center; } .is-words .cover .in { padding-bottom: var(--sp-8); }
+    .doors h1 { padding: var(--sp-4); } .doors > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; } .door { padding: var(--sp-5) var(--sp-4); } .door svg.pic { inset: 12px 8px auto auto; margin: 0; width: 132px; height: 40%; } .next { padding: 0 var(--sp-4) 48px; } .apply { padding: 40px var(--sp-4); }
+  }
+  @media (max-height: 480px) and (min-width: 600px) { .cover .in { padding-block: var(--sp-5); } .cover h1 { font-size: 30px; } .cover p { font-size: 16px; line-height: 24px; } .cover .words { gap: var(--sp-3); } .door svg.pic { display: none; } .doors > div { grid-template: auto / 1fr 1fr; } }
+  @media (max-width: 859px) and (min-width: 600px) and (orientation: landscape) { .cover { grid-template: auto / 1fr 1fr; align-items: center; } .cover .in { padding-block: var(--sp-5); } .cover .scene { position: absolute; inset: 0 0 0 50%; margin: 0; } .is-words .cover { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Northgate Supplies</b><nav aria-label="Main"><a href="#x">Products</a><a href="#x" aria-current="page">Trade accounts</a><a href="#x">Delivery</a></nav><button class="ui-btn ui-btn--sm ui-btn--toggle" id="show-layout" data-ui-press aria-pressed="false">Show layout</button></header>
+<main>
+  <section class="cover" data-lay="Cover"><div class="in"><div class="words"><h1 id="head">Order now, pay at the end of next month</h1><p>A trade account for shops, schools and offices. One invoice a month and next-day delivery.</p><a class="ui-btn ui-btn--xl" href="#apply">Apply for an account</a></div></div><div class="scene" id="scene"></div></section>
+  <section class="doors" data-lay="Cover with two doors"><h1>Who are you ordering for?</h1><div>
+    <a class="door" href="#next" data-door="work"><svg class="pic" viewBox="0 0 240 160" aria-hidden="true"><g fill="color-mix(in oklab, var(--on-primary) 34%, var(--primary))"><path d="M20 64h60v84H20zM92 100h64v48H92zM168 40h52v108h-52z"/></g><g fill="color-mix(in oklab, var(--on-primary) 62%, var(--primary))"><path d="M44 64h12v84H44zM118 100h12v48h-12zM188 40h12v108h-12zM104 60h44v36h-44z"/></g></svg><b>My business</b><span>One invoice a month, your own prices, several people can order.</span><span class="go">Trade accounts<i data-ui-icon="arrow-right sm"></i></span></a>
+    <a class="door" href="#next" data-door="home"><svg class="pic" viewBox="0 0 240 160" aria-hidden="true"><path fill="color-mix(in oklab, var(--accent) 40%, var(--surface))" d="M84 84h84v64H84z"/><path fill="color-mix(in oklab, var(--accent) 66%, var(--surface))" d="M118 84h16v64h-16z"/><path fill="none" stroke="var(--primary)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" d="M44 78 126 16l82 62M62 66v82h128V66"/></svg><b>Myself</b><span>Pay by card, no account needed, delivered to your door.</span><span class="go">Start shopping<i data-ui-icon="arrow-right sm"></i></span></a></div></section>
+  <section class="next" id="next" data-lay="Next part"><div class="in2"><a class="peek" href="#next" id="peek"><h2 id="how" tabindex="-1">How it works</h2><i data-ui-icon="arrow-down"></i></a><div class="three" id="three"></div></div></section>
+  <section class="apply" id="apply"><div class="in2"><h2>Apply for a trade account</h2><form id="form" novalidate><label class="ui-label" for="mail">Work email</label><div class="line"><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-describedby="msg"><button class="ui-btn ui-btn--xl">Send me the form</button></div><p id="msg" role="status" tabindex="-1"></p></form></div></section>
+  <section class="more"><div class="in2"><h2>Questions</h2><div class="ui-accordion"><details open><summary>What does an account cost?</summary><p>Nothing. You pay for what you order, 30 days after the end of the month.</p></details><details><summary>Can several people order?</summary><p>Yes. Invite as many as you like and set a limit for each.</p></details><details><summary>What if I am turned down?</summary><p>You can still order with a card, at the same prices. Apply again after six months.</p></details></div></div></section>
+</main>
+<footer class="end"><div class="in2 ui-small ui-muted">Northgate Supplies, 40 Dock Street, Newcastle NSW 2300</div></footer>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // The picture: a warehouse rack and a trolley, on the same flat colour as the words, so that nothing busy lies behind them
+  const tone = (n) => `color-mix(in oklab, var(--on-primary) ${n}%, var(--primary))`, box = (x, y, w, h, n) => `<path fill="${tone(n)}" d="M${x} ${y}h${w}v${h}h-${w}z"/><path fill="${tone(n + 14)}" d="M${x + w / 2 - 5} ${y}h10v${h}h-10z"/><path fill="${tone(n - 8)}" d="M${x + 8} ${y + h - 20}h${Math.min(20, w / 3)}v10h-${Math.min(20, w / 3)}z"/>`;
+  let seed = 11; const rnd = (a, b) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.round(a + (seed / 2147483648) * (b - a)); };
+  let art = ''; [196, 356, 516, 676].forEach((floor, r) => [70, 310, 550].forEach((bay, c) => { let x = bay + 16; while (x < bay + 200) { const w = Math.min(rnd(52, 104), bay + 230 - x), h = rnd(52, 112); if (w > 36 && !(r === 3 && c === 0)) art += box(x, floor - h, w, h, rnd(18, 34)); x += w + rnd(5, 26); } }));
+  art += [196, 356, 516].map((y) => `<path fill="${tone(48)}" d="M64 ${y}h800v9H64z"/>`).join('') + [64, 304, 544].map((x) => `<path fill="${tone(48)}" d="M${x} 30h10v650h-10z"/>`).join('') + `<path fill="${tone(12)}" d="M-900 680h2400v400H-900z"/>`;
+  art += box(104, 560, 108, 92, 72) + box(122, 482, 84, 78, 64) + box(214, 588, 74, 64, 60) + `<path fill="none" stroke="${tone(92)}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M300 658H84V430l-26-14"/><circle cx="112" cy="676" r="14" fill="${tone(92)}"/><circle cx="270" cy="676" r="14" fill="${tone(92)}"/>`;
+  $('scene').innerHTML = `<svg viewBox="20 20 640 690" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Cartons on warehouse shelves, and a loaded trolley in front">${art}</svg>`;
+  const HOW = { work: [['1. Apply', 'Your business name, ABN and an email address. It takes two minutes.'], ['2. We check', 'You hear from us within one working day, with your limit.'], ['3. Order', 'Everybody you invite can order. You see who bought what.']], home: [['1. Choose', '6,200 products in stock, with the price and the day of delivery on each.'], ['2. Pay', 'By card, without an account. Your receipt comes by email.'], ['3. Get it', 'Order before 4:30 pm and it arrives the next working day.']] };
+  const how = (who) => { $('how').textContent = who === 'home' ? 'How it works for you at home' : 'How it works'; $('three').innerHTML = HOW[who].map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join(''); $('apply').hidden = who === 'home'; };
+  how('work');
+  // A press on a door, or on the strip, goes to the next part and takes the focus along
+  const goNext = (ev) => { ev.preventDefault(); $('next').scrollIntoView(); $('how').focus({ preventScroll: true }); };
+  $('peek').addEventListener('click', goNext);
+  document.querySelectorAll('.door').forEach((d) => d.addEventListener('click', (ev) => { how(d.dataset.door); goNext(ev); sizes(); }));
+  $('form').addEventListener('submit', (ev) => { ev.preventDefault(); const v = $('mail').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { $('mail').setAttribute('aria-invalid', 'true'); $('msg').textContent = v ? 'Write the whole address, such as you@company.example' : 'Enter your work email'; return $('mail').focus(); } $('form').querySelector('.line').hidden = true; $('form').querySelector('label').hidden = true; $('msg').textContent = `Sent to ${v}. The link in it works for 7 days.`; $('msg').focus(); });
+  // Show layout: number, name and live width of every part
+  const parts = () => [...document.querySelectorAll('[data-lay]')].filter((el) => el.offsetParent);
+  const sizes = () => parts().forEach((el, i) => { el.dataset.size = `${i + 1}  ${el.dataset.lay}, ${Math.round(el.getBoundingClientRect().width)} px`; });
+  const showLayout = (on) => { document.body.classList.toggle('lay', on); $('show-layout').setAttribute('aria-pressed', on); sizes(); };
+  $('show-layout').addEventListener('click', () => setTimeout(() => showLayout($('show-layout').getAttribute('aria-pressed') === 'true')));
+  addEventListener('resize', sizes);
+  if (ui.state === 'words-only') document.body.classList.add('is-words');
+  if (ui.state === 'two-doors') document.body.classList.add('is-doors');
+  if (ui.state === 'long-words') { $('head').textContent = 'Order office, packing and cleaning supplies now, and pay for all of it on one invoice at the end of next month'; $('head').style.fontSize = 'clamp(32px, 4.2vw, 50px)'; }
+  if (ui.state === 'layout-shown') showLayout(true);
+</script>
+</body>
+</html>

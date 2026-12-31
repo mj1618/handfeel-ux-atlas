@@ -80,3 +80,4 @@ The table keeps its three columns, with lines of 46 px. The next step stands rig
 - [Quick order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 - [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Price check](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-check.md) in Price lists: Pick customer, product, cases and date; see the price and why it is that one.

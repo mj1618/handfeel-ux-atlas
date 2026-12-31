@@ -26,7 +26,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: kanban, text-editors, toolbars, task-project-creation, gantt, emoji-icon-pickers, hours-reports, inspections
+- Parts: text-editors, task-project-creation, gantt, project-settings, emoji-icon-pickers, hours-reports, inspections, job-sheets
 
 ## Booking: appointments, reservations, calendars
 
@@ -41,7 +41,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## HR: staff, leave, rosters, pay
 
 - Screens: search-results-pages, team-wiki-pages, people-directories, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages
-- Parts: change-history, leave, rosters, pay-runs, hiring, traveller-details, quizzes, course-builders
+- Parts: change-history, leave, pay-runs, hiring, performance-reviews, staff-news, quizzes, course-builders
 
 ## Analytics: reports, charts, metrics
 
@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: social-feeds, media-library-pages, content-screen, page-builders, video-pages, site-settings, draft-previews, event-discovery-pages
-- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt, media-players
+- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, campaigns, gantt
 
 ## Health: patients, records, appointments
 
@@ -61,12 +61,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: slot-pickers, directory-pages, social-feeds, page-builders, education-screen, course-home-pages, forum-home-pages, lesson-pages
-- Parts: text-editors, getting-paid, working-hours, content-moderation, hiring, media-players, quizzes, course-builders
+- Parts: text-editors, working-hours, content-moderation, campaigns, hiring, media-players, quizzes, course-builders
 
 ## Property: listings, tenants, viewings
 
 - Screens: slot-pickers, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, bills-expenses, pipelines, file-viewers, maps, travel-search-forms, map-parts, inspections
+- Parts: getting-paid, bills-expenses, pipelines, file-viewers, gantt, map-parts, inspections, job-sheets
 
 ## Logistics: shipments, routes, warehouse
 

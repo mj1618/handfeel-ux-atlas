@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-on-one check-in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-start; } .top > div { flex: 1 1 320px; min-width: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-12); margin-top: var(--sp-8); align-items: start; } .main { display: grid; gap: var(--sp-8); min-width: 0; } .side { display: grid; gap: var(--sp-8); }
+  .pts { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .pt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 var(--sp-3); align-items: start; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+  .pt > .ui-check { margin-top: 8px; } .pt > .ui-avatar { margin-top: 4px; } .pt__t { padding: 6px 0; line-height: 22px; cursor: pointer; overflow-wrap: anywhere; } .pt.is-done .pt__t { color: var(--text-muted); } .pt small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .pt .ui-btn[aria-pressed=true] { color: var(--accent); background: none; } .pt .ui-btn[aria-pressed=true] svg { fill: currentColor; }
+  .gap { width: var(--h-md); } @media (max-width: 640px) { .gap { width: 40px; } }
+  .add { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); } .add .ui-input { flex: 1; min-width: 0; }
+  .side ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } .side li { padding: 6px 0; line-height: 20px; } .side li:has(.ui-btn) { padding: 0; } .side .ui-btn--link { margin-left: -2px; } .side li .quiet { display: block; } .side .ui-textarea { field-sizing: content; min-height: 72px; }
+  .side li.is-off { color: inherit; } .off { color: var(--warn); }
+  .past { display: grid; gap: var(--sp-5); max-width: 680px; margin-top: var(--sp-6); } .past ul { margin: 6px 0 0; padding-left: 20px; line-height: 24px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); margin-top: var(--sp-6); } .top > .ui-btn { display: none; } }
+  .foot { display: none; } @media (max-width: 860px) { .foot { position: sticky; bottom: 0; display: flex; padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); } .foot .ui-btn { flex: 1; } .wrap { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<script>
+const e = ui.escape, $ = (s, r = document) => r.querySelector(s), page = $('#page');
+const first = ui.state === 'first-check-in';
+const face = w => w === 'P' ? '<span class="ui-avatar ui-avatar--sm ui-avatar--2" title="Priya">PR</span>' : '<span class="ui-avatar ui-avatar--sm ui-avatar--5" title="Grace">GN</span>';
+let points = first ? [] : [
+  { t: 'Evening shift in January: who takes Thursdays?', by: 'P', on: false, keep: false },
+  { t: 'Samuel still asks about every return', by: 'P', note: 'He started on 23 November', on: false, keep: false },
+  { t: 'Refund questions stayed at 12 a week over Christmas', by: 'G', on: false, keep: true }];
+let todos = first ? [] : [
+  { t: 'Ask Tom for returns photos before 3 pm', by: 'P', on: true, d: 'Agreed on 15 December' },
+  { t: 'Get a second headset for the evening shift', by: 'G', on: false, d: 'Agreed on 15 December' }];
+let kept = 3, privateNote = '';
+const goals = [['Emails within 4 hours', '3 h 20 min'], ['20 refund questions a week', '12'], ['Train two new colleagues', '1 of 2', 'Behind']];
+
+function row(p, i, list) {
+  return `<li class="pt ${p.on ? 'is-done' : ''}"><input class="ui-check" type="checkbox" id="${list}${i}" data-l="${list}" data-i="${i}" ${p.on ? 'checked' : ''}>
+    <label class="pt__t" for="${list}${i}">${e(p.t)}${p.note || p.d ? `<small>${e(p.note || p.d)}</small>` : ''}</label>${face(p.by)}
+    ${list === 'points' ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-keep="${i}" aria-pressed="${p.keep}" data-ui-tip="Keep for the review" aria-label="Keep for the review: ${e(p.t)}">${ui.icon('bookmark')}</button>` : '<span class="gap"></span>'}</li>`;
+}
+const lists = () => { for (const [k, l] of [['points', points], ['todos', todos]]) { const u = $('#' + k); if (u) u.innerHTML = l.map((p, i) => row(p, i, k)).join(''); } count(); };
+function count() { const k = $('#kept'); if (k) k.textContent = `${kept + points.filter(p => p.keep).length} notes from this half-year`; }
+const add = (id, label) => `<form class="add" data-add="${id}"><input class="ui-input" id="n-${id}" aria-label="${label}" placeholder="${label}" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form>`;
+
+function draw() {
+  page.innerHTML = `<header class="top"><div><h1 class="h1" tabindex="-1">Check-in with Priya</h1><p class="lead">Today, 10:00 to 10:30. You both see this list.</p></div><button class="ui-btn ui-btn--primary" data-end>Finish check-in</button></header>
+  <div class="cols"><div class="main">
+    <section><h2 class="h2">To talk about</h2>${first ? '<p class="quiet" style="margin-top:4px">Good first questions: What goes well? What is in your way? What do you want to learn?</p>' : ''}<ul class="pts" id="points"></ul>${add('points', 'Add something to talk about')}</section>
+    <section><h2 class="h2">What we agreed</h2><ul class="pts" id="todos"></ul>${add('todos', 'Add something one of you will do')}</section>
+  </div><aside class="side">
+    <section><h2 class="h2">Goals until December</h2><ul>${goals.map(g => `<li>${g[0]}<span class="quiet"><b class="ui-num">${g[1]}</b>${g[2] ? ` <span class="off">${g[2]}</span>` : ''}</span></li>`).join('')}</ul></section>
+    <section><div class="ui-field"><label class="ui-label" for="pn">Only for you</label><textarea class="ui-textarea" id="pn" placeholder="Priya cannot see this">${e(privateNote)}</textarea></div></section>
+    <section><h2 class="h2">For the review</h2><p class="quiet" id="kept" role="status"></p></section>
+    ${first ? '' : `<section><h2 class="h2">Earlier</h2><ul><li><button class="ui-btn ui-btn--link" data-past>15 December</button></li><li><button class="ui-btn ui-btn--link" data-past>1 December</button></li></ul></section>`}
+  </aside></div><div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary" data-end>Finish check-in</button></div>`;
+  if (first) kept = 0;
+  lists();
+}
+page.addEventListener('change', ev => {
+  const c = ev.target; if (!c.dataset.l) return;
+  (c.dataset.l === 'points' ? points : todos)[+c.dataset.i].on = c.checked; c.closest('.pt').classList.toggle('is-done', c.checked);
+});
+page.addEventListener('input', ev => { if (ev.target.id === 'pn') privateNote = ev.target.value; });
+page.addEventListener('submit', ev => {
+  ev.preventDefault(); const k = ev.target.dataset.add, i = $('#n-' + k), v = i.value.trim(); if (!v) { i.focus(); return; }
+  if (k === 'points') points.push({ t: v, by: 'G', on: false, keep: false });
+  else todos.push({ t: v, by: /^priya\b/i.test(v) ? 'P' : 'G', on: false, d: 'Agreed today' });
+  i.value = ''; lists(); i.focus(); ui.say('Added');
+});
+page.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.keep) { const p = points[+b.dataset.keep]; p.keep = !p.keep; b.setAttribute('aria-pressed', p.keep); count(); ui.say(p.keep ? 'Kept for the review' : 'Not kept'); }
+  if ('end' in b.dataset) finish();
+  if ('past' in b.dataset) past(b.textContent);
+  if ('back' in b.dataset) { draw(); top0(); }
+});
+const top0 = () => { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); };
+const li = a => a.map(x => `<li>${e(x)}</li>`).join('');
+function finish() {
+  const rest = points.filter(p => !p.on).map(p => p.t), done = points.filter(p => p.on).map(p => p.t), open = todos.filter(p => !p.on).map(p => /^(priya|grace)\b/i.test(p.t) ? p.t : (p.by === 'P' ? 'Priya: ' : 'Grace: ') + p.t);
+  page.innerHTML = `<header class="top"><div><h1 class="h1" tabindex="-1">Check-in finished</h1><p class="lead">Next one: Tuesday 12 January, 10:00. Priya has the same summary.</p></div></header><div class="past">
+    ${open.length ? `<section><h2 class="h2">To do until then</h2><ul>${li(open)}</ul></section>` : ''}
+    ${rest.length ? `<section><h2 class="h2">Moved to 12 January</h2><ul>${li(rest)}</ul></section>` : ''}
+    ${done.length ? `<section><h2 class="h2">Talked about</h2><ul>${li(done)}</ul></section>` : ''}
+    <div><button class="ui-btn" data-back>Open it again</button></div></div>`; top0();
+}
+function past(day) {
+  page.innerHTML = `<header class="top"><div><h1 class="h1" tabindex="-1">Check-in on ${day}</h1><p class="lead">Finished. To add to it, write in today’s.</p></div></header><div class="past">
+    <section><h2 class="h2">Agreed</h2><ul>${li(['Priya: Ask Tom for returns photos before 3 pm', 'Grace: Get a second headset for the evening shift'])}</ul></section>
+    <section><h2 class="h2">Talked about</h2><ul>${li(['Christmas shifts are full', 'Mei-Lin answers alone now'])}</ul></section>
+    <div><button class="ui-btn" data-back>Back to today</button></div></div>`; top0();
+}
+if (ui.state === 'finished') { points[0].on = points[2].on = true; finish(); } else if (ui.state === 'earlier-check-in') past('15 December'); else draw();
+</script>
+</body>
+</html>

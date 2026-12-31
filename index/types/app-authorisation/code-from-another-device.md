@@ -3,7 +3,7 @@
 
 The TV shows a short code; type it here, compare, then allow.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: TVs, consoles, printers, command lines, meeting-room screens
@@ -83,10 +83,11 @@ This page is made for the phone. One column, letters 26 px, capitals on. In the 
 - car: Shows the code while parked; the phone does the rest.
 - phone: This page. With a camera the QR code skips the typing.
 - Equivalent to [Tick box: I am not a robot](https://mj1618.github.io/handfeel-ux-atlas/index/types/bot-checks/tick-box-check.md) in Bot checks (CAPTCHA): Press one box. It checks for a second, then shows a tick or a way on.
+- Equivalent to [Connect your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/connect-your-data.md) in First-run questions and templates: Link the calendar, bank or shop you already use; your own records appear beside the button.
+- Equivalent to [Sign in through the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/sign-in-through-the-browser.md): The app opens your browser to sign in and waits; one press there, and the app goes on.
 
 ## Also consider
 
 - [QR code sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 - [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Consent screen: one yes, rights in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/one-yes-with-plain-rights.md): One page says who asks, what it can and cannot do, then Allow or Cancel.
-- Alternative to [Expiring QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/expiring-qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A code that works for 30 seconds, renews itself, then asks for a new one.

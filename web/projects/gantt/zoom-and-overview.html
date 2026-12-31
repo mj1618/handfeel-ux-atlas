@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom and overview strip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.desk { display: flex; flex-direction: column; height: 100dvh; min-height: 460px; min-width: 0; --left: 264px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 24px 16px; }
+.top__t { flex: 1 1 240px; min-width: 0; } .top__b { display: flex; gap: 8px; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+.top p { margin: 0; color: var(--text-muted); line-height: 20px; font-variant-numeric: tabular-nums; }
+
+/* the overview: the whole plan, always, with a window on it */
+.over { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); border-block: 1px solid var(--line); background: var(--bg); }
+.over__l { display: grid; align-content: center; padding: 8px 16px 8px 24px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .over__l b { color: var(--text); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.strip { position: relative; margin-right: 14px; height: 84px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.strip svg { position: absolute; inset: 20px 0 6px; width: 100%; height: calc(100% - 26px); overflow: visible; }
+.strip rect { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); } .strip rect.is-done { fill: color-mix(in oklab, var(--text) 24%, var(--surface)); } .strip rect.is-late { fill: var(--bad); }
+.strip .tick { position: absolute; top: 2px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); padding-left: 4px; white-space: nowrap; pointer-events: none; } .strip .tick::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 82px; background: var(--line); }
+.strip .now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+.win { position: absolute; top: 0; bottom: 0; border: 2px solid var(--accent); border-radius: 4px; background: color-mix(in oklab, var(--accent) 9%, transparent); cursor: grab; } .win:active { cursor: grabbing; }
+.win .hold { position: absolute; top: 0; bottom: 0; width: 24px; padding: 0; border: 0; background: none; cursor: ew-resize; } .win .hold::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 8px; height: 28px; translate: -50% -50%; border: 2px solid var(--accent); border-radius: 4px; background: var(--surface); box-sizing: border-box; } .hold--a { left: -13px; } .hold--b { right: -13px; }
+.win .grab { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: inherit; }
+
+.chart { position: relative; flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; outline-offset: -2px; }
+.in { position: relative; width: calc(var(--left) + var(--n) * var(--d)); min-width: 100%; }
+.head { position: sticky; top: 0; z-index: 6; display: flex; height: 48px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.head__l { position: sticky; left: 0; z-index: 2; display: flex; align-items: flex-end; flex: none; width: var(--left); padding: 0 16px 7px 24px; border-right: 1px solid var(--line); background: var(--surface); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.head__r { position: relative; flex: 1; overflow: hidden; } .head__r span { position: absolute; left: calc(var(--x) * var(--d)); padding-left: 6px; white-space: nowrap; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.head__r .big { top: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text); } .head__r .sm { bottom: 6px; } .head__r .now { bottom: 5px; z-index: 1; padding: 1px 6px; border-radius: 9px; background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); translate: -50% 0; }
+.bg { position: absolute; inset: 0 0 0 var(--left); overflow: hidden; pointer-events: none; } .bg i { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * var(--d)); width: 1px; background: var(--line); } .bg .t { width: 2px; margin-left: -1px; background: var(--text); }
+.is-near .bg { background: repeating-linear-gradient(to right, transparent 0 calc(5 * var(--d)), var(--bg) calc(5 * var(--d)) calc(7 * var(--d))); }
+.row { position: relative; display: flex; height: 32px; } .row--g { height: 36px; }
+.row__l { position: sticky; left: 0; z-index: 4; display: flex; align-items: center; gap: 4px; flex: none; width: var(--left); padding: 0 8px 0 16px; border-right: 1px solid var(--line); background: var(--surface); } .row:not(.row--g) .row__l { padding-left: 44px; } .row__l > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row__r { position: relative; flex: 1; }
+.fold { display: flex; flex: 1; align-items: center; gap: 4px; min-width: 0; height: 28px; padding: 0 4px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .fold span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fold .ui-icon { flex: none; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .fold[aria-expanded="false"] .ui-icon { rotate: -90deg; }
+.fit1 { flex: none; }
+.bar { position: absolute; z-index: 2; top: 4px; left: calc(var(--x) * var(--d)); width: max(4px, calc(var(--w) * var(--d))); height: 24px; padding: 0; border: 1px solid color-mix(in oklab, var(--accent) 55%, var(--surface)); border-radius: 5px; background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; }
+.bar:hover { box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 35%, transparent); }
+.bar.is-done { border-color: transparent; background: color-mix(in oklab, var(--text) 15%, var(--surface)); } .bar.is-late { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 14%, var(--surface)); }
+.row--g .bar { top: 6px; background: color-mix(in oklab, var(--accent) 32%, var(--surface)); } .row--g .bar.is-done { background: color-mix(in oklab, var(--text) 15%, var(--surface)); }
+.after { position: absolute; z-index: 1; left: calc((var(--x) + var(--w)) * var(--d) + 8px); top: 6px; line-height: 20px; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; pointer-events: none; } .row--g .after { top: 8px; } .after.is-before { left: calc(var(--x) * var(--d) - 8px); translate: -100% 0; } .after.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.pop { display: grid; gap: 12px; width: 280px; max-width: 100%; } .pop h3, .pop p { margin: 0; } .pop h3 { font-size: var(--fs-16); line-height: 24px; }
+@media (max-width: 860px) {
+  .desk { --left: 0px; } .top { padding: 16px 16px 12px; gap: 8px; } .top .ui-segment { flex: 1 1 100%; } .top .ui-segment button { flex: 1; } .top__b { flex: 1; } .top__b .ui-btn { flex: 1; }
+  .over { grid-template-columns: minmax(0, 1fr); padding: 0 16px; } .strip { margin: 0; } .over__l { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 8px 0 6px; } .win .hold { width: 32px; } .hold--a { left: -17px; } .hold--b { right: -17px; }
+  .head__l { display: none; } .row { height: 52px; } .row--g { height: 56px; } .row__l { position: sticky; z-index: 3; width: 0; padding: 0 !important; border: 0; overflow: visible; align-items: flex-start; } .row__l > * { position: absolute; top: 2px; left: 12px; } .row__l > span, .row__l .fold { max-width: min(270px, calc(100vw - 84px)); width: max-content; font-size: var(--fs-13); line-height: 20px; } .row__l > span { background: var(--surface); padding-right: 6px; } .row__l .fold { height: 24px; min-height: 0; background: var(--surface); font-size: var(--fs-14); left: 8px; } .row__l .fit1 { display: none; }
+  .bar { top: 24px; height: 20px; } .row--g .bar { top: 28px; } .after { top: 24px; } .row--g .after { top: 28px; } .row .fold::after { content: ""; position: absolute; inset: -4px 0 -14px; }
+}
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+  <header class="top">
+    <div class="top__t"><h1>Office moves</h1><p id="sum"></p></div>
+    <span class="ui-segment" role="group" aria-label="Scale" id="scale"><button data-value="day" aria-pressed="false">Days</button><button data-value="week" aria-pressed="true">Weeks</button><button data-value="month" aria-pressed="false">Months</button><button data-value="quarter" aria-pressed="false">Quarters</button></span>
+    <span class="top__b"><button class="ui-btn" id="fit"><i data-ui-icon="maximize"></i><span id="fit-t">Fit whole plan</span></button><button class="ui-btn" id="today">Today</button></span>
+  </header>
+  <section class="over" id="over" aria-label="Overview of the whole plan">
+    <div class="over__l"><b id="seen"></b><span id="long"></span></div>
+    <div class="strip" id="strip"></div>
+  </section>
+  <div class="chart" id="chart" tabindex="0" role="region" aria-label="Timeline"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="card" popover aria-label="Task"><div class="pop" id="card-b"></div></div>
+<script>
+/* ---- Larkfield sells office furniture to companies. 13 office moves of eight steps each, over two years. Today is Monday 28 December 2026 ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape, { MONTHS, DAYS, addDays, fromIso, iso } = ui.date;
+const D0 = fromIso('2026-01-01'), dt = (n) => addDays(D0, n), N = (s) => Math.round((fromIso(s) - D0) / 864e5), NOW = N(iso(ui.date.today()));
+const off = (n) => dt(n).getDay() % 6 === 0, next = (n) => { while (off(n)) n++; return n; }, work = (n, k) => { n = next(n); while (k-- > 0) n = next(n + 1); return n; };
+const dm = (n) => `${dt(n).getDate()} ${MONTHS[dt(n).getMonth()].slice(0, 3)}`, dmy = (n) => `${dm(n)} ${dt(n).getFullYear()}`;
+const STEPS = [['Measure the rooms', 'Grace Kim', 2], ['Draw the plan', 'Ben Hartley', 6], ['Agree the plan and price', 'Amara Nwosu', 5], ['Order the furniture', 'Grace Kim', 2], ['Wait for delivery', '', 25], ['Clear the old furniture', 'Hugo Lindqvist', 2], ['Deliver and put together', 'Hugo Lindqvist', 4], ['Hand over', 'Amara Nwosu', 1]];
+const NAMES = ['Harbour Legal', 'Fernbank Dental', 'Northside Council', 'Okafor and Daughters', 'Bellbird Primary School', 'Quill Insurance', 'Tamar Freight', 'Lowe and Hart Architects', 'Saltmarsh Brewing', 'Ridgeway Accountants', 'Corella Travel', 'Pinnacle Physiotherapy', 'The Royal Society for the Protection of Coastal Reserves'];
+const STARTS = ['2026-02-02', '2026-03-23', '2026-05-18', '2026-07-06', '2026-09-07', '2026-10-26', '2026-11-30', '2026-12-14', '2027-02-08', '2027-04-12', '2027-06-21', '2027-08-30', '2027-10-11'];
+let G = NAMES.slice(0, ui.state === 'short-plan' ? 1 : 13).map((name, g) => { let at = N(ui.state === 'short-plan' ? '2026-12-07' : STARTS[g]); const tasks = STEPS.map(([t, who, len], k) => { const a = next(at), b = work(a, len - 1); at = b + 1; const late = g === 6 && k === 2; if (late) at = NOW + 2; return { id: `${g}-${k}`, g, t, who, a, b: late ? N('2026-12-22') : b, done: !late && b < NOW, late }; }); return { g, name, tasks, a: tasks[0].a, b: tasks[7].b, done: tasks.every((t) => t.done), late: tasks.some((t) => t.late) }; });
+const LAST = Math.max(...G.map((g) => g.b)), monday = (n) => n - (dt(n).getDay() + 6) % 7, A = monday(Math.min(...G.map((g) => g.a)) - 7), Z = monday(LAST + 14), LEN = Z - A;
+const PRE = { day: 28, week: 11, month: 3.6, quarter: 1.7 }, MIN_DAYS = 10, chart = by('chart'), desk = by('desk'), phone = matchMedia('(max-width: 860px)');
+/* F: first day in view (may be part of a day). d: pixels for a day. Everything else follows from the two */
+let d = PRE.week, F = NOW - 14, open = new Set(G.filter((g) => g.a <= NOW && g.b >= NOW).map((g) => g.g)), back = null, tier = '';
+const wide = () => Math.max(120, chart.clientWidth - (phone.matches ? 0 : 264)), days = () => wide() / d, least = () => wide() / LEN, clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+const tierOf = () => d >= 18 ? 'day' : d >= 6 ? 'week' : d >= 2.4 ? 'month' : 'quarter';
+const span = (n) => n < 13 ? `${Math.round(n)} days` : n < 70 ? `${Math.round(n / 7)} weeks` : `${Math.round(n / 30.4)} months`;
+
+function rows() {
+  const st = (o) => `--x:${o.a - A};--w:${o.b - o.a + 1}`, cls = (o) => o.late ? ' is-late' : o.done ? ' is-done' : '';
+  chart.innerHTML = `<div class="in" style="--n:${LEN}"><div class="head"><div class="head__l">Customer and step</div><div class="head__r" aria-hidden="true" id="ticks"></div></div><div style="position:relative"><div class="bg" aria-hidden="true" id="lines"></div>${G.map((g) => { const on = open.has(g.g), late = g.tasks.find((t) => t.late); return `<div class="row row--g"><div class="row__l"><button class="fold" data-fold="${g.g}" aria-expanded="${on}">${ui.icon('chevron-down', 'sm')}<span>${esc(g.name)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm fit1" data-fit="${g.g}" data-ui-tip="Fit this one" aria-label="Fit ${esc(g.name)} in view">${ui.icon('maximize', 'sm')}</button></div><div class="row__r"><button class="bar${g.done ? ' is-done' : ''}" data-fit="${g.g}" style="${st(g)}" aria-label="${esc(g.name)}, ${dmy(g.a)} to ${dmy(g.b)}. Fit in view"></button>${late && !on ? `<span class="after is-late" style="${st(g)}">Late</span>` : `<span class="after${g.b > Z - 90 && G.length > 1 ? ' is-before' : ''}" style="${st(g)}">${dm(g.b)}</span>`}</div></div>${on ? g.tasks.map((t) => `<div class="row"><div class="row__l"><span title="${esc(t.t)}">${esc(t.t)}</span></div><div class="row__r"><button class="bar${cls(t)}" data-task="${t.id}" style="${st(t)}" aria-label="${esc(t.t)}, ${dm(t.a)} to ${dm(t.b)}${t.late ? ', late' : t.done ? ', done' : ''}"></button>${t.late ? `<span class="after is-late" style="${st(t)}">Was due ${dm(t.b)}</span>` : ''}</div></div>`).join('') : ''}`; }).join('')}<div style="height:24px"></div></div></div>`;
+  tier = '';
+}
+/* the header changes its unit when the days get narrow; positions are css, so a change of scale moves nothing else */
+function ticks() {
+  const t = tierOf(); if (t === tier) return; tier = t; desk.classList.toggle('is-near', t === 'day' || t === 'week'); const H = [], L = [];
+  for (let n = A; n < Z; n++) {
+    const x = dt(n), one = x.getDate() === 1, m = x.getMonth(), at = `style="--x:${n - A}"`, big = (s) => H.push(`<span class="big" ${at}>${s}</span>`), sm = (s) => H.push(`<span class="sm" ${at}>${s}</span>`);
+    if (t === 'day') { if (one || x.getDay() === 1) big(`${MONTHS[m].slice(0, 3)} ${x.getFullYear()}`); if (n !== NOW && !off(n)) sm(x.getDate()); }
+    if (t === 'week') { if (one) big(`${MONTHS[m]}${m === 0 || n - A < 31 ? ` ${x.getFullYear()}` : ''}`); if (x.getDay() === 1 && n !== NOW) sm(x.getDate()); if (one) L.push(`<i ${at}></i>`); }
+    if (t === 'month' && one) { if (m === 0 || n - A < 31) big(x.getFullYear()); if (Math.abs(n - NOW) > 16 || n > NOW + 9) sm(MONTHS[m].slice(0, 3)); L.push(`<i ${at}></i>`); }
+    if (t === 'quarter' && one && m % 3 === 0) { if (m === 0 || n - A < 92) big(x.getFullYear()); if (Math.abs(n - NOW) > 24 || m) sm(`Q${m / 3 + 1}`); L.push(`<i ${at}></i>`); }
+  }
+  const mid = `style="--x:${NOW - A + .5}"`; H.push(`<span class="now" ${mid}>${t === 'day' ? 28 : 'Today'}</span>`); L.push(`<i class="t" ${mid}></i>`); by('ticks').innerHTML = H.join(''); by('lines').innerHTML = L.join('');
+}
+let own = 0;
+function place(scroll = true) {
+  d = clamp(d, least(), wide() / MIN_DAYS); F = clamp(F, A, Z - days()); $('.in').style.setProperty('--d', `${d}px`); ticks();
+  if (scroll) { own = performance.now(); chart.scrollLeft = (F - A) * d; }
+  frame();
+}
+function frame() {
+  const a = Math.round(F), b = Math.round(F + days()) - 1, all = days() >= LEN - 1, w = by('win');
+  w.style.left = `${(F - A) / LEN * 100}%`; w.style.width = `${days() / LEN * 100}%`; by('seen').textContent = `${dm(a)}${dt(a).getFullYear() !== dt(b).getFullYear() ? ` ${dt(a).getFullYear()}` : ''} to ${dmy(b)}`; by('long').textContent = all ? 'The whole plan' : `${span(days())} of ${span(LEN)} in view`;
+  $$('#scale button').forEach((x) => x.setAttribute('aria-pressed', Math.abs(d - PRE[x.dataset.value]) < .02)); by('fit-t').textContent = back ? `Back to ${span(wide() / back.d)}` : 'Fit whole plan'; by('fit').disabled = !back && all;
+  const say = `${by('seen').textContent}, ${by('long').textContent}`; for (const [id, v] of [['grab', F - A], ['ha', F - A], ['hb', F - A + days()]]) { by(id).setAttribute('aria-valuenow', Math.round(v)); by(id).setAttribute('aria-valuetext', id === 'grab' ? say : id === 'ha' ? `From ${dmy(a)}` : `To ${dmy(b)}`); }
+}
+function strip() {
+  const h = 100 / G.length, T = []; for (let n = A; n < Z; n++) { const x = dt(n); if (x.getDate() === 1 && x.getMonth() % 3 === 0) T.push(`<span class="tick" style="left:${(n - A) / LEN * 100}%">${x.getMonth() ? MONTHS[x.getMonth()].slice(0, 3) : x.getFullYear()}</span>`); }
+  const s = (id, c, n) => `<button class="${c}" id="${id}" role="slider" aria-label="${n}" aria-valuemin="0" aria-valuemax="${LEN}" aria-valuenow="0"></button>`;
+  by('strip').innerHTML = `${T.join('')}<svg viewBox="0 0 ${LEN} 100" preserveAspectRatio="none" aria-hidden="true">${G.flatMap((g, i) => g.tasks.map((t) => `<rect class="${t.late ? 'is-late' : t.done ? 'is-done' : ''}" x="${t.a - A}" y="${(i + .16) * h}" width="${Math.max(t.b - t.a + 1, t.late ? 7 : 3)}" height="${h * .68}"/>`)).join('')}</svg><span class="now" style="left:${(NOW - A + .5) / LEN * 100}%"></span><div class="win" id="win">${s('grab', 'grab', 'Part in view')}${s('ha', 'hold hold--a', 'First day in view')}${s('hb', 'hold hold--b', 'Last day in view')}</div>`;
+  by('over').hidden = ui.state === 'short-plan';
+}
+/* go to a stretch of days, or to a scale around one day that stays where it is */
+const show = (a, b) => { d = wide() / (b - a); F = a; place(); }, keep = (v, day = F + days() / 2, at = .5) => { d = clamp(v, least(), wide() / MIN_DAYS); F = day - days() * at; place(); };
+const middle = () => NOW >= F && NOW <= F + days() ? [NOW, (NOW - F) / days()] : [F + days() / 2, .5];
+function fitAll() { if (back) { const b = back; back = null; ({ d, F } = b); open = b.open; rows(); place(); chart.scrollTop = b.top; } else { back = { d, F, open: new Set(open), top: chart.scrollTop }; open.clear(); rows(); show(A, Z); chart.scrollTop = 0; } ui.say(by('long').textContent); }
+function fitOne(k) { const g = G[k], pad = Math.max(3, (g.b - g.a) * .06); if (!back) back = { d, F, open: new Set(open), top: chart.scrollTop }; open.add(g.g); rows(); show(g.a - pad, g.b + pad * 2.2); const r = $(`[data-fold="${k}"]`); chart.scrollTop = Math.max(0, r.closest('.row').offsetTop - 8); r.focus({ preventScroll: true }); ui.say(`${g.name}, ${by('long').textContent}`); }
+const touch = () => { back = null; };
+/* a jump in time goes down the list too: when no row in sight has a bar in these days, the first move that has one comes up */
+function bring() { const hit = (g) => g.b >= F && g.a <= F + days(), y = chart.scrollTop, h = chart.clientHeight - 48, r = (g) => $(`[data-fold="${g.g}"]`).closest('.row').offsetTop, L = G.filter(hit); if (!L.length || L.some((g) => { const t = r(g); return t < y + h - 20 && t + 36 + (open.has(g.g) ? 200 : 0) > y; })) return; chart.scrollTop = Math.max(0, r(L[0]) - 8); }
+
+by('scale').addEventListener('ui:change', (e) => { touch(); keep(PRE[e.detail.value], ...middle()); bring(); });
+by('fit').onclick = fitAll; by('today').onclick = () => { F = NOW - days() * .3; place(); bring(); ui.say(by('seen').textContent); };
+chart.addEventListener('scroll', () => { if (performance.now() - own < 60) return; F = A + chart.scrollLeft / d; frame(); });
+chart.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); touch(); const at = clamp((e.clientX - chart.getBoundingClientRect().left - (phone.matches ? 0 : 264)) / wide(), 0, 1); keep(d * Math.exp(-e.deltaY * .006), F + days() * at, at); }, { passive: false });
+/* two fingers on the chart */
+let pin = null; const gap = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+chart.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { const at = clamp(((e.touches[0].clientX + e.touches[1].clientX) / 2 - chart.getBoundingClientRect().left) / wide(), 0, 1); pin = { g: gap(e.touches), d, day: F + days() * at, at }; } }, { passive: true });
+chart.addEventListener('touchmove', (e) => { if (pin && e.touches.length === 2) { e.preventDefault(); touch(); keep(pin.d * gap(e.touches) / pin.g, pin.day, pin.at); } }, { passive: false }); chart.addEventListener('touchend', () => { pin = null; });
+
+by('strip').addEventListener('pointerdown', (e) => {
+  if (e.button) return; const s = by('strip'), box = s.getBoundingClientRect(), dayAt = (x) => A + clamp((x - box.left) / box.width, 0, 1) * LEN, kind = e.target.id === 'ha' ? 'a' : e.target.id === 'hb' ? 'b' : e.target.closest('.win') ? 'move' : 'new', start = dayAt(e.clientX), f0 = F, end = F + days(); let moved = false;
+  e.preventDefault(); s.setPointerCapture(e.pointerId); if (kind !== 'new') (kind === 'move' ? by('grab') : e.target).focus({ preventScroll: true });
+  const go = (x) => { const n = dayAt(x.clientX); if (!moved && Math.abs(x.clientX - e.clientX) < 4) return; moved = true; touch(); if (kind === 'move') F = f0 + n - start, place(); else if (kind === 'a') { const a = Math.min(n, end - MIN_DAYS); show(a, end); } else if (kind === 'b') show(f0, Math.max(n, f0 + MIN_DAYS)); else if (Math.abs(n - start) >= MIN_DAYS) show(Math.min(n, start), Math.max(n, start)); bring(); };
+  const stop = () => { s.removeEventListener('pointermove', go); if (!moved && kind === 'new') { F = start - days() / 2; place(); bring(); by('grab').focus({ preventScroll: true }); } };
+  s.addEventListener('pointermove', go); s.addEventListener('pointerup', stop, { once: true }); s.addEventListener('pointercancel', stop, { once: true });
+});
+by('strip').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: -7, ArrowRight: 7, ArrowDown: -7, ArrowUp: 7, PageUp: days() * .9, PageDown: -days() * .9 }[e.key], id = e.target.id, end = F + days(); if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); if (id === 'grab') { F = e.key === 'Home' ? A : Z; place(); bring(); } return; } if (!k) return; e.preventDefault(); touch();
+  if (id === 'grab') { F += k; place(); } else if (id === 'ha') show(clamp(F + k, A, end - MIN_DAYS), end); else if (id === 'hb') show(F, clamp(end + k, F + MIN_DAYS, Z)); bring();
+});
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, dialog, [popover]')) return; const k = e.key; if (k === '+' || k === '=') { touch(); keep(d * 1.35, ...middle()); } else if (k === '-') { touch(); keep(d / 1.35, ...middle()); } else if (k === '0') fitAll(); else if (k.toLowerCase() === 't') by('today').click(); else return; e.preventDefault(); });
+chart.addEventListener('click', (e) => {
+  const f = e.target.closest('[data-fold]'), g = e.target.closest('[data-fit]'), t = e.target.closest('[data-task]');
+  if (f) { const k = +f.dataset.fold; open.has(k) ? open.delete(k) : open.add(k); const y = chart.scrollTop; rows(); place(); chart.scrollTop = y; $(`[data-fold="${k}"]`).focus({ preventScroll: true }); } else if (g) fitOne(+g.dataset.fit);
+  else if (t) { const x = G[t.dataset.task.split('-')[0]].tasks[t.dataset.task.split('-')[1]]; by('card-b').innerHTML = `<div><h3>${esc(x.t)}</h3><p class="ui-small ui-muted">${esc(G[x.g].name)}</p></div><dl class="ui-dl ui-dl--start"><dt>From</dt><dd>${dmy(x.a)}</dd><dt>To</dt><dd>${dmy(x.b)}</dd><dt>Who</dt><dd>${x.who || 'The supplier'}</dd><dt>State</dt><dd>${x.late ? '<span class="ui-badge ui-badge--bad">Late</span>' : x.done ? 'Done' : x.a <= NOW ? 'Going on now' : 'Not started'}</dd></dl>`; ui.show(by('card'), t); }
+});
+new ResizeObserver(() => { const all = days() >= LEN - 1; if ($('.in')) all ? show(A, Z) : place(); }).observe(chart);
+document.addEventListener('ui:state', () => {
+  const late = G.flatMap((g) => g.tasks).filter((t) => t.late).length, run = G.filter((g) => g.a <= NOW && g.b >= NOW).length;
+  by('sum').textContent = `${G.length === 1 ? '1 move' : `${G.length} moves`}, ${G.length * 8} steps. ${run} running now${late ? ', 1 step is late' : ''}.`; strip(); rows(); F = NOW - days() * .16; place(); const first = $(`[data-fold="${G.find((g) => open.has(g.g) && g.b > NOW + 7)?.g}"]`); if (first) chart.scrollTop = first.closest('.row').offsetTop - 8;
+  if (ui.state === 'whole-plan' || ui.state === 'short-plan') { fitAll(); if (ui.state === 'short-plan') { back = null; open.add(0); rows(); place(); } } if (ui.state === 'one-move') fitOne(6); if (ui.state === 'days') keep(PRE.day, NOW, .15);
+});
+</script>
+</body>
+</html>

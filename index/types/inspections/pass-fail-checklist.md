@@ -87,4 +87,5 @@ The three answers take the full width under the text, 48 px high. Note and photo
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
 - [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md): Let someone make a form, or add fields to records, without help and without losing answers.
 - Alternative to [Checklist template](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/reusable-checklist.md): Write the steps once, with a role and a day each. Start a copy and it gets real dates and people.
+- Alternative to [Job sheet on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/job-sheet-page.md) in Job sheets: Customer, tasks, parts, photos and time on one page, filled in while you work.
 - Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/room-by-room.md): Pick a room on the plan; each check shows last time's answer and photo beside today's.

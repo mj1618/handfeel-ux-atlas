@@ -3,7 +3,7 @@
 
 Three large cards ask what you want to do, and the form and first page follow from it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces and products with two sides: buyers and sellers, clients and freelancers, businesses and their accountants, teachers and students.
@@ -93,3 +93,4 @@ The cards stand below each other, icon on the left, all three and the sign-in li
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
 - [Application with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
+- Alternative to [Activate an account made for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/activate-a-prepared-account.md): Your record exists already: type the code from the letter, choose a password, and you are in.

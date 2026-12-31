@@ -90,7 +90,7 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
 - Alternative to [Sign-in failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages/could-not-sign-you-in.md) in Sign-in messages: link sent, expired, locked, failed: Says why the sign-in did not work and whose turn it is, with one button that helps.
-- Alternative to [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
+- Alternative to [Sign in through the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/sign-in-through-the-browser.md) in Allow an app to use your account (OAuth consent): The app opens your browser to sign in and waits; one press there, and the app goes on.
 
 ## Tested by agents, not by people
 

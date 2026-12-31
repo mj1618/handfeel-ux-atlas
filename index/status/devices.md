@@ -189,7 +189,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Dry run plan `dry-run-plan` | component | 30 | mapped |  | 0 of 0 | Lists what would happen before doing it |
 | EV charger screen `ev-charger-screen` | flow | 30 | mapped |  | 0 of 2 | Plug, authorise, charge, stop, bill |
 | Figures on the command line `figures-on-the-command-line` | component | 30 | reviewed | `stat-tiles-on-terminal` | 0 of 0 | One word for all figures, one line each; a name for details |
-| Scene and routine setup `home-scene-setup` | flow | 30 | mapped |  | 0 of 0 | Several devices act together at a time or event |
+| Scene and routine setup `home-scene-setup` | flow | 30 | mapped |  | 0 of 1 | Several devices act together at a time or event |
 | Live transcript of what was heard `live-transcript-of-what-was-heard` | component | 30 | mapped |  | 0 of 0 | Words appear as you speak, can be fixed |
 | Payment approved screen `payment-approved-screen` | screen | 30 | mapped |  | 0 of 2 | Large result with sound |
 | Reminders by place in a car `reminders-by-place-in-a-car` | component | 30 | reviewed | `task-lists-on-car` | 0 of 0 | Say a task; the car brings it up when you arrive there |
@@ -222,7 +222,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Appliance programme dial `appliance-programme-dial` | component | 28 | reviewed | `selects-on-home` | 0 of 0 | Turn a dial; each programme says how long it takes and when it is done |
 | AR placement `ar-placement` | component | 28 | mapped |  | 0 of 5 | Put a model on the floor through the camera |
 | Automation builder for home `automation-builder-for-home` | screen | 28 | reviewed | `automation-builders` | 2 of 5 | When, if, then in plain rows |
-| Battery and range display `battery-and-range-display` | component | 28 | mapped |  | 0 of 3 | Charge percent, distance and what affects it |
+| Battery and range display `battery-and-range-display` | component | 28 | mapped |  | 0 of 4 | Charge percent, distance and what affects it |
 | Charging status screen `charging-status` | component | 28 | mapped |  | 0 of 0 | Shows level and speed when power is plugged in |
 | Firmware update `firmware-update` | flow | 28 | mapped |  | 0 of 3 | Find a device, choose a file, do not unplug |
 | In-call screen in car `in-call-screen-in-car` | screen | 28 | mapped |  | 0 of 2 | Caller, timer, mute, keypad and move to phone |
@@ -310,12 +310,12 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | ATM amount entry `atm-amount-entry` | screen | 25 | mapped |  | 0 of 0 | Type an amount with allowed multiples shown |
 | Bike computer `bike-computer` | screen | 25 | mapped |  | 0 of 2 | Data pages of speed, power and map |
 | Car pane template `car-pane-template` | screen | 25 | mapped |  | 0 of 0 | A few facts and at most two or three buttons |
-| Charging schedule `charging-schedule` | screen | 25 | mapped |  | 0 of 0 | Cheap hours or ready-by time |
+| Charging schedule `charging-schedule` | screen | 25 | mapped |  | 0 of 2 | Cheap hours or ready-by time |
 | Chore board `chore-board` | screen | 25 | reviewed | `kanban-on-home` | 0 of 3 | Today's chores by person, ticked in passing |
 | Curved scroll indicator `curved-scroll-indicator` | element | 25 | mapped |  | 0 of 0 | Edge arc showing where you are in a round-screen list |
 | Digital car key share `digital-car-key-share` | flow | 25 | mapped |  | 0 of 3 | Give someone a key with limits |
 | Fuel and range gauge `fuel-and-range-gauge` | component | 25 | mapped |  | 0 of 0 | How much is left and how far it goes |
-| Half-folded (tabletop) layout `half-folded-layout` | layout | 25 | reviewed | `hinge-flex-trackpad` | 0 of 0 | Content above the fold, controls below |
+| Half-folded (tabletop) layout `half-folded-layout` | layout | 25 | reviewed | `hinge-flex-trackpad` | 0 of 1 | Content above the fold, controls below |
 | Head-up display in a car `head-up-display-in-a-car` | screen | 25 | mapped |  | 0 of 2 | Speed and turns projected on the glass |
 | Hydration quick log `hydration-quick-log` | component | 25 | mapped |  | 0 of 3 | Log a glass, pill or mood with one tap |
 | Interval coach `interval-coach` | screen | 25 | mapped |  | 0 of 2 | Tells you the current interval, what is left and what is next |
@@ -338,7 +338,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Buy or rent chooser on TV `buy-or-rent-chooser-on-tv` | component | 24 | mapped |  | 0 of 0 | Rent, buy, HD or subscribe choices with prices |
 | Camera wall for home `camera-wall-for-home` | screen | 24 | mapped |  | 0 of 0 | Live tiles, tap for one, timeline |
 | Car action strip `car-action-strip` | component | 24 | mapped |  | 0 of 0 | Row of a few actions over the content |
-| Charge limit slider `charge-limit-slider` | component | 24 | mapped |  | 0 of 0 | Set the most to charge, with a daily hint |
+| Charge limit slider `charge-limit-slider` | component | 24 | mapped |  | 0 of 1 | Set the most to charge, with a daily hint |
 | Communication board that speaks `communication-board` | screen | 24 | mapped |  | 0 of 11 | Press pictures to build and speak a sentence, for people who cannot talk |
 | Dev server start banner `dev-server-start-banner` | component | 24 | mapped |  | 0 of 0 | Addresses, start time and the keys that work, then errors as they come |
 | Dialog beside the crease `dialog-beside-the-crease` | component | 24 | reviewed | `confirmations-on-foldable` | 0 of 0 | A question that takes the other half of the fold and leaves the subject visible |
@@ -403,7 +403,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Report a road incident `report-a-road-incident` | flow | 23 | mapped |  | 0 of 2 | Tell others about a crash or hazard in one or two taps |
 | Signage zone layout `signage-zone-layout` | layout | 23 | mapped |  | 0 of 0 | Screen divided into video, list and ticker areas |
 | Smart meter in-home display `smart-meter-in-home-display` | screen | 23 | reviewed | `stat-tiles-on-home` | 0 of 2 | Money and power now against budget |
-| Solar energy flow `solar-energy-flow` | screen | 23 | mapped |  | 0 of 4 | Moving lines between sun, battery, home, grid |
+| Solar energy flow `solar-energy-flow` | screen | 23 | mapped |  | 0 of 5 | Moving lines between sun, battery, home, grid |
 | Take over request `take-over-request` | component | 23 | reviewed | `hands-free-light-bar` | 0 of 3 | Rising alert that you must steer now |
 | Terminal long text entry `terminal-long-text-entry` | component | 23 | mapped |  | 0 of 0 | Many lines in place or in your editor |
 | Terminal split panes `terminal-split-panes` | layout | 23 | mapped |  | 0 of 4 | Several shells in one window |
@@ -426,13 +426,14 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Command line inside app `command-line-inside-app` | component | 22 | mapped |  | 0 of 0 | Type a command at the bottom of the app |
 | Compilation page on TV `compilation-page-on-tv` | page | 22 | mapped |  | 0 of 0 | Artwork beside a list of tracks or episodes |
 | Nearby accessory card `connection-found-card` | component | 22 | mapped |  | 0 of 5 | Card that appears when an accessory is close |
-| Continue when folding `continue-when-folding` | flow | 22 | mapped |  | 0 of 0 | The task goes on in the same place when the device is opened or closed |
+| Continue when folding `continue-when-folding` | flow | 22 | mapped |  | 0 of 1 | The task goes on in the same place when the device is opened or closed |
 | Coupon and loyalty scan step `coupon-and-loyalty-scan-step` | component | 22 | mapped |  | 0 of 0 | Scan card or code, see saving |
 | Driving assist view `driving-assist-view` | screen | 22 | mapped |  | 0 of 2 | Drawn road with cars and lanes the car detects |
 | Driving list limit message `driving-list-limit-message` | component | 22 | mapped |  | 0 of 0 | Ends a list early and says more is there when parked; driving-state-list shows the idea in passing |
 | Footnote popover `footnote-popover` | component | 22 | mapped |  | 0 of 0 | Shows note at the bottom, close to go on |
 | Fuel pump screen `fuel-pump-screen` | screen | 22 | mapped |  | 0 of 0 | Authorise, choose grade, litres and price climb |
 | Go on with your phone from a kiosk `go-on-with-your-phone-from-a-kiosk` | component | 22 | mapped |  | 0 of 0 | A code that moves the order, map or form to the phone |
+| House mode `house-mode` | component | 22 | mapped |  | 0 of 3 | One state for the whole home, such as day, night or away, that lights, heating and rules all obey |
 | Interactive interpreter `interactive-interpreter` | screen | 22 | mapped |  | 0 of 0 | Type a line, see its value, go on; with history and completion |
 | Machine cycle progress `machine-cycle-progress` | screen | 22 | reviewed | `status-trackers-on-panel` | 0 of 0 | When it is ready, the door state, and the curve against its plan |
 | Map in the cluster `map-in-the-cluster` | screen | 22 | mapped |  | 0 of 0 | Turn or map shown behind the wheel |
@@ -468,6 +469,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Command blocks `command-blocks` | component | 21 | mapped |  | 0 of 2 | Each command and result as a card |
 | Data field layout editor `data-field-layout-editor` | screen | 21 | mapped |  | 0 of 0 | Pick how many fields and which value goes where |
 | Digital camera shooting screen `digital-camera-shooting-screen` | screen | 21 | mapped |  | 0 of 2 | Shutter, aperture, level, histogram |
+| Door codes by person `door-codes-by-person` | screen | 21 | mapped |  | 0 of 3 | Who has a code to which lock, when each code works and when it ends |
 | Double tap gesture action `double-tap-gesture-action` | component | 21 | mapped |  | 0 of 0 | Pinch fingers to press the main button without touching |
 | Hazard still there `hazard-still-there` | component | 21 | mapped |  | 0 of 0 | Timed yes or no asked after passing a report |
 | Headset confirm dialog `headset-confirm-dialog` | component | 21 | reviewed | `confirmations-on-spatial` | 0 of 0 | The window steps back and the question comes forward |
@@ -497,7 +499,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Remove from device with undo `remove-from-device-with-undo` | component | 21 | reviewed | `confirmations-on-eink` | 0 of 0 | Take a book off the reader and put it back until the page turns |
 | Resume navigation prompt `resume-navigation-prompt` | component | 21 | mapped |  | 0 of 0 | Offers to restart an unfinished trip |
 | Scan as you shop handset `scan-as-you-shop-handset` | screen | 21 | mapped |  | 0 of 0 | Handheld list with running total |
-| Shop floor terminal `shop-floor-terminal` | screen | 21 | reviewed | `kanban-on-panel` | 0 of 2 | Current job, start, stop, count, scrap |
+| Shop floor terminal `shop-floor-terminal` | screen | 21 | reviewed | `kanban-on-panel` | 0 of 3 | Current job, start, stop, count, scrap |
 | Sliding panel set `sliding-panel-set` | layout | 21 | mapped |  | 0 of 0 | Lists slide left as you go deeper, parent stays visible |
 | Surround view camera `surround-view-camera` | screen | 21 | mapped |  | 0 of 0 | Car seen from above with camera switches |
 | Time text on a watch `time-text-on-a-watch` | element | 21 | mapped |  | 0 of 3 | Clock kept at the top edge of every watch screen |
@@ -530,6 +532,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Parcel locker drop-off `parcel-locker-drop-off` | flow | 20 | mapped |  | 0 of 0 | Size, label, door, close, receipt |
 | Permit then operate `permit-then-operate` | flow | 20 | reviewed | `confirmations-on-panel` | 0 of 0 | Choose device, then command, in two acts |
 | Phone key entry in a call `phone-key-entry-in-a-call` | component | 20 | mapped |  | 0 of 0 | Enter an account number or date with the phone keys, ended by hash |
+| Phone trip sent to the car `phone-trip-sent-to-car` | flow | 20 | mapped |  | 0 of 2 | Plan, start or change a trip on the phone and the car screen follows it |
 | Quick settings side panel on TV `quick-settings-side-panel-on-tv` | component | 20 | mapped |  | 0 of 0 | Side sheet with network, sound, sleep and accounts |
 | Remove card prompt `remove-card-prompt` | component | 20 | mapped |  | 0 of 0 | Tells when to leave and take the card |
 | Rendered markdown in terminal `rendered-markdown-in-terminal` | component | 20 | mapped |  | 0 of 0 | Headings, code and lists styled |
@@ -599,9 +602,11 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | ATM choose notes `atm-choose-notes` | screen | 18 | reviewed | `banknote-mix-picker` | 0 of 3 | Set how many of each note |
 | ATM talking mode `atm-talking-mode` | component | 18 | mapped |  | 0 of 0 | Spoken steps and blank screen when plugged in |
 | Audio only with the TV screen off `audio-only-with-the-tv-screen-off` | component | 18 | mapped |  | 0 of 0 | Music goes on while the picture is dark |
+| Automatic camera framing `automatic-camera-framing` | component | 18 | mapped |  | 0 of 2 | The camera moves and zooms by itself so that everybody in the room stays in the picture |
 | Blind and shutter control `blind-and-shutter-control` | component | 18 | mapped |  | 0 of 2 | Drag to how open it should be |
 | Camera control overlay `camera-control-overlay` | component | 18 | mapped |  | 0 of 0 | Slide on a hardware button to change a camera setting |
 | Camera event timeline `camera-event-timeline` | component | 18 | mapped |  | 0 of 3 | Past clips to scrub, by person or car |
+| Captured screens library `captured-screens-library` | screen | 18 | mapped |  | 0 of 2 | Screenshots and voice notes collect in one place, get sorted, and turn into summaries and tasks |
 | Cast and trivia while paused `cast-and-trivia-while-paused` | component | 18 | mapped |  | 0 of 0 | Shows actors and music in the current scene |
 | Channel zap banner `channel-zap-banner` | component | 18 | mapped |  | 0 of 0 | Shows channel and programme for a few seconds after switching |
 | Character LCD menu `character-lcd-menu` | screen | 18 | mapped |  | 0 of 0 | Settings on a tiny text screen with few keys |
@@ -629,6 +634,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Junction view `junction-view` | component | 18 | mapped |  | 0 of 0 | Drawn picture of the exit or fork ahead |
 | Laundry machine status `laundry-machine-status` | component | 18 | mapped |  | 0 of 0 | Time left per machine |
 | Library self-issue `library-self-issue` | flow | 18 | mapped |  | 0 of 0 | Card, stack of books, due dates |
+| Limited contacts access `limited-contacts-access` | component | 18 | mapped |  | 0 of 3 | Let an app see only certain people or groups from the address book, and nothing of the rest |
 | Microwave keypad `microwave-keypad` | screen | 18 | mapped |  | 0 of 3 | Time, power and quick keys |
 | Museum audio guide `museum-audio-guide` | screen | 18 | mapped |  | 0 of 0 | Type number, play |
 | Night sound and clear speech `night-sound-and-clear-speech` | component | 18 | mapped |  | 0 of 3 | Softens loud scenes and lifts voices when watching TV |
@@ -643,6 +649,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Remote expert view `remote-expert-view` | screen | 18 | mapped |  | 0 of 0 | Expert marks your live view |
 | Remote finder `remote-finder` | component | 18 | mapped |  | 0 of 0 | Makes a lost remote beep |
 | Rotary encoder menu `rotary-encoder-menu` | component | 18 | mapped |  | 0 of 0 | Turn to move, push to go in or change |
+| Run now for a set time `run-now-for-a-set-time` | component | 18 | mapped |  | 0 of 2 | Starts a machine by hand for some minutes, shows how long it has run, then it stops by itself |
 | Scan to email `scan-to-email` | flow | 18 | mapped |  | 0 of 4 | Choose where, name, format, send |
 | Screen time blocker `screen-time-blocker` | screen | 18 | mapped |  | 0 of 4 | Stops apps for a time |
 | Seat adjustment on picture `seat-adjustment-on-picture` | screen | 18 | mapped |  | 0 of 2 | Move parts of a drawn seat |
@@ -677,7 +684,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Bike share dock screen `bike-share-dock-screen` | flow | 17 | mapped |  | 0 of 0 | Choose bike, unlock code, dock number |
 | Blind spot warning `blind-spot-warning` | element | 17 | mapped |  | 0 of 0 | Light in mirror that flashes if you signal |
 | Border e-gate `border-e-gate` | flow | 17 | mapped |  | 0 of 0 | Scan, step in, face match, go |
-| Camera pan and tilt control `camera-pan-and-tilt-control` | component | 17 | mapped |  | 0 of 0 | Move, zoom, saved views |
+| Camera pan and tilt control `camera-pan-and-tilt-control` | component | 17 | mapped |  | 0 of 2 | Move, zoom, saved views |
 | Car long message `car-long-message` | screen | 17 | mapped |  | 0 of 0 | Long text that can be read only when parked |
 | Car sectioned items `car-sectioned-items` | screen | 17 | mapped |  | 0 of 0 | Mixed rows, grids and chips under headings |
 | Cinema and event ticket kiosk `cinema-and-event-ticket-kiosk` | flow | 17 | mapped |  | 0 of 0 | Film, time, seats, snacks, pay, print |
@@ -686,7 +693,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Currency choice on terminal `currency-choice-on-terminal` | screen | 17 | mapped |  | 0 of 0 | Two amounts with rate and mark-up |
 | Curved text on a round screen `curved-text-on-a-round-screen` | element | 17 | mapped |  | 0 of 0 | Text that follows the round edge of the screen |
 | Disk use browser `disk-use-browser` | screen | 17 | mapped |  | 0 of 0 | Folders by size with bars |
-| Dog mode and camp mode `dog-mode-and-camp-mode` | screen | 17 | mapped |  | 0 of 0 | Keeps the cabin comfortable while parked and tells people outside |
+| Dog mode and camp mode `dog-mode-and-camp-mode` | screen | 17 | mapped |  | 0 of 1 | Keeps the cabin comfortable while parked and tells people outside |
 | E-ink wall calendar `e-ink-wall-calendar` | screen | 17 | mapped |  | 0 of 0 | Day's events updated few times a day |
 | Emergency stop state `emergency-stop-state` | screen | 17 | mapped |  | 0 of 0 | What is stopped and how to reset |
 | Faceplate `faceplate` | component | 17 | mapped |  | 0 of 3 | Small panel to set mode, set point and output of one device |
@@ -769,6 +776,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Momentary button `momentary-button` | element | 16 | mapped |  | 0 of 0 | Acts only while held |
 | Morning sheet on e-paper `morning-sheet-on-e-paper` | screen | 16 | reviewed | `stat-tiles-on-eink` | 0 of 0 | One calm page a day: a sentence and a few figures |
 | Passthrough toggle `passthrough-toggle` | component | 16 | mapped |  | 0 of 3 | Swap virtual view for cameras |
+| Phone as a desktop computer `phone-as-desktop-computer` | layout | 16 | mapped |  | 0 of 2 | The phone fills a monitor or TV with a desktop and app windows, for mouse and keyboard |
 | Photo slideshow on TV `photo-slideshow-on-tv` | screen | 16 | mapped |  | 0 of 3 | Full-screen pictures moved with left and right |
 | Pressable 3D button `pressable-3d-button` | element | 16 | mapped |  | 0 of 0 | Button face moves with the finger and clicks |
 | Purchase in car `purchase-in-car` | flow | 16 | mapped |  | 0 of 0 | Short purchase flow, parked only |
@@ -783,6 +791,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Smart glasses captions `smart-glasses-captions` | component | 16 | mapped |  | 0 of 0 | Speech shown as text near the speaker |
 | Speaker layout and room setup `speaker-layout-and-room-setup` | flow | 16 | mapped |  | 0 of 0 | Place speakers, play test tones, measure the room |
 | Spell it out `spell-it-out` | component | 16 | mapped |  | 0 of 0 | Letters, numbers and names said one by one and read back |
+| Spoken workout updates `spoken-workout-updates` | component | 16 | mapped |  | 0 of 2 | A voice from the phone reports during exercise, with a switch for each kind of news |
 | Time-of-use tariff set-up `time-of-use-setup` | flow | 16 | mapped |  | 0 of 3 | Enter dear and cheap hours of a power plan, and how far devices may move their work to save |
 | Trailer and towing setup `trailer-and-towing-setup` | flow | 16 | mapped |  | 0 of 0 | Size, light check and aim help for a hitched trailer |
 | Universal menu `universal-menu` | component | 16 | mapped |  | 0 of 0 | System bar called by gesture or button |
@@ -803,11 +812,13 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Comic panel view `comic-panel-view` | screen | 15 | mapped |  | 0 of 0 | Moves from panel to panel |
 | Descale reminder and flow `descale-reminder-and-flow` | flow | 15 | mapped |  | 0 of 0 | Says when, then steps with water and tablet |
 | Desk booking sign `desk-booking-sign` | component | 15 | mapped |  | 0 of 0 | Who has the desk and until when |
+| Devices joined as one `devices-joined-as-one` | component | 15 | mapped |  | 0 of 2 | Several sensors or lamps act as a single device in lists and rules, to cover an area or cut false alarms |
 | Edit value by digit `edit-value-by-digit` | component | 15 | mapped |  | 0 of 0 | Move to a digit then up or down |
 | Electronic checklist `electronic-checklist` | screen | 15 | reviewed | `task-lists-on-panel` | 0 of 5 | Next item lit, tick, what is skipped |
 | Engine start stop button `engine-start-stop-button` | element | 15 | mapped |  | 0 of 0 | Press with brake; ring shows ready |
 | Flight map for passengers `flight-map-for-passengers` | screen | 15 | mapped |  | 0 of 0 | Where we are, time left |
 | Follow-up listening `follow-up-listening` | component | 15 | mapped |  | 0 of 0 | The microphone stays open some seconds so you can go on without the wake word |
+| Front and back video recording `front-and-back-video-recording` | screen | 15 | mapped |  | 0 of 0 | Film the scene and yourself in one go with both cameras of the phone |
 | Garage door from the car `garage-door-from-the-car` | component | 15 | mapped |  | 0 of 0 | Offers open or close when the car nears home |
 | Gate display `gate-display` | screen | 15 | mapped |  | 0 of 0 | Flight, group boarding, time left |
 | Government form kiosk `government-form-kiosk` | flow | 15 | mapped |  | 0 of 0 | Find record, pay, sticker prints |
@@ -872,6 +883,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Chat in terminal `chat-in-terminal` | page | 14 | mapped |  | 0 of 0 | Channels, talk, people, input line |
 | Child lock hold `child-lock-hold` | component | 14 | mapped |  | 0 of 0 | Hold a key some seconds to lock or open |
 | Cloakroom tickets `cloakroom-tickets` | screen | 14 | mapped |  | 0 of 3 | Coat or bag to a hook number, ticket to the phone, quick hand back at the end |
+| Command barcodes `command-barcodes` | component | 14 | mapped |  | 0 of 2 | Printed sheet of codes; scanning one starts, stops or closes a job without touching the screen |
 | Controller button callouts `controller-button-callouts` | component | 14 | mapped |  | 0 of 0 | Labels floating on the drawn controller |
 | Crane load display `crane-load-display` | screen | 14 | mapped |  | 0 of 0 | Load, radius and percent of safe limit |
 | Date and time in a headset `date-and-time-in-a-headset` | component | 14 | reviewed | `date-time-fields-on-spatial` | 0 of 0 | Look at a day, pinch and drag along the hours |
@@ -897,6 +909,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Headset demo mode `headset-demo-mode` | flow | 14 | mapped |  | 0 of 0 | Lend it: quick fit, chosen apps, no data |
 | Headset entry button `headset-entry-button` | element | 14 | mapped |  | 0 of 0 | Goes from the page into VR |
 | Headset scrolling `headset-scrolling` | component | 14 | mapped |  | 0 of 0 | Move a page by pinch and drag, by stick or by looking at its edge |
+| Home energy plan `home-energy-plan` | screen | 14 | mapped |  | 0 of 2 | Plan for the next days: when to charge car and battery, from expected sun, prices and use |
 | Infusion programming `infusion-programming` | flow | 14 | mapped |  | 0 of 0 | Enter two, third is worked out |
 | Insulin pump home `insulin-pump-home` | screen | 14 | mapped |  | 0 of 0 | Glucose line, arrow, insulin active |
 | Joystick or D-pad menu on a camera or gadget `joystick-or-d-pad-menu-on-a-camera-or-gadget` | component | 14 | mapped |  | 0 of 0 | Tabs down the side, values to the right, one tiny stick |
@@ -938,6 +951,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Spatial person in a call `spatial-person-in-a-call` | component | 14 | mapped |  | 0 of 0 | Caller appears as a figure in the room |
 | Spatial tooltip `spatial-tooltip` | component | 14 | mapped |  | 0 of 0 | Label tied by line to part of an object |
 | Steering wheel key map `steering-wheel-key-map` | component | 14 | mapped |  | 0 of 0 | Small picture of what the wheel buttons do now |
+| Screen sharing request on the TV `tv-screen-sharing-request` | component | 14 | mapped |  | 0 of 2 | A phone wants to show its screen on the TV: accept, decline this time, or block for good |
 | Universal remote with screen `universal-remote-with-screen` | screen | 14 | mapped |  | 0 of 0 | Watch TV, listen, off |
 | Vocabulary flashcards `vocabulary-flashcards` | screen | 14 | mapped |  | 0 of 0 | Words you checked, as cards |
 | VR training scene `vr-training-scene` | screen | 14 | mapped |  | 0 of 0 | Do the task, get a score |
@@ -995,6 +1009,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Pause ad `pause-ad` | component | 13 | mapped |  | 0 of 0 | Advert that fills the screen when paused |
 | Pay by face `pay-by-face` | screen | 13 | mapped |  | 0 of 0 | Look to pay |
 | Pen and finger roles on paper tablets `pen-and-finger-roles-on-paper-tablets` | component | 13 | reviewed | `two-finger-hold-pen-eraser` | 0 of 0 | Two fingers turn the pen into a rubber; a drawn star marks a page |
+| Power limit guard `power-limit-guard` | component | 13 | mapped |  | 0 of 2 | Switches chosen devices off when the home draws too much power, and back on when it falls |
 | Preheat progress `preheat-progress` | component | 13 | mapped |  | 0 of 0 | Heat climbing to target, tone when ready |
 | Look lived-in while away `presence-simulation` | flow | 13 | mapped |  | 0 of 2 | Turns lights on and off in a believable way while nobody is home |
 | Print from USB or cloud `print-from-usb-or-cloud` | flow | 13 | mapped |  | 0 of 0 | Browse, preview, copies, print |
@@ -1027,6 +1042,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Wall poster and clock in the room `wall-poster-and-clock-in-the-room` | component | 13 | reviewed | `stat-tiles-on-spatial` | 0 of 0 | Small live things fixed to a wall |
 | Water use and leak shut-off `water-use-and-leak-shut-off` | screen | 13 | mapped |  | 0 of 0 | Litres today, unusual flow, close the valve |
 | Wrist button `wrist-button` | component | 13 | mapped |  | 0 of 0 | Virtual button worn on the wrist |
+| Activity battery mode `activity-battery-mode` | component | 12 | mapped |  | 0 of 3 | Before a long workout, trade accuracy and sensors for more hours, with the hours left shown |
 | Admit patient on monitor `admit-patient-on-monitor` | flow | 12 | mapped |  | 0 of 0 | Scan band, confirm name and category |
 | Annunciation window `annunciation-window` | component | 12 | mapped |  | 0 of 0 | Warning, caution, advice by colour and order |
 | Board around you `board-around-you` | layout | 12 | reviewed | `kanban-on-spatial` | 0 of 0 | Columns stand in a ring; look at a card, pinch, look at a column |
@@ -1080,6 +1096,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Shower and bath control `shower-and-bath-control` | component | 12 | mapped |  | 0 of 0 | Warmth, flow and warm-up state on a wet wall |
 | Smart bathroom mirror `smart-bathroom-mirror` | screen | 12 | mapped |  | 0 of 0 | Clock, weather and light behind the glass |
 | Smart speaker touch top `smart-speaker-touch-top` | component | 12 | mapped |  | 0 of 0 | Touch zones with lights for volume and pause |
+| Spare power order `spare-power-order` | component | 12 | mapped |  | 0 of 2 | Says who gets spare solar power first: home battery, car or heater, and up to which charge |
 | Spatial anchor `spatial-anchor` | component | 12 | mapped |  | 0 of 0 | Leaves a thing at a real spot for next time |
 | Splash scene for headset `splash-scene-for-headset` | screen | 12 | mapped |  | 0 of 0 | Calm scene while loading, tracking kept |
 | Storage pool set-up `storage-pool-builder` | flow | 12 | mapped |  | 0 of 4 | Join drives into one safe store: choose the drives, the safety level and what is lost |
@@ -1167,6 +1184,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Bowling lane console `bowling-lane-console` | screen | 10 | mapped |  | 0 of 0 | Names, turn, frames, pins left |
 | Capacitive slider strip `capacitive-slider-strip` | component | 10 | mapped |  | 0 of 0 | Touch strip with light trail |
 | Circuit breaker symbol `circuit-breaker-symbol` | component | 10 | mapped |  | 0 of 0 | Closed, open, tripped, racked out |
+| Colour loop for lamps `colour-loop-for-lamps` | component | 10 | mapped |  | 0 of 2 | A chain of colours for lamps, each with a time and a fade, that runs until stopped |
 | Coloured remote keys menu `coloured-remote-keys-menu` | component | 10 | mapped |  | 0 of 0 | Four coloured shortcuts for page actions |
 | Dangerous goods question `dangerous-goods-question` | screen | 10 | mapped |  | 0 of 0 | Pictures with yes or no |
 | Diagnostic point display `diagnostic-point-display` | page | 10 | mapped |  | 0 of 0 | Single sensor or part with help and history |
@@ -1190,10 +1208,11 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Key cutting kiosk `key-cutting-kiosk` | flow | 10 | mapped |  | 0 of 0 | Insert a key, choose a blank, wait, test |
 | Where each lamp stands `lamp-position-map` | screen | 10 | mapped |  | 0 of 3 | Place every lamp in the room so moving colours and film light come from the right side |
 | Lock, tide and bridge times card `lock-tide-and-bridge-times-card` | component | 10 | mapped |  | 0 of 0 | Next tide or opening with height |
-| Lockout tagout board `lockout-tagout-board` | screen | 10 | mapped |  | 0 of 0 | What is locked, by whom |
+| Lockout tagout board `lockout-tagout-board` | screen | 10 | mapped |  | 0 of 1 | What is locked, by whom |
 | Man overboard mark `man-overboard-mark` | component | 10 | mapped |  | 0 of 0 | One hold marks spot and steers back |
 | Master warning and caution `master-warning-and-caution` | element | 10 | mapped |  | 0 of 0 | Two lights that must be pressed to clear |
 | Music player in terminal `music-player-in-terminal` | page | 10 | mapped |  | 0 of 0 | Library, queue, bar, visualiser |
+| Number-key shortcuts on a remote `number-key-shortcuts-on-remote` | component | 10 | mapped |  | 0 of 2 | Hold a digit on the remote to open the app, channel or input kept on it; hold an empty one to set it |
 | Operating system installer `operating-system-installer` | flow | 10 | mapped |  | 0 of 4 | Put a system on a computer: language, disk, account, summary, then copy |
 | Overscan adjustment `overscan-adjustment` | screen | 10 | mapped |  | 0 of 0 | Move edges until arrows touch the corners |
 | Pet camera with treat toss `pet-camera-treat-toss` | screen | 10 | mapped |  | 0 of 2 | See, talk to and throw a treat to a pet from away |
@@ -1229,6 +1248,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Charging problem notice `charging-problem-notice` | component | 9 | mapped |  | 0 of 3 | Says why it does not charge or charges slowly: wet port, weak charger, badly placed |
 | Courtroom display `courtroom-display` | screen | 9 | mapped |  | 0 of 0 | Screen outside court with case order |
 | Crypto ATM flow `crypto-atm-flow` | flow | 9 | mapped |  | 0 of 0 | Scan wallet, warn about scams, feed notes |
+| Device that follows another `device-that-follows-another` | component | 9 | mapped |  | 0 of 2 | One lamp or lock copies what another one does, without writing a rule |
 | Effects pedal display `effects-pedal-display` | screen | 9 | mapped |  | 0 of 0 | Patch name and number large enough to read from standing height |
 | Eye test lens control `eye-test-lens-control` | screen | 9 | mapped |  | 0 of 0 | One or two: change lenses, note the choice, move on |
 | Fan symbol `fan-symbol` | element | 9 | mapped |  | 0 of 0 | Fan state and speed |
@@ -1267,8 +1287,10 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Replay desk `replay-desk` | screen | 9 | mapped |  | 0 of 2 | Mark a moment in all angles, choose one, play it slowly and keep it for later |
 | Safety zone display `safety-zone-display` | screen | 9 | mapped |  | 0 of 0 | Which zone is broken, muted or clear |
 | Satellite sky plot `satellite-sky-plot` | component | 9 | mapped |  | 0 of 0 | Satellites in sky circle with strength |
+| Several sports in one recording `several-sports-in-one-recording` | flow | 9 | mapped |  | 0 of 2 | Change from swimming to cycling to running without ending the workout |
 | Shield your PIN reminder `shield-your-pin-reminder` | component | 9 | mapped |  | 0 of 0 | Security picture before PIN entry |
 | Station turnout screen `station-turnout-screen` | screen | 9 | mapped |  | 0 of 0 | Call, crew, route, timer |
+| Storm alarm `storm-alarm` | component | 9 | mapped |  | 0 of 0 | The watch warns when air pressure falls fast, and keeps a storm sign up until it settles |
 | System summary beside a text logo `system-summary-beside-a-text-logo` (for show) | component | 9 | mapped |  | 0 of 0 | Machine facts next to letters forming a logo |
 | Target list `target-list` | screen | 9 | mapped |  | 0 of 0 | Ships by risk with closest distance and time |
 | Telescope control `telescope-control` | screen | 9 | mapped |  | 0 of 2 | Aligns, picks an object, moves |
@@ -1315,6 +1337,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Software radio tuner with waterfall `radio-waterfall-tuner` | screen | 8 | mapped |  | 0 of 0 | See all signals of a band flow by; click or drag to hear one |
 | Ride mode tuning `ride-mode-tuning` | screen | 8 | mapped |  | 0 of 2 | Changes how strongly the motor helps in each mode, and what that costs in range |
 | Rudder indicator `rudder-indicator` | component | 8 | mapped |  | 0 of 0 | Asked and real angle |
+| Screen care against burn-in `screen-burn-in-care` | screen | 8 | mapped |  | 0 of 2 | Clean the panel, shift the picture slightly and dim still logos so that nothing burns in |
 | Signal generator panel `signal-generator-panel` | component | 8 | mapped |  | 0 of 2 | Wave shape, frequency, size and offset with a picture, and an output switch |
 | Exclude an object while printing `skip-print-object` | component | 8 | mapped |  | 0 of 0 | Pick the failed piece on the plate; the rest goes on printing |
 | Sleep therapy machine screen `sleep-therapy-machine-screen` | screen | 8 | mapped |  | 0 of 0 | Start, ramp, mask fit and last night |
@@ -1359,6 +1382,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Pilot and controller text messages `pilot-and-controller-text-messages` | component | 7 | mapped |  | 0 of 0 | Clearance text with will do or unable |
 | GPIO pin control `pin-switchboard` | component | 7 | mapped |  | 0 of 0 | Each pin of a small computer as in or out, with its live value and a switch |
 | Probing wizard `probing-steps` | flow | 7 | mapped |  | 0 of 2 | Pick corner, edge or hole; the machine touches it and sets zero |
+| Restart after lying locked `restart-after-lying-locked` | element | 7 | mapped |  | 0 of 0 | A device nobody unlocks for some hours restarts by itself, so that its data is sealed again |
 | Route safety check result `route-safety-check-result` | screen | 7 | mapped |  | 0 of 0 | Problems along route, jump to each |
 | Route setting `route-setting` | flow | 7 | mapped |  | 0 of 0 | Pick start and end signal; points move |
 | Safety depth and contour setting `safety-depth-and-contour-setting` | component | 7 | mapped |  | 0 of 0 | Depth that draws the bold no-go line |
@@ -1419,4 +1443,5 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Stem cutting screen in a harvester `harvester-bucking-screen` | screen | 4 | mapped |  | 0 of 0 | Stem being cut, best lengths by price, and count per product |
 | Heave display `heave-display` | component | 4 | mapped |  | 0 of 0 | Up and down motion over time |
 | Pill counting `pill-counting-screen` | screen | 4 | mapped |  | 0 of 0 | Count tablets from above by camera and match to the script |
+| Satellite dish setup `satellite-dish-setup` | screen | 4 | mapped |  | 0 of 3 | Tell the TV which satellite the dish sees, and turn a dish with a motor step by step or without stop |
 | Surge, sway and yaw display `surge-sway-and-yaw-display` | component | 3 | mapped |  | 0 of 0 | Three motions on one dial |

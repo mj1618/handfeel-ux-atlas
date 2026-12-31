@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status with a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .dot { flex: none; width: 14px; height: 14px; display: block; } .dot--ok { color: var(--good); } .dot--busy, .dot--dnd { color: var(--bad); } .dot--away { color: var(--warn); } .dot--off { color: var(--text-muted); }
+  .av { position: relative; display: inline-flex; flex: none; } .av > .dot { position: absolute; right: -4px; bottom: -4px; box-sizing: content-box; padding: 2px; border-radius: 50%; background: var(--dot-bg, var(--surface)); }
+  .two { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); } .card > header, .card > footer { padding: 14px 20px; } .card > header { font-size: var(--fs-16); font-weight: var(--fw-strong); padding-bottom: 0; } .card > footer { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); } .in { display: grid; gap: var(--sp-4); padding: 14px 20px 20px; }
+  .em { font-size: 20px; line-height: 1; width: 40px; padding: 0; } .sug button { width: 100%; display: flex; gap: 12px; align-items: center; min-height: 40px; padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .sug button:hover { background: var(--wash-1); } .sug i, .e { font-style: normal; font-size: 18px; line-height: 1; } .sug i { width: 24px; text-align: center; } .sug small { color: var(--text-muted); font-size: var(--fs-13); margin-left: auto; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(6, 44px); } .grid button { height: 44px; border: 0; border-radius: var(--r-md); background: none; font-size: 22px; cursor: pointer; } .grid button:hover { background: var(--wash-1); }
+  .see { display: grid; gap: var(--sp-6); } .see h2 { font-size: var(--fs-16); line-height: 24px; } .cap { margin: 0 0 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .r { display: flex; gap: 12px; align-items: center; min-height: 40px; } .r.is-top { align-items: start; } .r p { margin: 0; overflow-wrap: anywhere; } .nm { font-weight: var(--fw-medium); } .prof { display: flex; gap: 16px; align-items: center; } .prof b { font-size: var(--fs-20); line-height: 28px; } .prof p { margin: 0; overflow-wrap: anywhere; } .now { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } } @media (max-width: 640px) { .em { width: 44px; } .sug button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:980px;padding-top:var(--sp-8)">
+  <div class="two">
+    <form class="card" id="f" novalidate aria-labelledby="t"><header id="t">Set a status</header><div class="in">
+      <div class="ui-control"><button class="ui-btn ui-btn--ghost em" type="button" id="em" data-ui-popover="ems"></button><input class="ui-input" id="tx" maxlength="80" aria-label="Status" placeholder="What are you doing?" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the text"><i data-ui-icon="x sm"></i></button></div>
+      <ul class="plain sug" id="sug" aria-label="Suggestions"></ul>
+      <div class="ui-field"><label class="ui-label" for="end">Clear after</label><span class="ui-select"><select id="end"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="780">At 1:00 pm</option><option value="240">4 hours</option><option value="day">Today</option><option value="week">This week</option><option value="no">Don’t clear</option></select></span><p class="ui-help" id="end-h"></p></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="dnd"><span>Pause notifications until then</span></label></div>
+      <footer><button class="ui-btn" type="button" id="clr" hidden>Clear status</button><button class="ui-btn ui-btn--primary" id="save">Save</button></footer></form>
+    <section class="see" aria-labelledby="s-t"><h2 id="s-t">What others see</h2>
+      <div><p class="cap">Beside your name</p><div class="r"><span id="a1"></span><span class="nm">Nora Whitfield</span><span class="e" id="e1"></span></div></div>
+      <div><p class="cap">When they write to you</p><div class="r"><span class="e" id="e2"></span><p id="w"></p></div></div>
+      <div><p class="cap">On your profile</p><div class="prof"><span id="a3"></span><div><b>Nora Whitfield</b><p id="p1"></p><p class="note" id="p2"></p></div></div></div>
+      <div class="now"><span class="note" id="clk"></span><button class="ui-btn ui-btn--sm" id="skip"></button></div></section>
+  </div>
+</main>
+<div class="ui-popover" id="ems" popover aria-label="Choose an emoji"><div class="grid" id="grid"></div></div>
+<script>
+(() => {
+  const DOT = { ok: '<circle cx="7" cy="7" r="6" fill="currentColor"/>', busy: '<rect x="1.5" y="1.5" width="11" height="11" rx="2.5" fill="currentColor"/>', dnd: '<circle cx="7" cy="7" r="6.5" fill="currentColor"/><path d="M4 7h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>', away: '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4.2V7l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>', off: '<circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/>' };
+  const dot = (s) => `<svg class="dot dot--${s}" viewBox="0 0 14 14" aria-hidden="true">${DOT[s]}</svg>`;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ':00'} ${m % 1440 >= 720 ? 'pm' : 'am'}`;
+  const NOW = 640;
+  const av = (name, n, s, size = '') => `<span class="av"><span class="ui-avatar ${size} ui-avatar--${n}">${name.split(' ').map((x) => x[0]).join('').slice(0, 2)}</span>${s ? dot(s) : ''}</span>`;
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const SUG = [['📅', 'In a meeting', '60', '1 hour'], ['🥪', 'Lunch', '30', '30 minutes'], ['🎧', 'Focusing', '240', '4 hours', 1], ['🏠', 'Working from home', 'day', 'Today'], ['🤒', 'Off sick', 'day', 'Today', 1], ['🌴', 'On leave', 'week', 'This week', 1]];
+  const EM = '💬 📅 🥪 🎧 🏠 🤒 🌴 📦 🚗 ✈️ ☎️ 🏃 ☕ 🎓 👶 🔧 📝 🎉'.split(' ');
+  let e = '💬', set = { e: '📦', t: 'Stocktake in the warehouse', end: 780, pick: '780', dnd: false }, now = NOW;
+  const until = (v) => v === 'day' ? 1439 : v === 'week' ? 'week' : v === 'no' ? null : v === '780' ? 780 : now + +v;
+  const say = (x) => x === null ? '' : x === 'week' ? 'Until Friday' : x === 1439 ? 'Until the end of today' : `Until ${clock(x)}`;
+  const draft = () => ({ e, t: $('tx').value.trim(), end: until($('end').value), pick: $('end').value, dnd: $('dnd').checked });
+  const same = (d) => set ? d.e === set.e && d.t === set.t && d.pick === set.pick && d.dnd === set.dnd : !d.t && e === '💬';
+  function draw() {
+    const d = draft(), s = d.t ? d : null, dirty = !same(d);
+    $('em').textContent = e; $('em').setAttribute('aria-label', `Emoji ${e}, change it`);
+    $('end-h').textContent = d.end === null ? 'Stays until you clear it.' : d.end === 'week' ? 'Goes away on Friday at midnight.' : d.end === 1439 ? 'Goes away at midnight.' : `Goes away at ${clock(set && !dirty ? set.end : d.end)}.`;
+    const end = s && (set && !dirty ? set.end : s.end);
+    $('a1').innerHTML = av('Nora Whitfield', 3, s?.dnd ? 'dnd' : 'ok'); $('a3').innerHTML = av('Nora Whitfield', 3, s?.dnd ? 'dnd' : 'ok', 'ui-avatar--xl');
+    $('e1').textContent = $('e2').textContent = s ? s.e : ''; $('e2').hidden = !s; $('w').innerHTML = s ? `${esc(s.t)}${end === null ? '' : `, ${say(end).toLowerCase().replace('friday', 'Friday')}`}${s.dnd ? '. <span class="ui-muted">Notifications are paused.</span>' : ''}` : '<span class="ui-muted">Nothing special. You can be reached.</span>';
+    $('p1').textContent = s ? `${s.e} ${s.t}` : 'Available'; $('p2').textContent = s ? say(end) : ''; $('s-t').textContent = dirty && d.t ? 'What others will see' : 'What others see';
+    $('save').disabled = !dirty; $('clr').hidden = !set;
+    $('clk').textContent = `It is ${clock(now)}.`; const n = set && typeof set.end === 'number' && set.end < 1439; $('skip').hidden = !n; if (n) $('skip').textContent = `Skip to ${clock(set.end)}`;
+  }
+  function load(x) { e = x ? x.e : '💬'; $('tx').value = x ? x.t : ''; $('end').value = x ? x.pick : '60'; $('dnd').checked = !!x?.dnd; draw(); }
+  $('sug').innerHTML = SUG.map((s, i) => `<li><button type="button" data-i="${i}"><i>${s[0]}</i><span>${s[1]}</span><small>${s[3]}</small></button></li>`).join('');
+  $('sug').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; const s = SUG[b.dataset.i]; e = s[0]; ui.write($('tx'), s[1]); $('end').value = s[2]; $('dnd').checked = !!s[4]; draw(); };
+  $('grid').innerHTML = EM.map((x) => `<button type="button" aria-label="${x}">${x}</button>`).join(''); $('grid').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; e = b.textContent; ui.hide($('ems')); draw(); $('tx').focus(); };
+  $('grid').onkeydown = (ev) => { const a = [...$('grid').children], i = a.indexOf(document.activeElement), k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 6, ArrowUp: -6 }[ev.key]; if (k) { ev.preventDefault(); a[Math.min(a.length - 1, Math.max(0, i + k))].focus(); } };
+  $('tx').addEventListener('input', () => { if (!$('tx').value) e = '💬'; draw(); }); $('end').onchange = $('dnd').onchange = draw;
+  function clear(text) { const was = set; set = null; load(null); ui.toast(text, { action: was && text === 'Status cleared' ? 'Undo' : undefined, onAction() { set = was; load(was); } }); }
+  $('f').onsubmit = (ev) => { ev.preventDefault(); const d = draft(), was = set; if (same(d)) return; if (!d.t) { if (set) return clear('Status cleared'); $('tx').focus(); return; } set = d; draw(); ui.toast(`Status set${d.end === null ? '' : `, ${say(d.end).toLowerCase().replace('friday', 'Friday')}`}`, { kind: 'good', action: 'Undo', onAction() { set = was; load(was); } }); };
+  $('clr').onclick = () => { clear('Status cleared'); $('tx').focus(); };
+  $('skip').onclick = () => { now = set.end; const t = set.t; clear(`“${t}” ended by itself`); $('tx').focus(); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'none') set = null; if (ui.state === 'long') set = { e: '🚗', t: 'Driving between the Hobart and Launceston branches, back at my desk after three', end: 900, pick: '240', dnd: true }; load(set); if (ui.state === 'writing') $('sug').querySelectorAll('button')[2].click(); }));
+})();
+</script>
+</body>
+</html>

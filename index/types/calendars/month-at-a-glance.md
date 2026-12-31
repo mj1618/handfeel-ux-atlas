@@ -3,7 +3,7 @@
 
 Four to six weeks as a grid of days, with the names of events in each day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Whole-day things and an overview: deadlines, deliveries, campaigns, leave, and a few appointments a day.
@@ -97,7 +97,7 @@ Cells are too narrow for words. Each day shows as many coloured strips as fit, t
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 - Alternative to [Event block](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-block.md) in Calendar toolbar, mini calendar and events: An event as a coloured block: its height is its length, its pattern says if it is certain.
-- Alternative to [Editorial content calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen/editorial-content-calendar.md) in Content management pages: Four weeks of articles on their go-live days. Empty days are marked and can be filled.
+- Alternative to [Project calendar with deadlines](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/project-deadlines-on-a-month.md): A project’s tasks on a month: bars from start to due, overdue ones on top, drag to a new day.
 
 ## Tested by agents, not by people
 

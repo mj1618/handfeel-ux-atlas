@@ -87,7 +87,7 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
 - [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
 - Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/accessibility-settings.md): Text size, contrast, motion and captions, starting from your device, with a live example.
-- Alternative to [Keyboard shortcut settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/keyboard-shortcuts.md): Every action with its keys. Press Change, then the new keys, and see at once if they are taken.
+- Alternative to [Project settings dialog with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/project-settings-dialog.md) in Project settings: The settings open over the board in tabs, and every change counts at once.
 
 ## Tested by agents, not by people
 

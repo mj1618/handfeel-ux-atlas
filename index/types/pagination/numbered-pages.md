@@ -91,6 +91,7 @@ The bar becomes two 52 px arrow buttons at the edges with "Page 121 of 250" and 
 - [Previous and next record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/previous-and-next-record.md): From an open record, go straight to the next one, with "14 of 48" beside it.
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+- Alternative to [Virtual scrolling (very long list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/virtual-list.md) in Scroll areas, sticky parts and back to top: 50,000 rows in one list, but only the ones in view are drawn, so it stays quick.
 
 ## Tested by agents, not by people
 

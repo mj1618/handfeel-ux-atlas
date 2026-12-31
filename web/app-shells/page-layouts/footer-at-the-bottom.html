@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer at the bottom of short pages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: var(--fw-strong); min-width: 0; } .top nav { display: flex; gap: var(--sp-5); flex: 1; } .top nav a { color: var(--text-muted); text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  .top > button { margin-left: auto; flex: none; }
+  /* Show layout: each part gets a dashed line, its place in the order and its width */
+  .lay [data-lay] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 7px; }
+  .lay [data-lay]::after { content: attr(data-size); position: absolute; z-index: 3; top: -7px; right: -7px; translate: 0 -50%; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-left: 0; } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-right: 0; } .phone-only { display: none; }
+  @media (max-width: 859px) { .top { padding: 0 var(--sp-4); } .top nav { display: none; } }
+  @media (max-width: 640px) { .phone-only { display: inline; } .ui-pagehead h1 { white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex-basis: 100%; order: 5; margin-top: var(--sp-2); } .ui-pagehead__actions .ui-btn--primary, .ui-pagehead__actions .ui-btn--done { flex: 1; order: -1; } .ui-tablewrap .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0 !important; } }
+  /* ---- The whole trick: the page is a column at least as high as the window, and the content takes what is left ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; } .page { flex: 1 0 auto; }
+  .page { width: 100%; max-width: 860px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); display: grid; gap: var(--sp-5); align-content: start; min-width: 0; }
+  .page h1, .page p { margin: 0; } .page h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .foot { flex: none; border-top: 1px solid var(--line); background: var(--bg); color: var(--text-muted); font-size: var(--fs-13); }
+  .foot .in { max-width: 1200px; margin: 0 auto; padding: var(--sp-5) var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-6); } .foot p { margin: 0; margin-right: auto; }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); margin: 0; padding: 0; list-style: none; } .foot a { display: inline-block; padding: 6px 0; color: inherit; } .foot a:hover { color: var(--text); }
+  /* Always in view: one slim line, the page scrolls behind it */
+  .fixed .foot { position: sticky; bottom: 0; z-index: 4; } .fixed .foot .in { padding-block: var(--sp-1); } html:has(.fixed) { --bar-bottom: 41px; }
+  .top .ui-segment { margin-left: auto; flex: none; } .top .ui-segment + button { margin-left: 0; }
+  .skel { display: grid; gap: var(--sp-5); padding: var(--sp-4) 0; }
+  .lay .foot, .lay .page { outline-offset: -4px !important; } .lay :is(.foot, .page)[data-lay]::after { top: 4px; right: 8px; translate: none; } .fixed.lay .foot { position: sticky; }
+  @media (max-width: 859px) { .top { gap: var(--sp-3); } }
+  @media (max-width: 640px) { .top { flex-wrap: wrap; padding-block: var(--sp-2); } .top .ui-segment { order: 3; flex-basis: 100%; } .top .ui-segment + button { margin-left: auto; } .top .ui-segment > button { flex: 1; } .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .foot .in { padding: var(--sp-4); } .foot p { flex-basis: 100%; } .foot a { padding: 12px 0; } .fixed .foot p, .fixed .foot .more { display: none; } .fixed .foot .in { padding: 0 var(--sp-4); } html:has(.fixed) { --bar-bottom: 45px; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Northgate Supplies</b><nav aria-label="Main"><a href="#x">Orders</a><a href="#x" aria-current="page">Invoices</a><a href="#x">Help</a></nav>
+  <span class="ui-segment" role="group" aria-label="Footer" id="how"><button type="button" data-value="pushed" aria-pressed="true">Pushed down</button><button type="button" data-value="fixed" aria-pressed="false">Always in view</button></span>
+  <button class="ui-btn ui-btn--sm ui-btn--toggle" id="show-layout" data-ui-press aria-pressed="false">Show layout</button></header>
+<main class="page" data-lay="Content, takes what is left">
+  <h1>Invoices</h1>
+  <div class="ui-tabs" role="tablist" aria-label="Invoices"><button class="ui-tab" role="tab" id="t-due" aria-controls="list" aria-selected="true">Due <span class="ui-count">2</span></button><button class="ui-tab" role="tab" id="t-paid" aria-controls="list" aria-selected="false">Paid <span class="ui-count">36</span></button><button class="ui-tab" role="tab" id="t-late" aria-controls="list" aria-selected="false">Overdue <span class="ui-count">0</span></button></div>
+  <div id="list" role="tabpanel" aria-labelledby="t-due" tabindex="-1"></div>
+</main>
+<footer class="foot" data-lay="Footer"><div class="in"><p>Northgate Supplies, 40 Dock Street, Newcastle NSW 2300</p><ul><li><a href="#x">Delivery</a></li><li><a href="#x">Returns</a></li><li><a href="#x">Privacy</a></li><li class="more"><a href="#x">Terms</a></li><li><a href="#x">Contact</a></li></ul></div></footer>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const row = ([no, day, sum, state]) => `<tr><td data-m="title">${no}</td><td data-m="meta">${day}</td><td class="is-num" data-m="end">${ui.money(sum)}</td><td class="is-num" data-m="meta-end">${state}</td></tr>`;
+  const table = (rows) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Invoice</th><th>Issued</th><th class="is-num">Amount</th><th class="is-num">Payment</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
+  const DUE = [['INV-2046', '28 December 2026', 992.37, 'Due 27 January'], ['INV-2031', '14 December 2026', 418.8, 'Due 13 January']];
+  const PAID = Array.from({ length: 36 }, (_, i) => { const d = ui.date.addDays(ui.date.fromIso('2026-11-30'), -i * 9); return [`INV-${2018 - i * 13}`, `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`, 120 + ((i * 7919) % 1400) + (i % 4) * 0.25, 'Paid']; });
+  const VIEWS = { due: () => table(DUE), paid: () => table(PAID), late: () => '<p class="ui-muted" style="padding:16px 0">Nothing is overdue.</p>', load: () => '<div class="skel" aria-busy="true" aria-label="Loading invoices"><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:52%"></span></div>' };
+  const show = (id) => { $('list').innerHTML = VIEWS[id](); if (id !== 'load') $('list').setAttribute('aria-labelledby', `t-${id}`); sizes(); };
+  document.querySelector('.ui-tabs').addEventListener('ui:change', () => show(document.querySelector('[role=tab][aria-selected="true"]').id.slice(2))); // mouse and arrow keys
+  const pick = (id) => { document.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', t.id === `t-${id}`)); show(id); };
+  const fix = (on) => { document.body.classList.toggle('fixed', on); $('how').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'fixed') === on)); sizes(); };
+  $('how').addEventListener('ui:change', (ev) => fix(ev.detail.value === 'fixed'));
+  // Show layout: number, name and live width of every part
+  const parts = () => [...document.querySelectorAll('[data-lay]')].filter((el) => el.offsetParent);
+  const sizes = () => parts().forEach((el, i) => { el.dataset.size = `${i + 1}  ${el.dataset.lay}, ${Math.round(el.getBoundingClientRect().width)} px`; });
+  const showLayout = (on) => { document.body.classList.toggle('lay', on); $('show-layout').setAttribute('aria-pressed', on); sizes(); };
+  $('show-layout').addEventListener('click', () => setTimeout(() => showLayout($('show-layout').getAttribute('aria-pressed') === 'true')));
+  addEventListener('resize', sizes);
+  show(ui.state === 'loading' ? 'load' : 'due');
+  if (ui.state === 'long-page') pick('paid');
+  if (ui.state === 'nothing-in-it') pick('late');
+  if (ui.state === 'always-in-view') { pick('paid'); fix(true); }
+  if (ui.state === 'layout-shown') showLayout(true);
+  if (ui.state === 'long-page') addEventListener('load', () => requestAnimationFrame(() => scrollTo(0, document.documentElement.scrollHeight)));
+</script>
+</body>
+</html>

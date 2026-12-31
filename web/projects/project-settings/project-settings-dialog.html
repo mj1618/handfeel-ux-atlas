@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project settings dialog with tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.page { padding: 24px 32px; } .head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; } .head h1 { flex: 1; min-width: 0; font-size: var(--fs-24); line-height: 32px; overflow-wrap: anywhere; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 12px; overflow-x: auto; align-items: start; }
+.col { padding: 8px; border-radius: var(--r-lg); background: var(--bg); } .col h2 { display: flex; gap: 8px; padding: 4px 6px 10px; font-size: var(--fs-14); line-height: 20px; } .col h2 span { font-weight: 400; color: var(--text-muted); }
+.col ul { display: grid; gap: 8px; } .card { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .card div { display: flex; gap: 10px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .card .ui-avatar { margin-left: auto; }
+#set { width: min(600px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 32px)); } #set .ui-dialog__body { flex: 1; } .tabs { padding: 0 24px; }
+.pane { padding-top: 16px; display: grid; gap: 20px; align-content: start; } .rows { display: grid; } .rows > * { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sw { display: flex; justify-content: space-between; gap: 16px; align-items: center; cursor: pointer; } .sw .ui-two { min-width: 0; }
+.per { display: flex; align-items: center; gap: 12px; } .per .ui-two { flex: 1; min-width: 0; } .per .ui-select { flex: none; }
+.okline { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); min-height: 20px; } .ends { display: grid; gap: 8px; justify-items: start; } .ends + .ends { padding-top: 20px; border-top: 1px solid var(--line); } .ends h3 { font-size: var(--fs-14); line-height: 20px; }
+@media (max-width: 860px) { .page { padding: 16px; } } @media (max-width: 640px) { #set { width: 100%; height: 100dvh; } .tabs { padding: 0 16px; } .per { flex-wrap: wrap; } .per .ui-select { flex: 1 1 100%; margin-left: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="head"><h1 id="title">Customer portal</h1><span class="ui-badge" id="shut" hidden>Closed</span><button class="ui-btn" id="open" data-ui-dialog="set"><i data-ui-icon="gear"></i>Settings</button></div>
+  <div class="board" id="board" tabindex="0" role="region" aria-label="Board"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="set" aria-label="Project settings">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Project settings</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="tabs"><div class="ui-tabs" role="tablist" aria-label="Project settings"><button class="ui-tab" role="tab" aria-controls="t-gen" id="tab-gen" autofocus>General</button><button class="ui-tab" role="tab" aria-controls="t-board" id="tab-board">Board</button><button class="ui-tab" role="tab" aria-controls="t-ppl" id="tab-ppl">People</button><button class="ui-tab" role="tab" aria-controls="t-end" id="tab-end">Close</button></div></div>
+  <div class="ui-dialog__body">
+    <div class="pane" id="t-gen">
+      <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="Customer portal" maxlength="80" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>A project needs a name. The old one is kept.</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="lead">Lead</label><span class="ui-select"><select id="lead"><option>Priya Raghunathan</option><option>Malik Osei</option><option>Imogen Kaur</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="span">Start and end</label><div class="ui-control" data-ui-date="range" id="spanbox"><input class="ui-input" id="span" data-value="2026-10-05/2027-03-12"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    </div>
+    <div class="pane" id="t-board" hidden><div class="rows">
+      <label class="sw"><span class="ui-two ui-two--wrap"><span>Due date on cards</span></span><input class="ui-switch" type="checkbox" role="switch" data-k="due" checked></label>
+      <label class="sw"><span class="ui-two ui-two--wrap"><span>Estimate on cards</span></span><input class="ui-switch" type="checkbox" role="switch" data-k="est"></label>
+      <label class="sw"><span class="ui-two ui-two--wrap"><span>Backlog as a column</span><small>Off: it stays in the task list</small></span><input class="ui-switch" type="checkbox" role="switch" data-k="backlog" checked></label>
+      <label class="sw"><span class="ui-two ui-two--wrap"><span>Done as a column</span><small>Off: finished tasks leave the board</small></span><input class="ui-switch" type="checkbox" role="switch" data-k="done" checked></label></div>
+      <p><a class="ui-link" href="#statuses" data-next="Opens the page for statuses and fields">Change the statuses</a></p></div>
+    <div class="pane" id="t-ppl" hidden><div class="rows" id="ppl"></div></div>
+    <div class="pane" id="t-end" hidden><div class="ends"><h3>Close the project</h3><p class="ui-muted">It leaves everybody’s list and can only be read. 14 tasks are still open.</p><button class="ui-btn" id="doclose">Close project</button></div><div class="ends"><h3>Delete the project</h3><p class="ui-muted">Only a closed project can be deleted.</p></div></div>
+  </div>
+  <div class="ui-dialog__foot"><p class="okline is-start" id="ok" role="status">Changes are saved as you make them</p><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const S = { due: true, est: false, backlog: true, done: true, name: 'Customer portal', shut: false };
+const COLS = [['Backlog', 8, [['Report an outage from the phone', '', '2 d', 'MO', 2], ['Move house: end one plan, start another', '', '5 d', 'IK', 3]]], ['To do', 9, [['Download a bill as PDF', '8 Jan', '1 d', 'IK', 3], ['Email when a payment fails', '11 Jan', '1 d', 'MO', 2]]], ['In progress', 6, [['Compare two plans', '4 Jan', '3 d', 'PR', 1], ['Sign in with a code', 'Today', '2 d', 'MO', 2]]], ['Done', 31, [['List of past bills', '18 Dec', '2 d', 'IK', 3], ['Change the bank account', '15 Dec', '1 d', 'PR', 1]]]];
+function board() { $('#title').textContent = S.name; $('#shut').hidden = !S.shut;
+  $('#board').innerHTML = COLS.filter(([n]) => (n !== 'Backlog' || S.backlog) && (n !== 'Done' || S.done)).map(([n, c, t]) => `<section class="col"><h2>${n} <span>${c}</span></h2><ul>${t.map(([a, d, e, w, k]) => `<li class="card">${a}<div>${S.due && d ? `<span>${d}</span>` : ''}${S.est ? `<span>${e}</span>` : ''}<span class="ui-avatar ui-avatar--xs ui-avatar--${k}" aria-hidden="true">${w}</span></div></li>`).join('')}</ul></section>`).join(''); }
+const ROLE = ['Can edit', 'Can comment', 'Can only read']; $('#ppl').innerHTML = [['Priya Raghunathan', 'priya@fernhill.example', 1, 'Lead'], ['Malik Osei', 'malik@fernhill.example', 2, 0], ['Imogen Kaur', 'imogen@fernhill.example', 3, 0], ['Dana Whitlock', 'dana@bellbird.example', 4, 1]].map(([n, m, c, r]) => `<div class="per"><span class="ui-avatar ui-avatar--${c}" aria-hidden="true">${n.split(' ').map((x) => x[0]).join('')}</span><span class="ui-two"><span>${n}</span><small>${m}</small></span>${r === 'Lead' ? '<span class="ui-muted">Lead</span>' : `<span class="ui-select"><select aria-label="${n} may" data-n="${n}">${ROLE.map((x, i) => `<option${i === r ? ' selected' : ''}>${x}</option>`).join('')}</select></span>`}</div>`).join('');
+let tm; const ok = (t) => { clearTimeout(tm); $('#ok').innerHTML = `${ui.icon('check', 'sm')}<span>${E(t)}</span>`; };
+$$('[data-k]').forEach((x) => x.addEventListener('change', () => { S[x.dataset.k] = x.checked; board(); ok('Saved. The board has changed'); }));
+$('#nm').addEventListener('change', (e) => { const v = e.target.value.trim(); $('#nm-e').hidden = !!v; e.target.setAttribute('aria-invalid', !v); if (!v) return; S.name = v; board(); ok('Name saved'); });
+$('#lead').addEventListener('change', (e) => ok(`${e.target.value} is the lead`)); $('#spanbox').addEventListener('ui:change', (e) => { if (e.detail.value && !e.detail.bad) ok('Dates saved'); });
+$('#ppl').addEventListener('change', (e) => ok(`${e.target.dataset.n}: ${e.target.value.toLowerCase()}`));
+$('#set').addEventListener('close', () => { if (!$('#nm').value.trim()) { $('#nm').value = S.name; $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); } });
+$('#doclose').addEventListener('click', () => { ui.close('set'); S.shut = true; board(); ui.toast(`${S.name} is closed. Nobody can change it now.`, { action: 'Undo', ms: 10000, onAction() { S.shut = false; board(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; S.shut = s === 'closed'; board(); $('#doclose').disabled = s === 'closed';
+  const t = { 'board-tab': 'tab-board', people: 'tab-ppl', 'close-tab': 'tab-end' }[s] || 'tab-gen'; setTimeout(() => { if (s === 'closed') return ui.close('set'); if (!$('#set').open) ui.open('set', $('#open')); { const b = document.getElementById(t); b.focus(); b.click(); } }, 60); });
+// Neighbouring pages are not part of this demo
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-next]'); if (a) { e.preventDefault(); ui.toast(a.dataset.next); } });
+</script>
+</body>
+</html>

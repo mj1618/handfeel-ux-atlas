@@ -3,7 +3,7 @@
 
 Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One project with a fixed end, where tasks wait for each other and a delay in one place moves others: building, events, launches, moving house or office.
@@ -101,5 +101,6 @@ A list by phase, no chart. Each task shows its name, dates, person and a thin st
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [Weekly date check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/weekly-date-check.md): Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.
+- Alternative to [Project calendar with deadlines](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/project-deadlines-on-a-month.md) in Calendars: A project’s tasks on a month: bars from start to due, overdue ones on top, drag to a new day.
 - Alternative to [Room and resource timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/stays-across-weeks.md) in Team and resource planners: Rooms or vehicles as rows and days across. Each booking is a bar from the day it starts to the day it ends.
 - Alternative to [Timeline of departures](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/timeline-of-departures.md) in Travel and availability results pages: Each journey is a bar on the hours of the day; a line marks when you must be there.

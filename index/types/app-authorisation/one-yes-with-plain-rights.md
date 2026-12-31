@@ -3,7 +3,7 @@
 
 One page says who asks, what it can and cannot do, then Allow or Cancel.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps that need two to five rights that belong together
@@ -88,5 +88,6 @@ One column. Cancel and Allow stay side by side under the lists. The account menu
 - [Granular consent: choose the rights](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-rights.md): Needed rights are fixed; each extra is a switch that says what stops without it.
 - [Consent with a preview of your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/see-what-it-sees.md): Beside each right you see your real projects and names that the app would get.
 - [OAuth connection](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/let-them-do-it.md) in Connecting and verifying domains, banks and email: Press Continue, sign in at your bank, tick the accounts to share, and come back connected.
+- Alternative to [Sign in through the browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/sign-in-through-the-browser.md): The app opens your browser to sign in and waits; one press there, and the app goes on.
 - Alternative to [Connected apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access/connected-apps-list.md) in Apps and people with access: Every app that can use my account: what it sees and changes, its last use, and Remove access.
 - Alternative to [Admin approval: ask an administrator](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/admin-must-agree.md): A member sends a request with a reason; an administrator allows or declines it.

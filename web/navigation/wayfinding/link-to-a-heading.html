@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link to a heading</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .doc { max-width: 720px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) 45vh; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-6); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .bar p { margin: 0; flex: 1 1 260px; overflow-wrap: anywhere; }
+  h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); }
+  .prose { font-size: var(--fs-16); line-height: 26px; } .prose p { margin: 0 0 var(--sp-3); } .prose ul { margin: 0 0 var(--sp-3); padding-left: 22px; }
+  .h { position: relative; display: flex; align-items: center; gap: var(--sp-1); margin: var(--sp-5) calc(var(--sp-3) * -1) var(--sp-1); padding: 4px var(--sp-3); border-radius: var(--r-md); scroll-margin-top: 24px; transition: background var(--dur-3); } .h.big { margin-top: var(--sp-8); } .h.is-here { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .h :is(h2, h3) { margin: 0; min-width: 0; font-weight: var(--fw-strong); } .h h2 { font-size: var(--fs-20); line-height: 28px; } .h h3 { font-size: var(--fs-16); line-height: 24px; } .h :is(h2, h3):focus { outline: 0; }
+  .perma { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); color: var(--text-muted); } .perma:hover, .perma.is-done { color: var(--text); background: var(--wash-2); }
+  .on-hover .h:not(:hover) .perma:not(:focus-visible, .is-done) { clip-path: inset(50%); } @media (hover: none) { .on-hover .perma { clip-path: none !important; } }
+  .said { flex: none; padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; }
+  .ui-alert { margin-bottom: var(--sp-5); }
+  @media (max-width: 640px) { .doc { padding-inline: var(--sp-4); } .perma { width: 44px; height: 44px; margin-block: -6px; } h1 { font-size: 22px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="doc" id="doc">
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Link icon" id="seg"><button value="always">Always shown</button><button value="hover">On hover</button></span><p class="ui-small ui-muted">Open a link: <a class="ui-link" href="#sick-leave">handbook#sick-leave</a>, <a class="ui-link" href="#team-day">handbook#team-day</a> (part removed)</p></div>
+  <div id="gone"></div>
+  <h1 id="top" tabindex="-1">Employee handbook</h1><p class="lead">Last changed on 14 December.</p>
+  <div class="prose" id="text"></div>
+</main>
+<script>
+  const $ = id => document.getElementById(id), slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const BOOK = `# Time off
+You have 25 days a year, plus public holidays. The year runs from January to December.
+## Annual leave
+Ask in the leave app at least two weeks ahead, or four weeks for more than five days in a row. Your manager answers within three working days.
+## Sick leave
+Tell your manager before 9.30 am on the first day. For up to seven days a message is enough. After that, send us a doctor's note.
+## Parental leave
+Every parent gets 16 weeks at full pay. Tell us at least 12 weeks before you want to start. You can take it in two parts.
+## Public holidays
+If you work on a public holiday, choose another day within the same quarter.
+# Expenses
+We pay back what you spend for work, if you claim it within 60 days.
+## What we cover
+Trains and flights in standard class, hotels up to $180 a night, and meals while you travel, up to $45 a day.
+## How to claim
+Take a photo of the receipt in the expenses app, choose the project and send it to your manager. Approved claims are paid with your next salary.
+# Equipment
+Your laptop is replaced every four years. Tell IT if it is slow or damaged before then.
+# Security
+Use the password manager for every work account, and turn on two-step sign-in.
+## Lost or stolen devices
+Call IT straight away, also at night. They can lock and wipe the device from a distance.`;
+  // Names that a part had before. Old links keep working.
+  const OLD = { 'sick-pay': 'sick-leave', holidays: 'annual-leave' }, GONE = { 'team-day': 'Team day' };
+  $('text').innerHTML = BOOK.split('\n').map(l => { const m = /^(#+) (.+)/.exec(l); if (!m) return `<p>${ui.escape(l)}</p>`; const n = m[1].length + 1, id = slug(m[2]); return `<div class="h${n === 2 ? ' big' : ''}" data-id="${id}"><h${n} id="${id}" tabindex="-1">${m[2]}</h${n}><a class="perma" href="#${id}" aria-label="Copy link to ${m[2]}">${ui.icon('link', 'sm')}</a></div>`; }).join('');
+  let doneT, hereT;
+  function copied(a, ok = true, keep) {
+    document.querySelectorAll('.said').forEach(x => x.remove()); document.querySelectorAll('.is-done').forEach(x => { x.classList.remove('is-done'); x.innerHTML = ui.icon('link', 'sm'); }); clearTimeout(doneT);
+    a.classList.add('is-done'); a.innerHTML = ui.icon(ok ? 'check' : 'link', 'sm'); a.insertAdjacentHTML('afterend', `<span class="said">${ok ? 'Link copied' : 'Link is in the address bar'}</span>`); ui.say(ok ? 'Link copied' : 'Link is in the address bar');
+    if (!keep) doneT = setTimeout(() => { a.nextElementSibling?.remove(); a.classList.remove('is-done'); a.innerHTML = ui.icon('link', 'sm'); }, 2000);
+  }
+  /* Arriving: the heading comes to the top with some air, has the focus, and is tinted until it has been seen. */
+  function arrive(id, { instant, keep } = {}) {
+    $('gone').innerHTML = ''; document.querySelectorAll('.is-here').forEach(x => x.classList.remove('is-here')); clearTimeout(hereT); id = OLD[id] ?? id; const h = $(id);
+    if (!h?.closest('.h')) { if (!id) return; $('gone').innerHTML = `<div class="ui-alert ui-alert--info" tabindex="-1">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">${GONE[id] ? `"${GONE[id]}" is no longer in this handbook` : 'The link points to a part that is not here'}</p><p>You are at the top of the page. The part was taken out on 14 December.</p></div></div>`; scrollTo({ top: 0, behavior: 'instant' }); $('gone').firstChild.focus({ preventScroll: true }); return; }
+    const box = h.closest('.h'), y = box.getBoundingClientRect().top + scrollY - 24, near = Math.abs(y - scrollY) < innerHeight * 2;
+    scrollTo({ top: y, behavior: instant || still.matches || !near ? 'instant' : 'smooth' }); h.focus({ preventScroll: true }); box.classList.add('is-here'); if (!keep) hereT = setTimeout(() => box.classList.remove('is-here'), 3000);
+  }
+  document.addEventListener('click', async e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const id = a.hash.slice(1); history[a.matches('.perma') ? 'replaceState' : 'pushState'](null, '', `#${id}`);
+    if (!a.matches('.perma')) return arrive(id);
+    let ok = true; try { await navigator.clipboard.writeText(location.href.replace(/\?[^#]*/, '')); } catch { ok = false; } copied(a, ok);
+  });
+  addEventListener('popstate', () => { $('gone').innerHTML = ''; document.querySelectorAll('.is-here').forEach(x => x.classList.remove('is-here')); }); // the browser goes back to the place before by itself
+  const set = m => { $('doc').classList.toggle('on-hover', m === 'hover'); for (const b of $('seg').children) b.setAttribute('aria-pressed', b.value === m); };
+  $('seg').addEventListener('ui:change', e => set(e.detail.value)); set(ui.state === 'on-hover' ? 'hover' : 'always');
+  const link = id => document.querySelector(`.perma[href="#${id}"]`);
+  if (ui.state === 'default' && !location.hash) copied(link('sick-leave'), true, true); else if (ui.state === 'on-hover') { copied(link('annual-leave'), true, true); } else if (ui.state === 'arrived') arrive('sick-leave', { instant: true, keep: true }); else if (ui.state === 'part-removed') arrive('team-day'); else arrive(location.hash.slice(1), { instant: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price change for existing customers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .r { text-align: right; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; } .head .sub { flex-basis: 100%; margin-top: -6px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+.h { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+.newp { display: flex; flex-wrap: wrap; gap: 16px; } .newp .ui-field { width: 200px; }
+.ui-table .up { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } #t .ui-segment, #t td[data-m="meta"] { white-space: nowrap; }
+.big { margin-top: 4px; font: var(--fw-strong) var(--fs-32)/40px var(--font-ui); font-variant-numeric: tabular-nums; } .side .ui-timeline { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line-press); }
+.mail { margin-top: 20px; } .mail p + p { margin-top: 10px; }
+@media (max-width: 640px) { .newp .ui-field { flex: 1 1 140px; width: auto; min-width: 0; } #t td[data-m="meta"] { white-space: normal; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1 id="h1" tabindex="-1">Change the Team price</h1><div class="end"><button class="ui-btn ui-btn--primary" type="button" id="go">Schedule change</button></div></header>
+  <div class="ui-alert ui-alert--info" id="done" hidden><i data-ui-icon="calendar-check"></i><div class="ui-alert__body"><p class="ui-alert__title" id="done-t"></p><p id="done-p"></p></div><button class="ui-btn ui-btn--sm" type="button" id="undo">Cancel the change</button></div>
+  <div class="split">
+    <div class="ui-stack ui-stack--lg">
+      <div class="newp"><div class="ui-field"><label class="ui-label" for="p">New price per user</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p" inputmode="decimal" value="45.00"><span class="ui-control__affix">a month</span></div></div>
+        <div class="ui-field"><label class="ui-label" for="d">Existing customers from</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="d" data-value="2027-02-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+      <div><div class="ui-heading"><h2>Who moves to the new price?</h2></div>
+        <div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy" id="t"><caption class="ui-sr">Customers by the price they pay now</caption><thead><tr><th>They pay now</th><th>Customers</th><th class="is-num">Each month</th><th>From now on</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+      <details class="mail"><summary class="ui-link" style="padding-block:6px">Read the email they get</summary><div class="ui-card" style="margin-top:12px"><div class="ui-card__body" id="mail"></div></div></details>
+    </div>
+    <aside class="side" aria-labelledby="sh"><h2 class="small mute" id="sh">Existing customers will pay</h2><p class="big" id="big"></p><p class="small mute" id="big-s"></p><ol class="ui-timeline" id="tl"></ol></aside>
+  </div>
+</main>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const num = (s) => { const t = String(s).replace(/[,\s$%]/g, ''); return t === '' || !isFinite(+t) ? null : +t; };
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+// Larkdesk, Team plan: $39.00 per user becomes $45.00. Customers are grouped by the price they pay today.
+const G = [{ p: 39, since: 'Since March 2025', n: 214, u: 1926, move: true }, { p: 35, since: 'From 2023 to 2025', n: 96, u: 610, move: false }, { p: 29, since: 'Before 2023', n: 41, u: 188, move: false }];
+let P = 45, D1 = '2027-02-01', set = false; const D = ui.date, NOTICE = 30, first = D.addDays(D.today(), NOTICE);
+const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() !== 2026 ? ` ${d.getFullYear()}` : ''}`;
+by('tb').innerHTML = G.map((g, i) => `<tr><td data-m="title"><span class="ui-two"><span><b class="ui-num">${money(g.p)}</b></span><small>${g.since}</small></span></td><td data-m="meta">${g.n} customers</td><td class="is-num" data-m="end"><span data-e="${i}"></span><span class="up" data-u="${i}"></span></td><td data-m="status"><span class="ui-segment" role="group" aria-label="Customers who pay ${money(g.p)}" data-g="${i}"><button type="button" data-value="keep">Keep ${money(g.p)}</button><button type="button" data-value="move" data-mv></button></span></td></tr>`).join('');
+const err = (id, text) => { const f = by(id).closest('.ui-field'); f.querySelector('.ui-error')?.remove(); if (text) { by(id).setAttribute('aria-invalid', 'true'); f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); by(id).setAttribute('aria-describedby', `${id}-e`); } else by(id).removeAttribute('aria-invalid'); };
+function draw() {
+  const ok = P != null && P > 0, np = ok ? P : 0, start = D1 ? D.fromIso(D1) : null, mv = G.filter((g) => g.move), n = mv.reduce((s, g) => s + g.n, 0), plus = ok ? r2(mv.reduce((s, g) => s + (np - g.p) * g.u, 0)) : 0;
+  G.forEach((g, i) => { all(`[data-g="${i}"] button`).forEach((b) => { b.setAttribute('aria-pressed', (b.dataset.value === 'move') === g.move); b.disabled = set; }); document.querySelector(`[data-g="${i}"] [data-mv]`).textContent = ok ? `Move to ${money(np)}` : 'Move'; const e = document.querySelector(`[data-e="${i}"]`), u = document.querySelector(`[data-u="${i}"]`); e.textContent = money(g.u * (g.move && ok ? np : g.p)); u.textContent = g.move && ok ? `${money((np - g.p) * g.u).replace(/^(?!-|\u2212)/, '+')}, ${np >= g.p ? '+' : '\u2212'}${Math.abs(Math.round((np / g.p - 1) * 100))}%` : 'No change'; });
+  by('big').textContent = plus ? `${money(Math.abs(plus))} ${plus > 0 ? 'more' : 'less'}` : 'The same'; by('big-s').textContent = n ? `a month, if none of the ${n} customers leaves` : 'Only new customers get the new price';
+  const late = start && n && start < first; if (!set) err('d', late ? `They must hear ${NOTICE} days before. Earliest ${day(first)}` : !start && n ? 'Choose a day' : '');
+  const mail = start ? D.addDays(start, -NOTICE) : null;
+  put(by('tl'), `<li class="is-now"><b>${set ? 'New customers pay' : 'New customers would pay'} ${money(np)}</b><time>Today</time></li>` + (n && start && !late ? `<li class="is-next"><span>Email to ${n} customers</span><time>${day(mail)}, 9:00 am</time></li><li class="is-next"><span>They pay it at their next renewal</span><time>From ${day(start)}</time></li>` : ''));
+  put(by('mail'), n && ok && start ? `<p><b>Your Larkdesk price changes on ${day(start)}</b></p><p>Hello Priya,</p><p>From your first renewal after ${day(start)}, the Team plan costs ${money(np)} per user a month. You pay ${money(mv[0].p)} now. With 9 users that is ${money(np * 9)} instead of ${money(mv[0].p * 9)}.</p><p>You can change your plan or cancel before then in Settings, Billing.</p>` : '<p>Nobody gets an email, because nobody moves.</p>');
+  by('go').hidden = set; by('p').readOnly = set; by('d').readOnly = set; all('#dbox button').forEach((b) => { b.disabled = set; }); return { ok, late, n, start, mail };
+}
+by('t').addEventListener('ui:change', (e) => { const s = e.target.closest('[data-g]'); if (!s) return; G[s.dataset.g].move = e.detail.value === 'move'; draw(); });
+by('p').addEventListener('input', () => { P = num(by('p').value); if (P > 0) err('p'); draw(); }); by('p').addEventListener('change', () => { if (P != null) ui.write(by('p'), ui.money(P, '')); });
+by('dbox').addEventListener('ui:change', (e) => { D1 = e.detail.value || ''; draw(); });
+by('go').addEventListener('click', () => { const r = draw(); if (!r.ok) { err('p', 'Type the new price'); by('p').focus(); return; } if (r.n && (r.late || !r.start)) { by('d').focus(); return; } schedule(); by('h1').focus(); });
+function schedule() { set = true; const r = draw(); by('done').hidden = false; by('done-t').textContent = r.n ? `Scheduled for ${day(r.start)}` : `New customers pay ${money(P)} from today`; by('done-p').textContent = r.n ? `The email goes out on ${day(r.mail)}. Until then nobody notices if you cancel.` : 'Everybody else keeps their price.'; }
+by('undo').addEventListener('click', () => { set = false; by('done').hidden = true; draw(); by('go').focus(); ui.toast('Change cancelled. The Team plan costs $39.00.'); });
+draw();
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'nobody-moves') { G.forEach((g) => { g.move = false; }); draw(); } if (s === 'scheduled') schedule(); if (s === 'too-soon') { D1 = '2027-01-10'; queueMicrotask(() => { by('dbox').uiSet(D1); draw(); }); } });
+</script>
+</body>
+</html>

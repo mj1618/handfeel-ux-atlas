@@ -3,7 +3,7 @@
 
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Long articles, guides and product pages, above all on phones.
@@ -89,6 +89,7 @@ Full bar, 60 px: logo, short name and Menu, which opens the links and the accoun
 - [Sticky header that shrinks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - Alternative to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
+- Alternative to [Floating navbar (pill header)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/floating-bar.md): A rounded bar with space around it; the page runs on behind and beside it.
 
 ## Tested by agents, not by people
 

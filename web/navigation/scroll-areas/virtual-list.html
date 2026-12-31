@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual scrolling</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .demo { max-width: 860px; margin: 0 auto; padding: var(--sp-6); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-3); } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .top h1 span { color: var(--text-muted); font-weight: var(--fw-regular); } .top .ui-control { flex: 0 1 260px; margin-left: auto; }
+  .frame { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; } .frame:has(.box:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .box { height: 484px; overflow-y: auto; overscroll-behavior: contain; outline: 0; margin-right: 84px; scrollbar-width: none; overflow-anchor: none; } .box::-webkit-scrollbar { display: none; }
+  .all { position: relative; } .row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 84px minmax(0, 1fr) 108px 96px; gap: 0 var(--sp-3); align-items: center; min-height: 44px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); cursor: default; } .row:hover { background: var(--wash-1); } .row.at { background: var(--wash-2); } .box:focus .row.at { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); box-shadow: inset 3px 0 var(--accent); }
+  .row .no, .row .day { color: var(--text-muted); font-size: var(--fs-13); } .row .sum { text-align: right; } .row .note { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; padding-bottom: 4px; }
+  /* Our own bar: always there, with the years beside it */
+  .rail { position: absolute; inset: 0 0 0 auto; width: 84px; border-left: 1px solid var(--line); background: var(--surface-2); touch-action: none; user-select: none; } .rail i { position: absolute; z-index: 1; right: 4px; top: 0; width: 10px; height: 32px; border-radius: 5px; background: color-mix(in oklab, var(--text) 50%, var(--surface)); } .rail:hover i, .rail.held i { background: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+  .rail span { position: absolute; left: 10px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .rail span::after { content: ""; position: absolute; left: 34px; top: 8px; width: 22px; border-top: 1px solid var(--line-press); }
+  .where { position: absolute; z-index: 3; right: 26px; top: 0; padding: 6px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; pointer-events: none; } .where b { display: block; font-weight: var(--fw-strong); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3); } .foot p { margin: 0; min-width: 0; font-variant-numeric: tabular-nums; flex: 1 1 260px; font-size: var(--fs-13); color: var(--text-muted); } .foot b { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4) var(--sp-3); } .top .ui-control { flex: 1 1 100%; } .row { grid-template-columns: minmax(0, 1fr) auto; min-height: 60px; padding-inline: var(--sp-3); align-content: center; } .row .cust { grid-area: 1 / 1; } .row .no { grid-area: 2 / 1; } .row .sum { grid-area: 1 / 2; } .row .day { grid-area: 2 / 2; text-align: right; } .row .note { grid-column: 1 / -1; } .box { margin-right: 44px; } .rail { width: 44px; } .rail span { left: 3px; } .rail span::after { display: none; } .rail i { width: 6px; right: 1px; height: 44px; } .where { right: 50px; } .foot .ui-segment { width: 100%; } .foot .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="top"><h1>Orders <span class="ui-num" id="count"></span></h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find a customer or an order number" placeholder="Customer or number"></div></div>
+  <div class="frame"><div class="box" id="box" role="listbox" tabindex="0" aria-label="Orders, newest first"><div class="all" id="all" role="presentation"></div></div><div class="rail" id="rail" aria-hidden="true"><i id="thumb"></i></div><div class="where ui-num" id="where" aria-hidden="true" hidden></div></div>
+  <div class="foot"><p id="drawn"></p><span class="ui-segment" role="group" aria-label="Rows" id="seg"><button value="same">Same height</button><button value="uneven">Uneven</button></span></div>
+  <p class="ui-sr" id="say" role="status"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="order" aria-labelledby="o-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="o-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="o-b"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Back to the list</button></div></dialog>
+<script>
+  const $ = id => document.getElementById(id), box = $('box'), all = $('all'), rail = $('rail'), thumb = $('thumb');
+  const N = 50000, MORE = 10, CHUNK = 100, TODAY = ui.date.today(), n = x => x.toLocaleString('en-AU');
+  const WHO = ['Harbour Bakery', 'Marchetti Accounting', 'Kingsford Medical Centre', 'Coastline Physiotherapy', 'The Royal Australasian Society of Occupational Hygienists', 'Lakeside Motel', 'Bellbird Primary School', 'Tern Street Dental', 'Okafor Freight', 'Osei & Daughters Joinery', 'Red Gum Property'];
+  const NOTE = ['Leave at the side gate.', 'Call before noon. The loading dock closes at 1 pm, and somebody has to sign for the cartons.', 'Second half follows in January, together with the shelf labels and the archive boxes that were out of stock.'];
+  const order = i => ({ no: 60182 - i, who: WHO[(i * 7 + (i >> 5)) % 11], day: ui.date.addDays(TODAY, -Math.floor(i / 30)), sum: 60 + (i * 7919 % 14000) / 10, note: i % 4 === 1 ? NOTE[(i >> 2) % 3] : '' });
+  let uneven, at = 0, got = new Set(), heights = new Map(), drawn = new Map(), timer, whereT, found = '', match = '';
+  const est = () => innerWidth <= 640 ? 60 : 44;
+  /* Where a row starts. Rows nobody has seen count with the usual height; seen ones with what was measured. */
+  let deltas = []; const learn = () => { let s = 0; deltas = [...heights].filter(([, h]) => h !== est()).sort((a, b) => a[0] - b[0]).map(([i, h]) => [i, s += h - est()]); };
+  const topOf = i => { let lo = 0, hi = deltas.length; while (lo < hi) { const m = lo + hi >> 1; deltas[m][0] < i ? lo = m + 1 : hi = m; } return i * est() + (lo ? deltas[lo - 1][1] : 0); };
+  const rowAt = y => { let lo = 0, hi = N - 1; while (lo < hi) { const m = lo + hi + 1 >> 1; topOf(m) <= y ? lo = m : hi = m - 1; } return lo; };
+  const html = i => { const d = order(i); return got.has(i / CHUNK | 0) ? `<span class="no ui-num">#${d.no}</span><span class="cust ui-truncate" title="${ui.escape(d.who)}">${ui.escape(d.who)}</span><span class="day ui-num">${ui.date.text(d.day)}</span><span class="sum ui-num">${ui.money(d.sum)}</span>${uneven && d.note ? `<span class="note">${d.note}</span>` : ''}` : `<span class="no ui-num">#${d.no}</span><span class="cust"><span class="ui-sr">Loading</span><span class="ui-skel" style="width:${45 + i % 4 * 12}%"></span></span>`; };
+  function fetchRows(a, b) { // a pretend server: 100 rows at a time, and only where the person stops
+    clearTimeout(timer); const need = []; for (let c = a / CHUNK | 0; c <= (b / CHUNK | 0); c++) if (!got.has(c)) need.push(c);
+    if (need.length && ui.state !== 'loading-rows') timer = setTimeout(() => { need.forEach(c => got.add(c)); for (const el of drawn.values()) el.remove(); drawn.clear(); draw(); }, 350);
+  }
+  function draw() {
+    const y = box.scrollTop, first = rowAt(y), last = Math.min(N - 1, rowAt(y + box.clientHeight - 1)), a = Math.max(0, first - MORE), b = Math.min(N - 1, last + MORE), keep = new Set([at]);
+    for (let i = a; i <= b; i++) keep.add(i);
+    for (const [i, el] of drawn) if (!keep.has(i)) { el.remove(); drawn.delete(i); }
+    for (const i of [...keep].sort((p, q) => p - q)) if (!drawn.has(i)) { const el = document.createElement('div'); el.className = 'row'; el.id = `r${i}`; el.dataset.i = i; el.setAttribute('role', 'option'); el.setAttribute('aria-setsize', N); el.setAttribute('aria-posinset', i + 1); el.innerHTML = html(i); drawn.set(i, el); const next = [...drawn].filter(([k]) => k > i).sort((p, q) => p[0] - q[0])[0]; all.insertBefore(el, next?.[1] ?? null); }
+    // Measure what is new. When a row above the window turns out taller, the view moves with it, so nothing jumps.
+    let above = 0, changed = false; for (const [i, el] of drawn) { const h = el.offsetHeight, was = heights.get(i) ?? est(); if (h !== was) { heights.set(i, h); changed = true; if (i < first) above += h - was; } } if (changed) learn();
+    for (const [i, el] of drawn) { el.style.top = `${topOf(i)}px`; el.classList.toggle('at', i === at); el.setAttribute('aria-selected', i === at); } all.style.height = `${topOf(N)}px`; if (above) box.scrollTop = y + above;
+    box.setAttribute('aria-activedescendant', `r${at}`); fetchRows(a, b);
+    $('drawn').innerHTML = `${match || `Rows ${n(first + 1)} to ${n(last + 1)}`}. The page holds <b>${drawn.size} of ${n(N)}</b> rows.`;
+    const free = rail.clientHeight - thumb.offsetHeight - 8, part = y / (box.scrollHeight - box.clientHeight); thumb.style.translate = `0 ${4 + free * part}px`;
+    const o = order(first); $('where').innerHTML = `<b>${ui.date.MONTHS[o.day.getMonth()].slice(0, 3)} ${o.day.getFullYear()}</b>${n(first + 1)} of ${n(N)}`; $('where').style.translate = `0 ${Math.max(6, Math.min(rail.clientHeight - 56, free * part - 8))}px`;
+  }
+  let queued, lastY = 0; box.addEventListener('scroll', () => { queued ||= requestAnimationFrame(() => { queued = 0; if (Math.abs(box.scrollTop - lastY) > 200) showWhere(); lastY = box.scrollTop; draw(); }); }, { passive: true });
+  const showWhere = keep => { $('where').hidden = false; clearTimeout(whereT); if (!keep) whereT = setTimeout(() => { if (!rail.classList.contains('held')) $('where').hidden = true; }, 900); };
+  function reach(i, middle) { at = Math.max(0, Math.min(N - 1, i)); const h = heights.get(at) ?? est(), t = topOf(at), y = box.scrollTop, H = box.clientHeight; if (middle || t > y + H * 3 || t < y - H * 2) box.scrollTop = t - H / 2 + h / 2; else if (t < y) box.scrollTop = t; else if (t + h > y + H) box.scrollTop = t + h - H; draw(); }
+  const open = () => { const d = order(at); $('o-t').textContent = `Order #${d.no}`; $('o-b').textContent = `${d.who}, ${ui.date.text(d.day)}, ${ui.money(d.sum)}.${d.note ? ' ' + d.note : ''}`; ui.open('order'); };
+  box.addEventListener('keydown', e => { const page = Math.max(1, Math.floor(box.clientHeight / est()) - 1), to = { ArrowDown: at + 1, ArrowUp: at - 1, PageDown: at + page, PageUp: at - page, Home: 0, End: N - 1 }[e.key]; if (to != null) { e.preventDefault(); match = ''; reach(to); } else if (e.key === 'Enter') { e.preventDefault(); open(); } });
+  box.addEventListener('click', e => { const r = e.target.closest('.row'); if (!r) return; at = +r.dataset.i; draw(); open(); });
+  /* The browser's own search sees only the rows that are drawn, so the list brings its own. Enter goes to the next match. */
+  $('find').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return; const q = $('find').value.trim().toLowerCase().replace('#', ''); if (!q) return; const hit = i => { const o = order(i); return String(o.no) === q || o.who.toLowerCase().includes(q); };
+    let count = 0, next = -1, before = 0, firstHit = -1; for (let i = 0; i < N; i++) if (hit(i)) { count++; if (firstHit < 0) firstHit = i; if (next < 0 && (i > at || (found !== q && i === at))) { next = i; before = count; } }
+    if (!count) { $('drawn').textContent = $('say').textContent = `Nothing found for "${$('find').value}".`; return; } if (next < 0) { next = firstHit; before = 1; }
+    found = q; match = `Match <b>${n(before)} of ${n(count)}</b>`; reach(next, true); $('say').textContent = `Match ${before} of ${count}, order ${order(next).no}, ${order(next).who}`; });
+  $('find').addEventListener('input', () => { match = ''; draw(); }); box.addEventListener('wheel', () => { match = ''; }, { passive: true });
+  rail.addEventListener('pointerdown', e => { e.preventDefault(); match = ''; rail.setPointerCapture(e.pointerId); rail.classList.add('held'); const r = rail.getBoundingClientRect(), t = thumb.getBoundingClientRect(), off = e.clientY >= t.top && e.clientY <= t.bottom ? e.clientY - t.top : t.height / 2; const move = ev => { box.scrollTop = (ev.clientY - r.top - off - 4) / (r.height - t.height - 8) * (box.scrollHeight - box.clientHeight); showWhere(true); }; move(e); const end = () => { rail.removeEventListener('pointermove', move); rail.classList.remove('held'); showWhere(); }; rail.addEventListener('pointermove', move); rail.addEventListener('pointerup', end, { once: true }); rail.addEventListener('pointercancel', end, { once: true }); });
+  const fresh = i => { heights.clear(); learn(); for (const el of drawn.values()) el.remove(); drawn.clear(); all.style.height = `${topOf(N)}px`; box.scrollTop = lastY = topOf(i); draw(); };
+  const set = m => { const i = rowAt(box.scrollTop); uneven = m === 'uneven'; for (const b of $('seg').children) b.setAttribute('aria-pressed', b.value === m); fresh(i); }; $('seg').addEventListener('ui:change', e => set(e.detail.value));
+  let w = est(); addEventListener('resize', () => { if (w !== est() || uneven) { w = est(); fresh(rowAt(box.scrollTop)); } });
+  $('count').textContent = n(N); [2026, 2025, 2024, 2023, 2022].forEach(y => { const days = (TODAY - new Date(y, 11, 28)) / 864e5; rail.insertAdjacentHTML('beforeend', `<span style="top:${8 + days * 30 / N * (484 - 40)}px">${y}</span>`); });
+  const from = ui.state === 'start' ? 0 : ui.state === 'loading-rows' ? 31240 : 18460; at = from ? from + 4 : 0; if (ui.state !== 'loading-rows') for (let c = (from / CHUNK | 0) - 1; c < from / CHUNK + 2; c++) got.add(c);
+  uneven = ui.state === 'uneven-rows'; for (const b of $('seg').children) b.setAttribute('aria-pressed', (b.value === 'uneven') === uneven); fresh(from); if (from) { showWhere(true); setTimeout(() => box.addEventListener('scroll', () => showWhere(), { once: true }), 200); }
+  if (ui.state === 'found') { got = new Set(Array.from({ length: 500 }, (_, i) => i)); $('find').value = 'Tern Street'; $('find').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); }
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Work in the wide column, facts to look up in the narrow one beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages about one record: order, product, customer, ticket, project
@@ -77,3 +77,4 @@ One column: title, main column, then the side groups in the same order. The date
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
 - [Two-column product editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors/page-with-side-facts.md) in Product and variant editors: What shoppers see on the left. Status, places to sell and grouping on the right.
+- Alternative to [Right-to-left layout (RTL)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/right-to-left.md): The whole page is mirrored for Arabic or Hebrew: start is at the right, end at the left.

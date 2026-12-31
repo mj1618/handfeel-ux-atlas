@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save recipients as a group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .mail h1 { margin: 0; padding: 14px 20px; font-size: var(--fs-16); line-height: 24px; border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 10px 20px; border-bottom: 1px solid var(--line); align-items: start; } .row > label { color: var(--text-muted); line-height: 32px; }
+  .to { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; position: relative; } .to input, .row > input { flex: 1 1 60px; min-width: 0; height: 32px; border: 0; background: none; color: inherit; font: inherit; outline: 0; padding: 0; }
+  .row:focus-within { box-shadow: inset 0 -2px var(--accent); }
+  .to .ui-token { max-width: 100%; } .to .ui-token > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grp { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--wash-accent); color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; max-width: 100%; }
+  .sugg { position: absolute; z-index: 5; inset: calc(100% + 6px) auto auto 0; width: min(360px, 100%); max-height: 260px; overflow: auto; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+  .offer { grid-column: 2; display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-top: 10px; min-height: 36px; } .offer .note { flex: 1 1 180px; } .offer form { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 100%; } .offer .ui-input { flex: 1 1 200px; max-width: 320px; }
+  .body { width: 100%; display: block; min-height: 190px; padding: 16px 20px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; line-height: 23px; resize: vertical; outline-offset: -2px; }
+  .foot { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid var(--line); }
+  .mem { width: 340px; max-width: 100%; } .mem ul { max-height: 280px; overflow: auto; margin: 8px -4px; padding: 0 4px; } .mem label { display: flex; align-items: center; gap: 10px; min-height: 44px; } .mem .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .row, .foot, .body, .mail h1 { padding-inline: 16px; } .row { grid-template-columns: minmax(0, 1fr); } .row > label { line-height: 22px; font-size: var(--fs-13); } .offer { grid-column: 1; } .grp { min-height: 44px; } .foot .ui-btn { flex: 1; } .foot .note { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:800px">
+  <section class="mail" aria-labelledby="t"><h1 id="t">New mail</h1>
+    <div class="row"><label for="to">To</label><div class="to" id="tos"><input id="to" role="combobox" aria-expanded="false" aria-controls="sugg" autocomplete="off"><div class="ui-listbox sugg" id="sugg" role="listbox" aria-label="Groups and people" hidden></div></div><div class="offer" id="offer"></div></div>
+    <div class="row"><label for="sj">Subject</label><input id="sj" value="Delivery times before New Year"></div>
+    <textarea class="body" aria-label="Message">Hello everybody,
+
+The warehouse closes on Thursday at 12 pm. Please pick up everything that has to arrive this year by Wednesday, 5 pm.
+
+Thank you,
+Nora</textarea>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="send"></button><span class="note" id="cnt" role="status"></span></div>
+  </section>
+</main>
+<div class="ui-popover mem" id="mem" popover aria-labelledby="mem-t"><h2 id="mem-t"></h2><p class="note">Untick somebody to leave them out of this mail only.</p><ul class="plain" id="mem-l"></ul><button class="ui-btn ui-btn--sm" id="split">Show as single people</button></div>
+<script>
+(() => {
+  const BOOK = [
+    ['Priya Raman', 'priya@harlow.example', 'Orders and deliveries'], ['Owen Castellano', 'owen@harlow.example', 'Accounts'], ['Tom Ashdown', 'tom@ashdownjoinery.example', 'Ashdown Joinery'], ['Dana Whitlock', 'dana@banksiadental.example', 'Banksia Dental Group'],
+    ['Marguerite Okonkwo-Fitzgerald', 'marguerite.okonkwo-fitzgerald@northernriversfamilylaw.example', 'Northern Rivers Family Law'], ['Kenji Morita', 'kenji@moritadesign.example', 'Morita Design'], ['Sofia Lindqvist', 'sofia@pinehillschool.example', 'Pine Hill School'], ['Grace Mbeki', 'grace@mbekiaccounting.example', 'Mbeki Accounting'],
+    ['Ahmed Rahimi', 'ahmed@rahimipharmacy.example', 'Rahimi Pharmacy'], ['Isla Ferguson', 'isla@fergusonvets.example', 'Ferguson Vets'], ['Liam Cartwright', 'liam@cartwrightcycles.example', 'Cartwright Cycles'], ['Hye-jin Seo', 'hyejin@lanternstudio.example', 'Lantern Studio'],
+    ['Bridget O’Hara', 'bridget@oharaprint.example', 'O’Hara Print'], ['Callum Baird', 'callum@bairdfreight.example', 'Baird Freight'], ['Ingrid Voss', 'ingrid@vosscouriers.example', 'Voss Couriers'], ['Yusuf Demir', 'yusuf@westgateschool.example', 'Westgate School'], ['Helen Marsh', 'helen@marshcollege.example', 'Marsh College'], ['Naomi Adler', 'naomi@harlow.example', 'Warehouse']
+  ].map(([name, mail, sub], id) => ({ id, name, mail, sub, first: name.split(' ')[0] }));
+  const face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${p.id % 6 + 1}">${ui.escape((p.name.includes('@') ? p.name.slice(0, 1).toUpperCase() : p.name.split(' ').map((x) => x[0]).join('').slice(0, 2)))}</span>`;
+  const $ = (id) => document.getElementById(id), esc = ui.escape, input = $('to'), box = $('sugg');
+  const groups = [{ id: 'g1', name: 'Schools', m: [6, 15, 16] }, { id: 'g2', name: 'Office managers', m: [3, 4, 7, 8, 9, 11] }];
+  let to = [0, 13, 14, 17, 2], out = {}, mode = 'offer', openG = null, dismissed = false;
+  const P = (i) => BOOK.find((p) => p.id === i), G = (id) => groups.find((g) => g.id === id), people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+  const inG = (g) => g.m.filter((i) => !(out[g.id] || []).includes(i));
+  const all = () => [...new Set(to.flatMap((x) => typeof x === 'string' ? inG(G(x)) : [x]))];
+  function draw() {
+    $('tos').querySelectorAll('.ui-token, .grp').forEach((x) => x.remove());
+    to.forEach((x) => { const s = document.createElement('span'); if (typeof x === 'string') { const g = G(x), a = inG(g).length; s.innerHTML = `<button type="button" class="grp" data-g="${x}" aria-haspopup="dialog"><i data-ui-icon="users sm"></i><span class="ui-truncate">${esc(g.name)}</span><span class="ui-num">${a < g.m.length ? `${a} of ${g.m.length}` : g.m.length}</span></button>`; } else s.innerHTML = `<span class="ui-token"><span>${esc(P(x).name)}</span><button type="button" data-rm="${x}" aria-label="Remove ${esc(P(x).name)}"><i data-ui-icon="x sm"></i></button></span>`; input.before(s.firstChild); });
+    const n = all().length; $('send').textContent = n > 1 ? `Send to ${n} people` : 'Send'; $('send').disabled = !n; $('cnt').textContent = n ? '' : 'Add at least one person';
+  }
+  function offer() {
+    const single = to.filter((x) => typeof x === 'number'), gr = to.filter((x) => typeof x === 'string').map(G), extra = gr.length === 1 ? single.filter((i) => !gr[0].m.includes(i)) : [], o = $('offer');
+    if (mode === 'name') return;
+    if (gr.length === 1 && extra.length) { const who = extra.length === 1 ? P(extra[0]).first : people(extra.length); o.innerHTML = `<span class="note">Only in this mail: ${esc(who)}</span><button type="button" class="ui-btn ui-btn--sm" data-a="join">Add to ${esc(gr[0].name)}</button>`; }
+    else if (!gr.length && single.length > 2 && !dismissed) o.innerHTML = `<button type="button" class="ui-btn ui-btn--sm" data-a="name"><i data-ui-icon="users sm"></i>Save these ${single.length} as a group</button>`;
+    else o.innerHTML = '';
+    o.hidden = !o.innerHTML;
+  }
+  const both = () => { draw(); offer(); };
+  function naming() { mode = 'name'; $('offer').hidden = false; $('offer').innerHTML = '<form novalidate><input class="ui-input ui-input--sm" id="gn" aria-label="Name of the group" placeholder="Name, such as Christmas deliveries" maxlength="60" aria-describedby="gn-e"><button class="ui-btn ui-btn--sm ui-btn--primary">Save group</button><button type="button" class="ui-btn ui-btn--sm ui-btn--ghost" data-a="no">Cancel</button></form><p class="ui-error" id="gn-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>'; $('gn').focus(); }
+  $('offer').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'name') naming(); if (a === 'no') { mode = 'offer'; offer(); $('offer').querySelector('button')?.focus(); } if (a === 'join') { const g = G(to.find((x) => typeof x === 'string')), was = [...g.m], wasTo = [...to]; const ex = to.filter((x) => typeof x === 'number' && !g.m.includes(x)); g.m.push(...ex); to = [g.id]; both(); input.focus(); ui.toast(`${g.name} now has ${people(g.m.length)}`, { kind: 'good', action: 'Undo', onAction() { g.m = was; to = wasTo; both(); } }); } });
+  $('offer').addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode === 'name') { e.preventDefault(); mode = 'offer'; offer(); input.focus(); } });
+  $('offer').addEventListener('submit', (e) => { e.preventDefault(); const n = $('gn').value.trim(), bad = !n ? 'Give the group a name' : groups.some((g) => g.name.toLowerCase() === n.toLowerCase()) ? `You have a group called ${n} already` : ''; if (bad) { $('gn-e').hidden = false; $('gn-e').lastElementChild.textContent = bad; $('gn').setAttribute('aria-invalid', 'true'); $('gn').focus(); return; }
+    const was = [...to], id = 'g' + Date.now(); groups.push({ id, name: n, m: [...to] }); to = [id]; mode = 'offer'; both(); input.focus(); ui.toast(`Saved. Next time type “${n.split(' ')[0]}” in To.`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { groups.splice(groups.findIndex((g) => g.id === id), 1); to = was; both(); } }); });
+  const nav = ui.listbox(input, box, { first: true, pick(o) { let v = o.dataset.v; if (o.dataset.mail) { v = BOOK.length; BOOK.push({ id: v, name: o.dataset.mail, mail: o.dataset.mail, sub: '', first: o.dataset.mail }); } else if (!v.startsWith('g')) v = +v; to.push(v); input.value = ''; find(); if (mode === 'offer') offer(); draw(); input.focus(); } });
+  function find() { const q = input.value.trim(), hg = q ? groups.filter((g) => ui.matches(g.name, q) && !to.includes(g.id)).sort((a, b) => b.name.toLowerCase().startsWith(q.toLowerCase()) - a.name.toLowerCase().startsWith(q.toLowerCase())) : [], hp = q ? BOOK.filter((p) => ui.matches(`${p.name} ${p.mail}`, q) && !to.includes(p.id)).slice(0, 5) : [];
+    box.innerHTML = hg.map((g) => `<div class="ui-option" role="option" data-v="${g.id}"><i data-ui-icon="users"></i><span class="ui-two"><span>${ui.mark(g.name, q)}</span><small>${esc(g.m.slice(0, 3).map((i) => P(i).first).join(', '))}${g.m.length > 3 ? ` and ${g.m.length - 3} more` : ''}</small></span><span class="ui-option__end">Group of ${g.m.length}</span></div>`).join('') + hp.map((p) => `<div class="ui-option" role="option" data-v="${p.id}">${face(p)}<span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${esc(p.mail)}</small></span></div>`).join('') || (/^\S+@\S+\.\S+$/.test(q) ? `<div class="ui-option" role="option" data-mail="${esc(q)}"><span class="ui-option__text">${esc(q)}</span></div>` : '<p class="ui-listbox__none">No group or person by that name. Type a whole email address.</p>');
+    box.hidden = !q; input.setAttribute('aria-expanded', !!q); nav.refresh(); }
+  input.oninput = find; input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !input.value && to.length) { to.pop(); both(); } if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; find(); } });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.to')) { box.hidden = true; input.setAttribute('aria-expanded', false); } }); input.onfocus = () => { if (input.value) find(); };
+  $('tos').addEventListener('click', (e) => { const r = e.target.closest('[data-rm]'), g = e.target.closest('[data-g]'); if (r) { to = to.filter((x) => x !== +r.dataset.rm); both(); input.focus(); } else if (g) { openG = G(g.dataset.g); $('mem-t').textContent = openG.name; $('mem-l').innerHTML = openG.m.map(P).map((p) => `<li><label><input class="ui-check" type="checkbox" value="${p.id}" ${(out[openG.id] || []).includes(p.id) ? '' : 'checked'}><span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.mail)}</small></span></label></li>`).join(''); ui.show($('mem'), g); $('mem').querySelector('input').focus(); } else if (e.target === $('tos')) input.focus(); });
+  $('mem').addEventListener('change', () => { out[openG.id] = [...$('mem-l').querySelectorAll('input:not(:checked)')].map((x) => +x.value); const b = $('tos').querySelector(`[data-g="${openG.id}"] .ui-num`), a = inG(openG).length; b.textContent = a < openG.m.length ? `${a} of ${openG.m.length}` : a; const n = all().length; $('send').textContent = n > 1 ? `Send to ${n} people` : 'Send'; $('send').disabled = !n; $('cnt').textContent = n ? '' : 'Tick at least one person'; });
+  $('split').onclick = () => { ui.hide($('mem')); const k = to.indexOf(openG.id), id = openG.id; to = [...new Set([...to.slice(0, k), ...inG(openG), ...to.slice(k + 1)])]; delete out[id]; dismissed = true; both(); input.focus(); };
+  $('send').onclick = () => { const n = all().length; ui.toast(`Sending to ${people(n)}`, { action: 'Undo', onAction() {} }); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { const made = () => { groups.push({ id: 'g3', name: 'Christmas deliveries', m: [0, 13, 14, 17, 2] }); to = ['g3']; }; if (ui.state === 'typing') { made(); to = []; } if (ui.state === 'saved' || ui.state === 'leave-out') made(); if (ui.state === 'leave-out') out.g3 = [14]; if (ui.state === 'one-more') { made(); to.push(5); } both(); if (ui.state === 'naming') naming(); if (ui.state === 'typing') { input.value = 'ch'; find(); } if (ui.state === 'leave-out') $('tos').querySelector('.grp').click(); }));
+})();
+</script>
+</body>
+</html>

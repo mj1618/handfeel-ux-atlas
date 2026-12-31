@@ -4,7 +4,7 @@
 Decide whether another app may use your account, and for what.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: OAuth consent screen, authorize app, authorise application, app permissions, connect app, grant access, third-party access, scopes, granular consent, device code, device authorization, admin consent, app approval, incremental authorization, Sign in with, install app.
+8 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: OAuth consent screen, authorize app, authorise application, app permissions, connect app, grant access, third-party access, scopes, granular consent, device code, device authorization, admin consent, app approval, incremental authorization, Sign in with, install app, web authentication broker, system browser sign-in, OAuth window for apps, continue in your browser, desktop app sign-in, loopback redirect, deep link sign-in.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the app runs on a TV, a printer, a terminal or anything without a keyboard or browser: **Device code: type a code from a TV or terminal** (`code-from-another-device`). The password is never typed there. The compare step guards against codes sent by a stranger.
 - If the data belongs to a company, and members may not add apps by themselves: **Admin approval: ask an administrator** (`admin-must-agree`). Without a request form people meet a dead end and copy the data out by hand.
 - If an app that is connected already gets a new feature that needs more: **Incremental consent: one more right later** (`more-rights-later`). The question comes when its reason is on the screen. The first connection can then ask for little.
+- If your own desktop or phone app needs people to sign in to their web account: **Sign in through the browser** (`sign-in-through-the-browser`). Everything the browser remembers works. Build the waiting screen with Open again and Copy link, because the way back fails for some.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Consent screen: one yes, rights in plain words | All or nothing | 1 | Only what was not asked | Yes or no | Very good, one column |
 | Granular consent: choose the rights | Which extras | 1 to 5 | Unwanted extras | Some rights missing | Good, one column |
 | Resource picker: choose the projects | Which projects | 3 or more | Every project not picked | Projects that come and go | Good, long list |
+| Sign in through the browser | Whether the app is theirs | 2, if signed in already | Password stays in the browser | No answer, another browser | Very good, a sheet |
 | Admin approval: ask an administrator | Asks; somebody else decides | 1, then a wait | Everything until the yes | Hours or days of waiting | Good, one column |
 | Incremental consent: one more right later | One new right | 1 | All rights not used yet | A no in mid-use | Very good, a sheet |
 | Consent with a preview of your data | All, after a look | 1 to 4 | Private records, email addresses | Gaps in the data | Fair, sections unfold |
@@ -46,22 +48,27 @@ Needed rights are fixed; each extra is a switch that says what stops without it.
 Search and tick the projects, pages or folders the app may touch; the rest stays closed. Best for: Workspaces with many projects, clients, repositories, pages, folders or shops. Avoid when: The app only works with everything, such as a backup or a search.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/choose-the-records.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/choose-the-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/choose-the-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/choose-the-records.html)
 
-### 4. Admin approval: ask an administrator (`admin-must-agree`)
+### 4. Sign in through the browser (`sign-in-through-the-browser`)
+
+The app opens your browser to sign in and waits; one press there, and the app goes on. Best for: Desktop apps, command lines and phone apps whose account lives on the web. Avoid when: The device has no browser: use a device code. Or the app is itself a web page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/sign-in-through-the-browser.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/sign-in-through-the-browser.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/sign-in-through-the-browser-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/sign-in-through-the-browser.html)
+
+### 5. Admin approval: ask an administrator (`admin-must-agree`)
 
 A member sends a request with a reason; an administrator allows or declines it. Best for: Company workspaces where members may not add apps by themselves. Avoid when: People own their data, or the administrators do not answer within a day or two.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/admin-must-agree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/admin-must-agree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/admin-must-agree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/admin-must-agree.html)
 
-### 5. Incremental consent: one more right later (`more-rights-later`)
+### 6. Incremental consent: one more right later (`more-rights-later`)
 
 Switch on a feature, and a small window asks only for the one right it needs. Best for: Apps that grow, and first connections that should ask for little. Avoid when: The app is no use without the right. Then ask at the start.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/more-rights-later.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/more-rights-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/more-rights-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/more-rights-later.html)
 
-### 6. Consent with a preview of your data (`see-what-it-sees`)
+### 7. Consent with a preview of your data (`see-what-it-sees`)
 
 New idea, not seen in a product yet. Beside each right you see your real projects and names that the app would get. Best for: Products with delicate records: HR, health, finance, client work, mail. Avoid when: The app needs little, such as a name and an email address, or the data cannot be shown within a second.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/see-what-it-sees.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/see-what-it-sees.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/see-what-it-sees-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/see-what-it-sees.html)
 
-### 7. Device code: type a code from a TV or terminal (`code-from-another-device`)
+### 8. Device code: type a code from a TV or terminal (`code-from-another-device`)
 
 The TV shows a short code; type it here, compare, then allow. Best for: TVs, consoles, printers, command lines, meeting-room screens. Avoid when: The device has a browser and a keyboard. Then send people to the ordinary consent page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/code-from-another-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/code-from-another-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/previews/code-from-another-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/app-authorisation/code-from-another-device.html)
@@ -79,9 +86,10 @@ The TV shows a short code; type it here, compare, then allow. Best for: TVs, con
 - Asking again at each sign-in although nothing changed.
 - A code page that does not ask "is this in front of you?". Strangers send codes by phone and message.
 - A dead end for members: "Contact your administrator" without a button.
+- A waiting screen with only a spinner. When the wrong browser opened, people have no way on: offer the link.
 
 ## Often used with it
 
-[Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md)
+[Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Download pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Sign-in messages: link sent, expired, locked, failed](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-messages.md), [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=app-authorisation. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.json

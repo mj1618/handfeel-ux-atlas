@@ -94,8 +94,8 @@ One column: email, then the reasons. Send email and Don’t send stay at the bot
 - [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md) in Versions and suggested changes: Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - Alternative to [Made with AI label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/made-with-ai-label.md) in AI answers and sources: A small label says what AI made. Press it for what it used, when, and who checked it.
+- Alternative to [Connect an AI assistant (MCP)](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connect-an-ai-assistant.md) in Integrations, API keys and webhooks: Copy an address into your AI assistant; choose here what it may look up and change.
 - Alternative to [Cost estimate before you run it](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/estimate-before-run.md) in Usage and limits: Beside the button stands what this run will cost, and it changes with every setting.
-- Alternative to [Tool call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/tool-call-card.md) in Agents at work: One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
 
 ## Tested by agents, not by people
 

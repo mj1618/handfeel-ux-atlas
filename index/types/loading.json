@@ -3,7 +3,7 @@
  "name": "Loading states",
  "section": "feedback",
  "job": "Show that content or a change is on its way, and what to do when it is slow or fails.",
- "summary": "Spinner, skeleton screen, optimistic update, old content kept while refreshing, progressive loading, long-wait message.",
+ "summary": "Spinner, skeleton, optimistic update, stale content, progressive loading, long wait, pull to refresh.",
  "usefulness": 88,
  "aka": [
   "spinner",
@@ -35,7 +35,14 @@
   "optimistic save",
   "instant update",
   "unsaved row",
-  "message not sent"
+  "message not sent",
+  "pull to refresh",
+  "pull down to refresh",
+  "swipe to refresh",
+  "refresher",
+  "refresh control",
+  "custom refresh",
+  "overscroll action"
  ],
  "tags": [
   "performance",
@@ -44,7 +51,8 @@
   "refresh",
   "retry",
   "timeouts",
-  "saving"
+  "saving",
+  "gesture"
  ],
  "decide": [
   {
@@ -76,6 +84,11 @@
    "if": "It often takes more than 5 seconds",
    "use": "slow-and-honest",
    "because": "It says how long it usually takes and gives a way out."
+  },
+  {
+   "if": "A list on a phone changes while people look at it",
+   "use": "pull-to-refresh",
+   "because": "Pulling at the top is what a thumb tries anyway. A small button does the same for everybody else."
   }
  ],
  "compare": {
@@ -128,6 +141,13 @@
     "Yes",
     "Row stays, with Try again",
     "A way back for every action"
+   ],
+   "pull-to-refresh": [
+    "Old rows and a line above",
+    "1 to 5 seconds",
+    "Yes",
+    "Old rows stay, with Try again",
+    "Touch handling, and a button"
    ]
   }
  },
@@ -153,7 +173,8 @@
   "A button that moves when its neighbour changes. The second press of a double press then lands on Cancel.",
   "A busy button whose label is hidden and leaves it without a name for screen readers.",
   "Showing a change at once and dropping it without a word when it fails. Keep what was typed, and say \"Not saved\".",
-  "Showing a payment, a booking or a sent message as done before the server has said yes."
+  "Showing a payment, a booking or a sent message as done before the server has said yes.",
+  "Pull to refresh as the only way. Somebody with a mouse, a keyboard or a stiff hand needs a button."
  ],
  "usedIn": [
   "dashboards",
@@ -174,7 +195,9 @@
   "table-filters",
   "data-tables",
   "stat-tiles",
-  "buttons"
+  "buttons",
+  "content-freshness",
+  "stacked-lists"
  ],
  "sources": [
   {
@@ -271,6 +294,30 @@
    "publisher": "Atlassian",
    "howUsed": "A small indicator on the card or comment itself while it is queued or being sent, which goes away once it is saved.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "ion-refresher",
+   "url": "https://ionicframework.com/docs/api/refresher",
+   "publisher": "Ionic",
+   "howUsed": "Least and greatest distance to pull, different words for pulling and refreshing",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Pull to refresh",
+   "url": "https://developer.android.com/develop/ui/compose/components/pull-to-refresh",
+   "publisher": "Android Developers",
+   "howUsed": "An indicator at the top of the list that follows the pull",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "overscroll-behavior",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior",
+   "publisher": "MDN",
+   "howUsed": "Turns off the browser's own pull to refresh, which loads the whole page",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1070,16 +1117,139 @@
     414
    ],
    "previewPhone": "web/feedback/loading/previews/slow-and-honest-phone.jpg"
+  },
+  {
+   "id": "pull-to-refresh",
+   "name": "Pull to refresh",
+   "usefulness": 45,
+   "idea": "Pull the list down and let go to load what is new. The old rows stay.",
+   "bestFor": "Orders, messages, bookings and other newest-first lists in a phone app or a web app on a phone",
+   "avoidWhen": "The list updates by itself, is sorted another way, or people sit at a desk",
+   "tradeoffs": {
+    "gains": [
+     "No room on the screen until it is used",
+     "Known by everybody who has a phone",
+     "Nothing is covered, the old rows stay readable"
+    ],
+    "costs": [
+     "Nobody sees that it is there, so it needs a button too",
+     "Clashes with the browser's own pull, which loads the whole page",
+     "Works only at the top of the list"
+    ]
+   },
+   "seenIn": [
+    "Ionic",
+    "Android's own lists"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Header that stays: title, \"Updated 9:10 am\" and a refresh button",
+     "Room that opens above the first row while pulling: a ring and a few words",
+     "The list, newest first"
+    ],
+    "flow": [
+     "At the top, pull down: the list follows the finger and the ring fills. \"Pull to refresh\"",
+     "After about 130 px of finger, 64 px of list: \"Let go to refresh\", with a light tick in the hand",
+     "Let go: the room closes to 52 px, a spinner turns, \"Checking for new orders\"",
+     "Done: \"1 new order, 1 payment\" for 1.6 seconds, then the room closes. New rows are tinted and marked as new",
+     "Push back up before letting go: nothing happens"
+    ],
+    "behaviour": [
+     "Works only when the finger went down while the list was at its very top. Scrolling up to the top does not turn into a pull",
+     "The list moves less than the finger, and less the further it goes. It never opens more than 130 px",
+     "A sideways movement is not a pull",
+     "The old rows stay as they are and can be scrolled while it loads",
+     "A second pull while it loads does nothing",
+     "The time under the title changes only when the refresh worked",
+     "The browser's own pull to refresh is turned off for this list",
+     "The refresh button does the same, with the same words"
+    ],
+    "states": [
+     "Pulled far enough: \"Let go to refresh\"",
+     "Refreshing: spinner and words above the old rows",
+     "Updated: what was found, new row tinted",
+     "Nothing new: says so, or people pull again",
+     "Failed: \"Not refreshed. Orders from 9:10 am\" in the header, with Try again. The rows stay"
+    ],
+    "keyboard": [
+     "Tab to the refresh button, Enter"
+    ],
+    "phone": "This is a phone pattern. On a desktop show the refresh button and the time. The drag also works with a mouse here, but nobody should need it.",
+    "a11y": [
+     "The button is always there: a drag needs a way without dragging (WCAG 2.5.7)",
+     "\"Checking for new orders\" and the result are announced",
+     "The list has aria-busy while it loads",
+     "With reduced motion the room opens and closes at once"
+    ],
+    "copy": [
+     "Say what was found: \"1 new order, 1 payment\". Not \"Refreshed\"",
+     "A time of day, not \"just now\", which is soon wrong"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same, in the list column only"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Turn the crown past the top, or refresh when the wrist is raised"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A refresh button and a time, or R"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Refreshes by itself when the page opens"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Anything new?\""
+    }
+   ],
+   "alternatives": [
+    "keep-the-old",
+    "sync-presence/newer-version-waiting",
+    "stacked-lists/stream-with-an-end",
+    "content-freshness"
+   ],
+   "states": [
+    "default",
+    "refreshing",
+    "updated",
+    "nothing-new",
+    "failed"
+   ],
+   "height": 620,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/loading/pull-to-refresh.html",
+   "preview": "web/feedback/loading/previews/pull-to-refresh.jpg",
+   "previewSize": [
+    920,
+    644
+   ],
+   "previewPhone": "web/feedback/loading/previews/pull-to-refresh-phone.jpg"
   }
  ],
  "created": "2026-12-28",
  "linkedFrom": [
-  "stacked-lists",
   "images",
   "pagination",
   "app-home-pages",
   "search-results-pages",
-  "card-grids"
+  "card-grids",
+  "chart-cards"
  ],
  "path": "web/feedback/loading",
  "doc": "index/types/loading.md",

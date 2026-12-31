@@ -3,7 +3,7 @@
 
 Lock a shared screen, and unlock it or switch person with four digits.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Tills, front desks, wards and workshops, where several people share one signed-in computer.

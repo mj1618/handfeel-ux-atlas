@@ -3,7 +3,7 @@
  "name": "Scroll areas, sticky parts and back to top",
  "section": "navigation",
  "job": "Move through more than fits on the screen without losing your place.",
- "summary": "Scroll box, sideways scroll, follow the newest line, sticky parts, back to top, reading progress.",
+ "summary": "Scroll box, sideways scroll, newest line, sticky parts, back to top, virtual scrolling, reading progress.",
  "usefulness": 66,
  "aka": [
   "scroll area",
@@ -36,14 +36,24 @@
   "reading progress",
   "scroll indicator",
   "scroll progress bar",
-  "reading time left"
+  "reading time left",
+  "virtual scrolling",
+  "virtual list",
+  "virtualized list",
+  "virtualised table",
+  "windowing",
+  "windowed list",
+  "big data table",
+  "virtual grid",
+  "very long list"
  ],
  "tags": [
   "scroll",
   "sticky",
   "overflow",
   "progress",
-  "long pages"
+  "long pages",
+  "performance"
  ],
  "decide": [
   {
@@ -75,6 +85,11 @@
    "if": "People read a long text from start to end",
    "use": "reading-progress-line",
    "because": "They see how much is left and can stop at a good place."
+  },
+  {
+   "if": "One list has thousands of rows and people jump around in it",
+   "use": "virtual-list",
+   "because": "Only the rows in view are drawn, so 50,000 rows move like 50."
   }
  ],
  "compare": {
@@ -127,6 +142,13 @@
     "Time left, sections",
     "Good, as a thin line",
     "Counts footer as text"
+   ],
+   "virtual-list": [
+    "Rows, drawn as they come",
+    "Bar with years, row count",
+    "Place in the list, search",
+    "Good, with a wide bar",
+    "Browser search finds nothing"
    ]
   }
  },
@@ -150,7 +172,8 @@
   "A log that is read out line by line by a screen reader",
   "Several parts that stay at once: on a phone they leave half the screen",
   "Turning the wheel into sideways movement, or changing how fast the page scrolls",
-  "Smooth scrolling for people who asked for less motion"
+  "Smooth scrolling for people who asked for less motion",
+  "A list that draws only what is in view and has no search of its own: the browser's search finds nothing in it"
  ],
  "usedIn": [
   "message-threads",
@@ -276,6 +299,30 @@
    "howUsed": "A bar on top of a post together with a reading time from the number of words",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Virtualize large lists with react-window",
+   "url": "https://web.dev/articles/virtualize-long-lists-react-window",
+   "publisher": "web.dev",
+   "howUsed": "Draws only what is in view, plus a few rows before and after",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "DOM virtualisation",
+   "url": "https://www.ag-grid.com/javascript-data-grid/dom-virtualisation/",
+   "publisher": "AG Grid",
+   "howUsed": "10 rows extra on each side by default, so that fast scrolling shows no gap",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "aria-rowcount",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowcount",
+   "publisher": "MDN",
+   "howUsed": "Says the real number of rows of a table when only some are in the page",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -397,7 +444,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "scroll-areas/virtual-list",
+     "as": "alternative"
+    }
+   ],
    "path": "web/navigation/scroll-areas/scroll-box.html",
    "preview": "web/navigation/scroll-areas/previews/scroll-box.jpg",
    "previewSize": [
@@ -910,6 +962,129 @@
     720
    ],
    "previewPhone": "web/navigation/scroll-areas/previews/back-to-top-button-phone.jpg"
+  },
+  {
+   "id": "virtual-list",
+   "name": "Virtual scrolling (very long list)",
+   "usefulness": 48,
+   "idea": "50,000 rows in one list, but only the ones in view are drawn, so it stays quick.",
+   "bestFor": "Orders, logs, stock and other lists of thousands of rows that people move through freely",
+   "avoidWhen": "There are fewer than about 500 rows, or people print the list or search it with the browser",
+   "tradeoffs": {
+    "gains": [
+     "Stays quick however long the list is",
+     "The bar shows the true place in the whole list",
+     "No pages, no Load more"
+    ],
+    "costs": [
+     "The browser's search, printing and Select all see only what is drawn",
+     "Rows of different heights take much more care",
+     "Screen readers need the row count and numbers from you"
+    ]
+   },
+   "seenIn": [
+    "AG Grid draws 10 rows more than fit on each side",
+    "react-window does the same for lists and grids"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the real count: Orders 50,000",
+     "Search for a customer or number, because the browser's own does not work here",
+     "The list, 11 rows high",
+     "A bar of its own at the right that is always there, with the years beside it",
+     "Beside the handle while scrolling: month and row number",
+     "Under the list: which rows are in view"
+    ],
+    "flow": [
+     "Scroll: rows come and go, 10 more than fit on each side",
+     "Drag the handle: a label says \"Apr 2025, 18,461 of 50,000\". Let go: the order numbers are there at once, the rest after about a third of a second",
+     "Type a customer and press Enter: the list jumps to the next match and says \"Match 1 of 4,545\". Enter again: the next one",
+     "Press a row: the order opens. Close: the same row is in the same place"
+    ],
+    "behaviour": [
+     "The height of all rows is set from the start, so the bar never shrinks while scrolling",
+     "Same height: a row's place is its number times 44 px",
+     "Uneven: rows count as 44 px until they are drawn, then they are measured. When a row above turns out taller, the view moves with it, so what is being read stays still",
+     "Rows load 100 at a time, only where scrolling stops. Until then grey bars stand in, in rows of the same height",
+     "The label shows during fast scrolling and leaves 0.9 seconds after it",
+     "The current row stays in the page even when it is out of view, so the focus is never lost",
+     "Below about 500 rows do without all this"
+    ],
+    "states": [
+     "In the middle, with the label",
+     "At the start",
+     "Loading rows: order numbers and grey bars",
+     "Uneven rows: some with a note of one or two lines",
+     "Found: match 1 of many",
+     "Nothing found"
+    ],
+    "keyboard": [
+     "One Tab stop for the list",
+     "Arrows: row by row. Page Up, Page Down: one screen",
+     "Home, End: the first and the last of all rows",
+     "Enter: opens the row, or goes to the next match in the search"
+    ],
+    "phone": "Rows of 60 px with two lines. The bar is 44 px wide so that a thumb can hold it, and the label stands to its left. The list scrolls inside its frame, or takes the whole screen.",
+    "a11y": [
+     "Role listbox, and each row says its place with aria-posinset and aria-setsize. A table with cells to move through: role grid, aria-rowcount and aria-rowindex",
+     "The list has the focus and names the current row with aria-activedescendant",
+     "The bar is hidden from screen readers, the keys do its job",
+     "Matches are announced"
+    ],
+    "copy": [
+     "\"18,461 of 50,000\", not a percentage",
+     "\"Match 1 of 4,545\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Built into the phone's own lists; add a fast scroller with dates"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same, with the years beside the bar"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "log-histogram-time-hop",
+     "how": "The same idea with line numbers; / searches"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "stacked-lists-on-watch",
+     "how": "Never: show the last ten and a search"
+    }
+   ],
+   "alternatives": [
+    "pagination/infinite-scroll",
+    "pagination/numbered-pages",
+    "scroll-box",
+    "data-tables"
+   ],
+   "states": [
+    "default",
+    "start",
+    "loading-rows",
+    "uneven-rows",
+    "found"
+   ],
+   "height": 640,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/navigation/scroll-areas/virtual-list.html",
+   "preview": "web/navigation/scroll-areas/previews/virtual-list.jpg",
+   "previewSize": [
+    860,
+    688
+   ],
+   "previewPhone": "web/navigation/scroll-areas/previews/virtual-list-phone.jpg"
   },
   {
    "id": "reading-progress-line",

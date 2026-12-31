@@ -69,6 +69,7 @@ Starts with the first frames large enough to press. Next and previous are at the
 ## The same job elsewhere
 
 - phone: The same moving and zooming on a map. See [Map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/map-controls.md) in Markers, pop-ups and map controls: Buttons on the map to zoom, find yourself, turn north up and pick layers.
+- Equivalent to [Timeline zoom with overview strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/zoom-and-overview.md) in Gantt charts, roadmaps and goals: A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all.
 
 ## Also consider
 

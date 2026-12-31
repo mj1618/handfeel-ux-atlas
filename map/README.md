@@ -68,10 +68,11 @@ Nobody can prove that a map is complete, so we measure it: agents take sources t
 | 3 | 2026-12-29 | 764 | 73 | 90.4% |
 | 4 | 2026-12-29 | 727 | 54 | 92.6% |
 | 5 | 2026-12-29 | 747 | 56 | 92.5% |
+| 6 | 2026-12-31 | 1205 | 86 | 92.9% |
 
 From round 3 on, every round uses the same four kinds of source, so that the rounds can be compared: help pages of apps for everybody, manuals of desktop programs, large sites with design systems and new products, and manuals for certain trades. A second agent checks the verdicts.
 
-**What was missing was rare.** Of the 392 missing pieces of all five rounds, 1 was rated 50 or more for usefulness, 13 between 40 and 49, and the rest below 40. For what many products need the map is close to complete; for rare and expert pieces it never quite is: every further product brings a few of its own. Rounds 3 to 5 levelled off between 90 and 93 %, with nothing missing that was rated 40 or more.
+**What was missing was rare.** Of the 478 missing pieces of all six rounds, 1 was rated 50 or more for usefulness, 13 between 40 and 49, and the rest below 40. For what many products need the map is close to complete; for rare and expert pieces it never quite is: every further product brings a few of its own. Rounds 3 to 5 levelled off between 90 and 93 %, with nothing missing that was rated 40 or more.
 
 **Round 1** used help centres, large sites, new products and design systems that the map had not used. The missing pieces are in the map now, with 31 close relatives. The map was thin in:
 
@@ -120,6 +121,15 @@ From round 3 on, every round uses the same four kinds of source, so that the rou
 - heating and sensors at home: which sensors count, correcting a reading, dear and cheap hours
 - setting up AI agents on a computer: sign-ins, scripts, needed programs, shared set-ups
 - private papers and secrets that open once
+
+**Round 6** used other kinds of source, so its number cannot be compared strictly: help pages of AI products as they are in 2026, the newest phone, desktop, watch, TV and car systems, everyday services in Asia, Africa, Latin America and eastern Europe, private life (family, hobbies, faith, dating, home energy) and more trades. One researcher looked only for new ways of common pieces. Of 93 pieces said to be missing 86 were left after checking and joining, and 141 new ways were added to pieces the map had. The most useful missing piece was rated 34. The second agent opened 27 addresses; most of the addresses behind new ways were not opened twice. The map was thin in:
+
+- AI at work with other people: shared chats, what an AI may not open, phone bots that call and wait
+- outgoing calls: do-not-call, checks on call lists, voicemail, the name shown
+- the smart home as a whole: house modes, door codes, power limits, spare solar power
+- rides, coaches and errands: changes under way, hidden numbers, boarding points, change for cash
+- money sent by phone number, and getting it back after a scam
+- control rooms, case work, and the warehouse and factory floor
 
 ## Add a piece
 

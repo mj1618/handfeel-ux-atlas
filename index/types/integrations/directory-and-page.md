@@ -3,7 +3,7 @@
 
 Browse or search apps, read what each may read and change, then connect.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with more than about ten partners, where people come with a job and not a name.
@@ -93,7 +93,7 @@ Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. 
 - [Automation templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 - Alternative to [Integrations section](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections/integrations-section.md) in Feature sections: A grid of the other tools it works with, each with one line, and a search for your own.
 - Alternative to [Payment methods for customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/ways-to-be-paid.md): Switch on cards, wallets and bank payments, with fee, days until paid and a test payment.
-- Alternative to [API key manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/keys-shown-once.md): Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [Connect your data](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/connect-your-data.md) in First-run questions and templates: Link the calendar, bank or shop you already use; your own records appear beside the button.
 
 ## Tested by agents, not by people
 

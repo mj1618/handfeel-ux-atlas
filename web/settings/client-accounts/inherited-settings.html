@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings inherited from the parent</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1120px; margin-inline: auto; }
+  .both { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+  .tree { max-height: calc(100vh - 48px); overflow: auto; position: sticky; top: var(--sp-6); } .tree ul { margin: 0; padding: 0; list-style: none; } .tree ul ul { padding-left: var(--sp-4); }
+  .node { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 36px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .node:hover { background: var(--wash-1); } .node[aria-current] { background: var(--wash-accent); font-weight: var(--fw-medium); } .node > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .node small { color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); white-space: nowrap; }
+  .pick { display: none; }
+  .head h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .head p { margin: 2px 0 var(--sp-4); }
+  .set { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 2px var(--sp-6); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .set > .ui-label { grid-column: 1; } .set > .ui-select { grid-column: 2; grid-row: 1 / span 2; } .from { grid-column: 1; margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .from b { color: var(--text); font-weight: var(--fw-strong); }   .from .ui-icon { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; }
+  .from .ui-link { display: inline-block; min-height: 24px; line-height: 24px; } .set.is-own { background: var(--wash-accent); margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); border-radius: var(--r-md); }
+  .ask { grid-column: 1 / -1; display: grid; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .ask p { margin: 0; } .ask > div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .tree { display: none; } .pick { display: grid; margin-bottom: var(--sp-3); } .head h2 { display: none; } }
+  @media (max-width: 640px) { .set { grid-template-columns: minmax(0, 1fr); } .set > * { grid-column: 1 !important; } .set > .ui-select { grid-row: auto; margin: var(--sp-2) 0; } .ask .ui-btn { flex: 1 1 100%; } .from .ui-link { display: inline-block; padding: 6px 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Settings for client accounts</h1></div><p class="ui-pagehead__lead" id="lead">Everything passes down, until an account gets its own setting.</p></header>
+  <div class="both"><nav class="tree" aria-label="Accounts" id="tree"></nav>
+    <div><div class="ui-field pick"><label class="ui-label" for="pick">Settings for</label><span class="ui-select"><select id="pick"></select></span></div><section aria-labelledby="h"><div class="head" id="head"></div><div id="sets"></div></section></div></div>
+</main>
+<script>
+const c = (id, name, group, plan, who, extra = 0, why = '') => ({ id, name, group, plan, who, extra, why });
+const CLIENTS = () => [
+  c('okafor', 'Okafor Dental', 'Clinics', 'Standard', 'Priya'), c('northside', 'Northside Physio', 'Clinics', 'Plus', 'Priya', 1840, '460 text reminders'), c('greenway', 'Greenway Vets', 'Clinics', 'Standard', 'Rosa'),
+  c('lindqvist', 'Lindqvist Eye Care', 'Clinics', 'Standard', 'Rosa'), c('marsh', 'Marsh Road Medical Centre and Day Surgery', 'Clinics', 'Plus', 'Priya', 3120, '780 text reminders'), c('tamsin', 'Tamsin Podiatry', 'Clinics', 'Basic', 'Rosa'), c('halden', 'Halden Chiropractic', 'Clinics', 'Basic', 'Priya'),
+  c('harlow', 'Harlow Florists', 'Shops', 'Standard', 'Malik'), c('pellrowe', 'Pellrowe Books', 'Shops', 'Basic', 'Malik'), c('duarte', 'Duarte Bakery', 'Shops', 'Basic', 'Malik'), c('foster', 'Foster & Finch Homewares', 'Shops', 'Plus', 'Malik', 1200, '6,000 more emails'), c('juniper', 'Juniper Street Hair', 'Shops', 'Standard', 'Rosa'), c('castellan', 'Castellan Cycles', 'Shops', 'Plus', 'Malik'),
+  c('ashby', 'Ashby Electrical', 'Trades', 'Standard', 'Rosa'), c('brightline', 'Brightline Roofing', 'Trades', 'Standard', 'Rosa'), c('vance', 'Vance Garden Care', 'Trades', 'Basic', 'Malik'), c('oriel', 'Oriel Painting', 'Trades', 'Basic', 'Priya'), c('kerr', 'Kerr & Daughters Plumbing', 'Trades', 'Standard', 'Priya')];
+const $ = (id) => document.getElementById(id), esc = ui.escape, ROOT = 'Brightwell Studio', GROUPS = ['Clinics', 'Shops', 'Trades'], ALL = CLIENTS();
+const SETS = [['step', 'Two-step sign-in', ['Required', 'Optional']], ['keep', 'Keep customer records for', ['2 years', '5 years', '7 years']], ['remind', 'Booking reminder', ['2 hours before', '1 day before', '2 days before', 'Off']], ['export', 'Who can export customers', ['Owners only', 'Everybody']], ['sunday', 'Send emails on Sundays', ['No', 'Yes']], ['report', 'Monthly report to the client', ['On the 1st', 'On the 15th', 'Off']]];
+const NAME = (n) => ALL.find((x) => x.id === n)?.name ?? n, up = (n) => (n === ROOT ? null : GROUPS.includes(n) ? ROOT : ALL.find((x) => x.id === n).group);
+const kids = (n) => (n === ROOT ? GROUPS : ALL.filter((x) => x.group === n).map((x) => x.id)), leaves = (n) => (GROUPS.includes(n) || n === ROOT ? kids(n).flatMap(leaves) : [n]);
+let own, locked, node, ask, boss, shown;
+const source = (n, k) => (own[n]?.[k] !== undefined ? n : source(up(n), k)), value = (n, k) => own[source(n, k)][k];
+const locker = (n, k) => locked[k] && n !== locked[k];
+// Who under this one has a setting of their own, nearest first; what is below them follows them.
+const keeps = (n, k) => kids(n).flatMap((x) => (own[x]?.[k] !== undefined ? [x] : keeps(x, k)));
+const count = (n) => Object.keys(own[n] ?? {}).length;
+function tree() {
+  const btn = (n, extra) => `<button class="node" type="button" data-n="${n}" ${n === node ? 'aria-current="true"' : ''}><span>${esc(NAME(n))}</span>${extra ? `<small>${extra}</small>` : ''}</button>`, mark = (n) => (n !== ROOT && count(n) ? `${count(n)} own` : '');
+  $('tree').innerHTML = `<ul><li>${btn(ROOT, '18 accounts')}<ul>${GROUPS.map((g) => `<li>${btn(g, mark(g) || `${kids(g).length}`)}${shown.has(g) ? `<ul>${kids(g).map((x) => `<li>${btn(x, mark(x))}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></li></ul>`;
+  $('pick').innerHTML = `<option value="${ROOT}">${ROOT}, all 18</option>${GROUPS.map((g) => `<option value="${g}">${g}, ${kids(g).length} accounts</option>${kids(g).map((x) => `<option value="${x}">\u2003${esc(NAME(x))}</option>`).join('')}`).join('')}`; $('pick').value = node;
+}
+const names = (a) => a.map(NAME).join(', ').replace(/, ([^,]*)$/, ' and $1');
+function draw() {
+  tree(); const n = leaves(node).length, single = !GROUPS.includes(node) && node !== ROOT, k0 = node === ROOT ? 0 : count(node);
+  $('head').innerHTML = `<h2 id="h" tabindex="-1">${esc(NAME(node))}</h2><p class="ui-muted">${single ? `In ${up(node)}. ` : `Counts for ${n} accounts. `}${node === ROOT ? '' : k0 ? `${k0} of ${SETS.length} settings are its own.` : `Follows ${single ? up(node) : ROOT} in everything.`}</p>`;
+  $('sets').innerHTML = SETS.map(([k, label, opts]) => { const src = source(node, k), lock = locker(node, k), mine = src === node && node !== ROOT, v = ask?.k === k ? ask.v : value(node, k), other = keeps(node, k);
+    const from = !boss ? '' : lock ? `${ui.icon('lock')} Fixed by ${locked[k]} for everybody` : mine ? `<b>Own setting.</b> ${up(node) === ROOT ? ROOT : up(node)} has “${value(up(node), k)}”. <button class="ui-link" type="button" data-back="${k}">Use that</button>` : node === ROOT ? (other.length ? `${names(other)} ${other.length === 1 ? 'has its' : 'have their'} own` : locked[k] ? `${ui.icon('lock')} Fixed: nobody below can change it` : 'The same everywhere') : `From ${src}`;
+    const hit = ask?.k === k ? leaves(node).filter((x) => source(x, k) === src || ask.all).length : 0;
+    return `<div class="set${mine ? ' is-own' : ''}" data-k="${k}"><label class="ui-label" for="s-${k}">${label}</label><span class="ui-select"><select id="s-${k}" ${lock || !boss ? 'disabled' : ''}>${opts.map((o) => `<option${o === v ? ' selected' : ''}>${o}</option>`).join('')}</select></span><p class="from">${from || (mine ? '<b>Own setting</b>' : `From ${src}`)}</p>${ask?.k === k ? `<div class="ask"><p><b>“${esc(ask.v)}” for ${hit} ${hit === 1 ? 'account' : 'accounts'}</b></p>${other.length ? `<label class="ui-choice"><input class="ui-check" type="checkbox" data-all ${ask.all ? 'checked' : ''}><span>Also change ${names(other)}, which ${other.length === 1 ? 'has its' : 'have their'} own setting</span></label>` : ''}<div><button class="ui-btn ui-btn--primary" data-yes>Change ${hit} ${hit === 1 ? 'account' : 'accounts'}</button><button class="ui-btn" data-no>Cancel</button></div></div>` : ''}</div>`; }).join('');
+}
+const at = (k, sel) => $('sets').querySelector(`[data-k="${k}"] ${sel}`);
+function put(k, v, all) { const was = JSON.stringify(own); if (node !== ROOT && v === value(up(node), k)) delete own[node][k]; else (own[node] ??= {})[k] = v; if (all) { const clear = (x) => kids(x).forEach((y) => { if (own[y]) delete own[y][k]; clear(y); }); clear(node); } ask = null; draw(); at(k, 'select').focus({ preventScroll: true });
+  const label = SETS.find((s) => s[0] === k)[1]; ui.toast(`${label}: ${v} for ${NAME(node)}`, { action: 'Undo', ms: 10000, onAction() { own = JSON.parse(was); draw(); } }); }
+function to(n) { node = n; ask = null; if (GROUPS.includes(n)) shown.add(n); else if (n !== ROOT) shown.add(up(n)); draw(); }
+$('tree').onclick = (e) => { const b = e.target.closest('.node'); if (!b) return; const n = b.dataset.n; if (n === node && GROUPS.includes(n) && shown.has(n)) { shown.delete(n); draw(); } else to(n); $('tree').querySelector('[aria-current]').focus(); };
+$('tree').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const a = [...$('tree').querySelectorAll('.node')]; a[Math.max(0, Math.min(a.length - 1, a.indexOf(document.activeElement) + d))].focus(); };
+$('pick').onchange = () => { to($('pick').value); };
+$('sets').addEventListener('change', (e) => { const k = e.target.closest('[data-k]').dataset.k; if ('all' in e.target.dataset) { ask.all = e.target.checked; draw(); at(k, '[data-all]').focus({ preventScroll: true }); return; } const v = e.target.value; if (v === value(node, k)) { ask = null; draw(); at(k, 'select').focus({ preventScroll: true }); return; } if (leaves(node).length === 1) return put(k, v); ask = { k, v, all: false }; draw(); ui.settle(at(k, '.ask')); at(k, 'select').focus({ preventScroll: true }); at(k, '.ask').scrollIntoView({ block: 'nearest' }); });
+$('sets').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const k = t.closest('[data-k]').dataset.k; if ('yes' in t.dataset) put(k, ask.v, ask.all); else if ('no' in t.dataset) { ask = null; draw(); at(k, 'select').focus({ preventScroll: true }); } else if (t.dataset.back) put(k, value(up(node), k)); });
+$('sets').addEventListener('keydown', (e) => { if (e.key === 'Escape' && ask) at(ask.k, '[data-no]').click(); });
+document.addEventListener('ui:state', () => { const s = ui.state; boss = s !== 'read-only'; $('lead').textContent = boss ? 'Everything passes down, until an account gets its own setting.' : 'Only owners of Brightwell Studio can change these. Ask Priya.'; ask = null; shown = new Set(['Clinics']); node = 'Clinics'; locked = { step: ROOT };
+  own = { [ROOT]: { step: 'Required', keep: '2 years', remind: '1 day before', export: 'Owners only', sunday: 'No', report: 'On the 1st' }, Clinics: { keep: '7 years', remind: '2 days before' }, duarte: { sunday: 'Yes' }, marsh: { remind: '1 day before' } };
+  if (s === 'parent' || s === 'who-it-changes') node = ROOT; if (s === 'who-it-changes') ask = { k: 'remind', v: '2 hours before', all: false }; if (s === 'one-client') { node = 'duarte'; shown = new Set(['Shops']); }
+  draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client accounts table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1080px; margin-inline: auto; }
+  .place { min-height: 24px; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .place:hover { text-decoration: underline; }
+  .bad { font-weight: var(--fw-strong); } td .ui-two--wrap { white-space: normal; }   .wr { flex: 1 1 100%; overflow-wrap: anywhere; } .wr .bad { color: var(--text); font-size: var(--fs-14); } .fine { color: var(--text-muted); } .act { text-align: right; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-8); background: var(--strong); color: var(--on-strong); } .bar p { flex: 1 1 200px; margin: 0; } .bar button { min-height: 32px; padding: 4px 12px; border: 1px solid currentColor; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .bar button:focus-visible { outline-color: currentColor; }
+  .inn { max-width: 760px; margin-inline: auto; } .inn h1:focus { outline: 0; }
+  .fix { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .fix > span:first-child { flex: 1 1 240px; }
+  .ui-toolbar .ui-control { max-width: 280px; }
+  @media (max-width: 640px) { .bar { padding: var(--sp-3) var(--sp-4); } .bar button { min-height: 44px; } .place { min-height: 32px; } .ui-toolbar .ui-control { max-width: none; flex: 1 1 100%; } .ui-toolbar .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<div id="all"><main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add client</button></div></header>
+  <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a client" aria-label="Find a client" data-ui-key="/"></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="need">Need you</button></span>
+    <span class="ui-select"><select id="who" aria-label="Looked after by"><option value="">Everybody’s clients</option><option>Priya</option><option>Malik</option><option>Rosa</option></select></span></div>
+  <div class="ui-alert ui-alert--warn" id="stale" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">3 accounts could not be checked</p><p>Duarte Bakery, Vance Garden Care and Oriel Painting. You see how they were yesterday at 6 pm.</p></div><button class="ui-btn ui-btn--sm" id="again">Check again</button></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Client</th><th>What is wrong</th><th>Looked after by</th><th><span class="ui-sr">Fix</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="ui-muted" id="no" hidden></p>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="people"></i><h3>No clients yet</h3><p>Each client gets an account of their own. You see all of them here, and what goes wrong in any of them.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add your first client</button></div></div>
+</main></div>
+<div id="in" hidden><div class="bar" id="bar"></div><main class="ui-page inn" id="inn"></main></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add client</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nn">Client name</label><input class="ui-input" id="nn" autofocus><p class="ui-error" id="nn-e" hidden><span>Write the name of the business</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add client</button></div></form></dialog>
+<script>
+const c = (id, name, group, plan, who, extra = 0, why = '') => ({ id, name, group, plan, who, extra, why });
+const CLIENTS = () => [
+  c('okafor', 'Okafor Dental', 'Clinics', 'Standard', 'Priya'), c('northside', 'Northside Physio', 'Clinics', 'Plus', 'Priya', 1840, '460 text reminders'), c('greenway', 'Greenway Vets', 'Clinics', 'Standard', 'Rosa'),
+  c('lindqvist', 'Lindqvist Eye Care', 'Clinics', 'Standard', 'Rosa'), c('marsh', 'Marsh Road Medical Centre and Day Surgery', 'Clinics', 'Plus', 'Priya', 3120, '780 text reminders'), c('tamsin', 'Tamsin Podiatry', 'Clinics', 'Basic', 'Rosa'), c('halden', 'Halden Chiropractic', 'Clinics', 'Basic', 'Priya'),
+  c('harlow', 'Harlow Florists', 'Shops', 'Standard', 'Malik'), c('pellrowe', 'Pellrowe Books', 'Shops', 'Basic', 'Malik'), c('duarte', 'Duarte Bakery', 'Shops', 'Basic', 'Malik'), c('foster', 'Foster & Finch Homewares', 'Shops', 'Plus', 'Malik', 1200, '6,000 more emails'), c('juniper', 'Juniper Street Hair', 'Shops', 'Standard', 'Rosa'), c('castellan', 'Castellan Cycles', 'Shops', 'Plus', 'Malik'),
+  c('ashby', 'Ashby Electrical', 'Trades', 'Standard', 'Rosa'), c('brightline', 'Brightline Roofing', 'Trades', 'Standard', 'Rosa'), c('vance', 'Vance Garden Care', 'Trades', 'Basic', 'Malik'), c('oriel', 'Oriel Painting', 'Trades', 'Basic', 'Priya'), c('kerr', 'Kerr & Daughters Plumbing', 'Trades', 'Standard', 'Priya')];
+// The day is always Monday 28 December. Soonest harm first.
+const TROUBLE = () => [
+  { id: 'okafor', kind: 'card', what: 'Card declined, $89.00', then: 'Website goes offline on Sunday 3 January' },
+  { id: 'harlow', kind: 'domain', what: 'Domain ends on Wednesday', then: 'harlowflorists.example stops on 30 December' },
+  { id: 'ashby', kind: 'form', what: 'Contact form is broken', then: 'No messages since Saturday' },
+  { id: 'northside', kind: 'asks', what: '14 booking requests wait', then: 'The oldest is 5 days old' },
+  { id: 'duarte', kind: 'card', what: 'Card declined, $49.00', then: 'Website goes offline on Wednesday 6 January' },
+  { id: 'castellan', kind: 'card', what: 'Card declined, $149.00', then: 'Website goes offline on Thursday 7 January' },
+  { id: 'foster', kind: 'domain', what: 'Domain ends next week', then: 'fosterandfinch.example stops on 6 January' },
+  { id: 'harlow', kind: 'asks', what: '6 booking requests wait', then: 'The oldest is 3 days old' }];
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const DO = { card: ['Ask for a new card', 'Asked for a new card'], domain: ['Renew for $24', 'Renewed for a year'], form: ['Repair', 'Repaired and tested'], asks: ['Remind them', 'Reminder sent'] };
+let all, bad, view, q, who, inside;
+const of = (id) => bad.filter((b) => b.id === id), open = (id) => of(id).filter((b) => !b.done);
+const order = () => { const seen = [...new Set(bad.map((b) => b.id))]; return [...seen.map((id) => all.find((x) => x.id === id)).filter(Boolean), ...all.filter((x) => !seen.includes(x.id)).sort((a, b) => (!$('stale').hidden ? ['vance', 'oriel'].includes(b.id) - ['vance', 'oriel'].includes(a.id) : 0) || a.name.localeCompare(b.name))]; };
+function draw() {
+  const n = all.filter((x) => open(x.id).length).length;
+  $('t').textContent = !all.length ? 'Clients' : n ? `${n} of ${all.length} clients need you` : `All ${all.length} clients are fine`;
+  const rows = order().filter((x) => (view === 'all' || of(x.id).length) && (!who || x.who === who) && ui.matches(`${x.name} ${x.group}`, q));
+  $('rows').innerHTML = rows.slice(0, 60).map((x) => { const p = open(x.id), done = of(x.id).filter((b) => b.done), one = p[0];
+    const what = one ? `<div class="wr"><div class="bad">${one.what}${p.length > 1 ? `, and ${p.length - 1} more` : ''}</div><div class="ui-small ui-muted">${one.then}</div></div>` : done.length ? `<span class="fine">${done.at(-1).done}, just now</span>` : `<span class="fine">${x.fresh ? 'Being set up' : !$('stale').hidden && ['vance', 'oriel'].includes(x.id) ? 'Not checked since yesterday' : 'All fine'}</span>`;
+    return `<tr data-id="${x.id}"><td data-m="title"><button class="place" data-open="${x.id}">${ui.mark(x.name, q)}</button><br><span class="ui-small ui-muted">${x.group}</span></td><td data-m="meta">${what}</td><td>${x.who}</td><td class="act" data-m="end">${one ? `<button class="ui-btn ui-btn--sm" data-fix="${x.id}">${DO[one.kind][0]}</button>` : ''}</td></tr>`; }).join('');
+  $('no').hidden = !!rows.length && rows.length <= 60 || !all.length; $('no').textContent = rows.length ? `The first 60 of ${rows.length}. Search to find the others.` : q ? `No client called “${q}”.` : 'Nobody here needs you.'; $('wrap').hidden = !rows.length;
+}
+function inn() { const x = all.find((y) => y.id === inside), p = of(x.id), next = order().find((y) => y.id !== x.id && open(y.id).length);
+  $('bar').innerHTML = `<p>You are in <b>${esc(x.name)}</b>. What you change here, you change for them.</p>${next ? `<button data-open="${next.id}">Next that needs you</button>` : ''}<button data-back>Back to all clients</button>`;
+  $('inn').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${esc(x.name)}</h1></div></header><section><div class="ui-heading"><h2>${open(x.id).length ? 'Needs you' : 'Nothing needs you'}</h2></div>${p.map((b, i) => `<div class="fix"><span class="ui-two ui-two--wrap"><span class="${b.done ? 'fine' : 'bad'}">${b.done ?? b.what}</span><small>${b.done ? 'Just now' : b.then}</small></span>${b.done ? '' : `<button class="ui-btn" data-fix="${x.id}" data-n="${bad.indexOf(b)}">${DO[b.kind][0]}</button>`}</div>`).join('')}</section>
+    <section><div class="ui-heading"><h2>Account</h2></div><dl class="ui-dl ui-dl--rows"><div><dt>Plan</dt><dd>${x.plan}</dd></div><div><dt>Website</dt><dd>${x.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]/g, '').slice(0, 24)}.example</dd></div><div><dt>Looked after by</dt><dd>${x.who}</dd></div></dl></section>`; }
+function go(id) { inside = id; $('all').hidden = !!id; $('in').hidden = !id; if (id) { inn(); ui.settle($('in')); $('inn').querySelector('h1').focus(); scrollTo(0, 0); } }
+function fix(b) { b.done = DO[b.kind][1]; const id = b.id, redo = () => { if (inside) inn(); draw(); }; redo(); (inside ? $('inn').querySelector('h1') : $('rows').querySelector(`[data-open="${id}"]`)).focus({ preventScroll: true });
+  ui.toast(`${b.done} for ${all.find((x) => x.id === id).name}`, b.kind === 'card' || b.kind === 'asks' ? { action: 'Undo', onAction() { delete b.done; redo(); } } : {}); }
+document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.open) go(t.dataset.open); else if ('back' in t.dataset) { const id = inside; go(''); draw(); $('rows').querySelector(`[data-open="${id}"]`)?.focus(); } else if (t.dataset.fix) { ui.settle(t.closest('tr, section')); fix(t.dataset.n ? bad[t.dataset.n] : open(t.dataset.fix)[0]); } });
+$('find').oninput = () => { q = $('find').value.trim(); draw(); }; $('who').onchange = () => { who = $('who').value; draw(); }; $('seg').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('add').onclick = $('first').onclick = () => { $('nn').value = ''; $('nn-e').hidden = true; $('nn').removeAttribute('aria-invalid'); ui.open('new'); };
+$('nf').onsubmit = (e) => { e.preventDefault(); const name = $('nn').value.trim(); if (!name) { $('nn-e').hidden = false; $('nn').setAttribute('aria-invalid', true); return $('nn').focus(); } const id = `n${all.length}`; all.push({ id, name, group: 'New', plan: 'Basic', who: 'Priya', fresh: true }); ui.close('new'); q = $('find').value = ''; who = $('who').value = ''; view = 'all'; $('seg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === 'all')); show(); $('rows').querySelector(`[data-open="${id}"]`).focus(); ui.toast(`${name} added`); };
+$('again').onclick = () => { $('again').setAttribute('aria-busy', true); setTimeout(() => { $('stale').hidden = true; draw(); $('t').focus(); ui.toast('All accounts checked just now'); }, 900); };
+function show() { const any = !!all.length; $('empty').hidden = any; $('tools').hidden = !any; $('wrap').hidden = !any; $('add').hidden = !any; draw(); }
+document.addEventListener('ui:state', () => { const s = ui.state; all = CLIENTS(); bad = TROUBLE(); view = 'all'; q = who = ''; go(''); $('stale').hidden = s !== 'not-all-checked';
+  if (s === 'nothing-wrong') bad = []; if (s === 'no-clients') { all = []; bad = []; }
+  if (s === '200-clients') { const A = ['Alder', 'Birch', 'Corven', 'Dunmore', 'Ellery', 'Farrow', 'Glenn', 'Hollis', 'Ivers', 'Jarrah', 'Kelso', 'Lowan', 'Merrin'], B = ['Bakery', 'Dental', 'Electrical', 'Gardens', 'Homewares', 'Legal', 'Motors', 'Optical', 'Physio', 'Plumbing', 'Studio', 'Tiles', 'Travel', 'Vets']; A.forEach((a) => B.forEach((b) => all.push({ id: `${a}${b}`, name: `${a} ${b}`, group: 'Shops', plan: 'Basic', who: ['Priya', 'Malik', 'Rosa'][(a.length + b.length) % 3] }))); }
+  show(); if (s === 'inside-a-client') go('okafor'); });
+</script>
+</body>
+</html>

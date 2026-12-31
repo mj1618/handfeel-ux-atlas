@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit on the public profile</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .pic { display: block; width: 100%; height: 100%; }
+  .k0 { fill: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .k1 { fill: color-mix(in oklab, var(--c1) 38%, var(--surface)); } .k2 { fill: color-mix(in oklab, var(--c1) 78%, var(--text)); }
+  .k3 { fill: color-mix(in oklab, var(--c3) 45%, var(--surface)); } .k4 { fill: var(--surface); } .k5 { fill: color-mix(in oklab, var(--text) 14%, var(--surface)); } .k6 { fill: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+  .logo { display: grid; place-items: center; width: 64px; height: 64px; border: 3px solid var(--surface); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .logo svg { width: 100%; height: 100%; }
+  .hrs { display: grid; } .hrs__row { display: flex; flex-wrap: wrap; align-items: center; min-height: 40px; gap: 2px var(--sp-3); } .hrs__row > .ui-choice { flex: 1 1 112px; }
+  .hrs__t { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; } .hrs__t[hidden] { display: none; } .hrs__t .ui-select { width: 108px; } .hrs__row .ui-error { flex-basis: 100%; margin: 0; }
+  .hrs__s { display: none; }
+  @media (max-width: 640px) { .hrs__row { min-height: 52px; } .hrs__row > .ui-choice { flex: 0 0 66px; } .hrs__t { flex: 1; gap: 6px; } .hrs__t select { padding-inline: 8px 20px; } .hrs__row { column-gap: var(--sp-2); } .hrs__t .ui-select { flex: 1; width: auto; min-width: 0; } .hrs__l { display: none; } .hrs__s { display: inline; } }
+  body { background: var(--surface-2); }
+  .ui-page { max-width: 820px; margin-inline: auto; gap: var(--sp-4); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .bar h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .prof { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .part { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-md); } button.part { cursor: pointer; }
+  .part__pen { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line-press); border-radius: 50%; background: var(--surface); } .part__pen .ui-icon { width: 16px; height: 16px; }
+  button.part:hover .words, button.part:focus-visible .words { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); border-radius: 2px; } button.part:hover .part__pen { border-color: var(--accent); color: var(--accent); }
+  .cover { height: 300px; overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0; } .cover .part, .cover .part > .pic { height: 100%; } .cover .part { border-radius: inherit; overflow: hidden; } .cover .part__pen { right: var(--sp-4); top: var(--sp-4); }
+  .in { padding: 0 var(--sp-8) var(--sp-8); } .in .logo { position: relative; width: 84px; height: 84px; margin-top: -48px; margin-bottom: var(--sp-3); }
+  .in h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); overflow-wrap: anywhere; padding-right: 40px; } .in h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: var(--lh-14); } .in p { margin: 0; overflow-wrap: anywhere; } .words { display: block; margin-right: 44px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .wide { grid-column: 1 / -1; }
+  .hl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px var(--sp-4); }
+  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2); } .strip > * { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; }
+  .form { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--accent); border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 3px var(--wash-accent); } .form h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .form__foot { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .cover--edit { height: auto; padding: var(--sp-4); overflow: visible; } .cover--edit + .in .logo { margin-top: 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--sp-3); } .shot { padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .shot > span:first-child { display: block; aspect-ratio: 16 / 9; } .shot > span:last-child { display: block; padding: 6px; font-size: var(--fs-13); }
+  .shot[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .miss { display: block; margin-right: 0; padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--line-field); border-radius: var(--r-md); color: var(--accent); font-weight: var(--fw-medium); } .cover .miss { height: 100%; display: grid; place-items: center; border-radius: inherit; }
+  @media (max-width: 640px) { .in { padding: 0 var(--sp-4) var(--sp-6); } .grid { grid-template-columns: minmax(0, 1fr); } .cover { height: 180px; } .cover--edit { height: auto; } .part__pen { width: 40px; height: 40px; } .form { padding: var(--sp-4); margin-inline: calc(-1 * var(--sp-2)); } .form__foot .ui-btn { flex: 1; } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } button.part { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="bar"><h1 id="t">Press anything to change it</h1><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="edit">Edit</button><button aria-pressed="false" data-value="see">As a customer</button></span></div>
+  <article class="prof" id="prof" aria-label="Your public profile"></article>
+</main>
+<script>
+const SCENE = {
+  shop: '<rect class="k0" width="400" height="225"/><rect class="k5" y="192" width="400" height="33"/><rect class="k4" x="50" y="34" width="300" height="160"/><rect class="k2" x="50" y="34" width="300" height="30"/><rect class="k4" x="140" y="45" width="120" height="8" rx="4"/><path class="k1" d="M44 64h312l10 28H34z"/><path class="k4" d="M88 64h44l-3 28H80zM176 64h48v28h-48zM268 64h44l8 28h-49z"/><rect class="k0" x="70" y="106" width="150" height="70"/><rect class="k1" x="84" y="130" width="34" height="46" rx="5"/><path class="k6" d="M140 176v-26a12 12 0 0 1 24 0h-7a5 5 0 0 0-10 0v26zM178 170h30v6h-30z"/><rect class="k2" x="250" y="106" width="64" height="88"/><rect class="k0" x="258" y="114" width="48" height="46"/><circle class="k3" cx="306" cy="172" r="3"/>',
+  van: '<rect class="k0" width="400" height="225"/><path class="k1" d="M0 120l60-40 50 30 70-50 80 60 60-34 80 44v70H0z"/><rect class="k5" y="178" width="400" height="47"/><path class="k4" d="M78 82a10 10 0 0 1 10-10h150v100H78z"/><path class="k4" d="M238 88h44a12 12 0 0 1 10 5l24 36a12 12 0 0 1 2 7v36h-80z"/><path class="k1" d="M250 98h30l20 30h-50z"/><rect class="k2" x="78" y="146" width="240" height="10"/><rect class="k6" x="100" y="100" width="90" height="8" rx="4"/><rect class="k5" x="100" y="116" width="60" height="6" rx="3"/><circle class="k6" cx="126" cy="174" r="20"/><circle class="k4" cx="126" cy="174" r="8"/><circle class="k6" cx="276" cy="174" r="20"/><circle class="k4" cx="276" cy="174" r="8"/>',
+  bath: '<rect class="k0" width="400" height="225"/><path class="k4" d="M0 44h400v2H0zM0 90h400v2H0zM0 136h400v2H0zM66 0h2v44h-2zM200 0h2v44h-2zM334 0h2v44h-2zM133 46h2v44h-2zM267 46h2v44h-2zM66 92h2v44h-2zM334 92h2v44h-2z"/><rect class="k4" x="140" y="16" width="120" height="84" rx="42"/><rect class="k1" x="148" y="24" width="104" height="68" rx="34"/><rect class="k3" x="70" y="164" width="260" height="61"/><path class="k4" d="M130 144h140l-10 26a10 10 0 0 1-9 6H149a10 10 0 0 1-9-6z"/><path class="k6" d="M196 144v-24a14 14 0 0 1 28 0v6h-8v-6a6 6 0 0 0-12 0v24z"/><rect class="k5" x="70" y="164" width="260" height="6"/>',
+  boiler: '<rect class="k5" width="400" height="225"/><path class="k4" d="M0 36h400v2H0zM0 74h400v2H0zM0 112h400v2H0zM0 150h400v2H0zM80 0h2v36h-2zM260 0h2v36h-2zM140 38h2v36h-2zM340 38h2v36h-2zM60 76h2v36h-2zM310 114h2v36h-2z"/><rect class="k1" y="188" width="400" height="37"/><rect class="k4" x="150" y="26" width="100" height="150" rx="14"/><rect class="k2" x="166" y="118" width="68" height="34" rx="5"/><circle class="k3" cx="182" cy="135" r="6"/><circle class="k4" cx="204" cy="135" r="6"/><path class="k3" d="M172 176h9v49h-9zM219 176h9v49h-9z"/>',
+};
+const pic = (id, alt) => `<svg class="pic" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}>${SCENE[id]}</svg>`;
+const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="k2" width="64" height="64"/><path class="k4" d="M32 12c8 11 13 17 13 25a13 13 0 0 1-26 0c0-8 5-14 13-25z"/><path class="k1" d="M32 44a7 7 0 0 1-7-7h4a3 3 0 0 0 3 3z"/></svg>';
+const PICS = { shop: 'The shop from the street', van: 'Our van', bath: 'A finished bathroom', boiler: 'A new hot water unit' };
+const SUBURBS = ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy', 'Preston', 'Thornbury', 'Pascoe Vale', 'Moonee Ponds', 'Essendon', 'Parkville', 'Collingwood'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const day = (on, a, b) => ({ on, a, b });
+const SAVED = () => ({ name: 'Kerr & Daughters Plumbing', kind: 'Plumber', phone: '(03) 5550 4182', web: 'kerrplumbing.example', address: '18 Tanner Lane, Brunswick VIC 3056',
+  hours: [day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 480, 720), day(0, 540, 1020)], newYear: 'closed',
+  area: ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy'], about: 'Blocked drains, hot water and new bathrooms. A family firm in Brunswick since 1998. We ring half an hour before we arrive.', cover: 'shop', photos: ['shop', 'van', 'bath'] });
+const time = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+const span = (h) => (h.on ? `${time(h.a)} to ${time(h.b)}` : 'Closed');
+const hoursLines = (hours) => { const out = []; hours.forEach((h, i) => { const last = out.at(-1); if (last && last.text === span(h)) last.to = i; else out.push({ from: i, to: i, text: span(h) }); }); return out.map((l) => [l.from === l.to ? DAYS[l.from] : `${DAYS[l.from]} to ${DAYS[l.to]}`, l.text]); };
+// The demo is always Monday 28 December, 10:20 am.
+const openNow = (hours) => { const h = hours[0]; return h.on && h.a <= 620 && h.b > 620 ? `Open until ${time(h.b)}` : 'Closed now'; };
+const list = (a, max = 3) => (a.length <= max + 1 ? a.join(', ').replace(/, ([^,]*)$/, ' and $1') : `${a.slice(0, max).join(', ')} and ${a.length - max} more`);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const times = (v) => Array.from({ length: 33 }, (_, i) => 360 + i * 30).map((m) => `<option value="${m}"${m === v ? ' selected' : ''}>${time(m)}</option>`).join('');
+function hoursEditor(box, hours, changed) {
+  box.classList.add('hrs');
+  box.innerHTML = hours.map((h, i) => `<div class="hrs__row" data-i="${i}"><label class="ui-choice"><input class="ui-check" type="checkbox" aria-label="Open on ${LONG[i]}"${h.on ? ' checked' : ''}><span aria-hidden="true"><span class="hrs__l">${LONG[i]}</span><span class="hrs__s">${DAYS[i]}</span></span></label><span class="hrs__t"><span class="ui-select ui-select--sm"><select data-k="a" aria-label="${LONG[i]} opens">${times(h.a)}</select></span><span class="ui-muted">to</span><span class="ui-select ui-select--sm"><select data-k="b" aria-label="${LONG[i]} closes">${times(h.b)}</select></span></span><span class="hrs__c ui-muted">Closed</span><p class="ui-error" hidden><span>Closing has to be later than opening</span></p></div>`).join('');
+  const show = (row) => { const h = hours[row.dataset.i], bad = h.on && h.b <= h.a; row.querySelector('.hrs__t').hidden = !h.on; row.querySelector('.hrs__c').hidden = !!h.on; row.querySelector('.ui-error').hidden = !bad; row.querySelector('[data-k="b"]').setAttribute('aria-invalid', bad); };
+  box.querySelectorAll('.hrs__row').forEach(show);
+  box.onchange = (e) => { const row = e.target.closest('.hrs__row'), h = hours[row.dataset.i]; if (e.target.type === 'checkbox') h.on = e.target.checked ? 1 : 0; else h[e.target.dataset.k] = +e.target.value; show(row); changed?.(); };
+}
+const hoursBad = (hours) => hours.some((h) => h.on && h.b <= h.a);
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+let b = SAVED(), d, open = null, see = false, old = '';
+const NAMES = { cover: 'Cover picture', name: 'Name and what you do', hours: 'Opening hours', contact: 'Phone and website', area: 'Where you work', about: 'About', photos: 'Pictures' };
+const VIEW = {
+  cover: () => (b.cover ? pic(b.cover, PICS[b.cover]) : ''),
+  name: () => `<h2><span class="words" style="display:inline;margin:0">${esc(old || b.name)}</span></h2><span class="ui-muted">${esc(b.kind)}${old ? '. New name is being checked' : ''}</span>`,
+  hours: () => (b.hours.some((h) => h.on) ? `<span class="words"><b>${openNow(b.hours)}</b><span class="hl">${hoursLines(b.hours).map(([x, y]) => `<span>${x}</span><span>${y}</span>`).join('')}<span>Fri 1 Jan</span><span>${b.newYear === 'closed' ? 'Closed, New Year’s Day' : span(b.hours[4])}</span></span></span>` : ''),
+  contact: () => (b.phone ? `<span class="words">${esc(b.phone)}<br>${esc(b.web)}</span>` : ''),
+  area: () => (b.area.length ? `<span class="words">${esc(list(b.area, 8))}</span>` : ''),
+  about: () => (b.about ? `<span class="words">${esc(b.about)}</span>` : ''),
+  photos: () => (b.photos.length ? `<span class="strip">${b.photos.map((p) => `<span>${pic(p, PICS[p])}</span>`).join('')}</span>` : ''),
+};
+const ADD = { cover: 'Add a cover picture', hours: 'Add your opening hours', contact: 'Add a phone number', area: 'Add the suburbs you travel to', about: 'Add a few words about you', photos: 'Add pictures of your work' };
+const shots = (key) => `<div class="shots">${Object.keys(PICS).map((p) => `<button type="button" class="shot" data-shot="${p}" aria-pressed="${key === 'cover' ? d.cover === p : d.photos.includes(p)}"><span>${pic(p)}</span><span>${PICS[p]}</span></button>`).join('')}</div>`;
+const field = (id, label, value, more = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(value)}" ${more}></div>`;
+const FORM = {
+  cover: () => shots('cover'), photos: () => shots('photos'),
+  name: () => field('e1', 'Business name', d.name, 'maxlength="75" data-k="name"') + `<p class="ui-error" hidden><span>Write the name customers know you by</span></p><div class="ui-field"><label class="ui-label" for="e2">What you do</label><span class="ui-select"><select id="e2" data-k="kind">${['Plumber', 'Drainage service', 'Hot water supplier', 'Bathroom renovator'].map((k) => `<option${k === d.kind ? ' selected' : ''}>${k}</option>`).join('')}</select></span></div><p class="ui-help">A new name is checked first, usually within a day.</p>`,
+  hours: () => `<div data-hours></div><div class="ui-field"><label class="ui-label" for="e3">New Year’s Day, Friday 1 January</label><span class="ui-select"><select id="e3" data-k="newYear"><option value="closed">Closed</option><option value="usual"${d.newYear === 'usual' ? ' selected' : ''}>Open as on any Friday</option></select></span></div>`,
+  contact: () => field('e4', 'Phone', d.phone, 'type="tel" data-k="phone"') + '<p class="ui-error" hidden><span>Write it with the area code, such as (03) 5550 4182</span></p>' + field('e5', 'Website', d.web, 'data-k="web"'),
+  area: () => `<div class="ui-field"><label class="ui-label" for="e6">Suburbs you travel to</label><div class="ui-combo" data-ui-combo data-ui-multi data-area><div class="ui-control"><input class="ui-input" id="e6" placeholder="Add a suburb"></div><div class="ui-listbox" role="listbox" aria-label="Suburbs">${SUBURBS.map((s) => `<div class="ui-option" role="option" data-value="${s}" aria-selected="${d.area.includes(s)}"><span>${s}</span>${ui.icon('check').replace('ui-icon', 'ui-icon ui-option__check')}</div>`).join('')}</div></div></div>`,
+  about: () => `<div class="ui-field"><label class="ui-label" for="e7">In your own words <span class="ui-label__hint" data-left>${300 - d.about.length} letters left</span></label><textarea class="ui-textarea" id="e7" rows="4" maxlength="300" data-k="about">${esc(d.about)}</textarea></div>`,
+};
+const TITLED = { hours: 'Opening hours', contact: 'Contact', area: 'Where we work', about: 'About', photos: 'Pictures' };
+function part(key) {
+  if (open === key) return `<form class="form" data-form="${key}" novalidate aria-label="${NAMES[key]}"><h3>${NAMES[key]}</h3>${FORM[key]()}<div class="form__foot"><button class="ui-btn ui-btn--primary">Save</button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
+  const v = VIEW[key](), head = TITLED[key] ? `<h3>${TITLED[key]}</h3>` : '';
+  if (see) return v ? `<div class="part">${head}${v}</div>` : '';
+  if (!v) return `<button class="part" type="button" data-part="${key}">${head}<span class="miss">${ADD[key]}</span></button>`;
+  return `<button class="part" type="button" data-part="${key}" aria-label="Change ${NAMES[key].toLowerCase()}">${head}${v}<span class="part__pen">${ui.icon('edit')}</span></button>`;
+}
+function draw() {
+  const g = ['hours', 'contact', 'area'].map((k) => [k, part(k)]);
+  $('prof').innerHTML = `<div class="cover${open === 'cover' ? ' cover--edit' : ''}">${part('cover')}</div><div class="in"><div class="logo">${LOGO}</div>${part('name')}<div class="grid"><div${open === 'hours' ? ' class="wide"' : ''}>${g[0][1]}</div><div class="ui-stack ui-stack--lg${open === 'contact' || open === 'area' ? ' wide' : ''}">${g[1][1]}${g[2][1]}</div><div class="wide">${part('about')}</div><div class="wide">${part('photos')}</div></div></div>`;
+  const h = $('prof').querySelector('[data-hours]'); if (h) hoursEditor(h, d.hours);
+  $('t').textContent = see ? 'This is what customers see' : 'Press anything to change it';
+}
+function edit(key) { if (open) { const f = $('prof').querySelector('form'); if (JSON.stringify(d) !== JSON.stringify(b)) { ui.toast('Save or cancel this part first'); f.querySelector('.ui-btn--primary').focus(); return; } } d = clone(b); open = key; draw(); const f = $('prof').querySelector('form'); ui.settle(f); f.querySelector('input:not([type=checkbox]), textarea, .shot[aria-pressed="true"], button, input').focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
+function shut(key) { open = null; draw(); $('prof').querySelector(`[data-part="${key}"]`)?.focus({ preventScroll: true }); }
+$('prof').addEventListener('click', (e) => {
+  const p = e.target.closest('[data-part]'); if (p) return edit(p.dataset.part);
+  if (e.target.closest('[data-cancel]')) return shut(open);
+  const s = e.target.closest('[data-shot]'); if (s) { const id = s.dataset.shot; if (open === 'cover') { d.cover = id; $('prof').querySelectorAll('.shot').forEach((x) => x.setAttribute('aria-pressed', x === s)); } else { const on = !d.photos.includes(id); d.photos = on ? [...d.photos, id] : d.photos.filter((x) => x !== id); s.setAttribute('aria-pressed', on); } }
+});
+$('prof').addEventListener('input', (e) => { const k = e.target.dataset?.k; if (k && !['a', 'b'].includes(k)) { d[k] = e.target.value; if (k === 'about') $('prof').querySelector('[data-left]').textContent = `${300 - d.about.length} letters left`; } });
+$('prof').addEventListener('ui:change', (e) => { if (e.target.closest('[data-area]')) d.area = [].concat(e.detail.value ?? []); });
+$('prof').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !e.defaultPrevented && !e.target.closest('.ui-combo')) shut(open); });
+$('prof').addEventListener('submit', (e) => { e.preventDefault(); const key = open, was = clone(b), wasOld = old, f = e.target;
+  const wrong = (key === 'name' && !d.name.trim() && '#e1') || (key === 'contact' && (d.phone.match(/\d/g) ?? []).length < 10 && '#e4') || (key === 'hours' && hoursBad(d.hours) && '[aria-invalid="true"]');
+  if (wrong) { const i = f.querySelector(wrong); if (key !== 'hours') { i.setAttribute('aria-invalid', true); f.querySelector('.ui-error').hidden = false; } i.focus(); return; }
+  if (key === 'name' && d.name !== b.name) old = old || b.name;
+  const did = JSON.stringify(b) !== JSON.stringify(d); b = clone(d); shut(key);
+  if (did) ui.toast(old && !wasOld ? 'The new name is being checked. Customers see the old one until then.' : `${NAMES[key]} saved. Customers see it now.`, { action: 'Undo', ms: 10000, onAction() { b = was; old = wasOld; open = null; draw(); } }); });
+$('view').addEventListener('ui:change', (e) => { see = e.detail.value === 'see'; open = null; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; b = SAVED(); old = ''; open = null; see = s === 'as-a-customer'; $('view').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', (x.dataset.value === 'see') === see));
+  if (s === 'in-review') { old = b.name; b.name = 'Kerr Plumbing & Hot Water'; }
+  if (s === 'new') Object.assign(b, { cover: '', photos: [], about: '', area: [], hours: b.hours.map((h) => ({ ...h, on: 0 })) });
+  if (s === 'editing') { d = clone(b); open = 'hours'; }
+  if (s === 'long') { b.name = 'Kerr & Daughters Plumbing, Drainage, Gas Fitting and Bathroom Renovation'; b.area = [...SUBURBS]; }
+  draw(); });
+</script>
+</body>
+</html>

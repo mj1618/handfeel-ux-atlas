@@ -88,6 +88,7 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - Alternative to [Back to top button](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/back-to-top-button.md) in Scroll areas, sticky parts and back to top: After two screens a button appears that jumps to the top, and back again.
+- Alternative to [Virtual scrolling (very long list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/virtual-list.md) in Scroll areas, sticky parts and back to top: 50,000 rows in one list, but only the ones in view are drawn, so it stays quick.
 
 ## Tested by agents, not by people
 

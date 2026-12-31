@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscriber list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .find { margin: var(--sp-4) 0 var(--sp-2); max-width: 360px; }
+  tbody tr { cursor: pointer; }
+  .who { border: 0; background: none; padding: 3px 0; font: inherit; color: inherit; text-align: left; cursor: pointer; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .who:hover { text-decoration: underline; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+  .d { display: grid; gap: var(--sp-5); align-content: start; }
+  .d h3 { margin-bottom: 8px; } .d .ui-small { overflow-wrap: anywhere; }
+  .say { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin: 0 0 4px; }
+  .add { display: grid; gap: var(--sp-5); } .sum { min-height: 20px; }
+  @media (max-width: 640px) { .find { max-width: none; } .ui-fig { flex-basis: 128px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Subscribers</h1><button class="ui-btn ui-btn--primary" data-ui-dialog="add"><i data-ui-icon="user-plus"></i>Add people</button></div>
+  <div class="ui-figs" id="figs" role="tablist" aria-label="Subscribers by status">
+    <button class="ui-fig" role="tab" data-value="ok" aria-controls="panel"><b></b><span>Get your mail</span></button>
+    <button class="ui-fig" role="tab" data-value="wait" aria-controls="panel"><b></b><span>Not confirmed</span></button>
+    <button class="ui-fig" role="tab" data-value="out" aria-controls="panel"><b></b><span>Unsubscribed</span></button>
+    <button class="ui-fig" role="tab" data-value="bad" aria-controls="panel"><b></b><span>Address fails</span></button>
+  </div>
+  <div id="panel">
+    <div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Name, company or email" aria-label="Find a person" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all shown"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="bulk-out">Unsubscribe</button></div>
+    <div class="ui-tablewrap" id="tw"><table class="ui-table ui-table--reflow" data-ui-select="bulk">
+      <thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all shown"></th><th>Person</th><th id="h-st">Status</th><th id="h-from">Signed up</th><th>Last opened</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="foot" id="foot"><span class="note" id="shown"></span><button class="ui-btn ui-btn--sm" id="more">Show 25 more</button></div>
+    <div class="ui-empty" id="none" hidden></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="person" aria-labelledby="p-n"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="p-n"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body d" id="p-b"></div><div class="ui-dialog__foot" id="p-f"></div></dialog>
+<dialog class="ui-dialog" id="add" aria-labelledby="a-t" data-ui-strict><form id="form" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-t">Add people</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body add">
+    <div class="ui-field"><label class="ui-label" for="mails">Email addresses</label><textarea class="ui-textarea" id="mails" autofocus aria-describedby="sum" placeholder="One per line, or pasted from a sheet"></textarea><p class="ui-help sum" id="sum" role="status"></p></div>
+    <fieldset class="ui-choices"><legend>Did they agree to get your newsletter?</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="ok" value="yes"><span class="ui-choice__text"><span>Yes, they told us</span><span class="ui-small ui-muted">On paper, by phone or in person. They are added at once.</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="ok" value="ask" checked><span class="ui-choice__text"><span>Not yet, ask them</span><span class="ui-small ui-muted">Each gets one mail with a button to confirm.</span></span></label></fieldset>
+    <div class="ui-field" id="how-f" hidden><label class="ui-label" for="how">Where and when</label><input class="ui-input" id="how" placeholder="Trade fair in Hobart, 12 December" aria-describedby="how-h how-e"><p class="ui-help" id="how-h">Kept with each person, as proof.</p><p class="ui-error" id="how-e" hidden><i data-ui-icon="alert sm"></i><span>Write where and when they agreed</span></p></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Add people</button></div></form></dialog>
+<script>
+(() => {
+  const F = 'Dana Tom Hye-jin Rafael Grace Liam Sofia Ahmed Bridget Kenji Isla Marcus Priyanka Owen Freya Mateo Naomi Callum Ingrid Yusuf Helen Diego Tamsin Arjun Chloe Viktor Leilani Patrick Anjali Simon Beatriz Declan Mei Oscar Rosalind Tariq Elena Hugo Wendy Samir'.split(' ');
+  const L = "Whitlock Ashdown Seo Duarte Mbeki Cartwright Lindqvist Rahimi O'Hara Morita Ferguson Bell Nair Castellano Holm Reyes Adler Baird Voss Demir Marsh Fuentes Pryce Mehta Laurent Novak Kealoha Doyle Rao Hartley Costa Byrne Tan Lindgren Quill Aziz Petrova Winter Grant Haddad".split(' ');
+  const T = 'Dental|Joinery|Studio|Plumbing|Accounting|Cycles|School|Pharmacy|Print|Design|Vets|Cafe|Law|Physio|Builders|Florist|Bakery|Optical|Travel|Motors'.split('|');
+  const CITY = ['Sydney', 'Melbourne', 'Brisbane', 'Newcastle', 'Hobart', 'Perth'], FROM = ['Website form', 'Checkout', 'Trade fair form', 'Phone order', 'Checkout'];
+  const PEOPLE = Array.from({ length: 1517 }, (_, i) => {
+    const f = F[i % 40], l = L[(i * 7 + Math.floor(i / 40)) % 40], t = T[(i * 3 + Math.floor(i / 20)) % 20], pos = (i * 997 + 5) % 1517, k = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
+    return { id: i, name: `${f} ${l}`, first: f, firm: `${l} ${t}`, mail: `${k(f)}@${k(l)}${k(t)}.example`, st: pos < 1248 ? 'ok' : pos < 1284 ? 'wait' : pos < 1498 ? 'out' : 'bad', from: FROM[(i * 7) % 5], since: 1 + Math.floor(i * .62), order: 1 + (i * 37) % 420, spent: 40 + ((i * 53) % 260) * 25, city: CITY[(i * 11 + Math.floor(i / 7)) % 6], open: Math.min((i * 29) % 210, Math.floor(i * .62)) };
+  });
+  Object.assign(PEOPLE[3], { name: 'Marguerite Okonkwo-Fitzgerald', first: 'Marguerite', firm: 'Northern Rivers Family Law', mail: 'marguerite.okonkwo-fitzgerald@northernriversfamilylaw.example' });
+  const day = (ago) => { const d = ui.date.addDays(ui.date.today(), -ago); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+  const face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${p.id % 6 + 1}">${ui.escape(p.name.split(' ').map((x) => x[0]).join('').slice(0, 2))}</span>`;
+  const num = (n) => n.toLocaleString('en-AU');
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const ST = { ok: '<span class="ui-muted">Subscribed</span>', wait: '<span class="ui-badge ui-badge--warn">Not confirmed</span>', out: '<span class="ui-badge">Unsubscribed</span>', bad: '<span class="ui-badge ui-badge--bad">Address fails</span>' };
+  let list = PEOPLE, tab = 'ok', n = 25, open = null;
+  const found = () => { const q = $('q').value.trim(); return q ? list.filter((p) => ui.matches(`${p.name} ${p.firm} ${p.mail}`, q)) : list.filter((p) => p.st === tab); };
+  const opened = (p) => p.st === 'wait' || p.st === 'bad' || p.fresh ? 'Never' : p.open === 0 ? 'Today' : day(p.open);
+  function draw() {
+    const q = $('q').value.trim(), hits = found();
+    $('figs').querySelectorAll('[data-value]').forEach((b) => { b.firstElementChild.textContent = num(list.filter((p) => p.st === b.dataset.value).length); });
+    $('rows').innerHTML = hits.slice(0, n).map((p) => `<tr data-id="${p.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(p.name)}"></td><td data-m="title"><span class="ui-two"><span><button class="who" type="button">${q ? ui.mark(p.name, q) : esc(p.name)}</button></span><small>${q ? ui.mark(p.mail, q) : esc(p.mail)}</small></span></td>${q ? `<td data-m="status">${ST[p.st]}</td>` : ''}<td data-m="meta"><span class="ui-num">${day(p.since)}</span> <span class="ui-muted">${esc(p.from)}</span></td><td data-m="meta-end" class="ui-num ui-muted">${opened(p)}</td></tr>`).join('');
+    $('h-st').hidden = !q; $('tw').hidden = !hits.length; $('foot').hidden = !hits.length; $('none').hidden = !!hits.length;
+    $('shown').textContent = `${num(Math.min(n, hits.length))} of ${num(hits.length)}${q ? ', in every status' : ', newest first'}`; $('more').hidden = n >= hits.length;
+    if (!hits.length) $('none').innerHTML = !list.length ? `<i data-ui-art="people"></i><h3>Nobody has signed up yet</h3><p>Put the sign-up form on your website, or add people who already agreed.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-copy="https://harlow.example/newsletter">Copy the link to the form</button></div>` : q ? `<i data-ui-icon="search"></i><h3>Nobody matches “${esc(q)}”</h3><p>Looked through all ${num(list.length)} people.</p>` : '<h3>Nobody here</h3>';
+  }
+  const reset = () => { n = 25; draw(); };
+  $('figs').addEventListener('ui:change', (e) => { tab = e.detail.value; if ($('q').value) $('q').value = ''; reset(); });
+  $('q').addEventListener('input', reset); $('more').onclick = () => { n += 25; draw(); };
+  function change(ids, st, text) {
+    const was = new Map(ids.map((id) => [id, list.find((p) => p.id === id).st])); ids.forEach((id) => { const p = list.find((x) => x.id === id); p.st = st; if (st === 'out') p.left = 'You, today'; });
+    draw(); ui.toast(text, { kind: 'good', ms: 10000, action: 'Undo', onAction() { was.forEach((s, id) => { list.find((p) => p.id === id).st = s; }); draw(); } });
+  }
+  $('bulk-out').onclick = () => { const ids = [...$('rows').querySelectorAll('tr')].filter((r) => r.querySelector('input').checked).map((r) => +r.dataset.id).filter((id) => list.find((p) => p.id === id).st !== 'out'); if (!ids.length) return ui.toast('They are unsubscribed already'); change(ids, 'out', `${ids.length} ${ids.length === 1 ? 'person' : 'people'} unsubscribed`); };
+  $('rows').addEventListener('click', (e) => { if (e.target.closest('.is-check')) return; const r = e.target.closest('tr'); if (r) show(list.find((p) => p.id === +r.dataset.id), r.querySelector('.who')); });
+  function show(p, by) {
+    open = p; $('p-n').textContent = p.name;
+    const SAY = { ok: ['Gets your mail', 'Newsletters, offers and order mails.'], wait: ['Has not confirmed yet', 'Gets nothing until they press the button in the first mail.'], out: ['Unsubscribed', 'Gets order mails only. Nobody but they can turn the newsletter back on.'], bad: ['Mail does not arrive', 'The address does not exist. Two mails came back, so sending has stopped.'] };
+    const trail = [[p.since, p.from, p.how || (p.from === 'Phone order' ? 'Noted by Owen Castellano' : 'Ticked “Send me news and offers”')]];
+    if (p.st !== 'wait' && !p.how) trail.push([Math.max(0, p.since - 1), 'Confirmed by email', 'Pressed the button in the first mail']);
+    if (p.st === 'wait') trail.push([p.since, 'Asked to confirm', 'No answer yet']);
+    if (p.st === 'out') trail.push([p.left ? 0 : Math.floor(p.since / 2), 'Unsubscribed', p.left ? 'By you' : 'By the link in a newsletter']);
+    if (p.st === 'bad') trail.push([Math.floor(p.since / 3), 'Mail came back', 'No such address']);
+    $('p-b').innerHTML = `<div><p class="say">${SAY[p.st][0]}</p><p class="note">${SAY[p.st][1]}</p></div>${p.st === 'bad' ? `<form id="fix" novalidate><div class="ui-field"><label class="ui-label" for="new">Correct address</label><input class="ui-input" id="new" type="email" value="${esc(p.mail)}" aria-describedby="new-e"><p class="ui-error" id="new-e" hidden><i data-ui-icon="alert sm"></i><span>Change the address first, such as a missing letter</span></p></div></form>` : ''}<section><h3>Permission</h3><ol class="ui-timeline">${trail.map((t) => `<li class="is-done"><span>${esc(t[1])}<br><span class="ui-small ui-muted">${esc(t[2])}</span></span><time>${day(t[0])}</time></li>`).join('')}</ol></section><section><h3>Contact</h3><dl class="ui-dl ui-dl--rows"><div><dt>Email</dt><dd style="overflow-wrap:anywhere">${esc(p.mail)}</dd></div><div><dt>Company</dt><dd>${esc(p.firm || 'Not known')}</dd></div><div><dt>Last opened</dt><dd>${opened(p)}</dd></div></dl></section>`;
+    $('p-f').innerHTML = { ok: '<button class="ui-btn ui-btn--danger-quiet" data-do="out">Unsubscribe</button>', wait: `<button class="ui-btn" data-do="again" ${p.again ? 'aria-disabled="true"' : ''}>${p.again ? 'Asked twice, no more' : 'Ask once more'}</button>`, out: '<button class="ui-btn" data-ui-copy="https://harlow.example/newsletter">Copy sign-up link for them</button>', bad: '<button class="ui-btn ui-btn--primary" data-do="fix">Save address</button>' }[p.st];
+    if (!$('person').open) ui.open('person', by);
+  }
+  function fix() { const v = $('new').value.trim(); if (v === open.mail || !/^\S+@\S+\.\S+$/.test(v)) { $('new-e').hidden = false; $('new').setAttribute('aria-invalid', 'true'); $('new').focus(); return; } const p = open, old = p.mail; p.mail = v; ui.close('person'); change([p.id], 'ok', `${p.first} gets your mail again`); void old; }
+  $('p-b').addEventListener('submit', (e) => { e.preventDefault(); fix(); });
+  $('p-f').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; if (d === 'fix') fix(); if (d === 'out') { ui.close('person'); change([open.id], 'out', `${open.first} unsubscribed`); } if (d === 'again' && !open.again) { open.again = true; show(open); ui.toast(`${open.first} was asked once more`); } };
+  const parse = () => { const all = [...new Set(($('mails').value.toLowerCase().match(/[^\s,;<>]+/g) || []).filter((x) => x.includes('@')))], good = all.filter((x) => /^[^@]+@[^@]+\.[a-z]+$/.test(x)), st = (x) => list.find((p) => p.mail === x)?.st; return { bad: all.filter((x) => !good.includes(x)), out: good.filter((x) => st(x) === 'out'), have: good.filter((x) => st(x) && st(x) !== 'out'), add: good.filter((x) => !st(x)) }; };
+  function sum(e) { const r = parse(), t = []; if (r.add.length) t.push(`${r.add.length} new`); if (r.have.length) t.push(`${r.have.length} already here`); if (r.out.length) t.push(`${r.out.length} unsubscribed before and ${r.out.length === 1 ? 'stays' : 'stay'} off`); if (r.bad.length) t.push(`cannot read ${r.bad[0]}`); $('sum').className = 'ui-help sum'; $('sum').textContent = t.join(', ') + (t.length ? '.' : ''); const yes = $('form').ok.value === 'yes'; $('how-f').hidden = !yes; $('go').textContent = !r.add.length ? 'Add people' : yes ? `Add ${r.add.length}` : `Ask ${r.add.length} to confirm`; return e && r; }
+  $('form').addEventListener('input', (e) => { sum(); if (e.target.id === 'how') $('how-e').hidden = true; }); 
+  $('form').onsubmit = (e) => { e.preventDefault(); const r = parse(), yes = $('form').ok.value === 'yes'; if (!r.add.length) { $('sum').className = 'ui-error sum'; $('sum').textContent = r.have.length || r.out.length ? 'Nobody new here. Add another address.' : 'Write at least one email address'; $('mails').focus(); return; } if (yes && !$('how').value.trim()) { $('how-e').hidden = false; $('how').setAttribute('aria-invalid', 'true'); $('how').focus(); return; }
+    const made = r.add.map((m, i) => ({ id: 5000 + list.length + i, name: m.split('@')[0].split(/[._]/).map((x) => x[0]?.toUpperCase() + x.slice(1)).join(' '), first: m, firm: '', mail: m, st: yes ? 'ok' : 'wait', from: 'Added by you', how: yes ? $('how').value.trim() : 'Asked by email', since: 0, fresh: true }));
+    const was = list; list = [...made, ...list]; ui.close('add'); $('form').reset(); sum(); tab = yes ? 'ok' : 'wait'; $('q').value = ''; $('figs').querySelector(`[data-value=${tab}]`).click(); reset();
+    ui.toast(yes ? `${made.length} added` : `${made.length} asked to confirm`, { kind: 'good', action: yes ? 'Undo' : undefined, onAction() { list = was; draw(); } }); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    if (ui.state === 'empty') list = [];
+    if (ui.state === 'search') $('q').value = 'okonkwo';
+    draw();
+    if (ui.state === 'person') show(list.find((p) => p.st === 'out')); if (ui.state === 'address-fails') show(list.find((p) => p.st === 'bad'));
+    if (ui.state === 'adding') { ui.open('add'); $('mails').value = `juno@parkviewclinic.example\nella.strand@strandlegal.example\n${list.find((p) => p.st === 'out').mail}\n${list.find((p) => p.st === 'ok').mail}`; sum(); }
+  }));
+})();
+</script>
+</body>
+</html>

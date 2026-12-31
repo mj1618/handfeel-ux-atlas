@@ -94,3 +94,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 - [Conversation inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
+- Alternative to [Save recipients as a group](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/save-recipients-as-group.md) in Subscriber lists: Type the addresses once, press Save these 5 as a group, and next time type its name.

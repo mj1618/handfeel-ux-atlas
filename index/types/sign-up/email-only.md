@@ -3,7 +3,7 @@
 
 Type your email, open the link we send, and you are in. No password.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Products people open now and then, and audiences who forget passwords: newsletters, bookings, client portals, small tools
@@ -100,6 +100,7 @@ No card: the same column on the whole screen, field and button 44 px high or mor
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/after-the-first-use.md): Use the product without an account. Enter an email to save your work.
 - Alternative to [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
 - Alternative to [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/finds-your-team.md): After you confirm your work email, it lists the teams you can join.
+- Alternative to [Activate an account made for you](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/activate-a-prepared-account.md): Your record exists already: type the code from the letter, choose a password, and you are in.
 
 ## Tested by agents, not by people
 

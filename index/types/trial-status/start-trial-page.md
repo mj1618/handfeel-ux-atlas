@@ -78,3 +78,4 @@ One column: title, form, button, then the dates and what is included. The first 
 - [Trial timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md): Let someone create an account and start using the product quickly.
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- Alternative to [Plan offer after set-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/plan-at-the-end.md) in First-run questions and templates: When set-up is done, see which plan has what you asked for: try it free, or go on with Free.

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360-degree feedback</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-start; } .top > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--sp-5) var(--sp-10); margin: var(--sp-6) 0 var(--sp-8); } .two p { margin: 0; } .two .say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .rows > li { border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 20px; gap: var(--sp-6); align-items: center; width: 100%; min-height: 56px; padding: var(--sp-2) 0; border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .row .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .row[aria-expanded=true] .ui-icon { rotate: 180deg; }
+  .axis { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 20px; gap: var(--sp-6); align-items: end; padding-bottom: 6px; color: var(--text-muted); font-size: var(--fs-13); } .axis__s { display: flex; justify-content: space-between; margin: 0 6px; }
+  .track { position: relative; display: block; height: 36px; margin: 0 14px; } .track::before { content: ""; position: absolute; inset: 50% -8px auto; border-top: 1px solid var(--line); }
+  .gap { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--line-field); border-radius: 2px; }
+  .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; box-sizing: border-box; } .dot--o { background: var(--c1); } .dot--s { background: var(--surface); border: 3px solid var(--text); }
+  .key { display: inline-flex; align-items: center; gap: 6px; } .key .dot { position: static; margin: 0; width: 12px; height: 12px; flex: none; }
+  .more { padding: 0 0 var(--sp-5); display: grid; gap: var(--sp-3); } .more p { margin: 0; line-height: 22px; max-width: 68ch; }
+  .spread { display: flex; gap: var(--sp-1); flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .spread li { padding: 2px 8px; border-radius: var(--r-sm); background: var(--surface-2); } .spread li.none { background: none; color: var(--text-muted); }
+  .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--sp-6) var(--sp-10); margin-top: var(--sp-8); } .words ul { margin: var(--sp-2) 0 0; padding: 0; list-style: none; } .words li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); line-height: 22px; text-wrap: pretty; } .words li:first-child { border: 0; }
+  .form { max-width: 720px; } .q { margin: 0; padding: var(--sp-5) 0; border: 0; border-top: 1px solid var(--line); min-width: 0; } .q legend { float: left; width: 100%; padding: 0; margin-bottom: var(--sp-3); font-weight: var(--fw-strong); line-height: 22px; } .q .scale { clear: both; }
+  .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line-field); border-radius: var(--r-md); } .scale label { position: relative; display: grid; place-content: center; min-height: 36px; padding: 4px 2px; text-align: center; line-height: 18px; cursor: pointer; } .scale label + label { border-left: 1px solid var(--line); } .scale label:first-child { border-radius: 7px 0 0 7px; } .scale label:last-child { border-radius: 0 7px 7px 0; }
+  .scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .scale label:hover { background: var(--wash-1); } .scale label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: var(--fw-strong); } .scale label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  .q .ui-choice { margin-top: var(--sp-2); width: fit-content; } .form .ui-textarea { field-sizing: content; min-height: 80px; }
+  .people { list-style: none; margin: var(--sp-4) 0 0; padding: 0; border-top: 1px solid var(--line-press); } .people li { border-bottom: 1px solid var(--line); } .people label { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 0; min-height: 36px; cursor: pointer; } .people label:hover { background: var(--wash-1); } .people .ui-two { min-width: 0; }
+  .bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); } .bar p { flex: 1; margin: 0; min-width: 0; color: var(--text-muted); line-height: 20px; }
+  @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) 20px; gap: 4px var(--sp-3); padding: var(--sp-3) 0; } .row .track { grid-row: 2; grid-column: 1 / -1; } .axis { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .axis > :last-child { display: none; } .scale { grid-template-columns: repeat(5, auto); } .scale label { min-height: 44px; font-size: 12px; } .top .ui-row { width: 100%; } .top .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<script>
+const e = ui.escape, $ = (s, r = document) => r.querySelector(s), page = $('#page');
+const HOW = ['Never', 'Rarely', 'Sometimes', 'Often', 'Always'];
+/* answers: how many colleagues chose each word; own: Priya's own answer, 1 to 5 */
+const rows = [
+  { t: 'Says when there is too much to do', own: 5, n: [1, 2, 2, 1, 0], c: ['In October I only noticed when the queue was at 200.', 'She would rather stay late than ask.'] },
+  { t: 'Shares what she knows', own: 3, n: [0, 0, 1, 1, 4], c: ['The refund guide saved my first month.'] },
+  { t: 'Gives clear answers to other teams', own: 4, n: [0, 0, 2, 3, 1], c: ['Good on the phone, short in writing. I sometimes have to ask twice.'] },
+  { t: 'Keeps what she promises', own: 4, n: [0, 0, 0, 3, 3], c: [] },
+  { t: 'Stays calm with upset customers', own: 5, n: [0, 0, 0, 1, 5], c: ['I send her the hardest calls, and they end with a thank you.'] }];
+rows.forEach(r => { const all = r.n.reduce((a, b) => a + b); r.avg = r.n.reduce((a, b, i) => a + b * (i + 1), 0) / all; r.gap = Math.abs(r.avg - r.own); });
+const pos = v => (v - 1) / 4 * 100;
+const LEAST = 4;
+
+function report() {
+  page.innerHTML = `<header class="top"><div><h1 class="h1" tabindex="-1">What colleagues say about Priya</h1><p class="lead">6 of 8 answered. Names are not shown.</p></div>
+    <div class="ui-row"><button class="ui-btn" id="more">Ask more people</button><button class="ui-btn ui-btn--primary" id="share">Share with Priya</button></div></header>
+    <div class="two"><div><p class="quiet">Biggest strength</p><p class="say">Stays calm with upset customers</p></div>
+    <div><p class="quiet">Biggest surprise for Priya</p><p class="say">She does not say when there is too much to do</p></div></div>
+    <div class="axis"><span class="ui-row ui-row--wrap" style="gap:4px 16px"><span class="key"><span class="dot dot--o"></span>6 colleagues</span><span class="key"><span class="dot dot--s"></span>Priya herself</span></span><span class="axis__s"><span>Never</span><span>Sometimes</span><span>Always</span></span><span></span></div>
+    <ul class="rows">${rows.slice().sort((a, b) => b.gap - a.gap).map((r, i) => `<li><button class="row" aria-expanded="false" aria-controls="m${i}"><span>${e(r.t)}<span class="ui-sr">. Colleagues ${r.avg.toFixed(1)}, Priya ${r.own}, of 5</span></span>
+      <span class="track" aria-hidden="true"><span class="gap" style="left:${pos(Math.min(r.avg, r.own))}%;width:${pos(Math.max(r.avg, r.own)) - pos(Math.min(r.avg, r.own))}%"></span><span class="dot dot--o" style="left:${pos(r.avg)}%"></span><span class="dot dot--s" style="left:${pos(r.own)}%"></span></span>${ui.icon('chevron-down')}</button>
+      <div class="more" id="m${i}" hidden><ul class="spread" aria-label="Answers of colleagues">${r.n.map((n, k) => `<li class="${n ? '' : 'none'}">${HOW[k]} <b>${n}</b></li>`).join('')}</ul>${r.c.map(c => `<p>“${e(c)}”</p>`).join('') || '<p class="quiet">No comments on this one.</p>'}</div></li>`).join('')}</ul>
+    <div class="words"><section><h2 class="h2">She should keep doing</h2><ul><li>Explaining things to new people without making them feel slow.</li><li>The Friday summary of what customers complained about.</li></ul></section>
+    <section><h2 class="h2">She could do differently</h2><ul><li>Ask for help on day one, not in week three.</li><li>Leave the easy emails to Samuel, so that he learns.</li></ul></section></div>`;
+}
+page.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.classList.contains('row')) { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); document.getElementById(b.getAttribute('aria-controls')).hidden = !open; }
+  if (b.id === 'share' && b.getAttribute('aria-disabled') !== 'true') { b.className = 'ui-btn ui-btn--done'; b.innerHTML = ui.icon('check') + 'Shared'; b.setAttribute('aria-disabled', 'true'); ui.toast('Priya can read this now', { action: 'Take it back', ms: 10000, onAction() { b.className = 'ui-btn ui-btn--primary'; b.textContent = 'Share with Priya'; b.removeAttribute('aria-disabled'); } }); }
+  if (b.id === 'more') { ask(true); }
+  if (b.id === 'back') { report(); focusTop(); }
+  if (b.id === 'nudge') { b.className = 'ui-btn ui-btn--done'; b.innerHTML = ui.icon('check') + 'Reminder sent'; b.setAttribute('aria-disabled', 'true'); }
+});
+const focusTop = () => { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); };
+
+const folk = [['Mei-Lin Zhou', 'Support, trained by Priya', 1], ['Samuel Adeyemi', 'Support, trained by Priya', 1], ['Luca Ferrante', 'Support, same evening shift', 1], ['Tom Becker', 'Warehouse, returns every day', 1], ['Hannah Lindqvist', 'Shop in Fitzroy', 1], ['Omar Haddad', 'Accounts, refunds', 0], ['Aisha Bello', 'People', 0], ['Benedikt von Hohenfels-Abernathy', 'Web shop', 0], ['Rosa Quintero', 'Warehouse, packs replacements', 0], ['Liam Doyle', 'Accounts, credit notes', 0]];
+function ask(more) {
+  page.innerHTML = `<div class="form"><h1 class="h1" tabindex="-1">Who should give feedback on Priya?</h1><p class="lead">Five to eight people who work with her often. She agrees to the list first.</p>
+    <ul class="people">${folk.map(([n, w, on], i) => `<li><label><input class="ui-check" type="checkbox" value="${i}" ${more ? (i > 7 ? '' : 'checked disabled') : on ? 'checked' : ''}><span class="ui-avatar ui-avatar--sm ui-avatar--${i % 6 + 1}" aria-hidden="true">${n.split(' ').map(x => x[0]).slice(0, 2).join('')}</span><span class="ui-two ui-two--wrap"><span>${e(n)}</span><small>${e(w)}${more && i <= 7 ? '. Asked' : ''}</small></span></label></li>`).join('')}</ul>
+    <div class="bar" data-ui-foot><p id="count" role="status"></p>${more ? '<button class="ui-btn" id="back">Cancel</button>' : ''}<button class="ui-btn ui-btn--primary" id="ask"></button></div></div>`;
+  const upd = () => {
+    const n = page.querySelectorAll('.people input:checked:not(:disabled)').length, all = page.querySelectorAll('.people input:checked').length;
+    $('#ask').textContent = n ? `Ask ${n} ${n === 1 ? 'person' : 'people'}` : 'Ask';
+    $('#count').textContent = all < LEAST ? `Choose at least ${LEAST}. With fewer, answers could be traced to a person.` : 'They have until Tuesday 5 January.';
+    $('#ask').setAttribute('aria-disabled', !n || all < LEAST);
+  };
+  page.querySelector('.people').onchange = upd; upd(); focusTop();
+  $('#ask').onclick = ev => { if (ev.currentTarget.getAttribute('aria-disabled') === 'true') return; const n = page.querySelectorAll('.people input:checked:not(:disabled)').length;
+    end(`Sent to Priya first`, `When she agrees, ${n} ${n === 1 ? 'person gets' : 'people get'} six short questions. You see the result when ${LEAST} have answered.`); };
+}
+function answer() {
+  page.innerHTML = `<form class="form" novalidate><h1 class="h1" tabindex="-1">How is it to work with Priya?</h1><p class="lead">Four minutes. Priya and Grace read the answers without your name.</p><div style="height:var(--sp-5)"></div>
+    ${rows.map((r, i) => `<fieldset class="q" id="q${i}"><legend>${e(r.t)}</legend><div class="scale">${HOW.map((h, k) => `<label><input type="radio" name="q${i}" value="${k}">${h}</label>`).join('')}</div><label class="ui-choice"><input class="ui-radio" type="radio" name="q${i}" value="x"><span>I cannot say</span></label><p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Choose one, or “I cannot say”</span></p></fieldset>`).join('')}
+    <div class="q"><div class="ui-field"><label class="ui-label" for="w">What should she keep doing, or do differently? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="w" aria-describedby="wh"></textarea><p class="ui-help" id="wh">Shown word for word. An example only you know about can give you away.</p></div></div>
+    <div class="bar" data-ui-foot><p id="got" role="status">0 of 5 answered</p><button class="ui-btn ui-btn--primary">Send answers</button></div></form>`;
+  const f = $('form'), got = i => f.elements['q' + i].value !== '';
+  f.onchange = ev => { const q = ev.target.closest('fieldset'); if (!q) return; q.querySelector('.ui-error').hidden = true; $('#got').textContent = `${rows.filter((r, i) => got(i)).length} of 5 answered`; };
+  f.onsubmit = ev => { ev.preventDefault(); let first; rows.forEach((r, i) => { const miss = !got(i); $('#q' + i + ' .ui-error').hidden = !miss; if (miss) first ||= $('#q' + i); }); if (first) { first.scrollIntoView({ block: 'center' }); first.querySelector('input').focus({ preventScroll: true }); return; } end('Thank you', 'Your answers are in. Grace reads them with Priya after 5 January.'); };
+}
+function few() {
+  page.innerHTML = `<h1 class="h1" tabindex="-1">What colleagues say about Priya</h1><p class="lead">They have until Tuesday 5 January.</p>
+    <div class="ui-empty" style="padding-top:48px"><i data-ui-icon="lock"></i><h2>2 of 8 have answered</h2><p>You see the answers when ${LEAST} are in. With fewer, Priya could guess who wrote what.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="nudge">Remind the other 6</button></div></div>`;
+}
+function end(t, s) { page.innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h1 class="h1" tabindex="-1">${t}</h1><p>${s}</p></div>`; focusTop(); }
+({ 'choose-colleagues': () => ask(false), 'give-feedback': answer, 'too-few-answers': few }[ui.state] || report)();
+</script>
+</body>
+</html>

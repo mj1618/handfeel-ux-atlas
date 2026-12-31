@@ -4,13 +4,14 @@
 Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: gantt chart, project timeline, project plan, project schedule, critical path, dependencies, roadmap, product roadmap, now next later, quarterly roadmap, workload, resource planning, capacity planning, resource heatmap, okr, objectives and key results, goal tracker, hill chart, status check-in, swimlane timeline.
+8 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: gantt chart, project timeline, project plan, project schedule, critical path, dependencies, roadmap, product roadmap, now next later, quarterly roadmap, workload, resource planning, capacity planning, resource heatmap, okr, objectives and key results, goal tracker, hill chart, status check-in, swimlane timeline, zoom to fit, timeline zoom, timeline minimap, bird's-eye schedule, overview strip, day week month scale.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If one project has a fixed end and its tasks wait for each other: **Gantt chart with dependencies** (`bars-and-links`). Only this shows what a delay does to the end before you save it.
 - If you look after many projects and ask what runs when: **Project timeline by team** (`bars-by-team`). Rough dates are enough, and a crowded team is seen from its lane.
+- If the plan runs for many months and people lose their place in it: **Timeline zoom with overview strip** (`zoom-and-overview`). The whole stays in sight while you read the detail. Add it to any chart with bars.
 - If people ask what is coming, and you cannot promise dates: **Now, next, later roadmap** (`rough-road-map`). It says the order and how sure you are, and nothing you must take back.
 - If the question is who can take this on: **Workload heatmap** (`who-has-too-much`). It counts hours for each person and offers somebody with room.
 - If you follow a few numbers over a quarter, not tasks: **Goals and OKR tracker** (`goals-and-how-they-go`). Each bar shows where the number should be today.
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Project timeline by team | What runs side by side? | Two dates per project | To the week | About 40 projects | Short bars by team | High |
 | Now, next, later roadmap | What comes first? | The column of each topic | None, unless a law does | About 20 topics | Three lists, one below another | Low to medium |
 | Workload heatmap | Who has room? | Hours per task | To the week | About 50 people, in teams | Six weeks at a time | High |
+| Timeline zoom with overview strip | Where am I in the plan? | Nothing extra, it only shows | As in the chart it serves | Years, hundreds of bars | Strip and two fingers | Medium |
 | Goals and OKR tracker | Will we get there? | One number every two weeks | End of the period | Five goals, 20 numbers | Works well | Medium |
 | Weekly date check-in | Is this date still right? | Yes or later, once a week | To the day | Five questions per person | Made for it | Medium, needs a linked plan |
 | Hill chart | What is still unclear? | A dot, by feel | None | About 10 parts | Small hill and sliders | Medium |
@@ -51,17 +53,22 @@ Three columns say what comes first, without promising dates. Customers see the s
 People down, weeks across, hours in each square. Press a red one and give work to somebody with room. Best for: A lead who shares out work between five to fifty people over the next weeks and wants to stop overload before it happens. Avoid when: Tasks have no hours and nobody will guess them, or people pick their own work from one list. Take projects-screen/team-workload-by-week when a lead hands out single tasks over the next four weeks, and team-schedulers/week-capacity when new work needs a person and a day in the next week or two; this one when you look for overload about ten weeks ahead, over several teams.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/who-has-too-much.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/who-has-too-much.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/who-has-too-much-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/who-has-too-much.html)
 
-### 5. Goals and OKR tracker (`goals-and-how-they-go`)
+### 5. Timeline zoom with overview strip (`zoom-and-overview`)
+
+A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all. Best for: Plans longer than about four months or fifty bars, where people lose their place between the whole and the detail. Avoid when: The whole plan fits on the screen at a readable scale. Then scale buttons and Today are enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/zoom-and-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/zoom-and-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/zoom-and-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/zoom-and-overview.html)
+
+### 6. Goals and OKR tracker (`goals-and-how-they-go`)
 
 Each goal has a few numbers with a start and a target. A line on the bar says where they should be today. Best for: A company or team that sets a few goals for a quarter or half-year and looks at them every two weeks. Avoid when: The goals are really a list of tasks, or nobody will report a number. A page that is filled in once does harm.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/goals-and-how-they-go.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/goals-and-how-they-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/goals-and-how-they-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/goals-and-how-they-go.html)
 
-### 6. Weekly date check-in (`weekly-date-check`)
+### 7. Weekly date check-in (`weekly-date-check`)
 
 New idea, not seen in a product yet. Every Monday each person says yes or later to their next dates. The plan stays true without a meeting. Best for: A project of five to twenty people where the plan is right on the first day and wrong three weeks later, because only one person looks after it. Avoid when: One person does all the work, dates change by the hour, or the tasks have no dates at all.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/weekly-date-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/weekly-date-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/weekly-date-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/weekly-date-check.html)
 
-### 7. Hill chart (`hill-chart`)
+### 8. Hill chart (`hill-chart`)
 
 Each part of a project is a dot on a hill: up while you work it out, down when it is only doing. Best for: A small team on one project of four to eight weeks with new work in it, where the question is what is still unknown. Avoid when: The work is known and repeated, others need dates, or there are more than about ten parts.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/hill-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/hill-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/previews/hill-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/gantt/hill-chart.html)
@@ -82,9 +89,11 @@ Each part of a project is a dot on a hill: up while you work it out, down when i
 - Goals that turn green because green is expected. Ask what will change, and leave the choice to the owner.
 - Red and green alone for late and on time.
 - Today not marked, or out of view when the chart opens.
+- Zooming that throws people somewhere else. Keep today, or the middle, where it is.
+- A fit button without a way back to the scale and place before.
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Row density and display settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md)
+[Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Row density and display settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density.md), [Email campaigns and sequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=gantt. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.json

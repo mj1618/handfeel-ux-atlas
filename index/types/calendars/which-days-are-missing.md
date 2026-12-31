@@ -3,7 +3,7 @@
 
 A month that marks the days nobody filled in; save one and the next opens.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything due every day: timesheets, daily checks, readings, takings, attendance.

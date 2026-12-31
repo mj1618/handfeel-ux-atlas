@@ -4,17 +4,17 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
-| Sign-in `sign-in` | page | 97 | reviewed | `sign-in` | 8 of 13 | Let a known person into their account |
+| Sign-in `sign-in` | page | 97 | reviewed | `sign-in` | 8 of 15 | Let a known person into their account |
 | Form layout `form-layouts` | layout | 94 | reviewed | `form-layouts` | 10 of 13 | Arrange labels, fields, groups and buttons so that a form is easy to fill |
 | Form validation `form-validation` | flow | 90 | reviewed | `form-validation` | 8 of 10 | Tell people what is wrong, when it helps them and where they can fix it |
 | Sign-up `sign-up` | flow | 90 | reviewed | `sign-up` | 7 of 10 | Make a new account with as few questions as possible |
 | Form field with label, help and error `form-field` | component | 88 | reviewed | `text-fields` `field-labels` | 6 of 6 | Label, input, hint and error as one unit that belongs together |
 | Error message on a field `field-error` | element | 86 | reviewed | `form-validation` | 2 of 4 | Say what is wrong with one field and how to mend it |
-| Multi-step form `multi-step-forms` | flow | 82 | reviewed | `multi-step-forms` | 6 of 7 | Split a long form into ordered parts with a clear way back |
-| Password reset `account-recovery` | flow | 80 | reviewed | `account-recovery` | 2 of 4 | Get back in with a new password when the old one is forgotten |
+| Multi-step form `multi-step-forms` | flow | 82 | reviewed | `multi-step-forms` | 6 of 8 | Split a long form into ordered parts with a clear way back |
+| Password reset `account-recovery` | flow | 80 | reviewed | `account-recovery` | 2 of 5 | Get back in with a new password when the old one is forgotten |
 | Saving changes `saving-changes` | flow | 79 | reviewed | `saving-changes` `sync-presence` | 8 of 10 | Keep what was edited, and show that it was kept |
 | Verify your email address `email-verification` | flow | 78 | built | `connect-and-verify` | 2 of 4 | Prove that an email address belongs to the person |
-| Two-factor check `extra-checks` | flow | 78 | reviewed | `extra-checks` | 4 of 6 | Ask for a second proof after the password |
+| Two-factor check `extra-checks` | flow | 78 | reviewed | `extra-checks` | 4 of 7 | Ask for a second proof after the password |
 | Line items and repeating rows `line-items` | section | 78 | reviewed | `line-items` | 7 of 7 | Enter several similar lines, such as products on an invoice, and see the total |
 | Setup checklist `setup-checklists` | component | 77 | reviewed | `setup-checklists` | 5 of 5 | List what is left to do before the product is useful |
 | Social sign-in button `social-sign-in-button` | component | 77 | built | `sign-in` | 0 of 4 | Button that names an outside account |
@@ -23,7 +23,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Form sent confirmation `form-sent` | page | 74 | built | `form-sent-pages` | 5 of 5 | Say that it arrived, give a reference and tell what happens next |
 | Sign-in page design `sign-in-page-designs` | screen | 73 | built | `sign-in-page-designs` | 5 of 5 | The look of the page around the sign-in form |
 | Accept an invitation `invitation-acceptance` | flow | 72 | reviewed | `sign-up` | 2 of 3 | See who invited you and to what, then join |
-| Payment details form `payment-fields` | flow | 72 | reviewed | `payment-fields` | 7 of 8 | Enter or choose how to pay: card, wallet or bank account |
+| Payment details form `payment-fields` | flow | 72 | reviewed | `payment-fields` | 7 of 9 | Enter or choose how to pay: card, wallet or bank account |
 | Required and optional marks `required-optional-marks` | element | 72 | built | `field-labels` | 4 of 4 | Show which fields must be filled and which can stay empty |
 | Sign-in dialog over the page `sign-in-dialog` | component | 72 | built | `sign-in-walls` | 3 of 5 | Sign in or join without losing the page you were on |
 | Conditional fields `conditional-fields` | component | 70 | reviewed | `choice-lists` `read-only-forms` | 5 of 5 | Show a question only when an earlier answer makes it needed |
@@ -32,7 +32,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Form in a side panel `form-in-side-panel` | component | 70 | reviewed | `form-layouts` `drawers` | 1 of 3 | Edit one item while the list behind stays in view |
 | Form section or fieldset `form-section` | section | 70 | reviewed | `form-layouts` | 2 of 4 | Group related fields under one title inside a longer form |
 | Sign out `sign-out` | flow | 70 | reviewed | `switchers` | 2 of 5 | Leave the account here or on every device, without losing work |
-| Account switcher `account-switcher` | component | 68 | reviewed | `switchers` | 3 of 5 | Change to another signed-in account without signing out |
+| Account switcher `account-switcher` | component | 68 | reviewed | `switchers` | 3 of 6 | Change to another signed-in account without signing out |
 | Read-only and disabled form `read-only-forms` | section | 68 | built | `read-only-forms` | 7 of 7 | Show the values of a form to someone who may not, or not yet, change them |
 | Add another (repeating group) `repeating-group` | component | 68 | reviewed | `line-items` | 3 of 9 | Enter the same set of fields for as many items as needed |
 | Session timeout warning `session-timeout` | component | 68 | reviewed | `account-recovery` | 2 of 6 | Warns before signing someone out and lets them stay |
@@ -72,7 +72,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Account locked or suspended `account-locked` | screen | 54 | built | `sign-in-messages` | 3 of 4 | Say why sign-in is blocked, for how long and what to do |
 | Role or account type choice `account-type-choice` | component | 54 | built | `sign-up` | 2 of 3 | Ask who someone is, so that the right path and fields follow |
 | Create a missing item inside a form `create-within-a-form` | flow | 54 | reviewed | `comboboxes` | 1 of 3 | Make the customer or product that is missing without losing the form |
-| Duplicate record warning `duplicate-warning` | component | 54 | reviewed | `form-validation` | 2 of 3 | Say that this may exist already before a second one is made |
+| Duplicate record warning `duplicate-warning` | component | 54 | reviewed | `form-validation` | 2 of 4 | Say that this may exist already before a second one is made |
 | Link expired or used already `link-expired` | page | 54 | built | `sign-in-messages` | 3 of 6 | Say that a sign-in, reset or invite link no longer works, and send a new one |
 | Prefilled form `prefilled-form` | component | 54 | reviewed | `form-layouts` | 1 of 4 | Show what is already known, to confirm or correct |
 | Start from a template `template-choice` | section | 54 | reviewed | `first-run` `template-gallery-pages` | 2 of 3 | Begin with a ready set-up instead of an empty page |
@@ -80,7 +80,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Card number field `card-number-field` | component | 52 | reviewed | `payment-fields` | 0 of 3 | Type card, date and code without mistakes |
 | Browser autofill and saved logins `field-autofill` | component | 52 | mapped |  | 0 of 5 | Offer saved names, addresses, cards and passwords at the field |
 | Import error review `import-errors` | section | 52 | reviewed | `imports-exports` | 2 of 3 | Show the rows that did not fit, to fix or skip |
-| Account recovery without the usual proof `lost-access-recovery` | flow | 52 | reviewed | `account-recovery` | 1 of 6 | Get back in when phone, email or passkey is gone |
+| Account recovery without the usual proof `lost-access-recovery` | flow | 52 | built | `account-recovery` | 1 of 6 | Get back in when phone, email or passkey is gone |
 | Keep me signed in and trust this device `remember-device` | component | 52 | reviewed | `sign-in` | 3 of 3 | Choose how long to stay signed in on this device |
 | Sample data or demo workspace `sample-data` | flow | 52 | reviewed | `first-run` | 2 of 4 | See the product full before adding your own things |
 | Was this you? Sign-in alert `suspicious-sign-in` | flow | 52 | built | `sign-in-messages` | 4 of 7 | Find out if a sign-in was mine, and make the account safe if not |
@@ -96,9 +96,9 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Fill a form from text or a file `paste-to-fill` | flow | 48 | built | `paste-to-fill` | 4 of 5 | Turn an email, a document or spoken words into filled fields |
 | Sign-in failed or refused `sign-in-failed` | page | 48 | built | `sign-in-messages` | 1 of 4 | Say why a sign-in at a provider or company did not work, and what else is possible |
 | Warning that lets you go on `soft-warning` | component | 48 | reviewed | `form-validation` | 1 of 1 | Something looks odd but you may go on |
-| Voice input `voice-input-fields` | component | 48 | reviewed | `voice-input-fields` `prompt-boxes` | 4 of 7 | Speak instead of typing |
+| Voice input `voice-input-fields` | component | 48 | reviewed | `voice-input-fields` `prompt-boxes` | 4 of 8 | Speak instead of typing |
 | Account already exists `account-exists-already` | flow | 46 | built | `sign-in-messages` | 1 of 3 | Say that this email has an account that signs in another way |
-| Connect your data during set-up `connect-data-step` | component | 46 | mapped |  | 2 of 4 | Link the outside account that makes the product useful |
+| Connect your data during set-up `connect-data-step` | component | 46 | reviewed | `first-run` `integrations` `imports-exports` | 3 of 4 | Link the outside account that makes the product useful |
 | Double submit guard `double-submit-guard` | component | 46 | reviewed | `buttons` | 1 of 3 | Stop the same form from being sent twice |
 | Introduction slides `intro-carousel` | section | 46 | reviewed | `first-run` | 2 of 4 | A few swipe pages that say what an app does |
 | PIN entry `pin-field` | component | 46 | built | `id-number-fields` | 1 of 3 | Enter a secret number you know, on a keypad |
@@ -118,16 +118,16 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Form logic editor `form-logic` | component | 42 | built | `form-builders` | 2 of 3 | Set which question follows which answer |
 | Quiz or test `quizzes` | flow | 42 | built | `quizzes` | 6 of 9 | Answer questions and learn how well you did |
 | Too many tries `rate-limit-notice` | component | 42 | built | `sign-in-messages` | 3 of 5 | Say when to try again after too many attempts |
-| App or screen lock `screen-lock` | flow | 41 | reviewed | `account-recovery` `pattern-unlock-grid` | 1 of 6 | Hide a session until a code or face opens it |
-| Sign in through the browser `browser-sign-in-handoff` | flow | 40 | mapped |  | 0 of 3 | A desktop or phone app opens a web page to sign in, then takes the person back |
-| Activate an account made for you `claim-account` | flow | 40 | mapped |  | 0 of 3 | First sign-in for a customer or employee whose record exists already |
+| App or screen lock `screen-lock` | flow | 41 | reviewed | `account-recovery` `pattern-unlock-grid` | 1 of 7 | Hide a session until a code or face opens it |
+| Sign in through the browser `browser-sign-in-handoff` | flow | 40 | built | `app-authorisation` | 1 of 3 | A desktop or phone app opens a web page to sign in, then takes the person back |
+| Activate an account made for you `claim-account` | flow | 40 | built | `sign-up` | 1 of 3 | First sign-in for a customer or employee whose record exists already |
 | Declaration of truth `declaration` | component | 40 | built | `signature-fields` | 2 of 3 | Confirm that the answers are true before sending |
 | Form embedded in another site `embedded-form` | section | 40 | built | `form-builders` | 1 of 3 | Put a form made elsewhere into a page |
-| Forgotten user name `forgot-username` | flow | 40 | mapped |  | 0 of 3 | Find which name or email an account uses |
+| Forgotten user name `forgot-username` | flow | 40 | built | `account-recovery` | 1 of 3 | Find which name or email an account uses |
 | Form drawn from a schema `form-from-schema` | flow | 40 | mapped |  | 0 of 3 | Show a usable form from a description of the data |
 | Publish and share a form `form-publish-settings` | component | 40 | built | `form-builders` | 1 of 4 | Open a form to people: link, embed, dates and limits |
 | Last used sign-in method `last-used-method` | component | 40 | reviewed | `sign-in` | 1 of 2 | Mark how someone signed in last time |
-| Offer at the end of onboarding `onboarding-offer` | screen | 40 | mapped |  | 1 of 3 | Show a plan once people have said what they want |
+| Offer at the end of onboarding `onboarding-offer` | screen | 40 | reviewed | `first-run` `plan-pickers` | 2 of 3 | Show a plan once people have said what they want |
 | Profile completeness `profile-completeness` | component | 40 | reviewed | `setup-checklists` | 2 of 8 | Show how much of a profile is filled in, and what is next |
 | Staff sign-in on a shared device `shared-device-sign-in` | flow | 40 | reviewed | `account-recovery` `sign-in-on-tablet` `sign-in-on-panel` | 2 of 3 | Change the person quickly on a till, tablet or kiosk |
 | Trouble signing in `sign-in-help` | page | 40 | built | `sign-in-messages` | 1 of 3 | Sort out why someone cannot get in, and send them to the right fix |
@@ -216,14 +216,15 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Passport and travel paper details `passport-details` | flow | 24 | mapped |  | 1 of 3 | Enter number, dates and nationality of a travel paper |
 | Apply to sell or teach `seller-application` | flow | 24 | reviewed | `sign-up` | 1 of 2 | Apply for a place on a marketplace, and learn what is missing |
 | Volunteer or pledge sign-up `volunteer-signup` | flow | 24 | mapped |  | 0 of 3 | Offer time, money or help to a cause |
+| Hide answers from reviewers `hide-answers-from-reviewers` | component | 23 | mapped |  | 0 of 4 | Mark form answers as hidden, pick the roles that may see them, and say if a decision reveals them |
 | Recovery phrase backup `seed-phrase-backup` | flow | 23 | mapped |  | 0 of 5 | Write down secret words and prove it was done |
 | Administrator approval prompt `admin-elevation-prompt` | component | 22 | mapped |  | 0 of 3 | Ask an administrator to allow one change to the system |
 | Authenticator code list `authenticator-codes` | screen | 22 | mapped |  | 0 of 3 | Read the changing codes for many accounts |
 | Claim the account of someone who died `claim-account-after-death` | flow | 22 | mapped |  | 0 of 2 | A relative reports a death, proves the tie, and asks for the money or data in the account |
-| Digital identity wallet `digital-identity-wallet` | screen | 22 | mapped |  | 0 of 0 | Show only what is asked, by code |
+| Digital identity wallet `digital-identity-wallet` | screen | 22 | mapped |  | 0 of 2 | Show only what is asked, by code |
 | Set a goal and reminder `goal-reminder-step` | flow | 22 | mapped |  | 0 of 3 | Choose how much and when, and be reminded |
 | Handwriting input `handwriting-input` | component | 22 | mapped |  | 0 of 2 | Write by hand and get typed text |
-| Extra check away from known places `known-places-check` | flow | 22 | mapped |  | 0 of 3 | Large payments need more proof unless you are at home or another saved place |
+| Extra check away from known places `known-places-check` | flow | 22 | mapped |  | 0 of 4 | Large payments need more proof unless you are at home or another saved place |
 | Best and worst question `best-worst-question` | component | 20 | mapped |  | 0 of 1 | Choose the most and least liked of a few |
 | Braille or screen reader route `braille-or-screen-reader-route` | layout | 20 | mapped |  | 0 of 0 | Page heard or felt in order |
 | Career interest test `career-interest-test` | flow | 20 | mapped |  | 0 of 3 | Like or dislike many tasks; shows your types and jobs that fit |
@@ -270,7 +271,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Calculation method and its settings `calculation-method-settings` | section | 9 | mapped |  | 0 of 3 | Pick a method and get the table of settings that belong to it, with defaults |
 | Probability elicitation `draw-your-belief` | component | 9 | mapped |  | 0 of 2 | Place chips in bins or shape a curve to say what you believe and how surely |
 | Face gestures control `face-gestures-control` | flow | 9 | mapped |  | 0 of 0 | Smile, blink or tilt the head to act |
-| System question on connecting `system-connection-question` | component | 9 | mapped |  | 0 of 2 | Ask what a cable, headset or key catcher may do |
+| System question on connecting `system-connection-question` | component | 9 | mapped |  | 0 of 3 | Ask what a cable, headset or key catcher may do |
 | Touchpad gestures practice `touchpad-gestures-practice` | flow | 9 | mapped |  | 0 of 0 | Try each gesture and see it recognised |
 | Network ticket sign-in `network-ticket-sign-in` | flow | 8 | mapped |  | 0 of 2 | Add a work account that gets and renews tickets |
 | Report in numbered lines `numbered-line-report` | component | 8 | mapped |  | 0 of 2 | Fixed lines in a fixed order, filled in, then read out over the radio |

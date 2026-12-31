@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe to dismiss</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .demo { max-width: 920px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .cap b { color: var(--text); font-weight: var(--fw-strong); }
+  .screen { position: relative; height: 356px; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .screen h2 { margin: 0; padding: 14px var(--sp-4) 10px; font-size: var(--fs-16); line-height: 24px; border-bottom: 1px solid var(--line); }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 6px var(--sp-3) 6px var(--sp-4); border-bottom: 1px solid var(--line); } .rows .ui-two { flex: 1; }
+  .slot { position: absolute; left: 12px; right: 12px; bottom: 12px; }
+  /* What is left behind while the message moves: says what letting go will do */
+  .behind { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; border-radius: var(--r-lg); border: 1px dashed var(--line-field); background: var(--surface-2); font-size: var(--fs-13); color: var(--text); } .down .behind { align-items: flex-start; justify-content: center; padding-top: 6px; } .behind.is-right { justify-content: flex-end; }
+  .toast { position: relative; width: 100%; max-width: none; min-height: 60px; padding: 10px 8px 10px 14px; border: 1px solid var(--line); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; animation: none; } .down .toast { touch-action: pan-x; min-height: 68px; } .toast.held { cursor: grabbing; } .toast.back { transition: translate var(--dur-2) var(--ease-out); } .toast.gone { transition: translate 160ms ease-in; }
+  .toast__text { flex: 1; min-width: 0; } .toast__text p { margin: 0; font-weight: var(--fw-medium); } .toast__text small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toast.rise { animation: rise var(--dur-3) var(--ease-out); } @keyframes rise { from { translate: 0 90px; } }
+  .told { margin: var(--sp-2) 0 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 760px) { .demo { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4) var(--sp-3); gap: var(--sp-4); } .screen { height: 300px; } .toast .ui-btn { min-width: 44px; min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo" id="demo"><h1 class="ui-sr">Swipe to dismiss</h1></main>
+<script>
+  const demo = document.getElementById('demo'), FAR = { side: 110, down: 34 }, NAMES = ['Northside Dental', 'Bellbird Primary School', 'Lakeside Property Management and Maintenance Services', 'Okafor Freight', 'Greenway Cycles', 'Tern Street Dental'], SUMS = [2150.75, 1920, 4290, 310, 756.2, 218];
+  let newest = null;
+  function screen(way, title, text) {
+    const el = document.createElement('section'); el.className = way; el.innerHTML = `<p class="cap"><b>${title}</b> ${text}</p><div class="screen"><h2>Unpaid invoices</h2><ul class="rows"></ul><div class="slot"></div></div><p class="told" role="status"></p>`; demo.append(el);
+    const $ = s => el.querySelector(s), slot = $('.slot'), told = t => { $('.told').textContent = t; }; let next = 2050, clock, left, tick, t = null;
+    let list = [0, 1, 2, 3, 4].map(i => ({ no: `INV-${2047 + i}`, who: NAMES[i], sum: SUMS[i] })); next = 2052;
+    const draw = () => { $('.rows').innerHTML = list.map(d => `<li><span class="ui-two"><span title="${d.who}">${d.who}</span><small>${d.no}, ${ui.money(d.sum)}</small></span><button class="ui-btn" data-no="${d.no}" aria-label="Mark ${d.no} as paid">Mark paid</button></li>`).join(''); };
+    /** o.busy: a message about work that still runs cannot be closed */
+    function show(o, quiet) {
+      close(); slot.innerHTML = `<div class="behind" hidden></div><div class="ui-toast toast${quiet ? '' : ' rise'}" role="group" aria-label="${o.text}">${o.busy ? '<span class="ui-spinner" aria-hidden="true"></span>' : ui.icon('check-circle')}<div class="toast__text"><p>${o.text}</p><small>${o.sub}</small></div>${o.undo ? '<button class="ui-btn ui-btn--sm" data-undo>Undo</button>' : ''}${o.busy ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-x aria-label="Close: ${o.text}">${ui.icon('x', 'sm')}</button>`}</div>`;
+      t = { ...o, el: slot.querySelector('.toast'), behind: slot.querySelector('.behind') }; newest = t; left = 8000; clearInterval(tick);
+      if (!quiet && !o.busy) { ui.say(`${o.text}. Press F6 to reach Undo.`); tick = setInterval(() => { if (!t || t.held || document.hidden || t.el.matches(':hover') || t.el.contains(document.activeElement)) return; if ((left -= 100) <= 0) { told('It left by itself after 8 seconds.'); close(); } }, 100); }
+    }
+    function close() { clearInterval(tick); if (t && newest === t) newest = null; const had = t?.el.contains(document.activeElement); slot.innerHTML = ''; t = null; if (had) $('.rows button')?.focus({ preventScroll: true }); }
+    const place = (x, y) => { t.el.style.translate = `${x}px ${y}px`; const d = way === 'side' ? Math.abs(x) : y; t.behind.hidden = !d; t.behind.classList.toggle('is-right', x < 0); t.behind.textContent = !t.busy && d >= FAR[way] ? 'Let go to close' : ''; };
+    /* The message sticks to the finger the way it may go, and only gives a little the other way. */
+    const follow = (dx, dy) => { if (way === 'side') { const x = t.busy ? dx / 6 : dx; place(x, 0); return t.busy ? 0 : Math.abs(x); } const y = t.busy || dy < 0 ? dy / 6 : dy; place(0, y); return t.busy ? 0 : y; };
+    slot.addEventListener('pointerdown', e => {
+      const T = t; if (!T || e.button || !e.target.closest('.toast')) return; T.staged = false; const x0 = e.clientX, y0 = e.clientY; let track = [], d = 0, dir = 1; T.held = true; T.el.classList.remove('rise', 'back'); if (T.el.style.translate) place(0, 0);
+      const move = ev => { if (ev.pointerId !== e.pointerId || t !== T) return; const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!T.moved) { if (Math.hypot(dx, dy) < 8) return; T.moved = true; T.el.setPointerCapture(e.pointerId); T.el.classList.add('held'); } d = follow(dx, dy); dir = Math.sign(dx) || 1; track.push([ev.timeStamp, d]); if (track.length > 5) track.shift(); };
+      const end = ev => {
+        if (ev.pointerId !== e.pointerId) return; removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); T.held = false; T.el.classList.remove('held'); if (!T.moved || t !== T) return; setTimeout(() => { T.moved = false; });
+        if (track.length < 3) track.unshift([e.timeStamp, 0]); const [a, z] = [track[0], track.at(-1)], speed = ev.timeStamp - z[0] > 120 ? 0 : (z[1] - a[1]) / Math.max(1, z[0] - a[0]); // held still before letting go: no flick
+        if (ev.type === 'pointerup' && !T.busy && (d >= FAR[way] || d > 20 && speed > .5)) { T.el.classList.add('gone'); T.el.style.translate = way === 'side' ? `${dir * 480}px 0` : '0 110px'; T.behind.hidden = true; told(`Closed. ${T.keeps}`); ui.say('Closed'); setTimeout(() => { if (t === T) close(); }, 160); }
+        else { T.el.classList.add('back'); place(0, 0); told(T.busy ? 'It comes back: this work is still running.' : 'Not far enough, so it comes back.'); }
+      }; addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    });
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || t?.moved) return;
+      if (b.dataset.no) { const i = list.findIndex(d => d.no === b.dataset.no), d = list[i], was = list.slice(); list = list.filter(x => x !== d); const k = next % 6; list.push({ no: `INV-${next++}`, who: NAMES[k], sum: SUMS[k] }); draw(); told(''); $(`.rows li:nth-child(${i + 1}) button`)?.focus({ preventScroll: true }); show({ text: `${d.no} marked as paid`, sub: `${d.who}, ${ui.money(d.sum)}`, keeps: `${d.no} stays paid.`, undo: () => { list = was; draw(); told(`${d.no} is unpaid again.`); ui.say('Undone'); } }); }
+      if (b.matches('[data-undo]')) { const u = t.undo; close(); u(); } if (b.matches('[data-x]')) { told(`Closed. ${t.keeps}`); close(); }
+    });
+    draw(); const first = { text: 'INV-2046 marked as paid', sub: 'Harbour Bakery, $420.00', keeps: 'INV-2046 stays paid.', undo: () => { list = [{ no: 'INV-2046', who: 'Harbour Bakery', sum: 420 }, ...list]; draw(); told('INV-2046 is unpaid again.'); } };
+    show(ui.state === 'still-running' ? { text: 'Sending 12 invoices', sub: '5 of 12 sent', busy: true } : first, true);
+    if (ui.state === 'default') way === 'side' ? place(140, 0) : place(0, 42); if (ui.state === 'still-running') way === 'side' ? place(22, 0) : place(0, 8);
+    told(way === 'side' ? 'Push it with a finger or the mouse, or mark another one as paid.' : 'Only down closes it. Any other way it gives a little and comes back.');
+  }
+  screen('side', 'Sideways.', 'Left or right, as on most phones'); screen('down', 'Down.', 'Back to the edge it came from');
+  addEventListener('keydown', e => { if (e.key === 'F6' && newest) { e.preventDefault(); newest.el.querySelector('button')?.focus(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile card with state</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .dot { flex: none; width: 14px; height: 14px; display: block; } .dot--ok { color: var(--good); } .dot--busy, .dot--dnd { color: var(--bad); } .dot--away { color: var(--warn); } .dot--off { color: var(--text-muted); }
+  .av { position: relative; display: inline-flex; flex: none; } .av > .dot { position: absolute; right: -4px; bottom: -4px; box-sizing: content-box; padding: 2px; border-radius: 50%; background: var(--dot-bg, var(--surface)); }
+  .two { display: grid; grid-template-columns: 260px minmax(0, 420px); gap: var(--sp-10); align-items: start; justify-content: center; }
+  .ps button { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ps button:hover { background: var(--wash-1); } .ps button[aria-pressed="true"] { background: var(--wash-2); font-weight: var(--fw-medium); --dot-bg: var(--surface); }
+  .card { border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: var(--sp-6); --dot-bg: var(--surface-float); } .hd { display: flex; gap: 18px; align-items: center; } .hd .av > .dot { width: 20px; height: 20px; } .hd h2 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .hd p { margin: 0; color: var(--text-muted); }
+  .st { margin: var(--sp-5) 0; } .st b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .acts { display: flex; gap: 8px; flex-wrap: wrap; } .acts .ui-btn { flex: 1 1 auto; } .card dl { margin: var(--sp-5) 0 0; } .card dd { overflow-wrap: anywhere; }
+  .msg { display: grid; gap: 10px; } .msg .ui-row { justify-content: space-between; } 
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; } .ps button { flex-direction: column; gap: 6px; padding: 8px 4px; font-size: var(--fs-13); } .ps .ln { display: none; } .card { padding: 20px; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:860px;padding-top:var(--sp-8)"><div class="two"><ul class="plain ps" id="ps" aria-label="People"></ul><article class="card" id="card" aria-live="polite"></article></div></main>
+<script>
+(() => {
+  const DOT = { ok: '<circle cx="7" cy="7" r="6" fill="currentColor"/>', busy: '<rect x="1.5" y="1.5" width="11" height="11" rx="2.5" fill="currentColor"/>', dnd: '<circle cx="7" cy="7" r="6.5" fill="currentColor"/><path d="M4 7h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>', away: '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4.2V7l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>', off: '<circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/>' };
+  const dot = (s) => `<svg class="dot dot--${s}" viewBox="0 0 14 14" aria-hidden="true">${DOT[s]}</svg>`;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ':00'} ${m % 1440 >= 720 ? 'pm' : 'am'}`;
+  const NOW = 640;
+  const av = (name, n, s, size = '') => `<span class="av"><span class="ui-avatar ${size} ui-avatar--${n}">${name.split(' ').map((x) => x[0]).join('').slice(0, 2)}</span>${s ? dot(s) : ''}</span>`;
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const PS = [
+    { n: 'Tom Ashdown', r: 'Warehouse lead', c: 1, s: 'busy', b: 'In a meeting until 11:00 am', w: 'Free after that until 2:00 pm', see: 'He is likely to answer after 11:00 am.', where: 'Hobart, building 2', ph: '03 5550 0142', boss: 'Nora Whitfield' },
+    { n: 'Priya Raman', r: 'Orders and deliveries', c: 2, s: 'ok', b: 'Available', w: 'At her desk', see: 'She is here now.', where: 'Hobart, front office', ph: '03 5550 0118', boss: 'Nora Whitfield' },
+    { n: 'Owen Castellano', r: 'Accounts', c: 5, s: 'dnd', b: 'Do not disturb until 1:30 pm', w: '🎧 Closing the year, please leave a message', see: 'He sees it at 1:30 pm, without a sound before that.', where: 'Working from home', ph: '03 5550 0127', boss: 'Nora Whitfield' },
+    { n: 'Hye-jin Seo', r: 'Buyer, stationery', c: 4, s: 'off', b: 'Starts work at 8:30 am, in 50 minutes', w: 'It is 7:40 am in Perth', see: 'She sees it when she starts, in 50 minutes.', where: 'Perth', ph: '08 5550 0163', boss: 'Priya Raman' },
+    { n: 'Marguerite Okonkwo-Fitzgerald', r: 'Contracts and suppliers', c: 6, s: 'away', b: 'On leave until Tuesday 5 January', w: 'Priya Raman stands in for her', in: 1, see: 'She reads it on 5 January. Is it for Priya?', where: 'Hobart, front office', ph: '03 5550 0131', boss: 'Nora Whitfield' },
+    { n: 'Nora Whitfield', r: 'Managing director', c: 3, me: 1, s: 'ok', b: 'Available', w: 'Until your next meeting at 2:00 pm', where: 'Hobart, front office', ph: '03 5550 0101', boss: 'Nobody' }
+  ];
+  let i = 0, write = false; const drafts = {}, f = (p) => p.n.split(' ')[0];
+  function list() { $('ps').innerHTML = PS.map((p, k) => `<li><button aria-pressed="${k === i}" data-k="${k}">${av(p.n, p.c, p.s)}<span>${p.me ? 'You' : `${f(p)}<span class="ln"> ${esc(p.n.slice(f(p).length + 1))}</span>`}</span></button></li>`).join(''); }
+  function card() {
+    const p = PS[i], main = p.in != null ? `<button class="ui-btn ui-btn--primary" data-a="to" data-k="${p.in}">Write to ${f(PS[p.in])}</button><button class="ui-btn" data-a="msg">Message ${f(p)} anyway</button>` : `<button class="ui-btn ui-btn--primary" data-a="msg"><i data-ui-icon="chat"></i>${p.s === 'ok' ? 'Message' : 'Leave a message'}</button>${p.s === 'ok' ? '<button class="ui-btn" data-a="call"><i data-ui-icon="phone"></i>Call</button>' : `<button class="ui-btn" data-a="tell" aria-pressed="${!!p.tell}">${p.tell ? '<i data-ui-icon="check"></i>I will be told' : `Tell me when ${p.s === 'off' ? 'on' : 'free'}`}</button>`}`;
+    $('card').innerHTML = `<div class="hd">${av(p.n, p.c, p.s, 'ui-avatar--xl')}<div><h2>${esc(p.n)}</h2><p>${p.r}</p></div></div><div class="st"><b>${esc(p.b)}</b><span class="ui-muted">${esc(p.w)}</span></div>${p.me ? `<div class="ui-field"><label class="ui-label" for="mine">Your status</label><span class="ui-select"><select id="mine"><option value="ok">Available</option><option value="busy">Busy for 1 hour</option><option value="dnd">Do not disturb for 1 hour</option><option value="away">Away for 30 minutes</option></select></span></div>` : write ? `<form class="msg" id="f"><textarea class="ui-textarea" id="t" aria-label="Message to ${esc(p.n)}" aria-describedby="t-h" placeholder="Write to ${f(p)}"></textarea><p class="ui-help" id="t-h" style="margin:0">${p.see}</p><div class="ui-row"><button class="ui-btn" type="button" data-a="no">Back</button><button class="ui-btn ui-btn--primary">Send</button></div></form>` : `<div class="acts">${main}</div>`}<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd class="ui-num">${p.ph}</dd></div><div><dt>Place</dt><dd>${p.where}</dd></div>${p.me ? '' : `<div><dt>Reports to</dt><dd>${p.boss}</dd></div>`}</dl>`;
+    if (p.me) $('mine').value = p.s; if (write) $('t').value = drafts[i] || '';
+  }
+  const go = (k) => { i = k; write = false; list(); card(); };
+  $('ps').onclick = (e) => { const b = e.target.closest('button'); if (b) { go(+b.dataset.k); $('ps').querySelectorAll('button')[i].focus(); } };
+  $('card').onclick = (e) => { const b = e.target.closest('[data-a]'); if (!b) return; const p = PS[i], a = b.dataset.a; if (a === 'msg') { write = true; card(); $('t').focus(); } if (a === 'no') { write = false; card(); $('card').querySelector('[data-a=msg]').focus(); } if (a === 'to') { go(+b.dataset.k); write = true; card(); $('t').focus(); } if (a === 'tell') { p.tell = !p.tell; card(); $('card').querySelector('[data-a=tell]').focus(); } if (a === 'call') ui.toast(`Calling ${f(p)}`, { action: 'Hang up', onAction() {} }); };
+  $('card').addEventListener('input', (e) => { if (e.target.id === 't') drafts[i] = e.target.value; });
+  $('card').addEventListener('change', (e) => { if (e.target.id !== 'mine') return; const p = PS[i], v = e.target.value; p.s = v; p.b = { ok: 'Available', busy: 'Busy until 11:40 am', dnd: 'Do not disturb until 11:40 am', away: 'Away until 11:10 am' }[v]; p.w = v === 'ok' ? 'Until your next meeting at 2:00 pm' : 'Then available again by itself'; list(); card(); $('mine').focus(); });
+  $('card').addEventListener('submit', (e) => { e.preventDefault(); if (!$('t').value.trim()) return $('t').focus(); drafts[i] = ''; write = false; card(); $('card').querySelector('.acts button').focus(); ui.toast(PS[i].s === 'ok' ? `Sent to ${f(PS[i])}` : `Sent. ${PS[i].see.split('. Is')[0].replace(/\.$/, '')}.`, { kind: 'good' }); });
+  document.addEventListener('ui:state', () => queueMicrotask(() => { go({ available: 1, 'do-not-disturb': 2, 'other-time-zone': 3, 'on-leave': 4, yours: 5 }[ui.state] || 0); if (ui.state === 'writing') { write = true; card(); } }));
+})();
+</script>
+</body>
+</html>

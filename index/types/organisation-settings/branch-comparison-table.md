@@ -81,3 +81,4 @@ Choose the branch at the top. The table keeps three columns: setting, main, this
 
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - [Automatic rates with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/rates-zones/automatic-with-overrides.md) in Shipping zones and tax rates: Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
+- Alternative to [Settings inherited from the parent](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/inherited-settings.md) in Client accounts: Set it once for all accounts. Each setting says where it comes from and who has their own.

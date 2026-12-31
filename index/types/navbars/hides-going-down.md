@@ -3,7 +3,7 @@
 
 The bar slides away as you scroll down and is back as soon as you scroll up.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists, feeds, product pages and articles, above all on phones, where 60 px of bar is a tenth of the screen.
@@ -80,3 +80,4 @@ The same, and worth the most here: 60 px with the logo and a Menu button. The me
 - [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 - [Simple navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- Alternative to [Floating navbar (pill header)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/floating-bar.md): A rounded bar with space around it; the page runs on behind and beside it.

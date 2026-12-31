@@ -4,26 +4,30 @@
 Write to many people at once, or in steps over time, without a mistake that cannot be taken back.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: email campaign, newsletter, campaign wizard, drip sequence, drip campaign, email series, welcome series, email builder, drag and drop email editor, bulk email, mass email, broadcast, email marketing, marketing calendar, content calendar, send approval, mailout.
+7 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: email campaign, newsletter, campaign wizard, drip sequence, drip campaign, email series, welcome series, email builder, drag and drop email editor, bulk email, mass email, broadcast, email marketing, marketing calendar, content calendar, send approval, mailout, preheader, email preheader, subject line, subject line tester, preview text, inbox preview, A/B test subject, marketing plan, campaign budget, marketing budget, marketing timeline.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If you need one page to write to many customers now and then: **Campaign checklist setup** (`who-what-when`). It shows what is ready and what is missing, in any order.
+- If emails arrive but few people open them: **Subject and preview text with inbox preview** (`subject-and-preview-line`). You see your two lines as people do, and can test two versions.
 - If the email needs pictures, products and a button: **Block email editor** (`built-in-blocks`). Blocks keep it whole on phones and in every mail app.
 - If everybody should get the same emails, counted from their own start: **Drip sequence builder** (`steps-over-days`). One line shows every email, the wait before it and who is in it.
 - If one person prepares and another is responsible, or a mistake would be costly: **Approve and send** (`standby-then-go`). Saying yes and sending are two acts, and sending can be stopped.
 - If several campaigns a month reach the same people: **Campaign calendar** (`campaign-calendar`). It counts how many emails one person gets each week.
+- If the question is what each month costs, over all channels: **Marketing plan with budget** (`marketing-plan-with-budget`). Bars carry their money, and a month that is over shows at once.
 
 ## Compare
 
 | Option | What you see first | What it is for | Mistakes it prevents | On a phone | Work to build |
 |---|---|---|---|---|---|
 | Campaign checklist setup | Five parts, ready or not | One send, start to finish | Wrong list, missing subject, night sending | Good, all of it | Medium: live recipient count |
+| Subject and preview text with inbox preview | Your two lines in an inbox | The words that get it opened | Subject cut off, empty preview text | Good, with the phone inbox | Low, medium with the test |
 | Block email editor | The email itself | How the email looks | Broken layout, missing descriptions | Small changes, not a new design | High: editor and mail-safe output |
 | Drip sequence builder | A line of days | Emails counted from a start | Emailing somebody who already ordered | Good for reading and wording | High: scheduling per person |
 | Approve and send | The finished email and one question | The last yes, and the send | Sending by accident or too early | Very good | Medium: slow start and stop |
 | Campaign calendar | A month of campaigns | When each one goes out | Too many emails to one person | A list by week | Medium: counting overlaps |
+| Marketing plan with budget | Six months and their money | What runs when, for how much | Spending more than the month has | A list by month | Medium |
 
 ## Options
 
@@ -32,25 +36,35 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing. Best for: Newsletters, offers and announcements that one person sends a few times a month. Avoid when: The same emails go to each new customer (use a sequence), or a second person has to agree first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/who-what-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/who-what-when-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/who-what-when.html)
 
-### 2. Block email editor (`built-in-blocks`)
+### 2. Subject and preview text with inbox preview (`subject-and-preview-line`)
+
+Two fields beside a mock inbox: see the cut-off on a phone, and test two versions. Best for: Any email to more than a few people, on its own page or as the subject step of a campaign. Avoid when: The email is personal, or goes to people who must open it anyway, such as a receipt. A plain subject field will do.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/subject-and-preview-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/subject-and-preview-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/subject-and-preview-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/subject-and-preview-line.html)
+
+### 3. Block email editor (`built-in-blocks`)
 
 Build the email from blocks: add, drag and type right in it, with settings at the side. Best for: Newsletters and offers with pictures, products and buttons, made by people who do not write code. Avoid when: A short personal letter, or emails that developers keep as templates.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/built-in-blocks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/built-in-blocks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/built-in-blocks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/built-in-blocks.html)
 
-### 3. Drip sequence builder (`steps-over-days`)
+### 4. Drip sequence builder (`steps-over-days`)
 
 Emails on a line of days, with the wait before each, who is waiting, and what ends it. Best for: Welcome emails, trial tips, follow-ups after a quote, and reminders that start with something a person does. Avoid when: News for everybody on one day, or paths that split and do more than send email (use an automation builder).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/steps-over-days.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/steps-over-days-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/steps-over-days.html)
 
-### 4. Approve and send (`standby-then-go`)
+### 5. Approve and send (`standby-then-go`)
 
 Approve first, then send in a separate step that starts slowly and can be stopped. Best for: Large or delicate mailings, and teams where one person writes and another is responsible. Avoid when: Small regular newsletters by one person: the second step only slows them down.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/standby-then-go.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/standby-then-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/standby-then-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/standby-then-go.html)
 
-### 5. Campaign calendar (`campaign-calendar`)
+### 6. Campaign calendar (`campaign-calendar`)
 
 All campaigns on a month; drag to move them, and see how many emails one person gets. Best for: Teams that send several campaigns a month to lists that overlap. Avoid when: One newsletter a month, or messages that start with each person: a list or a sequence says more.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/campaign-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/campaign-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/campaign-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/campaign-calendar.html)
+
+### 7. Marketing plan with budget (`marketing-plan-with-budget`)
+
+Campaigns as bars over six months, with the money of each month above them. Drag and it adds up. Best for: A shop or marketing team that plans ads, print, events and email for a quarter or half a year against a fixed budget. Avoid when: You only send emails: use the campaign calendar. Or money is booked per invoice and account: that belongs in budgets and forecasts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/marketing-plan-with-budget.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/marketing-plan-with-budget.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/previews/marketing-plan-with-budget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/campaigns/marketing-plan-with-budget.html)
 
 ## Pitfalls
 
@@ -64,9 +78,10 @@ All campaigns on a month; drag to move them, and see how many emails one person 
 - A series that goes on selling to somebody who has already bought or answered.
 - A design that says everything in one picture. With pictures off there is nothing left to read.
 - Changing a running series without asking what happens to the people inside it.
+- A limit of letters for the subject. Letters differ in width and mail apps differ too: show the cut on a real list.
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Newsletters and promotion emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails.md), [Customer, company and lead lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-lists.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md), [Answering the reviews you receive](https://mj1618.github.io/handfeel-ux-atlas/index/types/review-management.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=campaigns. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.json

@@ -1,6 +1,6 @@
 # State
 
-As of 2026-12-31. **Nothing is half finished.** All work is on `main`, GitHub's check passes, and nothing waits in a branch or pull request. 406 web types with 2,822 options and 301 device components are built.
+As of 2026-12-31. **A building wave is running** (started 2026-12-31): the 34 types and 56 options in `backlog.json`, in runs of at most 9 agents, and beside it round 6 of widening the map. What is still open of it: `node scripts/status.mjs --build`. Unfinished folders in `web/` belong to it. 406 web types with 2,822 options and 301 device components are built.
 
 **Where the work stands**
 - **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose. **Reviewing** has to be done again: see the next point.

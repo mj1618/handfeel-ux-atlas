@@ -84,6 +84,7 @@ The question stands above the photo and name, and an open row fills the width wi
 - [Contact by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
 - [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
 - [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- Alternative to [Team status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/team-status-board.md) in Status and availability: The whole team sorted by who can answer now, later today or not today.
 
 ## Tested by agents, not by people
 

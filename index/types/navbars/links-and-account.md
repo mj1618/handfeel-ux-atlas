@@ -3,7 +3,7 @@
 
 Logo, a few links with the current one marked, and your account on the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium products and sites whose main pages fit in one line.
@@ -94,6 +94,7 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 - [Top navigation layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
 - Alternative to [Utility bar above the menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/utility-bar-on-top.md): A thin row on top holds help, phone, language and account; the main menu sits below it.
 - Alternative to [Hide-on-scroll navbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/hides-going-down.md): The bar slides away as you scroll down and is back as soon as you scroll up.
+- Alternative to [Floating navbar (pill header)](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars/floating-bar.md): A rounded bar with space around it; the page runs on behind and beside it.
 
 ## Tested by agents, not by people
 

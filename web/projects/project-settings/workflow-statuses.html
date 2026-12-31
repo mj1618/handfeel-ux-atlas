@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow statuses in groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.ui-page { max-width: 760px; margin-inline: auto; width: 100%; }
+.mini { display: flex; gap: 8px; padding: 12px; border-radius: var(--r-lg); background: var(--bg); overflow-x: auto; } .mini li { flex: 1 0 104px; min-width: 0; display: grid; gap: 6px; align-content: start; font-size: var(--fs-13); line-height: 18px; } .mini b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .mini i { height: 14px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); }
+.groups { display: grid; gap: 28px; } .gh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .gh h2 { font-size: var(--fs-14); line-height: 20px; } .gh p { flex: 1; font-size: var(--fs-13); color: var(--text-muted); } .colh { font-size: var(--fs-13); color: var(--text-muted); margin-right: 44px; white-space: nowrap; }
+.row { position: relative; display: flex; align-items: center; gap: 4px; min-height: 52px; border-bottom: 1px solid var(--line); background: var(--surface); } .row.is-drag { z-index: 2; box-shadow: var(--shadow); border-radius: var(--r-md); }
+.grip { flex: none; width: 32px; min-height: 40px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; border-radius: var(--r-md); } .grip:hover { background: var(--wash-1); } .is-drag .grip { cursor: grabbing; }
+.nm { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .nm button { min-height: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: text; overflow-wrap: anywhere; } .nm button:hover { border-color: var(--line-field); } .nm .ui-input { max-width: 240px; padding-inline: 8px; }
+.n { flex: none; width: 64px; text-align: right; color: var(--text-muted); } .row .ui-switch { margin: 0 12px 0 20px; flex: none; }
+.drop { position: fixed; height: 2px; background: var(--accent); z-index: 5; pointer-events: none; }
+.addb { justify-self: start; margin-top: 4px; }
+.addf { display: flex; gap: 8px; padding: 8px 0 0 32px; } .addf .ui-input { max-width: 240px; }
+@media (max-width: 640px) { .n { width: auto; } .row .ui-switch { margin: 0 4px 0 12px; } .grip { width: 36px; min-height: 44px; } .nm button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#project">Customer portal</a></li><li><a href="#settings">Settings</a></li><li aria-current="page">Statuses</li></ol></nav><div class="ui-pagehead__title"><h1>Statuses</h1></div></header>
+  <div id="note"></div>
+  <section aria-label="Columns on the board"><ul class="mini" id="mini" tabindex="0" aria-label="Columns on the board"></ul></section>
+  <div class="groups" id="groups"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<dialog class="ui-dialog ui-dialog--sm" id="del"></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const G = [['open', 'Not started', 'Waiting'], ['active', 'Active', 'Counts as work in progress'], ['done', 'Finished', 'Leaves everybody’s list']];
+const tasks = (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`;
+let L, first, adding = '', ro = false, cur;
+const start = () => [['backlog', 'Backlog', 'open', 8, 0], ['todo', 'To do', 'open', 9, 1], ['doing', 'In progress', 'active', 6, 1], ['review', 'In review', 'active', 4, 1], ['done', 'Done', 'done', 31, 1], ['cancel', 'Cancelled', 'done', 3, 0]].map(([id, n, g, c, b]) => ({ id, n, g, c, b: !!b }));
+const of = (g) => L.filter((s) => s.g === g);
+function draw() {
+  $('#mini').innerHTML = L.filter((s) => s.b).map((s) => `<li><b>${E(s.n)}</b>${'<i></i>'.repeat(Math.min(4, Math.max(1, Math.ceil(s.c / 4))))}</li>`).join('') || '<li>No column is on. The board is empty.</li>';
+  $('#groups').innerHTML = G.map(([g, t, w], gi) => `<section aria-labelledby="g-${g}"><div class="gh"><h2 id="g-${g}">${t}</h2><p>${w}</p>${gi ? '' : '<span class="colh">On the board</span>'}</div><ol class="lst" data-g="${g}">${of(g).map((s) => `<li class="row" data-id="${s.id}">${ro ? '' : `<button class="grip" aria-label="Move ${E(s.n)}. Up and down arrow keys" data-f="grip">${ui.icon('grip')}</button>`}<div class="nm">${ro ? `<b>${E(s.n)}</b>` : `<button data-f="name" aria-label="${E(s.n)}. Rename">${E(s.n)}</button>`}${s.id === first ? '<span class="ui-badge">New tasks start here</span>' : ''}</div><span class="n ui-num" aria-label="${tasks(s.c)}">${s.c}</span><input class="ui-switch" type="checkbox" role="switch" data-f="board" aria-label="${E(s.n)} on the board"${s.b ? ' checked' : ''}${ro ? ' disabled' : ''}>${ro ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-f="more" data-ui-menu="more" data-ui-align="end" aria-label="More for ${E(s.n)}">${ui.icon('more')}</button>`}</li>`).join('')}</ol>${ro ? '' : adding === g ? `<form class="addf" novalidate><input class="ui-input" id="new" maxlength="30" aria-label="Name of the new status" placeholder="Name of the status" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form>` : `<button class="ui-btn ui-btn--ghost addb" data-add="${g}">${ui.icon('plus')}Add status</button>`}</section>`).join(''); }
+const f = (id, k) => $(`[data-id="${id}"] [data-f="${k}"]`)?.focus({ preventScroll: true });
+function change(fn, msg, id, k) { const old = L.map((s) => ({ ...s })), of1 = first; fn(); draw(); if (id) f(id, k); if (msg) ui.toast(msg, { action: 'Undo', ms: 10000, onAction() { L = old; first = of1; draw(); } }); }
+function move(id, g, i) { const s = L.find((x) => x.id === id), from = s.g; if (from !== g && of(from).length === 1) { ui.toast(`${G.find((x) => x[0] === from)[1]} needs at least one status`, { kind: 'warn' }); f(id, 'grip'); return; }
+  if (id === first && g !== 'open') { ui.toast('New tasks start here, so it stays in Not started. Choose another start first.', { kind: 'warn' }); f(id, 'grip'); return; }
+  const was = L.map((x) => x.id).join(); change(() => { L.splice(L.indexOf(s), 1); s.g = g; const rest = Object.fromEntries(G.map(([k]) => [k, of(k)])); rest[g].splice(i, 0, s); L = G.flatMap(([k]) => rest[k]); }, from !== g ? `${s.n}: its ${tasks(s.c)} now count${s.c === 1 ? 's' : ''} as ${G.find((x) => x[0] === g)[1].toLowerCase()}` : '', id, 'grip');
+  if (was !== L.map((x) => x.id).join() || from !== g) ui.say(`${s.n}, number ${of(g).indexOf(s) + 1} of ${of(g).length} in ${G.find((x) => x[0] === g)[1]}`); }
+function step(id, d) { const s = L.find((x) => x.id === id), gi = G.findIndex((x) => x[0] === s.g), i = of(s.g).indexOf(s) + d; if (i < 0) { if (gi) move(id, G[gi - 1][0], of(G[gi - 1][0]).length); } else if (i >= of(s.g).length) { if (gi < 2) move(id, G[gi + 1][0], 0); } else move(id, s.g, i); }
+// Drag a row by its handle: the row follows, a line shows where it lands, Escape puts it back. drop(id, group, index)
+function dragging(root, rowSel, listSel, drop) { let d = null; const line = document.createElement('div'); line.className = 'drop'; line.hidden = true; document.body.append(line);
+  const end = (go) => { if (!d) return; const x = d; d = null; line.hidden = true; x.row.style.transform = ''; x.row.classList.remove('is-drag'); if (go && x.to) drop(x.row.dataset.id, x.to.list.dataset.g, x.to.i); };
+  root.addEventListener('pointerdown', (e) => { const h = e.target.closest('.grip'); if (!h || e.button) return; e.preventDefault(); h.focus({ preventScroll: true }); const row = h.closest(rowSel); h.setPointerCapture(e.pointerId); d = { row, y: e.clientY, s: scrollY, to: null }; row.classList.add('is-drag'); });
+  root.addEventListener('pointermove', (e) => { if (!d) return; if (e.clientY < 60) scrollBy(0, -12); else if (e.clientY > innerHeight - 60) scrollBy(0, 12); d.row.style.transform = `translateY(${e.clientY - d.y + scrollY - d.s}px)`; if (Math.abs(e.clientY - d.y) < 4) return;
+    let best = null; $$(listSel, root).forEach((list) => { const rs = $$(rowSel, list).filter((r) => r !== d.row); for (let i = 0; i <= rs.length; i++) { const b = i < rs.length ? rs[i].getBoundingClientRect().top : rs.length ? rs[i - 1].getBoundingClientRect().bottom : list.getBoundingClientRect().top + 4, off = Math.abs(b - e.clientY); if (!best || off < best.off) best = { off, y: b, list, i }; } });
+    d.to = best; const r = best.list.getBoundingClientRect(); Object.assign(line.style, { left: `${r.left}px`, width: `${r.width}px`, top: `${best.y - 1}px` }); line.hidden = false; });
+  root.addEventListener('pointerup', () => end(true)); root.addEventListener('pointercancel', () => end(false)); addEventListener('keydown', (e) => { if (d && e.key === 'Escape') { e.stopPropagation(); end(false); } }, true); }
+dragging($('#groups'), '.row', '.lst', move);
+$('#groups').addEventListener('keydown', (e) => { const h = e.target.closest('.grip'); if (h && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); step(h.closest('.row').dataset.id, e.key === 'ArrowUp' ? -1 : 1); } if (e.target.id === 'new' && e.key === 'Escape') { const g = adding; adding = ''; draw(); $(`[data-add="${g}"]`).focus(); } });
+$('#groups').addEventListener('change', (e) => { if (e.target.dataset.f !== 'board') return; const s = L.find((x) => x.id === e.target.closest('.row').dataset.id); s.b = e.target.checked; draw(); f(s.id, 'board'); });
+$('#groups').addEventListener('click', (e) => { const a = e.target.closest('[data-add]'); if (a) { adding = a.dataset.add; draw(); $('#new').focus(); return; } const n = e.target.closest('[data-f="name"]'); if (n) rename(n.closest('.row').dataset.id); const m = e.target.closest('[data-f="more"]'); if (m) cur = m.closest('.row').dataset.id; });
+$('#groups').addEventListener('submit', (e) => { e.preventDefault(); const n = $('#new').value.trim(); if (!n) return $('#new').focus(); if (taken(n)) { ui.toast(`There is already a status called ${n}`, { kind: 'warn' }); return $('#new').select(); } const g = adding, id = `n${Date.now()}`; L.splice(L.lastIndexOf(of(g).at(-1)) + 1, 0, { id, n, g, c: 0, b: true }); draw(); $('#new').focus(); ui.say(`${n} added`); });
+const taken = (n, id) => L.some((s) => s.id !== id && s.n.toLowerCase() === n.toLowerCase());
+function rename(id) { const s = L.find((x) => x.id === id), b = $(`[data-id="${id}"] [data-f="name"]`); b.outerHTML = `<input class="ui-input" id="ren" maxlength="30" value="${E(s.n)}" aria-label="Name of the status">`; const i = $('#ren'); i.focus(); i.select(); let over = false;
+  const fin = (ok, back) => { if (over) return; const v = i.value.trim(); if (ok && v && taken(v, id)) { ui.toast(`There is already a status called ${v}`, { kind: 'warn' }); if (back) return i.select(); } else if (ok && v && v !== s.n) { over = true; const o = s.n; change(() => { s.n = v; }, `${o} is now ${v} on ${tasks(s.c)}`, back && id, 'name'); return; } over = true; draw(); if (back) f(id, 'name'); };
+  i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); fin(true, true); } if (e.key === 'Escape') { e.preventDefault(); fin(false, true); } }); i.addEventListener('blur', () => fin(true, false)); }
+const fill = (e) => { const b = e.target.closest?.('[data-f="more"]'); if (!b) return; cur = b.closest('.row').dataset.id; const s = L.find((x) => x.id === cur), alone = of(s.g).length === 1, st = s.id === first;
+  $('#more').innerHTML = `<button class="ui-menu__item" data-a="ren"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item" data-a="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-a="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button>${s.g === 'open' && !st ? '<button class="ui-menu__item" data-a="first"><i data-ui-icon="flag"></i><span>New tasks start here</span></button>' : ''}<div class="ui-menu__sep"></div>${alone || st ? `<div class="ui-menu__label">${st ? 'New tasks start here, so it cannot be deleted' : 'The last one in its group cannot be deleted'}</div>` : '<button class="ui-menu__item ui-menu__item--danger" data-a="del"><i data-ui-icon="trash"></i><span>Delete</span></button>'}`; };
+document.addEventListener('pointerdown', fill, true); document.addEventListener('keydown', fill, true);
+$('#more').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const id = cur, s = L.find((x) => x.id === id); ui.hide($('#more'));
+  if (a === 'ren') setTimeout(() => rename(id)); if (a === 'up' || a === 'down') step(id, a === 'up' ? -1 : 1); if (a === 'first') change(() => { first = id; }, `New tasks start in ${s.n}`, id, 'more'); if (a === 'del') remove(id); });
+function remove(id) { const s = L.find((x) => x.id === id); if (!s.c) return change(() => { L.splice(L.indexOf(s), 1); }, `${s.n} deleted`);
+  const near = of(s.g).find((x) => x !== s) || L.find((x) => x !== s);
+  $('#del').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete ${E(s.n)}?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="to">Move its ${tasks(s.c)} to</label><span class="ui-select"><select id="to">${L.filter((x) => x !== s).map((x) => `<option value="${x.id}"${x === near ? ' selected' : ''}>${E(x.n)}</option>`).join('')}</select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Delete and move ${tasks(s.c)}</button></div>`; ui.open('del');
+  $('#del').onclose = () => { if ($('#del').returnValue !== 'yes') return f(id, 'more'); const t = L.find((x) => x.id === $('#to').value); change(() => { t.c += s.c; L.splice(L.indexOf(s), 1); }, `${s.n} deleted. ${tasks(s.c)} moved to ${t.n}`, t.id, 'name'); }; }
+document.addEventListener('ui:state', () => { const s = ui.state; L = start(); first = 'todo'; adding = ''; ro = s === 'no-permission'; $('#note').innerHTML = ro ? '<p class="ui-muted">Only the project lead can change these. Priya Raghunathan leads this project.</p>' : ''; if (s === 'adding') adding = 'active'; draw();
+  setTimeout(() => { if (s === 'adding') $('#new').focus({ preventScroll: true }); if (s === 'renaming') rename('review'); if (s === 'deleting') remove('review'); }, 60); });
+</script>
+</body>
+</html>

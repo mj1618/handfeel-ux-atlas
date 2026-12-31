@@ -3,8 +3,8 @@
 
 Show people where they are, and take them a level up, back, or to a part of the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next, dropdown breadcrumbs, sibling navigation, chapter navigation, recently viewed, recent items, recent records, history menu, resume draft, unfinished work.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: wayfinding/link-to-a-heading.
+9 options, most useful first. Usefulness 79 of 100, which is how likely a normal product needs this. Also called: breadcrumbs, breadcrumb trail, back link, back button, table of contents, TOC, on this page, in-page navigation, anchor navigation, scrollspy, section nav, jump links, skip link, previous and next, dropdown breadcrumbs, sibling navigation, chapter navigation, recently viewed, recent items, recent records, history menu, resume draft, unfinished work, heading anchor link, permalink, heading with anchor, hash link button, deep link to heading, section link, anchor target, copy link to section.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people leave a long form to set up or look up something on another page: **Return to draft bar** (`return-to-draft-bar`). One press leads back to the field they left, with the draft intact.
 - If people check the same page for one customer or project after another: **Breadcrumbs with dropdowns** (`breadcrumb-dropdowns`). Two presses change the customer and keep the page. Plain breadcrumbs take three.
 - If a long guide is read in order, or search brings people straight to one part: **Guide split into pages** (`guide-in-pages`). Short pages, and the next part is named where the text ends.
+- If people send each other to one part of a long page: **Link to a heading (anchor link)** (`link-to-a-heading`). The link opens at the right heading instead of "scroll down to Sick leave".
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Return to draft bar | What you left unfinished | 1 press to that form | A 60 px bar, only then | Long forms with settings elsewhere | Sits above the bottom bar |
 | Breadcrumbs with dropdowns | What else is at each level | 2 presses to a sibling | One line | Records with the same pages | One line opens a sheet |
 | Guide split into pages | Which part, and what is next | 1 press to any part | List on top, two links | 4 to 20 parts | List folds, Next comes first |
+| Link to a heading (anchor link) | Which part the link meant | 1 press, from anywhere | One icon beside a heading | Pages that people quote | Icon always shown, 44 px |
 
 ## Options
 
@@ -73,6 +75,11 @@ Each level has a menu, so you can switch customer and stay on the same page. Bes
 One part per page, with a list of parts on top and the next part named at the end. Best for: Guides, courses and manuals read in order, or where search brings people straight to one part. Avoid when: People skim across parts or search inside the text: one page with a contents list is better. In the test: Short and calm: one part, then the name of the next. You always know it is part 4 of 14.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/guide-in-pages.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/guide-in-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/guide-in-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/guide-in-pages.html)
 
+### 9. Link to a heading (anchor link) (`link-to-a-heading`)
+
+A link icon beside each heading copies an address that opens the page right there. Best for: Handbooks, help, policies, specifications: pages that people quote to each other. Avoid when: The page is shorter than two screens, or its parts have no lasting names.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/link-to-a-heading.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/link-to-a-heading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/previews/link-to-a-heading-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/wayfinding/link-to-a-heading.html)
+
 ## Pitfalls
 
 - Breadcrumbs that show where somebody has been. They show where the page is; history belongs to the back link or the recent menu.
@@ -87,6 +94,7 @@ One part per page, with a list of parts on top and the next part named at the en
 - Two sticky bars on top of each other.
 - A recent list that also counts menu pages. Ten rows of "Invoices" and "Customers" push the records out.
 - A return bar after every half-typed box. It needs a threshold, and it goes as soon as the work is saved or deleted.
+- A renamed heading that breaks every link to it. Keep the old name working.
 
 ## Test results
 
@@ -121,6 +129,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Accordions and show more](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=wayfinding. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.json

@@ -4,13 +4,13 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
-| Dashboards `dashboards` | page | 86 | reviewed | `dashboards` | 8 of 8 | Several figures and charts on one page for one purpose |
-| App home pages `app-home-pages` | page | 82 | reviewed | `app-home-pages` | 8 of 10 | The first page after sign-in: carry on, or see what is new |
+| Dashboards `dashboards` | page | 86 | reviewed | `dashboards` | 8 of 9 | Several figures and charts on one page for one purpose |
+| App home pages `app-home-pages` | page | 82 | reviewed | `app-home-pages` | 8 of 11 | The first page after sign-in: carry on, or see what is new |
 | Bar chart `bar-chart` | component | 82 | reviewed | `bar-share-charts` | 2 of 5 | Compare amounts between things by length of bar |
 | Line chart `line-chart` | component | 81 | reviewed | `trend-charts` | 3 of 6 | See how one or more figures change over time |
 | Dashboard time range picker `dashboard-time-range-picker` | component | 78 | reviewed | `date-ranges` | 1 of 7 | Set one period for every chart on the page |
 | Chart tooltip `chart-tooltip` | component | 76 | built | `chart-legends-tooltips` | 3 of 5 | Exact values at the point under the pointer or finger |
-| Dashboard filter bar `dashboard-filter-bar` | component | 76 | reviewed | `table-filters` | 0 of 4 | One set of choices that narrows every chart on the page |
+| Dashboard filter bar `dashboard-filter-bar` | component | 76 | reviewed | `table-filters` | 0 of 7 | One set of choices that narrows every chart on the page |
 | Chart legend `chart-legend` | component | 75 | built | `chart-legends-tooltips` | 3 of 4 | Says which colour is which series, and hides or shows them |
 | Chart card `chart-card` | component | 72 | built | `chart-cards` | 4 of 4 | Frame for one chart: finding as title, figure, period and menu |
 | Sparkline `sparkline` | element | 68 | reviewed | `stat-tiles` | 0 of 5 | A tiny chart beside a figure or in a table cell, to show its course |
@@ -305,6 +305,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | User growth accounting chart `user-growth-accounting-chart` | component | 20 | mapped |  | 0 of 1 | New, returning, revived and lost users per period |
 | Cheapest hours chart `cheapest-hours-chart` | component | 19 | mapped |  | 0 of 2 | When power is cheap or clean, now and tomorrow |
 | Density plot `density-plot` | component | 19 | mapped |  | 0 of 2 | Smooth curve of how values are spread |
+| Home energy balance `home-energy-balance` | screen | 19 | mapped |  | 0 of 2 | Over a day, month or year: power made, used at once, stored, bought and sold, and what was saved |
 | Host map `host-map` | component | 19 | mapped |  | 0 of 2 | Many machines as coloured cells |
 | Learning curve `learning-curve` | component | 19 | mapped |  | 0 of 2 | A model's error by training step |
 | Live visitor map `live-visitor-map` | component | 19 | mapped |  | 0 of 5 | Where people are right now on a map or globe |
@@ -362,6 +363,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Copy chart to slides `copy-chart-to-slides` | flow | 16 | mapped |  | 0 of 2 | Put a chart into a deck or document that updates |
 | Dashboard as code `dashboard-as-code` | screen | 16 | mapped |  | 0 of 2 | Edit a board as text, with history |
 | Daylight arc `daylight-arc` | component | 16 | reviewed | `solar-crown-time-scrubber` | 0 of 7 | Sunrise, sunset and where the sun is now |
+| Effect of a launch report `effect-of-a-launch-report` | screen | 16 | mapped |  | 0 of 2 | Compares people who took up something new with those who did not, before and after its start |
 | Forest plot `forest-plot` | component | 16 | mapped |  | 0 of 2 | Results of many studies and the pooled effect |
 | Horizon chart `horizon-chart` | component | 16 | mapped |  | 0 of 2 | Tall lines folded into thin rows to compare many |
 | Huge scatter plot `huge-scatter-plot` | component | 16 | mapped |  | 0 of 3 | Move through a great many points without waiting |
@@ -384,6 +386,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Voting record `voting-record` | page | 16 | mapped |  | 0 of 2 | How a member voted, by subject |
 | Yearly goal meter for hours `yearly-goal-meter-for-hours` | component | 16 | mapped |  | 0 of 2 | Billed hours against the yearly goal |
 | State diagram `state-diagram` | component | 15 | mapped |  | 0 of 4 | States and what moves between them |
+| Work in progress by step `work-in-progress-by-step` | component | 15 | mapped |  | 0 of 2 | Bars per product: how many are ordered, through each work step, and finished |
 | Body heat map `body-heat-map` | component | 14 | reviewed | `muscle-recovery-map` | 0 of 2 | A body picture with areas coloured by load or pain |
 | Circle packing `circle-packing` | component | 14 | mapped |  | 0 of 2 | Circles in circles for groups within groups |
 | Clustered heat map `clustered-heat-map` | component | 14 | mapped |  | 0 of 1 | Rows and columns grouped with trees at the edges |

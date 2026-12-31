@@ -89,6 +89,7 @@ One column: photo and name, two buttons, the planned change, tabs that scroll si
 - [Customer profile with highlights](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
 - [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+- Alternative to [Profile card with state](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/profile-card.md) in Status and availability: One person’s facts and present state, with the button that makes sense right now.
 
 ## Tested by agents, not by people
 

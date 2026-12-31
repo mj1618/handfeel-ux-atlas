@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices per currency</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .r { text-align: right; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; } .head .sub { flex-basis: 100%; margin-top: -6px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+.h { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+.top { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; } .top .ui-field { width: 190px; }
+.c { width: 100%; border-collapse: collapse; } .c th { padding: 0 12px 8px; border-bottom: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; } .c td { padding: 10px 12px; border-bottom: 1px solid var(--line); } .c :is(th, td):first-child { padding-left: 0; } .c :is(th, td):last-child { padding-right: 0; } .c .r { text-align: right; } .c td.r { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c .ui-control { width: 148px; margin-left: auto; } .c .is-auto .ui-input { color: var(--text-muted); } .c b { font-weight: var(--fw-medium); } .c small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .c .st { min-width: 170px; } .c .off { color: var(--warn); font-weight: var(--fw-medium); }
+.end-row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between; } .end-row .ui-field { width: 240px; }
+@media (max-width: 640px) { .c, .c tbody { display: block; } .c thead { display: none; } .c tr { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .c td { padding: 0; border: 0; } .c td.r { text-align: left; white-space: normal; } .c .in { grid-column: 2; grid-row: 1 / 3; } .c .rate { display: none; } .c .dif { grid-column: 1; } .c .st { grid-column: 1 / -1; } .c .st:empty { display: none; } .top .ui-field, .end-row .ui-field { flex: 1 1 140px; width: auto; min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1>Prices per currency</h1><div class="end"><button class="ui-btn ui-btn--primary" type="button" id="save" data-ui-key="mod+s">Save prices</button></div></header>
+  <span class="ui-segment" role="group" aria-label="Plan" id="plan" style="justify-self:start"><button type="button" aria-pressed="false" data-value="0">Starter</button><button type="button" aria-pressed="true" data-value="1">Team</button><button type="button" aria-pressed="false" data-value="2">Business</button></span>
+  <div class="top"><div class="ui-field"><label class="ui-label" for="base">Price per user a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="base" inputmode="decimal"><span class="ui-control__affix">AUD</span></div></div>
+    <div class="ui-field"><label class="ui-label" for="round">Round the others to</label><span class="ui-select"><select id="round"><option value="1">Whole amounts</option><option value="9">Ending in 5 or 9</option><option value="x">Exact amounts</option></select></span></div></div>
+  <div class="ui-alert ui-alert--warn" id="stale" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Today's rates did not load</p><p>These are from 21 Dec. Your prices can still be saved.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Try again</button></div>
+  <table class="c" id="c"><caption class="ui-sr">Price in each currency</caption><thead><tr><th>Currency</th><th class="r rate" id="rh">Rate on 28 Dec</th><th class="r">Customers pay</th><th class="r">Against your AUD price</th><th></th></tr></thead><tbody id="cb"></tbody></table>
+  <div class="end-row"><button class="ui-btn ui-btn--lg" type="button" data-ui-menu="more-c"><i data-ui-icon="plus"></i>Add a currency</button><div class="ui-field"><label class="ui-label" for="rest">Everyone else pays in</label><span class="ui-select"><select id="rest"></select></span></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more-c" popover></div>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const num = (s) => { const t = String(s).replace(/[,\s$%]/g, ''); return t === '' || !isFinite(+t) ? null : +t; };
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+// Larkdesk: what each plan costs outside Australia. A price either follows the rate or stays as typed.
+const C = { USD: ['US dollar', '$', 0.66], EUR: ['Euro', '€', 0.6], GBP: ['British pound', '£', 0.52], NZD: ['New Zealand dollar', '$', 1.09], JPY: ['Japanese yen', '¥', 98.4], CAD: ['Canadian dollar', '$', 0.91], SGD: ['Singapore dollar', '$', 0.86], CHF: ['Swiss franc', 'Fr', 0.56] };
+const PLANS = [{ name: 'Starter', base: 19, fix: { JPY: 1800 } }, { name: 'Team', base: 39, fix: { USD: 29, JPY: 3200 } }, { name: 'Business', base: 79, fix: {} }];
+let use = ['USD', 'EUR', 'GBP', 'NZD', 'JPY'], at = 1, how = '1'; const P = () => PLANS[at], whole = (c) => c === 'JPY';
+function auto(c) { const v = P().base * C[c][2]; if (how === 'x') return whole(c) ? Math.round(v) : r2(v); if (how === '1') return whole(c) ? Math.round(v / 100) * 100 : Math.max(1, Math.round(v)); const s = whole(c) ? 100 : 1; const ten = Math.floor(v / s / 10) * 10; return [ten - 1, ten + 5, ten + 9].filter((n) => n > 0).reduce((a, b) => Math.abs(b - v / s) < Math.abs(a - v / s) ? b : a) * s; }
+const price = (c) => P().fix[c] ?? auto(c), text = (c, v) => whole(c) ? Math.round(v).toLocaleString('en-AU') : ui.money(v, '');
+function rows() {
+  by('cb').innerHTML = use.map((c) => `<tr data-c="${c}"><td><b>${c}</b><small>${C[c][0]}</small></td><td class="r rate mute">${C[c][2]}</td><td class="in"><div class="ui-control"><span class="ui-control__affix">${C[c][1]}</span><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Price in ${C[c][0]}"></div></td><td class="r dif"></td><td class="st"></td></tr>`).join('');
+  by('more-c').innerHTML = Object.keys(C).filter((c) => !use.includes(c)).map((c) => `<button class="ui-menu__item" data-add="${c}"><span>${C[c][0]}</span><span class="ui-menu__end">${c}</span></button>`).join('') || '<p class="ui-menu__none">All currencies are in the list</p>';
+  const r = by('rest').value || 'USD'; by('rest').innerHTML = ['AUD', ...use].map((c) => `<option${c === r ? ' selected' : ''}>${c}</option>`).join(''); by('c').hidden = !use.length; draw();
+}
+function draw() {
+  all('#cb tr').forEach((tr) => { const c = tr.dataset.c, i = tr.querySelector('input'), fixed = c in P().fix, v = price(c); tr.classList.toggle('is-auto', !fixed); if (document.activeElement !== i) i.value = v == null ? '' : text(c, v);
+    const d = P().base && v != null ? Math.round((v / C[c][2] / P().base - 1) * 100) : 0, far = Math.abs(d) >= 10; put(tr.querySelector('.dif'), v == null ? '' : `<span class="${far ? 'off' : 'mute'}">${d ? `${Math.abs(d)}% ${d < 0 ? 'less' : 'more'}` : 'The same'}</span>`);
+    put(tr.querySelector('.st'), fixed ? `<button class="ui-btn ui-btn--sm" type="button" data-follow="${c}" aria-label="Let ${c} follow the rate">Follow the rate</button>` : '<span class="mute small">Follows the rate</span>'); });
+}
+const fresh = () => { by('save').textContent = 'Save prices'; by('save').removeAttribute('aria-disabled'); };
+const base = () => { by('base').value = ui.money(P().base, ''); };
+by('plan').addEventListener('ui:change', (e) => { at = +e.detail.value; base(); draw(); });
+by('base').addEventListener('input', () => { const v = num(by('base').value); if (v > 0) { P().base = v; by('base').removeAttribute('aria-invalid'); draw(); fresh(); } }); by('base').addEventListener('change', () => { ui.write(by('base'), ui.money(P().base, '')); });
+by('round').addEventListener('change', () => { how = by('round').value; draw(); fresh(); });
+by('cb').addEventListener('input', (e) => { const c = e.target.closest('tr').dataset.c, v = num(e.target.value); if (v != null && v >= 0) P().fix[c] = v; else if (!e.target.value.trim()) delete P().fix[c]; draw(); fresh(); });
+by('cb').addEventListener('change', (e) => { const c = e.target.closest('tr').dataset.c; ui.write(e.target, text(c, price(c))); });
+by('cb').addEventListener('keydown', (e) => { const d = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || !e.target.matches('input')) return; e.preventDefault(); const l = all('#cb input'), to = l[l.indexOf(e.target) + d]; if (to) { to.focus(); to.select(); } else e.target.blur(); });
+by('cb').addEventListener('click', (e) => { const b = e.target.closest('[data-follow]'); if (!b) return; const c = b.dataset.follow, was = P().fix[c], plan = P(); delete plan.fix[c]; draw(); fresh(); const i = document.querySelector(`tr[data-c="${c}"] input`); i.focus(); i.value = text(c, price(c)); ui.toast(`${c} follows the rate again: ${text(c, price(c))}`, { action: 'Undo', onAction() { plan.fix[c] = was; draw(); i.value = text(c, price(c)); } }); });
+by('more-c').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; ui.hide(by('more-c')); use.push(b.dataset.add); rows(); fresh(); const i = all('#cb input').pop(); i.focus(); i.select(); });
+by('again').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); by('stale').hidden = true; by('rh').textContent = 'Rate on 28 Dec'; ui.toast('Rates are from today again', { kind: 'good' }); by('base').focus(); }, 900); });
+by('save').addEventListener('click', () => { if (by('save').textContent === 'Saved') return; by('save').textContent = 'Saved'; by('save').setAttribute('aria-disabled', 'true'); ui.toast('Saved for new customers. Existing customers keep their price.', { kind: 'good' }); });
+base(); rows();
+document.addEventListener('ui:state', () => { if (ui.state === 'only-aud') { use = []; rows(); } if (ui.state === 'old-rates') { by('stale').hidden = false; by('rh').textContent = 'Rate on 21 Dec'; } if (ui.state === 'all-follow') { P().fix = {}; draw(); } });
+</script>
+</body>
+</html>

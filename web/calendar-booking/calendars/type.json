@@ -3,7 +3,7 @@
   "name": "Calendars",
   "section": "calendar-booking",
   "job": "See what is on which day, find a gap, and move things.",
-  "summary": "Month, week by the hour, list, list with free gaps, day with tasks, year planner, and missing days.",
+  "summary": "Month, week by the hour, list, free gaps, project deadlines, day with tasks, year planner, missing days.",
   "usefulness": 73,
   "aka": [
     "event calendar",
@@ -21,7 +21,12 @@
     "timeboxing",
     "free time finder",
     "open slots list",
-    "appointment calendar"
+    "appointment calendar",
+    "project calendar",
+    "task calendar",
+    "deadline calendar",
+    "calendar view of tasks",
+    "due date calendar"
   ],
   "tags": [
     "dates",
@@ -41,6 +46,11 @@
       "if": "Most entries are whole days, such as deadlines, deliveries and leave",
       "use": "month-at-a-glance",
       "because": "Four to six weeks fit on one screen, with names."
+    },
+    {
+      "if": "The entries are tasks of a project, with a due day and somebody who does them",
+      "use": "project-deadlines-on-a-month",
+      "because": "Overdue and undated tasks stay in view, and a new date is one drag."
     },
     {
       "if": "The calendar has to fit a phone, a side panel or half a page",
@@ -123,6 +133,14 @@
         "Very good, but a long scroll",
         "Medium: working out the gaps"
       ],
+      "project-deadlines-on-a-month": [
+        "Due days and length of tasks",
+        "Empty days and weeks",
+        "All shown, the row grows",
+        "Drag, pull an end, drop in",
+        "A list by week, overdue first",
+        "Medium"
+      ],
       "day-and-unplanned": [
         "One day and open tasks",
         "Labelled, one day at a time",
@@ -170,7 +188,8 @@
     "Opening at midnight, or on 1 January. Open at now, with the working hours in view.",
     "An empty screen while events are loading, or after they failed: it reads as a free day.",
     "Proposing 1 pm for every new event. Propose the first hour that is free on that day.",
-    "Saving the old date or time without a word when the new one cannot be read. Keep what was typed, say what is wrong, and do not save."
+    "Saving the old date or time without a word when the new one cannot be read. Keep what was typed, say what is wrong, and do not save.",
+    "Overdue tasks that stay on a day in last month, where nobody looks. Put them above the calendar."
   ],
   "usedIn": [
     "booking-screen",
@@ -188,7 +207,10 @@
     "date-time-fields",
     "segmented-controls",
     "toasts",
-    "drawers"
+    "drawers",
+    "task-lists",
+    "kanban",
+    "gantt"
   ],
   "sources": [
     {
@@ -338,6 +360,24 @@
       "publisher": "Adit",
       "howUsed": "A dental practice picks an appointment length, and the schedule shows and counts the open slots of that length. Shows that people look for room by length.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Schedule work in your calendar",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/schedule-work-in-your-calendar",
+      "product": "Jira",
+      "publisher": "Atlassian",
+      "howUsed": "Work with a due date stands on the calendar; drag it to a new date or drag its edges for only the start or due date; a drawer holds unscheduled work. Basis for project-deadlines-on-a-month.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use Schedule view in Microsoft Planner",
+      "url": "https://support.microsoft.com/office/8647d2c9-9bc7-466a-b5b3-74b3596fade2",
+      "product": "Microsoft Planner",
+      "publisher": "Microsoft",
+      "howUsed": "Tasks by start and due date, a list of unscheduled tasks to drag in, and dragging back to that list takes the dates off.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1001,6 +1041,136 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "project-deadlines-on-a-month",
+      "name": "Project calendar with deadlines",
+      "usefulness": 50,
+      "idea": "A project’s tasks on a month: bars from start to due, overdue ones on top, drag to a new day.",
+      "bestFor": "One project or client job with about 10 to 60 tasks that have a due day, looked at by the people who do them.",
+      "avoidWhen": "Tasks wait for each other, or the plan runs over many months. Use a Gantt chart. For meetings with a time, use the week time grid.",
+      "tradeoffs": {
+        "gains": [
+          "Everybody can read it without learning anything",
+          "Two deadlines on one day and empty weeks are seen at once",
+          "Overdue and undated tasks cannot hide",
+          "New dates are one drag, with a warning when they pass the end"
+        ],
+        "costs": [
+          "Does not show which task waits for which",
+          "Names are cut off in a day",
+          "More than about six tasks in a week make the row tall"
+        ]
+      },
+      "seenIn": [
+        "Jira",
+        "Microsoft Planner",
+        "Asana",
+        "ClickUp"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: name of the project, “Hand over Fri 12 Feb. 5 of 26 tasks done.”, and a switch Everybody or Mine",
+          "Bar: arrows, Today, the month, Add task",
+          "Overdue strip above the month: how many, one chip each with name, how late, and face, and Move all to today. Gone when nothing is late",
+          "The month: working days wide, Saturday and Sunday half as wide and grey, days off grey with their name",
+          "A task with only a due day is a chip in that day. One with a start is a bar from start to due. A milestone is black. Done is grey and struck through",
+          "At the right No date yet: the tasks nobody has dated"
+        ],
+        "flow": [
+          "Look at the strip first, then down the weeks",
+          "Drag a chip to another day, or a bar to move all its days. The days it will cover are marked, and a label at the pointer says them",
+          "Pull the left or right end of a bar to change only the start or the due day",
+          "Drag an overdue or undated task onto a day. Drag one back to No date yet to take its date off",
+          "Press a task: a small panel with Done, Starts, Due, Take the date off, Open task",
+          "Press an empty day: a new task is due on that day, with its name marked for typing"
+        ],
+        "behaviour": [
+          "Opens on the month that has this week in its first row when less than a week of the old month is left",
+          "Late means due before today and not done. A late task leaves its old day and stands only in the strip, so it is never out of view and never shown twice",
+          "Order in a day: milestones, then by start, long ones first. A bar keeps its line for the whole week",
+          "All tasks of a day are shown and the row grows. Nothing hides behind “more”, because a hidden deadline is a missed one",
+          "Moving a bar keeps its length in calendar days",
+          "Nothing can be dropped on a day that is over",
+          "After each move a message says the new day, and whether it is a weekend, a day off, or after the hand over. It warns, it does not stop you. Undo for 6 seconds",
+          "Moving the hand over says how many tasks would end after it",
+          "Done tasks do not lift. Dragging starts after 5 px"
+        ],
+        "states": [
+          "Default: two late, three without a date",
+          "Task open: the panel beside the bar",
+          "Nothing overdue: the strip is gone",
+          "No dates: everything waits at the right, the month is empty",
+          "Mine: only your tasks, in the strip and at the right too",
+          "Read only: nothing lifts, the panel has no fields"
+        ],
+        "keyboard": [
+          "Tab: strip, tasks week by week, then those without a date",
+          "Alt + arrows: a day or a week earlier or later. An undated or late one goes to today first",
+          "Alt + Shift + Left or Right: only the due day",
+          "Space: done, or open again",
+          "Enter: the panel. Escape: close it, or take back a drag"
+        ],
+        "phone": "A list in place of the grid: overdue on top with Move all to today, then week by week under the due day, then No date yet. Pressing a task opens the panel as a sheet, where dates are changed. No dragging.",
+        "a11y": [
+          "Each task is a button named with task, person, dates and “6 days late” or “done”",
+          "Weeks are groups with a name, so the order is read week by week",
+          "Everything dragging does is in the panel and on keys",
+          "Late, done and milestone differ by place, line and shape, not only by colour"
+        ],
+        "copy": [
+          "“2 overdue”, then “6 days” on each",
+          "“Label the coat hooks: Tue 12 Jan” after a move",
+          "“That is after the hand over on 12 Feb”",
+          "Name tasks by the act: “Order 96 chairs”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "calendars-on-phone",
+          "how": "A list by week with overdue on top; dates change in a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "calendars-on-tablet",
+          "how": "The same month, a long press lifts a task"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "calendars-on-tv",
+          "how": "The month on the wall with the overdue strip on top"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only what is due today, with Done"
+        }
+      ],
+      "alternatives": [
+        "month-at-a-glance",
+        "day-and-unplanned",
+        "gantt/bars-and-links",
+        "index-pages/table-board-and-calendar-switcher",
+        "projects-screen/my-tasks-with-calendar"
+      ],
+      "states": [
+        "default",
+        "task-open",
+        "nothing-overdue",
+        "mine",
+        "no-dates"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "projects",
+        "content",
+        "property",
+        "education",
+        "crm"
       ]
     },
     {

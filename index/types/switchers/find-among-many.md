@@ -87,6 +87,7 @@ The panel is a sheet over most of the screen, with the field on top and rows of 
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
+- Alternative to [Client accounts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/clients-with-problems.md) in Client accounts: All clients in one table: what is wrong in each, on top, with the button that fixes it.
 
 ## Tested by agents, not by people
 

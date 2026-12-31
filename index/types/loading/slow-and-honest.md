@@ -3,7 +3,7 @@
 
 After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Reports, searches, imports and other systems that take 5 seconds to 2 minutes

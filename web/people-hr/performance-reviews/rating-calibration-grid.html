@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rating calibration grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  .wrap { max-width: 1200px; }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-start; } .top > div { flex: 1 1 320px; min-width: 0; }
+  .find { margin: var(--sp-5) 0 var(--sp-6); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; max-width: 70ch; } .find b { font-weight: var(--fw-strong); }
+  .grid { display: grid; grid-template-columns: 168px repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line-press); }
+  .grid > * { min-width: 0; } .hd { padding: 0 var(--sp-3) var(--sp-2); border-bottom: 1px solid var(--line-press); } .hd b { display: block; font-weight: var(--fw-strong); line-height: 22px; }
+  .mg { padding: 14px var(--sp-3) 14px 0; border-top: 1px solid var(--line); line-height: 20px; } .mg .chip { margin-top: 6px; } .mg > span small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .cell { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: var(--sp-3); min-height: 60px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .hd + .mg, .grid > .r0 { border-top: 0; } .cell.is-over { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .odd { background: color-mix(in srgb, var(--warn) 11%, transparent); }
+  .chip { display: inline-grid; align-content: center; min-height: 30px; max-width: 100%; padding: 4px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; touch-action: pan-y; user-select: none; }
+  .chip:hover { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); } .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .chip small { font-size: 12px; color: var(--text-muted); } .chip.is-moved { border-color: var(--accent); } .chip.is-lift { opacity: .35; } .chip--none { border-style: dashed; }
+  .ghost { position: fixed; z-index: 50; pointer-events: none; box-shadow: var(--shadow); translate: -50% -50%; }
+  .is-locked .chip { border-color: var(--line); }
+  .pick { display: none; } .lab { display: none; }
+  .facts { list-style: none; margin: 0 0 var(--sp-5); padding: 0; } .facts li { display: flex; gap: var(--sp-4); justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .facts b { font-weight: var(--fw-strong); white-space: nowrap; }
+  .moves { list-style: none; margin: var(--sp-2) 0 0; padding: 0; max-width: 760px; } .moves li { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); line-height: 20px; } .moves li > span { flex: 1; min-width: 0; } .moves small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 760px) {
+    .pick { display: block; margin-bottom: var(--sp-4); } .grid { grid-template-columns: minmax(0, 1fr); border: 0; } .hd, .mg { display: none; } .mg.is-on { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 var(--sp-4); border: 0; } .mg.is-on > span { display: none; }
+    .cell { display: none; border: 0; border-top: 1px solid var(--line); padding: var(--sp-3) 0; min-height: 0; } .cell.is-on { display: flex; } .odd { background: none; } .lab { display: flex; justify-content: space-between; width: 100%; font-weight: var(--fw-strong); margin-bottom: 2px; } .lab span { color: var(--text-muted); font-weight: var(--fw-regular); }
+    .chip { min-height: 44px; padding: 6px 14px; font-size: var(--fs-14); } .top .ui-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+  <header class="top"><div><h1 class="h1" tabindex="-1">Compare ratings</h1><p class="lead" id="lead"></p></div><button class="ui-btn ui-btn--primary" id="lock">Finish and lock</button></header>
+  <p class="find" id="find"></p>
+  <div class="pick ui-field"><label class="ui-label" for="mgr">Manager</label><span class="ui-select"><select id="mgr"></select></span></div>
+  <div class="grid" id="grid"></div>
+  <section id="changes" style="margin-top:var(--sp-8)" hidden><h2 class="h2">Changed today</h2><ul class="moves" id="moves"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="who">
+  <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body" id="f" novalidate><ul class="facts" id="facts"></ul>
+    <div id="edit" class="ui-stack"><div class="ui-field"><label class="ui-label" for="to">Rating</label><span class="ui-select"><select id="to"></select></span></div>
+    <div class="ui-field" id="whyf"><label class="ui-label" for="why">Why does it change?</label><input class="ui-input" id="why" autocomplete="off" aria-describedby="whye"><p class="ui-help">The manager says this to the person.</p><p class="ui-error" id="whye" hidden><i data-ui-icon="alert sm"></i><span>Write one sentence the person can be told</span></p></div></div></form>
+  <div class="ui-dialog__foot" id="ft"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save" form="f">Change rating</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Lock these 24 ratings?</h2></div><div class="ui-dialog__body"><p>Managers can then tell their people. After that only People can change a rating.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep comparing</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Lock ratings</button></div></dialog>
+<script>
+const e = ui.escape, $ = (s, r = document) => r.querySelector(s);
+const W = ['Not met', 'Partly met', 'Met', 'Exceeded'], S = ui.state;
+const teams = [
+  ['Grace Nakamura', 'Support', { 'Priya Raghunathan': 2, 'Luca Ferrante': 2, 'Mei-Lin Zhou': 2, 'Samuel Adeyemi': 1, 'Ines Carvalho': 3, 'Jonas Petersen': 2 }],
+  ['Tom Becker', 'Warehouse', { 'Dev Malhotra': 3, 'Rosa Quintero': 3, 'Callum Fraser': 3, 'Yuki Tanaka': 3, 'Eleni Papadaki': 2, 'Noah Whitfield': 2 }],
+  ['Hannah Lindqvist', 'Shops', { 'Amara Okafor': 2, 'Ben Castellano': 2, 'Sofia Marchetti': 3, 'Tariq Aziz': 1, 'Lena Hoffmann': 2, 'Marcus Oyelaran-Whitcombe': 2, 'Jess Tran': 1 }],
+  ['Omar Haddad', 'Accounts', { 'Aisha Bello': 2, 'Peter Novak': 0, 'Chiara Romano': 2, 'Liam Doyle': 1, 'Nadia Karim': 2 }]];
+const people = []; teams.forEach((t, m) => Object.entries(t[2]).forEach(([n, r]) => people.push({ n, m, r, was: r, why: '' })));
+if (S === 'ratings-missing') ['Callum Fraser', 'Noah Whitfield', 'Jess Tran'].forEach(n => { const p = people.find(p => p.n === n); p.r = p.was = null; });
+if (S === 'changed') { const p = people.find(p => p.n === 'Yuki Tanaka'); p.r = 2; p.why = 'Two of three goals met, the same as Luca and Amara, who got Met.'; }
+let locked = S === 'locked', cur, mgr = 1;
+$('#mgr').innerHTML = teams.map((t, i) => `<option value="${i}" ${i === 1 ? 'selected' : ''}>${t[0]}, ${t[1]}</option>`).join('');
+$('#to').innerHTML = W.map((w, i) => `<option value="${i}">${w}</option>`).join('');
+
+function draw() {
+  const n = i => people.filter(p => p.r === i).length, miss = people.filter(p => p.r === null);
+  const share = teams.map((t, m) => people.filter(p => p.m === m && p.r === 3).length), size = teams.map((t, m) => people.filter(p => p.m === m).length);
+  const odd = share.findIndex((s, m) => s / size[m] >= .5);
+  $('#lead').textContent = locked ? 'Locked today. Managers can tell their people.' : 'July to December 2026. Nobody has been told a rating yet.';
+  $('#find').innerHTML = miss.length ? `<b>${miss.length} ratings are missing.</b> ${teams.filter((t, m) => miss.some(p => p.m === m)).map(t => t[0].split(' ')[0]).join(' and ')} still have to rate.` :
+    odd >= 0 ? `<b>${teams[odd][0].split(' ')[0]} rates higher than the others.</b> ${share[odd]} of his ${size[odd]} people exceeded, against ${share.reduce((a, b) => a + b) - share[odd]} of ${24 - size[odd]} elsewhere.` : `<b>No manager stands out.</b> ${n(3)} of 24 people exceeded.`;
+  $('#grid').innerHTML = `<div class="hd"></div>${W.map((w, i) => `<div class="hd"><b>${w}</b><span class="quiet">${n(i)} of 24</span></div>`).join('')}` +
+    teams.map((t, m) => `<div class="mg ${m ? '' : 'r0'} ${m === mgr && miss.some(p => p.m === m) ? 'is-on' : ''}"><span>${e(t[0])}<small>${t[1]}</small></span>${miss.filter(p => p.m === m).map(chip).join('')}</div>` + W.map((w, i) => {
+      const here = people.filter(p => p.m === m && p.r === i);
+      return `<div class="cell ${m ? '' : 'r0'} ${m === mgr ? 'is-on' : ''} ${m === odd && i === 3 && !miss.length ? 'odd' : ''}" data-m="${m}" data-r="${i}" role="group" aria-label="${e(t[0])}, ${w}"><div class="lab">${w}<span>${here.length}</span></div>${here.map(chip).join('')}</div>`;
+    }).join('')).join('');
+  document.body.classList.toggle('is-locked', locked);
+  const mv = people.filter(p => p.r !== p.was); $('#changes').hidden = !mv.length;
+  $('#moves').innerHTML = mv.map(p => `<li><span><b>${e(p.n)}</b>: ${p.was === null ? 'no rating' : W[p.was]} to ${W[p.r]}<small>${e(p.why)}</small></span>${locked ? '' : `<button class="ui-btn ui-btn--sm" data-undo="${e(p.n)}" aria-label="Undo for ${e(p.n)}">Undo</button>`}</li>`).join('');
+  const L = $('#lock'); L.hidden = locked; L.setAttribute('aria-disabled', !!miss.length);
+}
+const chip = p => `<button class="chip ${p.r !== p.was ? 'is-moved' : ''} ${p.r === null ? 'chip--none' : ''}" data-p="${e(p.n)}">${e(p.n)}${p.r === null ? '<small>No rating yet</small>' : p.r !== p.was && p.was !== null ? `<small>was ${W[p.was]}</small>` : ''}</button>`;
+const G = { 3: ['3 of 3 goals met', 'Met'], 2: ['2 of 3 goals met', 'Met'], 1: ['1 of 3 goals met', 'Partly met'], 0: ['0 of 3 goals met', 'Partly met'] };
+function open(p, to) {
+  cur = p; const g = p.m === 1 && ['Yuki Tanaka', 'Callum Fraser'].includes(p.n) ? 2 : p.was ?? 2;
+  $('#who').textContent = p.n;
+  $('#facts').innerHTML = `<li><span>Goals</span><b>${G[g][0]}</b></li><li><span>Own rating</span><b>${G[g][1]}</b></li><li><span>${e(teams[p.m][0])} says</span><b>${p.was === null ? 'Not rated yet' : W[p.was]}</b></li>`;
+  $('#edit').hidden = $('#ft').hidden = locked; $('#to').value = to ?? p.r ?? 2; $('#why').value = p.why; $('#whye').hidden = true; $('#why').removeAttribute('aria-invalid');
+  btn(); ui.open('one'); if (to !== undefined && !locked) $('#why').focus();
+}
+const btn = () => { const same = +$('#to').value === cur.r; $('#save').setAttribute('aria-disabled', same); $('#whyf').hidden = same || +$('#to').value === cur.was || cur.was === null; };
+$('#to').onchange = btn;
+$('#why').oninput = () => { $('#whye').hidden = true; $('#why').removeAttribute('aria-invalid'); };
+$('#f').onsubmit = ev => {
+  ev.preventDefault(); const to = +$('#to').value; if (to === cur.r) return; const w = $('#why').value.trim();
+  if (!$('#whyf').hidden && !w) { $('#whye').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); return; }
+  if (cur.was === null) cur.was = to; cur.r = to; cur.why = w; const name = cur.n; ui.close('one'); draw(); refocus(name); ui.say(`${name} is now ${W[to]}`);
+};
+const refocus = n => setTimeout(() => { const c = [...document.querySelectorAll('.chip')].find(c => c.dataset.p === n); c && c.focus(); }, 30);
+$('#mgr').onchange = ev => { mgr = +ev.target.value; draw(); };
+$('#moves').onclick = ev => { const b = ev.target.closest('[data-undo]'); if (!b) return; const p = people.find(p => p.n === b.dataset.undo); p.r = p.was; p.why = ''; draw(); refocus(p.n); };
+$('#lock').onclick = ev => { if (ev.currentTarget.getAttribute('aria-disabled') !== 'true') ui.open('sure', ev.currentTarget); };
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'yes') { locked = true; draw(); $('h1').focus(); } });
+/* drag a name within the row of its manager; a press opens it */
+let d;
+$('#grid').addEventListener('pointerdown', ev => { const c = ev.target.closest('.chip'); if (c && ev.button === 0) d = { c, x: ev.clientX, y: ev.clientY, touch: ev.pointerType === 'touch' }; });
+addEventListener('pointermove', ev => {
+  if (!d || locked || d.touch) return;
+  if (!d.g) { if (Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 6) return; d.g = d.c.cloneNode(true); d.g.classList.add('ghost'); d.g.removeAttribute('data-p'); document.body.append(d.g); d.c.classList.add('is-lift'); d.m = d.c.closest('.cell').dataset.m; }
+  d.g.style.left = ev.clientX + 'px'; d.g.style.top = ev.clientY + 'px';
+  const cell = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.cell'); d.over?.classList.remove('is-over');
+  d.over = cell && cell.dataset.m === d.m ? cell : null; d.over?.classList.add('is-over');
+});
+const drop = ev => { if (!d) return; const x = d; d = null; if (!x.g) return; x.g.remove(); x.c.classList.remove('is-lift'); x.over?.classList.remove('is-over'); swallow = true; setTimeout(() => swallow = false, 50);
+  if (ev.type === 'pointerup' && x.over) { const p = people.find(p => p.n === x.c.dataset.p); if (+x.over.dataset.r !== p.r) open(p, +x.over.dataset.r); } };
+let swallow = false; addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && d?.g) drop(ev); });
+$('#grid').addEventListener('click', ev => { const c = ev.target.closest('.chip'); if (c && !swallow) open(people.find(p => p.n === c.dataset.p)); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price form with a pricing model</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .r { text-align: right; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; } .head .sub { flex-basis: 100%; margin-top: -6px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+.h { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+.models { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.model { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; }
+.model:hover { background: var(--wash-1); } .model:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .model:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.model input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.model svg { width: 56px; height: 32px; margin-bottom: 6px; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .model svg .ax { stroke: var(--line-press); stroke-width: 1; } .model:has(:checked) svg .ln { stroke: var(--accent); }
+.model b { font-weight: var(--fw-strong); } .model span { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+fieldset:disabled .model { cursor: default; background: none; } fieldset:disabled .model input { cursor: default; } fieldset:disabled .model:not(:has(:checked)) { display: none; }
+form { display: grid; gap: 24px; } .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; } .row .ui-field { flex: 1 1 150px; max-width: 220px; min-width: 0; }
+.year { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 40px; } .year .ui-control { width: 104px; }
+.bill .big { margin-top: 14px; font: var(--fw-strong) var(--fs-32)/40px var(--font-ui); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .bill .ui-field { margin-top: 12px; } .bill .ui-stepper { background: var(--surface); }
+.lines { display: grid; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-press); } .lines li { display: flex; gap: 12px; justify-content: space-between; } .lines li span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .models { grid-template-columns: minmax(0, 1fr); } .model { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; align-items: center; } .model svg { grid-row: 1 / 3; margin: 0; } .row .ui-field { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1 id="h1" tabindex="-1">Team plan</h1><span class="ui-badge" id="badge">Draft</span><div class="end"><button class="ui-btn ui-btn--primary" id="save" type="button" data-ui-key="mod+s">Put on sale</button></div></header>
+  <div class="ui-alert ui-alert--info" id="used" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">214 customers pay this price, so it cannot be edited</p><p>Make a new price instead. They stay on $39.00 until you move them.</p></div><button class="ui-btn ui-btn--sm" type="button" id="renew">Make a new price</button></div>
+  <div class="split">
+    <form id="f" novalidate>
+      <fieldset id="set1"><legend class="h">How do you charge?</legend><div class="models" id="models"></div></fieldset>
+      <fieldset id="set2"><legend class="ui-sr">Price</legend><div class="row" id="fields"></div></fieldset>
+      <fieldset id="set3"><legend class="ui-sr">Yearly price and tax</legend>
+        <div id="yr"><div class="year"><label class="ui-choice"><input class="ui-check" type="checkbox" id="yon" checked><span>Also sell it by the year, cheaper by</span></label><div class="ui-control"><input class="ui-input ui-input--num" id="yoff" inputmode="decimal" value="15" aria-label="Yearly discount"><span class="ui-control__affix">%</span></div></div></div>
+        <div class="ui-field" style="max-width:220px;margin-top:20px"><label class="ui-label" for="gst">GST, 10%</label><span class="ui-select"><select id="gst"><option value="add">Added on top</option><option value="in">Included in the price</option></select></span></div>
+      </fieldset>
+    </form>
+    <aside class="side bill" aria-labelledby="bh"><div class="ui-spread"><h2 class="h" id="bh">Example bill</h2><span class="ui-segment" role="group" aria-label="Paid by" id="per"><button type="button" aria-pressed="true" data-value="m">Month</button><button type="button" aria-pressed="false" data-value="y">Year</button></span></div>
+      <p class="big" id="big"></p><p class="mute small" id="avg"></p>
+      <div class="ui-field" id="qf"><label class="ui-label" for="q" id="ql"></label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="q" type="number" min="1" max="100000" value="12"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More"><i data-ui-icon="plus sm"></i></button></div></div>
+      <ul class="lines small" id="lines"></ul></aside>
+  </div>
+</main>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const num = (s) => { const t = String(s).replace(/[,\s$%]/g, ''); return t === '' || !isFinite(+t) ? null : +t; };
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+// Larkdesk, help desk software. The Team plan is $39.00 for each user a month, in every option.
+const MODELS = [
+  ['flat', 'Flat price', 'One price for everybody', 'M6 14h46'],
+  ['each', 'Per user', 'Price times users', 'M6 28L52 5'],
+  ['tier', 'Tiered', 'Cheaper after a number', 'M6 28L24 13L52 5'],
+  ['pack', 'Package', 'Sold in packs', 'M6 25h11v-7h12v-7h12v-7h11'],
+  ['use', 'By usage', 'Counted, billed after', 'M6 27h16L52 5']];
+const V = { flat: 390, each: 39, first: 10, t1: 39, t2: 32, pack: 180, size: 5, use: 0.08, free: 500, unit: 'text message' };
+const f = (id, label, k, o = {}) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-control">${o.text ? '' : o.plain ? '' : '<span class="ui-control__affix">$</span>'}<input class="ui-input ${o.text ? '' : 'ui-input--num'}" id="${id}" data-k="${k}" ${o.text ? '' : `inputmode="${o.plain ? 'numeric' : 'decimal'}"`} value="${V[k] == null ? '' : o.text ? esc(V[k]) : o.plain ? V[k] : V[k] < 1 ? V[k] : ui.money(V[k], '')}">${o.end ? `<span class="ui-control__affix">${o.end}</span>` : ''}</div></div>`;
+const FIELDS = {
+  flat: () => f('p', 'Price a month', 'flat'),
+  each: () => f('p', 'Price per user a month', 'each'),
+  tier: () => f('p0', 'The first', 'first', { plain: 1, end: 'users' }) + f('p', 'cost, each', 't1') + f('p2', 'Every user after that', 't2'),
+  pack: () => f('p', 'Price per pack a month', 'pack') + f('p0', 'Users in a pack', 'size', { plain: 1 }),
+  use: () => f('pu', 'What you count', 'unit', { text: 1 }) + f('p', 'Price each', 'use') + f('p0', 'Free each month', 'free', { plain: 1 }) };
+let model = 'each', per = 'm', made = false;
+const Q = { flat: 12, each: 12, tier: 24, pack: 12, use: 1800 };
+by('models').innerHTML = MODELS.map(([id, n, d, p]) => `<label class="model"><input type="radio" name="model" value="${id}"${id === model ? ' checked' : ''}><svg viewBox="0 0 56 32" aria-hidden="true"><path class="ax" d="M3 1v30h52"/><path class="ln" d="${p}"/></svg><b>${n}</b><span>${d}</span></label>`).join('');
+const units = (n) => model === 'use' ? some(n, V.unit || 'unit') : some(n, 'user');
+const small = (n) => n < 1 ? `$${+n.toFixed(4)}` : money(n);
+function sum(q) {
+  if (model === 'flat') return [['Flat price', V.flat]];
+  if (model === 'each') return [[`${units(q)} at ${money(V.each)}`, q * V.each]];
+  if (model === 'tier') { const a = Math.min(q, V.first), b = q - a; return [[`First ${units(a)} at ${money(V.t1)}`, a * V.t1], ...(b ? [[`Next ${b} at ${money(V.t2)}`, b * V.t2]] : [])]; }
+  if (model === 'pack') { const n = Math.ceil(q / V.size); return [[`${some(n, 'pack')} of ${V.size} at ${money(V.pack)}`, n * V.pack]]; }
+  const b = Math.max(0, q - V.free); return [[`First ${V.free.toLocaleString('en-AU')} are free`, 0], [`${units(b)} at ${small(V.use)}`, b * V.use]];
+}
+const need = { flat: ['flat'], each: ['each'], tier: ['first', 't1', 't2'], pack: ['pack', 'size'], use: ['unit', 'use', 'free'] };
+const gap = () => need[model].find((k) => V[k] == null || V[k] === '' || ((k === 'size' || k === 'first') && V[k] < 1));
+function draw() {
+  const yearly = by('yon').checked && model !== 'use', q = Math.max(1, num(by('q').value) || 1);
+  by('yr').hidden = model === 'use'; by('yoff').disabled = !by('yon').checked; by('per').hidden = !yearly; if (!yearly) per = 'm';
+  by('qf').hidden = model === 'flat'; by('ql').textContent = model === 'use' ? `If they use this many: ${V.unit || 'unit'}s` : 'If a customer has this many users';
+  if (gap()) { by('big').textContent = '$0.00'; by('avg').textContent = 'Type a price to see the bill'; put(by('lines'), ''); return; }
+  const ls = sum(q); let t = r2(ls.reduce((n, l) => n + l[1], 0));
+  if (per === 'y') { t *= 12; const off = r2(t * (num(by('yoff').value) || 0) / 100); ls.forEach((l) => { l[0] += ', 12 months'; l[1] *= 12; }); ls.push([`${num(by('yoff').value) || 0}% off for the year`, -off]); t = r2(t - off); }
+  const inc = by('gst').value === 'in', tax = r2(inc ? t / 11 : t / 10), total = inc ? t : t + tax; ls.push([inc ? 'GST in this price' : 'GST, 10%', tax]);
+  by('big').textContent = money(total); by('avg').textContent = `${per === 'y' ? 'a year' : 'a month'}, with GST`;
+  put(by('lines'), ls.map((l) => `<li><span>${esc(l[0])}</span><span>${money(l[1])}</span></li>`).join(''));
+}
+function fields() { put(by('fields'), FIELDS[model]()); by('q').value = Q[model]; draw(); }
+const err = (el, text) => { const box = el.closest('.ui-field'); let e = box.querySelector('.ui-error'); if (!text) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); e?.remove(); return; } if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = `${el.id}-e`; box.append(e); } e.innerHTML = `${ui.icon('alert', 'sm')}<span>${text}</span>`; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id); };
+by('models').addEventListener('change', (e) => { model = e.target.value; fields(); touched(); });
+by('fields').addEventListener('input', (e) => { const k = e.target.dataset.k; V[k] = k === 'unit' ? e.target.value.trim() : num(e.target.value); if (V[k] != null && V[k] !== '') err(e.target); draw(); touched(); });
+by('fields').addEventListener('change', (e) => { const k = e.target.dataset.k; if (k !== 'unit' && V[k] != null && !['first', 'size', 'free'].includes(k) && V[k] >= 1) ui.write(e.target, ui.money(V[k], '')); });
+by('q').addEventListener('input', () => { Q[model] = num(by('q').value) || 1; draw(); });
+for (const id of ['yon', 'yoff', 'gst']) by(id).addEventListener('input', () => { draw(); touched(); });
+by('per').addEventListener('ui:change', (e) => { per = e.detail.value; draw(); });
+function touched() { if (made) { made = false; by('save').removeAttribute('aria-disabled'); by('save').textContent = 'Save changes'; } }
+by('save').addEventListener('click', () => {
+  if (made) return; const g = gap();
+  if (g) { const el = document.querySelector(`[data-k="${g}"]`); err(el, g === 'unit' ? 'Name the thing you count, such as text message' : ['first', 'size'].includes(g) ? 'Type a whole number, 1 or more' : 'Type a price. Use 0 if it is free'); el.focus(); return; }
+  made = true; by('badge').textContent = 'On sale'; by('save').textContent = 'Saved'; by('save').setAttribute('aria-disabled', 'true');
+  ui.toast('Team plan is on sale. Nobody has bought it yet, so you can still change it.', { kind: 'good' });
+});
+by('f').addEventListener('submit', (e) => e.preventDefault());
+const lock = (on) => { by('used').hidden = !on; for (const s of ['set1', 'set2', 'set3']) by(s).disabled = on; by('save').hidden = on; by('badge').textContent = on ? 'On sale' : 'Draft'; };
+by('renew').addEventListener('click', () => { lock(false); by('h1').focus(); by('save').textContent = 'Put new price on sale'; ui.toast('This is a new price. 214 customers stay on $39.00.'); by('p').focus(); by('p').select(); });
+fields();
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'in-use') lock(true); if (s === 'usage') { model = 'use'; } if (s === 'tiered') model = 'tier'; if (s === 'new') { for (const k of ['flat', 'each', 't1', 't2', 'pack', 'use', 'first']) V[k] = null; by('h1').textContent = 'New price'; } if (s === 'usage' || s === 'tiered' || s === 'new') { document.querySelector(`[name=model][value=${model}]`).checked = true; fields(); } });
+</script>
+</body>
+</html>

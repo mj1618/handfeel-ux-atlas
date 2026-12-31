@@ -10,9 +10,9 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI writing help `writing-help` | component | 62 | reviewed | `writing-help` | 4 of 5 | Help with words right where someone types, without taking over |
 | Citations and sources in an AI answer `citations` | component | 61 | reviewed | `ai-answers` | 1 of 8 | Open the exact place a claim came from |
 | AI side panel `assistant-side-panel` | component | 60 | reviewed | `ai-assistant-pages` | 1 of 3 | Ask an assistant beside the work, about the thing that is open |
-| Prompt suggestions `prompt-suggestions` | component | 59 | reviewed | `prompt-boxes` | 1 of 4 | Show what can be asked, so nobody faces an empty box |
+| Prompt suggestions `prompt-suggestions` | component | 59 | reviewed | `prompt-boxes` | 1 of 5 | Show what can be asked, so nobody faces an empty box |
 | AI agent progress `agent-work` | component | 58 | built | `agent-work` | 2 of 5 | Follow what an agent has done, is doing and will do next |
-| Approve an AI action `ai-permissions` | component | 58 | reviewed | `ai-permissions` | 5 of 5 | See what an AI wants to do and say yes or no before it happens |
+| Approve an AI action `ai-permissions` | component | 58 | reviewed | `ai-permissions` | 5 of 6 | See what an AI wants to do and say yes or no before it happens |
 | Files and context in a prompt `prompt-attachments` | component | 58 | reviewed | `prompt-boxes` | 2 of 4 | Give the AI files, pictures or pages, and see what it was given |
 | Streaming answer `streaming-answer` | component | 58 | reviewed | `ai-answers` | 1 of 3 | Show an answer while it is still being written |
 | Stop or redirect a running answer `stop-or-steer-answer` | element | 57 | reviewed | `prompt-boxes` | 2 of 2 | End or change an answer without losing what is there |
@@ -34,7 +34,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Follow-up suggestions `follow-up-suggestions` | component | 50 | built | `ai-answers` | 2 of 3 | Offer the likely next questions |
 | AI model picker `model-pickers` | component | 50 | built | `prompt-boxes` | 2 of 4 | Choose the model that is good, fast or cheap enough |
 | AI plan preview `agent-plan` | component | 49 | reviewed | `agent-work` `plan-approval-prompt` | 1 of 3 | Agree on the steps before an agent starts |
-| AI memory manager `ai-memories` | screen | 49 | built | `ai-settings` | 2 of 4 | See, correct or delete what an AI keeps |
+| AI memory manager `ai-memories` | screen | 49 | built | `ai-settings` | 2 of 5 | See, correct or delete what an AI keeps |
 | Clarifying questions from an AI `clarifying-questions` | component | 49 | reviewed | `prompt-boxes` `ripening-question-tray` `ask-or-guess-line` | 1 of 3 | Let the AI ask what is missing before it goes on |
 | AI disclaimer `ai-disclaimer` | element | 48 | built | `ai-notices` | 1 of 3 | Say that answers can be wrong and what to check |
 | AI error message `ai-error-message` | component | 48 | built | `ai-notices` | 2 of 3 | Say why an answer failed or is slow, and how to go on |
@@ -65,8 +65,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI confidence label `confidence-label` | element | 44 | built | `ai-notices` | 3 of 4 | Show how sure the AI is, so doubtful things get checked |
 | Custom instructions `custom-instructions` | screen | 44 | built | `ai-settings` | 3 of 3 | Standing wishes that shape every answer |
 | Test mode and sandbox `test-mode` | component | 44 | reviewed | `switchers` | 1 of 8 | Try everything without real customers or money |
-| Scheduled AI task `ai-scheduled-tasks` | component | 43 | built | `prompt-libraries` | 2 of 3 | Ask once, get the result again and again at set times |
-| Tool permissions for an AI `ai-tool-permissions` | screen | 43 | reviewed | `permissions` | 1 of 3 | Set per tool: never, ask first or always |
+| Scheduled AI task `ai-scheduled-tasks` | component | 43 | built | `prompt-libraries` | 2 of 5 | Ask once, get the result again and again at set times |
+| Tool permissions for an AI `ai-tool-permissions` | screen | 43 | reviewed | `permissions` | 1 of 4 | Set per tool: never, ask first or always |
 | Voice conversation with an AI `ai-voice-conversations` | screen | 43 | reviewed | `voice-barge-in-live` `voice-attention-ring` | 0 of 4 | Talk with an AI, interrupt it, and keep what was said |
 | AI autonomy setting `autonomy-setting` | component | 43 | reviewed | `ai-permissions` `permissions` `ask-or-guess-line` | 2 of 3 | How far the AI may go without asking |
 | Prompt library `prompt-libraries` | page | 43 | built | `prompt-libraries` | 3 of 4 | Find a good prompt again and share it |
@@ -86,7 +86,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI training consent `ai-data-use-choice` | component | 40 | built | `ai-settings` | 3 of 3 | Decide whether own data may be used to improve the AI |
 | AI website generator `ai-site-generator` | flow | 40 | built | `page-builders` | 1 of 3 | Describe a business and get a first site to correct |
 | Code playground `code-playground` | screen | 40 | built | `code-blocks` | 1 of 3 | Change code and see at once what it does |
-| Pull request page `code-reviews` | page | 40 | mapped |  | 0 of 8 | Read a change, talk about it and decide if it goes in |
+| Pull request page `code-reviews` | page | 40 | mapped, brief ready |  | 0 of 8 | Read a change, talk about it and decide if it goes in |
 | Edit a sent prompt and branch `edit-and-branch-chat` | component | 40 | reviewed | `ai-answers` | 2 of 3 | Change an earlier request and go on from there |
 | Environment variables `environment-variables` | screen | 40 | built | `key-value-editors` | 3 of 3 | Names and secret values per place |
 | Error list `error-tracking` | screen | 40 | reviewed | `log-explorers` | 2 of 4 | Errors grouped, with how many people they hit |
@@ -96,7 +96,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 1 of 3 | Stop AI costs before they surprise someone |
 | Task assigned to an agent `assign-to-agent` | component | 39 | built | `agent-work` | 1 of 3 | Give work to an agent the way it is given to a colleague |
 | AI mode switch `assistant-mode-switch` | component | 39 | mapped |  | 0 of 3 | Choose the kind of work: chat, search, plan, build |
-| Assistant over the screen `assistant-overlay` | component | 39 | mapped |  | 0 of 4 | Ask about what is showing now without leaving it |
+| Assistant over the screen `assistant-overlay` | component | 39 | mapped |  | 0 of 5 | Ask about what is showing now without leaving it |
 | Database browser `database-browser` | screen | 39 | mapped |  | 0 of 3 | Look into tables and change a row with care |
 | Error detail page `error-detail-page` | page | 39 | mapped |  | 0 of 3 | One fault: where, for whom, since when and what came before |
 | AI research report `research-report` | screen | 39 | mapped |  | 0 of 3 | Follow a long search and read a long report with sources |
@@ -128,10 +128,11 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI text generator `text-generator` | page | 35 | mapped |  | 0 of 3 | Choose kind, tone and length and get a text |
 | Assistant gallery `agent-gallery` | page | 34 | mapped |  | 0 of 2 | Pick a ready assistant and see what it is good at |
 | Test bench for an assistant `agent-test-simulation` | screen | 34 | built | `assistant-setup` | 2 of 3 | Let made-up customers try an assistant before real ones do |
+| AI chat with several people `ai-chat-with-several-people` | screen | 34 | mapped |  | 0 of 2 | Colleagues join one running AI task, all give instructions and see the same answers |
 | AI slide maker `ai-slide-maker` | flow | 34 | mapped |  | 0 of 3 | From a topic to an outline to slides |
 | Assistant tone and style settings `assistant-tone-settings` | component | 34 | mapped |  | 0 of 3 | Set how an assistant speaks, with a sample answer |
 | Conversation log of an assistant `bot-conversation-log` | screen | 34 | mapped |  | 1 of 2 | Read what an assistant told people, and find the bad ones |
-| Browser agent view `browser-agent-view` | screen | 34 | mapped |  | 0 of 3 | Watch an AI use web pages, stop it or take over |
+| Browser agent view `browser-agent-view` | screen | 34 | mapped |  | 0 of 4 | Watch an AI use web pages, stop it or take over |
 | Chatbot flow builder `chatbot-flow-builder` | screen | 34 | mapped |  | 0 of 3 | Draw what a bot asks and says next |
 | Contribution calendar `contribution-calendar` | component | 34 | built | `pattern-charts` | 1 of 2 | A year of activity as small squares |
 | Put a chatbot on a site `embed-chatbot-setup` | flow | 34 | mapped |  | 0 of 3 | Set the look and greeting, copy the code and see it live |
@@ -247,7 +248,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Sync runs `sync-run-history` | screen | 28 | reviewed | `integrations` | 1 of 2 | What came over, what failed and when it runs again |
 | Teach a task by doing it once `teach-by-showing` | flow | 28 | mapped |  | 1 of 3 | Record the steps, then let the machine repeat them |
 | Terminal replay `terminal-replay` | component | 28 | mapped |  | 0 of 3 | Show how a command line tool works without running it |
-| Text to speech studio `text-to-speech-studio` | screen | 28 | mapped |  | 0 of 3 | Turn a script into spoken sound, line by line |
+| Text to speech studio `text-to-speech-studio` | screen | 28 | mapped |  | 0 of 4 | Turn a script into spoken sound, line by line |
 | Wait or approval in a flow `wait-step` | component | 28 | mapped |  | 0 of 3 | Hold until a time or until someone says yes |
 | Role play with an AI `ai-role-play` | screen | 27 | mapped |  | 0 of 3 | Practise a hard talk and see how it went |
 | Backup and restore dialog `backup-and-restore-dialog` | screen | 27 | mapped |  | 0 of 0 | Choose parts, format and place |
@@ -294,7 +295,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Test case runner `test-case-runner` | screen | 25 | mapped |  | 0 of 0 | Steps, pass or fail, bug |
 | Website change alert `website-change-alert` | screen | 25 | mapped |  | 0 of 0 | What changed on a page |
 | Activity bar `activity-bar` | component | 24 | mapped |  | 0 of 2 | Thin strip of icons that switches the side panel |
-| Saved sign-ins for an AI browser `ai-browser-sign-ins` | screen | 24 | mapped |  | 0 of 2 | Sign in to sites once so an agent can use them; see the sites kept and remove one or all |
+| Saved sign-ins for an AI browser `ai-browser-sign-ins` | screen | 24 | mapped |  | 0 of 4 | Sign in to sites once so an agent can use them; see the sites kept and remove one or all |
 | Allowed addresses list `allowed-addresses` | component | 24 | mapped |  | 0 of 2 | Which sites or networks may connect |
 | API version picker `api-version-picker` | component | 24 | mapped |  | 1 of 2 | Read or use the right version of an interface |
 | Who last changed each line `blame-view` | component | 24 | mapped |  | 0 of 2 | Author, date and reason per line |
@@ -347,6 +348,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Label tool for pictures `label-tool-for-pictures` | screen | 22 | mapped |  | 0 of 4 | Draw boxes, shapes or masks and name them |
 | Network topology diagram `network-topology-diagram` | component | 22 | mapped |  | 0 of 3 | Devices and cables and their state |
 | No AI use of my published work `no-ai-mark` | component | 22 | mapped |  | 0 of 3 | Tells others not to train on a published work or copy its style, per work or for all |
+| Prompt block in a document `prompt-block-in-a-document` | component | 22 | mapped |  | 0 of 1 | A ready request placed in a page; a reader presses it to start an AI chat about that page |
 | Release health `release-health` | screen | 22 | mapped |  | 0 of 4 | Is the new version better or worse than the last |
 | Semantic model editor `semantic-model-editor` | screen | 22 | mapped |  | 0 of 0 | Named measures and links for reports |
 | Access policy editor `access-policy-editor` | screen | 21 | mapped |  | 0 of 4 | Who may do what to which thing |
@@ -395,6 +397,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Containers and pods `container-list` | screen | 20 | mapped |  | 0 of 5 | What runs, how loaded and how often it restarted |
 | Accepted exceptions with a reason `excluded-violations` | component | 20 | mapped |  | 0 of 3 | Mark a found fault as accepted, say why, and still see it in its own list |
 | Fact check marks `fact-check-marks` | component | 20 | mapped |  | 0 of 0 | Marks lines the data does not back |
+| Files kept from an AI by label `files-kept-from-ai-by-label` | screen | 20 | mapped |  | 0 of 1 | Admin picks which secrecy labels an AI may not open; people see a notice instead of the content |
 | Where a name is used `find-references` | component | 20 | mapped |  | 0 of 2 | Every place that uses it, and who calls whom |
 | Input list `input-list` | component | 20 | mapped |  | 0 of 0 | Channel, source, mic |
 | Label tool for documents `label-tool-for-documents` | screen | 20 | mapped |  | 0 of 0 | Draw on a page and fill fields beside |
@@ -455,6 +458,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Talking avatar video maker `avatar-video-maker` | screen | 18 | mapped |  | 0 of 2 | A made-up speaker reads a script |
 | Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |
 | Needed command tools and their state `command-tools-status` | component | 18 | mapped |  | 0 of 2 | Which outside command programs are found on this machine, their version, and how to install or update |
+| Timeline of my computer work for an AI `computer-work-timeline-for-ai` | screen | 18 | mapped |  | 0 of 3 | Private record of apps and steps used, so an AI can find things again or say where you stopped |
 | Copy live data to a test environment `copy-environment` | flow | 18 | mapped |  | 0 of 3 | Refresh a test copy from the real one, choosing what comes along and what is masked |
 | GraphQL explorer `graphql-explorer` | screen | 18 | mapped |  | 0 of 2 | Tick fields to build a question to an API |
 | Job matrix `job-matrix` | component | 18 | mapped |  | 0 of 2 | Same job over versions and systems |
@@ -471,7 +475,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Variables list `variables-explorer` | component | 18 | mapped |  | 0 of 2 | Names, kinds and values right now |
 | AI pointer on a shared page `ai-pointer-presence` | component | 17 | mapped |  | 0 of 2 | Show where an AI is working among people |
 | Answer drawn as a map of ideas `answer-as-diagram` | component | 17 | mapped |  | 0 of 2 | See a long answer as linked points |
-| Answer time and speed `answer-timing` | element | 17 | mapped |  | 0 of 1 | How long an answer took and how fast it came |
+| Answer time and speed `answer-timing` | element | 17 | mapped |  | 0 of 2 | How long an answer took and how fast it came |
 | Made-up API answers `api-mock-editor` | screen | 17 | mapped |  | 0 of 2 | Work before the real service is there |
 | App size breakdown `app-size-breakdown` | screen | 17 | mapped |  | 0 of 2 | What makes a download large |
 | Autoscaling settings `autoscaling-settings` | component | 17 | mapped |  | 0 of 2 | Lowest and highest size, against real load |
@@ -488,7 +492,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Set-up, run and clean-up scripts `lifecycle-scripts` | component | 17 | mapped |  | 0 of 2 | Commands a project runs when a working copy is made, started and removed |
 | Load test report `load-test-report` | screen | 17 | mapped |  | 0 of 2 | How speed holds when many people come |
 | Controls in a notebook `notebook-inputs` | component | 17 | mapped |  | 0 of 2 | Move a slider and results follow |
-| Prompt checker `prompt-linting` | component | 17 | mapped |  | 0 of 1 | Mark unclear parts of a prompt before it is sent |
+| Prompt checker `prompt-linting` | component | 17 | mapped |  | 0 of 2 | Mark unclear parts of a prompt before it is sent |
 | Queries of an app `query-panel` | component | 17 | mapped |  | 0 of 1 | Data calls an app makes, with test and result |
 | Resources of an app `resource-tree` | component | 17 | mapped |  | 0 of 1 | What belongs to an app and what is ill |
 | Robot episode replay `robot-episode-replay` | screen | 17 | mapped |  | 0 of 2 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
@@ -498,6 +502,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Test playback `test-trace-player` | screen | 17 | mapped |  | 0 of 2 | Step through a failed test with pictures |
 | Attack test for an AI `ai-red-team` | screen | 16 | mapped |  | 0 of 2 | Try harmful questions and mark bad answers |
 | Cherry-pick a change `cherry-pick` | component | 16 | mapped |  | 0 of 3 | Copy one finished change to another branch |
+| Mark that a customer's AI is writing `customer-ai-agent-mark` | element | 16 | mapped |  | 0 of 1 | Shows on a support talk that a visitor's own AI agent, not a person, probably started it |
 | Wanted and actual state of a device `device-twin` | component | 16 | mapped |  | 0 of 2 | Has the device done what was asked |
 | AI emoji maker `emoji-maker` | component | 16 | mapped |  | 0 of 2 | Describe an emoji and choose one |
 | Unsteady tests list `flaky-tests` | screen | 16 | mapped |  | 0 of 1 | Tests that pass and fail at random |
@@ -511,6 +516,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Versions as a tree `sketch-branches` | component | 16 | mapped |  | 0 of 1 | Each try grows from another; go back to any |
 | Table size and partitions view `table-size-and-partitions-view` | component | 16 | mapped |  | 0 of 0 | Rows, size and parts by date |
 | Unsaved database work `transaction-controls` | component | 16 | mapped |  | 0 of 1 | Keep or drop changes before they count |
+| When a voice assistant stops and waits `voice-agent-turn-taking` | component | 16 | mapped |  | 0 of 2 | Set how easily callers can interrupt a speaking bot and how much background noise it ignores |
 | AI 3D object maker `ai-3d-maker` | screen | 15 | mapped |  | 0 of 2 | Describe an object, turn it round, ask for changes |
 | Animation inspector `animation-inspector` | component | 15 | mapped |  | 0 of 2 | Slow down motion and change its curve |
 | Cloud misconfigurations `cloud-posture` | screen | 15 | mapped |  | 0 of 0 | What is set up unsafely, where and how to fix it |

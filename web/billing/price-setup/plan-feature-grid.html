@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans and features grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .r { text-align: right; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; } .head .sub { flex-basis: 100%; margin-top: -6px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+.h { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+.g { width: 100%; border-collapse: collapse; table-layout: fixed; } .g th, .g td { padding: 0 12px; border-bottom: 1px solid var(--line); text-align: center; } .g :is(th, td):first-child { width: 34%; padding-left: 0; text-align: left; font-weight: var(--fw-regular); }
+.g thead th { position: sticky; top: 0; z-index: 2; padding-block: 12px 14px; background: var(--surface); border-color: var(--line-press); vertical-align: bottom; } .g thead .ui-control { margin-top: 4px; } .g thead .ui-cell { font-weight: var(--fw-strong); font-size: var(--fs-16); text-align: center; } .g thead small { display: block; margin-top: 6px; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+.g tbody td { height: 44px; } .g .grp th { padding-top: 24px; padding-bottom: 6px; font-weight: var(--fw-strong); } .g .grp small { margin-left: 8px; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+.g td .ui-check { vertical-align: middle; } .g td label { display: grid; place-items: center; height: 44px; cursor: pointer; } .g td .ui-input { max-width: 120px; margin: 4px auto; text-align: center; font-variant-numeric: tabular-nums; }
+.g td.is-new { background: var(--wash-accent); } .g .low { display: block; padding-bottom: 6px; color: var(--warn); font-size: var(--fs-13); line-height: var(--lh-13); }
+.name { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .name:hover { text-decoration: underline; }
+.add { display: flex; gap: 8px; max-width: 420px; } .add .ui-input { flex: 1; min-width: 0; } #which { display: none; }
+.ui-savebar p { min-width: 0; } .chg { display: grid; gap: 10px; } .chg li { display: flex; gap: 10px; } .chg .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .chg .out .ui-icon { color: var(--bad); }
+@media (max-width: 640px) { #which { display: flex; } #which button { flex: 1; min-width: 0; } .g { table-layout: auto; } .g :is(th, td):first-child { width: 100%; } .g :is(th, td):nth-child(n + 2) { display: none; padding-right: 0; } .g thead .ui-control, .g td .ui-input { width: 124px; } .g[data-show="0"] :is(th, td):nth-child(2), .g[data-show="1"] :is(th, td):nth-child(3), .g[data-show="2"] :is(th, td):nth-child(4), .g[data-show="3"] :is(th, td):nth-child(5) { display: table-cell; } .g thead th { position: static; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1>Plans</h1><div class="end"><button class="ui-btn" type="button" id="plus"><i data-ui-icon="plus"></i>Add a plan</button></div></header>
+  <span class="ui-segment" role="group" aria-label="Plan" id="which"></span>
+  <form id="f" novalidate><table class="g" id="g" data-show="1"><caption class="ui-sr">What each plan costs and includes</caption><thead id="gh"></thead><tbody id="gb"></tbody></table>
+  <div class="add" style="margin-top:16px"><input class="ui-input" id="nf" aria-label="New feature" placeholder="New feature"><button class="ui-btn ui-btn--lg" type="submit">Add feature</button></div></form>
+  <div class="ui-savebar" id="bar" hidden><p id="bar-t" role="status"></p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="review">Review</button></div>
+</main>
+<div class="ui-popover" id="ren" popover><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="rn">Feature name</label><input class="ui-input" id="rn"></div><div class="ui-row"><button class="ui-btn" type="button" id="rn-ok">Rename</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="rn-x">Remove feature</button></div></div></div>
+<dialog class="ui-dialog" id="pub"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pub-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><ul class="chg" id="chg"></ul><fieldset class="ui-choices" id="keep"><legend>Customers who have it today</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="k" checked><span>Keep what they have now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k"><span>Change at their next renewal</span></label></fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep editing</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Publish</button></div></dialog>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const num = (s) => { const t = String(s).replace(/[,\s$%]/g, ''); return t === '' || !isFinite(+t) ? null : +t; };
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+// Larkdesk, help desk software: three plans. What customers see now is kept in "live"; the grid edits a draft.
+const START = { plans: [{ id: 'starter', name: 'Starter', price: 19, n: 86 }, { id: 'team', name: 'Team', price: 39, n: 214 }, { id: 'business', name: 'Business', price: 79, n: 37 }],
+  rows: [['Team members', 'n', [3, 25, null]], ['Email addresses', 'n', [1, 5, null]], ['File storage', 'n', [5, 50, 500], 'GB'],
+    ['Shared inbox', 't', [1, 1, 1]], ['Saved replies', 't', [1, 1, 1]], ['Reports', 't', [0, 1, 1]], ['Automatic rules', 't', [0, 1, 1]], ['Customer portal', 't', [0, 1, 1]], ['Satisfaction survey', 't', [0, 0, 1]], ['Single sign-on', 't', [0, 0, 1]], ['Record of all changes', 't', [0, 0, 1]]].map(([name, kind, v, unit], i) => ({ id: `r${i}`, name, kind, v, unit })) };
+const copy = (o) => JSON.parse(JSON.stringify(o)); let live = copy(START), now = copy(START), seq = 20;
+const say = (r, v) => v == null ? 'no limit' : `${v.toLocaleString('en-AU')}${r.unit ? ` ${r.unit}` : ''}`;
+function changes() {
+  const out = [];
+  now.plans.forEach((p, c) => { const o = live.plans.find((x) => x.id === p.id), oc = live.plans.indexOf(o); if (!o) { out.push([1, `${p.name || 'New plan'} is a new plan at ${money(p.price || 0)}`]); return; }
+    if (o.price !== p.price) out.push([1, `${p.name} costs ${money(p.price || 0)} instead of ${money(o.price)}`]); if (o.name !== p.name) out.push([1, `${o.name} is now called ${p.name}`]);
+    now.rows.forEach((r) => { const w = live.rows.find((x) => x.id === r.id); const a = w ? w.v[oc] : 0, b = r.v[c]; if (a === b) return; if (r.kind === 't') out.push([b, `${p.name} ${b ? 'gets' : 'loses'} ${r.name}`, b ? 0 : p.n]); else { const less = a == null || (b != null && b < a); out.push([!less, `${p.name}: ${r.name.toLowerCase()} ${say(r, a)} to ${say(r, b)}`, less ? p.n : 0]); } }); });
+  live.rows.forEach((w) => { if (!now.rows.some((r) => r.id === w.id)) { const n = live.plans.reduce((s, p, c) => s + (w.v[c] !== 0 ? p.n : 0), 0); out.push([0, `${w.name} is removed from every plan`, n]); } });
+  return out;
+}
+function mark() {
+  const ch = changes(), hit = ch.reduce((n, c) => Math.max(n, c[2] || 0), 0);
+  by('bar').hidden = !ch.length; by('bar-t').textContent = `${some(ch.length, 'change')} not published${hit ? `. ${hit} customers would get less` : ''}`;
+  all('#gb td[data-r]').forEach((td) => { const r = now.rows[td.dataset.r], c = +td.dataset.c, p = now.plans[c], oc = live.plans.findIndex((x) => x.id === p.id), w = live.rows.find((x) => x.id === r.id), v = r.v[c];
+    td.classList.toggle('is-new', oc < 0 || !w ? !!v : w.v[oc] !== v);
+    if (r.kind === 'n') { const prev = r.v[c - 1], low = c > 0 && v != null && (prev == null || v < prev), el = td.querySelector('.low'); if (low && !el) td.insertAdjacentHTML('beforeend', `<span class="low">Less than ${esc(now.plans[c - 1].name)}</span>`); if (!low) el?.remove(); }
+    else td.querySelector('input').checked = !!v; });
+}
+function draw() {
+  by('gh').innerHTML = `<tr><th><span class="ui-sr">Feature</span></th>${now.plans.map((p, c) => `<th scope="col"><input class="ui-cell" data-name="${c}" aria-label="Name of plan ${c + 1}" value="${esc(p.name)}"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-price="${c}" inputmode="decimal" aria-label="Price of ${esc(p.name)} per user a month" value="${ui.money(p.price, '')}"></div><small>per user a month</small></th>`).join('')}</tr>`;
+  const row = (r, i) => `<tr><th scope="row"><button class="name" type="button" data-ui-popover="ren" data-ren="${r.id}">${esc(r.name)}</button>${r.unit ? ` <span class="mute small">${r.unit}</span>` : ''}</th>${now.plans.map((p, c) => `<td data-r="${i}" data-c="${c}">${r.kind === 't' ? `<label><input class="ui-check" type="checkbox" aria-label="${esc(r.name)} in ${esc(p.name)}"></label>` : `<input class="ui-input ui-input--sm" inputmode="numeric" placeholder="No limit" aria-label="${esc(r.name)} in ${esc(p.name)}" value="${r.v[c] ?? ''}">`}</td>`).join('')}</tr>`;
+  const grp = (t, s) => `<tr class="grp"><th colspan="${now.plans.length + 1}" scope="colgroup" style="display:table-cell">${t}${s ? `<small>${s}</small>` : ''}</th></tr>`;
+  by('gb').innerHTML = grp('Limits', 'Leave empty for no limit') + now.rows.map((r, i) => r.kind === 'n' ? row(r, i) : '').join('') + grp('Features') + now.rows.map((r, i) => r.kind === 't' ? row(r, i) : '').join('');
+  const show = Math.min(+by('g').dataset.show, now.plans.length - 1); by('g').dataset.show = show;
+  by('which').innerHTML = now.plans.map((p, c) => `<button type="button" aria-pressed="${c === show}" data-value="${c}">${esc(p.name)}</button>`).join(''); mark();
+}
+by('which').addEventListener('ui:change', (e) => { by('g').dataset.show = e.detail.value; });
+by('g').addEventListener('input', (e) => { const t = e.target; if (t.dataset.name) { now.plans[t.dataset.name].name = t.value.trim(); mark(); return; } if (t.dataset.price) { now.plans[t.dataset.price].price = num(t.value); mark(); return; }
+  const td = t.closest('td'); if (!td) return; const r = now.rows[td.dataset.r], c = +td.dataset.c;
+  if (r.kind === 't') { r.v = r.v.map((v, i) => t.checked ? (i >= c ? 1 : v) : (i <= c ? 0 : v)); ui.say(t.checked && c < now.plans.length - 1 ? 'Dearer plans have it too' : ''); }
+  else { const n = num(t.value); if (t.value.trim() && (n == null || n < 0)) { t.setAttribute('aria-invalid', 'true'); return; } t.removeAttribute('aria-invalid'); r.v[c] = n == null ? null : Math.round(n); } mark(); });
+by('g').addEventListener('change', (e) => { const t = e.target, c = t.dataset.price; if (c) { if (now.plans[c].price == null) { now.plans[c].price = live.plans[c]?.price ?? 0; mark(); } ui.write(t, ui.money(now.plans[c].price, '')); } if (t.dataset.name) { if (!t.value.trim()) { now.plans[t.dataset.name].name = live.plans[t.dataset.name]?.name || 'New plan'; t.value = now.plans[t.dataset.name].name; mark(); } all('#which button')[t.dataset.name].textContent = t.value; } });
+by('g').addEventListener('keydown', (e) => { const td = e.target.closest('td'), d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!td || !d || e.altKey || e.metaKey) return; const t = e.target; if (d[1] && t.type === 'text' && t.value && !(d[1] < 0 ? t.selectionEnd === 0 : t.selectionStart === t.value.length)) return;
+  let r = +td.dataset.r + d[0], to = document.querySelector(`td[data-r="${r}"][data-c="${+td.dataset.c + d[1]}"] input`); if (to && to.offsetParent) { e.preventDefault(); to.focus(); if (to.type === 'text') to.select(); } });
+by('f').addEventListener('submit', (e) => { e.preventDefault(); const n = by('nf').value.trim(); if (!n) { by('nf').focus(); return; } if (now.rows.some((r) => r.name.toLowerCase() === n.toLowerCase())) { ui.toast(`${n} is already in the list`, { kind: 'warn' }); return; } now.rows.push({ id: `r${seq++}`, name: n, kind: 't', v: now.plans.map(() => 0) }); by('nf').value = ''; draw(); all('#gb tr').pop().querySelector('td input').focus(); });
+let ren; document.addEventListener('click', (e) => { const b = e.target.closest('[data-ren]'); if (b) { ren = b.dataset.ren; by('rn').value = now.rows.find((r) => r.id === ren).name; } }, true);
+by('rn-ok').addEventListener('click', () => { const n = by('rn').value.trim(); if (!n) return; now.rows.find((r) => r.id === ren).name = n; ui.hide(by('ren')); draw(); document.querySelector(`[data-ren="${ren}"]`).focus(); });
+by('rn').addEventListener('keydown', (e) => { if (e.key === 'Enter') by('rn-ok').click(); });
+by('rn-x').addEventListener('click', () => { const i = now.rows.findIndex((r) => r.id === ren), [r] = now.rows.splice(i, 1); ui.hide(by('ren')); draw(); by('nf').focus({ preventScroll: true }); ui.toast(`${r.name} removed`, { action: 'Undo', onAction() { now.rows.splice(i, 0, r); draw(); } }); });
+by('plus').addEventListener('click', () => { const l = now.plans.length; if (l >= 4) { ui.toast('Four plans at most. More are hard to compare.'); return; } now.plans.push({ id: `p${seq++}`, name: 'Company', price: now.plans[l - 1].price + 40, n: 0 }); now.rows.forEach((r) => r.v.push(r.v[l - 1])); by('g').dataset.show = l; draw(); const el = document.querySelector(`[data-name="${l}"]`); el.focus(); el.select(); ui.toast(`Starts as a copy of ${now.plans[l - 1].name}`); });
+by('drop').addEventListener('click', () => { const was = copy(now); now = copy(live); draw(); by('nf').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { now = was; draw(); } }); });
+by('review').addEventListener('click', (e) => { const ch = changes(), less = ch.filter((c) => c[2]); by('pub-t').textContent = `Publish ${some(ch.length, 'change')}?`; by('chg').innerHTML = ch.map((c) => `<li class="${c[2] ? 'out' : ''}">${ui.icon(c[2] ? 'arrow-down' : 'check', 'sm')}<span>${esc(c[1])}${c[2] ? `<span class="mute">. ${some(c[2], 'customer')} on it now</span>` : ''}</span></li>`).join(''); by('keep').hidden = !less.length; ui.open('pub', e.currentTarget); });
+by('pub').addEventListener('close', () => { if (by('pub').returnValue !== 'go') return; live = copy(now); mark(); ui.toast('Published. The price page shows it now.', { kind: 'good' }); });
+draw();
+document.addEventListener('ui:state', () => { if (ui.state === 'changed') { now.plans[1].price = 45; now.rows[5].v = [0, 0, 1]; now.rows[0].v[0] = 5; draw(); } if (ui.state === 'four-plans') { now.plans.push({ id: 'co', name: 'Company', price: 119, n: 4 }); now.rows.forEach((r) => r.v.push(r.v[2])); live = copy(now); draw(); } if (ui.state === 'too-low') { now.rows[0].v = [3, 25, 20]; draw(); } });
+</script>
+</body>
+</html>

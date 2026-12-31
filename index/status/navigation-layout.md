@@ -16,8 +16,8 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Hamburger menu `phone-menu` | component | 87 | reviewed | `phone-navigation` | 2 of 4 | Hides the main places behind a menu button on small screens |
 | Account menu `account-menu` | component | 86 | reviewed | `switchers` | 2 of 3 | Your profile, settings, theme and sign out behind your picture |
 | Breadcrumbs `breadcrumbs` | component | 86 | reviewed | `wayfinding` | 2 of 5 | Shows where a page sits and gives the way up |
-| List and detail `list-and-detail` | layout | 86 | reviewed | `list-and-detail` `list-and-detail-on-phone` | 3 of 4 | Pick on the left, read or edit on the right |
-| Command palette `command-palette` | component | 84 | reviewed | `launchers` | 6 of 6 | Find any page or action by typing, from the keyboard |
+| List and detail `list-and-detail` | layout | 86 | reviewed | `list-and-detail` `list-and-detail-on-phone` | 3 of 5 | Pick on the left, read or edit on the right |
+| Command palette `command-palette` | component | 84 | reviewed | `launchers` | 6 of 9 | Find any page or action by typing, from the keyboard |
 | Global search `global-search` | component | 84 | reviewed | `search-boxes` `launchers` | 3 of 4 | One search over everything in the product, grouped by kind |
 | Popover `popover` | component | 84 | reviewed | `popovers-tooltips` | 2 of 3 | A small panel tied to the thing you pressed, for a little more detail or a few controls |
 | Tooltip `tooltip` | element | 84 | reviewed | `popovers-tooltips` | 1 of 6 | Names an icon or button when you point at it or focus it |
@@ -32,7 +32,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Workspace switcher `workspace-switcher` | component | 79 | reviewed | `switchers` | 6 of 6 | Changes the company, team or project you work in |
 | Dropdown navigation `dropdown-navigation` | component | 78 | reviewed | `navbars` | 1 of 4 | A top link that opens a short list of pages under it |
 | Page layout `page-layout` | layout | 78 | built | `page-layouts` | 3 of 5 | How the parts of one page are arranged: one column, side column or full width |
-| Record page `record-page` | page | 78 | reviewed | `record-pages` | 5 of 7 | Everything about one customer, order or project, with its state and actions |
+| Record page `record-page` | page | 78 | reviewed | `record-pages` | 5 of 8 | Everything about one customer, order or project, with its state and actions |
 | Step indicator `step-indicator` | component | 78 | built | `step-indicators` | 5 of 8 | Shows how far you are in a set of steps |
 | Bottom sheet `bottom-sheet` | component | 77 | reviewed | `drawers` | 1 of 4 | A panel that rises from the bottom of a phone screen |
 | Load more button `load-more` | component | 77 | reviewed | `pagination` | 1 of 2 | Adds the next items under the ones you have |
@@ -48,9 +48,9 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Mega menu `mega-menu` | component | 72 | reviewed | `navbars` | 1 of 4 | A wide panel under the header that shows many pages in groups |
 | Toolbar `toolbar` | component | 72 | reviewed | `toolbars` | 3 of 4 | A row of tools for the content below |
 | Phone top bar `phone-top-bar` | section | 71 | reviewed | `app-shells-on-phone` | 1 of 4 | Back, title and one or two actions at the top of a phone screen |
-| New menu `quick-create` | component | 70 | built | `quick-create` | 4 of 4 | Create any kind of thing from anywhere |
+| New menu `quick-create` | component | 70 | built | `quick-create` | 4 of 5 | Create any kind of thing from anywhere |
 | Tabs that do not fit `scrollable-tabs` | component | 68 | reviewed | `tabs` `phone-navigation` | 2 of 4 | Keeps many tabs usable in a narrow space |
-| Share dialog `share-dialog` | component | 68 | reviewed | `share-dialogs` | 6 of 6 | Decide who can open something and send it to them |
+| Share dialog `share-dialog` | component | 68 | reviewed | `share-dialogs` | 6 of 7 | Decide who can open something and send it to them |
 | Sticky action bar `sticky-action-bar` | component | 68 | reviewed | `phone-main-actions` `calls-to-action` | 4 of 6 | Keeps the main button in view at the bottom of a page or screen |
 | Carousel `carousel` | component | 66 | built | `carousels` | 12 of 16 | Shows several things in the space of one, by swipe or arrows |
 | Right-click menu `context-menu` | component | 66 | reviewed | `menus` | 1 of 3 | Actions for the thing under the pointer or finger |
@@ -65,7 +65,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | View switcher `view-switcher` | component | 63 | reviewed | `card-grids` `segmented-controls` `index-pages` | 5 of 6 | Shows the same items as list, cards, board, calendar or map |
 | Centred card page `centred-card-page` | layout | 62 | built | `page-layouts` | 2 of 3 | One card or form in the middle, no menu, for sign-in and single tasks |
 | Collapsible side panel `collapsible-side-panel` | component | 62 | built | `side-panels` | 0 of 0 | Panel folded to a thin bar |
-| Floating action button `floating-action-button` | component | 62 | built | `phone-main-actions` | 1 of 9 | The main action as a round button over the page |
+| Floating action button `floating-action-button` | component | 62 | built | `phone-main-actions` | 1 of 10 | The main action as a round button over the page |
 | One task without the menu `focus-layout` | layout | 62 | reviewed | `app-shells` | 1 of 3 | Hides navigation while someone finishes one job |
 | Page section `section-band` | layout | 62 | built | `page-layouts` | 5 of 6 | A full-width band of a page with its own background and spacing |
 | Full-screen dialog `full-screen-dialog` | component | 61 | built | `dialogs` | 0 of 4 | One larger task over the whole screen until done or closed |
@@ -80,7 +80,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Picker dialog `picker-dialog` | component | 60 | reviewed | `dialogs` | 1 of 3 | Search a long list in a window and choose one or more |
 | Previous and next page `previous-next-links` | component | 60 | reviewed | `wayfinding` | 1 of 3 | Goes to the next part of a guide, lesson or series |
 | Recently viewed `recent-items` | component | 60 | reviewed | `wayfinding` | 3 of 6 | Goes back to what you opened lately |
-| Skip link `skip-link` | element | 60 | reviewed | `wayfinding` `keyboard-focus` | 1 of 5 | Lets keyboard users jump past the menu to the content |
+| Skip link `skip-link` | element | 60 | built | `wayfinding` `keyboard-focus` | 1 of 5 | Lets keyboard users jump past the menu to the content |
 | Stack `stack-layout` | layout | 60 | built | `page-layouts` | 4 of 4 | Even space between things in a row or column |
 | Type to confirm `type-to-confirm` | component | 60 | reviewed | `confirmations` | 1 of 3 | You type the name before something large is deleted |
 | Backdrop `backdrop` | element | 59 | mapped |  | 0 of 4 | Dims the page so the thing in front stands out |
@@ -113,23 +113,23 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Utility navigation `utility-navigation` | section | 50 | built | `navbars` | 1 of 3 | Small links apart from the main menu: help, language, account, phone |
 | App icon `app-icon` | element | 49 | mapped |  | 0 of 4 | Picture that stands for an app |
 | Letter index `letter-index` | component | 49 | reviewed | `stacked-lists` `directory-pages` | 2 of 5 | Jumps to a letter in a long list of names |
-| Keyboard navigation through an app `keyboard-navigation` | flow | 48 | mapped |  | 1 of 4 | Moves, opens and acts without the mouse |
+| Keyboard navigation through an app `keyboard-navigation` | flow | 48 | reviewed | `keyboard-focus` `popovers-tooltips` | 3 of 4 | Moves, opens and acts without the mouse |
 | Submenu `nested-menu` | component | 48 | reviewed | `menus` | 1 of 3 | A menu row that opens a second menu |
 | Period or scope picker for the whole page `page-scope-picker` | component | 48 | reviewed | `table-filters` | 1 of 3 | One choice in the header for everything on the page |
-| Right-to-left layout `rtl-layout` | layout | 48 | mapped |  | 0 of 3 | The whole layout mirrored for Arabic, Hebrew and others |
+| Right-to-left layout `rtl-layout` | layout | 48 | built | `page-layouts` | 1 of 3 | The whole layout mirrored for Arabic, Hebrew and others |
 | Search start page `search-page` | page | 48 | reviewed | `app-home-pages` | 1 of 2 | A page that begins with one search field, with past searches and ideas |
 | Sticky list headings `sticky-section-headers` | component | 48 | reviewed | `scroll-areas` `stacked-lists` | 1 of 3 | The heading of a group stays on top while its rows pass |
 | Row of topic chips `topic-chips` | component | 48 | built | `social-feeds` | 1 of 3 | Changes what a feed shows by pressing one topic in a row |
 | Drill-down navigation `navigation-stack` | layout | 47 | reviewed | `phone-navigation` | 2 of 4 | Each choice slides to the next level, with a way back |
-| Home screen widget `home-widget` | component | 46 | reviewed | `breakpoint-widget-resizer` `stat-tiles-on-phone` | 0 of 11 | A small live view of an app outside the app |
-| Page regions for screen readers `landmarks` | layout | 46 | mapped |  | 0 of 3 | Names the parts of a page so people can jump between them |
-| Anchor target in a page `anchor-target-in-a-page` | component | 45 | mapped |  | 0 of 2 | A named spot in a page that links can jump to |
+| Home screen widget `home-widget` | component | 46 | reviewed | `breakpoint-widget-resizer` `stat-tiles-on-phone` | 0 of 12 | A small live view of an app outside the app |
+| Page regions for screen readers `landmarks` | layout | 46 | built | `keyboard-focus` | 1 of 3 | Names the parts of a page so people can jump between them |
+| Anchor target in a page `anchor-target-in-a-page` | component | 45 | built | `wayfinding` | 1 of 2 | A named spot in a page that links can jump to |
 | Page dots `page-dots` | element | 45 | built | `step-indicators` | 1 of 3 | Shows which slide or screen of a few you are on |
-| Pull to refresh `pull-to-refresh` | component | 45 | mapped |  | 0 of 4 | Pull a list down to load what is new |
+| Pull to refresh `pull-to-refresh` | component | 45 | built | `loading` | 1 of 4 | Pull a list down to load what is new |
 | Saved searches `saved-searches` | component | 45 | reviewed | `saved-views` | 0 of 4 | Keep a search and hear of new matches |
 | Stage bar on a record `stage-bar` | component | 45 | reviewed | `record-pages` `status-trackers` | 2 of 6 | Where a document or deal stands, with the next step to press |
 | Start screen of a tool `start-screen` | screen | 45 | reviewed | `template-gallery-pages` | 1 of 5 | New from a template or open a recent file |
-| Tiles you move and resize `tile-manager` | layout | 45 | reviewed | `dashboards` | 1 of 5 | A page of boxes people arrange themselves |
+| Tiles you move and resize `tile-manager` | layout | 45 | reviewed | `dashboards` | 1 of 6 | A page of boxes people arrange themselves |
 | Wrapping row `wrap-layout` | layout | 45 | built | `page-layouts` | 1 of 3 | Things in a row that run onto the next line when space ends |
 | Related documents bar `document-chain` | component | 44 | reviewed | `record-pages` | 1 of 3 | Quote, order, delivery and invoice that belong together |
 | Fixed-ratio frame `fixed-ratio-frame` | layout | 44 | built | `images` | 2 of 3 | Holds a picture or video in a set shape before and after it loads |
@@ -146,15 +146,15 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Bar for something still running `ongoing-activity-bar` | component | 42 | built | `app-shells` | 1 of 6 | Keeps a call, timer, player or upload in reach on every page |
 | Floating window `floating-window` | component | 41 | reviewed | `dialogs` | 1 of 4 | A small window you can move while the page stays usable |
 | Pan and zoom surface `pan-and-zoom-surface` | component | 41 | mapped |  | 0 of 4 | Move around and enlarge content |
-| Full-height cover `cover-page` | layout | 40 | mapped |  | 0 of 5 | One message or picture that fills the first screen |
-| Floating header `floating-header` | component | 40 | mapped |  | 0 of 0 | Header that floats |
+| Full-height cover `cover-page` | layout | 40 | built | `page-layouts` | 1 of 5 | One message or picture that fills the first screen |
+| Floating header `floating-header` | component | 40 | built | `navbars` | 1 of 1 | Header that floats |
 | Greeting header `greeting-header` | section | 40 | built | `app-home-pages` | 1 of 3 | Hello with the main facts of the day |
 | Home screen of a phone `home-screen` | screen | 40 | mapped |  | 0 of 4 | Pages of app icons and widgets |
 | Next step at the end `next-step-link` | component | 40 | built | `text-links` | 2 of 3 | Says what to do next where a page or task ends |
 | Controls over a picture or video `overlay-controls` | component | 40 | mapped |  | 0 of 3 | Buttons that float on a picture or video and fade when unused |
-| Edge-to-edge and safe areas `safe-area-layout` | layout | 40 | mapped |  | 0 of 3 | Content runs under system bars yet nothing sits below a notch or corner |
+| Edge-to-edge and safe areas `safe-area-layout` | layout | 40 | built | `page-layouts` | 1 of 3 | Content runs under system bars yet nothing sits below a notch or corner |
 | Card at the bottom of the sidebar `sidebar-card` | component | 40 | built | `sidebars` | 2 of 4 | Plan use, a trial, news or setup steps inside the menu |
-| Footer at the bottom of short pages `sticky-footer-layout` | layout | 40 | mapped |  | 0 of 2 | Keeps the footer at the window's end when there is little content |
+| Footer at the bottom of short pages `sticky-footer-layout` | layout | 40 | built | `page-layouts` | 1 of 2 | Keeps the footer at the window's end when there is little content |
 | Swipe between pages `swipe-pages` | component | 40 | reviewed | `phone-navigation` | 1 of 3 | Moves sideways between main screens or tabs with a finger |
 | Test or live mode mark `environment-banner` | component | 39 | reviewed | `switchers` | 1 of 5 | Says which system or data you are in, and lets you change it |
 | Reading progress `reading-progress` | element | 39 | built | `scroll-areas` | 2 of 4 | Shows how much of a long page you have read |
@@ -210,10 +210,10 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Companion apps at the side `companion-apps-rail` | component | 26 | mapped |  | 1 of 2 | Icons at the edge that open calendar, tasks or notes |
 | Shown only to some people or times `conditional-display` | component | 26 | mapped |  | 0 of 3 | Shows a part by role, date or answer |
 | Next article loads by itself `endless-next-article` | flow | 26 | mapped |  | 0 of 3 | At the end of one piece the next one follows |
-| Floating bubble `floating-bubble` | component | 26 | mapped |  | 0 of 0 | A small button people can drag around the screen edge |
+| Floating bubble `floating-bubble` | component | 26 | mapped |  | 0 of 1 | A small button people can drag around the screen edge |
 | Two pages that scroll together `linked-scroll` | layout | 26 | mapped |  | 0 of 5 | Compares or translates two texts side by side at the same place |
 | Pop-up of a menu bar or tray app `menu-app` | screen | 26 | mapped |  | 0 of 3 | A small window from an icon by the clock for one quick job |
-| Two apps at once `multitasking` | layout | 26 | reviewed | `offscreen-app-canvas` | 0 of 3 | Two apps share a screen, or one floats over the other |
+| Two apps at once `multitasking` | layout | 26 | reviewed | `offscreen-app-canvas` | 0 of 4 | Two apps share a screen, or one floats over the other |
 | New tab page `new-tab-page` | page | 26 | mapped |  | 0 of 3 | Start page with search and the sites used most |
 | Power menu `power-menu` | component | 26 | mapped |  | 0 of 3 | Lock, sleep, restart and shut down |
 | Start menu `start-menu` | screen | 26 | mapped |  | 0 of 3 | Opens apps, search and power on a computer |

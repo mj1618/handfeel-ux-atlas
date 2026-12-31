@@ -93,3 +93,4 @@ The best place for it. The number field opens the telephone keyboard, the browse
 - [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Email code verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- Alternative to [Find your user name](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/find-my-user-name.md) in Password reset and session timeout: Give your email or mobile number; the user names that belong to it are sent there.

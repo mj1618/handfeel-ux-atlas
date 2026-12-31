@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .dot { flex: none; width: 14px; height: 14px; display: block; } .dot--ok { color: var(--good); } .dot--busy, .dot--dnd { color: var(--bad); } .dot--away { color: var(--warn); } .dot--off { color: var(--text-muted); }
+  .av { position: relative; display: inline-flex; flex: none; } .av > .dot { position: absolute; right: -4px; bottom: -4px; box-sizing: content-box; padding: 2px; border-radius: 50%; background: var(--dot-bg, var(--surface)); }
+  .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .me { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .me .ui-two { flex: 1; min-width: 0; } .me:hover { background: var(--wash-1); }
+  .pan { margin-top: 6px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 6px; }
+  .op { display: flex; gap: 12px; align-items: start; padding: 9px 10px; border-radius: var(--r-md); cursor: pointer; } .op:hover { background: var(--wash-1); } .op:has(:checked) { background: var(--wash-2); } .op:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .op input { position: absolute; opacity: 0; width: 1px; height: 1px; } .op .dot { margin-top: 3px; } .op span { flex: 1; } .op b { font-weight: var(--fw-medium); } .op small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .op > .ui-icon { visibility: hidden; color: var(--accent); } .op:has(:checked) > .ui-icon { visibility: visible; }
+  .til { padding: 6px 10px 12px 36px; } .til p { margin: 0 0 6px; font-size: var(--fs-13); color: var(--text-muted); } .til div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .see { display: grid; gap: var(--sp-6); } h2 { font-size: var(--fs-16); line-height: 24px; } .big { display: flex; align-items: center; gap: 18px; } .big b { font-size: var(--fs-20); line-height: 28px; } .big p { margin: 0; } .big .av > .dot { width: 20px; height: 20px; }
+  .key { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 12px; } .key li { display: flex; align-items: center; gap: 14px; font-size: var(--fs-13); } .now { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:940px;padding-top:var(--sp-8)"><div class="two">
+  <div id="box"><button class="me" id="me" aria-expanded="true" aria-controls="pan"><span id="me-a"></span><span class="ui-two"><span>Nora Whitfield</span><small id="me-s"></small></span><i data-ui-icon="chevron-down sm"></i></button>
+    <div class="pan" id="pan" role="radiogroup" aria-label="Your availability"></div></div>
+  <section class="see"><h2>What others see</h2><div class="big"><span id="b-a"></span><div><b>Nora Whitfield</b><p id="b-s" role="status"></p></div></div>
+    <div class="now"><span class="note" id="clk"></span><button class="ui-btn ui-btn--sm" id="skip"></button></div>
+    <div><h2 style="margin-bottom:14px">The five states</h2><ul class="plain key" id="key"></ul></div></section>
+</div></main>
+<script>
+(() => {
+  const DOT = { ok: '<circle cx="7" cy="7" r="6" fill="currentColor"/>', busy: '<rect x="1.5" y="1.5" width="11" height="11" rx="2.5" fill="currentColor"/>', dnd: '<circle cx="7" cy="7" r="6.5" fill="currentColor"/><path d="M4 7h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>', away: '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4.2V7l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>', off: '<circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/>' };
+  const dot = (s) => `<svg class="dot dot--${s}" viewBox="0 0 14 14" aria-hidden="true">${DOT[s]}</svg>`;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ':00'} ${m % 1440 >= 720 ? 'pm' : 'am'}`;
+  const NOW = 640;
+  const av = (name, n, s, size = '') => `<span class="av"><span class="ui-avatar ${size} ui-avatar--${n}">${name.split(' ').map((x) => x[0]).join('').slice(0, 2)}</span>${s ? dot(s) : ''}</span>`;
+  const $ = (id) => document.getElementById(id);
+  const ST = { ok: ['Available', 'Turns to Away after 10 minutes without you'], busy: ['Busy', 'Messages still make a sound'], dnd: ['Do not disturb', 'No sounds or pop-ups. Messages wait for you'], away: ['Be right back', 'For a short break'], off: ['Appear offline', 'You still get everything'] };
+  const TIL = { 30: '30 minutes', 60: '1 hour', 120: '2 hours', day: 'Today', no: 'Until I change it' }, DEF = { busy: '60', dnd: '60', away: '30', off: 'day' };
+  let st = 'ok', til = null, now = NOW, end = null;
+  const words = () => st === 'ok' ? 'Available' : `${ST[st][0]}${til === 'no' ? '' : til === 'day' ? ', until the end of today' : ` until ${clock(end)}`}`;
+  $('pan').innerHTML = Object.entries(ST).map(([k, [t, s]]) => `<div><label class="op"><input type="radio" name="s" value="${k}">${dot(k)}<span><b>${t}</b><small>${s}</small></span><i data-ui-icon="check"></i></label>${k === 'ok' ? '' : `<div class="til" id="til-${k}" hidden><p id="tl-${k}">Until when?</p><div role="group" aria-labelledby="tl-${k}">${Object.entries(TIL).map(([v, w]) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-t="${v}" aria-pressed="false">${w}</button>`).join('')}</div></div>`}</div>`).join('');
+  $('key').innerHTML = Object.entries(ST).map(([k, [t]], i) => `<li>${av(['Tom Ashdown', 'Priya Raman', 'Owen Castellano', 'Naomi Adler', 'Isla Ferguson'][i], [1, 2, 5, 6, 4][i], k)}${t}</li>`).join('');
+  function draw() {
+    $('pan').querySelector(`[value=${st}]`).checked = true; Object.keys(DEF).forEach((k) => { $('til-' + k).hidden = k !== st; $('til-' + k).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === til)); });
+    $('me-a').innerHTML = av('Nora Whitfield', 3, st); $('b-a').innerHTML = av('Nora Whitfield', 3, st, 'ui-avatar--xl'); $('me-s').textContent = words(); $('b-s').textContent = words();
+    $('clk').textContent = `It is ${clock(now)}.`; $('skip').hidden = end === null; if (end !== null) $('skip').textContent = `Skip to ${clock(end)}`;
+  }
+  const choose = (s, t) => { st = s; til = s === 'ok' ? null : t; end = /\d/.test(til) ? now + +til : null; draw(); };
+  $('pan').addEventListener('change', (e) => choose(e.target.value, DEF[e.target.value]));
+  $('pan').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) choose(st, b.dataset.t); });
+  const toggle = (o) => { $('pan').hidden = !o; $('me').setAttribute('aria-expanded', o); }; $('me').onclick = () => { toggle($('pan').hidden); if (!$('pan').hidden) $('pan').querySelector(':checked').focus(); };
+  $('box').onkeydown = (e) => { if ((e.key === 'Escape' || (e.key === 'Enter' && e.target.type === 'radio')) && !$('pan').hidden) { e.preventDefault(); toggle(false); $('me').focus(); } };
+  $('skip').onclick = () => { const w = ST[st][0]; now = end; choose('ok'); ui.toast(`${w} ended. You are available again.`); $('me').focus(); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'default') choose('busy', '60'); else if (ui.state === 'do-not-disturb') choose('dnd', '120'); else choose('ok'); if (ui.state === 'closed') toggle(false); }));
+})();
+</script>
+</body>
+</html>

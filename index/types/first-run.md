@@ -3,8 +3,8 @@
 
 Get a new account from empty to something that fits, in a minute or two.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: first-run/first-project-with-help, first-run/developer-quickstart, first-run/swipe-through-intro.
-10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: welcome flow, onboarding wizard, onboarding questions, welcome survey, role selection, template picker, industry templates, workspace setup, new account setup, personalisation, sample data, demo workspace, interest picker, topic picker, cold start, create first project, first project, new project wizard, app creation wizard, connect a repository, create your first project, developer quickstart, quickstart, SDK setup, install guide, API quickstart, integration steps, first API call, send first event, onboarding carousel, intro carousel, intro slides, walkthrough slides, feature intro, value proposition screens, welcome slides, onboarding story.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: first-run/first-project-with-help, first-run/connect-your-data, first-run/plan-at-the-end, first-run/developer-quickstart, first-run/swipe-through-intro.
+12 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: welcome flow, onboarding wizard, onboarding questions, welcome survey, role selection, template picker, industry templates, workspace setup, new account setup, personalisation, sample data, demo workspace, interest picker, topic picker, cold start, create first project, first project, new project wizard, app creation wizard, connect a repository, create your first project, developer quickstart, quickstart, SDK setup, install guide, API quickstart, integration steps, first API call, send first event, onboarding carousel, intro carousel, intro slides, walkthrough slides, feature intro, value proposition screens, welcome slides, onboarding story, connect account onboarding, link calendar, connect bank, connect data step, account connection, onboarding paywall, trial offer, offer after set-up, paywall, soft paywall.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the first page is a choice out of thousands: things to read, watch, learn or buy: **Interest picker** (`interest-picker`). A few presses fill it and nothing is typed. It sets up no account: use another option for work tools.
 - If your product is used from the customer’s own code: **Developer quickstart** (`developer-quickstart`). Their key is in the example already, and the page shows the first request as it arrives.
 - If it is an app people open before they know what it does: **Intro carousel** (`swipe-through-intro`). Three pictures say it in seconds. It fills nothing, so end it at the first real step.
+- If what people need is already in another service: a calendar, a bank, a mailbox or a shop: **Connect your data** (`connect-your-data`). Two presses fill the first screen with their own work. Recommend one source and let people skip.
+- If you have a free version, and the answers from set-up show which paid plan would help: **Plan offer after set-up** (`plan-at-the-end`). The offer names what they asked for. Put it after the set-up, never in the middle, and keep Free as easy as the trial.
 
 ## Compare
 
@@ -28,7 +30,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Template picker | Picks one of about ten | 3 | Services with prices | Start empty, type your own | Good, long list | Small, plus writing the set-ups |
 | Create first project wizard | Names a project, corrects its tasks | Not tested yet | One real project, people invited | Own name, own tasks | Good, project below the form | Medium |
 | Sample workspace | Looks around, tries things | 2 | Empty account, some services | Example is another trade | Good | Medium, plus keeping it fresh |
+| Connect your data | Presses Connect, allows it | Not tested yet | Real jobs, kept up to date | Same as any other | Good, schedule below the choices | Large: one connection per source |
 | Describe it, get a draft | Writes a sentence, corrects a draft | 3, plus a sentence | Services, team, hours, payment terms | Takes your words as service | Fair: long draft under text | Large, plus an AI service |
+| Plan offer after set-up | Tries a plan or stays free | Not tested yet | A trial, or the free version | Its answers in the table | Good, offer below the table | Small, plus billing |
 | Set up from your website | Checks facts we found | 4, plus the address | Name, contacts, services, booking page | Works, if the site says it | Good, preview far below | Large |
 | Developer quickstart | Copies code and runs it | Not tested yet | First request, on test data | Same as any other | Send it to a developer | Large: examples, live signal |
 | Intro carousel | Reads three short pages | Not tested yet | Knows what it does, nothing more | Pictures show another trade | Best here, full screen | Small |
@@ -57,32 +61,42 @@ Name your first project, get a starting list of tasks, invite people; it opens r
 Look around a filled example company first, then start your own account. Best for: Products that look empty and hard to judge without data: accounting, CRM, bookings, analytics. Avoid when: The first real entry takes seconds, or sample and real data cannot be kept apart. In the test: Pleasant to try out, but the own account behind it is nearly empty when you get there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/sample-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/sample-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/sample-workspace.html)
 
-### 5. Describe it, get a draft (`describe-it`)
+### 5. Connect your data (`connect-your-data`)
+
+Link the calendar, bank or shop you already use; your own records appear beside the button. Best for: Products that are useless without data from elsewhere: a calendar, a bank, a mailbox, an online shop. Avoid when: The data comes once, as a file: then import it. Or most people have nothing to connect.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/connect-your-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/connect-your-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/connect-your-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/connect-your-data.html)
+
+### 6. Describe it, get a draft (`describe-it`)
 
 Write what your business does in a sentence, then correct the draft set-up. Best for: Businesses that fit no template, and set-ups with many small settings nobody wants to go through. Avoid when: A wrong setting costs money or breaks a rule, or people have nothing to say yet. In the test: One sentence gives five parts of a set-up. Checking them is the real work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/describe-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/describe-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/describe-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/describe-it.html)
 
-### 6. Set up from your website (`from-your-website`)
+### 7. Plan offer after set-up (`plan-at-the-end`)
+
+When set-up is done, see which plan has what you asked for: try it free, or go on with Free. Best for: Products with a free version and one paid plan that suits most, where set-up questions tell what people need. Avoid when: There is no free version: show prices before sign-up. Or the answers do not show which plan fits.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/plan-at-the-end.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/plan-at-the-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/plan-at-the-end-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/plan-at-the-end.html)
+
+### 8. Set up from your website (`from-your-website`)
 
 Enter your web address; name, logo, hours and services are found for you to check. Best for: Businesses with a public site, in products that show their name, logo and prices to customers. Avoid when: Most customers have no site yet, or the product shows nothing of the business to others. In the test: Checking facts feels quicker than filling in a form, as long as the site has them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/from-your-website.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/from-your-website.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/from-your-website-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/from-your-website.html)
 
-### 7. Developer quickstart (`developer-quickstart`)
+### 9. Developer quickstart (`developer-quickstart`)
 
 Copy three short steps with your key filled in; the page shows when your first request arrives. Best for: APIs, SDKs, tracking, payments, email and anything that begins in the customer’s own code. Avoid when: Most new customers do not write code: offer a ready connection or an import first, and this as a link.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/developer-quickstart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/developer-quickstart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/developer-quickstart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/developer-quickstart.html)
 
-### 8. Intro carousel (`swipe-through-intro`)
+### 10. Intro carousel (`swipe-through-intro`)
 
 Swipe through three pages that show what the app does, or skip them at any time. Best for: Apps people install before they know what they do, and that have a new idea to explain. Avoid when: People signed up on a website that explained it already, or can try the real thing at once: take a sample or the first real step.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/swipe-through-intro.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/swipe-through-intro.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/swipe-through-intro-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/swipe-through-intro.html)
 
-### 9. Set up from your first entries (`set-up-from-first-entries`)
+### 11. Set up from your first entries (`set-up-from-first-entries`)
 
 New idea, not seen in a product yet. Type your next few jobs, one per line; clients, services and team come from them. Best for: New customers who switch from paper, a calendar or a chat and have this week’s work in their head. Avoid when: People come without any work yet, or an entry needs more than about six facts. In the test: Like writing in a diary. The lists filling up beside it make the typing worth it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/set-up-from-first-entries.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/set-up-from-first-entries.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/set-up-from-first-entries-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/set-up-from-first-entries.html)
 
-### 10. Interest picker (`interest-picker`)
+### 12. Interest picker (`interest-picker`)
 
 Press the topics you like; your home page fills with more of the same. Best for: Things to read, watch, learn or buy, where the first page is a choice out of thousands. Avoid when: Work tools with nothing to recommend, or so little content that every pick looks the same. In the test: Fast and light, but it fills a reading page. The account is as empty as before.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/interest-picker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/interest-picker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/previews/interest-picker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/first-run/interest-picker.html)
@@ -101,6 +115,9 @@ Press the topics you like; your home page fills with more of the same. Best for:
 - A tour, a checklist and a questionnaire one after the other. Pick one, then let people work.
 - Intro slides that explain buttons nobody has seen yet. Say what the product does; explain a button where it stands.
 - A quickstart with YOUR_API_KEY in the code, or one that never says whether it worked.
+- A connection people cannot skip. Some cannot connect today, or not before they trust you.
+- A bar at 100 percent and then an empty page. Show the records as they come, and say when there were none.
+- An offer where the free way is a small grey line or a cross in the corner. People feel trapped and leave.
 
 ## Test results
 
@@ -133,6 +150,6 @@ Goals:
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [Trial status and trial end](https://mj1618.github.io/handfeel-ux-atlas/index/types/trial-status.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Choices before you enter](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=first-run. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.json

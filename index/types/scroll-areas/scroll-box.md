@@ -3,7 +3,7 @@
 
 A box scrolls by itself; a shadow at its edge says there is more.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long lists in a panel, menus, terms in a form, and columns that each need their own scroll
@@ -85,3 +85,4 @@ Avoid it: let the list grow with the page, or show five rows and All 14 people. 
 - [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md): Let someone move through a long list and find their place again.
+- Alternative to [Virtual scrolling (very long list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/virtual-list.md): 50,000 rows in one list, but only the ones in view are drawn, so it stays quick.

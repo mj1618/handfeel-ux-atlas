@@ -16,13 +16,13 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Price display `price-display` | element | 70 | built | `price-displays` | 8 of 8 | Show what it costs now, before and per unit |
 | Orders list for staff `order-handling` | screen | 68 | reviewed | `order-handling` `shop-orders-screen` | 2 of 3 | See new orders and move them to packed and sent |
 | Product picture gallery `product-gallery` | component | 68 | built | `product-galleries` | 5 of 5 | See a product from all sides |
-| Order confirmation page `order-confirmation-pages` | page | 67 | reviewed | `order-confirmation-pages` | 5 of 5 | Shows the order went through and what comes next |
+| Order confirmation page `order-confirmation-pages` | page | 67 | reviewed | `order-confirmation-pages` | 5 of 6 | Shows the order went through and what comes next |
 | Buy box `buy-box` | section | 66 | reviewed | `product-pages` `shop-promises` | 2 of 3 | Price, options, delivery and buy button in one panel |
 | Cart drawer `cart-drawer` | component | 66 | reviewed | `baskets` `storefront-screen` | 2 of 3 | Cart that slides in beside the shop |
 | Cart icon with count `cart-icon` | element | 66 | built | `cart-pay-buttons` | 2 of 4 | Shows how many things are in the cart and opens it |
 | Order history `order-history-pages` | page | 66 | reviewed | `order-history-pages` | 4 of 4 | Find something you ordered before |
 | Order summary `order-summary` | component | 66 | built | `order-detail-pages` | 0 of 5 | Lines, delivery, tax, savings and total before paying |
-| Payment method choice `payment-method-choice` | component | 66 | reviewed | `payment-fields` | 4 of 5 | Pick card, wallet, bank or later |
+| Payment method choice `payment-method-choice` | component | 66 | reviewed | `payment-fields` | 4 of 6 | Pick card, wallet, bank or later |
 | Product editor `product-editors` | screen | 66 | reviewed | `product-editors` | 6 of 6 | Add or change a product with prices, pictures and options |
 | Quantity stepper `quantity-stepper` | component | 66 | reviewed | `number-fields` | 2 of 3 | Change how many to buy |
 | Shop header `shop-header` | section | 66 | reviewed | `navbars` | 4 of 4 | Search, account, saved items and cart on top of every shop page |
@@ -57,7 +57,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Product badges `product-badges` | element | 57 | built | `price-displays` | 3 of 4 | Short mark on a product: sale, new, sold out, bestseller |
 | Product image zoom `product-zoom` | component | 57 | built | `product-zoom` | 2 of 2 | See the material and detail of a product up close |
 | Products list for staff `products-admin-list` | screen | 57 | reviewed | `index-pages` `bulk-actions` | 2 of 3 | Find, check and change many products |
-| Receipt `receipt` | component | 57 | reviewed | `order-confirmation-pages` `order-detail-pages` `transactional-emails` | 2 of 4 | Proof of what was bought and paid |
+| Receipt `receipt` | component | 57 | reviewed | `order-confirmation-pages` `order-detail-pages` `transactional-emails` | 2 of 5 | Proof of what was bought and paid |
 | Size picker `size-picker` | component | 57 | built | `product-option-pickers` | 0 of 0 | Pick a size with help on fit |
 | Sticky buy bar `sticky-buy-bar` | component | 57 | built | `phone-main-actions` `cart-pay-buttons` | 2 of 3 | Price and buy button that stay while you scroll |
 | Product specification table `product-specifications` | component | 56 | reviewed | `product-pages` `description-lists` | 2 of 8 | Exact facts and measures of a product |
@@ -114,7 +114,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Buy tickets `ticket-purchase` | flow | 46 | built | `traveller-details` | 3 of 5 | From date to seats, names and payment with a hold clock |
 | Product questions and answers `product-questions` | section | 45 | built | `buying-choices` | 1 of 4 | Ask about a product and find what others asked |
 | Seller page `seller-shop-pages` | page | 45 | reviewed | `seller-shop-pages` | 5 of 5 | Judge a seller and see all they offer |
-| Abandoned carts `abandoned-carts` | screen | 44 | mapped |  | 1 of 3 | Carts left behind and messages to win them back |
+| Abandoned carts `abandoned-carts` | screen | 44 | mapped, brief ready |  | 1 of 3 | Carts left behind and messages to win them back |
 | Classified ad page `classified-listing` | page | 44 | reviewed | `listing-detail-pages` | 2 of 3 | A used thing or service offered by one person |
 | Live courier map `live-delivery-map` | component | 44 | reviewed | `status-trackers` | 1 of 4 | See the driver come nearer and when they ring |
 | Loyalty or membership card `loyalty-card` | component | 44 | mapped |  | 0 of 4 | A card on the phone that the till scans |
@@ -149,7 +149,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Report a problem with an order `order-problem` | flow | 42 | built | `order-detail-pages` | 2 of 4 | Missing, wrong or broken: point at the item and get it put right |
 | Packing slip `packing-slip` | component | 42 | reviewed | `printed-documents` | 2 of 4 | Paper in the box with what is in it |
 | Product import `product-import` | flow | 42 | reviewed | `imports-exports` | 2 of 3 | Bring many products from a sheet or another shop |
-| Receive goods `receive-goods` | flow | 42 | reviewed | `stock-control` | 1 of 5 | Check a delivery against what was ordered |
+| Receive goods `receive-goods` | flow | 42 | reviewed | `stock-control` | 1 of 6 | Check a delivery against what was ordered |
 | Returns for staff `returns-desk` | screen | 42 | reviewed | `returns-refunds` | 2 of 3 | Decide on requests, check what came back, restock it |
 | Seller panel `seller-panel` | component | 42 | reviewed | `seller-shop-pages` | 1 of 2 | Who sells this, how good they are and how to ask them |
 | Shipping labels `shipping-labels` | flow | 42 | reviewed | `order-handling` `printed-documents` | 2 of 4 | Make and print labels, one or many |
@@ -187,7 +187,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Change an order after buying `edit-placed-order` | flow | 39 | reviewed | `order-confirmation-pages` | 1 of 2 | Address, size or number changed before packing |
 | Crowdfunding page `fundraising-page` | page | 39 | mapped |  | 0 of 4 | A goal, how far it is, the story and a way to back it |
 | Gift cards for staff `gift-cards-admin` | screen | 39 | reviewed | `discounts` | 1 of 2 | Issue, find, block and top up gift cards |
-| Grocery list `grocery-list` | screen | 39 | reviewed | `storefront-screen` | 1 of 4 | Write, share and tick off things to buy |
+| Grocery list `grocery-list` | screen | 39 | reviewed | `storefront-screen` | 1 of 5 | Write, share and tick off things to buy |
 | Route and public transport planner `journey-planner` | screen | 39 | mapped |  | 0 of 5 | Ways from A to B with changes, walks and times |
 | Offers from other sellers `other-sellers` | component | 39 | mapped |  | 0 of 3 | One product, many sellers, compared by total price |
 | Payment in progress screen `payment-processing` | screen | 39 | mapped |  | 0 of 3 | Waits safely while money moves, so nobody pays twice |
@@ -195,7 +195,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Train and bus results `train-results` | page | 39 | reviewed | `availability-results-pages` | 1 of 4 | Departures with changes, length and price |
 | Service price list `treatment-menu` | component | 39 | reviewed | `local-business-pages` | 1 of 2 | What is offered, how long and how much |
 | Wholesale shop `wholesale-shop` | page | 39 | reviewed | `checkouts` `product-listings` `order-history-pages` | 3 of 4 | A shop for trade buyers: own prices, packs, terms |
-| AI shopping helper `ai-shopping-helper` | component | 38 | mapped |  | 0 of 0 | Find, compare and buy by talking |
+| AI shopping helper `ai-shopping-helper` | component | 38 | mapped |  | 0 of 1 | Find, compare and buy by talking |
 | All costs shown at the start `fees-up-front` | section | 38 | mapped |  | 0 of 0 | Tells all costs before a task begins |
 | Order and pay at the table `order-at-table` | flow | 38 | mapped |  | 0 of 4 | Scan, order, pay without waiting for staff |
 | Pickup point and locker picker `pickup-point` | component | 38 | mapped |  | 0 of 4 | Choose a shop, locker or counter near you |
@@ -228,11 +228,11 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Product table with add to cart `product-order-table` | component | 37 | reviewed | `product-listings` | 2 of 2 | Buy straight from rows, for people who know what they need |
 | Product personaliser `product-personaliser` | screen | 37 | mapped |  | 0 of 3 | Put a name, text or picture on a product and see it |
 | How much do I need calculator `quantity-calculator` | component | 37 | reviewed | `product-pages` `checkers-calculators` | 2 of 3 | Turns a size of a job into packs to buy |
-| Ride booking `ride-hailing` | flow | 37 | mapped |  | 0 of 5 | Say where to, choose a car, see it come |
+| Ride booking `ride-hailing` | flow | 37 | mapped |  | 0 of 6 | Say where to, choose a car, see it come |
 | Become a seller `seller-onboarding` | flow | 37 | mapped |  | 1 of 3 | Prove who you are, set up the shop and get paid |
 | Product size comparison `size-comparison` | component | 37 | built | `product-zoom` | 1 of 2 | Shows how big something is beside a known thing |
 | Send part of an order `split-fulfilment` | component | 37 | mapped |  | 0 of 3 | Packs and sends what is ready now and keeps the rest of the order open |
-| Stamp card `stamp-card` | component | 37 | built | `rewards-referrals` | 1 of 2 | A stamp per visit and something free at the end |
+| Stamp card `stamp-card` | component | 37 | built | `rewards-referrals` | 1 of 3 | A stamp per visit and something free at the end |
 | Stock in nearby shops `store-stock` | component | 37 | built | `stock-delivery-messages` | 1 of 3 | Which shop has it now, and hold it for me |
 | Tours and activities list `tour-list` | page | 37 | reviewed | `event-discovery-pages` | 2 of 3 | Find something to do at a place |
 | Size and colour order grid `variant-order-table` | component | 37 | reviewed | `product-pages` | 1 of 3 | Order many versions of one product at once |
@@ -282,7 +282,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Change a delivery `reroute-parcel` | flow | 33 | mapped |  | 0 of 3 | Other day, neighbour, safe place or locker for a parcel on its way |
 | Age or licence check when buying `restricted-item-check` | flow | 33 | built | `identity-checks` | 1 of 4 | Stops or proves a buyer for alcohol, knives or medicine |
 | Ride in progress screen `ride-in-progress` | screen | 33 | mapped |  | 1 of 4 | Who comes, plate, where you are, share and help |
-| Send a parcel `send-parcel` | flow | 33 | mapped |  | 0 of 3 | Size, address, label and where to bring it |
+| Send a parcel `send-parcel` | flow | 33 | mapped |  | 0 of 4 | Size, address, label and where to bring it |
 | Cinema showtimes `showtimes` | section | 33 | mapped |  | 0 of 4 | Films and times by day and cinema |
 | Walk-in waitlist place `walk-in-waitlist-place` | component | 33 | reviewed | `local-business-pages` | 1 of 3 | Your place in line and when to come back |
 | Nutrition facts label `nutrition-label` | component | 32 | mapped |  | 0 of 8 | Energy, sugar, salt and the rest per portion |
@@ -296,14 +296,14 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | In-app purchase sheet `in-app-purchase` | component | 31 | mapped |  | 0 of 3 | The system sheet that confirms a purchase in an app |
 | Look inside preview `look-inside` | component | 31 | mapped |  | 0 of 3 | Read or hear a part before buying |
 | Loyalty programme setup `loyalty-setup` | screen | 31 | built | `rewards-referrals` | 1 of 2 | Rules for points and rewards, with what it costs |
-| Meal planner `meal-planner` | screen | 31 | mapped |  | 0 of 6 | Dishes on the days of a week, then one shopping list |
+| Meal planner `meal-planner` | screen | 31 | mapped |  | 0 of 7 | Dishes on the days of a week, then one shopping list |
 | Online orders on the till `online-orders-on-till` | screen | 31 | mapped |  | 0 of 3 | Accept orders from delivery apps and set the time |
 | All my parcels `parcel-tracker` | screen | 31 | mapped |  | 0 of 4 | Parcels from every carrier in one list |
 | Pay for parking `parking-session` | flow | 31 | mapped |  | 0 of 4 | Zone, plate, how long; more time from afar |
 | Price tags and shelf labels `price-labels` | flow | 31 | reviewed | `printed-documents` | 1 of 3 | Print or push prices to shelves |
 | Pay to promote a listing `promote-listing` | flow | 31 | mapped |  | 0 of 4 | More people see it for money, with what to expect |
 | Pay by QR code `qr-payment` | flow | 31 | mapped |  | 0 of 5 | Scan a code and pay from a bank or wallet app |
-| Rate and tip after a ride or delivery `rate-driver` | flow | 31 | reviewed | `ratings` | 1 of 3 | Stars, what was good, and a tip |
+| Rate and tip after a ride or delivery `rate-driver` | flow | 31 | reviewed | `ratings` | 1 of 4 | Stars, what was good, and a tip |
 | Ride type picker `ride-options` | component | 31 | mapped |  | 0 of 3 | Compare kinds of car by price, seats and wait |
 | List of sellers `seller-directory` | page | 31 | reviewed | `directory-pages` | 2 of 2 | Find a shop or maker in a marketplace |
 | Shops and warehouses settings `stock-locations` | screen | 31 | mapped |  | 0 of 2 | Places that hold stock and what each may do |
@@ -416,6 +416,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Queue and crowd time `airport-wait-time` | component | 22 | mapped |  | 0 of 3 | How long security or a ride takes, now and later |
 | Relist by itself `auto-relist` | component | 22 | mapped |  | 0 of 1 | An ad that ends is put up again as new, charged again, until switched off |
 | Vehicle handover photos `car-pickup-photos` | flow | 22 | mapped |  | 0 of 3 | Take pictures of all sides before and after renting |
+| Change a ride under way `change-a-ride-under-way` | flow | 22 | mapped |  | 0 of 3 | New destination or way to pay while already in the car, with the new price before you confirm |
 | Goes with note `drink-pairing` | component | 22 | mapped |  | 0 of 3 | What to eat, drink or wear with this |
 | Refund or move a cancelled event `event-refund` | flow | 22 | mapped |  | 0 of 2 | Give money back or a new date to all who bought |
 | Hold a fare `fare-hold` | component | 22 | mapped |  | 0 of 3 | Keep a price for some hours or days before paying, free or for a fee |
@@ -462,6 +463,8 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Virtual currency shop `virtual-currency` | screen | 20 | mapped |  | 0 of 3 | Buy packs of coins or credits used inside an app |
 | Cancel a shipping label `void-shipping-label` | component | 20 | mapped |  | 0 of 3 | Label made but not used: cancel in time and get the money back |
 | Wardrobe and outfit planner `wardrobe-planner` | screen | 20 | mapped |  | 0 of 3 | Keep pictures of your clothes and put outfits together |
+| Which stock leaves first `which-stock-leaves-first` | component | 20 | mapped |  | 0 of 4 | Choose per product the rule that picks outgoing stock: earliest expiry, oldest, newest or fewest stops |
+| Boarding and drop-off point choice `boarding-and-drop-off-point-choice` | component | 19 | mapped |  | 0 of 1 | Pick which of a coach's stops in each town you get on and off at, as part of booking a seat |
 | Ethical product rating `ethical-rating` | component | 19 | mapped |  | 0 of 3 | How a brand or product treats people and nature |
 | Travel with a baby request `travel-with-baby-request` | component | 19 | mapped |  | 0 of 2 | Adds a baby to a booking: on a lap or own seat, cot, pram and meals |
 | Wine or drinks list `wine-list` | page | 19 | mapped |  | 0 of 3 | Long list by region, grape and price |
@@ -491,6 +494,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Ring size finder `ring-size-finder` | flow | 17 | mapped |  | 0 of 3 | Lay a ring on the screen or measure a finger, and get the size per country |
 | Child travelling alone booking `unaccompanied-minor-booking` | flow | 17 | mapped |  | 0 of 3 | Book a child who travels alone, with who drops off and who collects |
 | Report a fake item `brand-protection` | flow | 16 | built | `content-moderation` | 2 of 2 | Brand owner asks for a listing to be taken down |
+| Change for a cash payment `change-for-cash-payment` | element | 16 | mapped |  | 0 of 1 | Asks at the order whether you need change, so the courier brings the right coins and notes |
 | Pay with crypto `crypto-payment` | flow | 16 | mapped |  | 0 of 3 | Send an exact amount to an address in time |
 | Bouquet recipe `florist-recipe` | screen | 16 | mapped |  | 0 of 2 | What goes into a bunch and what it costs |
 | Food parcel choice `food-bank-order` | flow | 16 | mapped |  | 0 of 2 | Choose groceries by points or limits instead of money |
@@ -500,12 +504,14 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Standby and upgrade list `standby-list` | component | 16 | mapped |  | 0 of 2 | Your place among those waiting for a seat |
 | Bid for an upgrade `upgrade-bid` | flow | 16 | mapped |  | 0 of 2 | Offer a sum for a better seat or room |
 | Bottle label scanner `wine-label-scan` | flow | 16 | mapped |  | 0 of 2 | Photograph a label or a wine list and see score and price |
+| Errand order: buy it for me `errand-order` | flow | 15 | mapped |  | 0 of 1 | A courier buys what you describe in any shop and brings it; you give an estimate of the cost first |
 | Mystery trip booking `mystery-trip-booking` | flow | 15 | mapped |  | 0 of 3 | Buy a trip by date and budget and learn the destination later |
 | Plant finder `plant-finder` | screen | 15 | mapped |  | 0 of 2 | Plants by light, soil, height, colour and season, and what suits this spot |
 | Season ticket builder `season-ticket-builder` | flow | 15 | mapped |  | 0 of 4 | Pick several shows and pay less, or take the same seat for all |
 | Product coming apart on scroll `exploding-product` (for show) | section | 14 | mapped |  | 0 of 2 | Parts float apart as the page moves |
 | Ferry booking with a vehicle `ferry-booking` | flow | 14 | mapped |  | 0 of 6 | Sailing, people and a vehicle whose length and height set the price and if it fits |
 | Phone with plan builder `phone-and-plan-builder` | flow | 14 | mapped |  | 0 of 2 | Handset, storage, months, data and money down, with the monthly sum split |
+| Work or private ride tag `work-or-private-ride-tag` | element | 14 | mapped |  | 0 of 1 | Mark a ride as work before booking, so it lands in a report to download for expenses |
 | Cashless festival balance `cashless-topup` | flow | 13 | mapped |  | 0 of 2 | Load money on a wristband and get the rest back |
 | Tasting note and check-in `drink-tasting` | flow | 13 | mapped |  | 0 of 0 | Rate a drink by its parts and tell friends |
 | Fare cap progress `fare-cap-progress` | element | 13 | mapped |  | 0 of 2 | How much more you pay today or this week before rides are free |
@@ -519,6 +525,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Send luggage ahead `luggage-shipping` | flow | 12 | mapped |  | 0 of 1 | Bags are collected at home and brought to the place of stay: pieces, sizes, dates, labels |
 | Will my plug fit there? `plug-and-socket-check` | component | 12 | mapped |  | 0 of 2 | Socket shapes and voltage of a country against home, and the adapter needed |
 | Proof of posting `proof-of-posting` | component | 12 | mapped |  | 0 of 2 | Shows that a parcel was handed in: time, place, weight and number |
+| Sound recording for safety `ride-sound-recording` | component | 12 | mapped |  | 0 of 2 | Records sound during a ride, by itself or by hand, for the safety team to use if something happens |
 | Status match request `status-match-request` | flow | 11 | mapped |  | 0 of 2 | Show a member level at another firm and ask for the same level here |
 | Yearly choice of a member benefit `yearly-benefit-choice` | flow | 11 | mapped |  | 0 of 3 | Members of a high level pick one or more gifts from a set list before a date |
 | Order a personal video `celebrity-video-order` | flow | 10 | mapped |  | 0 of 0 | Say who it is for, the occasion and wishes; the video comes by a set day |

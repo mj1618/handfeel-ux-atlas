@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete a status and move its tasks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.ui-page { max-width: 760px; margin-inline: auto; width: 100%; } .grp { display: grid; } .grp h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-14); line-height: 20px; } .grp li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); } .grp li > span:first-child { flex: 1; min-width: 0; } .grp .n { color: var(--text-muted); }
+.each { display: grid; } .each li { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .in { padding-left: 30px; } .also { display: flex; gap: 10px; } .also svg { flex: none; }
+.empty { display: grid; gap: 4px; } .each .ok { color: var(--text-muted); }
+#dlg .ui-choices { gap: 12px; }
+@media (max-width: 480px) { .each li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; } .in { padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#project">Customer portal</a></li><li><a href="#settings">Settings</a></li><li aria-current="page">Lists</li></ol></nav><div class="ui-pagehead__title"><h1>Statuses, components and releases</h1></div></header>
+  <div class="ui-stack ui-stack--lg" id="lists"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" data-ui-strict></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const KIND = { status: ['Statuses', 'status'], comp: ['Components', 'component'], rel: ['Releases', 'release'] };
+const some = (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`;
+let D, cur;
+const start = () => ({ status: [['To do', 9], ['In progress', 6], ['In review', 4], ['Done', 31]], comp: [['Accounts', 14], ['Billing', 4], ['Outages', 11], ['Old website', 0]], rel: [['2.1, February', 4], ['2.2, March', 12], ['2.3, April', 5]] });
+const TASKS = ['Compare two plans', 'Download a bill as PDF', 'Sign in with a code', 'Change the bank account'];
+function draw() { $('#lists').innerHTML = Object.entries(D).map(([k, l]) => `<section class="grp"><h2>${KIND[k][0]}</h2><ul>${l.map(([n, c]) => `<li><span>${E(n)}</span><span class="n ui-num">${c ? some(c) : 'Not used'}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${k}|${E(n)}" aria-label="Delete ${E(n)}">${ui.icon('trash')}</button></li>`).join('')}</ul></section>`).join(''); }
+const opts = (sel) => D[cur.k].filter(([n]) => n !== cur.n).map(([n]) => `<option${n === sel ? ' selected' : ''}>${E(n)}</option>`).join('');
+function ask(k, n) { const [, c] = D[k].find((x) => x[0] === n), i = D[k].findIndex((x) => x[0] === n); cur = { k, n, c, to: (D[k][i - 1] || D[k][i + 1])[0], how: 'all', each: [], left: c };
+  if (!c) { const old = structuredClone(D); D[k].splice(i, 1); draw(); ui.settle($('#lists')); $$(`[data-del^="${k}|"]`)[Math.min(i, D[k].length - 1)]?.focus(); ui.toast(`${n} deleted. No task used it.`, { action: 'Undo', onAction() { D = old; draw(); } }); return; }
+  cur.each = TASKS.map((t) => [t, k === 'rel' ? '' : cur.to]); body(); ui.open('dlg'); }
+const foot = (t, dis) => `<div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" id="go"${dis ? ' disabled' : ''}>${t}</button></div>`;
+function body() { const { k, n, c, how } = cur, head = (t) => `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">${t}</h2></div>`;
+  if (k === 'rel') { const l = cur.each.filter((x) => !x[1]).length; $('#dlg').innerHTML = `${head(`Empty ${E(n)} first`)}<div class="ui-dialog__body ui-stack"><p>${E(n.split(',')[0])} has a date promised to Bellbird Energy. Give each task its new release.</p><ul class="each">${cur.each.map(([t, v], i) => `<li><span id="t${i}">${t}</span><span class="ui-select"><select data-i="${i}" aria-labelledby="t${i}"><option value="">Choose</option>${opts(v)}</select></span></li>`).join('')}</ul></div><div class="ui-dialog__foot"><p class="is-start ui-muted" id="lft" role="status"></p><button class="ui-btn" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" id="go">Delete release</button></div>`; left(l); }
+  else $('#dlg').innerHTML = `${head(`Delete ${E(n)}?`)}<div class="ui-dialog__body ui-stack"><p>${some(c)} ${c === 1 ? 'uses' : 'use'} this ${KIND[k][1]}.</p><div class="ui-choices" role="radiogroup" aria-label="What happens to its tasks">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="all"${how === 'all' ? ' checked' : ''}><span>Move all of them to</span></label><div class="in" data-in="all"><span class="ui-select"><select id="to" aria-label="Move all to">${opts(cur.to)}</select></span></div>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="each"${how === 'each' ? ' checked' : ''}><span>Choose for each task</span></label><div class="in" data-in="each"><ul class="each">${cur.each.map(([t, v], i) => `<li><span id="t${i}">${t}</span><span class="ui-select"><select data-i="${i}" aria-labelledby="t${i}">${opts(v)}</select></span></li>`).join('')}</ul></div>
+    ${k === 'comp' ? `<label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="none"${how === 'none' ? ' checked' : ''}><span>Leave them without a component</span></label>` : ''}</div>${k === 'status' ? `<p class="also ui-small ui-muted">${ui.icon('bolt', 'sm')}<span>The rule “Tell Priya when it is ready” watches this status. It will watch <b data-also></b> instead.</span></p>` : ''}</div>${foot('')}`;
+  if (k !== 'rel') sync(); }
+function sync() { $$('[data-in]').forEach((x) => { x.hidden = x.dataset.in !== cur.how; }); $('#go').textContent = cur.how === 'none' ? `Delete ${KIND[cur.k][1]}` : `Delete and move ${some(cur.c)}`; const a = $('[data-also]'); if (a) a.textContent = cur.to; }
+function left(l) { $('#go').disabled = !!l; $('#lft').textContent = l ? `${l} still in ${cur.n.split(',')[0]}` : 'Empty. It can be deleted now.'; }
+$('#dlg').addEventListener('change', (e) => { const t = e.target; if (t.name === 'h') { cur.how = t.value; sync(); } if (t.id === 'to') { cur.to = t.value; cur.each.forEach((x, i) => { x[1] = t.value; const s = $(`[data-i="${i}"]`); if (s) s.value = t.value; }); sync(); }
+  if (t.dataset.i) { cur.each[t.dataset.i][1] = t.value; if (cur.k === 'rel') left(cur.each.filter((x) => !x[1]).length); } });
+$('#dlg').addEventListener('click', (e) => { if (e.target.closest('#go')) done(); });
+function done() { const { k, n, c, to, how, each } = cur, old = structuredClone(D), l = D[k], at = l.findIndex((x) => x[0] === n); const many = new Set(each.map((x) => x[1])).size > 1;
+  if (how === 'all' && k !== 'rel') l.find((x) => x[0] === to)[1] += c; else if (how !== 'none') each.forEach(([, v]) => { l.find((x) => x[0] === v)[1] += 1; }); l.splice(at, 1); ui.close('dlg'); draw(); ui.settle($('#lists')); $$(`[data-del^="${k}|"]`)[Math.min(at, l.length - 1)]?.focus({ preventScroll: true });
+  ui.toast(how === 'none' ? `${n} deleted. ${some(c)} ${c === 1 ? 'has' : 'have'} no component now.` : many ? `${n} deleted. Its ${some(c)} are in their new places.` : `${n} deleted. ${some(c)} moved to ${how === 'all' && k !== 'rel' ? to : each[0][1]}`, { action: 'Undo', ms: 10000, onAction() { D = old; draw(); } }); }
+$('#lists').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) ask(...b.dataset.del.split('|')); });
+document.addEventListener('ui:state', () => { const s = ui.state; D = start(); draw(); setTimeout(() => { if ($('#dlg').open) ui.close('dlg');
+  if (s === 'default' || s === 'each') ask('status', 'In review'); if (s === 'each') { const r = $('[value=each]'); r.focus(); r.click(); }; if (s === 'leave-empty') { ask('comp', 'Billing'); { const r = $('[value=none]'); r.focus(); r.click(); }; } if (s === 'empty-it-first') ask('rel', '2.1, February'); if (s === 'deleted') { ask('status', 'In review'); done(); } }, 60); });
+</script>
+</body>
+</html>

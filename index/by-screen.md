@@ -8,7 +8,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Sign-in and accounts
 
 - sign-in (login; log in): extra-checks, switchers, checkboxes-switches
-- sign-up (registration; register): extra-checks, first-run, team-members, multi-step-forms, form-validation, cards, switchers
+- sign-up (registration; register): extra-checks, first-run, team-members, multi-step-forms, form-validation, cards, switchers, identity-checks
 - account-recovery (Password reset and session timeout; auto sign-out): extra-checks, saving-changes, dialogs
 - sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
 - sign-in-walls (Sign in to continue and guest access; login wall): permissions, dialogs
@@ -22,7 +22,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - index-pages (list view; table page): page-headers, data-tables, table-filters, saved-views, bulk-actions, pagination, small-screen-tables
 - record-pages (detail page; object page): page-headers, list-and-detail, wayfinding, timelines, description-lists, tabs, status-labels, comments
 - list-and-detail (split view; three-pane layout): sidebars, data-tables, stacked-lists, search-boxes, table-filters
-- page-layouts (Page layouts, grids and sections; page layout): page-headers, list-and-detail, cards, dividers, content-sections, form-layouts, scroll-areas
+- page-layouts (Page layouts, grids and sections; page layout): page-headers, list-and-detail, cards, dividers, content-sections, form-layouts, scroll-areas, footers
 - error-pages (404 page; page not found): search-boxes, saving-changes, inline-messages, share-dialogs
 - search-results-pages (SERP; AI overview): launchers, search-boxes, table-filters, pagination
 - policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, terms-consent, footers
@@ -43,6 +43,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, connect-and-verify, alert-watch
 - admin-panels (back office; internal tool): data-tables, change-history, table-filters, permissions, team-members, log-explorers, confirmations
 - privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, footers, confirmations
+- client-accounts (agency account; reseller console): switchers, team-members, permissions, bulk-actions, confirmations
 
 ## Dashboards
 

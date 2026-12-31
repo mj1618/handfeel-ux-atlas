@@ -93,3 +93,4 @@ The same list with larger rows. The handle works with a finger and does not scro
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines/board-by-stage.md) in Sales pipelines: One column per stage with its total. Drag a deal to the next column.
 - [Status dropdown badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/change-from-the-label.md) in Status badges and tags: The badge is a menu button: press it and pick the next status.
+- Alternative to [Workflow statuses in groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/workflow-statuses.md) in Project settings: Statuses in three groups, dragged into order, with a switch for a column on the board.

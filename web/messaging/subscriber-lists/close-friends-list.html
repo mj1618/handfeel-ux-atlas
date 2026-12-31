@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close friends list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .post { border: 1px solid var(--line); border-radius: var(--r-lg); } .in { padding: var(--sp-5); display: grid; gap: var(--sp-5); }
+  .me { display: flex; gap: 12px; align-items: start; } .me textarea { flex: 1; min-width: 0; min-height: 64px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; padding: 5px 0; border-radius: 4px; }
+  .aud { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; margin: 0; padding: 0; } .aud legend { margin-bottom: 8px; font-weight: var(--fw-medium); }
+  .list { border-top: 1px solid var(--line); padding: var(--sp-5); } .lh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; } .list h2 { font-size: var(--fs-16); line-height: 24px; } .list .ui-control { margin: 12px 0 4px; }
+  .grp { margin: 14px 0 2px; font-size: var(--fs-12); color: var(--text-muted); font-weight: var(--fw-medium); }
+  .ps li { display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--line); } .ps .ui-two { flex: 1; min-width: 0; } .ps .ui-btn { min-width: 104px; }
+  .end { position: sticky; bottom: 0; display: flex; justify-content: flex-end; padding: 12px var(--sp-5); border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .pub { padding: var(--sp-5); } .pub p { margin: 8px 0 12px; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .pub .ui-badge svg { width: 12px; height: 12px; }
+  @media (max-width: 640px) { .in, .list, .pub { padding: 16px; } .end { padding: 12px 16px; } .end .ui-btn { flex: 1; } .aud { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:608px">
+  <form class="post" id="post" novalidate>
+    <div class="in"><div class="me"><span class="ui-avatar ui-avatar--3">NW</span><textarea id="txt" aria-label="Your update" placeholder="Share an update">First sketch of the new flat. Tell me honestly, is the kitchen too small?</textarea></div>
+      <fieldset class="aud" id="aud"><legend>Who sees it</legend>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="a" value="all"><span class="ui-choice__text"><b>All followers</b><span class="ui-small ui-muted">1,284 people</span></span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="a" value="close" checked><span class="ui-choice__text"><b>Close friends</b><span class="ui-small ui-muted" id="n1"></span></span></label></fieldset></div>
+    <section class="list" id="list" aria-labelledby="lt"><div class="lh"><h2 id="lt">Close friends</h2><span class="note" style="display:inline-flex;gap:6px;align-items:center"><i data-ui-icon="lock sm"></i>Only you see this list</span></div>
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Find a follower" aria-label="Find a follower"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <div id="ps"></div></section>
+    <div class="end"><button class="ui-btn ui-btn--primary" id="go"></button></div>
+  </form>
+  <article class="post pub" id="pub" hidden tabindex="-1"><div class="ui-spread"><span class="ui-person"><span class="ui-avatar ui-avatar--3">NW</span><span class="ui-two"><span>Nora Whitfield</span><small>Just now</small></span></span><span class="ui-badge ui-badge--accent" id="tag"></span></div><p id="pub-t"></p><p class="note" id="pub-n"></p><button class="ui-btn" id="again">Write another</button></article>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const PS = [['Priya Raman', 'priya.r', 1], ['Tom Ashdown', 'tomashdown', 1], ['Hye-jin Seo', 'hyejin.seo', 1], ['Marguerite Okonkwo-Fitzgerald', 'marguerite.of', 1], ['Liam Cartwright', 'liamcycles', 1], ['Grace Mbeki', 'gracembeki', 0], ['Kenji Morita', 'kenji.m', 0], ['Isla Ferguson', 'isla.f', 0], ['Callum Baird', 'callumbaird', 0], ['Sofia Lindqvist', 'sofia.lq', 2], ['Yusuf Demir', 'yusufd', 2], ['Helen Marsh', 'helen.marsh', 2], ['Owen Castellano', 'owen.c', 2]].map(([name, at, k], id) => ({ id, name, at, sug: k === 0, on: k === 1, was: k === 1 }));
+  const n = () => PS.filter((p) => p.on).length, people = (x) => `${x} ${x === 1 ? 'person' : 'people'}`;
+  const row = (p) => `<li><span class="ui-avatar ui-avatar--${p.id % 6 + 1}">${p.name.split(' ').map((x) => x[0]).join('').slice(0, 2)}</span><span class="ui-two"><span>${esc(p.name)}</span><small>${p.at}</small></span><button type="button" class="ui-btn ui-btn--sm ${p.on ? 'ui-btn--soft' : ''}" data-id="${p.id}" aria-pressed="${p.on}" aria-label="${esc(p.name)}, close friend">${p.on ? '<i data-ui-icon="check sm"></i>On the list' : 'Add'}</button></li>`;
+  function list() { const q = $('q').value.trim(), sec = (t, a) => a.length ? `<h3 class="grp">${t}</h3><ul class="plain ps">${a.map(row).join('')}</ul>` : ''; const hit = PS.filter((p) => ui.matches(`${p.name} ${p.at}`, q));
+    $('ps').innerHTML = q ? (hit.length ? sec('Followers', hit) : `<p class="note" style="padding:16px 0">No follower called “${esc(q)}”. Only people who follow you can be on the list.</p>`) : sec('On your list', PS.filter((p) => p.was)) + sec('You talk to them often', PS.filter((p) => !p.was && p.sug)); }
+  function sum() { const c = $('aud').querySelector(':checked').value === 'close'; $('n1').textContent = n() ? people(n()) : 'Nobody yet'; $('list').hidden = !c; $('go').textContent = c ? n() ? `Post to ${n()} close friend${n() === 1 ? '' : 's'}` : 'Choose close friends' : 'Post to all followers'; }
+  $('ps').onclick = (e) => { const b = e.target.closest('[data-id]'); if (!b) return; const p = PS[b.dataset.id]; p.on = !p.on; b.closest('li').outerHTML = row(p); $('ps').querySelector(`[data-id="${p.id}"]`).focus(); sum(); ui.say(`${people(n())} on the list`); };
+  $('q').addEventListener('input', () => { if (!$('q').value) PS.forEach((p) => { p.was = p.on; }); list(); });
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+  $('aud').onchange = () => { PS.forEach((p) => { p.was = p.on; }); $('q').value = ''; list(); sum(); };
+  $('post').onsubmit = (e) => { e.preventDefault(); const c = $('aud').querySelector(':checked').value === 'close'; if (!$('txt').value.trim()) { $('txt').focus(); return ui.toast('Write something first', { kind: 'bad' }); } if (c && !n()) return $('q').focus(); show(c); $('pub').focus(); };
+  function show(c) { $('post').hidden = true; $('pub').hidden = false; $('pub-t').textContent = $('txt').value; $('tag').hidden = !c; $('tag').innerHTML = `${ui.icon('star', 'sm')}Close friends`; $('pub-n').textContent = c ? `${people(n())} see this and the star. They do not see who else is on the list, and cannot share it on.` : 'All 1,284 followers see this.'; }
+  $('again').onclick = () => { $('pub').hidden = true; $('post').hidden = false; $('txt').value = ''; $('txt').focus(); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'first-time') PS.forEach((p) => { p.on = p.was = false; p.sug = p.id < 6; }); if (ui.state === 'all-followers') $('aud').querySelector('[value=all]').checked = true; if (ui.state === 'search') $('q').value = 'ma'; list(); sum(); if (ui.state === 'posted') show(true); }));
+})();
+</script>
+</body>
+</html>

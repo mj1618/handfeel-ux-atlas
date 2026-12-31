@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull to refresh</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .demo { max-width: 920px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .phone { position: relative; display: flex; flex-direction: column; height: 520px; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); }
+  .phone__head { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); } .phone__head > div { flex: 1; min-width: 0; } .phone h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .phone__head p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .phone__head p.is-bad { color: var(--bad); }
+  .scroll { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--surface-2); user-select: none; -webkit-user-select: none; cursor: grab; } .scroll.held { cursor: grabbing; } .scroll:focus-visible { outline-offset: -2px; }
+  .pull { position: absolute; left: 0; right: 0; top: 0; height: var(--p, 0px); overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: var(--fs-14); }
+  .ring { width: 22px; height: 22px; rotate: -90deg; flex: none; } .ring circle { fill: none; stroke: var(--line-press); stroke-width: 2.5; } .ring circle + circle { stroke: var(--primary); stroke-dasharray: calc(var(--k, 0) * 56.5) 60; }
+  .list { transform: translateY(var(--p, 0px)); background: var(--surface); min-height: 100%; } .is-loose :is(.pull, .list) { transition: transform var(--dur-3) var(--ease-out), height var(--dur-3) var(--ease-out); }
+  .list ul { margin: 0; padding: 0; list-style: none; } .list li { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-4); border-bottom: 1px solid var(--line); } .list .ui-two { flex: 1; } .list li.is-new { background: var(--wash-accent); }
+  .finger { position: absolute; z-index: 3; left: 50%; top: 190px; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; border: 2px solid var(--text); background: color-mix(in oklab, var(--text) 18%, transparent); pointer-events: none; }
+  .steps { display: grid; gap: var(--sp-4); } figure { margin: 0; } figcaption { margin-bottom: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .still { border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); } .still .pull { position: static; height: 48px; } .still .list li { min-height: 44px; border: 0; border-top: 1px solid var(--line); padding-block: 4px; } .still .list { transform: none; }
+  @media (max-width: 760px) { .demo { display: block; padding: 0; } .phone { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; } .steps { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="phone" aria-labelledby="t">
+    <div class="phone__head"><div><h1 id="t">Orders</h1><p id="when"></p></div><button class="ui-btn ui-btn--sm" id="retry" hidden>Try again</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="refresh" aria-label="Refresh orders"><i data-ui-icon="refresh"></i></button></div>
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Orders, newest first"><div class="pull" id="pull"></div><div class="list"><ul id="rows"></ul></div><span class="finger" id="finger" hidden></span></div>
+  </section>
+  <div class="steps" id="steps" aria-hidden="true"></div>
+</main>
+<script>
+  const $ = id => document.getElementById(id), sc = $('scroll'), NEED = 64, HOLD = 52;
+  const OLD = [['#1046', 'Harbour Bakery', 'Unpaid', 420], ['#1045', 'Lakeside Property Management and Maintenance Services', 'Paid', 1280], ['#1044', 'Imogen Clarke', 'Paid', 64.5], ['#1043', 'Northside Dental', 'Paid', 312], ['#1042', 'Malik Osei', 'Refunded', 89], ['#1041', 'Greenway Cycles', 'Unpaid', 756.2], ['#1040', 'Tern Street Dental', 'Paid', 218], ['#1039', 'Bellbird Primary School', 'Paid', 1920], ['#1038', 'Rosa Oyelaran', 'Paid', 47.9], ['#1037', 'Red Gum Property', 'Unpaid', 640], ['#1036', 'Jun Takeda', 'Paid', 132], ['#1035', 'Coastline Physiotherapy', 'Paid', 385]];
+  const row = ([no, who, st, sum], fresh) => `<li${fresh ? ' class="is-new"' : ''}><span class="ui-two"><span>${who}</span><small>${no}, ${st.toLowerCase()}${fresh ? ', new' : ''}</small></span><span class="ui-num">${ui.money(sum)}</span></li>`;
+  const ring = k => `<svg class="ring" viewBox="0 0 22 22" style="--k:${k}" aria-hidden="true"><circle cx="11" cy="11" r="9"/><circle cx="11" cy="11" r="9"/></svg>`, spin = '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>';
+  const SHOW = { pull: k => `${ring(k)}<span>Pull to refresh</span>`, ready: () => `${ring(1)}<b>Let go to refresh</b>`, busy: () => `${spin}<span>Checking for new orders</span>`, news: () => `${ui.icon('check')}<span>1 new order, 1 payment</span>`, none: () => `${ui.icon('check')}<span>Nothing new</span>` };
+  $('steps').innerHTML = [['1. Pull. The ring fills', 'pull', .6], ['2. Far enough', 'ready'], ['3. Let go. The old rows stay', 'busy'], ['4. Says what it found, then closes', 'news']].map(([t, s, k], i) => `<figure><figcaption>${t}</figcaption><div class="still"><div class="pull">${SHOW[s](k)}</div><div class="list"><ul>${row(i === 3 ? ['#1047', 'Priya Shah', 'Unpaid', 138] : OLD[0], i === 3)}</ul></div></div></figure>`).join('');
+  let orders = OLD.map(o => [...o]), news = new Set(), time = '9:10 am', busy = false, pull = null, fail = false, times = 0, wait;
+  const rows = () => { $('rows').innerHTML = orders.map(o => row(o, news.has(o[0]))).join(''); }, when = (t = `Updated ${time}`, bad) => { $('when').textContent = t; $('when').classList.toggle('is-bad', !!bad); $('retry').hidden = !bad; };
+  function set(p, what, loose) { sc.classList.toggle('is-loose', !!loose); sc.style.setProperty('--p', `${p}px`); if (what) $('pull').innerHTML = SHOW[what](Math.min(1, p / NEED)); }
+  /* The list follows a little less than the finger, and less the further it goes. */
+  const soft = d => 130 * (1 - Math.exp(-d / 190));
+  function start(x, y) { $('finger').hidden = true; if (sc.dataset.shown) { delete sc.dataset.shown; set(0, null, true); } pull = !busy && sc.scrollTop <= 0 ? { x, y, p: 0, on: false } : null; }
+  function move(x, y) { // true: the finger is ours, not the scroll's
+    if (!pull) return false; const dy = y - pull.y, dx = Math.abs(x - pull.x);
+    if (!pull.on) { if (Math.abs(dy) < 6 && dx < 6) return false; if (dy <= 0 || dx > dy) { pull = null; return false; } pull.on = true; sc.classList.add('held'); }
+    const ready = pull.p >= NEED; pull.p = soft(Math.max(0, dy)); if (!ready && pull.p >= NEED) navigator.vibrate?.(8); set(pull.p, pull.p >= NEED ? 'ready' : 'pull'); return true;
+  }
+  function end(cancel) { const p = pull; pull = null; sc.classList.remove('held'); if (!p?.on) return; !cancel && p.p >= NEED ? refresh() : set(0, null, true); }
+  function refresh() {
+    if (busy) return; busy = true; clearTimeout(wait); $('finger').hidden = true; delete sc.dataset.shown; sc.setAttribute('aria-busy', 'true'); $('refresh').setAttribute('aria-busy', 'true'); if (sc.scrollTop < 60) sc.scrollTop = 0; when(); set(HOLD, 'busy', true); ui.say('Checking for new orders');
+    wait = setTimeout(done, 1500);
+  }
+  function done() {
+    busy = false; sc.setAttribute('aria-busy', 'false'); $('refresh').removeAttribute('aria-busy');
+    if (fail) { fail = false; set(0, null, true); when(`Not refreshed. Orders from ${time}`, true); ui.say(`Not refreshed. Showing orders from ${time}`); return; }
+    const found = times++ === 0; news.clear(); time = ['9:41 am', '9:42 am', '9:44 am'][Math.min(times - 1, 2)]; if (found) { orders[0][2] = 'Paid'; orders.unshift(['#1047', 'Priya Shah', 'Unpaid', 138]); news.add('#1047'); }
+    rows(); when(); set(HOLD, found ? 'news' : 'none', true); ui.say(found ? '1 new order, 1 payment' : 'Nothing new'); wait = setTimeout(() => { if (!pull?.on) set(0, null, true); }, 1600);
+  }
+  sc.addEventListener('touchstart', e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); else end(true); }, { passive: true });
+  sc.addEventListener('touchmove', e => { if (move(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false });
+  sc.addEventListener('touchend', () => end()); sc.addEventListener('touchcancel', () => end(true));
+  sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; start(e.clientX, e.clientY); const m = ev => move(ev.clientX, ev.clientY), u = () => { removeEventListener('pointermove', m); end(); }; addEventListener('pointermove', m); addEventListener('pointerup', u, { once: true }); });
+  $('refresh').addEventListener('click', refresh); $('retry').addEventListener('click', () => { $('refresh').focus(); refresh(); });
+  rows(); when();
+  if (ui.state === 'default') { sc.dataset.shown = 1; set(76, 'ready'); $('finger').hidden = false; }
+  if (ui.state === 'refreshing') { busy = true; set(HOLD, 'busy'); sc.setAttribute('aria-busy', 'true'); $('refresh').setAttribute('aria-busy', 'true'); if (!hf.preview) wait = setTimeout(done, 6000); }
+  if (ui.state === 'updated') { done(); clearTimeout(wait); } if (ui.state === 'nothing-new') { times = 1; done(); clearTimeout(wait); } if (ui.state === 'failed') { fail = true; done(); }
+</script>
+</body>
+</html>

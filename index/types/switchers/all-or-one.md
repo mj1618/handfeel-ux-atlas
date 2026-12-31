@@ -108,6 +108,7 @@ The name in the top bar shows All companies or the company, and opens a sheet wi
 - [Workspace field in the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/create-in-field.md): No switching: each new bill has a Company field that says where it is saved.
 - [Table of all locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- Alternative to [Client accounts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/clients-with-problems.md) in Client accounts: All clients in one table: what is wrong in each, on top, with the button that fixes it.
 
 ## Tested by agents, not by people
 

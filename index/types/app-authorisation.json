@@ -3,7 +3,7 @@
  "name": "Allow an app to use your account (OAuth consent)",
  "section": "auth",
  "job": "Decide whether another app may use your account, and for what.",
- "summary": "One yes, choose the rights, choose the projects, a look at the data, a device code, an admin, or one right later.",
+ "summary": "One yes, choose rights or projects, look at the data, browser sign-in, device code, an admin, one right later.",
  "usefulness": 57,
  "aka": [
   "OAuth consent screen",
@@ -21,7 +21,14 @@
   "app approval",
   "incremental authorization",
   "Sign in with",
-  "install app"
+  "install app",
+  "web authentication broker",
+  "system browser sign-in",
+  "OAuth window for apps",
+  "continue in your browser",
+  "desktop app sign-in",
+  "loopback redirect",
+  "deep link sign-in"
  ],
  "tags": [
   "oauth",
@@ -65,6 +72,11 @@
    "if": "An app that is connected already gets a new feature that needs more",
    "use": "more-rights-later",
    "because": "The question comes when its reason is on the screen. The first connection can then ask for little."
+  },
+  {
+   "if": "Your own desktop or phone app needs people to sign in to their web account",
+   "because": "Everything the browser remembers works. Build the waiting screen with Open again and Copy link, because the way back fails for some.",
+   "use": "sign-in-through-the-browser"
   }
  ],
  "compare": {
@@ -124,6 +136,13 @@
     "All rights not used yet",
     "A no in mid-use",
     "Very good, a sheet"
+   ],
+   "sign-in-through-the-browser": [
+    "Whether the app is theirs",
+    "2, if signed in already",
+    "Password stays in the browser",
+    "No answer, another browser",
+    "Very good, a sheet"
    ]
   }
  },
@@ -147,7 +166,8 @@
   "A yes with no way to take it back. Name the place on this page and in the mail that follows.",
   "Asking again at each sign-in although nothing changed.",
   "A code page that does not ask \"is this in front of you?\". Strangers send codes by phone and message.",
-  "A dead end for members: \"Contact your administrator\" without a button."
+  "A dead end for members: \"Contact your administrator\" without a button.",
+  "A waiting screen with only a spinner. When the wrong browser opened, people have no way on: offer the link."
  ],
  "usedIn": [
   "sign-in",
@@ -160,7 +180,8 @@
   "connect-and-verify",
   "permissions",
   "ai-permissions",
-  "extra-checks"
+  "extra-checks",
+  "download-pages"
  ],
  "sources": [
   {
@@ -249,6 +270,30 @@
    "publisher": "MacRumors",
    "howUsed": "The phone says exactly how many photos and videos full access would share. The closest thing to showing the data itself.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "OAuth 2.0 for Native Apps (RFC 8252)",
+   "url": "https://datatracker.ietf.org/doc/html/rfc8252",
+   "publisher": "IETF",
+   "howUsed": "Use the browser and not a view inside the app; ways back through the app's own address or this computer; PKCE and state.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "WebAuthenticationBroker",
+   "url": "https://docs.avaloniaui.net/controls/web/webauthenticationbroker",
+   "publisher": "Avalonia",
+   "howUsed": "A window of the app, the system's own sign-in window or the default browser, depending on the platform.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Desktop sign-in may use your browser on purpose",
+   "url": "https://allo.io/help/desktop-app/sign-in-to-desktop-app",
+   "publisher": "ALLO",
+   "howUsed": "What people run into: blocked way back, wrong browser, wrong account.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -373,6 +418,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "app-authorisation/sign-in-through-the-browser",
+     "as": "alternative"
+    },
+    {
      "ref": "connected-app-access/connected-apps-list",
      "as": "alternative"
     },
@@ -496,15 +545,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "integrations/connect-an-ai-assistant",
+     "as": "alternative"
+    },
+    {
      "ref": "app-authorisation/choose-the-records",
      "as": "alternative"
     },
     {
      "ref": "ai-settings/ai-connectors-list",
-     "as": "alternative"
-    },
-    {
-     "ref": "connected-app-access/permissions-before-install",
      "as": "alternative"
     }
    ],
@@ -642,6 +691,140 @@
     760
    ],
    "previewPhone": "web/auth/app-authorisation/previews/choose-the-records-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "id": "sign-in-through-the-browser",
+   "name": "Sign in through the browser",
+   "usefulness": 49,
+   "idea": "The app opens your browser to sign in and waits; one press there, and the app goes on.",
+   "bestFor": "Desktop apps, command lines and phone apps whose account lives on the web",
+   "avoidWhen": "The device has no browser: use a device code. Or the app is itself a web page",
+   "tradeoffs": {
+    "gains": [
+     "Passkeys, password managers and company sign-in work as usual",
+     "Often one press, because the browser is signed in already",
+     "The app never sees the password"
+    ],
+    "costs": [
+     "People change windows and can get lost",
+     "Sometimes the way back is blocked, or another browser opens",
+     "A link that a stranger sent could sign them in"
+    ]
+   },
+   "seenIn": [
+    "ALLO",
+    "Apps that follow RFC 8252",
+    "Apps built with Avalonia"
+   ],
+   "spec": {
+    "anatomy": [
+     "App, first screen: one button, \"Sign in with your browser\", with the mark for a new window",
+     "App, waiting: \"Continue in your browser\", Open again, Copy link, a way to sign in inside the app, Cancel",
+     "Browser: \"Sign in to the Planroom app?\", the account, Continue as Dana, Cancel, and what to do if you did not start this",
+     "Browser, after: \"You can go back to the app\" with \"Open Planroom\"",
+     "App, after: the first real page, not another welcome"
+    ],
+    "flow": [
+     "Press the button in the app. The default browser opens, the app shows that it waits",
+     "Signed in there already: one press on \"Continue as Dana\". Otherwise the usual sign-in comes first",
+     "The browser hands over. The app comes to the front, signed in",
+     "The page in the browser says that it is done and can be closed"
+    ],
+    "behaviour": [
+     "Use the person's own browser, not a web view of the app: they can check the address, and what the browser remembers works",
+     "The way back is an address the app owns, or a port on this computer (127.0.0.1). Protect it with PKCE and a state value",
+     "No answer after 15 seconds: show the link itself, to copy into another browser",
+     "\"Open again\" uses the same request. \"Copy link\" works in any browser on this computer",
+     "The request runs out after 10 minutes, on both sides, with a button to start again",
+     "Cancel in the app ends the request, so the page in the browser no longer works",
+     "Cancel in the browser is told to the app at once",
+     "Always ask in the browser, even when signed in. Never sign in an app without a press",
+     "\"Sign in inside the app\" is the way out for computers without a working browser. It shows the address, and knows nothing the browser remembers",
+     "The way back is blocked: the last page has \"Open Planroom\"",
+     "The app stays signed in. Signing out of the browser does not sign out the app, and the other way round"
+    ],
+    "states": [
+     "Default: the app waits, the browser asks",
+     "Start: the button in the app",
+     "No browser: the link to copy, or sign in inside the app",
+     "Window in the app: address and sign-in form",
+     "Signed in: both sides",
+     "Ran out: both sides",
+     "Cancelled in the browser"
+    ],
+    "keyboard": [
+     "Enter in the app opens the browser",
+     "Tab in the waiting screen: Open again, Copy link, inside the app, Cancel",
+     "On the browser page the heading has the focus, so Enter does not say yes"
+    ],
+    "phone": "The page opens as a sheet of the browser over the app and closes by itself. No waiting screen is seen, only the sheet. In the demo the browser stands below the app.",
+    "a11y": [
+     "The waiting screen is text, not only a spinner",
+     "Coming back, the focus is on the heading of the app's first page",
+     "10 minutes are enough for a slow sign-in, and a new request costs one press"
+    ],
+    "copy": [
+     "\"Continue in your browser\", not \"Authenticating\"",
+     "\"You did not start this in the app? Press Cancel.\"",
+     "\"You can go back to the app\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "This is the desktop way"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A browser sheet over the app that closes itself"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "app-authorisation/code-from-another-device",
+     "how": "Prints the address, opens the browser, waits; without a browser it shows a code"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "app-authorisation/code-from-another-device",
+     "how": "Has no browser to open: a code or QR code"
+    }
+   ],
+   "alternatives": [
+    "code-from-another-device",
+    "sign-in/company-sign-in",
+    "sign-in/scan-with-your-phone",
+    "one-yes-with-plain-rights"
+   ],
+   "states": [
+    "default",
+    "start",
+    "no-browser",
+    "window-in-the-app",
+    "signed-in",
+    "ran-out",
+    "cancelled"
+   ],
+   "height": 700,
+   "linkedFrom": [
+    {
+     "ref": "first-run/connect-your-data",
+     "as": "equivalent"
+    }
+   ],
+   "path": "web/auth/app-authorisation/sign-in-through-the-browser.html",
+   "preview": "web/auth/app-authorisation/previews/sign-in-through-the-browser.jpg",
+   "previewSize": [
+    1200,
+    700
+   ],
+   "previewPhone": "web/auth/app-authorisation/previews/sign-in-through-the-browser-phone.jpg"
   },
   {
    "id": "admin-must-agree",
@@ -1136,8 +1319,12 @@
      "as": "equivalent"
     },
     {
-     "ref": "small-marks/expiring-qr-code",
-     "as": "alternative"
+     "ref": "first-run/connect-your-data",
+     "as": "equivalent"
+    },
+    {
+     "ref": "app-authorisation/sign-in-through-the-browser",
+     "as": "equivalent"
     }
    ],
    "path": "web/auth/app-authorisation/code-from-another-device.html",
@@ -1151,6 +1338,7 @@
  ],
  "created": "2026-12-29",
  "linkedFrom": [
+  "first-run",
   "sign-in-messages",
   "connected-app-access"
  ],

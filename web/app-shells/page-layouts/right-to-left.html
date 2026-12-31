@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right-to-left layout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .top { display: flex; align-items: center; gap: var(--sp-5); min-height: 52px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); }
+  .top b { font-weight: var(--fw-strong); min-width: 0; } .top nav { display: flex; gap: var(--sp-5); flex: 1; } .top nav a { color: var(--text-muted); text-decoration: none; padding: 6px 0; } .top nav a[aria-current] { color: var(--text); font-weight: var(--fw-medium); }
+  .top > button { margin-left: auto; flex: none; }
+  /* Show layout: each part gets a dashed line, its place in the order and its width */
+  .lay [data-lay] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 7px; }
+  .lay [data-lay]::after { content: attr(data-size); position: absolute; z-index: 3; top: -7px; right: -7px; translate: 0 -50%; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-left: 0; } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-right: 0; } .phone-only { display: none; }
+  @media (max-width: 859px) { .top { padding: 0 var(--sp-4); } .top nav { display: none; } }
+  @media (max-width: 640px) { .phone-only { display: inline; } .ui-pagehead h1 { white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex-basis: 100%; order: 5; margin-top: var(--sp-2); } .ui-pagehead__actions .ui-btn--primary, .ui-pagehead__actions .ui-btn--done { flex: 1; order: -1; } .ui-tablewrap .ui-table--reflow tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 0 !important; } }
+  /* ---- Mirroring is one attribute, dir="rtl" on html, plus logical properties (start, end). No second stylesheet. ---- */
+  .top > button { margin: 0; } .top .ui-segment { margin-inline-start: auto; flex: none; }
+  .page { max-width: 1200px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-16); display: grid; gap: var(--sp-6); }
+  .back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; color: var(--text-muted); text-decoration: none; } .back:hover { color: var(--text); }
+  .ui-pagehead__lead { padding: 0; padding-inline-end: max(0px, 100% - 64ch); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-10); align-items: start; }
+  .main, .side { display: grid; gap: var(--sp-8); min-width: 0; } .side { gap: var(--sp-6); }
+  .page p, .page dl { margin: 0; } .main .ui-heading { margin-bottom: var(--sp-2); }
+  .side section { padding-top: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: 2px; overflow-wrap: anywhere; } .side .ui-heading { font-size: var(--fs-14); }
+  .sum { margin: var(--sp-3) 0 0 !important; margin-inline-start: auto !important; max-width: 280px; }
+  .notes { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: grid; gap: var(--sp-4); } .notes li > p:first-child { max-width: 66ch; overflow-wrap: anywhere; white-space: pre-line; }
+  #note-form { display: flex; gap: var(--sp-2); } #note { flex: 1; min-width: 0; }
+  /* Words start where reading starts. Digits line up on the right in both directions, so that dollars stand under dollars. */
+  .ui-table :is(th, td) { text-align: start; } .ui-table :is(th, td).is-num { text-align: right; width: 1%; padding-inline-start: var(--sp-12); } .ui-tablewrap .ui-table--reflow :is(th, td):first-child { padding-inline: 0 var(--_px); } .ui-tablewrap .ui-table--reflow :is(th, td):last-child { padding-inline-end: 0; }
+  .hist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); } .hist li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; } .hist .ui-icon, .hist time { color: var(--text-muted); } .hist time { font-size: var(--fs-13); white-space: nowrap; }
+  /* What points along the reading direction turns round. Clock, tick, logo and numbers do not. */
+  [dir="rtl"] .turns { scale: -1 1; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  /* Arabic letters join: no letter-spacing, a little larger, more room between lines */
+  :lang(ar) { letter-spacing: 0 !important; } html:lang(ar) { --fs-13: 14px; --fs-14: 15px; } html:lang(ar) body { line-height: 1.6; } [lang="en"] { font-family: var(--font-ui); }
+  [dir="rtl"] .ui-btn > .ui-icon:first-child:not(:only-child) { margin-left: 0; margin-right: -3px; }
+  [dir="rtl"] .ui-toasts { inset-inline: auto var(--sp-6); }
+  /* What flips: a tag on each part. Filled = mirrored, plain = stays as it is */
+  .flips [data-flip] { position: relative; outline: 1.5px dashed var(--accent); outline-offset: 4px; } .flips [data-flip^="Stays"] { outline: 1.5px solid var(--text); }
+  .flips [data-flip]::after { content: attr(data-flip); position: absolute; z-index: 3; bottom: calc(100% + 4px); left: -5px; padding: 0 7px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-12)/18px var(--font-ui); direction: ltr; white-space: nowrap; pointer-events: none; }
+  .flips [data-flip^="Stays"]::after { background: var(--strong); color: var(--on-strong); } .flips .page { gap: var(--sp-8); } .flips .ui-totals__sum dd { width: fit-content; margin-inline-start: auto; }
+  .flips [data-flip="Stays: phone number"]::after { inset: 50% auto auto calc(100% + 8px); translate: 0 -50%; } [dir="rtl"] .flips [data-flip]::after { left: auto; right: -5px; } [dir="rtl"] .flips [data-flip="Stays: phone number"]::after { right: calc(100% + 8px); } .flips [data-flip^="Stays: digits"]::after { inset: calc(100% + 14px) auto auto -5px !important; } [dir="ltr"] .flips [data-flip^="Stays: digits"]::after { left: auto !important; right: -5px !important; } .flips [data-flip$="columns"] { margin-top: 32px; }
+  @media (max-width: 859px) { .top { gap: var(--sp-3); } .page { padding: var(--sp-4) var(--sp-4) var(--sp-12); } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .sum { max-width: none; } }
+  @media (max-width: 640px) { .back { min-height: 44px; } .hist li { grid-template-columns: 20px minmax(0, 1fr); } .hist time { grid-column: 2; } .ui-table :is(th, td).is-num { width: auto; padding-inline-start: 0; } .ui-table--reflow [data-m="end"] { min-width: 4.8em; } .ui-table--reflow [data-m="meta"].is-num { text-align: start; } [dir="rtl"] .ui-toasts { inset-inline: 16px; } }
+</style>
+</head>
+<body>
+<header class="top"><b lang="en"><bdi>Northgate Supplies</bdi></b><nav id="nav"></nav>
+  <span class="ui-segment" role="group" aria-label="Language" id="lang"><button type="button" data-value="ar" lang="ar" aria-pressed="true">العربية</button><button type="button" data-value="en" lang="en" aria-pressed="false">English</button></span>
+  <button class="ui-btn ui-btn--sm ui-btn--toggle" id="show-flips" lang="en" data-ui-press aria-pressed="false">What flips</button></header>
+<div class="page" id="page"></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // The words of both languages. The markup below is the same for both.
+  const WORDS = {
+    ar: { nav: ['الطلبات', 'المنتجات', 'العملاء'], main: 'القائمة الرئيسية', order: 'الطلب', toPack: 'بانتظار التجهيز', packed: 'تم التجهيز', print: 'طباعة', pack: 'تأكيد التجهيز',
+      lead: '<bdi>Harbour Bakery</bdi>، طُلب اليوم الساعة 2:14 م. التسليم في موعد أقصاه الأربعاء 30 ديسمبر.', steps: ['الطلب', 'التجهيز', 'الشحن', 'التسليم'], progress: 'مراحل الطلب',
+      items: 'الأصناف', cols: ['المنتج', 'الكمية', 'المبلغ'], delivery: 'التوصيل', gst: 'الضريبة', total: 'الإجمالي', notes: 'الملاحظات', add: 'إضافة', addNote: 'أضف ملاحظة', now: 'أنت، الآن', added: 'أُضيفت الملاحظة',
+      history: 'السجل', log: ['طلبت <bdi>Priya Raghunathan</bdi> عبر الإنترنت', 'حُجز المخزون لجميع الأصناف الخمسة', 'طبع <bdi>Malik Osei</bdi> قائمة التجهيز'], times: ['اليوم، 2:14 م', 'اليوم، 2:14 م', 'اليوم، 2:41 م'],
+      customer: 'العميل', open: 'فتح', address: 'عنوان التسليم', copy: 'نسخ', road: 'توصيل بري في اليوم التالي، الاستلام 4:30 م', payment: 'الدفع', due: 'على الحساب، يستحق في 27 يناير 2027', ref: 'المرجع', side: 'العميل والتسليم والدفع', done: 'تم تجهيز الطلب 4182.', undo: 'تراجع',
+      names: ['ورق تصوير A4، كرتون من 5 رزم', 'أقلام حبر جاف زرقاء، علبة من 50', 'ملصقات رفوف، لفة من 500', 'شريط تغليف شفاف، 36 لفة', 'لفائف إيصالات حرارية، 24 لفة'], title: 'الطلب 4182' },
+    en: { nav: ['Orders', 'Products', 'Customers'], main: 'Main', order: 'Order', toPack: 'To pack', packed: 'Packed', print: 'Print', pack: 'Mark as packed',
+      lead: 'Harbour Bakery, placed today at 2:14 pm. Deliver by Wednesday 30 December.', steps: ['Ordered', 'Packing', 'On its way', 'Delivered'], progress: 'Progress of the order',
+      items: 'Items', cols: ['Product', 'Quantity', 'Amount'], delivery: 'Delivery', gst: 'GST', total: 'Total', notes: 'Notes', add: 'Add note', addNote: 'Add a note', now: 'You, just now', added: 'Note added',
+      history: 'History', log: ['Ordered online by Priya Raghunathan', 'Stock reserved for all 5 products', 'Picking list printed by Malik Osei'], times: ['Today, 2:14 pm', 'Today, 2:14 pm', 'Today, 2:41 pm'],
+      customer: 'Customer', open: 'Open', address: 'Delivery address', copy: 'Copy', road: 'Next-day road, picked up at 4:30 pm', payment: 'Payment', due: 'On account, due 27 January 2027', ref: 'Reference', side: 'Customer, delivery and payment', done: 'Order #4182 is packed.', undo: 'Undo',
+      names: ['Copy paper, A4, carton of 5 reams', 'Ballpoint pens, blue, box of 50', 'Shelf labels, roll of 500', 'Packing tape, clear, 36 rolls', 'Thermal receipt rolls, 24 rolls'], title: 'Order #4182' },
+  };
+  const ITEMS = [['PAP-0141', 12, 34.9], ['PEN-0320', 4, 18.5], ['LAB-0077', 6, 22], ['TAP-0012', 2, 64.8], ['REC-0205', 3, 41.25]];
+  // What people wrote keeps its own direction, whatever the page is in
+  const notes = [{ text: 'Please leave the cartons at the side door. The front of the shop is closed until the new year, and nobody can sign for them there before ten in the morning.', by: 'Priya Raghunathan', time: 0 }];
+  let lang = 'ar', packed = false, draft = '';
+  const ltr = (text) => `<bdi class="ltr">${text}</bdi>`; // numbers, codes, addresses and email run left to right inside any sentence
+  function draw() {
+    const w = WORDS[lang], root = document.documentElement; root.lang = lang === 'ar' ? 'ar' : 'en-AU'; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = w.title;
+    $('nav').setAttribute('aria-label', w.main); $('nav').innerHTML = w.nav.map((n, i) => `<a href="#x"${i ? '' : ' aria-current="page"'}>${n}</a>`).join('');
+    $('lang').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === lang));
+    $('page').innerHTML = `
+    <a class="back" href="#x" data-flip="Flips: arrow back"><i data-ui-icon="arrow-left sm" class="turns"></i><span>${w.nav[0]}</span></a>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>${w.order} ${ltr('#4182')}</h1><span class="ui-badge" id="badge"></span></div>
+      <div class="ui-pagehead__actions"><button class="ui-btn">${w.print}</button><button class="ui-btn ui-btn--primary" id="pack"></button></div><p class="ui-pagehead__lead">${w.lead}</p></header>
+    <ol class="ui-steps" aria-label="${w.progress}" id="steps" data-flip="Flips: first step at the reading start"></ol>
+    <div class="cols"><main class="main">
+      <section><div class="ui-heading ui-heading--rule"><h2>${w.items}</h2></div>
+        <div data-flip="Flips: order of the columns"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>${w.cols[0]}</th><th class="is-num">${w.cols[1]}</th><th class="is-num">${w.cols[2]}</th></tr></thead><tbody>${ITEMS.map(([sku, q, p], i) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${w.names[i]}</span><small>${ltr(sku)}</small></span></td><td class="is-num" data-m="meta"><span class="phone-only">${w.cols[1]} </span>${q}</td><td class="is-num" data-m="end">${ltr(ui.money(q * p))}</td></tr>`).join('')}</tbody></table></div></div>
+        <dl class="ui-totals sum"><dt>${w.items}</dt><dd>${ltr('$878.15')}</dd><dt>${w.delivery}</dt><dd>${ltr('$24.00')}</dd><dt>${w.gst}</dt><dd>${ltr('$90.22')}</dd><div class="ui-totals__sum"><dt>${w.total}</dt><dd data-flip="Stays: digits and $">${ltr('$992.37')}</dd></div></dl></section>
+      <section id="notes-part"><div class="ui-heading ui-heading--rule"><h2>${w.notes}</h2></div><ul class="notes" id="notes"></ul>
+        <form id="note-form"><input class="ui-input" id="note" dir="auto" aria-label="${w.addNote}" placeholder="${w.addNote}" autocomplete="off"><button class="ui-btn ui-btn--lg">${w.add}</button></form></section>
+      <section><div class="ui-heading ui-heading--rule"><h2>${w.history}</h2></div><ol class="hist">${w.log.map((t, i) => `<li><span${i ? '' : ' data-flip="Stays: clock"'}><i data-ui-icon="clock"></i></span><span>${t}</span><time>${w.times[i]}</time></li>`).join('')}</ol></section>
+    </main>
+    <aside class="side" aria-label="${w.side}" data-flip="Flips: side column">
+      <section><div class="ui-heading"><h2>${w.customer}</h2><a class="ui-btn ui-btn--sm" href="#x" aria-label="${w.open} Harbour Bakery">${w.open}</a></div><p><bdi>Harbour Bakery</bdi></p><p class="ui-muted"><bdi>Priya Raghunathan</bdi></p><p class="ui-muted"><span data-flip="Stays: phone number">${ltr('02 5550 0142')}</span></p><p class="ui-muted">${ltr('priya@harbour.example')}</p></section>
+      <section><div class="ui-heading"><h2>${w.address}</h2><button class="ui-btn ui-btn--sm" data-ui-copy="18 Wharf Road, Newcastle NSW 2300" aria-label="${w.copy}: ${w.address}">${w.copy}</button></div><p>${ltr('18 Wharf Road')}</p><p>${ltr('Newcastle NSW 2300')}</p><p class="ui-muted">${w.road}</p></section>
+      <section><div class="ui-heading"><h2>${w.payment}</h2></div><p>${w.due}</p><p class="ui-muted">${w.ref} ${ltr('PO-7731')}</p></section></aside></div>`;
+    drawNotes(); setPacked(packed); $('note').value = draft;
+    $('note').addEventListener('input', () => { draft = $('note').value; });
+    $('note-form').addEventListener('submit', (ev) => { ev.preventDefault(); const text = draft.trim(); if (!text) return $('note').focus(); notes.unshift({ text }); draft = $('note').value = ''; drawNotes(); $('note').focus(); ui.say(w.added); });
+    $('pack').addEventListener('click', () => { if (packed) return; setPacked(true); ui.toast(w.done, { action: w.undo, onAction() { setPacked(false); $('pack').focus(); } }); });
+  }
+  const drawNotes = () => { const w = WORDS[lang]; $('notes').innerHTML = notes.map((n) => `<li><p dir="auto">${ui.escape(n.text)}</p><p class="ui-small ui-muted">${n.by ? `<bdi>${n.by}</bdi>${lang === 'ar' ? '،' : ','} ${w.times[0]}` : w.now}</p></li>`).join(''); };
+  function setPacked(on) {
+    packed = on; const w = WORDS[lang], b = $('pack'); $('badge').textContent = on ? w.packed : w.toPack; b.className = `ui-btn ${on ? 'ui-btn--done' : 'ui-btn--primary'}`; b.innerHTML = on ? `${ui.icon('check')}${w.packed}` : w.pack; on ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled');
+    const now = on ? 2 : 1; $('steps').innerHTML = w.steps.map((s, i) => `<li${i < now ? ' class="is-done"' : i === now ? ' aria-current="step"' : ''}>${s}</li>`).join('');
+  }
+  $('lang').addEventListener('ui:change', (ev) => { const at = scrollY; lang = ev.detail.value; draw(); scrollTo(0, at); });
+  $('show-flips').addEventListener('click', () => setTimeout(() => document.body.classList.toggle('flips', $('show-flips').getAttribute('aria-pressed') === 'true')));
+  if (ui.state === 'english') lang = 'en';
+  if (ui.state === 'mixed-text') { notes.unshift({ text: 'سنستلم الطلب PO-7731 من الباب الجانبي، والهاتف 02 5550 0142.', by: 'Malik Osei', time: 0 }); draft = 'Side door is on Wharf Lane'; }
+  draw();
+  if (ui.state === 'what-flips') { document.body.classList.add('flips'); $('show-flips').setAttribute('aria-pressed', 'true'); }
+  if (ui.state === 'mixed-text') addEventListener('load', () => requestAnimationFrame(() => scrollTo(0, $('notes-part').getBoundingClientRect().top + scrollY - 24)));
+</script>
+</body>
+</html>

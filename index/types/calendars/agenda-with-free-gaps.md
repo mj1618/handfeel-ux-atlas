@@ -3,7 +3,7 @@
 
 A day-by-day list where each free gap is its own row, with a button to fill it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md
 Rebuild it with the product's own components. 
 
 - Best for: Small teams and people who book as they go: “when can I fit in an hour?”, on a phone, in a side panel, or with a screen reader.

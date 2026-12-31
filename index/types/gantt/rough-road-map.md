@@ -3,7 +3,7 @@
 
 Three columns say what comes first, without promising dates. Customers see the same page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A product or service that changes as you learn, where people ask what is coming and in which order.

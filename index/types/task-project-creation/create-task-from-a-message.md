@@ -79,3 +79,4 @@ The button says “Task”. The form takes the full width under the message, wit
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
 - [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, card or note into filled fields, and check them.
+- Alternative to [Follow-up job after an unfinished visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/follow-up-job.md) in Job sheets: What is left, what to bring and when: the next visit is booked before the van leaves.

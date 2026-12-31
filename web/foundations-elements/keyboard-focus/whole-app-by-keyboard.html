@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole app by keyboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .demo { max-width: 1000px; margin: 0 auto; padding: var(--sp-6); }
+  .app { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 540px; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); }
+  .side { display: flex; flex-direction: column; padding: var(--sp-4) var(--sp-3); border-right: 1px solid var(--line); background: var(--bg); } .side .ui-nav__item > span:first-child { flex: 1; } .side .ui-btn { margin-top: auto; justify-content: flex-start; } .keys { display: inline-flex; gap: 3px; }
+  .view { min-width: 0; padding: var(--sp-4) var(--sp-5); } .view:focus { outline: 0; } .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-3); } .head h1 { margin: 0; flex: 1; font-size: var(--fs-20); line-height: 28px; } .head .ui-control { flex: 0 1 240px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line-press); } .acts .ui-kbd { margin-left: 2px; } .step { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows li { display: grid; grid-template-columns: 20px 92px minmax(0, 1fr) auto 96px; gap: var(--sp-3); align-items: center; min-height: 46px; padding: 4px var(--sp-3); border-bottom: 1px solid var(--line); cursor: default; outline: 0; } .rows li:hover { background: var(--wash-1); } .rows .ui-num { text-align: right; } .rows small { font-size: var(--fs-13); color: var(--text-muted); } .rows small.late { color: var(--bad); }
+  .rows li.at { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); box-shadow: inset 3px 0 var(--accent); }
+  .tick { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-field); } .tick svg { width: 14px; height: 14px; visibility: hidden; } [aria-selected="true"] .tick { background: var(--primary); color: var(--on-primary); box-shadow: none; } [aria-selected="true"] .tick svg { visibility: visible; }
+  .next { position: absolute; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); padding: 10px var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .next span { display: inline-flex; align-items: center; gap: 6px; }
+  .none { padding: var(--sp-8) 0; text-align: center; color: var(--text-muted); } .rec { padding-top: var(--sp-4); max-width: 420px; } .rec h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-24); line-height: 32px; overflow-wrap: anywhere; } .rec h2:focus { outline: 0; }
+  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-8); } .groups h3 { margin: 0 0 4px; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); } .groups dl { margin: 0; } .groups dl div { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 6px 0; border-bottom: 1px solid var(--line); } .groups dd { margin: 0; white-space: nowrap; }
+  .off :is(.side, .view) .ui-kbd { display: none; }
+  @media (max-width: 760px) { .demo { padding: 0; } .app { grid-template-columns: minmax(0, 1fr); border-radius: 0; grid-template-rows: auto 1fr; } .side { flex-direction: row; padding: var(--sp-2); border-right: 0; border-bottom: 1px solid var(--line); } .side .ui-nav { display: flex; flex: 1; } .side .ui-nav__item { min-height: 44px; } .side .ui-btn { display: none; } .side .keys, .acts .ui-kbd, .head .ui-kbd { display: none; } .view { padding: var(--sp-4) var(--sp-3); } .head .ui-control { flex: 1 1 100%; } .rows li { grid-template-columns: 20px minmax(0, 1fr) auto; min-height: 60px; } .rows li > .no, .rows li > .when { display: none; } .acts .ui-btn { min-height: 44px; } .groups { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="demo"><div class="app" id="app">
+  <nav class="side" aria-label="Main"><ul class="ui-nav" id="nav"></ul><button class="ui-btn ui-btn--ghost" data-do="help">All shortcuts <kbd class="ui-kbd">?</kbd></button></nav>
+  <section class="view" id="view" tabindex="-1" aria-label="Work"></section>
+  <div class="next" id="next" role="status" hidden></div>
+</div></main>
+<dialog class="ui-dialog ui-dialog--lg" id="help" aria-labelledby="help-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="help-t">Keyboard shortcuts</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="groups" id="groups"></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span class="ui-choice__text"><span>Single-letter shortcuts</span><span class="ui-small ui-muted">Turn off if you talk to your computer or press keys by accident. Arrows, Enter and Escape stay.</span></span></label></div></dialog>
+<script>
+  const $ = id => document.getElementById(id), K = k => k.split(' ').map(x => `<kbd class="ui-kbd">${x}</kbd>`).join(''), view = $('view');
+  const C = ['Pellrowe Joinery', 'Harbour Bakery', 'Fitzgerald-Nakamura and Daughters Property Services', 'Bellbird Primary School', 'Okafor Dental', 'McKinnon Freight', 'Lindqvist Interiors', 'Whitlam Legal'], A = [420, 1260.5, 13777.61, 4290, 318.4, 2090, 760, 95.2];
+  const PLACES = {
+    i: { name: 'Invoices', one: 'invoice', rows: Array.from({ length: 16 }, (_, i) => ({ id: `INV-${2058 - i}`, who: C[i % 8], when: ['Fri 8 Jan', 'Mon 4 Jan', '3 days late', 'Thu 31 Dec'][i % 4], amt: A[(i * 3) % 8] })) },
+    c: { name: 'Customers', one: 'customer', rows: C.map((who, i) => ({ id: `C-${118 + i}`, who, when: `${i + 1} open`, amt: A[i] * 2 })) },
+    p: { name: 'Payments', one: 'payment', rows: C.map((who, i) => ({ id: `PAY-${871 - i}`, who, when: ['Today', 'Yesterday', 'Thu 24 Dec'][Math.min(2, i >> 1)], amt: A[(i * 5) % 8] })) } };
+  const HELP = [['In a list', [['Next, or arrow down', 'J'], ['The one before, or arrow up', 'K'], ['Open', 'Enter'], ['Choose', 'X'], ['Search', '/']]], ['On an invoice', [['Mark as paid', 'E'], ['Back to the list', 'U'], ['Undo', 'Z']]], ['Go to', [['Invoices', 'G I'], ['Customers', 'G C'], ['Payments', 'G P']]], ['Anywhere', [['This list', '?'], ['Close, or cancel', 'Esc']]]];
+  $('groups').innerHTML = HELP.map(([h, l]) => `<section><h3>${h}</h3><dl>${l.map(([t, k]) => `<div><dt>${t}</dt><dd class="keys">${K(k)}</dd></div>`).join('')}</dl></section>`).join('');
+  let at = 'i', pos = { i: 0, c: 0, p: 0 }, open = false, find = '', undo = [], wait = 0, showT, endT;
+  const all = () => PLACES[at].rows, rows = () => all().filter(d => ui.matches(`${d.id} ${d.who}`, find)), cur = () => rows()[pos[at]], picked = () => all().filter(d => d.on);
+  const btn = (act, words, k) => `<button class="ui-btn ui-btn--sm" data-do="${act}">${words} <kbd class="ui-kbd" aria-hidden="true">${k}</kbd></button>`;
+  function draw(focus = true) {
+    pos[at] = Math.max(0, Math.min(pos[at], rows().length - 1)); const P = PLACES[at], d = cur();
+    $('nav').innerHTML = Object.entries(PLACES).map(([k, p]) => `<li><a class="ui-nav__item" href="#${k}" data-go="${k}"${k === at ? ' aria-current="page"' : ''}><span>${p.name}</span><span class="keys" aria-hidden="true">${K('G ' + k.toUpperCase())}</span></a></li>`).join('');
+    if (open && d) view.innerHTML = `<div class="acts">${btn('back', 'Back to list', 'U')}${at === 'i' ? btn('paid', 'Mark as paid', 'E') : ''}<span class="step"><span class="ui-small ui-muted ui-num">${pos[at] + 1} of ${rows().length}</span>${btn('prev', 'Before', 'K')}${btn('next', 'Next', 'J')}</span></div><div class="rec"><h2 tabindex="-1">${d.who}</h2><dl class="ui-dl"><dt>${P.one[0].toUpperCase() + P.one.slice(1)}</dt><dd>${d.id}</dd><dt>${at === 'i' ? 'Due' : at === 'p' ? 'Received' : 'Invoices'}</dt><dd>${d.when}</dd><dt>Amount</dt><dd class="ui-num">${ui.money(d.amt)}</dd></dl></div>`;
+    else {
+      open = false; const had = $('find'); if (!had || view.dataset.at !== at) { view.dataset.at = at; view.innerHTML = `<div class="head"><h1>${P.name}</h1><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" aria-label="Search ${P.name.toLowerCase()}" placeholder="Search"><kbd class="ui-kbd">/</kbd></div></div><div class="acts" id="acts"></div><ul class="rows" id="rows" role="listbox" aria-multiselectable="true" aria-label="${P.name}"></ul>`; $('find').value = find; }
+      const n = picked().length;
+      $('acts').innerHTML = `${btn('open', 'Open', '&crarr;')}${at === 'i' ? btn('paid', n ? `Mark ${n} as paid` : 'Mark as paid', 'E') : ''}${btn('pick', 'Choose', 'X')}<span class="ui-small ui-muted" style="margin-left:auto">${n ? `${n} chosen` : `${rows().length} ${rows().length === 1 ? P.one : P.name.toLowerCase()}`}</span>`;
+      const near = Math.max(0, Math.min(pos[at] - 6, rows().length - 9));
+      $('rows').innerHTML = rows().slice(near, near + 9).map((d, k) => { const i = near + k; return `<li role="option" data-i="${i}" aria-selected="${!!d.on}" tabindex="${i === pos[at] ? 0 : -1}"${i === pos[at] ? ' class="at"' : ''} aria-label="${d.id}, ${d.who}, ${d.when}, ${ui.money(d.amt)}"><i class="tick">${ui.icon('check')}</i><span class="no">${d.id}</span><span class="ui-truncate" title="${d.who}">${d.who}</span><small class="when${/late/.test(d.when) ? ' late' : ''}">${d.when}</small><span class="ui-num">${ui.money(d.amt)}</span></li>`; }).join('') || `<li class="none" style="display:block" role="presentation">Nothing found for "${ui.escape(find)}"</li>`;
+    }
+    if (focus) (open ? view.querySelector('h2') : view.querySelector('.at') ?? view).focus({ preventScroll: true });
+  }
+  const DO = {
+    next() { if (pos[at] < rows().length - 1) pos[at]++; draw(); if (open) ui.say(cur().who); }, prev() { if (pos[at]) pos[at]--; draw(); if (open) ui.say(cur().who); },
+    open() { if (cur()) { open = true; draw(); } }, back() { open = false; view.dataset.at = ''; draw(); },
+    pick() { const d = cur(); if (!d || open) return; d.on = !d.on; draw(); ui.say(`${d.id} ${d.on ? 'chosen' : 'not chosen'}. ${picked().length} chosen`); },
+    paid() { if (at !== 'i' || !cur()) return; const list = !open && picked().length ? picked() : [cur()]; undo.push([PLACES.i.rows.slice(), pos.i]); pos.i -= rows().slice(0, pos.i).filter(d => list.includes(d)).length; PLACES.i.rows = all().filter(d => !list.includes(d)); if (!rows().length) open = false; draw(); ui.toast(list.length > 1 ? `${list.length} invoices marked as paid` : `${list[0].id} marked as paid`, { action: 'Undo', onAction: DO.undo, ms: 8000 }); },
+    undo() { const u = undo.pop(); if (!u) return; [PLACES.i.rows, pos.i] = u; at = 'i'; ui.toast.clear(); draw(); ui.say('Undone'); },
+    search() { if (open) DO.back(); $('find').focus(); $('find').select(); }, help() { ui.open('help'); } };
+  const go = k => { at = k; open = false; find = ''; view.dataset.at = ''; draw(); ui.say(PLACES[k].name); };
+  /* G waits for a second key. The panel comes only when somebody hesitates, and says what is possible. */
+  const panel = () => { $('next').innerHTML = `<b>${K('G')} then</b>${Object.entries(PLACES).map(([k, p]) => `<span>${K(k.toUpperCase())} ${p.name}</span>`).join('')}`; $('next').hidden = false; };
+  const stop = () => { wait = 0; clearTimeout(showT); clearTimeout(endT); $('next').hidden = true; };
+  const LETTERS = { j: 'next', k: 'prev', o: 'open', x: 'pick', e: 'paid', u: 'back', z: 'undo', '/': 'search', '?': 'help' };
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || $('help').open) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, t = e.target;
+    if (t.id === 'find') { if (k === 'Enter' || k === 'ArrowDown') { e.preventDefault(); draw(); } if (k === 'Escape') { e.preventDefault(); find = t.value = ''; draw(); } return; }
+    if (wait) { stop(); if (PLACES[k]) { e.preventDefault(); go(k); return; } if (k === 'Escape') return; }
+    let act = { ArrowDown: 'next', ArrowUp: 'prev' }[k]; if (k === 'Enter' && t.closest('.rows')) act = 'open'; if (k === ' ' && t.closest('.rows')) act = 'pick'; if (k === 'Escape' && open) act = 'back';
+    if ($('on').checked && !act) { if (k === 'g' && !e.repeat) { wait = 1; showT = setTimeout(panel, 400); endT = setTimeout(stop, 4000); return; } act = LETTERS[k]; if (e.repeat && !'jk'.includes(k)) return; }
+    if (act) { e.preventDefault(); DO[act](); }
+  });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-go]'), b = e.target.closest('[data-do]'), r = e.target.closest('.rows [data-i]'); if (a) { e.preventDefault(); go(a.dataset.go); } else if (b) DO[b.dataset.do](); else if (r) { pos[at] = +r.dataset.i; e.target.closest('.tick') ? DO.pick() : DO.open(); } });
+  document.addEventListener('input', e => { if (e.target.id === 'find') { find = e.target.value; pos[at] = 0; draw(false); } });
+  $('on').addEventListener('change', e => $('app').classList.toggle('off', !e.target.checked));
+  pos.i = 2; draw(false); if (ui.state === 'go-to') { wait = 1; panel(); } if (ui.state === 'record') { open = true; draw(false); } if (ui.state === 'all-shortcuts') setTimeout(() => ui.open('help'), 30);
+</script>
+</body>
+</html>

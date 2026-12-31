@@ -68,7 +68,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Shape tools `shape-tools` | component | 35 | mapped |  | 0 of 2 | Draw basic shapes by dragging |
 | Address not found on a map `address-not-found-on-a-map` | component | 33 | mapped |  | 0 of 0 | Offers likely places when a search fails |
 | Artboards on a canvas `artboards-on-a-canvas` | component | 33 | mapped |  | 0 of 3 | Several framed pages lying on one surface |
-| Blur or censor areas `blur-or-censor-areas` | component | 33 | reviewed | `file-viewers` `image-editors` | 2 of 4 | Hide faces, names or numbers in a picture or film |
+| Blur or censor areas `blur-or-censor-areas` | component | 33 | reviewed | `file-viewers` `image-editors` | 2 of 5 | Hide faces, names or numbers in a picture or film |
 | Canvas grid settings `canvas-grid-settings` | component | 33 | mapped |  | 0 of 4 | Show a grid, set its size and whether things stick to it |
 | Canvas minimap `canvas-minimap` | component | 33 | mapped |  | 0 of 2 | A tiny copy of a big board; drag the frame to move there |
 | Clip trimmer `clip-trimmer` | component | 33 | mapped |  | 0 of 3 | Pull in the start and end of a clip |
@@ -143,7 +143,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Colour visualiser `colour-visualiser` | component | 29 | mapped |  | 0 of 4 | Shows a paint, floor or fabric in a room |
 | EV trip planner `ev-trip-planner` | screen | 29 | reviewed | `charge-stop-balancer` | 0 of 0 | A route with charging stops and battery left |
 | Handwriting canvas `handwriting-canvas` | component | 29 | reviewed | `ink-authorship-notes` `two-finger-hold-pen-eraser` | 0 of 4 | Write with a pen on lined or squared paper |
-| Camera viewer `live-camera` | component | 29 | mapped |  | 0 of 0 | Live picture from a camera |
+| Camera viewer `live-camera` | component | 29 | mapped |  | 0 of 1 | Live picture from a camera |
 | Mind map `mind-map` | screen | 29 | mapped |  | 0 of 7 | Ideas as branches from the middle |
 | Array and repeat `array-and-repeat` | component | 28 | mapped |  | 0 of 4 | Make many evenly placed copies of one thing |
 | Brush picker `brush-picker` | component | 28 | mapped |  | 0 of 3 | Choose a brush by look and tag |
@@ -420,7 +420,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Game board `game-board` | component | 22 | mapped |  | 0 of 0 | A board of cells with pieces and turns |
 | Garden planner `garden-planner` | screen | 22 | mapped |  | 0 of 0 | Beds and plants on a plan with spacing |
 | Geographic feature editor `geographic-feature-editor` | screen | 22 | mapped |  | 0 of 3 | Add and change things on a map |
-| GPS track view `gps-track-view` | component | 22 | mapped |  | 0 of 0 | Follow or replay a recorded way |
+| GPS track view `gps-track-view` | component | 22 | mapped |  | 0 of 1 | Follow or replay a recorded way |
 | Head-to-head record `head-to-head-record` | component | 22 | mapped |  | 0 of 0 | Two teams against each other through the years |
 | Hexbin map `hexbin-map` | component | 22 | mapped |  | 0 of 0 | Points counted in even hexagons |
 | Interactive picture of the world `interactive-picture-of-the-world` | page | 22 | mapped |  | 0 of 0 | A turning globe with places or lines |
@@ -452,7 +452,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Scene detection `scene-detection` | component | 22 | mapped |  | 0 of 0 | Cuts a long film where the picture changes |
 | Selection edge refine `selection-edge-refine` | component | 22 | mapped |  | 0 of 3 | Clean up hair and soft edges of a selection |
 | Shot list table `shot-list-table` | component | 22 | mapped |  | 0 of 0 | Shots with size, angle, state and notes |
-| Stem separation `stem-separation` | component | 22 | mapped |  | 0 of 0 | Break a song into voice, drums and the rest |
+| Stem separation `stem-separation` | component | 22 | mapped |  | 0 of 1 | Break a song into voice, drums and the rest |
 | Storyboard panel `storyboard-panel` | component | 22 | mapped |  | 0 of 0 | Frames in a row with notes and time |
 | Tap to focus with exposure slide `tap-to-focus-with-exposure-slide` | component | 22 | mapped |  | 0 of 0 | Tap what must be sharp, drag for brightness |
 | Timeline ruler `timeline-ruler` | component | 22 | mapped |  | 0 of 3 | Marks of time above the tracks |
@@ -852,7 +852,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Localisation table for games `localisation-table-for-games` | component | 15 | mapped |  | 0 of 0 | Words by language, with gaps marked |
 | Long exposure capture `long-exposure-capture` | component | 15 | mapped |  | 0 of 0 | Shows how long to hold still |
 | Lottery number picker `lottery-number-picker` | component | 15 | mapped |  | 0 of 0 | Choose numbers or let chance do it |
-| Lut browser `lut-browser` | component | 15 | mapped |  | 0 of 0 | Try ready colour tables on your own picture |
+| Lut browser `lut-browser` | component | 15 | mapped |  | 0 of 1 | Try ready colour tables on your own picture |
 | Macro control `macro-control` | component | 15 | mapped |  | 0 of 0 | One knob moves several settings |
 | Mail and gifts inbox `mail-and-gifts-inbox` | component | 15 | mapped |  | 0 of 0 | Messages with things to collect |
 | Maze `maze` | screen | 15 | mapped |  | 0 of 0 | Find the way through |
@@ -971,7 +971,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Docking HUD `docking-hud` | component | 13 | built | `manual-docking-hud` | 0 of 0 | Line up slowly by numbers and a cross |
 | Driver and expression editor `driver-and-expression-editor` | component | 13 | mapped |  | 0 of 0 | Make one value follow others |
 | Energy or lives refill `energy-or-lives-refill` | component | 13 | mapped |  | 0 of 3 | Wait, ask a friend or pay |
-| Family sharing library `family-sharing-library` | component | 13 | mapped |  | 0 of 0 | Play games owned by others at home |
+| Family sharing library `family-sharing-library` | component | 13 | mapped |  | 0 of 1 | Play games owned by others at home |
 | Fast travel picker `fast-travel-picker` | component | 13 | mapped |  | 0 of 0 | Choose a known place to jump to |
 | Tile and carpet layout `floor-covering-layout` | screen | 13 | mapped |  | 0 of 2 | Moves tiles or rolls in a room to get good edges, fewest cuts and seams |
 | Font masters and interpolation `font-masters-and-interpolation` | component | 13 | mapped |  | 0 of 0 | Set the ends and see what lies between |
@@ -1056,6 +1056,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Zone shrink warning `zone-shrink-warning` | component | 13 | mapped |  | 0 of 0 | Safe area and time to move |
 | Coffee brew timer `coffee-timer` | screen | 12 | mapped |  | 0 of 0 | Pour by weight and time |
 | Coordinate converter `coordinate-converter` | component | 12 | mapped |  | 0 of 2 | One point in several notations at once; change any and the rest follow |
+| Coordinate format setting `coordinate-format-setting` | element | 12 | mapped |  | 0 of 0 | Choose how a position is written: degrees, minutes and seconds, or a national map grid |
 | Damage numbers `damage-numbers` (for show) | component | 12 | mapped |  | 0 of 2 | Amounts jump off the target |
 | Style value from data `data-driven-style-value` | element | 12 | mapped |  | 0 of 2 | A small button beside any style setting lets a field or formula drive it |
 | Capture from a deck or camera `deck-and-camera-capture` | screen | 12 | mapped |  | 0 of 2 | Watch the picture of a connected machine, set a tape name and record it into the project |
@@ -1165,6 +1166,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | What chord is this? `chord-name-finder` | component | 9 | mapped |  | 0 of 3 | Put fingers on a neck or keys and get the names it can have |
 | Climate scenario explorer `climate-scenario-explorer` | page | 9 | mapped |  | 0 of 2 | Pick scenario, period and place; see the change and how sure it is |
 | Calibrate with a colour chart `colour-chart-calibration` | flow | 9 | mapped |  | 0 of 2 | Lay a grid over a photographed colour card and correct the whole shoot from it |
+| Craft chart in written rows `craft-chart-in-written-rows` | component | 9 | mapped |  | 0 of 2 | Turns a knitting or crochet chart into row by row text with stitch counts |
 | Diagram symbol editor `diagram-symbol-editor` | screen | 9 | mapped |  | 0 of 2 | Draw an own symbol and set where lines may join and where its label stands |
 | Diegetic interface `diegetic-interface` | component | 9 | mapped |  | 0 of 3 | Info on the suit, gun or wall |
 | Displacement map `displacement-map` | component | 9 | mapped |  | 0 of 1 | Bend a picture by the light and dark of another, like print on folded cloth |
@@ -1262,6 +1264,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Recording tied to a score `score-to-recording` | component | 7 | mapped |  | 0 of 2 | Fixes points of a recording to notes, so that both run together |
 | Stack sky photos `sky-photo-stacking` | flow | 7 | mapped |  | 0 of 2 | Add shots and correction frames, throw out bad ones and merge them into one |
 | Staff groups and braces `staff-groups` | component | 7 | mapped |  | 0 of 2 | Ties staves with a brace or bracket, and says if bar lines run through |
+| Stitch count check `stitch-count-check` | component | 7 | mapped |  | 0 of 0 | Per row: stitches used, made and too many or few, so a pattern works before anyone knits it |
 | Strumming pattern `strumming-pattern` | component | 7 | mapped |  | 0 of 0 | Arrows down and up on the beats, to hear and copy |
 | Rules that place tiles `tile-rules-editor` | component | 7 | mapped |  | 0 of 2 | Draw what to find and what to put there, and the map fills itself |
 | Unfold a 3D model to paper `unfold-to-paper-model` | screen | 7 | mapped |  | 0 of 2 | Cuts a 3D shape into flat parts with glue tabs, spread over printed sheets |

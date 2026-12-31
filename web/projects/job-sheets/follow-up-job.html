@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up job after an unfinished visit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } h1:focus, h2:focus { outline: 0; } .pic { display: block; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 4 / 3; background: var(--surface-2); } .pic svg { display: block; width: 100%; height: 100%; }
+.ui-page { max-width: 1000px; margin-inline: auto; width: 100%; } .lay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; } .col { display: grid; gap: 28px; min-width: 0; } .col h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .tk { border-top: 1px solid var(--line-press); } .tk .ui-choice { padding: 12px 0; min-height: 48px; border-bottom: 1px solid var(--line); }
+.goes { display: flex; gap: 10px; color: var(--text-muted); } .goes svg { flex: none; } .slots .ui-choice { align-items: center; } .slots .ui-two { flex: 1; } .slots :disabled ~ * { color: var(--text-muted); }
+.two { display: grid; gap: 0; max-width: 560px; } .two li { position: relative; padding: 0 0 28px 28px; } .two li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 10px; height: 10px; border: 2px solid var(--primary); border-radius: 50%; } .two li:first-child::before { background: var(--primary); } .two li:first-child::after { content: ""; position: absolute; left: 9px; top: 22px; bottom: -2px; width: 2px; background: var(--line-press); } .two h2 { font-size: var(--fs-16); line-height: 24px; }
+@media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 28px; } .act { position: sticky; bottom: 0; z-index: 2; margin: 0 -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#job">JOB-1184</a></li><li aria-current="page">Another visit</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Plan another visit</h1></div><p class="ui-pagehead__lead" id="lead">Helen Marsh, 14 Carlisle Street, Thornbury</p></header>
+  <div class="lay" id="lay"><div class="col">
+    <section><h2 id="a">What is left to do</h2><div class="tk ui-choices" style="gap:0" role="group" aria-labelledby="a" id="tk"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" checked value="Replace the pressure relief valve"><span class="ui-choice__text"><span>Replace the pressure relief valve</span><span class="ui-small ui-muted">Part was missing today</span></span></label><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" checked value="Bleed the radiators upstairs"><span class="ui-choice__text"><span>Bleed the radiators upstairs</span><span class="ui-small ui-muted">No time left today</span></span></label></div><p class="ui-error" id="te" hidden style="margin-top:8px"><i data-ui-icon="alert sm"></i><span>Tick at least one thing to do</span></p></section>
+    <section><h2 id="b">What to bring</h2><div class="tk" role="group" aria-labelledby="b"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" checked id="part"><span class="ui-choice__text"><span>Pressure relief valve, 3 bar</span><span class="ui-small ui-muted">To be ordered. Arrives Tuesday 5 January</span></span></label></div></section>
+    <section><h2 id="c">How long</h2><span class="ui-segment" role="group" aria-labelledby="c" id="long"><button aria-pressed="false" data-value="30 min">30 min</button><button aria-pressed="true" data-value="1 hour">1 hour</button><button aria-pressed="false" data-value="2 hours">2 hours</button></span></section>
+    <div class="ui-field"><label class="ui-label" for="note">Note for whoever comes <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">The shut-off valve is behind the washing machine.</textarea></div>
+  </div><div class="col"><section><h2 id="d">When</h2><div class="ui-choices ui-choices--list slots" role="radiogroup" aria-labelledby="d" id="slots"></div></section>
+    <p class="goes ui-small"><i data-ui-icon="paperclip sm"></i><span>Address, 4 photos, access note and today’s report go with it.</span></p><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block ui-btn--wrap" id="go"></button></div></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape;
+const SL = [['a', 'Wednesday 30 December, 2:00 pm', 'You', 2], ['b', 'Wednesday 6 January, 9:00 am', 'You', 9], ['c', 'Thursday 7 January, 1:30 pm', 'Imogen Kaur', 10], ['ask', 'Let Helen choose by text', 'She sees the free times'], ['office', 'Leave it to the office', 'They call her']];
+let pick, long, booked;
+const early = (s) => s[3] < 8 && $('#part').checked;
+function slots() { const s = SL.find((x) => x[0] === pick); if (early(s)) pick = 'b'; else if (!$('#part').checked && booked !== 'touched') pick = 'a';
+  $('#slots').innerHTML = SL.map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="${x[0]}"${x[0] === pick ? ' checked' : ''}${early(x) ? ' disabled' : ''}><span class="ui-two ui-two--wrap"><span>${x[1]}</span><small>${early(x) ? 'The valve is not here yet' : x[2]}</small></span></label>`).join(''); label(); }
+function label() { const s = SL.find((x) => x[0] === pick); $('#go').textContent = pick === 'ask' ? 'Send Helen the free times' : pick === 'office' ? 'Hand over to the office' : `Book ${s[1]}`; }
+$('#slots').addEventListener('change', (e) => { pick = e.target.value; booked = 'touched'; label(); }); $('#part').addEventListener('change', slots); $('#long').addEventListener('ui:change', (e) => { long = e.detail.value; }); $('#tk').addEventListener('change', () => { $('#te').hidden = true; });
+$('#go').addEventListener('click', () => { const t = $$('#tk :checked').map((x) => x.value); if (!t.length) { $('#te').hidden = false; $('#tk input').focus(); return; } done(t, true); });
+function done(t, focus) { const s = SL.find((x) => x[0] === pick), to = pick === 'ask' ? 'Helen is choosing a time' : pick === 'office' ? 'The office is planning it' : s[1]; $('#h').textContent = pick.length < 2 ? 'The next visit is booked' : 'The next visit is handed over'; const lay = $('#lay'); lay.hidden = true; $('#out')?.remove();
+  lay.insertAdjacentHTML('afterend', `<div id="out" class="ui-stack ui-stack--lg"><ol class="two"><li><h2>JOB-1184, today</h2><p class="ui-muted">Expansion vessel replaced. Billed on its own.</p></li><li><h2>JOB-1184-2, ${to}</h2><p>${t.map(E).join('<br>')}</p><p class="ui-muted">${pick.length < 2 ? `${s[2] === 'You' ? 'Malik Osei' : s[2]}, ${long}` : long}${$('#part').checked ? '. Valve ordered' : ''}</p></li></ol><div class="ui-row ui-row--wrap"><button class="ui-btn" id="edit">Change</button><a class="ui-btn ui-btn--primary" href="#report" data-next="Opens the report for Helen to read and sign">Show Helen the report</a></div>${pick.length < 2 ? '<p class="ui-small ui-muted">Helen gets a text with the date, and a reminder the day before.</p>' : ''}</div>`);
+  $('#edit').onclick = () => { $('#out').remove(); lay.hidden = false; $('#h').textContent = 'Plan another visit'; $('#h').focus({ preventScroll: true }); }; if (focus) { ui.settle($('#out')); $('#h').focus({ preventScroll: true }); scrollTo(0, 0); } }
+document.addEventListener('ui:state', () => { const s = ui.state; pick = s === 'customer-chooses' ? 'ask' : 'b'; long = '1 hour'; booked = ''; $('#part').checked = s !== 'nothing-to-order'; $('#out')?.remove(); $('#lay').hidden = false; slots(); if (s === 'booked' || s === 'customer-chooses') done($$('#tk :checked').map((x) => x.value)); if (s === 'nothing-ticked') { $$('#tk input').forEach((x) => { x.checked = false; }); setTimeout(() => $('#go').click(), 60); } });
+// Neighbouring pages are not part of this demo
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-next]'); if (a) { e.preventDefault(); ui.toast(a.dataset.next); } });
+</script>
+</body>
+</html>

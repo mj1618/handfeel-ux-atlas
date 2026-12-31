@@ -4,7 +4,7 @@
 Arrange what is on a page so that the main thing comes first, also on a phone.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: page layout, content layout, grid, grid system, 12 column grid, columns, container, max width, content width, readable width, two-column layout, sidebar layout, two thirds one third, full-width layout, fluid layout, section, section band, page section, hero band, centred card, centered card, auth layout, stack, vstack, hstack, inline, cluster, flex row, spacing, gap, auto-fit grid, bento grid, annotated layout, breakout, full bleed.
+11 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: page layout, content layout, grid, grid system, 12 column grid, columns, container, max width, content width, readable width, two-column layout, sidebar layout, two thirds one third, full-width layout, fluid layout, section, section band, page section, hero band, centred card, centered card, auth layout, stack, vstack, hstack, inline, cluster, flex row, spacing, gap, auto-fit grid, bento grid, annotated layout, breakout, full bleed, sticky footer, footer at the bottom, cover, full-height section, full-screen cover, 100vh section, splash, two doors, safe area, safe area inset, notch, cut-out, edge-to-edge layout, scroll edge fade, RTL, right-to-left, bidirectional layout, mirrored layout, Arabic layout.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a public page tells a story in steps: **Full-width sections (bands)** (`full-width-sections`). A change of background says that a new subject starts, without boxes.
 - If there is exactly one thing to do: sign in, confirm, pay, accept: **Centred card** (`centred-card-page`). With no menu and nothing beside it, nobody wonders where to look.
 - If you are spacing the parts inside a card, form, toolbar or row: **Stack and row (spacing)** (`stack-and-row`). One gap set on the parent replaces margins on every child.
+- If the site has a footer and some pages are short: **Footer at the bottom of short pages (sticky footer)** (`footer-at-the-bottom`). Otherwise the footer hangs in the middle of the window on every empty page.
+- If the page has bars or sheets at the edge of a phone: **Edge to edge with safe areas (notch, home line)** (`edge-to-edge-with-safe-areas`). Colour may go under camera and home line, words and buttons may not.
+- If one of your languages is Arabic, Hebrew, Persian or Urdu: **Right-to-left layout (RTL)** (`right-to-left`). People read from the right, so order, arrows and steps have to turn round too.
+- If a home or campaign page has one message and one action: **Full-height cover (full-screen section)** (`full-height-cover`). For one screen nothing competes with it. Let the next heading peek in.
 
 ## Compare
 
@@ -28,6 +32,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Full-width page | All columns or lanes | All of it | List, or one lane | Tables, boards, maps, calendars | Text lines too long |
 | Centred card | One | 360 to 480 px | The same, without the box | Sign-in and single tasks | Dead end with no way on |
 | Full-width sections (bands) | One to four per band | Band full, content 1040 px | Band after band | Public pages, long overviews | Many bands, no main point |
+| Footer at the bottom of short pages (sticky footer) | Content, then footer | That of its content | The same | Any page with a footer | Fixed height cuts long pages |
+| Edge to edge with safe areas (notch, home line) | List under two bars | All of it, words inset | The same | Phone web apps, sheets, maps | One edge forgotten |
+| Right-to-left layout (RTL) | As in the other direction | As in the other direction | The same, from the right | Arabic, Hebrew, Persian, Urdu | Numbers and codes jump |
+| Full-height cover (full-screen section) | One, or two doors | All of it, words 540 px | Words, then picture | Home and campaign pages | Seems to be the whole page |
 
 ## Options
 
@@ -66,6 +74,26 @@ One card in the middle of an empty page, with no menu. Best for: Sign-in, confir
 Bands with their own background run edge to edge, the content keeps one width. Best for: Public pages: product, prices, about, help, and long overviews with clearly different parts. Avoid when: People work on the page every day: bands cost height and say nothing new the second time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-width-sections.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/full-width-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/full-width-sections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/full-width-sections.html)
 
+### 8. Footer at the bottom of short pages (sticky footer) (`footer-at-the-bottom`)
+
+On a short page the footer sits at the end of the window; a long page pushes it down. Best for: Every site or tool with a footer: short lists, empty pages, sign-in, thank-you and error pages. Avoid when: The page has no footer, or it is a full-screen tool. Keep the always visible form for one line that people need while they work.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/footer-at-the-bottom.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/footer-at-the-bottom.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/footer-at-the-bottom-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/footer-at-the-bottom.html)
+
+### 9. Edge to edge with safe areas (notch, home line) (`edge-to-edge-with-safe-areas`)
+
+Colour and lists run to the very edge of a phone, words stay clear of camera and corners. Best for: Web apps and sites that people use on a phone, above all with a bar at the top or bottom, sheets, maps and pictures. Avoid when: The page only runs in an ordinary browser tab on a computer, or inside a frame: then there is nothing to keep clear of.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/edge-to-edge-with-safe-areas.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/edge-to-edge-with-safe-areas.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/edge-to-edge-with-safe-areas-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/edge-to-edge-with-safe-areas.html)
+
+### 10. Right-to-left layout (RTL) (`right-to-left`)
+
+The whole page is mirrored for Arabic or Hebrew: start is at the right, end at the left. Best for: Any product offered in Arabic, Hebrew, Persian or Urdu. Avoid when: None of your languages runs from right to left. Still write start and end in place of left and right, it costs nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/right-to-left.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/right-to-left.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/right-to-left-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/right-to-left.html)
+
+### 11. Full-height cover (full-screen section) (`full-height-cover`)
+
+One message fills the first screen, and the next heading looks in at the bottom. Best for: Home and campaign pages with one message and one action, and pages that first ask who somebody is. Avoid when: People come back daily or came to look something up. Then start with the content.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-height-cover.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/full-height-cover.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/previews/full-height-cover-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/page-layouts/full-height-cover.html)
+
 ## Pitfalls
 
 - Text as wide as the window. Past about 80 characters people lose the line
@@ -78,9 +106,11 @@ Bands with their own background run edge to edge, the content keeps one width. B
 - A main button at the far right of a 2000 px page while the text ends in the middle
 - A card centred by height: it jumps when an error line appears
 - Parts that load later and push the others down. Reserve their height
+- A height of 100vh on a phone: the last part starts out of view behind the browser bar. Use 100svh or 100dvh
+- Writing left and right in the styles. With start and end the page can be turned round for Arabic without a second style sheet
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Phone navigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation.md), [Language and region pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=page-layouts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.json

@@ -3,7 +3,7 @@
 
 Several toasts pile up; open the pile to undo any one of them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Clearing a list fast, where the wrong one is noticed two or three presses later.
@@ -86,6 +86,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Inline confirmation](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - Alternative to [Combined banner with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/several-in-one.md) in Banners and site-wide notices: Shows only the most urgent notice. "2 more" opens the rest underneath.
+- Alternative to [Swipe to dismiss](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/swipe-away.md): Push the message off the screen with a finger, sideways or down, to close it.
 
 ## Tested by agents, not by people
 

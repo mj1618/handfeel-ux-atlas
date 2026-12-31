@@ -3,7 +3,7 @@
 
 People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A lead who shares out work between five to fifty people over the next weeks and wants to stop overload before it happens.

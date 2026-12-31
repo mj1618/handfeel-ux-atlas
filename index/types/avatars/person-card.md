@@ -90,3 +90,4 @@ The card has the full width and its rows are 52 px high, so the number can be pr
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
 - Alternative to [Author box](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/author-box.md) in Parts of an article: Picture, name, two sentences on why they know, and more from them, after the text.
+- Alternative to [Profile card with state](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/profile-card.md) in Status and availability: One person’s facts and present state, with the button that makes sense right now.

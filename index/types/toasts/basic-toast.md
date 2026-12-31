@@ -3,7 +3,7 @@
 
 A small card slides in at the bottom, says one thing and leaves by itself.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Small good news that the page does not show by itself: sent, copied, created, saved in the background.
@@ -89,6 +89,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [Alert box](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - Alternative to [Basic banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Swipe to dismiss](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/swipe-away.md): Push the message off the screen with a finger, sideways or down, to close it.
 
 ## Tested by agents, not by people
 

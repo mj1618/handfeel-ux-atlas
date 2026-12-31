@@ -3,7 +3,7 @@
 
 One toast counts up while the job runs, then shows the result.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Sending, exporting, importing or uploading for about 1 second to 1 minute, while people do something else.

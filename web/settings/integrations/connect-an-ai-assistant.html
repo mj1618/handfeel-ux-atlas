@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect an AI assistant</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ol, ul { margin: 0; } [hidden] { display: none !important; }
+  .page { max-width: 1072px; margin-inline: auto; width: 100%; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px; align-items: start; }
+  .sect { display: grid; gap: 14px; } .sect h2 { font-size: var(--fs-16); line-height: 24px; } .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .main { display: grid; gap: 28px; min-width: 0; } .addr { display: flex; gap: 8px; } .addr .ui-control { flex: 1; min-width: 0; } .addr .ui-input { font-family: var(--font-mono); font-size: var(--fs-13); text-overflow: ellipsis; }
+  .how { padding-left: 20px; display: grid; gap: 8px; } .how li { padding-left: 4px; }
+  .wait { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .wait > span:nth-child(2) { flex: 1; min-width: 0; } .wait .ui-icon { color: var(--good); flex: none; }
+  .can { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; } .can .ui-segment { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools { list-style: none; padding: 0; } .tools li { border-top: 1px solid var(--line); } .tools label { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; } .tools label > span { flex: 1; min-width: 0; } .can h3 { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); margin-bottom: 4px; }
+  .mine { list-style: none; padding: 0; border-top: 1px solid var(--line); } .mine li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .mine .ui-two { flex: 1 1 240px; }
+  .demo { display: flex; justify-content: center; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  @media (max-width: 640px) { .addr { flex-direction: column; } .addr .ui-control { flex: none; } .can { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>AI assistants</h1></div><p class="ui-pagehead__lead">Let the assistant you already use look things up in Larkfield. It sees what you may see, never more.</p></header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Assistants are switched off for Larkfield Supplies. Isobel Tan and Marcus Webb can switch them on.</p></div><button class="ui-btn ui-btn--sm" id="askfor">Ask Isobel</button></div>
+  <section class="sect" id="have" hidden><h2>Connected</h2><ul class="mine" id="mine"></ul></section>
+  <div class="cols" id="cols">
+    <div class="main">
+      <section class="sect"><h2>Which assistant do you use?</h2>
+        <div class="ui-tabs" role="tablist" aria-label="Assistant" id="tabs"><button class="ui-tab" role="tab" aria-controls="how" data-value="chat">Chat on the web</button><button class="ui-tab" role="tab" aria-controls="how" data-value="desk">Desktop app</button><button class="ui-tab" role="tab" aria-controls="how" data-value="code">Code editor</button><button class="ui-tab" role="tab" aria-controls="how" data-value="other">Another</button></div>
+        <div id="how"></div></section>
+      <div class="wait" id="wait" role="status"></div>
+    </div>
+    <section class="can" aria-labelledby="ch"><h2 id="ch" style="font-size:var(--fs-16);line-height:24px">What it may do</h2>
+      <span class="ui-segment" role="group" aria-labelledby="ch" id="mode"><button type="button" aria-pressed="true" data-value="read">Read only</button><button type="button" aria-pressed="false" data-value="change">Read and change</button></span>
+      <p class="fine" id="mode-t"></p><div><h3>It can look up</h3><ul class="tools" id="t-read"></ul></div><div id="w-change"><h3>It can change</h3><ul class="tools" id="t-change"></ul></div></section>
+  </div>
+  <div class="demo" id="demo"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="come">Connect from the assistant</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="d-change"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Let it change things?</h2></div><div class="ui-dialog__body ui-stack ui-stack--sm"><p>An assistant can misread you, or follow text it finds in a customer’s message.</p><p>Every change is listed under your name in Activity. A stock level or an address can be put back from there.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="no" autofocus>Stay with reading</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Let it change</button></div></dialog>
+<script>
+  const $ = (i) => document.getElementById(i), I = ui.icon, URL_ = 'https://mcp.larkfield.example';
+  const READ = [['orders', 'Orders and their status', 1], ['stock', 'Stock levels', 1], ['cust', 'Customers and addresses', 1], ['rep', 'Sales reports', 1]], CHANGE = [['note', 'Add a note to an order', 1], ['addr', 'Correct a delivery address', 1], ['level', 'Change a stock level', 0]];
+  const HOW = { chat: ['In the chat, open Settings, then Connectors', 'Press “Add connector” and paste the address', 'Sign in to Larkfield in the window that opens'], desk: ['In the app, open Settings, then Connectors', 'Press “Add”, name it Larkfield and paste the address', 'Your browser opens. Sign in to Larkfield there'], code: ['Copy these lines into the file mcp.json of your project', 'Start the editor’s assistant again', 'Your browser opens. Sign in to Larkfield there'], other: ['Look for “MCP server”, “connector” or “tools” in its settings', 'Choose “HTTP” if it asks for a kind, and paste the address', 'Sign in to Larkfield when it asks'] };
+  const NAME = { chat: 'Chat on the web', desk: 'Desktop app', code: 'Code editor', other: 'Another assistant' };
+  let who = 'chat', mode = 'read', off, list, timer = 0;
+  const count = () => [...READ, ...(mode === 'change' ? CHANGE : [])].filter((t) => !off.has(t[0])).length;
+  function how() {
+    const lines = `{\n  "mcpServers": {\n    "larkfield": {\n      "type": "http",\n      "url": "${URL_}"\n    }\n  }\n}`;
+    const addr = `<div class="ui-field"><label class="ui-label" for="url">Address</label><div class="addr"><div class="ui-control"><input class="ui-input" id="url" readonly value="${URL_}"></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-ui-copy="${URL_}">${I('copy')}Copy address</button></div></div>`;
+    const code = `<div class="ui-code"><div class="ui-code__head">mcp.json<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-copy="#snip">Copy</button></div><pre id="snip" tabindex="0"><code>${ui.escape(lines)}</code></pre></div>`;
+    $('how').innerHTML = `<div class="ui-stack" style="padding-top:8px">${who === 'code' ? code : addr}<ol class="how">${HOW[who].map((s) => `<li>${s}</li>`).join('')}</ol><p class="fine">The address is no secret. Nobody gets in without signing in.</p></div>`; }
+  function tools() {
+    const row = (t) => `<li><label><span>${t[1]}</span><input class="ui-switch" type="checkbox" role="switch" data-t="${t[0]}" ${off.has(t[0]) ? '' : 'checked'}></label></li>`;
+    $('t-read').innerHTML = READ.map(row).join(''); $('t-change').innerHTML = CHANGE.map(row).join(''); modes(); }
+  function modes() { $('w-change').hidden = mode !== 'change'; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === mode))); $('mode-t').textContent = mode === 'read' ? 'It answers questions. It cannot change, send or delete anything.' : 'It can also do what is switched on below. It can never delete or pay.'; }
+  function wait(kind = '') { $('wait').innerHTML = kind ? `${I('check-circle')}<span class="ui-two ui-two--wrap"><b>${NAME[who]} is connected</b><small>It found ${count()} tools. Ask it: “Which orders are late today?”</small></span>` : `<span class="ui-spinner" role="img" aria-label="Waiting"></span><span class="ui-two ui-two--wrap"><span>Waiting for your assistant</span><small>This page shows it as soon as it signs in</small></span>`; }
+  function mine() { $('have').hidden = !list.length; $('mine').innerHTML = list.map((m, i) => `<li><span class="ui-two ui-two--wrap"><b>${m.n}</b><small>${m.by}, ${m.used}</small></span><span>${m.can}</span><button class="ui-btn ui-btn--sm" type="button" data-rm="${i}" aria-label="Disconnect ${m.n}">Disconnect</button></li>`).join(''); }
+  const can = () => mode === 'read' ? 'Read only' : 'Read and change';
+  function connect() { if (list.some((m) => m.w === who)) return; list.unshift({ w: who, n: NAME[who], by: 'Priya Raghunathan', used: 'connected just now', can: can() }); mine(); wait('ok'); $('come').disabled = true; }
+  $('tabs').addEventListener('ui:change', (e) => { who = e.detail.value; how(); const has = list.some((m) => m.w === who); wait(has ? 'ok' : ''); $('come').disabled = has; });
+  $('mode').addEventListener('ui:change', (e) => { const v = e.detail.value; if (v === mode) return; if (v === 'change') { modes(); $('d-change').returnValue = ''; ui.open('d-change'); } else { mode = 'read'; after(); } });
+  $('d-change').addEventListener('close', () => { if ($('d-change').returnValue === 'yes') { mode = 'change'; after(); } });
+  function after() { modes(); list.forEach((m) => { if (m.w === who) m.can = can(); }); mine(); if (list.some((m) => m.w === who)) wait('ok'); ui.say($('mode-t').textContent); }
+  document.addEventListener('change', (e) => { const t = e.target.dataset?.t; if (!t) return; e.target.checked ? off.delete(t) : off.add(t); if (!count()) { off.delete(t); e.target.checked = true; ui.toast('Leave at least one thing on, or disconnect it.'); } if (list.some((m) => m.w === who)) wait('ok'); });
+  $('mine').onclick = (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const i = +b.dataset.rm, [m] = list.splice(i, 1); mine(); if (m.w === who) { wait(); $('come').disabled = false; } ui.toast(`${m.n} is disconnected`, { action: 'Undo', onAction() { list.splice(i, 0, m); mine(); if (m.w === who) { wait('ok'); $('come').disabled = true; } } }); };
+  $('come').onclick = connect; $('askfor').onclick = () => { $('askfor').disabled = true; $('askfor').textContent = 'Isobel has been asked'; };
+  document.addEventListener('ui:state', () => { const s = ui.state; who = s === 'code-editor' ? 'code' : 'chat'; mode = s === 'may-change' ? 'change' : 'read'; off = new Set(['level']); list = [];
+    $('locked').hidden = s !== 'switched-off'; $('cols').hidden = $('demo').hidden = s === 'switched-off'; $('come').disabled = false;
+    if (s === 'several') list = [{ w: 'desk', n: 'Desktop app', by: 'Priya Raghunathan', used: 'used 4 minutes ago', can: 'Read only' }, { w: 'code', n: 'Code editor', by: 'Marcus Webb', used: 'not used since 2 November', can: 'Read and change' }];
+    how(); tools(); wait(); mine(); if (s === 'connected') connect(); if (who === 'code') queueMicrotask(() => document.querySelector('[data-value="code"]').click()); });
+</script>
+</body>
+</html>

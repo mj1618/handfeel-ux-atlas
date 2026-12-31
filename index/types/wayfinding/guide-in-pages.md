@@ -3,7 +3,7 @@
 
 One part per page, with a list of parts on top and the next part named at the end.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: Guides, courses and manuals read in order, or where search brings people straight to one part.
@@ -88,8 +88,8 @@ Same order, but the list is folded to its line and opens in place, one column wi
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination.md): Let someone move through a long list and find their place again.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Link to a heading (anchor link)](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/link-to-a-heading.md): A link icon beside each heading copies an address that opens the page right there.
 - Alternative to [Reading progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/reading-progress-line.md) in Scroll areas, sticky parts and back to top: A thin line on top fills up as you read, with the minutes that are left.
-- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 
 ## Tested by agents, not by people
 

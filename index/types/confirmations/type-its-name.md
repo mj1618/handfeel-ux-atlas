@@ -90,6 +90,7 @@ A sheet from the bottom. The focus starts on Keep the project, not in the field,
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Delete account flow](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
 - Alternative to [Danger zone panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
+- Alternative to [Close a project with a check of open work](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/close-project-checklist.md) in Project settings: Closing lists what is still open, and you say for each what happens to it.
 
 ## Tested by agents, not by people
 

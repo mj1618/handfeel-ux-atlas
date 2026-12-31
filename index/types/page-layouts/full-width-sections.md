@@ -3,7 +3,7 @@
 
 Bands with their own background run edge to edge, the content keeps one width.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public pages: product, prices, about, help, and long overviews with clearly different parts
@@ -79,3 +79,5 @@ Rebuild it with the product's own components. Not tested yet.
 - [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md): Explain or point out one thing on a marketing page and keep it readable.
 - [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md): Show visitors what a product does for them, so they can find the part they care about.
 - [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- Alternative to [Edge to edge with safe areas (notch, home line)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/edge-to-edge-with-safe-areas.md): Colour and lists run to the very edge of a phone, words stay clear of camera and corners.
+- Alternative to [Full-height cover (full-screen section)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/full-height-cover.md): One message fills the first screen, and the next heading looks in at the bottom.

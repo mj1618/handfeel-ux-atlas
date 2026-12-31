@@ -83,3 +83,4 @@ No code. The drawing box is up to 300 px high, with "Type your name instead" abo
 
 - [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md): An empty box with a line. Sign on it with a finger, pen or mouse.
 - [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
+- Alternative to [Service report with customer signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/customer-sign-off.md) in Job sheets: A clean report for the customer: what was done, photos, price, and a box to sign beside it.

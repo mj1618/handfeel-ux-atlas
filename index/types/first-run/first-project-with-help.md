@@ -3,7 +3,7 @@
 
 Name your first project, get a starting list of tasks, invite people; it opens ready to work in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products built around one kind of thing: a project, site, shop, campaign, event or course

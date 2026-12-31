@@ -3,7 +3,7 @@
   "name": "Toasts and undo messages",
   "section": "feedback",
   "job": "Tell someone that an action worked or failed, and let them undo it.",
-  "summary": "Short messages after an action: plain, with undo, in the row, with progress, for errors, stacked.",
+  "summary": "Short messages after an action: plain, with undo, in the row, with progress, for errors, stacked, swiped away.",
   "usefulness": 82,
   "aka": [
     "snackbar",
@@ -19,7 +19,10 @@
     "copied message",
     "notification popup",
     "undo send",
-    "activity log"
+    "activity log",
+    "swipe to dismiss",
+    "swipe away",
+    "swipe to close"
   ],
   "tags": [
     "undo",
@@ -27,7 +30,8 @@
     "live-region",
     "progress",
     "failure",
-    "optimistic-save"
+    "optimistic-save",
+    "gesture"
   ],
   "decide": [
     {
@@ -59,6 +63,11 @@
       "if": "People press fast down a list and may need to undo one in the middle",
       "use": "stacked-toasts",
       "because": "Every action keeps its own Undo. A single toast only has the last one."
+    },
+    {
+      "if": "People use the app on a phone and messages cover what they press next",
+      "use": "swipe-away",
+      "because": "A push with the thumb clears it at once, without aiming at a small cross."
     }
   ],
   "compare": {
@@ -111,6 +120,13 @@
         "10 seconds each, paused when open",
         "Up to 6 in a pile",
         "Most of a side when open"
+      ],
+      "swipe-away": [
+        "Bottom of the phone",
+        "Yes, until it is pushed away",
+        "8 seconds, or one push",
+        "One at a time",
+        "The bottom, until pushed away"
       ]
     }
   },
@@ -209,6 +225,38 @@
       "publisher": "Google",
       "howUsed": "Undo in a notice at the bottom left after sending, with 5, 10, 20 or 30 seconds to choose from.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Toast",
+      "url": "https://www.radix-ui.com/primitives/docs/components/toast",
+      "publisher": "Radix",
+      "howUsed": "Swipe direction and distance can be set: to the right and 50 px by default",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Toaster",
+      "url": "https://sonner.emilkowal.ski/toaster",
+      "publisher": "Sonner",
+      "howUsed": "Swipe directions follow from the corner the toast stands in",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Swipe to dismiss or update",
+      "url": "https://developer.android.com/develop/ui/compose/touch-input/user-interactions/swipe-to-dismiss",
+      "publisher": "Android Developers",
+      "howUsed": "What is behind the item says what the swipe will do",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Understanding dragging movements",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+      "publisher": "W3C",
+      "howUsed": "Whatever a drag does must also work with a single press",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -921,6 +969,113 @@
         "single"
       ],
       "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "swipe-away",
+      "name": "Swipe to dismiss",
+      "usefulness": 40,
+      "idea": "Push the message off the screen with a finger, sideways or down, to close it.",
+      "bestFor": "Toasts on phones and tablets, and small notices that cover something",
+      "avoidWhen": "It is the only way to close it, or the message is about work that still runs",
+      "tradeoffs": {
+        "gains": [
+          "The whole message is the target, not a small cross",
+          "Feels direct: it goes where it is pushed",
+          "Can be added to any toast"
+        ],
+        "costs": [
+          "Nobody is told that it works, so the cross stays",
+          "Easy to lose Undo with one quick push",
+          "Clashes with the phone's back swipe at the edge of the screen"
+        ]
+      },
+      "seenIn": [
+        "Radix",
+        "Sonner",
+        "Base UI"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The toast, 12 px from the edges: icon, what happened, Undo, cross",
+          "Behind it while it moves: a dashed outline of its place, with \"Let go to close\" once it is far enough"
+        ],
+        "flow": [
+          "Put a finger on the toast, anywhere, and push: it moves with the finger",
+          "Far enough: the place behind it says \"Let go to close\"",
+          "Let go: it slides out in 160 ms. The row below can be pressed again",
+          "Not far enough: it slides back into its place",
+          "A short quick flick closes it too"
+        ],
+        "behaviour": [
+          "Sideways: left or right, 110 px. The usual choice for a toast across the bottom",
+          "Down: 34 px, half its height. Only for toasts at the bottom. A toast at the top goes up",
+          "A flick counts from 20 px at more than half a pixel per millisecond",
+          "The other direction only gives a little, a sixth of the way, and springs back",
+          "Up to 8 px of movement is still a press, so Undo and the cross work. A push may start on them too",
+          "The 8 seconds stand still while it is held, pointed at or focused",
+          "Closing never takes back the action: the invoice stays paid",
+          "A message about running work cannot be pushed away. It gives a little and comes back"
+        ],
+        "states": [
+          "Pushed far enough, sideways and down",
+          "At rest",
+          "Still running: comes back"
+        ],
+        "keyboard": [
+          "F6: goes to the toast's Undo. Tab: the cross. Enter: presses it",
+          "After closing the focus is on the first row's button"
+        ],
+        "phone": "This is where it belongs. Keep 12 px between the toast and the edge, so that the push does not start the phone's back swipe. The buttons are 44 px.",
+        "a11y": [
+          "The cross stays, for everybody who cannot swipe (WCAG 2.5.7)",
+          "\"Closed\" is announced",
+          "With reduced motion it disappears without sliding",
+          "A vertical scroll that starts on a sideways toast still scrolls the page"
+        ],
+        "copy": [
+          "\"Let go to close\"",
+          "Say what remains: \"INV-2046 stays paid\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "toasts-on-phone",
+          "how": "The same, for every short message"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "toasts-on-watch",
+          "how": "Swipe down, or lower the wrist"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Sideways, towards the nearer edge"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "toasts-on-tv",
+          "how": "No swipe: it leaves by itself, or Back closes it"
+        }
+      ],
+      "alternatives": [
+        "basic-toast",
+        "toast-with-undo",
+        "stacked-toasts",
+        "stacked-lists/swipe-for-the-usual"
+      ],
+      "states": [
+        "default",
+        "at-rest",
+        "still-running"
+      ],
+      "height": 500,
       "width": "container",
       "apps": [
         "any"

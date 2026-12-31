@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New account from a template</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1040px; margin-inline: auto; }
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-6) var(--sp-16); align-items: start; } .get { grid-column: 2; grid-row: 1 / span 2; } #f { display: grid; gap: var(--sp-6); }
+  .tpl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); } .tpl legend, fieldset > legend { padding: 0; font-weight: var(--fw-medium); } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } fieldset > legend { margin-bottom: var(--sp-2); }
+  .get { position: sticky; top: var(--sp-6); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); } .get h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); } .get h2:not(:first-child) { margin-top: var(--sp-6); } .get .ui-choices { gap: var(--sp-2); }
+  .left { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+  .run { max-width: 520px; } .run ol { margin: var(--sp-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .run li { display: flex; align-items: center; gap: var(--sp-3); min-height: 24px; } .run li.is-wait { color: var(--text-muted); } .run li .ui-icon { flex: none; color: var(--good); } .run li .ui-icon.is-bad { color: var(--bad); } .run .gap { flex: none; width: 20px; }
+  .todo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .todo > span:first-child { flex: 1 1 220px; }
+  .run h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .run h1:focus { outline: 0; } .run > p { margin: var(--sp-2) 0 0; } .run h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .get { position: static; grid-column: 1; grid-row: auto; } #f > .ui-form__actions { position: sticky; bottom: 0; padding: var(--sp-3) 0; background: var(--surface); } #go { flex: 1; min-height: 48px; } }
+  @media (max-width: 480px) { .tpl { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .todo .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="make"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>New client account</h1></div></header>
+  <form class="both" id="form" novalidate style="margin-top:var(--sp-6)"><fieldset class="from"><legend>Start from</legend><div class="tpl" id="tpl"></div></fieldset>
+    <aside class="get" aria-labelledby="g1"><h2 id="g1">They start with</h2><div class="ui-choices" id="parts"></div><h2>Left for you</h2><ul class="left ui-muted" id="left"></ul></aside>
+    <div id="f">
+    <div class="ui-field" id="copy-f" hidden><label class="ui-label" for="copy">Copy which client?</label><span class="ui-select"><select id="copy"></select></span><p class="ui-help">Pages and settings only. No customers, bookings or messages.</p></div>
+    <div class="ui-field"><label class="ui-label" for="nm">Client name</label><input class="ui-input" id="nm" placeholder="Larkspur Dental" maxlength="60"><p class="ui-error" id="nm-e" hidden><span>Write the name of the business</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ad">Web address</label><div class="ui-control"><input class="ui-input" id="ad" aria-describedby="ad-e ad-h"><span class="ui-control__addon ui-control__addon--end">.brightwell.example</span></div><p class="ui-help" id="ad-h">Until they connect their own domain</p><p class="ui-error" id="ad-e" hidden><span id="ad-t"></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="em">Client’s email <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="em" type="email" placeholder="office@larkspur.example"><p class="ui-help">We invite them when you say so, not now.</p></div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Create account</button></div></div></form></div>
+  <div class="run" id="run" hidden></div>
+</main>
+<script>
+const c = (id, name, group, plan, who, extra = 0, why = '') => ({ id, name, group, plan, who, extra, why });
+const CLIENTS = () => [
+  c('okafor', 'Okafor Dental', 'Clinics', 'Standard', 'Priya'), c('northside', 'Northside Physio', 'Clinics', 'Plus', 'Priya', 1840, '460 text reminders'), c('greenway', 'Greenway Vets', 'Clinics', 'Standard', 'Rosa'),
+  c('lindqvist', 'Lindqvist Eye Care', 'Clinics', 'Standard', 'Rosa'), c('marsh', 'Marsh Road Medical Centre and Day Surgery', 'Clinics', 'Plus', 'Priya', 3120, '780 text reminders'), c('tamsin', 'Tamsin Podiatry', 'Clinics', 'Basic', 'Rosa'), c('halden', 'Halden Chiropractic', 'Clinics', 'Basic', 'Priya'),
+  c('harlow', 'Harlow Florists', 'Shops', 'Standard', 'Malik'), c('pellrowe', 'Pellrowe Books', 'Shops', 'Basic', 'Malik'), c('duarte', 'Duarte Bakery', 'Shops', 'Basic', 'Malik'), c('foster', 'Foster & Finch Homewares', 'Shops', 'Plus', 'Malik', 1200, '6,000 more emails'), c('juniper', 'Juniper Street Hair', 'Shops', 'Standard', 'Rosa'), c('castellan', 'Castellan Cycles', 'Shops', 'Plus', 'Malik'),
+  c('ashby', 'Ashby Electrical', 'Trades', 'Standard', 'Rosa'), c('brightline', 'Brightline Roofing', 'Trades', 'Standard', 'Rosa'), c('vance', 'Vance Garden Care', 'Trades', 'Basic', 'Malik'), c('oriel', 'Oriel Painting', 'Trades', 'Basic', 'Priya'), c('kerr', 'Kerr & Daughters Plumbing', 'Trades', 'Standard', 'Priya')];
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const T = {
+  clinic: { name: 'Clinic', line: 'Used for 7 clients', parts: ['Website with 5 pages', 'Booking page with 3 services', 'Text reminder a day before', 'Privacy page for health records', 'Contact form'], left: ['Enter their services and prices', 'Add logo and pictures', 'Connect their domain'] },
+  shop: { name: 'Shop', line: 'Used for 6 clients', parts: ['Website with 4 pages', 'Product pages with a basket', 'Order and delivery emails', 'Newsletter sign-up', 'Contact form'], left: ['Add their products', 'Add logo and pictures', 'Connect their domain'] },
+  trades: { name: 'Trades', line: 'Used for 5 clients', parts: ['Website with 3 pages', 'Quote request form', 'Before and after gallery', 'Review request after a job'], left: ['Write the suburbs they work in', 'Add logo and pictures', 'Connect their domain'] },
+  copy: { name: 'Copy a client', line: 'Pages and settings, no customers', parts: [], left: ['Change the texts and prices', 'Swap logo and pictures', 'Connect their domain'] } };
+const OWN = { Clinics: 'clinic', Shops: 'shop', Trades: 'trades' }, TAKEN = CLIENTS().map((x) => slug(x.name));
+function slug(s) { return s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+let pick, off, own, timers = [];
+$('copy').innerHTML = CLIENTS().map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+const base = () => (pick === 'copy' ? T[OWN[CLIENTS().find((x) => x.id === $('copy').value).group]] : T[pick]);
+function parts() { $('parts').innerHTML = base().parts.map((p, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}" ${off.has(p) ? '' : 'checked'}><span>${p}</span></label>`).join(''); $('left').innerHTML = T[pick].left.map((x) => `<li>${x}</li>`).join(''); $('copy-f').hidden = pick !== 'copy'; }
+function cards() { $('tpl').innerHTML = Object.entries(T).map(([k, t]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="t" value="${k}" ${k === pick ? 'checked' : ''}><span class="ui-choice__text"><b>${t.name}</b><span class="ui-small ui-muted">${t.line}</span></span></label>`).join(''); }
+$('tpl').onchange = (e) => { pick = e.target.value; off = new Set(); parts(); }; $('copy').onchange = () => { off = new Set(); parts(); };
+$('parts').onchange = (e) => { const p = base().parts[e.target.value]; if (e.target.checked) off.delete(p); else off.add(p); };
+const err = (id, text) => { $(id).setAttribute('aria-invalid', !!text); $(`${id}-e`).hidden = !text; if (id === 'ad') { $('ad-h').hidden = !!text; $('ad-t').textContent = text; } return !!text; };
+const badName = () => err('nm', $('nm').value.trim() ? '' : 'x');
+const badAddress = () => { const v = $('ad').value; return err('ad', !v ? 'Write an address' : slug(v) !== v ? 'Only small letters, numbers and hyphens' : TAKEN.includes(v) ? `${$('nm').value.trim() || 'Another client'} has this address already. Try ${v}-2` : ''); };
+$('nm').oninput = () => { if (!own) $('ad').value = slug($('nm').value); if ($('nm').getAttribute('aria-invalid') === 'true') badName(); if ($('ad').getAttribute('aria-invalid') === 'true') badAddress(); }; $('nm').onblur = () => { if ($('nm').value.trim()) { badName(); badAddress(); } };
+$('ad').oninput = () => { own = !!$('ad').value; if ($('ad').getAttribute('aria-invalid') === 'true') badAddress(); }; $('ad').onblur = () => { if ($('ad').value) badAddress(); };
+$('form').onsubmit = (e) => { e.preventDefault(); const a = badName(), b = badAddress(); if (a || b) return $(a ? 'nm' : 'ad').focus(); start(); };
+let job;
+function start() { job = { name: $('nm').value.trim(), address: $('ad').value, steps: ['Account', ...base().parts.filter((p) => !off.has(p))], at: 0, bad: -1, left: T[pick].left.map((t) => ({ t })), mail: $('em').value.trim() }; $('make').hidden = true; $('run').hidden = false; scrollTo(0, 0); run(true); step(); }
+function step() { timers.push(setTimeout(() => { job.at += 1; if (job.at < job.steps.length) { run(); step(); } else done(true); }, 550)); }
+function run(focus) { $('run').innerHTML = `<h1 tabindex="-1">Creating ${esc(job.name)}</h1><p class="ui-muted">You can leave this page. It goes on without you.</p><ol>${job.steps.map((s, i) => `<li class="${i > job.at ? 'is-wait' : ''}">${i < job.at ? ui.icon('check') : i === job.at ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>' : '<span class="gap"></span>'}<span>${s}</span></li>`).join('')}</ol>`; if (focus) $('run').querySelector('h1').focus(); }
+function done(focus) { const miss = job.bad >= 0 ? job.steps[job.bad] : ''; $('run').innerHTML = `<h1 tabindex="-1">${esc(job.name)} is ready${miss ? ', but for one thing' : ''}</h1><p class="ui-muted">${esc(job.address)}.brightwell.example. Only you can see it until you put it online.</p>
+  ${miss ? `<div class="ui-alert ui-alert--bad" style="margin-top:var(--sp-4)">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${miss} could not be made</p><p>Text messages did not answer. Everything else is there.</p></div><button class="ui-btn ui-btn--sm" data-retry>Try again</button></div>` : ''}
+  <h2>Left for you</h2>${job.left.map((l, i) => `<div class="todo"><span>${l.done ? `<span class="ui-muted">${l.t}</span>` : l.t}</span>${l.done ? '<span class="ui-status ui-status--done">Done</span>' : `<button class="ui-btn ui-btn--sm" data-left="${i}">${l.t.split(' ')[0]}<span class="ui-sr"> ${l.t.split(' ').slice(1).join(' ')}</span></button>`}</div>`).join('')}
+  <div class="todo"><span>${job.mail ? `Invite ${esc(job.mail)}` : 'Invite the client'}</span>${job.invited ? '<span class="ui-status ui-status--done">Invited</span>' : '<button class="ui-btn ui-btn--sm" data-invite>Invite</button>'}</div>
+  <div class="ui-form__actions" style="margin-top:var(--sp-6)"><button class="ui-btn ui-btn--primary" data-open>Open their account</button><button class="ui-btn" data-more>Create another</button></div>`; if (focus) { $('run').querySelector('h1').focus(); ui.settle($('run')); } }
+$('run').onclick = (e) => { const t = e.target.closest('button'); if (!t) return; if ('left' in t.dataset) { job.left[t.dataset.left].done = 1; done(); $('run').querySelector('h1').focus({ preventScroll: true }); } else if ('invite' in t.dataset) { job.invited = 1; done(); $('run').querySelector('h1').focus({ preventScroll: true }); ui.toast('Invitation sent'); } else if ('retry' in t.dataset) { t.setAttribute('aria-busy', true); timers.push(setTimeout(() => { job.bad = -1; done(true); }, 900)); } else if ('open' in t.dataset) ui.toast(`This opens ${job.name}`); else if ('more' in t.dataset) { reset(); scrollTo(0, 0); $('nm').focus(); } };
+function reset() { timers.forEach(clearTimeout); $('make').hidden = false; $('run').hidden = true; off = new Set(); own = false; ['nm', 'ad', 'em'].forEach((i) => { $(i).value = ''; }); ['nm', 'ad'].forEach((i) => err(i, '')); cards(); parts(); }
+document.addEventListener('ui:state', () => { const s = ui.state; pick = s === 'copy-a-client' ? 'copy' : 'clinic'; reset();
+  const fill = (n, mail = '') => { $('nm').value = n; $('ad').value = slug(n); $('em').value = mail; };
+  if (s === 'address-taken') { fill('Okafor Dental'); badAddress(); } if (['creating', 'ready', 'one-part-missing'].includes(s)) { fill('Larkspur Dental', 'office@larkspur.example'); job = { name: 'Larkspur Dental', address: 'larkspur-dental', steps: ['Account', ...T.clinic.parts], at: 2, bad: s === 'one-part-missing' ? 3 : -1, left: T.clinic.left.map((t) => ({ t })), mail: 'office@larkspur.example' }; $('make').hidden = true; $('run').hidden = false; if (s === 'creating') run(); else done(); } });
+</script>
+</body>
+</html>

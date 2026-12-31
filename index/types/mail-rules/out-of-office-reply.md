@@ -89,3 +89,4 @@ One column, with the preview after the form. The bar stands on top.
 
 - [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+- Alternative to [Status with a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/custom-status.md) in Status and availability: Pick an emoji, write a few words, and choose when they go away by themselves.

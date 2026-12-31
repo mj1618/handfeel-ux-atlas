@@ -101,6 +101,7 @@ No bars. The same tasks as a list by week, “Late or stuck” first. Each row h
 - [Project timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.
 - Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
 - Alternative to [Project timeline by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-by-team.md) in Gantt charts, roadmaps and goals: One lane per team, whole projects as bars. See what runs side by side and where there is a gap.
+- Alternative to [Timeline zoom with overview strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/zoom-and-overview.md) in Gantt charts, roadmaps and goals: A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all.
 
 ## Tested by agents, not by people
 

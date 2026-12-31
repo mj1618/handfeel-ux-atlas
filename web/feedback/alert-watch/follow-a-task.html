@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow a task</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--surface); }
+  .page { max-width: 760px; margin: 0 auto; padding: 20px 24px 40px; }
+  h1 { margin: 24px 0 4px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h1:focus { outline: 0; } .sub { margin: 0; color: var(--text-muted); }
+  .facts { margin: 20px 0 0; border-top: 1px solid var(--line-press); } .fact { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); } .fact > dt { color: var(--text-muted); } .fact > dd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; min-width: 0; }
+  .fact--f { align-items: start; padding: 12px 0; } .fact--f > dt { line-height: 32px; } .faces { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 2px 10px 2px 4px; border: 1px solid transparent; border-radius: 16px; background: none; color: inherit; font: inherit; cursor: pointer; } .faces:hover { background: var(--wash-1); } #fol { margin-left: auto; } .say { flex: 1 1 100%; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .talk { margin-top: 28px; } .talk h2 { margin: 0 0 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .talk .ui-comment + .ui-comment { margin-top: 16px; } .told { margin: 2px 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .write { display: grid; gap: 8px; margin-top: 20px; } .write div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .write p { margin: 0; flex: 1 1 220px; }
+  .who { width: 344px; max-width: 100%; display: grid; gap: 12px; } .who h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .who p { margin: 0; } .ppl { max-height: 320px; margin: 0; padding: 0; list-style: none; overflow: auto; } .ppl li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 48px; border-top: 1px solid var(--line); } .ppl .lab { display: block; min-height: 0; padding: 12px 0 4px; border: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); } .msg p { margin: 0; } .msg .head { display: flex; justify-content: space-between; gap: 12px; } .msg time { flex: none; font-size: var(--fs-13); color: var(--text-muted); } .why { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 0 -8px; padding: 3px 8px; min-height: 28px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .why:hover { background: var(--wash-3); } .msgs { margin: 16px 0 0; padding: 0; list-style: none; } .msg.is-off .why { background: none; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 12px 16px 32px; } .fact { grid-template-columns: 88px minmax(0, 1fr); } .fact--f { grid-template-columns: minmax(0, 1fr); gap: 4px; } .fact--f > dt { line-height: 20px; } #fol { margin: 0; flex: 1 1 100%; } .who { width: auto; } .why, .faces { min-height: 44px; } .write .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="ui-tabs" role="tablist" aria-label="View" id="tabs"><button class="ui-tab" role="tab" aria-controls="task" id="t-task">Task</button><button class="ui-tab" role="tab" aria-controls="inbox" id="t-inbox">Messages you got <span class="ui-tab__n">4</span></button></div>
+  <section id="task">
+    <h1 tabindex="-1">Stock sync with the warehouse has stopped</h1><p class="sub">214 products may show the wrong stock.</p>
+    <dl class="facts"><div class="fact"><dt>In charge</dt><dd id="boss"></dd></div><div class="fact"><dt>Due</dt><dd>Today, 11:30 am</dd></div>
+      <div class="fact fact--f"><dt>Followers</dt><dd><button class="faces" id="faces" data-ui-popover="who"></button><button class="ui-btn ui-btn--toggle" id="fol"></button><p class="say" id="say" aria-live="polite"></p></dd></div></dl>
+    <section class="talk"><h2>What happened</h2><div id="log"></div>
+      <form class="write" id="form"><label class="ui-sr" for="txt">Comment</label><textarea class="ui-textarea" id="txt" rows="2" placeholder="Write a comment"></textarea><div><p class="ui-small ui-muted" id="to"></p><button class="ui-btn ui-btn--primary">Comment</button></div></form></section>
+  </section>
+  <section id="inbox"><ul class="msgs" id="msgs"></ul></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="who" popover aria-label="Followers"><div class="who"><div><h3>Followers</h3><p class="ui-small ui-muted">They hear about changes. <span id="who-b"></span></p></div><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Add a person" aria-label="Find a person to add" autocomplete="off"></div><ul class="ppl" id="ppl"></ul></div></div>
+<div class="ui-menu ui-menu--sheet" id="lvl" popover aria-label="What you hear about"><button class="ui-menu__item" role="menuitemradio" data-l="all"><i data-ui-icon="check"></i><span>Everything: comments, dates, done</span></button><button class="ui-menu__item" role="menuitemradio" data-l="end"><i data-ui-icon="check"></i><span>Only when it is late or done</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-l="off"><i data-ui-icon="bell-off"></i><span>Stop following</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="why" popover aria-label="Change what you get"><div class="ui-menu__label" id="why-t"></div><button class="ui-menu__item" data-w="end"><i data-ui-icon="clock"></i><span>Only tell me when it is late or done</span></button><button class="ui-menu__item" data-w="off"><i data-ui-icon="bell-off"></i><span id="why-off">Stop following this task</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-w="set"><i data-ui-icon="settings"></i><span>All message settings</span></button></div>
+<script>
+(() => {
+  /* Fernhill Homewares, the shop from every option here. Monday 28 December 2026, 10:42 am. You are Nadia */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const P = { tl: ['Tomas Lindgren', 'TL', 2], ja: ['Joel Abara', 'JA', 4], mo: ['Mei Okonkwo', 'MO', 5], pr: ['Priya Raman', 'PR', 3], sw: ['Sam Whitlock', 'SW', 6], el: ['Ella Fairweather-Montgomery', 'EF', 1], me: ['Nadia Farrow', 'NF', 1], gu: ['Oskar Lund', 'OL', 4, true] };
+  const face = (p, s = 'sm') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${P[p][2]}" aria-hidden="true">${P[p][1]}</span>`, first = (p) => P[p][0].split(' ')[0];
+  let boss = 'tl', level = 'all', F = [['ja', 'Opened the task'], ['mo', 'Added by Tomas'], ['pr', 'Commented']];
+  let log = [['ja', '10:21 am', 'The last sync went through at 9:40. Nothing since.', 2], ['tl', '10:34 am', 'The warehouse changed its password over the holidays. I have asked for the new one.', 3]];
+  const has = (p) => F.some(([x]) => x === p), others = () => F.filter(([x]) => x !== 'me' && x !== boss).length, people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+  function draw() {
+    const me = has('me'), mine = boss === 'me', n = F.length;
+    $('boss').innerHTML = `${face(boss)}<span>${esc(P[boss][0])}${mine ? ', you' : ''}</span>`;
+    $('faces').innerHTML = n ? `<span class="ui-avatars">${F.slice(0, 4).map(([p]) => face(p)).join('')}${n > 4 ? `<span class="ui-avatar ui-avatar--sm">+${n - 4}</span>` : ''}</span><span>${people(n)}</span>` : `${icon('user-plus')}<span>Add people</span>`; $('faces').setAttribute('aria-label', n ? `${people(n)} follow: ${F.map(([p]) => first(p)).join(', ')}. Change` : 'Nobody follows. Add people');
+    const b = $('fol'); b.hidden = mine; b.setAttribute('aria-pressed', me); b.innerHTML = me ? `${icon(level === 'all' ? 'bell' : 'clock')}<span>Following</span>${icon('chevron-down', 'sm')}` : `${icon('bell')}<span>Follow</span>`; me ? b.setAttribute('aria-haspopup', 'menu') : b.removeAttribute('aria-haspopup');
+    $('say').textContent = mine ? 'You are in charge, so you always hear about it. No need to follow.' : me ? level === 'all' ? 'You hear about comments, new dates and when it is done.' : 'You only hear when it is late or done.' : `Follow to hear about changes. ${first(boss)} stays in charge.`;
+    $('log').innerHTML = log.map(([p, at, text, k]) => `<div class="ui-comment">${face(p, 'md').replace(' ui-avatar--md', '')}<div class="ui-comment__head"><b>${esc(P[p][0])}</b><time>${at}</time></div><div class="ui-comment__body"><p style="margin:0">${esc(text)}</p><p class="told">${k ? `${people(k)} told` : 'Nobody else was told'}</p></div></div>`).join('');
+    const o = others(), who = mine ? '' : first(boss); $('to').textContent = `${mine ? (o ? people(o) : 'Nobody') : o ? `${who} and ${o} ${o === 1 ? 'follower' : 'followers'}` : who} will be told.${me || mine ? '' : ' You will follow it from then on.'}`; list();
+  }
+  function list() {
+    const q = $('q').value.trim(), hit = (p) => !q || ui.matches(P[p][0], q), row = (p, sub, btn) => `<li>${face(p)}<span class="ui-two ui-two--wrap"><span>${esc(P[p][0])}${p === 'me' ? ', you' : ''}</span><small>${sub}</small></span>${btn}</li>`;
+    const on = F.filter(([p]) => hit(p)), no = Object.keys(P).filter((p) => !has(p) && p !== boss && hit(p)); $('who-b').textContent = boss === 'me' ? 'You stay in charge.' : `${first(boss)} is in charge and hears everything.`;
+    $('ppl').innerHTML = on.map(([p, why]) => row(p, why, `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-cut="${p}" aria-label="Remove ${esc(P[p][0])}">${icon('x', 'sm')}</button>`)).join('') + (no.length ? `<li class="lab">Not following</li>${no.map((p) => row(p, P[p][3] ? 'Cannot see this task' : p === 'me' ? 'You do not follow this' : 'Will get a message that you added them', P[p][3] ? `<button class="ui-btn ui-btn--sm" data-ask="${p}">Ask for access</button>` : `<button class="ui-btn ui-btn--sm" data-add="${p}" aria-label="Add ${esc(P[p][0])}">Add</button>`)).join('')}` : '') || '<li class="lab">Nobody by that name</li>';
+  }
+  const set = (l, text) => { const was = [F, level]; F = l; draw(); ui.toast(text, { action: 'Undo', onAction: () => { [F, level] = was; draw(); inbox(); } }); };
+  const follow = (why = 'You pressed Follow') => { level = 'all'; set([...F, ['me', why]], 'You follow this task'); }, stop = () => set(F.filter(([p]) => p !== 'me'), 'You no longer follow this task');
+  $('fol').addEventListener('click', () => { if (!has('me')) return follow(); $('lvl').querySelectorAll('[role]').forEach((i) => i.setAttribute('aria-checked', i.dataset.l === level)); ui.show($('lvl'), $('fol'), { align: 'end' }); });
+  $('lvl').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; ui.hide($('lvl')); if (b.dataset.l === 'off') stop(); else { level = b.dataset.l; draw(); } $('fol').focus(); });
+  $('q').addEventListener('input', list);
+  $('ppl').addEventListener('click', (e) => { const a = e.target.closest('[data-add]'), c = e.target.closest('[data-cut]'), k = e.target.closest('[data-ask]'); if (a) { const p = a.dataset.add; $('q').value = ''; p === 'me' ? follow() : set([...F, [p, 'Added by you']], `${first(p)} follows this now and gets a message`); $('q').focus(); } if (c) { const p = c.dataset.cut; p === 'me' ? stop() : set(F.filter(([x]) => x !== p), `${first(p)} no longer follows`); $('q').focus(); } if (k) { k.disabled = true; k.textContent = 'Asked'; ui.toast(`${first(boss)} is asked to let ${first(k.dataset.ask)} see this task`); $('q').focus(); } });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('txt').value.trim(); if (!t) return $('txt').focus(); log.push(['me', 'Now', t, others() + (boss === 'me' ? 0 : 1)]); $('txt').value = ''; if (!has('me') && boss !== 'me') { follow('Commented'); } else draw(); });
+  $('txt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('form').requestSubmit(); });
+
+  /* every message says why it came, and the reason is the button that changes it */
+  let M = [{ p: 'tl', t: 'Tomas moved the due time to 11:30 am', on: 'Stock sync with the warehouse has stopped', at: '10:40 am', why: 'you follow this task' }, { p: 'mo', t: 'Mei asked: “Can you call the bank today?”', on: 'The bank feed needs a new sign-in', at: '10:12 am', why: 'you are in charge' }, { p: 'ja', t: 'Joel wrote: “@Nadia is this the page you meant?”', on: 'The website is slow', at: '9:55 am', why: 'Joel mentioned you' }, { p: 'pr', t: 'Priya finished this task', on: 'Reprint the parcel labels', at: 'Sunday', why: 'you commented on 22 December' }], cur = 0;
+  const inbox = () => { $('msgs').innerHTML = M.map((m, i) => `<li class="msg${m.off ? ' is-off' : ''}">${face(m.p, 'md').replace(' ui-avatar--md', '')}<div><div class="head"><b style="font-weight:600">${esc(m.t)}</b><time>${m.at}</time></div><p>${esc(m.on)}</p><button class="why" data-i="${i}" aria-haspopup="menu">${m.off ? esc(m.off) : `You get this because ${esc(m.why)}`}${icon('chevron-down', 'sm')}</button></div></li>`).join(''); };
+  $('msgs').addEventListener('click', (e) => { const b = e.target.closest('.why'); if (!b) return; cur = +b.dataset.i; const m = M[cur], boss = m.why === 'you are in charge'; $('why-t').textContent = m.on; document.querySelectorAll('#why [data-w="off"], #why [data-w="end"]').forEach((x) => { x.hidden = boss || !!m.off; }); $('why').querySelector('.ui-menu__sep').hidden = boss || !!m.off; if (boss) $('why-t').textContent = 'The person in charge always hears about it'; ui.show($('why'), b); });
+  $('why').addEventListener('click', (e) => { const w = e.target.closest('[data-w]')?.dataset.w; if (!w) return; ui.hide($('why')); if (w === 'set') return ui.toast('Opens your message settings'); const m = M[cur], wasF = F, wasL = level; m.off = w === 'off' ? 'You no longer follow this. Mentions still reach you' : 'From now on only when it is late or done'; if (!cur) { if (w === 'off') F = F.filter(([p]) => p !== 'me'); else level = 'end'; draw(); } inbox(); document.querySelector(`.why[data-i="${cur}"]`)?.focus(); const at = cur; ui.toast(w === 'off' ? 'You no longer follow this task' : 'Changed for this task', { action: 'Undo', onAction: () => { delete M[at].off; F = wasF; level = wasL; draw(); inbox(); } }); });
+
+  document.addEventListener('ui:state', () => {
+    const st = ui.state; if (st === 'following' || st === 'messages') F.push(['me', 'You pressed Follow']); if (st === 'in-charge') boss = 'me'; if (st === 'nobody') { F = []; log = []; }
+    draw(); inbox(); if (st === 'nobody') $('log').innerHTML = '<p class="ui-small ui-muted" style="margin:0">Nothing yet.</p>'; if (st === 'people-open') setTimeout(() => ui.show($('who'), $('faces')), 60); if (st === 'messages') setTimeout(() => $('t-inbox').click(), 0);
+  });
+})();
+</script>
+</body>
+</html>

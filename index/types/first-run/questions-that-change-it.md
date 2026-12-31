@@ -3,7 +3,7 @@
 
 Answer three short questions; a preview of your workspace changes with every answer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Products used by different trades, teams or roles, where a few answers decide the menu and the words

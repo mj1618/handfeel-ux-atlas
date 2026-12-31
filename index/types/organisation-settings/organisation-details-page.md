@@ -88,3 +88,4 @@ One column, the explanation above the fields. State and postcode stay side by si
 - [Settings list with current values](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - [Company lookup](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup/company-lookup.md) in Create a workspace or company account: Type your company’s name, pick it, and tax number and address are filled in.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
+- Alternative to [Project settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/project-settings-page.md) in Project settings: One page: details, dates, people, statuses, and at the very end closing and deleting.

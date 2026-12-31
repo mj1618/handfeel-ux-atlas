@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile form with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .pic { display: block; width: 100%; height: 100%; }
+  .k0 { fill: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .k1 { fill: color-mix(in oklab, var(--c1) 38%, var(--surface)); } .k2 { fill: color-mix(in oklab, var(--c1) 78%, var(--text)); }
+  .k3 { fill: color-mix(in oklab, var(--c3) 45%, var(--surface)); } .k4 { fill: var(--surface); } .k5 { fill: color-mix(in oklab, var(--text) 14%, var(--surface)); } .k6 { fill: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+  .logo { display: grid; place-items: center; width: 64px; height: 64px; border: 3px solid var(--surface); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .logo svg { width: 100%; height: 100%; }
+  .hrs { display: grid; } .hrs__row { display: flex; flex-wrap: wrap; align-items: center; min-height: 40px; gap: 2px var(--sp-3); } .hrs__row > .ui-choice { flex: 1 1 112px; }
+  .hrs__t { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; } .hrs__t[hidden] { display: none; } .hrs__t .ui-select { width: 108px; } .hrs__row .ui-error { flex-basis: 100%; margin: 0; }
+  .hrs__s { display: none; }
+  @media (max-width: 640px) { .hrs__row { min-height: 52px; } .hrs__row > .ui-choice { flex: 0 0 66px; } .hrs__t { flex: 1; gap: 6px; } .hrs__t select { padding-inline: 8px 20px; } .hrs__row { column-gap: var(--sp-2); } .hrs__t .ui-select { flex: 1; width: auto; min-width: 0; } .hrs__l { display: none; } .hrs__s { display: inline; } }
+  .ui-page { max-width: 1120px; margin-inline: auto; }
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-16); align-items: start; }
+  form { min-width: 0; } form section + section { margin-top: var(--sp-10); } form section { display: grid; gap: var(--sp-5); min-width: 0; } form h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+  .side { position: sticky; top: var(--sp-6); } .side > p { margin: 0 0 var(--sp-3); }
+  .card { overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .card__cover { height: 168px; } .card__cover button { display: none; } .card__in { padding: 0 var(--sp-5) var(--sp-5); } .card .logo { margin-top: -34px; position: relative; }
+  .card h3 { margin: var(--sp-2) 0 0; font-size: var(--fs-20); line-height: var(--lh-20); overflow-wrap: anywhere; } .card p { margin: 0; overflow-wrap: anywhere; }
+  .facts { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-3); margin: var(--sp-4) 0; } .facts .ui-icon { color: var(--text-muted); } .facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px var(--sp-4); margin: 0; } .facts dd { margin: 0; }
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: var(--sp-4); } .strip > * { aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; }
+  .is-new { border-radius: 4px; background: var(--wash-accent); box-shadow: 0 0 0 4px var(--wash-accent); } .card__cover.is-new { box-shadow: inset 0 0 0 3px var(--accent); border-radius: 0; } .card__cover.is-new .pic { padding: 3px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--sp-3); }
+  .shot { position: relative; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); cursor: pointer; } .shot > span:first-child { display: block; aspect-ratio: 16 / 9; } .shot > span:last-child { display: block; padding: 6px var(--sp-2); min-height: 32px; }
+  .shot[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); font-weight: var(--fw-medium); }
+  .ui-savebar { margin-top: var(--sp-8); } .only-phone { display: none; }
+  #see .card { border: 0; border-radius: 0; } #see .ui-dialog__body { padding: 0; }
+  fieldset[disabled] .ui-savebar { display: none; } fieldset { all: unset; display: contents; }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .only-phone { display: inline-flex; } .ui-savebar { flex-wrap: wrap; } .ui-savebar p { flex-basis: 100%; } .ui-savebar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Business profile</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn only-phone" data-ui-dialog="see"><i data-ui-icon="eye"></i>Preview</button></div>
+    <p class="ui-pagehead__lead">What customers see when they look you up.</p></header>
+  <div class="ui-alert ui-alert--info" id="review" hidden><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Your new name is being checked</p><p>Customers see the old one until then, usually within a day. Everything else is live.</p></div></div>
+  <div class="ui-alert" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Only owners can change the profile</p><p>Ask Moira Kerr if something is wrong.</p></div></div>
+  <div class="both">
+    <form id="f" novalidate><fieldset id="fs">
+      <section aria-labelledby="s1"><h2 id="s1">Name and contact</h2><div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="fname">Business name</label><input class="ui-input" id="fname" maxlength="75" aria-describedby="fname-h fname-e"><p class="ui-help" id="fname-h">As it is on your sign. A new name is checked first, usually within a day.</p><p class="ui-error" id="fname-e" hidden><span>Write the name customers know you by</span></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="fkind">What you do</label><span class="ui-select"><select id="fkind"><option>Plumber</option><option>Drainage service</option><option>Hot water supplier</option><option>Bathroom renovator</option></select></span></div>
+        <div class="ui-field is-half"><label class="ui-label" for="fphone">Phone</label><input class="ui-input" id="fphone" type="tel" aria-describedby="fphone-e"><p class="ui-error" id="fphone-e" hidden><span>Write it with the area code, such as (03) 5550 4182</span></p></div>
+        <div class="ui-field"><label class="ui-label" for="fweb">Website <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__addon">https://</span><input class="ui-input" id="fweb"></div></div></div></section>
+      <section aria-labelledby="s2"><h2 id="s2">Opening hours</h2><div id="hours"></div>
+        <div class="ui-field"><label class="ui-label" for="fny">New Year’s Day, Friday 1 January</label><span class="ui-select"><select id="fny"><option value="closed">Closed</option><option value="usual">Open as on any Friday</option></select></span></div></section>
+      <section aria-labelledby="s3"><h2 id="s3">Where you work</h2><div class="ui-field"><label class="ui-label" for="farea">Suburbs you travel to</label>
+        <div class="ui-combo" data-ui-combo data-ui-multi id="area"><div class="ui-control"><input class="ui-input" id="farea" placeholder="Add a suburb"></div><div class="ui-listbox" role="listbox" aria-label="Suburbs" id="arealist"></div></div><p class="ui-error" id="farea-e" hidden><span>Add at least one suburb</span></p></div></section>
+      <section aria-labelledby="s4"><h2 id="s4">Pictures</h2><div class="shots" id="shots" role="radiogroup" aria-label="Cover picture"></div>
+        <label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Add a picture</b><span>JPG or PNG, at least 720 px wide</span><input type="file" id="file" accept="image/*" aria-label="Add a picture"></label></section>
+      <section aria-labelledby="s5"><h2 id="s5">About</h2><div class="ui-field"><label class="ui-label" for="fabout">In your own words <span class="ui-label__hint" id="left"></span></label><textarea class="ui-textarea" id="fabout" rows="4" maxlength="300"></textarea></div></section>
+      <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn only-phone" type="button" data-ui-dialog="see">Preview</button><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+    </fieldset></form>
+    <aside class="side" aria-label="Preview"><p class="ui-small ui-muted" id="cap">What customers see</p><div class="card" id="card"></div></aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="see"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">What customers see</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="card" id="card2"></div></div></dialog>
+<script>
+const SCENE = {
+  shop: '<rect class="k0" width="400" height="225"/><rect class="k5" y="192" width="400" height="33"/><rect class="k4" x="50" y="34" width="300" height="160"/><rect class="k2" x="50" y="34" width="300" height="30"/><rect class="k4" x="140" y="45" width="120" height="8" rx="4"/><path class="k1" d="M44 64h312l10 28H34z"/><path class="k4" d="M88 64h44l-3 28H80zM176 64h48v28h-48zM268 64h44l8 28h-49z"/><rect class="k0" x="70" y="106" width="150" height="70"/><rect class="k1" x="84" y="130" width="34" height="46" rx="5"/><path class="k6" d="M140 176v-26a12 12 0 0 1 24 0h-7a5 5 0 0 0-10 0v26zM178 170h30v6h-30z"/><rect class="k2" x="250" y="106" width="64" height="88"/><rect class="k0" x="258" y="114" width="48" height="46"/><circle class="k3" cx="306" cy="172" r="3"/>',
+  van: '<rect class="k0" width="400" height="225"/><path class="k1" d="M0 120l60-40 50 30 70-50 80 60 60-34 80 44v70H0z"/><rect class="k5" y="178" width="400" height="47"/><path class="k4" d="M78 82a10 10 0 0 1 10-10h150v100H78z"/><path class="k4" d="M238 88h44a12 12 0 0 1 10 5l24 36a12 12 0 0 1 2 7v36h-80z"/><path class="k1" d="M250 98h30l20 30h-50z"/><rect class="k2" x="78" y="146" width="240" height="10"/><rect class="k6" x="100" y="100" width="90" height="8" rx="4"/><rect class="k5" x="100" y="116" width="60" height="6" rx="3"/><circle class="k6" cx="126" cy="174" r="20"/><circle class="k4" cx="126" cy="174" r="8"/><circle class="k6" cx="276" cy="174" r="20"/><circle class="k4" cx="276" cy="174" r="8"/>',
+  bath: '<rect class="k0" width="400" height="225"/><path class="k4" d="M0 44h400v2H0zM0 90h400v2H0zM0 136h400v2H0zM66 0h2v44h-2zM200 0h2v44h-2zM334 0h2v44h-2zM133 46h2v44h-2zM267 46h2v44h-2zM66 92h2v44h-2zM334 92h2v44h-2z"/><rect class="k4" x="140" y="16" width="120" height="84" rx="42"/><rect class="k1" x="148" y="24" width="104" height="68" rx="34"/><rect class="k3" x="70" y="164" width="260" height="61"/><path class="k4" d="M130 144h140l-10 26a10 10 0 0 1-9 6H149a10 10 0 0 1-9-6z"/><path class="k6" d="M196 144v-24a14 14 0 0 1 28 0v6h-8v-6a6 6 0 0 0-12 0v24z"/><rect class="k5" x="70" y="164" width="260" height="6"/>',
+  boiler: '<rect class="k5" width="400" height="225"/><path class="k4" d="M0 36h400v2H0zM0 74h400v2H0zM0 112h400v2H0zM0 150h400v2H0zM80 0h2v36h-2zM260 0h2v36h-2zM140 38h2v36h-2zM340 38h2v36h-2zM60 76h2v36h-2zM310 114h2v36h-2z"/><rect class="k1" y="188" width="400" height="37"/><rect class="k4" x="150" y="26" width="100" height="150" rx="14"/><rect class="k2" x="166" y="118" width="68" height="34" rx="5"/><circle class="k3" cx="182" cy="135" r="6"/><circle class="k4" cx="204" cy="135" r="6"/><path class="k3" d="M172 176h9v49h-9zM219 176h9v49h-9z"/>',
+};
+const pic = (id, alt) => `<svg class="pic" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}>${SCENE[id]}</svg>`;
+const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="k2" width="64" height="64"/><path class="k4" d="M32 12c8 11 13 17 13 25a13 13 0 0 1-26 0c0-8 5-14 13-25z"/><path class="k1" d="M32 44a7 7 0 0 1-7-7h4a3 3 0 0 0 3 3z"/></svg>';
+const PICS = { shop: 'The shop from the street', van: 'Our van', bath: 'A finished bathroom', boiler: 'A new hot water unit' };
+const SUBURBS = ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy', 'Preston', 'Thornbury', 'Pascoe Vale', 'Moonee Ponds', 'Essendon', 'Parkville', 'Collingwood'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const day = (on, a, b) => ({ on, a, b });
+const SAVED = () => ({ name: 'Kerr & Daughters Plumbing', kind: 'Plumber', phone: '(03) 5550 4182', web: 'kerrplumbing.example', address: '18 Tanner Lane, Brunswick VIC 3056',
+  hours: [day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 480, 720), day(0, 540, 1020)], newYear: 'closed',
+  area: ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy'], about: 'Blocked drains, hot water and new bathrooms. A family firm in Brunswick since 1998. We ring half an hour before we arrive.', cover: 'shop', photos: ['shop', 'van', 'bath'] });
+const time = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+const span = (h) => (h.on ? `${time(h.a)} to ${time(h.b)}` : 'Closed');
+const hoursLines = (hours) => { const out = []; hours.forEach((h, i) => { const last = out.at(-1); if (last && last.text === span(h)) last.to = i; else out.push({ from: i, to: i, text: span(h) }); }); return out.map((l) => [l.from === l.to ? DAYS[l.from] : `${DAYS[l.from]} to ${DAYS[l.to]}`, l.text]); };
+// The demo is always Monday 28 December, 10:20 am.
+const openNow = (hours) => { const h = hours[0]; return h.on && h.a <= 620 && h.b > 620 ? `Open until ${time(h.b)}` : 'Closed now'; };
+const list = (a, max = 3) => (a.length <= max + 1 ? a.join(', ').replace(/, ([^,]*)$/, ' and $1') : `${a.slice(0, max).join(', ')} and ${a.length - max} more`);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const times = (v) => Array.from({ length: 33 }, (_, i) => 360 + i * 30).map((m) => `<option value="${m}"${m === v ? ' selected' : ''}>${time(m)}</option>`).join('');
+function hoursEditor(box, hours, changed) {
+  box.classList.add('hrs');
+  box.innerHTML = hours.map((h, i) => `<div class="hrs__row" data-i="${i}"><label class="ui-choice"><input class="ui-check" type="checkbox" aria-label="Open on ${LONG[i]}"${h.on ? ' checked' : ''}><span aria-hidden="true"><span class="hrs__l">${LONG[i]}</span><span class="hrs__s">${DAYS[i]}</span></span></label><span class="hrs__t"><span class="ui-select ui-select--sm"><select data-k="a" aria-label="${LONG[i]} opens">${times(h.a)}</select></span><span class="ui-muted">to</span><span class="ui-select ui-select--sm"><select data-k="b" aria-label="${LONG[i]} closes">${times(h.b)}</select></span></span><span class="hrs__c ui-muted">Closed</span><p class="ui-error" hidden><span>Closing has to be later than opening</span></p></div>`).join('');
+  const show = (row) => { const h = hours[row.dataset.i], bad = h.on && h.b <= h.a; row.querySelector('.hrs__t').hidden = !h.on; row.querySelector('.hrs__c').hidden = !!h.on; row.querySelector('.ui-error').hidden = !bad; row.querySelector('[data-k="b"]').setAttribute('aria-invalid', bad); };
+  box.querySelectorAll('.hrs__row').forEach(show);
+  box.onchange = (e) => { const row = e.target.closest('.hrs__row'), h = hours[row.dataset.i]; if (e.target.type === 'checkbox') h.on = e.target.checked ? 1 : 0; else h[e.target.dataset.k] = +e.target.value; show(row); changed?.(); };
+}
+const hoursBad = (hours) => hours.some((h) => h.on && h.b <= h.a);
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+let old = '', saved = SAVED(), draft = SAVED();
+const TEXT = { fname: 'name', fkind: 'kind', fphone: 'phone', fweb: 'web', fny: 'newYear', fabout: 'about' };
+$('arealist').innerHTML = SUBURBS.map((s) => `<div class="ui-option" role="option" data-value="${s}" aria-selected="${draft.area.includes(s)}"><span>${s}</span>${ui.icon('check').replace('ui-icon', 'ui-icon ui-option__check')}</div>`).join('');
+const same = (k) => JSON.stringify(saved[k]) === JSON.stringify(draft[k]);
+function card() {
+  const n = (...k) => (k.every(same) ? '' : ' class="is-new"'), d = draft;
+  const html = `<div class="card__cover${same('cover') ? '' : ' is-new'}">${d.cover ? pic(d.cover, PICS[d.cover] ?? 'Cover picture') : ''}</div><div class="card__in"><div class="logo">${LOGO}</div><h3><span${n('name')}>${esc((old && same('name') ? old : d.name) || 'Business name')}</span></h3>${old && same('name') ? `<p class="ui-small ui-muted">New name is being checked</p>` : ''}
+    <p class="ui-muted"><span${n('kind')}>${esc(d.kind)}</span></p>
+    <div class="facts">${ui.icon('clock')}<div><p><b>${openNow(d.hours)}</b></p><dl${n('hours', 'newYear')}>${hoursLines(d.hours).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>Fri 1 Jan</dt><dd>${d.newYear === 'closed' ? 'Closed, New Year’s Day' : span(d.hours[4])}</dd></dl></div>
+    ${ui.icon('phone')}<p><span${n('phone')}>${esc(d.phone) || 'No phone number'}</span></p>${d.web ? `${ui.icon('globe')}<p><span${n('web')}>${esc(d.web)}</span></p>` : ''}
+    ${ui.icon('pin')}<p>${esc(d.address)}<br><span${n('area')}>Works in ${esc(list(d.area) || 'no suburb yet')}</span></p></div>
+    <p><span${n('about')}>${esc(d.about)}</span></p><div class="strip">${d.photos.slice(0, 3).map((p) => `<div>${pic(p, PICS[p] ?? 'Picture')}</div>`).join('')}</div></div>`;
+  $('card').innerHTML = html; $('card2').innerHTML = html;
+  const count = Object.keys(draft).filter((k) => !same(k)).length;
+  $('bar').hidden = !count; $('bar-t').textContent = `${count} ${count === 1 ? 'change' : 'changes'} not saved`;
+  $('cap').textContent = count ? 'What customers will see. Shaded parts are not saved yet.' : 'What customers see';
+  $('left').textContent = `${300 - d.about.length} letters left`;
+}
+function shots() { $('shots').innerHTML = draft.photos.map((p) => `<button type="button" class="shot" role="radio" aria-checked="${p === draft.cover}" data-p="${p}" tabindex="${p === draft.cover ? 0 : -1}"><span>${pic(p)}</span><span>${p === draft.cover ? 'Cover' : 'Use as cover'}</span><span class="ui-sr">${PICS[p] ?? 'New picture'}</span></button>`).join(''); }
+function fill() { for (const [id, k] of Object.entries(TEXT)) $(id).value = draft[k]; hoursEditor($('hours'), draft.hours, card); shots(); queueMicrotask(() => $('area').uiSet?.(draft.area)); document.querySelectorAll('.ui-error').forEach((e) => { if (e.id) e.hidden = true; }); ['fname', 'fphone', 'farea'].forEach((i) => $(i).removeAttribute('aria-invalid')); card(); }
+const bad = { fname: () => !draft.name.trim(), fphone: () => (draft.phone.match(/\d/g) ?? []).length < 10, farea: () => !draft.area.length };
+const test = (id) => { const b = bad[id](); $(id).setAttribute('aria-invalid', b); $(`${id}-e`).hidden = !b; return b; };
+for (const [id, k] of Object.entries(TEXT)) $(id).addEventListener('input', () => { draft[k] = $(id).value; if ($(id).getAttribute('aria-invalid') === 'true') test(id); card(); });
+['fname', 'fphone'].forEach((id) => $(id).addEventListener('blur', () => test(id)));
+$('area').addEventListener('ui:change', (e) => { draft.area = [].concat(e.detail.value ?? []); test('farea'); card(); });
+const cover = (p) => { draft.cover = p; shots(); $('shots').querySelector(`[data-p="${p}"]`).focus(); card(); };
+$('shots').onclick = (e) => { const b = e.target.closest('.shot'); if (b) cover(b.dataset.p); };
+$('shots').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const n = draft.photos.length; cover(draft.photos[(draft.photos.indexOf(draft.cover) + d + n) % n]); } };
+$('file').onchange = () => { if (!draft.photos.includes('boiler')) draft.photos.push('boiler'); shots(); card(); ui.toast('Picture added. It goes live when you save.'); };
+$('undo').onclick = () => { const typed = clone(draft); draft = clone(saved); fill(); $('fname').focus({ preventScroll: true }); ui.toast('Changes discarded', { action: 'Undo', onAction() { draft = typed; fill(); } }); };
+$('f').onsubmit = (e) => { e.preventDefault(); const wrong = Object.keys(bad).filter(test); if (wrong.length || hoursBad(draft.hours)) { (wrong.length ? $(wrong[0]) : $('hours').querySelector('[aria-invalid="true"]')).focus(); return; }
+  const renamed = !same('name'); if (renamed) old = old || saved.name; saved = clone(draft); card(); $('review').hidden = $('review').hidden && !renamed; ui.toast(renamed ? 'Saved. The new name is being checked.' : 'Saved. Customers see it now.', { kind: 'good' }); if (renamed) $('review').scrollIntoView({ block: 'center' }); };
+document.addEventListener('ui:state', (e) => { const s = e.detail?.value ?? ui.state; old = s === 'in-review' ? saved.name : ''; saved = SAVED(); draft = SAVED(); $('review').hidden = s !== 'in-review'; $('locked').hidden = s !== 'read-only'; $('fs').disabled = s === 'read-only';
+  if (s === 'in-review') { saved.name = draft.name = 'Kerr Plumbing & Hot Water'; }
+  if (s === 'unsaved') { draft.hours[5].b = 840; draft.cover = 'van'; draft.phone = '(03) 5550 4190'; }
+  if (s === 'error') { draft.name = ''; draft.hours[5].b = 420; }
+  if (s === 'long') { saved.name = draft.name = 'Kerr & Daughters Plumbing, Drainage, Gas Fitting and Bathroom Renovation'; saved.area = [...SUBURBS]; draft.area = [...SUBURBS]; }
+  fill(); if (s === 'error') test('fname'); });
+</script>
+</body>
+</html>

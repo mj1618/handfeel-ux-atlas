@@ -86,3 +86,4 @@ Each row becomes a block: name and kind, used in, filled in, who can change it. 
 - [Categories, tags and statuses](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists.md): Keep the words that everybody sorts and works by few, clear and in order.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
+- Alternative to [Custom fields for tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/task-fields.md) in Project settings: The fields of a task in a list, opened in place to edit, with a real task beside it.

@@ -3,7 +3,7 @@
 
 One Tab stop for the whole list. Arrow keys move a tinted row or cell.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables, inboxes, queues, spreadsheets and pickers used all day
@@ -85,4 +85,5 @@ Fingers tap the row or its checkbox. Columns that do not fit are left out, and t
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
 - Alternative to [Focus ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-ring.md): A 2 px ring around the control you are on, only for the keyboard.
+- Alternative to [Whole app by keyboard (J and K, single keys)](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/whole-app-by-keyboard.md): Move with J and K, act with one letter, and go anywhere with G and a letter.
 - Alternative to [TV focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/tv-focus.md): The tile you are on grows, lifts and gets a thick frame.

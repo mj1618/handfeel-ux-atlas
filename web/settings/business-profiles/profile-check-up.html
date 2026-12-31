@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile check-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .pic { display: block; width: 100%; height: 100%; }
+  .k0 { fill: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .k1 { fill: color-mix(in oklab, var(--c1) 38%, var(--surface)); } .k2 { fill: color-mix(in oklab, var(--c1) 78%, var(--text)); }
+  .k3 { fill: color-mix(in oklab, var(--c3) 45%, var(--surface)); } .k4 { fill: var(--surface); } .k5 { fill: color-mix(in oklab, var(--text) 14%, var(--surface)); } .k6 { fill: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+  .logo { display: grid; place-items: center; width: 64px; height: 64px; border: 3px solid var(--surface); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .logo svg { width: 100%; height: 100%; }
+  .hrs { display: grid; } .hrs__row { display: flex; flex-wrap: wrap; align-items: center; min-height: 40px; gap: 2px var(--sp-3); } .hrs__row > .ui-choice { flex: 1 1 112px; }
+  .hrs__t { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; } .hrs__t[hidden] { display: none; } .hrs__t .ui-select { width: 108px; } .hrs__row .ui-error { flex-basis: 100%; margin: 0; }
+  .hrs__s { display: none; }
+  @media (max-width: 640px) { .hrs__row { min-height: 52px; } .hrs__row > .ui-choice { flex: 0 0 66px; } .hrs__t { flex: 1; gap: 6px; } .hrs__t select { padding-inline: 8px 20px; } .hrs__row { column-gap: var(--sp-2); } .hrs__t .ui-select { flex: 1; width: auto; min-width: 0; } .hrs__l { display: none; } .hrs__s { display: inline; } }
+  .ui-page { max-width: 620px; margin-inline: auto; padding-top: var(--sp-12); }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); } .top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .top + .ui-progress { width: 100%; }
+  .q { display: grid; gap: var(--sp-5); padding-top: var(--sp-6); } .q h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-regular); color: var(--text-muted); } .q h2:focus { outline: 0; }
+  .fact { font-size: var(--fs-32); line-height: 1.25; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .fact .hl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-6); font-size: var(--fs-24); line-height: 1.35; } .fact .hl span:nth-child(odd) { font-weight: var(--fw-regular); }
+  .fact .pic { border-radius: var(--r-lg); height: 260px; }
+  .why { display: flex; gap: var(--sp-3); margin: 0; } .why .ui-icon { flex: none; color: var(--warn); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); padding-top: var(--sp-3); } .acts .ui-btn--ghost { margin-left: auto; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--sp-3); } .shot { padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .shot > span:first-child { display: block; aspect-ratio: 16 / 9; } .shot > span:last-child { display: block; padding: 6px; font-size: var(--fs-13); } .shot[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .shots .pic { border-radius: 0; height: 100%; }
+  .done h2 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); color: var(--text); }
+  @media (max-width: 640px) { .ui-page { padding-top: var(--sp-6); } .fact { font-size: var(--fs-24); } .fact .hl { font-size: var(--fs-20); gap: var(--sp-1) var(--sp-4); } .fact .pic { height: 190px; } .acts { position: sticky; bottom: 0; margin-top: var(--sp-4); padding: var(--sp-3) 0; background: var(--surface); } .acts .ui-btn { flex: 1 1 40%; min-height: 48px; margin: 0; } .acts .ui-btn--primary { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div><div class="top"><h1>Is your profile still right?</h1><span class="ui-small ui-muted ui-num" id="n"></span></div><progress class="ui-progress" id="p" max="5" value="0" aria-label="Checked" style="margin-top:var(--sp-3)"></progress></div>
+  <div id="box"></div>
+</main>
+<script>
+const SCENE = {
+  shop: '<rect class="k0" width="400" height="225"/><rect class="k5" y="192" width="400" height="33"/><rect class="k4" x="50" y="34" width="300" height="160"/><rect class="k2" x="50" y="34" width="300" height="30"/><rect class="k4" x="140" y="45" width="120" height="8" rx="4"/><path class="k1" d="M44 64h312l10 28H34z"/><path class="k4" d="M88 64h44l-3 28H80zM176 64h48v28h-48zM268 64h44l8 28h-49z"/><rect class="k0" x="70" y="106" width="150" height="70"/><rect class="k1" x="84" y="130" width="34" height="46" rx="5"/><path class="k6" d="M140 176v-26a12 12 0 0 1 24 0h-7a5 5 0 0 0-10 0v26zM178 170h30v6h-30z"/><rect class="k2" x="250" y="106" width="64" height="88"/><rect class="k0" x="258" y="114" width="48" height="46"/><circle class="k3" cx="306" cy="172" r="3"/>',
+  van: '<rect class="k0" width="400" height="225"/><path class="k1" d="M0 120l60-40 50 30 70-50 80 60 60-34 80 44v70H0z"/><rect class="k5" y="178" width="400" height="47"/><path class="k4" d="M78 82a10 10 0 0 1 10-10h150v100H78z"/><path class="k4" d="M238 88h44a12 12 0 0 1 10 5l24 36a12 12 0 0 1 2 7v36h-80z"/><path class="k1" d="M250 98h30l20 30h-50z"/><rect class="k2" x="78" y="146" width="240" height="10"/><rect class="k6" x="100" y="100" width="90" height="8" rx="4"/><rect class="k5" x="100" y="116" width="60" height="6" rx="3"/><circle class="k6" cx="126" cy="174" r="20"/><circle class="k4" cx="126" cy="174" r="8"/><circle class="k6" cx="276" cy="174" r="20"/><circle class="k4" cx="276" cy="174" r="8"/>',
+  bath: '<rect class="k0" width="400" height="225"/><path class="k4" d="M0 44h400v2H0zM0 90h400v2H0zM0 136h400v2H0zM66 0h2v44h-2zM200 0h2v44h-2zM334 0h2v44h-2zM133 46h2v44h-2zM267 46h2v44h-2zM66 92h2v44h-2zM334 92h2v44h-2z"/><rect class="k4" x="140" y="16" width="120" height="84" rx="42"/><rect class="k1" x="148" y="24" width="104" height="68" rx="34"/><rect class="k3" x="70" y="164" width="260" height="61"/><path class="k4" d="M130 144h140l-10 26a10 10 0 0 1-9 6H149a10 10 0 0 1-9-6z"/><path class="k6" d="M196 144v-24a14 14 0 0 1 28 0v6h-8v-6a6 6 0 0 0-12 0v24z"/><rect class="k5" x="70" y="164" width="260" height="6"/>',
+  boiler: '<rect class="k5" width="400" height="225"/><path class="k4" d="M0 36h400v2H0zM0 74h400v2H0zM0 112h400v2H0zM0 150h400v2H0zM80 0h2v36h-2zM260 0h2v36h-2zM140 38h2v36h-2zM340 38h2v36h-2zM60 76h2v36h-2zM310 114h2v36h-2z"/><rect class="k1" y="188" width="400" height="37"/><rect class="k4" x="150" y="26" width="100" height="150" rx="14"/><rect class="k2" x="166" y="118" width="68" height="34" rx="5"/><circle class="k3" cx="182" cy="135" r="6"/><circle class="k4" cx="204" cy="135" r="6"/><path class="k3" d="M172 176h9v49h-9zM219 176h9v49h-9z"/>',
+};
+const pic = (id, alt) => `<svg class="pic" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}>${SCENE[id]}</svg>`;
+const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="k2" width="64" height="64"/><path class="k4" d="M32 12c8 11 13 17 13 25a13 13 0 0 1-26 0c0-8 5-14 13-25z"/><path class="k1" d="M32 44a7 7 0 0 1-7-7h4a3 3 0 0 0 3 3z"/></svg>';
+const PICS = { shop: 'The shop from the street', van: 'Our van', bath: 'A finished bathroom', boiler: 'A new hot water unit' };
+const SUBURBS = ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy', 'Preston', 'Thornbury', 'Pascoe Vale', 'Moonee Ponds', 'Essendon', 'Parkville', 'Collingwood'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const day = (on, a, b) => ({ on, a, b });
+const SAVED = () => ({ name: 'Kerr & Daughters Plumbing', kind: 'Plumber', phone: '(03) 5550 4182', web: 'kerrplumbing.example', address: '18 Tanner Lane, Brunswick VIC 3056',
+  hours: [day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 480, 720), day(0, 540, 1020)], newYear: 'closed',
+  area: ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy'], about: 'Blocked drains, hot water and new bathrooms. A family firm in Brunswick since 1998. We ring half an hour before we arrive.', cover: 'shop', photos: ['shop', 'van', 'bath'] });
+const time = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+const span = (h) => (h.on ? `${time(h.a)} to ${time(h.b)}` : 'Closed');
+const hoursLines = (hours) => { const out = []; hours.forEach((h, i) => { const last = out.at(-1); if (last && last.text === span(h)) last.to = i; else out.push({ from: i, to: i, text: span(h) }); }); return out.map((l) => [l.from === l.to ? DAYS[l.from] : `${DAYS[l.from]} to ${DAYS[l.to]}`, l.text]); };
+// The demo is always Monday 28 December, 10:20 am.
+const openNow = (hours) => { const h = hours[0]; return h.on && h.a <= 620 && h.b > 620 ? `Open until ${time(h.b)}` : 'Closed now'; };
+const list = (a, max = 3) => (a.length <= max + 1 ? a.join(', ').replace(/, ([^,]*)$/, ' and $1') : `${a.slice(0, max).join(', ')} and ${a.length - max} more`);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const times = (v) => Array.from({ length: 33 }, (_, i) => 360 + i * 30).map((m) => `<option value="${m}"${m === v ? ' selected' : ''}>${time(m)}</option>`).join('');
+function hoursEditor(box, hours, changed) {
+  box.classList.add('hrs');
+  box.innerHTML = hours.map((h, i) => `<div class="hrs__row" data-i="${i}"><label class="ui-choice"><input class="ui-check" type="checkbox" aria-label="Open on ${LONG[i]}"${h.on ? ' checked' : ''}><span aria-hidden="true"><span class="hrs__l">${LONG[i]}</span><span class="hrs__s">${DAYS[i]}</span></span></label><span class="hrs__t"><span class="ui-select ui-select--sm"><select data-k="a" aria-label="${LONG[i]} opens">${times(h.a)}</select></span><span class="ui-muted">to</span><span class="ui-select ui-select--sm"><select data-k="b" aria-label="${LONG[i]} closes">${times(h.b)}</select></span></span><span class="hrs__c ui-muted">Closed</span><p class="ui-error" hidden><span>Closing has to be later than opening</span></p></div>`).join('');
+  const show = (row) => { const h = hours[row.dataset.i], bad = h.on && h.b <= h.a; row.querySelector('.hrs__t').hidden = !h.on; row.querySelector('.hrs__c').hidden = !!h.on; row.querySelector('.ui-error').hidden = !bad; row.querySelector('[data-k="b"]').setAttribute('aria-invalid', bad); };
+  box.querySelectorAll('.hrs__row').forEach(show);
+  box.onchange = (e) => { const row = e.target.closest('.hrs__row'), h = hours[row.dataset.i]; if (e.target.type === 'checkbox') h.on = e.target.checked ? 1 : 0; else h[e.target.dataset.k] = +e.target.value; show(row); changed?.(); };
+}
+const hoursBad = (hours) => hours.some((h) => h.on && h.b <= h.a);
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+let b, d, i, did, editing, steps;
+const FACTS = {
+  newYear: { ask: 'New Year’s Day, this Friday', why: 'It is a public holiday, and you were closed last year.', view: () => (b.newYear === 'closed' ? 'Closed' : 'Open 7:30 am to 5 pm'), yes: 'Yes, we are open', name: 'New Year’s Day' },
+  hours: { ask: 'Opening hours', why: '11 people rang on a Saturday after 12 pm this month.', view: () => `<span class="hl">${hoursLines(b.hours).map(([x, y]) => `<span>${x}</span><span>${y}</span>`).join('')}</span>`, name: 'Opening hours' },
+  phone: { ask: 'Phone number', note: 'Last checked 9 September.', view: () => esc(b.phone), name: 'Phone number' },
+  area: { ask: 'Suburbs you travel to', why: 'Your last 6 jobs in Preston are outside this list.', view: () => esc(list(b.area, 12)), name: 'Suburbs' },
+  cover: { ask: 'Cover picture', note: 'Added in March 2023.', view: () => pic(b.cover, PICS[b.cover]), name: 'Cover picture' },
+};
+const FORM = {
+  newYear: () => `<div class="ui-choices" role="radiogroup" aria-label="New Year’s Day"><label class="ui-choice"><input class="ui-radio" type="radio" name="ny" value="closed" checked><span>Closed</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="ny" value="usual"><span>Open 7:30 am to 5 pm</span></label></div>`,
+  hours: () => '<div data-hours></div>',
+  phone: () => `<div class="ui-field"><label class="ui-label" for="ph">Phone</label><input class="ui-input ui-input--xl" id="ph" type="tel" value="${esc(d.phone)}"><p class="ui-error" hidden><span>Write it with the area code, such as (03) 5550 4182</span></p></div>`,
+  area: () => `<div class="ui-field"><label class="ui-label" for="ar">Suburbs</label><div class="ui-combo" data-ui-combo data-ui-multi data-area><div class="ui-control"><input class="ui-input" id="ar" placeholder="Add a suburb"></div><div class="ui-listbox" role="listbox" aria-label="Suburbs">${SUBURBS.map((s) => `<div class="ui-option" role="option" data-value="${s}" aria-selected="${d.area.includes(s)}"><span>${s}</span>${ui.icon('check').replace('ui-icon', 'ui-icon ui-option__check')}</div>`).join('')}</div></div></div>`,
+  cover: () => `<div class="shots">${Object.keys(PICS).map((p) => `<button type="button" class="shot" data-shot="${p}" aria-pressed="${d.cover === p}"><span>${pic(p)}</span><span>${PICS[p]}</span></button>`).join('')}</div>`,
+};
+function draw(focus) {
+  const total = steps.length; $('p').max = total || 1; $('p').value = total ? i : 1; $('n').textContent = i < total ? `${i + 1} of ${total}` : '';
+  if (!total) { $('box').innerHTML = `<div class="q done"><h2 tabindex="-1">Nothing to check today</h2><p style="margin:0">You checked everything on 9 December. We ask again on Tuesday 9 March, or when something looks wrong.</p><div class="acts"><button class="ui-btn" data-again>Check it anyway</button></div></div>`; }
+  else if (i >= total) { const word = { ok: 'Still right', changed: 'Changed', skip: 'Not checked' }; const left = did.filter((x) => x === 'skip').length, ch = did.filter((x) => x === 'changed').length;
+    $('box').innerHTML = `<div class="q done"><h2 tabindex="-1">${left ? `${total - left} of ${total} checked` : 'Your profile is right'}</h2><p style="margin:0">${ch ? `${ch} ${ch === 1 ? 'change is' : 'changes are'} live now. ` : ''}${left ? 'We ask about the rest again tomorrow.' : 'We ask again in March, or when something looks wrong.'}</p><dl class="ui-dl ui-dl--rows">${steps.map((k, j) => `<div><dt>${FACTS[k].name}</dt><dd>${did[j] === 'changed' ? `<b>${word.changed}</b>` : word[did[j]]}</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" data-go="${j}">${did[j] === 'skip' ? 'Check' : 'Change'}<span class="ui-sr"> ${FACTS[k].name}</span></button></div>`).join('')}</dl></div>`; }
+  else { const k = steps[i], f = FACTS[k], v = b[k] === undefined || b[k]?.length === 0 ? 'Not there yet' : f.view();
+    $('box').innerHTML = editing ? `<form class="q" novalidate><h2 tabindex="-1">${f.ask}</h2>${FORM[k]()}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Save and go on</button><button class="ui-btn ui-btn--lg" type="button" data-back>Cancel</button></div></form>`
+      : `<section class="q"><h2 tabindex="-1">${f.ask}</h2><div class="fact">${v}</div>${f.why && !did[i] ? `<p class="why">${ui.icon('info')}<span>${f.why}</span></p>` : `<p class="ui-muted" style="margin:0">${did[i] ? 'You checked this a moment ago.' : f.note ?? ''}</p>`}<div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-yes>${f.yes ?? 'Yes, still right'}</button><button class="ui-btn ui-btn--lg" data-edit>Change it</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-skip>Not now</button></div></section>`;
+    const h = $('box').querySelector('[data-hours]'); if (h) hoursEditor(h, d.hours); }
+  if (focus) { const t = $('box').querySelector(editing ? 'input:not([type=checkbox]), .shot[aria-pressed="true"], input' : 'h2'); t.focus({ preventScroll: true }); ui.settle($('box')); scrollTo(0, 0); }
+}
+function next(answer) { const was = { b: clone(b), i, did: [...did] }, k = steps[i]; did[i] = answer; editing = false; const gap = steps.findIndex((_, j) => !did[j]); i = gap < 0 ? steps.length : gap; draw(true);
+  ui.toast({ ok: `${FACTS[k].name}: still right`, changed: `${FACTS[k].name} changed. Customers see it now.`, skip: `${FACTS[k].name} left for tomorrow` }[answer], { action: 'Undo', onAction() { b = was.b; i = was.i; did = was.did; editing = false; draw(true); } }); }
+$('box').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+  if ('yes' in t.dataset) next('ok'); else if ('skip' in t.dataset) next('skip'); else if ('edit' in t.dataset) { d = clone(b); editing = true; draw(true); } else if ('back' in t.dataset) { editing = false; if (did[i]) i = steps.length; draw(true); }
+  else if ('go' in t.dataset) { i = +t.dataset.go; d = clone(b); editing = did[i] !== 'skip'; draw(true); } else if ('again' in t.dataset) { steps = Object.keys(FACTS); i = 0; draw(true); }
+  else if (t.dataset.shot) { d.cover = t.dataset.shot; $('box').querySelectorAll('.shot').forEach((x) => x.setAttribute('aria-pressed', x === t)); } });
+$('box').addEventListener('change', (e) => { if (e.target.name === 'ny') d.newYear = e.target.value; });
+$('box').addEventListener('ui:change', (e) => { if (e.target.closest('[data-area]')) d.area = [].concat(e.detail.value ?? []); });
+$('box').addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing && !e.target.closest('.ui-combo')) $('box').querySelector('[data-back]').click(); });
+$('box').addEventListener('submit', (e) => { e.preventDefault(); const k = steps[i]; if (k === 'phone') { const inp = $('ph'); d.phone = inp.value; if ((d.phone.match(/\d/g) ?? []).length < 10) { inp.setAttribute('aria-invalid', true); $('box').querySelector('.ui-error').hidden = false; return inp.focus(); } }
+  if (k === 'hours' && hoursBad(d.hours)) return $('box').querySelector('[aria-invalid="true"]').focus();
+  if (k === 'newYear') d.newYear = $('box').querySelector('[name=ny]:checked').value;
+  const same = JSON.stringify(b[k]) === JSON.stringify(d[k]); b = clone(d); next(same ? 'ok' : 'changed'); });
+document.addEventListener('ui:state', () => { const s = ui.state; b = SAVED(); b.newYear = 'usual'; steps = Object.keys(FACTS); i = 0; did = []; editing = false;
+  if (s === 'second-question') i = 1, did = ['changed'], b.newYear = 'closed';
+  if (s === 'changing') { i = 1; did = ['changed']; b.newYear = 'closed'; d = clone(b); editing = true; }
+  if (s === 'finished') { b.newYear = 'closed'; b.hours[5].b = 840; did = ['changed', 'changed', 'ok', 'skip', 'ok']; i = 5; }
+  if (s === 'nothing-due') steps = [];
+  draw(); });
+</script>
+</body>
+</html>

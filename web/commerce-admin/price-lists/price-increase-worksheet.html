@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price update worksheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .r { text-align: right; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; } .head .sub { flex-basis: 100%; margin-top: -6px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+.h { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+.set { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: start; } .set .ui-field { width: 180px; } .set .pc { width: 130px; }
+#t .ui-control { width: 124px; margin-left: auto; } #t td { height: 52px; } #t .is-same :is(td, th) { color: var(--text-muted); } #t .own .ui-input { font-weight: var(--fw-strong); } #t .low { color: var(--warn); font-weight: var(--fw-medium); } #t .c-k { width: 40px; padding-left: 0; } #t small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+@media (max-width: 640px) { .set .ui-field, .set .pc { flex: 1 1 132px; width: auto; min-width: 0; } #t, #t tbody { display: block; } #t thead { display: none; } #t tr { display: grid; grid-template-columns: 32px minmax(0, 1fr) 124px; gap: 2px 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } #t td { height: auto; padding: 0; border: 0; text-align: left; } #t .c-k { width: auto; grid-row: 1 / 3; } #t .c-n { grid-column: 2; } #t .c-w { grid-column: 2; grid-row: 2; font-size: var(--fs-13); } #t .c-w::before { content: 'Now '; } #t .c-p { grid-column: 3; grid-row: 1; } #t .c-c { grid-column: 3; grid-row: 2; font-size: var(--fs-13); text-align: right; } #t .c-m { display: none; } #t .is-low .c-m { display: block; grid-column: 2 / -1; font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1 id="h1" tabindex="-1">Update prices</h1><div class="end"><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></header>
+  <div class="ui-alert ui-alert--info" id="done" hidden><i data-ui-icon="calendar-check"></i><div class="ui-alert__body"><p class="ui-alert__title" id="done-t"></p><p>Until then orders use the old prices.</p></div><button class="ui-btn ui-btn--sm" type="button" id="undo">Change or cancel</button></div>
+  <div class="set" id="set"><div class="ui-field pc"><label class="ui-label" for="pc">Change by</label><div class="ui-control"><input class="ui-input ui-input--num" id="pc" value="+4" inputmode="text"><span class="ui-control__affix">%</span></div></div>
+    <div class="ui-field"><label class="ui-label" for="cat">For</label><span class="ui-select"><select id="cat"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="round">Round to</label><span class="ui-select"><select id="round"><option value="0.5">50 cents</option><option value="1">Whole dollars</option><option value="0.01">Exact</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="d">New prices start</label><div class="ui-control" data-ui-date id="dbox"><input class="ui-input" id="d" data-value="2027-02-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <table class="ui-table" id="t"><caption class="ui-sr">Old and new price per case, before GST</caption><thead><tr><th class="c-k"><input class="ui-check" type="checkbox" id="every" checked aria-label="All products"></th><th>Product</th><th class="is-num">Price now</th><th class="is-num">New price</th><th class="is-num">Change</th><th class="is-num">You keep a case</th></tr></thead><tbody id="tb"></tbody></table>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" id="lists"><span class="ui-choice__text"><span>Also change the 7 prices typed into customer price lists</span><span class="ui-small ui-muted">Lists with a percentage follow by themselves</span></span></label>
+</main>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const num = (s) => { const t = String(s).replace(/[,\s$%]/g, ''); return t === '' || !isFinite(+t) ? null : +t; };
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+// Pellrowe Supply, a wholesaler for cafes, restaurants and offices. Prices are per case, before GST: standard price, then what it costs Pellrowe.
+const GOODS = [['cup8', 'Paper cup, 8 oz, white', 'Cups and lids', 84, 52], ['cup12', 'Paper cup, 12 oz, white', 'Cups and lids', 96, 61], ['lid', 'Sip lid, fits 8 and 12 oz', 'Cups and lids', 48, 27], ['cold', 'Clear cold cup, 16 oz', 'Cups and lids', 118, 79], ['nap', 'Napkins, 1-ply, white', 'Paper', 36.5, 21], ['towel', 'Paper towel rolls, 80 m', 'Paper', 42, 28.5], ['bag', 'Takeaway bag with handle', 'Packaging', 64, 39], ['box', 'Cardboard lunch box, 750 ml', 'Packaging', 72, 58], ['bean', 'House blend coffee beans, 1 kg', 'Drinks', 29.5, 17.8], ['choc', 'Drinking chocolate powder, 2 kg', 'Drinks', 34, 21.4], ['syrup', 'Vanilla syrup, 750 ml, 6 bottles', 'Drinks', 58, 38], ['tab', 'Coffee machine cleaning tablets', 'Cleaning', 39, 19.9]].map(([id, name, cat, std, cost]) => ({ id, name, cat, std, cost }));
+const good = (id) => GOODS.find((g) => g.id === id), CATS = [...new Set(GOODS.map((g) => g.cat))];
+const D = ui.date, day = (iso) => { const d = typeof iso === 'string' ? D.fromIso(iso) : iso; return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+let own = {}, skip = new Set(), pc = 4, step = 0.5, start = '2027-02-01', set = false;
+by('cat').innerHTML = ['All products', ...CATS].map((c) => `<option>${c}</option>`).join('');
+by('tb').innerHTML = GOODS.map((g) => `<tr data-id="${g.id}"><td class="c-k"><input class="ui-check" type="checkbox" checked aria-label="Change ${g.name}"></td><td class="c-n">${g.name}</td><td class="is-num c-w">${money(g.std)}</td><td class="is-num c-p"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" aria-label="New price of ${g.name}"></div></td><td class="is-num c-c"></td><td class="is-num c-m"></td></tr>`).join('');
+const inCat = (g) => by('cat').selectedIndex <= 0 || g.cat === by('cat').value, neu = (g) => skip.has(g.id) || !inCat(g) ? g.std : own[g.id] ?? r2(Math.round(g.std * (1 + pc / 100) / step) * step);
+const sign = (n, t) => `${n > 0 ? '+' : n < 0 ? '\u2212' : ''}${t}`;
+function draw() {
+  let n = 0, seen = 0, low = 0; all('#tb tr').forEach((tr) => { const g = good(tr.dataset.id), p = neu(g), i = tr.querySelector('.ui-input'), d = r2(p - g.std), off = skip.has(g.id), bad = p < g.cost; tr.style.display = inCat(g) ? '' : 'none'; if (!inCat(g)) return; seen++; n += d !== 0; low += bad; tr.className = `${off ? 'is-same' : ''} ${g.id in own ? 'own' : ''} ${bad ? 'is-low' : ''}`; tr.querySelector('.ui-check').checked = !off; tr.querySelector('.ui-check').disabled = set; i.readOnly = off || set; if (document.activeElement !== i) i.value = ui.money(p, '');
+    put(tr.querySelector('.c-c'), d ? `${sign(d, money(Math.abs(d)))}<small>${sign(d, (Math.abs(d) / g.std * 100).toFixed(1))}%</small>` : 'None'); put(tr.querySelector('.c-m'), bad ? `<span class="low">${money(g.cost - p)} below cost</span>` : `${money(p - g.cost)}<small>${money(g.std - g.cost)} now</small>`); });
+  const ev = by('every'), on = GOODS.filter((g) => inCat(g) && !skip.has(g.id)).length; ev.checked = on === seen; ev.indeterminate = on > 0 && on < seen; ev.disabled = set; by('go').textContent = n ? `Schedule ${some(n, 'price')}` : 'Nothing to change'; by('go').disabled = !n; by('go').hidden = set; for (const id of ['pc', 'cat', 'round', 'd', 'lists']) by(id).disabled = set; all('#dbox button').forEach((b) => { b.disabled = set; }); return n;
+}
+by('pc').addEventListener('input', () => { const v = num(by('pc').value.replace('+', '').replace('\u2212', '-')); if (v == null || v < -90) { by('pc').setAttribute('aria-invalid', 'true'); return; } by('pc').removeAttribute('aria-invalid'); pc = v; draw(); });
+by('pc').addEventListener('change', () => ui.write(by('pc'), pc > 0 ? `+${pc}` : `${pc}`));
+by('cat').addEventListener('change', draw); by('round').addEventListener('change', () => { step = +by('round').value; draw(); }); by('dbox').addEventListener('ui:change', (e) => { start = e.detail.value || ''; });
+by('tb').addEventListener('input', (e) => { const id = e.target.closest('tr').dataset.id; if (e.target.type === 'checkbox') { skip[e.target.checked ? 'delete' : 'add'](id); draw(); return; } const v = num(e.target.value); if (v != null && v >= 0) own[id] = v; else delete own[id]; draw(); });
+by('tb').addEventListener('change', (e) => { if (e.target.type !== 'checkbox') ui.write(e.target, ui.money(neu(good(e.target.closest('tr').dataset.id)), '')); });
+by('tb').addEventListener('keydown', (e) => { const d = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || !e.target.matches('.ui-input')) return; e.preventDefault(); const l = all('#tb .ui-input').filter((i) => i.offsetParent && !i.readOnly), to = l[l.indexOf(e.target) + d]; if (to) { to.focus(); to.select(); } });
+by('every').addEventListener('change', () => { GOODS.filter(inCat).forEach((g) => skip[by('every').checked ? 'delete' : 'add'](g.id)); draw(); });
+function schedule() { const n = draw(); set = true; draw(); by('done').hidden = false; by('done-t').textContent = `${some(n, 'price')} change on ${day(start)}`; }
+by('go').addEventListener('click', () => { if (!start || by('d').getAttribute('aria-invalid') === 'true') { by('d').focus(); return; } schedule(); by('h1').focus(); });
+by('undo').addEventListener('click', () => { set = false; by('done').hidden = true; draw(); by('go').focus(); ui.toast('Not scheduled any more. Your new prices are still here.'); });
+draw();
+document.addEventListener('ui:state', () => { if (ui.state === 'one-category') { by('cat').value = 'Drinks'; pc = 6; by('pc').value = '+6'; draw(); } if (ui.state === 'scheduled') schedule(); if (ui.state === 'below-cost') { pc = -22; by('pc').value = '-22'; draw(); } });
+</script>
+</body>
+</html>

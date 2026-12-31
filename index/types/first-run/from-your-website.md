@@ -3,7 +3,7 @@
 
 Enter your web address; name, logo, hours and services are found for you to check.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses with a public site, in products that show their name, logo and prices to customers

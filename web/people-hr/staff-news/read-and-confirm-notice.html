@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Must-read notice with a confirm button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  .wrap { max-width: 720px; }
+  .art { max-width: 640px; line-height: 26px; font-size: var(--fs-16); } .art p, .art ol { margin: 6px 0 0; text-wrap: pretty; } .art ol { padding-left: 22px; } .art li { padding: 3px 0; } .art .big { margin: var(--sp-6) 0 0; font-size: var(--fs-20); line-height: 30px; text-wrap: balance; } .art .h2 { margin-top: var(--sp-6); } .art b { font-weight: var(--fw-strong); }
+  .title { font-size: 28px; line-height: 36px; text-wrap: balance; } .from { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); line-height: 20px; }
+  @media (max-width: 640px) { .title { font-size: 24px; line-height: 31px; } }
+  .end { margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line-press); display: grid; gap: var(--sp-4); justify-items: start; max-width: 640px; } .end p { margin: 0; line-height: 22px; text-wrap: pretty; } .end .ui-field { width: 100%; }
+  .ok { display: flex; gap: var(--sp-3); align-items: flex-start; } .ok svg { flex: none; color: var(--good); margin-top: 1px; } .ok b { font-weight: var(--fw-strong); }
+  .due { display: inline-flex; gap: 6px; align-items: center; margin: 0 0 var(--sp-3) !important; font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: 20px; } .due--late { color: var(--bad); } .due svg { flex: none; }
+  .art mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; padding: 1px 2px; border-radius: 3px; } .art del { color: var(--text-muted); }
+  @media (max-width: 640px) { .end > .ui-row { width: 100%; flex-wrap: wrap; } .end > .ui-row > .ui-btn { flex: 1 1 100%; min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><article class="art">
+  <p class="due" id="due"></p>
+  <h1 class="h1 title" tabindex="-1">Heavy boxes: always two people</h1>
+  <div class="from"><span class="ui-avatar ui-avatar--4" aria-hidden="true">TB</span><span class="ui-two"><span>Tom Becker, Warehouse</span><small id="when">Today, 8:15 am, to everyone</small></span></div>
+  <div id="text">
+<p class="big">From Monday 4 January, nobody lifts a box over 20 kg alone.</p>
+<h2 class="h2" id="p1">What you do</h2>
+<ol><li id="p-label">Look for the <b>yellow label</b>. Every box over 20 kg has one.</li><li id="p-two">Lift it with a <b>second person</b>, or use the lifting trolley beside gate 2.</li><li id="p-wait">Nobody free? <b>Leave the box</b> and tell your shift lead. No order is that urgent.</li></ol>
+<h2 class="h2" id="p2">Why</h2>
+<p>Three of us hurt their back this year. Each time somebody was alone with a heavy box, and in a hurry.</p>
+<h2 class="h2" id="p3">What stays the same</h2>
+<p>Boxes under 20 kg have no label. You carry them as before.</p>
+  </div></article>
+  <section class="end" id="end" aria-label="Confirm"></section>
+</main>
+<script>
+const $ = s => document.querySelector(s), S = ui.state, end = $('#end'), due = $('#due');
+const late = S === 'overdue', changed = S === 'changed-since';
+function dueLine(kind) {
+  due.hidden = kind === 'done'; due.className = 'due' + (late ? ' due--late' : '');
+  due.innerHTML = ui.icon('clock', 'sm') + (late ? 'Late: please confirm today' : changed ? 'Changed today: please confirm again' : 'Please confirm by Thursday 31 December');
+}
+function ask() {
+  dueLine();
+  end.innerHTML = `<p>${late ? 'It was due on Sunday. ' : ''}Tom sees that you have confirmed, and when.</p><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--xl" id="yes">I have read this</button><button class="ui-btn ui-btn--xl" id="q">I have a question</button></div>`;
+  $('#yes').onclick = () => { done('at ' + (late ? '2:10 pm' : '2:05 pm')); $('#h').focus(); };
+  $('#q').onclick = question;
+}
+function done(at) {
+  dueLine('done');
+  end.innerHTML = `<div class="ok">${ui.icon('check-circle')}<p id="h" tabindex="-1" style="outline:0"><b>You confirmed this today ${at}</b><br>You find it again under News.</p></div>`;
+}
+function question() {
+  end.innerHTML = `<div class="ui-field"><label class="ui-label" for="t">Your question to Tom</label><textarea class="ui-textarea" id="t" rows="3"></textarea><p class="ui-help">You can confirm when he has answered.</p><p class="ui-error" id="te" hidden>${ui.icon('alert', 'sm')}<span>Write your question first</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Send question</button><button class="ui-btn ui-btn--xl" id="no">Cancel</button></div>`;
+  $('#t').focus(); $('#no').onclick = () => { ask(); $('#q').focus(); };
+  $('#go').onclick = () => { const v = $('#t').value.trim(); if (!v) { $('#te').hidden = false; $('#t').setAttribute('aria-invalid', 'true'); $('#t').focus(); return; } waiting(v); $('#h').focus(); };
+}
+function waiting(v) {
+  dueLine();
+  end.innerHTML = `<div id="h" tabindex="-1" style="outline:0"><p><b>Your question went to Tom</b></p><p class="ui-muted">“${ui.escape(v)}”</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--xl" id="yes">I have read this</button></div>`;
+  $('#yes').onclick = () => { done('at 2:05 pm'); $('#h').focus(); };
+}
+if (changed) { $('#p-two').innerHTML = 'Lift it with a <b>second person</b>, or use the lifting trolley beside <del>gate 2</del> <mark>gate 5</mark>.'; $('#when').textContent = 'First sent 21 December, changed today, 8:15 am'; }
+if (late) $('#when').textContent = 'Monday 21 December, to everyone';
+if (S === 'confirmed') done('at 9:41 am'); else if (S === 'question-asked') waiting('Does the rule count for boxes on a pallet too?'); else ask();
+</script>
+</body>
+</html>

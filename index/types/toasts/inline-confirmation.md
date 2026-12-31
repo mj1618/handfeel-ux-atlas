@@ -3,7 +3,7 @@
 
 No toast: the row or button you pressed says it worked, with Undo beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Working down a list, copy buttons and small saves: anything that stays on the screen after the press.

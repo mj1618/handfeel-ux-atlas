@@ -79,3 +79,4 @@ This is a phone screen first. The answers sit in the lower half, in reach of the
 - [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md): All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Problems only, confirmed by area](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/problems-only.md): Everything counts as fine until you report a problem; then confirm each area with one press.
+- Alternative to [Step-by-step visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/step-by-step-visit.md) in Job sheets: The visit one step at a time: drive, before, work, parts, sign, each with one large button.

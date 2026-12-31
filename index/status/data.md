@@ -5,11 +5,11 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | Data table `data-table` | component | 97 | reviewed | `data-tables` | 4 of 4 | Rows and columns of records to scan, sort, select and open |
-| Filters `table-filters` | component | 90 | reviewed | `table-filters` | 6 of 6 | Narrow a table or list to the rows that match |
-| Sortable column headers `sortable-columns` | component | 88 | reviewed | `data-tables` `sorting` | 2 of 2 | Press a heading to order the rows by it; an arrow shows which way |
+| Filters `table-filters` | component | 90 | reviewed | `table-filters` | 6 of 7 | Narrow a table or list to the rows that match |
+| Sortable column headers `sortable-columns` | component | 88 | reviewed | `data-tables` `sorting` | 2 of 3 | Press a heading to order the rows by it; an arrow shows which way |
 | Stat tile `stat` | component | 85 | reviewed | `stat-tiles` | 4 of 6 | One number that matters, with its label and often a comparison |
 | Description list `description-list` | component | 84 | reviewed | `description-lists` | 3 of 7 | Facts of one thing as labels with their values |
-| Row selection `row-selection` | component | 84 | reviewed | `data-tables` `bulk-actions` | 3 of 5 | Tick rows of a table or list to act on them together |
+| Row selection `row-selection` | component | 84 | reviewed | `data-tables` `bulk-actions` | 3 of 6 | Tick rows of a table or list to act on them together |
 | List `list` | component | 83 | reviewed | `stacked-lists` | 7 of 12 | Things of one kind, one under the other, each with a name and a few facts |
 | Plain read-only table `plain-table` | component | 83 | built | `data-tables` | 4 of 5 | A few rows of facts to read, with no sorting, ticks or links |
 | Table on a phone `responsive-table` | component | 82 | reviewed | `small-screen-tables` | 5 of 5 | A wide table made readable on a narrow screen |
@@ -22,12 +22,12 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Table page controls `table-pagination` | component | 76 | reviewed | `pagination` | 2 of 4 | Rows per page, which rows are shown and page buttons under a table |
 | Table toolbar `table-toolbar` | component | 76 | built | `list-toolbars` | 4 of 4 | Search, filters, view settings and main action in one row over a table |
 | Timeline `timeline` | component | 76 | reviewed | `timelines` | 6 of 10 | Events of one thing in order of time |
-| Editable table `editable-table` | component | 75 | reviewed | `editable-grids` | 4 of 5 | Change values where they stand in the table |
+| Editable table `editable-table` | component | 75 | reviewed | `editable-grids` | 4 of 6 | Change values where they stand in the table |
 | Sort menu `sort-menu` | component | 74 | built | `sorting` | 7 of 7 | Choose the order of a list that has no column headings. Hides in display options and product listings |
 | Column chooser `column-chooser` | component | 72 | reviewed | `saved-views` | 2 of 3 | Pick which columns show, and in what order |
 | Expandable table rows `expandable-rows` | component | 72 | reviewed | `data-tables` | 1 of 3 | Open a row to see more about it without leaving the table |
 | Grouped list `grouped-list` | component | 72 | reviewed | `stacked-lists` | 1 of 5 | A list cut into parts under headings that stay in view |
-| Saved views `saved-views` | component | 72 | reviewed | `saved-views` | 4 of 4 | Keep a set of filters, columns and order under a name |
+| Saved views `saved-views` | component | 72 | reviewed | `saved-views` | 4 of 5 | Keep a set of filters, columns and order under a name |
 | Activity feed `activity-feed` | component | 71 | reviewed | `timelines` | 3 of 4 | Recent events by people and system, newest first |
 | Quick filter chips `filter-chips` | component | 70 | reviewed | `table-filters` | 1 of 3 | Ready-made filters that switch on with one press |
 | Numbers as text `number-format` | element | 70 | built | `numbers-as-text` | 8 of 8 | Write amounts, percentages and big numbers so they are read right. Only used inside other demos |
@@ -112,7 +112,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Paste a table `paste-table` | flow | 44 | reviewed | `imports-exports` `editable-grids` | 2 of 2 | Copied spreadsheet cells become rows |
 | All fine or not tile `status-tile` | component | 44 | built | `cards` | 1 of 3 | Says in words if a thing is fine, slow or down, and since when |
 | Changes marked in text `text-diff` | component | 44 | reviewed | `versions-suggestions` | 4 of 5 | Marks added and removed words in a text |
-| Virtual scrolling `virtual-list` | component | 43 | mapped |  | 0 of 5 | Keeps lists of many thousand rows quick by drawing only those in view |
+| Virtual scrolling `virtual-list` | component | 43 | built | `scroll-areas` | 1 of 5 | Keeps lists of many thousand rows quick by drawing only those in view |
 | Help in a column heading `column-help` | element | 42 | reviewed | `popovers-tooltips` | 1 of 3 | Explains what a column means and how it is counted |
 | Card that opens in place `expanding-card` | component | 42 | mapped |  | 0 of 2 | A card grows to show more without leaving the page |
 | Live-updating table `live-table` | component | 42 | reviewed | `data-tables` | 1 of 3 | Figures change by themselves and say so, and rows hold still |
@@ -131,7 +131,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Take an item from a shared list `claim-item` | component | 38 | reviewed | `triage-queues` | 1 of 2 | Puts a name on it so that two people do not do the same |
 | Reopen something closed `reopen-closed-record` | component | 38 | mapped |  | 0 of 4 | Bring a closed case, deal or task back to life, with a reason and the step it returns to |
 | Link to this view `shareable-view-link` | element | 38 | mapped |  | 0 of 2 | The address keeps filters, order and columns, so it can be sent |
-| Delete a choice and move its records `delete-value-and-move-records` | component | 37 | mapped |  | 1 of 3 | A category or stage still in use is deleted: choose where its records go |
+| Delete a choice and move its records `delete-value-and-move-records` | component | 37 | built | `project-settings` | 2 of 4 | A category or stage still in use is deleted: choose where its records go |
 | Ranked picks list `listicle` | page | 37 | reviewed | `comparisons` | 1 of 3 | A numbered list of the best choices with a reason for each |
 | Report viewer `report-viewer` | screen | 37 | built | `file-viewers` | 0 of 3 | Read, page through, print and export a finished report |
 | Comment on a cell `cell-comment` | component | 36 | mapped |  | 0 of 2 | A note or talk tied to one cell or row |
@@ -190,6 +190,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Split one record into two `split-record` | flow | 26 | mapped |  | 0 of 3 | One record holds two people or matters: choose what goes to the new one and what stays |
 | Apply a template to something that exists `apply-template-to-existing` | component | 25 | mapped |  | 0 of 3 | Put a template on a task, page or project already begun, without losing what is there |
 | Stack of cards `card-stack` | component | 25 | reviewed | `wallet-card-stack` | 0 of 7 | A pile of cards, one in front, to flick through or fan out |
+| Cases that share the same facts `cases-that-share-facts` | component | 25 | mapped |  | 0 of 2 | Lists other cases or alerts with matching facts, such as the same address or number, and shows which ones |
 | Change a field's type `change-field-type` | component | 24 | mapped |  | 0 of 3 | Turn text into a number, date or choice and see which values will not survive |
 | How sure a value is `data-confidence` | element | 24 | built | `numbers-as-text` | 2 of 3 | Marks figures that are estimated, incomplete or uncertain |
 | Limits for a cell `data-validation-rules` | screen | 24 | mapped |  | 0 of 3 | Limits what may be typed in a column |
@@ -265,6 +266,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Companion plants `companion-plant-check` | component | 11 | mapped |  | 0 of 3 | Which plants help or harm each other in the same bed |
 | Same colour in another brand `same-colour-in-another-brand` | component | 11 | mapped |  | 0 of 3 | Finds the nearest thread, paint or ink of other makers and how close it is |
 | Competing explanations matrix `competing-explanations` | component | 10 | mapped |  | 0 of 2 | Evidence down, explanations across, marked as fits or not, to drop the weakest |
+| Family tree error check `family-tree-error-check` | screen | 10 | mapped |  | 0 of 2 | Lists facts that cannot be right, such as a mother aged nine or a burial before death |
 | Board game play log `game-play-log` | screen | 10 | mapped |  | 0 of 3 | Who played, scores, place and length of each game, with wins per player |
 | Interviewer quality check `interviewer-check` | screen | 10 | mapped |  | 0 of 3 | Per interviewer: length, refusals, odd answers and call-backs, to spot trouble early |
 | Map of missing values `missing-values-map` | component | 10 | mapped |  | 0 of 1 | White gaps show where a table has no data |
@@ -275,6 +277,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | What can I build with my parts? `build-with-what-i-own` | screen | 9 | mapped |  | 0 of 2 | Compares owned parts with plans and shows percent complete and what to buy |
 | Outbreak case list `case-line-list` | screen | 9 | mapped |  | 0 of 2 | One row per case: first day ill, place, contact, test and whether it counts |
 | How are we related? `how-are-we-related` | component | 9 | mapped |  | 0 of 2 | Path between two people in a tree, with the name for it |
+| Living people left out of a family export `living-people-left-out-of-export` | component | 9 | mapped |  | 0 of 3 | Before a tree is shared, hides names, dates or notes of people who may still be alive |
 | Qualifying standards `qualifying-standards` | component | 9 | mapped |  | 0 of 2 | Which times or marks get you in, and how far you are from each |
 | Source and information grade `source-grading` | component | 9 | mapped |  | 0 of 2 | One mark for how far a source is trusted, one for how likely the claim is |
 | Survey weighting `survey-weighting` | screen | 9 | mapped |  | 0 of 0 | Compares the sample with the population and sets weights, with the effect shown |

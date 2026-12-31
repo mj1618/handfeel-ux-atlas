@@ -92,6 +92,7 @@ The text stays on top. Below it stands one card with "4 of 8" and arrows. "List"
 - [Track changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
 - Alternative to [Underlined corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.
+- Alternative to [Review suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/review-suggested-changes.md) in Business profile editors: Each change somebody suggested is a question, with yours and theirs side by side.
 
 ## Tested by agents, not by people
 

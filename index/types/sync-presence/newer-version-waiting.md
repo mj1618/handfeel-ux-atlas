@@ -84,4 +84,5 @@ The card lies across the bottom with two wide buttons. The page keeps free room 
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - Alternative to [Stale content while refreshing](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/keep-the-old.md) in Loading states: The old rows stay on screen, greyed out, until the new rows replace them.
+- Alternative to [Pull to refresh](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/pull-to-refresh.md) in Loading states: Pull the list down and let go to load what is new. The old rows stay.
 - Alternative to [Unsupported browser notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/unsupported-browser.md) in Error and no-access pages: Says what this browser or screen lacks, how to update, and how to go on elsewhere.

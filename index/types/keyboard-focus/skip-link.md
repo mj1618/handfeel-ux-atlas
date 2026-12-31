@@ -3,7 +3,7 @@
 
 The first Tab shows a link that jumps over the menu to the content.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Websites and apps with a long menu on every page
@@ -72,3 +72,4 @@ The same, for people with a keyboard or a switch. Screen readers on phones reach
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - [Page layouts, grids and sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md): Arrange what is on a page so that the main thing comes first, also on a phone.
 - [Focus after a change](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/focus-after-a-change.md): After delete, errors, load more or a new page, focus goes to the next thing.
+- Alternative to [Page regions for screen readers (landmarks)](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/page-regions.md): The menu, search and content each have a name, so people can jump between them.

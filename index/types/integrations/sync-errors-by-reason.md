@@ -3,7 +3,7 @@
 
 Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, orders and contacts that go to a strict system, looked after by office staff.

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance review form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  /* one answer out of four, all words visible, real radio buttons underneath */
+  .scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border: 1px solid var(--line-field); border-radius: var(--r-md); min-width: 0; }
+  .scale label { position: relative; display: grid; place-content: center; min-height: 34px; padding: 4px; text-align: center; line-height: 18px; cursor: pointer; }
+  .scale label + label { border-left: 1px solid var(--line); }
+  .scale input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .scale label:hover { background: var(--wash-1); }
+  .scale label:first-of-type { border-radius: 7px 0 0 7px; } .scale label:last-of-type { border-radius: 0 7px 7px 0; }
+  .scale label:has(:checked) { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: var(--fw-strong); }
+  .scale label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  .scale[aria-invalid] { border-color: var(--bad); }
+  .goal { padding: var(--sp-6) 0; border-top: 1px solid var(--line); }
+  .goal:first-of-type { margin-top: var(--sp-6); }
+  .goal > .quiet { font-size: var(--fs-14); line-height: 22px; } .goal > .quiet b { color: var(--text); font-weight: var(--fw-strong); }
+  .sides { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-10); margin-top: var(--sp-4); }
+  .by { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); min-height: 24px; } .by b { font-weight: var(--fw-strong); }
+  .said { margin: 0; line-height: 22px; text-wrap: pretty; max-width: 60ch; white-space: pre-line; }
+  .mine { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; } .mine .by { margin: 0; }
+  .ui-textarea { field-sizing: content; min-height: 64px; }
+  .aims { list-style: none; margin: var(--sp-3) 0; padding: 0; } .aims li { display: flex; align-items: center; gap: var(--sp-2); padding: 4px 0; } .aims li > span { flex: 1; min-width: 0; line-height: 22px; } .aims li > .ui-input { flex: 1; min-width: 0; }
+  .bar { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-2); padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); } .bar p { flex: 1; margin: 0; min-width: 0; color: var(--text-muted); }
+  .signs { display: grid; gap: var(--sp-2); margin: var(--sp-3) 0 0; } .signs p { margin: 0; display: flex; gap: var(--sp-2); align-items: flex-start; line-height: 22px; } .signs svg { flex: none; margin-top: 1px; }
+  .solo { max-width: 760px; }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-start; } .top > div { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 760px) { .sides { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } }
+  @media (max-width: 640px) { .wrap { padding-bottom: 0; } .scale label { min-height: 44px; font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="share" data-ui-strict>
+  <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Share your part with Priya?</h2></div>
+  <div class="ui-dialog__body"><p>She sees your ratings and comments today. You can still change them until she signs.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Share with Priya</button></div>
+</dialog>
+<script>
+const WORDS = ['Not met', 'Partly met', 'Met', 'Exceeded'];
+const e = ui.escape, $ = (s, r = document) => r.querySelector(s);
+let state = ui.state; const self = state === 'self-review';
+let view = { 'default': 'write', 'self-review': 'write', 'waiting-for-priya': 'write', shared: 'read', signed: 'read' }[state] || 'write';
+const filled = view === 'read';
+const parts = [
+  { id: 'g1', t: 'Answer support emails within 4 hours', res: '3 h 20 min', rest: 'on average. It was 9 hours in June.',
+    s: [2, 'The evening shift made the difference. October was slower, when two people were away.'], m: [2, 'Steady since August. You planned the evening shift yourself and it holds without me.'] },
+  { id: 'g2', t: 'Cut refund questions to 20 a week', res: '12 a week', rest: 'since September. It was 40 in June.',
+    s: [2, 'I wrote the refund guide because we all answered differently.'], m: filled ? [3, 'Well past the goal, and the shop team now uses your guide too.'] : [null, ''] },
+  { id: 'g3', t: 'Train two new colleagues', res: '1 of 2', rest: 'works alone. Samuel started late, on 23 November.',
+    s: [1, 'Mei-Lin is on her own since October. Samuel still needs help with returns.'], m: filled ? [1, 'Agreed. Samuel’s start was not in your hands. Finish it in January.'] : [null, ''] },
+  { id: 'all', t: 'The half-year overall', res: '', rest: '',
+    s: [2, 'A good half-year. I would like fewer evenings alone and more time for the guide.'], m: filled ? [2, 'You made support calmer and faster. Tell me earlier when it gets too much.'] : [null, ''] }];
+let aims = ['Train Samuel to answer returns alone, by 31 January', 'Hand over two evening shifts a week, by 28 February'];
+const page = $('#page');
+if (self) parts.forEach((p, i) => { p.m = i ? [null, ''] : p.s; });
+
+function scale(p) {
+  return `<div class="scale" role="radiogroup" aria-label="Your rating: ${e(p.t)}" id="r-${p.id}">${WORDS.map((w, i) =>
+    `<label><input type="radio" name="${p.id}" value="${i}" ${p.m[0] === i ? 'checked' : ''}>${w}</label>`).join('')}</div>
+    <p class="ui-error" id="re-${p.id}" hidden><i data-ui-icon="alert sm"></i><span>Choose a rating</span></p>`;
+}
+const face = who => who === 'P' ? '<span class="ui-avatar ui-avatar--sm ui-avatar--2" aria-hidden="true">PR</span>' : '<span class="ui-avatar ui-avatar--sm ui-avatar--5" aria-hidden="true">GN</span>';
+function part(p) {
+  const late = state === 'waiting-for-priya';
+  const left = self ? '' : late ? `<div><p class="by">${face('P')}<span>Priya</span></p><p class="quiet">Not sent yet</p></div>` :
+    `<div><p class="by">${face('P')}<span>Priya: <b>${WORDS[p.s[0]]}</b></span></p><p class="said">${e(p.s[1])}</p></div>`;
+  const right = view === 'read' ? `<div><p class="by">${face('G')}<span>${state === 'signed' ? 'Grace' : 'You'}: <b>${WORDS[p.m[0]]}</b></span></p><p class="said">${e(p.m[1])}</p></div>` :
+    `<div class="mine">${self ? '' : `<p class="by">${face('G')}<span>You</span></p>`}${scale(p)}
+      <div class="ui-field"><label class="ui-label" for="c-${p.id}">Comment <span class="ui-label__hint" id="ch-${p.id}"></span></label>
+      <textarea class="ui-textarea" id="c-${p.id}" data-c="${p.id}" rows="2" aria-describedby="ce-${p.id}">${e(p.m[1])}</textarea>
+      <p class="ui-error" id="ce-${p.id}" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>`;
+  return `<section class="goal" data-part="${p.id}" aria-labelledby="t-${p.id}"><h2 class="h2" id="t-${p.id}">${e(p.t)}</h2>
+    ${p.res ? `<p class="quiet"><b>${p.res}</b> ${e(p.rest)}</p>` : ''}
+    <div class="${self ? '' : 'sides'}" ${self ? 'style="margin-top:var(--sp-4)"' : ''}>${left}${right}</div></section>`;
+}
+function aimList() {
+  const box = $('#aims'); if (!box) return;
+  box.innerHTML = aims.map((a, i) => `<li><span>${e(a)}</span>${view === 'read' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-drop="${i}" aria-label="Remove: ${e(a)}"><i data-ui-icon="x sm"></i></button>`}</li>`).join('');
+}
+function draw() {
+  const lead = {
+    'default': 'July to December 2026. Priya sent her part on 18 December. Yours is due Friday 8 January.',
+    'self-review': 'July to December 2026. Grace writes hers too. You see each other’s when both are in.',
+    'waiting-for-priya': 'July to December 2026. Due Friday 8 January.',
+    shared: 'July to December 2026. Shared with Priya today.', signed: 'July to December 2026. Finished on 28 December.' }[state] || '';
+  const status = state === 'shared' ? '<span class="ui-status ui-status--part">Waiting for Priya to sign</span>' : state === 'signed' ? '<span class="ui-status ui-status--done">Signed by both</span>' : '';
+  page.classList.toggle('solo', self); if (self) page.style.maxWidth = '760px';
+  page.innerHTML = `<header class="top"><div><h1 class="h1" tabindex="-1">${self ? 'Your half-year review' : 'Priya’s half-year review'}</h1><p class="lead">${lead}</p></div>${status}</header>
+    ${state === 'waiting-for-priya' ? `<div class="ui-alert" style="margin-top:var(--sp-5)"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Priya has not sent her part</p><p>You can write now. You can share when hers is in, so neither copies the other.</p></div><button class="ui-btn ui-btn--sm" data-remind>Remind Priya</button></div>` : ''}
+    ${parts.map(part).join('')}
+    <section class="goal" aria-labelledby="t-aims"><h2 class="h2" id="t-aims">Goals until June</h2><ul class="aims" id="aims"></ul>
+    ${view === 'read' ? '' : `<form id="add" class="ui-row"><input class="ui-input" id="aim" aria-label="Add a goal" placeholder="Add a goal, with a date" autocomplete="off"><button class="ui-btn ui-btn--lg">Add</button></form>`}</section>
+    ${state === 'signed' ? `<section class="goal"><h2 class="h2">Signed</h2><div class="signs"><p>${ui.icon('check')}<span>Grace Nakamura, today, 9:20 am</span></p><p>${ui.icon('check')}<span>Priya Raghunathan, today, 2:05 pm<br><span class="quiet">“I agree. Please note that I asked for help in October.”</span></span></p></div></section>` : ''}
+    ${view === 'write' ? `<div class="bar" data-ui-foot><p id="left" role="status"></p><button class="ui-btn ui-btn--primary" id="send">${self ? 'Send to Grace' : 'Share with Priya'}</button></div>` :
+      state === 'shared' ? `<div class="bar" data-ui-foot><p>You can change it until she signs.</p><button class="ui-btn" id="change">Change my part</button></div>` : ''}`;
+  aimList(); parts.forEach(hint); left();
+}
+/* a rating that differs from hers asks for a reason */
+function hint(p) {
+  const h = $('#ch-' + p.id); if (!h) return;
+  const differs = !self && state !== 'waiting-for-priya' && p.m[0] !== null && p.m[0] !== p.s[0];
+  p.why = differs; h.textContent = differs ? `Priya said ${WORDS[p.s[0]]}. Say why you differ` : 'Optional';
+}
+function left() {
+  const el = $('#left'); if (!el) return;
+  const n = parts.filter(p => p.m[0] === null).length;
+  el.textContent = n ? `${n} ${n === 1 ? 'rating' : 'ratings'} to go. Saved.` : 'All rated. Saved.';
+}
+const err = (id, text) => { const x = $('#' + id); x.hidden = !text; if (text) x.querySelector('span').textContent = text; };
+page.addEventListener('change', ev => {
+  const p = parts.find(x => x.id === ev.target.name); if (!p) return;
+  p.m[0] = +ev.target.value; $('#r-' + p.id).removeAttribute('aria-invalid'); err('re-' + p.id, ''); hint(p); left();
+  if (!p.why) { err('ce-' + p.id, ''); $('#c-' + p.id).removeAttribute('aria-invalid'); }
+});
+page.addEventListener('input', ev => {
+  const p = parts.find(x => x.id === ev.target.dataset.c); if (!p) return;
+  p.m[1] = ev.target.value; if (p.m[1].trim()) { err('ce-' + p.id, ''); ev.target.removeAttribute('aria-invalid'); }
+});
+page.addEventListener('submit', ev => { ev.preventDefault(); const i = $('#aim'), v = i.value.trim(); if (!v) { i.focus(); return; } aims.push(v); i.value = ''; aimList(); i.focus(); ui.say('Added'); });
+page.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.drop) { const i = +b.dataset.drop, gone = aims.splice(i, 1)[0]; aimList(); $('#aim').focus(); ui.toast('Goal removed', { action: 'Undo', onAction() { aims.splice(i, 0, gone); aimList(); } }); }
+  if ('remind' in b.dataset) { b.className = 'ui-btn ui-btn--sm ui-btn--done'; b.innerHTML = ui.icon('check') + 'Reminded'; b.setAttribute('aria-disabled', 'true'); }
+  if (b.id === 'change') { state = 'default'; view = 'write'; draw(); $('h1').focus(); scrollTo(0, 0); }
+  if (b.id === 'send') {
+    let first;
+    for (const p of parts) {
+      if (p.m[0] === null) { $('#r-' + p.id).setAttribute('aria-invalid', 'true'); err('re-' + p.id, 'Choose a rating'); first ||= $('#r-' + p.id + ' input'); }
+      else if (p.why && !p.m[1].trim()) { const c = $('#c-' + p.id); c.setAttribute('aria-invalid', 'true'); err('ce-' + p.id, 'Priya rated this differently. Say in a sentence why.'); first ||= c; }
+    }
+    if (first) { first.focus(); first.closest('.goal').scrollIntoView({ block: 'center' }); return; }
+    if (state === 'waiting-for-priya') { ui.toast('You can share when Priya has sent hers. Your part is saved.'); return; }
+    if (self) { done('Sent to Grace', 'You see her part when it is in, by Friday 8 January. Until then you can still change yours.'); return; }
+    ui.open('share', b);
+  }
+});
+function done(t, s) {
+  page.innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h1 class="h1" tabindex="-1">${t}</h1><p>${s}</p><div class="ui-empty__actions"><button class="ui-btn" id="change2">Change my part</button></div></div>`;
+  $('#change2').onclick = () => { draw(); $('h1').focus(); }; $('h1').focus(); scrollTo(0, 0);
+}
+$('#share').addEventListener('close', () => { if ($('#share').returnValue !== 'yes') return; showShared(); });
+function showShared() {
+  page.innerHTML = `<header class="top"><div><h1 class="h1" tabindex="-1">Priya’s half-year review</h1><p class="lead">July to December 2026. Shared with Priya today.</p></div><span class="ui-status ui-status--part">Waiting for Priya to sign</span></header>` +
+    parts.map(p => `<section class="goal"><h2 class="h2">${e(p.t)}</h2>${p.res ? `<p class="quiet"><b>${p.res}</b> ${e(p.rest)}</p>` : ''}<div class="sides"><div><p class="by">${face('P')}<span>Priya: <b>${WORDS[p.s[0]]}</b></span></p><p class="said">${e(p.s[1])}</p></div><div><p class="by">${face('G')}<span>You: <b>${WORDS[p.m[0]]}</b></span></p><p class="said">${e(p.m[1]) || '<span class="quiet">No comment</span>'}</p></div></div></section>`).join('') +
+    `<section class="goal"><h2 class="h2">Goals until June</h2><ul class="aims">${aims.map(a => `<li><span>${e(a)}</span></li>`).join('')}</ul></section><div class="bar" data-ui-foot><p>You can change it until she signs.</p><button class="ui-btn" id="again">Change my part</button></div>`;
+  $('#again').onclick = () => { draw(); $('h1').focus(); scrollTo(0, 0); }; scrollTo(0, 0); $('h1').focus({ preventScroll: true });
+}
+draw();
+</script>
+</body>
+</html>

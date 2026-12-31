@@ -87,6 +87,7 @@ Each set is a block: names, result, two buttons side by side. Merge all is a wid
 - [Tag table with bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/tag-table-bulk-actions.md): All tags in one table with their use. Tick several to merge or delete, press a name to rename it.
 - [Duplicate review list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [Delete a status and move its tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-settings/delete-status-move-tasks.md) in Project settings: Deleting a value in use asks where its records go: all to one, each on its own, or left empty.
 
 ## Tested by agents, not by people
 

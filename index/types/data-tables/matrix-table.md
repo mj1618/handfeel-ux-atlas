@@ -83,3 +83,5 @@ Still a matrix. Shop names stand upright, columns are 46 px wide, the product na
 - [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Pivot table](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables/two-directions.md) in Tree and pivot tables: Choose what goes down and what goes across. Each crossing shows the figure for both.
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Alternative to [Plans and features grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/plan-feature-grid.md) in Plans and prices setup: Plans are columns, features are rows; tick or type what each plan gets.
+- Alternative to [Price grid by customer group](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-grid.md) in Price lists: Products are rows, customer groups are columns; type prices like in a spreadsheet.

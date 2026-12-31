@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One profile, many listings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .pic { display: block; width: 100%; height: 100%; }
+  .k0 { fill: color-mix(in oklab, var(--c1) 16%, var(--surface)); } .k1 { fill: color-mix(in oklab, var(--c1) 38%, var(--surface)); } .k2 { fill: color-mix(in oklab, var(--c1) 78%, var(--text)); }
+  .k3 { fill: color-mix(in oklab, var(--c3) 45%, var(--surface)); } .k4 { fill: var(--surface); } .k5 { fill: color-mix(in oklab, var(--text) 14%, var(--surface)); } .k6 { fill: color-mix(in oklab, var(--text) 70%, var(--surface)); }
+  .logo { display: grid; place-items: center; width: 64px; height: 64px; border: 3px solid var(--surface); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .logo svg { width: 100%; height: 100%; }
+  .hrs { display: grid; } .hrs__row { display: flex; flex-wrap: wrap; align-items: center; min-height: 40px; gap: 2px var(--sp-3); } .hrs__row > .ui-choice { flex: 1 1 112px; }
+  .hrs__t { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; } .hrs__t[hidden] { display: none; } .hrs__t .ui-select { width: 108px; } .hrs__row .ui-error { flex-basis: 100%; margin: 0; }
+  .hrs__s { display: none; }
+  @media (max-width: 640px) { .hrs__row { min-height: 52px; } .hrs__row > .ui-choice { flex: 0 0 66px; } .hrs__t { flex: 1; gap: 6px; } .hrs__t select { padding-inline: 8px 20px; } .hrs__row { column-gap: var(--sp-2); } .hrs__t .ui-select { flex: 1; width: auto; min-width: 0; } .hrs__l { display: none; } .hrs__s { display: inline; } }
+  .ui-page { max-width: 1080px; margin-inline: auto; }
+  td .ui-icon { width: 16px; height: 16px; vertical-align: -3px; } .ok { color: var(--text-muted); } .none { color: var(--text-muted); font-size: var(--fs-13); } .old { color: var(--bad); font-weight: var(--fw-medium); white-space: nowrap; } .way { color: var(--text-muted); white-space: nowrap; font-size: var(--fs-13); }
+  .place { min-height: 24px; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .place:hover { text-decoration: underline; } .act { text-align: right; } @media (min-width: 701px) { tr.is-bad td { background: color-mix(in oklab, var(--bad) 5%, var(--surface)); } }
+  td.phone { display: none; }
+  .cmp { display: grid; gap: var(--sp-4); margin: 0; } .cmp > div { display: grid; gap: 2px; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .cmp dt { font-weight: var(--fw-medium); } .cmp dd { margin: 0; overflow-wrap: anywhere; } .cmp .wrong { color: var(--bad); }
+  dialog .ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; }
+  @media (max-width: 700px) { td.phone { display: revert; } td.phone .ok { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); } .place { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="change">Change details</button></div>
+    <p class="ui-pagehead__lead">Change your details once. We send them to every place.</p></header>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Place</th><th>Name</th><th>Hours</th><th>Phone</th><th>Suburbs</th><th>Pictures</th><th><span class="ui-sr">What to do</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="search"></i><h3>Not listed anywhere yet</h3><p>We can put Kerr & Daughters Plumbing on 8 maps and directories. It takes a few minutes.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="start">Send to 8 places</button></div></div>
+</main>
+<dialog class="ui-dialog" id="dlg" data-ui-strict><form id="df" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change details</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="dn">Business name</label><input class="ui-input" id="dn" maxlength="75"><p class="ui-error" id="dn-e" hidden><span>Write the name customers know you by</span></p></div><div class="ui-field"><label class="ui-label" for="dp">Phone</label><input class="ui-input" id="dp" type="tel"><p class="ui-error" id="dp-e" hidden><span>Write it with the area code, such as (03) 5550 4182</span></p></div><div><p class="ui-label" style="margin:0 0 var(--sp-1)">Opening hours</p><div id="dh"></div></div><p class="ui-small ui-muted" id="goes" role="status" style="margin:0"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send to 8 places</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="one"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="sign"><form id="sf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Connect Reviewbook again</h2></div><div class="ui-dialog__body"><p style="margin:0">Your permission ended on 20 December. Reviewbook opens in a new window and asks if we may update your listing.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Open Reviewbook</button></div></form></dialog>
+<script>
+const PICS = { shop: 'The shop from the street', van: 'Our van', bath: 'A finished bathroom', boiler: 'A new hot water unit' };
+const SUBURBS = ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy', 'Preston', 'Thornbury', 'Pascoe Vale', 'Moonee Ponds', 'Essendon', 'Parkville', 'Collingwood'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const day = (on, a, b) => ({ on, a, b });
+const SAVED = () => ({ name: 'Kerr & Daughters Plumbing', kind: 'Plumber', phone: '(03) 5550 4182', web: 'kerrplumbing.example', address: '18 Tanner Lane, Brunswick VIC 3056',
+  hours: [day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 450, 1020), day(1, 480, 720), day(0, 540, 1020)], newYear: 'closed',
+  area: ['Brunswick', 'Coburg', 'Northcote', 'Carlton', 'Fitzroy'], about: 'Blocked drains, hot water and new bathrooms. A family firm in Brunswick since 1998. We ring half an hour before we arrive.', cover: 'shop', photos: ['shop', 'van', 'bath'] });
+const time = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+const span = (h) => (h.on ? `${time(h.a)} to ${time(h.b)}` : 'Closed');
+const hoursLines = (hours) => { const out = []; hours.forEach((h, i) => { const last = out.at(-1); if (last && last.text === span(h)) last.to = i; else out.push({ from: i, to: i, text: span(h) }); }); return out.map((l) => [l.from === l.to ? DAYS[l.from] : `${DAYS[l.from]} to ${DAYS[l.to]}`, l.text]); };
+// The demo is always Monday 28 December, 10:20 am.
+const openNow = (hours) => { const h = hours[0]; return h.on && h.a <= 620 && h.b > 620 ? `Open until ${time(h.b)}` : 'Closed now'; };
+const list = (a, max = 3) => (a.length <= max + 1 ? a.join(', ').replace(/, ([^,]*)$/, ' and $1') : `${a.slice(0, max).join(', ')} and ${a.length - max} more`);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const times = (v) => Array.from({ length: 33 }, (_, i) => 360 + i * 30).map((m) => `<option value="${m}"${m === v ? ' selected' : ''}>${time(m)}</option>`).join('');
+function hoursEditor(box, hours, changed) {
+  box.classList.add('hrs');
+  box.innerHTML = hours.map((h, i) => `<div class="hrs__row" data-i="${i}"><label class="ui-choice"><input class="ui-check" type="checkbox" aria-label="Open on ${LONG[i]}"${h.on ? ' checked' : ''}><span aria-hidden="true"><span class="hrs__l">${LONG[i]}</span><span class="hrs__s">${DAYS[i]}</span></span></label><span class="hrs__t"><span class="ui-select ui-select--sm"><select data-k="a" aria-label="${LONG[i]} opens">${times(h.a)}</select></span><span class="ui-muted">to</span><span class="ui-select ui-select--sm"><select data-k="b" aria-label="${LONG[i]} closes">${times(h.b)}</select></span></span><span class="hrs__c ui-muted">Closed</span><p class="ui-error" hidden><span>Closing has to be later than opening</span></p></div>`).join('');
+  const show = (row) => { const h = hours[row.dataset.i], bad = h.on && h.b <= h.a; row.querySelector('.hrs__t').hidden = !h.on; row.querySelector('.hrs__c').hidden = !!h.on; row.querySelector('.ui-error').hidden = !bad; row.querySelector('[data-k="b"]').setAttribute('aria-invalid', bad); };
+  box.querySelectorAll('.hrs__row').forEach(show);
+  box.onchange = (e) => { const row = e.target.closest('.hrs__row'), h = hours[row.dataset.i]; if (e.target.type === 'checkbox') h.on = e.target.checked ? 1 : 0; else h[e.target.dataset.k] = +e.target.value; show(row); changed?.(); };
+}
+const hoursBad = (hours) => hours.some((h) => h.on && h.b <= h.a);
+const $ = (id) => document.getElementById(id), esc = ui.escape, COLS = ['name', 'hours', 'phone', 'area', 'photos'], WORD = { name: 'name', hours: 'hours', phone: 'phone', area: 'suburbs', photos: 'pictures' };
+let b, d, places, timers = [];
+const row = (id, name, kind, days, no = [], more = {}) => ({ id, name, kind, days, on: true, note: '', cells: Object.fromEntries(COLS.map((c) => [c, no.includes(c) ? 'none' : 'ok'])), ...more });
+const START = () => [
+  row('local', 'Local Pages', 'Directory', 0, ['photos'], { bad: 'hours', there: '9 am to 5 pm, Monday to Friday', why: 'Local Pages changed the hours on 14 December, after a customer wrote to them.' }),
+  row('review', 'Reviewbook', 'Reviews', 0, ['area'], { signin: true, bad: 'phone', there: '(03) 5550 4100', why: 'Your permission ended on 20 December, so nothing can be sent.' }),
+  row('way', 'Wayline Maps', 'Map app', 0), row('city', 'Cityfinder', 'Search', 3), row('near', 'Nearby Trades', 'Directory', 0), row('drive', 'DriveNav', 'Maps in cars', 3, ['photos', 'area']), row('voice', 'Hello Home', 'Voice assistant', 0, ['photos', 'area']), row('street', 'Street Guide', 'Directory', 0, ['area'])];
+const fix = (p) => { if (p.bad) p.cells[p.bad] = 'old'; return p; };
+const wrong = (p) => p.on && Object.values(p.cells).includes('old');
+const CELL = { ok: `<span class="ok">${ui.icon('check')}<span class="ui-sr">Right</span></span>`, none: '<span class="none">Not shown</span>', off: '<span class="none">Off</span>' };
+function draw() {
+  const w = places.filter(wrong).length, going = places.some((p) => Object.values(p.cells).includes('go'));
+  $('t').textContent = going ? 'Sending your details' : w ? `${w} of ${places.length} places show old details` : 'Every place shows the right details';
+  $('rows').innerHTML = places.map((p) => { const bad = wrong(p), old = COLS.filter((c) => p.cells[c] === 'old'), go = COLS.some((c) => p.cells[c] === 'go'), late = COLS.find((c) => p.cells[c] === 'late');
+    const cell = (c) => { const v = p.on ? p.cells[c] : 'off'; return v === 'old' ? `<span class="old">Old ${WORD[c]}</span>` : v === 'go' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Sending"></span>' : v === 'late' ? '<span class="way">By Thu 31 Dec</span>' : CELL[v]; };
+    return `<tr class="${bad ? 'is-bad' : ''}" data-id="${p.id}"><td data-m="title"><button class="place" data-open="${p.id}">${p.name}</button><br><span class="ui-small ui-muted">${p.kind}</span></td>${COLS.map((c) => `<td>${cell(c)}</td>`).join('')}<td class="phone" data-m="status">${!p.on ? '<span class="none">Not sending</span>' : bad ? `<span class="old">Old ${old.map((c) => WORD[c]).join(', ')}</span>` : go ? 'Sending' : late ? '<span class="way">Live by Thu 31 Dec</span>' : `<span class="ok">${ui.icon('check')} Right</span>`}</td><td class="act" data-m="end">${bad ? `<button class="ui-btn ui-btn--sm" data-fix="${p.id}">${p.signin ? 'Connect again' : 'Send ours again'}</button>` : ''}</td></tr>`; }).join('');
+}
+function send(p, cols) { cols = cols.filter((c) => p.cells[c] !== 'none'); if (!cols.length || !p.on) return; cols.forEach((c) => { p.cells[c] = 'go'; }); draw(); timers.push(setTimeout(() => { cols.forEach((c) => { p.cells[c] = p.days ? 'late' : 'ok'; }); draw(); if (!places.some((x) => Object.values(x.cells).includes('go'))) ui.say($('t').textContent); }, 900 + Math.random() * 1600)); }
+function repair(id) { const p = places.find((x) => x.id === id); if (p.signin) return ui.open('sign'); ui.close('one'); send(p, COLS.filter((c) => p.cells[c] === 'old')); $('rows').querySelector(`[data-open="${id}"]`).focus(); ui.toast(`Sent to ${p.name}`); }
+$('sf').onsubmit = (e) => { e.preventDefault(); const p = places.find((x) => x.signin); p.signin = false; ui.close('sign'); ui.close('one'); send(p, COLS.filter((c) => p.cells[c] === 'old')); ui.toast('Reviewbook is connected again'); queueMicrotask(() => $('rows').querySelector(`[data-open="${p.id}"]`).focus()); };
+function detail(id) { const p = places.find((x) => x.id === id), mine = { name: b.name, hours: hoursLines(b.hours).map((l) => l.join(' ')).join('<br>'), phone: b.phone, area: list(b.area, 9), photos: `${b.photos.length} pictures` };
+  $('one-t').textContent = p.name;
+  $('one-b').innerHTML = `${wrong(p) ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p>${p.why}</p></div></div>` : ''}<dl class="cmp">${COLS.map((c) => { const v = p.cells[c], label = { name: 'Name', hours: 'Hours', phone: 'Phone', area: 'Suburbs', photos: 'Pictures' }[c]; return `<div><dt>${label}</dt>${v === 'none' ? `<dd class="ui-muted">${p.name} does not show this</dd>` : v === 'old' ? `<dd class="wrong">There: ${p.there}</dd><dd>Yours: ${mine[c]}</dd>` : `<dd>${mine[c]}</dd>${v === 'late' ? `<dd class="ui-small ui-muted">Sent. ${p.name} puts it live by Thursday 31 December.</dd>` : ''}`}</div>`; }).join('')}</dl><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" ${p.on ? 'checked' : ''}><span class="ui-choice__text"><span>Send my details here</span><span class="ui-small ui-muted">Off leaves the listing as it is now</span></span></label>`;
+  $('one-f').innerHTML = wrong(p) ? `<button class="ui-btn ui-btn--primary" data-fix="${id}">${p.signin ? 'Connect again' : 'Send ours again'}</button>` : '<button class="ui-btn" data-ui-close>Done</button>';
+  $('on').onchange = () => { p.on = $('on').checked; draw(); $('one-f').innerHTML = '<button class="ui-btn" data-ui-close>Done</button>'; ui.toast(p.on ? `Sending to ${p.name} again` : `${p.name} keeps what it shows now`); }; ui.open('one'); }
+document.addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'), o = e.target.closest('[data-open]'); if (f) repair(f.dataset.fix); else if (o) detail(o.dataset.open); });
+const changed = () => ['name', 'phone', 'hours'].filter((k) => JSON.stringify(b[k]) !== JSON.stringify(d[k]));
+function goes() { const c = changed(), n = places.filter((p) => p.on && !p.signin).length; $('send').textContent = `Send to ${n} places`; $('goes').textContent = c.length ? `${c.map((k) => WORD[k]).join(', ').replace(/^./, (x) => x.toUpperCase()).replace(/, ([^,]*)$/, ' and $1')} will change. Most places show it within minutes, Cityfinder and DriveNav by Thursday.${places.some((p) => p.signin) ? ' Reviewbook gets it when you connect again.' : ''}` : 'Nothing changed yet.'; }
+$('change').onclick = () => { d = clone(b); $('dn').value = d.name; $('dp').value = d.phone; ['dn', 'dp'].forEach((i) => { $(i).removeAttribute('aria-invalid'); $(`${i}-e`).hidden = true; }); hoursEditor($('dh'), d.hours, goes); goes(); ui.open('dlg'); };
+$('dn').oninput = () => { d.name = $('dn').value; goes(); }; $('dp').oninput = () => { d.phone = $('dp').value; goes(); };
+$('df').onsubmit = (e) => { e.preventDefault(); const c = changed(), no = [['dn', !d.name.trim()], ['dp', (d.phone.match(/\d/g) ?? []).length < 10]]; no.forEach(([i, x]) => { $(i).setAttribute('aria-invalid', x); $(`${i}-e`).hidden = !x; }); const first = no.find((x) => x[1]); if (first) return $(first[0]).focus(); if (hoursBad(d.hours)) return $('dh').querySelector('[aria-invalid="true"]').focus(); if (!c.length) return ui.close('dlg'); b = clone(d); ui.close('dlg'); places.forEach((p) => { if (p.signin) c.forEach((k) => { if (p.cells[k] === 'ok') { p.cells[k] = 'old'; } }); else send(p, c); }); draw(); };
+$('start').onclick = () => { places = START().map((p) => ({ ...p, signin: false })); show(true); places.forEach((p) => send(p, COLS)); $('t').tabIndex = -1; $('t').focus(); };
+function show(any) { $('wrap').hidden = !any; $('empty').hidden = any; $('change').hidden = !any; if (any) draw(); else $('t').textContent = 'Listings'; }
+document.addEventListener('ui:state', () => { const s = ui.state; timers.forEach(clearTimeout); b = SAVED(); places = START().map(fix);
+  if (s === 'all-right') places = START();
+  if (s === 'sending') { places = START(); places.forEach((p, i) => { if (p.cells.hours !== 'none') p.cells.hours = p.days ? 'late' : i % 2 ? 'ok' : 'go'; }); }
+  show(s !== 'not-listed'); if (s === 'one-listing') queueMicrotask(() => detail('local')); });
+</script>
+</body>
+</html>

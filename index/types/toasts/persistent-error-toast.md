@@ -3,7 +3,7 @@
 
 An error stays until you retry or close it, and is kept in a Messages list.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md
 Rebuild it with the product's own components. 
 
 - Best for: Apps that save in the background, so an error can come after the person has moved on.

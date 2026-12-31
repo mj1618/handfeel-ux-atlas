@@ -80,3 +80,4 @@ The same, with a handle of 24 px in a row of 44 px, and labels in a 44 px row th
 - [Preset amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Segmented controls and toggles](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
 - [Radio button list](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Draggable price tiers](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-setup/draggable-tiers.md) in Plans and prices setup: Drag the lines between blocks to move where each price starts.

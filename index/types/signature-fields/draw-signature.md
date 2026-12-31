@@ -81,11 +81,11 @@ The box is 240 px high and takes the full width. Leave 16 px at both sides so th
 - kiosk: A signing pad at the counter with the amount above the line.
 - watch: No drawing: a double press and the wrist lock confirm.
 - Equivalent to [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
-- Equivalent to [Consent form with signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/consent-and-sign.md) in Patient registration and requests: Read what is done and what can go wrong, tick what is true, and sign beside it.
 
 ## Also consider
 
 - [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-type-or-upload.md): Three tabs above one field: draw it, type your name, or add a picture.
 - [Type your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/type-signature.md): Type your name and see it as a signature. Choose a style if you like.
 - [Quote with e-signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/read-and-sign.md) in Quotes and approvals by customers: One page with the work and the price, and a box beside it to type or draw a signature.
+- Alternative to [Service report with customer signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets/customer-sign-off.md) in Job sheets: A clean report for the customer: what was done, photos, price, and a box to sign beside it.
 - Alternative to [Saved signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/saved-signature.md): Your signature from last time is already there. One press signs.

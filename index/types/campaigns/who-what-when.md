@@ -3,7 +3,7 @@
 
 One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters, offers and announcements that one person sends a few times a month.
@@ -90,6 +90,7 @@ One column. The parts come first, the preview below them. Send a test and Review
 - phone: The same five parts in one column with the last look as a sheet: complete, but most people only check and schedule there.
 - watch: Only the last look: name, number of people, time, and Schedule or Not yet. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - tablet: Parts and preview side by side when held sideways, as on a computer. See [Undo on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/confirmations-on-tablet/component.json): Tap the page with two fingers to undo and three to redo, while a line of text names what came back. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/confirmations-on-tablet/)
+- Equivalent to [Subject and preview text with inbox preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/subject-and-preview-line.md): Two fields beside a mock inbox: see the cut-off on a phone, and test two versions.
 
 ## Also consider
 
@@ -99,4 +100,3 @@ One column. The parts come first, the preview below them. Send a test and Review
 - [Send later and undo send](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 - Alternative to [A/B test setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/experiments-rollouts/ab-test-setup.md) in A/B tests and feature rollouts: Set two versions, their shares, what decides and how long, with the test in words beside it.
 - Alternative to [Ad campaign on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders/ad-campaign-one-page.md) in Customer journey builders: Goal, people, budget and ad on one page, with the ad and an estimate beside them.
-- Alternative to [SMS composer](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/sms-composer.md) in Post and broadcast composers: Counts letters, parts and price while you write a text to many people.

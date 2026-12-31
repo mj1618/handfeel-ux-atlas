@@ -3,7 +3,7 @@
 
 Press the topics you like; your home page fills with more of the same.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md
 Rebuild it with the product's own components. 
 
 - Best for: Things to read, watch, learn or buy, where the first page is a choice out of thousands

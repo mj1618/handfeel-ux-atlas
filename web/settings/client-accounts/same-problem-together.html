@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same problem, many clients</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 780px; margin-inline: auto; }
+  .p { padding: var(--sp-5) 0 var(--sp-6); border-top: 1px solid var(--line); } .p h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .p h2:focus { outline: 0; } .p > p { margin: 2px 0 var(--sp-3); color: var(--text-muted); }
+  .p ul { margin: 0; padding: 0; list-style: none; } .p li { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; } .p li label { display: grid; grid-template-columns: 20px minmax(140px, 240px) minmax(0, 1fr); gap: 0 var(--sp-3); align-items: center; flex: 1; min-width: 0; cursor: pointer; } .p li b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .p li .ui-icon { flex: none; width: 20px; }
+  .res { display: grid; grid-template-columns: 20px minmax(140px, 240px) minmax(0, 1fr); gap: 0 var(--sp-3); align-items: center; flex: 1; } .res .good { color: var(--good); } .res .no { color: var(--bad); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .mail { margin-top: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .mail p { margin: 0 0 var(--sp-2); } .mail p:last-child { margin: 0; }
+  .done { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .done .ui-icon { color: var(--good); } .done span { flex: 1; }
+  @media (max-width: 640px) { .p li label, .res { grid-template-columns: 24px minmax(0, 1fr); padding: 6px 0; } .p li label > :last-child, .res > :last-child { grid-column: 2; } .acts .ui-btn--primary, .acts .ui-btn { flex: 1 1 100%; } .p h2 { font-size: var(--fs-16); line-height: 1.4; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="t" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="list"></div>
+  <div class="ui-empty" id="clear" hidden><i data-ui-art="done"></i><h3>Nothing to fix</h3><p>All 18 accounts were checked at 10:15 am. When something breaks, it turns up here.</p></div>
+</main>
+<script>
+const c = (id, name, group, plan, who, extra = 0, why = '') => ({ id, name, group, plan, who, extra, why });
+const CLIENTS = () => [
+  c('okafor', 'Okafor Dental', 'Clinics', 'Standard', 'Priya'), c('northside', 'Northside Physio', 'Clinics', 'Plus', 'Priya', 1840, '460 text reminders'), c('greenway', 'Greenway Vets', 'Clinics', 'Standard', 'Rosa'),
+  c('lindqvist', 'Lindqvist Eye Care', 'Clinics', 'Standard', 'Rosa'), c('marsh', 'Marsh Road Medical Centre and Day Surgery', 'Clinics', 'Plus', 'Priya', 3120, '780 text reminders'), c('tamsin', 'Tamsin Podiatry', 'Clinics', 'Basic', 'Rosa'), c('halden', 'Halden Chiropractic', 'Clinics', 'Basic', 'Priya'),
+  c('harlow', 'Harlow Florists', 'Shops', 'Standard', 'Malik'), c('pellrowe', 'Pellrowe Books', 'Shops', 'Basic', 'Malik'), c('duarte', 'Duarte Bakery', 'Shops', 'Basic', 'Malik'), c('foster', 'Foster & Finch Homewares', 'Shops', 'Plus', 'Malik', 1200, '6,000 more emails'), c('juniper', 'Juniper Street Hair', 'Shops', 'Standard', 'Rosa'), c('castellan', 'Castellan Cycles', 'Shops', 'Plus', 'Malik'),
+  c('ashby', 'Ashby Electrical', 'Trades', 'Standard', 'Rosa'), c('brightline', 'Brightline Roofing', 'Trades', 'Standard', 'Rosa'), c('vance', 'Vance Garden Care', 'Trades', 'Basic', 'Malik'), c('oriel', 'Oriel Painting', 'Trades', 'Basic', 'Priya'), c('kerr', 'Kerr & Daughters Plumbing', 'Trades', 'Standard', 'Priya')];
+// The day is always Monday 28 December. Soonest harm first.
+const TROUBLE = () => [
+  { id: 'okafor', kind: 'card', what: 'Card declined, $89.00', then: 'Website goes offline on Sunday 3 January' },
+  { id: 'harlow', kind: 'domain', what: 'Domain ends on Wednesday', then: 'harlowflorists.example stops on 30 December' },
+  { id: 'ashby', kind: 'form', what: 'Contact form is broken', then: 'No messages since Saturday' },
+  { id: 'northside', kind: 'asks', what: '14 booking requests wait', then: 'The oldest is 5 days old' },
+  { id: 'duarte', kind: 'card', what: 'Card declined, $49.00', then: 'Website goes offline on Wednesday 6 January' },
+  { id: 'castellan', kind: 'card', what: 'Card declined, $149.00', then: 'Website goes offline on Thursday 7 January' },
+  { id: 'foster', kind: 'domain', what: 'Domain ends next week', then: 'fosterandfinch.example stops on 6 January' },
+  { id: 'harlow', kind: 'asks', what: '6 booking requests wait', then: 'The oldest is 3 days old' }];
+const $ = (id) => document.getElementById(id), esc = ui.escape, NAME = Object.fromEntries(CLIENTS().map((x) => [x.id, x.name]));
+const many = (n, one, more) => (n === 1 ? one : more.replace('#', n));
+const KIND = {
+  card: { title: (n) => many(n, '1 card was declined', '# cards were declined'), why: 'Their websites go offline one by one, the first on Sunday.', act: (n) => many(n, 'Ask 1 for a new card', 'Ask # for a new card'), ok: 'Asked just now', end: (n) => `${many(n, '1 client', '# clients')} asked for a new card`, mail: ['Your card was declined', 'Hello {name}, the card for your website was declined. Please add a new one, so that the site stays online: billing.brightwell.example'] },
+  domain: { title: (n) => many(n, '1 domain is about to end', '# domains are about to end'), why: '$24 each for a year, on your bill.', act: (n) => many(n, 'Renew 1 for $24', `Renew # for $${n * 24}`), ok: 'Renewed to December 2027', end: (n) => many(n, '1 domain renewed', '# domains renewed') },
+  form: { title: (n) => many(n, '1 contact form is broken', '# contact forms are broken'), why: 'It lost its email address in Saturday’s update.', act: (n) => many(n, 'Repair 1 form', 'Repair # forms'), ok: 'Repaired and tested', end: (n) => many(n, '1 contact form repaired', '# contact forms repaired') },
+  asks: { title: (n) => many(n, '1 client has not answered bookings', '# clients have not answered bookings'), why: 'People wait 3 days and more for an answer.', act: (n) => many(n, 'Remind 1 client', 'Remind # clients'), ok: 'Reminded just now', end: (n) => many(n, '1 client reminded', '# clients reminded'), mail: ['Booking requests are waiting', 'Hello {name}, some people have asked for a booking and wait for your answer. You can answer them here: bookings.brightwell.example'] } };
+let bad, peek, timers = [];
+const DETAIL = (b) => (b.kind === 'card' ? b.then.replace('Website goes offline on', 'Offline on') : b.kind === 'domain' ? `Ends on ${b.then.split(' on ')[1]}` : b.kind === 'form' ? b.then : `${b.what.split(' ')[0]} requests, ${b.then.replace('The oldest is', 'oldest')}`);
+const open = (k) => bad.filter((b) => b.kind === k && b.state !== 'ok');
+function draw() {
+  const kinds = Object.keys(KIND).filter((k) => bad.some((b) => b.kind === k)), left = kinds.filter((k) => open(k).length), n = new Set(bad.filter((b) => b.state !== 'ok').map((b) => b.id)).size;
+  $('t').textContent = left.length ? `${left.length} ${left.length === 1 ? 'thing' : 'things'} to fix` : bad.length ? 'All fixed' : 'Problems'; $('lead').textContent = left.length ? `In ${n} of your 18 client accounts.` : '';
+  $('list').innerHTML = [...left, ...kinds.filter((k) => !left.includes(k))].map((k) => { const K = KIND[k], rows = bad.filter((b) => b.kind === k), o = open(k);
+    if (!o.length) return `<div class="done" data-k="${k}">${ui.icon('check-circle')}<span tabindex="-1">${K.end(rows.length)}</span></div>`;
+    const on = rows.filter((b) => b.on && !b.state), run = rows.some((b) => b.state === 'go'), failed = rows.some((b) => b.state === 'no');
+    return `<section class="p" data-k="${k}" aria-labelledby="h-${k}"><h2 id="h-${k}" tabindex="-1">${K.title(o.length)}</h2><p>${o.length === 1 && k === 'card' ? 'The website goes offline if no new card is added.' : K.why}</p><ul>${rows.map((b) => (b.state ? `<li><span class="res">${b.state === 'go' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>' : `<span class="${b.state === 'ok' ? 'good' : 'no'}">${ui.icon(b.state === 'ok' ? 'check' : 'alert')}</span>`}<b>${esc(NAME[b.id])}</b><span class="${b.state === 'no' ? 'no' : 'ui-muted'}">${b.state === 'go' ? 'Working' : b.state === 'ok' ? K.ok : 'The email came back. Ring (03) 5550 7316'}</span></span></li>` : `<li><label><input class="ui-check" type="checkbox" data-id="${b.id}" ${b.on ? 'checked' : ''}><b>${esc(NAME[b.id])}</b><span class="ui-muted">${DETAIL(b)}</span></label></li>`)).join('')}</ul>
+      <div class="acts">${failed && !on.length && !run ? '<button class="ui-btn" data-rang>I rang them</button>' : `<button class="ui-btn${k === left[0] ? ' ui-btn--primary' : ''}" data-do ${run ? 'aria-busy="true"' : ''} ${on.length || run ? '' : 'disabled'}>${on.length || run ? K.act(on.length || rows.length) : 'Tick at least one'}</button>`}${K.mail && on.length ? `<button class="ui-btn ui-btn--ghost ui-btn--fold" data-mail aria-expanded="${peek === k}">${peek === k ? 'Hide' : 'See'} the email</button>` : ''}</div>
+      ${K.mail && peek === k && on.length ? `<div class="mail"><p><b>${K.mail[0]}</b></p><p>${K.mail[1].replace('{name}', esc(NAME[on[0].id]))}</p><p class="ui-small ui-muted">Each client gets their own email with their own name.</p></div>` : ''}</section>`; }).join('');
+}
+const box = (k) => $('list').querySelector(`[data-k="${k}"]`);
+$('list').addEventListener('change', (e) => { const k = e.target.closest('[data-k]').dataset.k, id = e.target.dataset.id; bad.find((b) => b.kind === k && b.id === id).on = e.target.checked; draw(); box(k).querySelector(`[data-id="${id}"]`).focus({ preventScroll: true }); });
+$('list').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const k = t.closest('[data-k]').dataset.k;
+  if ('mail' in t.dataset) { peek = peek === k ? '' : k; draw(); box(k).querySelector('[data-mail]').focus({ preventScroll: true }); }
+  else if ('rang' in t.dataset) { bad.forEach((b) => { if (b.kind === k && b.state === 'no') b.state = 'ok'; }); draw(); box(k).querySelector('span[tabindex]')?.focus({ preventScroll: true }); ui.settle($('list')); }
+  else if ('do' in t.dataset && t.getAttribute('aria-busy') !== 'true') { const go = bad.filter((b) => b.kind === k && b.on && !b.state); go.forEach((b) => { b.state = 'go'; }); peek = ''; draw(); box(k).querySelector('h2').focus({ preventScroll: true });
+    go.forEach((b, i) => timers.push(setTimeout(() => { b.state = b.kind === 'card' && b.id === 'castellan' ? 'no' : 'ok'; const last = !bad.some((x) => x.kind === k && x.state === 'go'), had = document.activeElement.closest?.('[data-k]')?.dataset.k === k; draw(); if (last) { ui.settle($('list')); const no = go.filter((x) => x.state === 'no').length; ui.say(no ? `${go.length - no} done, ${no} did not work` : KIND[k].end(go.length)); if (had) box(k).querySelector('[tabindex]').focus({ preventScroll: true }); } }, 600 + i * 500))); } });
+document.addEventListener('ui:state', () => { const s = ui.state; timers.forEach(clearTimeout); peek = s === 'email' ? 'card' : ''; bad = TROUBLE().map((b) => ({ ...b, on: true }));
+  if (s === 'one-did-not-work') bad.forEach((b) => { if (b.kind === 'card') b.state = b.id === 'castellan' ? 'no' : 'ok'; }); if (s === 'all-fixed') bad.forEach((b) => { b.state = 'ok'; }); if (s === 'nothing-to-fix') bad = [];
+  draw(); $('clear').hidden = !!bad.length; });
+</script>
+</body>
+</html>

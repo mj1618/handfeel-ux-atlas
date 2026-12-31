@@ -3,7 +3,7 @@
   "name": "Integrations, API keys and webhooks",
   "section": "settings",
   "job": "Connect other systems, see that they work, and repair them when they do not.",
-  "summary": "Directory, status, reconnecting, settings of a connection, sales channels, ways to pay, API keys, webhooks.",
+  "summary": "Directory, status, reconnecting, settings, sales channels, ways to pay, AI assistants, API keys, webhooks.",
   "usefulness": 67,
   "aka": [
     "app directory",
@@ -32,7 +32,13 @@
     "connection expired",
     "token expired",
     "sign in again",
-    "reauthentication"
+    "reauthentication",
+    "MCP connection",
+    "MCP server settings",
+    "AI connector",
+    "assistant access",
+    "connect AI client",
+    "Model Context Protocol"
   ],
   "tags": [
     "settings",
@@ -100,6 +106,11 @@
       "if": "A sign-in at another system ends, and people notice it by missing data",
       "use": "connection-expired",
       "because": "It stands where the data is missing and goes to the person who can repair it. Keep the status list beside it."
+    },
+    {
+      "if": "Customers want to ask their own AI assistant about what is in your product",
+      "because": "One address works for every assistant, people sign in instead of copying keys, and reading only is a safe start.",
+      "use": "connect-an-ai-assistant"
     }
   ],
   "compare": {
@@ -199,6 +210,14 @@
         "No",
         "On the page itself, or by email",
         "Low"
+      ],
+      "connect-an-ai-assistant": [
+        "What may my assistant do?",
+        "An assistant",
+        "Everybody who uses one",
+        "No",
+        "By connecting it again",
+        "Medium: tools need plain names"
       ]
     }
   },
@@ -215,7 +234,8 @@
     "The preview of the first run as a dialog, or as a page with every record",
     "The webhook log as a table with a side panel",
     "Fees as a percentage, or as the amount on a sample order",
-    "The set-up of a channel as steps on one page, or one step per screen"
+    "The set-up of a channel as steps on one page, or one step per screen",
+    "Which assistants have their own tab, and whether each has a button that opens it"
   ],
   "pitfalls": [
     "Showing \"Connected\" when the last run failed. Show when it last worked.",
@@ -232,7 +252,8 @@
     "Changing the direction of a sync without saying what will be overwritten. Give the number of records first.",
     "Saying \"Published\" when the other side still has to look at it. Say sent, then on sale.",
     "A payment method that can be switched on but does not work yet. Show what is missing in its row.",
-    "Asking for the whole set-up again after a sign-in ended. Keep directions, fields and rules, and only sign in."
+    "Asking for the whole set-up again after a sign-in ended. Keep directions, fields and rules, and only sign in.",
+    "Giving an assistant the right to change things from the start. Start with reading, and leave out what cannot be undone."
   ],
   "usedIn": [
     "settings-pages",
@@ -259,7 +280,11 @@
     "payouts",
     "payment-fields",
     "saving-changes",
-    "banners"
+    "banners",
+    "ai-settings",
+    "ai-permissions",
+    "app-authorisation",
+    "connected-app-access"
   ],
   "sources": [
     {
@@ -477,6 +502,22 @@
       "publisher": "Microsoft",
       "howUsed": "Names an expired sign-in or a changed password as the reason for a stopped flow, and sends people to the page of connections. Informed the reason in plain words.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Linear MCP server",
+      "url": "https://linear.app/docs/mcp",
+      "publisher": "Linear",
+      "howUsed": "One address, steps per client, sign-in through the browser; read only is a choice at sign-in or its own address.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Configuring toolsets for the GitHub MCP server",
+      "url": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/configure-toolsets",
+      "publisher": "GitHub Docs",
+      "howUsed": "Tools are grouped into sets with a sensible start; single tools can be chosen.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1093,6 +1134,121 @@
         "crm",
         "hr"
       ]
+    },
+    {
+      "origin": "sourced",
+      "width": "full",
+      "apps": [
+        "any"
+      ],
+      "id": "connect-an-ai-assistant",
+      "name": "Connect an AI assistant (MCP)",
+      "usefulness": 55,
+      "idea": "Copy an address into your AI assistant; choose here what it may look up and change.",
+      "bestFor": "Products whose customers already use an AI assistant and want to ask it about their orders, projects or books",
+      "avoidWhen": "The assistant is your own and lives in the product: that is a set-up of its own. Or a fixed script does the work: give it a key",
+      "tradeoffs": {
+        "gains": [
+          "Works with any assistant that knows the protocol",
+          "No key to copy or lose: people sign in",
+          "Reading alone is useful and safe"
+        ],
+        "costs": [
+          "The set-up happens in somebody else's app, whose menus change",
+          "People must judge what a machine may do",
+          "Texts from customers can mislead an assistant that may change things"
+        ]
+      },
+      "seenIn": [
+        "Linear",
+        "GitHub"
+      ],
+      "spec": {
+        "anatomy": [
+          "Heading and one line: it sees what you may see, never more",
+          "Connected assistants, when there are any: name, who connected it, last use, what it may do, Disconnect",
+          "\"Which assistant do you use?\": tabs for chat on the web, desktop app, code editor, another",
+          "Per tab: the address with \"Copy address\", or a block of settings for a code editor, then three numbered steps",
+          "A line that waits for the first contact and then says what was found",
+          "At the side \"What it may do\": Read only or Read and change, and a switch per tool"
+        ],
+        "flow": [
+          "Choose the assistant. The steps change, the address stays the same",
+          "Copy the address and paste it in the assistant",
+          "The assistant opens the browser: sign in and allow",
+          "The waiting line turns into \"Chat on the web is connected. It found 4 tools\", with a first question to ask",
+          "It joins the list at the top"
+        ],
+        "behaviour": [
+          "Read only is the start. Read and change asks once, with the reason, and Read only has the focus",
+          "Tools that cannot be undone, such as delete and pay, are not offered at all",
+          "Every tool has a plain name: \"Correct a delivery address\", not update_order",
+          "A switch works at once, also for assistants that are connected already",
+          "At least one tool stays on; to have none, disconnect",
+          "An assistant never gets more than the person who connected it. When their rights shrink, its rights shrink",
+          "Every change is written to the activity log under the person's name and the assistant's",
+          "Disconnect works at once, with Undo",
+          "Offer a read-only address too, for assistants that connect without this page",
+          "An administrator can switch assistants off for the whole company"
+        ],
+        "states": [
+          "Default: nothing connected, waiting",
+          "Code editor: a block of settings instead of the address",
+          "May change: the tools that change things are listed",
+          "Connected: what was found and a first question",
+          "Several: with who connected them and when they were last used",
+          "Switched off by an administrator: who can switch it on, and a button to ask"
+        ],
+        "keyboard": [
+          "Left and Right move between assistants",
+          "Tab: address, Copy, then the rights",
+          "Space turns a tool on or off"
+        ],
+        "phone": "One column: tabs scroll, the copy button stands under the address, the rights follow below. Fits the chat on a phone; code editors are set up on a computer.",
+        "a11y": [
+          "The waiting line is a status region: the connection is announced",
+          "Switches are named after what the assistant can do",
+          "The settings block can be scrolled with the keyboard"
+        ],
+        "copy": [
+          "\"It answers questions. It cannot change, send or delete anything.\"",
+          "\"The address is no secret. Nobody gets in without signing in.\"",
+          "Give a real first question: \"Which orders are late today?\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. The address is copied to the assistant's app"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One command that adds the address and opens the browser to sign in"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "A button that opens the assistant with the address filled in, where it supports that"
+        }
+      ],
+      "alternatives": [
+        "ai-settings/ai-connectors-list",
+        "keys-shown-once",
+        "connected-app-access/connected-apps-list",
+        "app-authorisation/choose-the-rights",
+        "ai-permissions/this-act-this-effect"
+      ],
+      "states": [
+        "default",
+        "code-editor",
+        "may-change",
+        "connected",
+        "several",
+        "switched-off"
+      ],
+      "height": 800
     },
     {
       "id": "keys-shown-once",

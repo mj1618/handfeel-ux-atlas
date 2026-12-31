@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcement composer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-16); align-items: start; margin-top: var(--sp-6); } .form { display: grid; gap: var(--sp-6); }
+  .form .ui-textarea { field-sizing: content; min-height: 140px; } .form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .form legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-medium); line-height: 20px; }
+  .teams { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .sub { margin: var(--sp-3) 0 0 30px; max-width: 220px; }
+  .acts { display: flex; gap: var(--sp-2); }
+  .phone { position: sticky; top: var(--sp-8); } .phone > .quiet { margin-bottom: var(--sp-2); } .screen { padding: var(--sp-5) var(--sp-4); border: 1px solid var(--line-press); border-radius: 28px; min-height: 440px; display: flex; flex-direction: column; } .screen h2 { margin: var(--sp-4) 0 0; font-size: var(--fs-20); line-height: 27px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; } .screen .x { margin: var(--sp-2) 0 0; line-height: 22px; white-space: pre-line; overflow-wrap: anywhere; } .ghosted { color: var(--text-muted); }
+  .screen .due { margin: 0 0 var(--sp-3); display: flex; gap: 6px; align-items: center; font-size: var(--fs-13); font-weight: var(--fw-medium); } .fake { margin-top: auto; padding: 11px; text-align: center; border-radius: var(--r-md); background: var(--surface-2); font-weight: var(--fw-medium); } .screen .x + .fake { margin-top: auto; } .like { margin-top: auto; color: var(--text-muted); display: flex; gap: var(--sp-5); } .like span { display: inline-flex; gap: 6px; align-items: center; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .phone { position: static; } .screen { min-height: 0; gap: 0; } .fake, .like { margin-top: var(--sp-6) !important; } .acts { position: sticky; bottom: 0; padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 2; } .acts .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page"><h1 class="h1" tabindex="-1">Tell your colleagues</h1>
+<div class="cols"><form class="form" id="f" novalidate>
+  <fieldset><legend>Who gets it</legend><div class="teams" id="teams"></div><p class="ui-error" id="we" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one team</span></p></fieldset>
+  <div class="ui-field"><label class="ui-label" for="t">Title</label><input class="ui-input" id="t" autocomplete="off" aria-describedby="te"><p class="ui-error" id="te" hidden><i data-ui-icon="alert sm"></i><span>Write what people should know, in a few words</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="x">Text</label><textarea class="ui-textarea" id="x"></textarea></div>
+  <fieldset class="ui-choices"><legend>What should people do?</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="news" checked><span class="ui-choice__text"><span>Just read it</span><span class="ui-small ui-muted">They can like it and comment</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="k" value="must"><span class="ui-choice__text"><span>Confirm that they have read it</span><span class="ui-small ui-muted">You see who has not, and they get a reminder</span></span></label>
+    <div class="sub ui-field" id="sub" hidden><label class="ui-label" for="by">Until</label><div class="ui-control" data-ui-date id="byb"><input class="ui-input" id="by" data-value="2026-12-31" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></fieldset>
+  <div class="acts" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button type="button" class="ui-btn ui-btn--lg" data-ui-popover="later">Send later</button></div>
+</form>
+<aside class="phone" aria-label="Preview"><p class="quiet">On their phone</p><div class="screen" id="pv"></div></aside></div></main>
+<div class="ui-popover ui-popover--sheet" id="later" popover aria-label="Send later"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="ld">Day</label><div class="ui-control" data-ui-date id="ldb"><input class="ui-input" id="ld" data-value="2027-01-04" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="lt">Time</label><div class="ui-combo" data-ui-time="15" data-min="6am" data-max="8pm" id="ltb"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="lt" data-value="8:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div><button class="ui-btn ui-btn--primary" id="plan">Schedule</button></div></div>
+<script>
+const e = ui.escape, $ = s => document.querySelector(s), S = ui.state;
+const TEAMS = [['Everyone', 84], ['Warehouse', 31], ['Shops', 34], ['Office', 19]];
+let who = new Set(S === 'must-confirm' ? ['Warehouse', 'Shops'] : ['Everyone']);
+const n = () => TEAMS.reduce((a, [t, c]) => a + (who.has(t) ? c : 0), 0), people = () => `${n()} people`;
+const day = iso => { const d = ui.date.fromIso(iso); return d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); };
+if (S !== 'nothing-written') { $('#t').value = S === 'must-confirm' ? 'Heavy boxes: always two people' : 'The Fitzroy shop opens again on Monday'; $('#x').value = S === 'must-confirm' ? 'From Monday 4 January, nobody lifts a box over 20 kg alone. Look for the yellow label, and lift with a second person or the trolley.' : 'New floor, new shelves and twice the window. Come by after 4 pm on Monday 4 January, there is cake.'; }
+if (S === 'must-confirm') $('[value=must]').checked = true;
+const must = () => $('[value=must]').checked;
+$('#teams').innerHTML = TEAMS.map(([t, c]) => `<button type="button" class="ui-btn ui-btn--toggle" data-t="${t}">${t} <span class="ui-num" style="font-weight:400">${c}</span></button>`).join('');
+let by = '2026-12-31';
+function upd() {
+  document.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', who.has(b.dataset.t)));
+  $('#send').textContent = n() ? `Send to ${people()}` : 'Send'; $('#sub').hidden = !must(); if (n()) $('#we').hidden = true;
+  const t = $('#t').value.trim(), x = $('#x').value.trim();
+  $('#pv').innerHTML = `${must() ? `<p class="due">${ui.icon('clock', 'sm')}Please confirm by ${day(by)}</p>` : ''}<div class="ui-person"><span class="ui-avatar ui-avatar--5" aria-hidden="true">GN</span><span class="ui-two"><span>Grace Nakamura</span><small>Now, to ${who.has('Everyone') ? 'everyone' : [...who].join(' and ') || 'nobody yet'}</small></span></div>
+    <h2 class="${t ? '' : 'ghosted'}">${e(t) || 'Your title'}</h2><p class="x ${x ? '' : 'ghosted'}">${e(x) || 'Your text'}</p>${must() ? '<div class="fake">I have read this</div>' : `<div class="like"><span>${ui.icon('thumb-up')}Like</span><span>${ui.icon('chat')}Comment</span></div>`}`;
+}
+$('#teams').onclick = ev => { const t = ev.target.closest('[data-t]')?.dataset.t; if (!t) return;
+  if (t === 'Everyone') who = new Set(who.has(t) ? [] : [t]); else { who.delete('Everyone'); who.has(t) ? who.delete(t) : who.add(t); if (who.size === 3) who = new Set(['Everyone']); } upd(); };
+$('#f').addEventListener('input', ev => { if (ev.target.id === 't') { $('#te').hidden = true; $('#t').removeAttribute('aria-invalid'); } upd(); });
+$('#f').addEventListener('change', upd);
+$('#byb').addEventListener('ui:change', ev => { if (ev.detail.value) { by = ev.detail.value; upd(); } });
+function ready() {
+  let first; if (!n()) { $('#we').hidden = false; first = $('[data-t]'); }
+  if (!$('#t').value.trim()) { $('#te').hidden = false; $('#t').setAttribute('aria-invalid', 'true'); first ||= $('#t'); }
+  if (must() && !$('#byb').uiValue) first ||= $('#by'); first?.focus(); return !first;
+}
+$('#f').onsubmit = ev => { ev.preventDefault(); if (ready()) sent(`Sent to ${people()}`, must() ? `They should confirm by ${day(by)}. Whoever has not gets a reminder the day before.` : 'It stands at the top of News, and everyone got a message.', 'Take it back'); };
+$('#plan').onclick = () => { const d = $('#ldb').uiValue, t = $('#lt').value; if (!d || !$('#ltb').uiValue) { $(d ? '#lt' : '#ld').focus(); return; } ui.hide($('#later')); if (ready()) sent(`Goes out on ${day(d)} at ${t}`, `To ${people()}. Until then only you can see it.`, 'Change it'); };
+const page = $('#page');
+function sent(t, s, back) {
+  const kids = [...page.children]; kids.forEach(k => k.hidden = true); kids[1].style.display = 'none';
+  const box = document.createElement('div'); box.className = 'ui-empty'; box.innerHTML = `<i data-ui-art="done"></i><h1 class="h1" tabindex="-1">${e(t)}</h1><p>${e(s)}</p><div class="ui-empty__actions"><button class="ui-btn">${back}</button></div>`;
+  page.append(box); box.querySelector('h1').focus(); ui.settle(box); scrollTo(0, 0);
+  box.querySelector('button').onclick = () => { box.remove(); kids.forEach(k => k.hidden = false); kids[1].style.display = ''; $('#t').focus(); };
+}
+upd();
+if (S === 'sent') sent('Sent to 84 people', 'It stands at the top of News, and everyone got a message.', 'Take it back');
+if (S === 'scheduled') sent('Goes out on Monday 4 January at 8:00 am', 'To 84 people. Until then only you can see it.', 'Change it');
+</script>
+</body>
+</html>

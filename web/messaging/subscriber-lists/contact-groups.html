@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .two { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+  .gs button { width: 100%; display: flex; gap: 12px; justify-content: space-between; align-items: center; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .gs button:hover { background: var(--wash-1); } .gs button[aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .gs button span:first-child { min-width: 0; overflow-wrap: anywhere; } .gs button span + span { color: var(--text-muted); font-weight: 400; }
+  .gs { margin-bottom: 8px; }
+  .top { display: flex; align-items: start; gap: 8px 12px; flex-wrap: wrap; margin-bottom: var(--sp-5); } .top > div { flex: 1 1 200px; min-width: 0; } .top h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; overflow-wrap: anywhere; }
+  .pick { position: relative; max-width: 480px; margin-bottom: var(--sp-4); } .sugg { position: absolute; z-index: 5; inset: calc(100% + 4px) 0 auto; max-height: 260px; overflow: auto; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+  .ms li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .ms .ui-two { flex: 1; min-width: 0; } .also { font-size: var(--fs-13); color: var(--text-muted); max-width: 200px; text-align: right; }
+  #back { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two.is-open .side, .two:not(.is-open) .grp { display: none; } #back { display: inline-flex; margin: -8px 0 8px -8px; } }
+  @media (max-width: 640px) { .also { display: none; } .pick { max-width: none; } .wrap:has(.is-open) .head { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Contacts</h1></div>
+  <div class="two" id="two">
+    <nav class="side" aria-label="Groups"><ul class="plain gs" id="gs"></ul><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New group</button></nav>
+    <section class="grp" aria-label="Chosen group">
+      <button class="ui-btn ui-btn--ghost ui-btn--sm" id="back"><i data-ui-icon="arrow-left sm"></i>All groups</button>
+      <div class="top"><div><h2 id="nm" tabindex="-1"></h2><p class="note" id="sub"></p></div>
+        <button class="ui-btn ui-btn--ghost ui-btn--icon" id="dots" data-ui-menu="more" data-ui-align="end" aria-label="More for this group"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--primary" id="write"><i data-ui-icon="mail"></i>Write to group</button></div>
+      <div class="ui-field pick" id="pick"><label class="ui-label" for="add">Add people</label><div class="ui-control"><i data-ui-icon="user-plus"></i><input class="ui-input" id="add" role="combobox" aria-expanded="false" aria-controls="sugg" autocomplete="off" placeholder="Name or email"></div><div class="ui-listbox sugg" id="sugg" role="listbox" aria-label="Contacts" hidden></div></div>
+      <ul class="plain ms" id="ms"></ul>
+      <div class="ui-empty" id="none" hidden><h3>Nobody in this group yet</h3><p>Type a name above. The group can be used once one person is in it.</p></div>
+    </section>
+  </div>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-a="name"><i data-ui-icon="edit"></i><span>Rename</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="del"><i data-ui-icon="trash"></i><span>Delete group</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-t"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="gn">Group name</label><input class="ui-input" id="gn" autofocus maxlength="60" aria-describedby="gn-e"><p class="ui-error" id="gn-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></form></dialog>
+<dialog class="ui-dialog" id="mail" aria-labelledby="mail-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mail-t">New mail</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-row ui-row--wrap"><span class="ui-muted">To</span><span class="ui-token"><i data-ui-icon="users sm"></i><span id="mail-g"></span></span></div><p class="note" id="mail-n"></p><div class="ui-field"><label class="ui-label" for="ms-s">Subject</label><input class="ui-input" id="ms-s"></div><div class="ui-field"><label class="ui-label" for="ms-b">Message</label><textarea class="ui-textarea" id="ms-b"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="send"></button></div></dialog>
+<script>
+(() => {
+  const BOOK = [
+    ['Priya Raman', 'priya@harlow.example', 'Orders and deliveries'], ['Owen Castellano', 'owen@harlow.example', 'Accounts'], ['Tom Ashdown', 'tom@ashdownjoinery.example', 'Ashdown Joinery'], ['Dana Whitlock', 'dana@banksiadental.example', 'Banksia Dental Group'],
+    ['Marguerite Okonkwo-Fitzgerald', 'marguerite.okonkwo-fitzgerald@northernriversfamilylaw.example', 'Northern Rivers Family Law'], ['Kenji Morita', 'kenji@moritadesign.example', 'Morita Design'], ['Sofia Lindqvist', 'sofia@pinehillschool.example', 'Pine Hill School'], ['Grace Mbeki', 'grace@mbekiaccounting.example', 'Mbeki Accounting'],
+    ['Ahmed Rahimi', 'ahmed@rahimipharmacy.example', 'Rahimi Pharmacy'], ['Isla Ferguson', 'isla@fergusonvets.example', 'Ferguson Vets'], ['Liam Cartwright', 'liam@cartwrightcycles.example', 'Cartwright Cycles'], ['Hye-jin Seo', 'hyejin@lanternstudio.example', 'Lantern Studio'],
+    ['Bridget O’Hara', 'bridget@oharaprint.example', 'O’Hara Print'], ['Callum Baird', 'callum@bairdfreight.example', 'Baird Freight'], ['Ingrid Voss', 'ingrid@vosscouriers.example', 'Voss Couriers'], ['Yusuf Demir', 'yusuf@westgateschool.example', 'Westgate School'], ['Helen Marsh', 'helen@marshcollege.example', 'Marsh College'], ['Naomi Adler', 'naomi@harlow.example', 'Warehouse']
+  ].map(([name, mail, sub], id) => ({ id, name, mail, sub, first: name.split(' ')[0] }));
+  const face = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${p.id % 6 + 1}">${ui.escape((p.name.includes('@') ? p.name.slice(0, 1).toUpperCase() : p.name.split(' ').map((x) => x[0]).join('').slice(0, 2)))}</span>`;
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  let gs = [['Schools', [6, 15, 16]], ['Christmas deliveries', [0, 13, 14, 17, 2]], ['Office managers', [3, 4, 7, 8, 9, 11]], ['Price list, trade', [2, 5, 10, 12, 3, 8]]].map(([name, m], id) => ({ id, name, m })), cur = 1, renaming = false, next = 9;
+  const g = () => gs.find((x) => x.id === cur), P = (id) => BOOK.find((p) => p.id === id), many = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+  const sorted = () => [...gs].sort((a, b) => a.name.localeCompare(b.name));
+  function draw() {
+    $('gs').innerHTML = sorted().map((x) => `<li><button data-id="${x.id}" ${x.id === cur ? 'aria-current="true"' : ''}><span>${esc(x.name)}</span><span class="ui-num">${x.m.length}</span></button></li>`).join('');
+    const x = g(); if (!x) return; $('nm').textContent = x.name; $('sub').textContent = `${many(x.m.length)}. Type “${x.name.split(/[ ,]/)[0]}” in the To field to write to all.`; $('sub').hidden = !x.m.length;
+    $('write').hidden = !x.m.length; $('none').hidden = !!x.m.length;
+    $('ms').innerHTML = x.m.map(P).sort((a, b) => a.name.localeCompare(b.name)).map((p) => { const o = gs.filter((y) => y !== x && y.m.includes(p.id)).map((y) => y.name); return `<li>${face(p)}<span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.mail)}</small></span>${o.length ? `<span class="also">Also in ${esc(o.join(' and '))}</span>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-id="${p.id}" aria-label="Take ${esc(p.name)} out of the group"><i data-ui-icon="x sm"></i></button></li>`; }).join('');
+  }
+  const input = $('add'), box = $('sugg');
+  const nav = ui.listbox(input, box, { first: true, pick(o) { if (o.dataset.no) return; let id = +o.dataset.id; if (o.dataset.mail) { id = BOOK.length; const m = o.dataset.mail; BOOK.push({ id, name: m, mail: m, sub: 'New contact', first: m }); } g().m.push(id); input.value = ''; draw(); find(); ui.say(`${P(id).name} added, ${many(g().m.length)}`); input.focus(); } });
+  function find() {
+    const q = input.value.trim(), x = g(), hit = q ? BOOK.filter((p) => ui.matches(`${p.name} ${p.mail} ${p.sub}`, q)).slice(0, 6) : [];
+    box.innerHTML = hit.map((p) => { const inn = x.m.includes(p.id); return `<div class="ui-option" role="option" data-id="${p.id}" ${inn ? 'data-no="1" aria-disabled="true"' : ''}>${face(p)}<span class="ui-two"><span>${ui.mark(p.name, q)}</span><small>${esc(p.sub)}</small></span>${inn ? '<span class="ui-option__end">In the group</span>' : ''}</div>`; }).join('') || (/^\S+@\S+\.\S+$/.test(q) ? `<div class="ui-option" role="option" data-mail="${esc(q)}"><i data-ui-icon="plus"></i><span class="ui-option__text">Add ${esc(q)} as a new contact</span></div>` : '<p class="ui-listbox__none">Nobody by that name. Type the whole email address to add somebody new.</p>');
+    box.hidden = !q; input.setAttribute('aria-expanded', !!q); nav.refresh();
+  }
+  input.oninput = find; input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; find(); } });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.pick')) { box.hidden = true; input.setAttribute('aria-expanded', false); } }); input.onfocus = () => { if (input.value) find(); };
+  $('ms').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const x = g(), id = +b.dataset.id, was = [...x.m], i = [...$('ms').querySelectorAll('button')].indexOf(b); x.m = x.m.filter((y) => y !== id); draw(); ($('ms').querySelectorAll('button')[Math.max(0, i - 1)] || input).focus(); ui.toast(`${P(id).first} is out of ${x.name}`, { action: 'Undo', onAction() { x.m = was; draw(); } }); };
+  $('gs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.id; input.value = ''; find(); draw(); $('two').classList.add('is-open'); if (innerWidth <= 860) $('back').focus(); else $('gs').querySelector('[aria-current]').focus(); };
+  $('back').onclick = () => { $('two').classList.remove('is-open'); $('gs').querySelector('[aria-current]')?.focus(); };
+  const ask = (re, by) => { renaming = re; $('ask-t').textContent = re ? 'Rename group' : 'New group'; $('ok').textContent = re ? 'Rename' : 'Make group'; $('gn').value = re ? g().name : ''; err(''); ui.open('ask', by); if (re) $('gn').select(); };
+  const err = (t) => { $('gn-e').hidden = !t; $('gn-e').lastElementChild.textContent = t; if (t) { $('gn').setAttribute('aria-invalid', 'true'); $('gn').focus(); } else $('gn').removeAttribute('aria-invalid'); };
+  $('new').onclick = (e) => ask(false, e.currentTarget); $('gn').oninput = () => err('');
+  $('form').onsubmit = (e) => { e.preventDefault(); const n = $('gn').value.trim(); if (!n) return err('Give the group a name'); if (gs.some((x) => x.name.toLowerCase() === n.toLowerCase() && !(renaming && x.id === cur))) return err('There is a group with this name already'); if (renaming) g().name = n; else { cur = next++; gs.push({ id: cur, name: n, m: [] }); $('two').classList.add('is-open'); } ui.close('ask'); draw(); if (!renaming) setTimeout(() => input.focus(), 60); };
+  $('more').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; ui.hide($('more')); if (a === 'name') return ask(true, $('dots')); const was = gs, id = cur, x = g(); gs = gs.filter((y) => y.id !== cur); cur = sorted()[0]?.id; $('two').classList.remove('is-open'); draw(); $('gs').querySelector('button')?.focus(); ui.toast(`${x.name} deleted. The people stay in your contacts.`, { ms: 10000, action: 'Undo', onAction() { gs = was; cur = id; draw(); } }); };
+  $('write').onclick = (e) => { const x = g(); $('mail-g').textContent = `${x.name} (${x.m.length})`; $('mail-n').textContent = `Goes to ${x.m.slice(0, 3).map((i) => P(i).first).join(', ')}${x.m.length > 3 ? ` and ${x.m.length - 3} more` : ''}. They do not see each other’s addresses.`; $('send').textContent = `Send to ${many(x.m.length)}`; ui.open('mail', e.currentTarget); $('ms-s').focus(); };
+  $('send').onclick = () => { ui.close('mail'); ui.toast(`Sent to ${many(g().m.length)}`, { kind: 'good' }); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'new-group') { gs.push({ id: 5, name: 'Harbour tender', m: [] }); cur = 5; } draw(); if (!['default', 'group-list'].includes(ui.state)) $('two').classList.add('is-open'); if (ui.state === 'adding') { input.value = 'sc'; find(); } if (ui.state === 'writing') $('write').click(); }));
+})();
+</script>
+</body>
+</html>

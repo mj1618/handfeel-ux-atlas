@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close a project with a check of what is open</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ui-page { max-width: 760px; margin-inline: auto; width: 100%; } .ui-pagehead__lead { margin-top: 4px; }
+.list { border-top: 1px solid var(--line-press); } .it { display: grid; grid-template-columns: 24px minmax(0, 1fr) 232px; gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.dot { width: 20px; height: 20px; margin-top: 2px; border: 2px solid var(--line-field); border-radius: 50%; display: grid; place-items: center; color: transparent; } .it.is-ok .dot { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.it h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .it .more { grid-column: 2 / -1; } .it .ui-select { width: 100%; } .more ul { margin-top: 8px; border-top: 1px solid var(--line); } .more li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); } .more li span:last-child { flex: none; color: var(--text-muted); }
+.see { margin-left: -8px; } .it .ui-error { margin-top: 6px; }
+.go { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .go p { flex: 1 1 200px; }
+.sum li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .sum svg { flex: none; }
+@media (max-width: 640px) { .it { grid-template-columns: 24px minmax(0, 1fr); } .it .pick { grid-column: 2; margin-top: 4px; } .go { position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .go .ui-btn { flex: 1 1 0; } .go p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="main"></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ALL = {
+  tasks: { h: '5 tasks are still open', one: 'Open tasks', opts: [['Move them to Portal, phase 2', '5 tasks moved to Portal, phase 2'], ['Mark them as cancelled', '5 tasks cancelled'], ['Leave them open in the closed project', '5 tasks left open. Nobody is reminded of them']], rows: [['Report an outage from the phone', 'Malik Osei'], ['Move house: end one plan, start another', 'Imogen Kaur'], ['Email when a payment fails', 'Malik Osei'], ['Large type for bills', 'Nobody'], ['Usage per hour as a chart', 'Nobody']] },
+  hours: { h: '6.5 hours are not billed', sub: '$1,105.00 at your usual rates', one: 'Unbilled hours', opts: [['Put them on a last invoice', 'Draft invoice for $1,105.00 is in Billing'], ['Write them off', '$1,105.00 written off']], rows: [['Priya Raghunathan, 17 to 21 December', '2.5 h'], ['Malik Osei, 18 December', '4 h']] },
+  guests: { h: '2 customers can still sign in', sub: 'Bellbird Energy', one: 'Customers', opts: [['Take their access away', 'Dana Whitlock and Ravi Menon can no longer sign in'], ['Let them read it for 90 more days', 'Dana Whitlock and Ravi Menon can read it until 28 March']], rows: [['Dana Whitlock', 'Last here today'], ['Ravi Menon', 'Last here 2 December']] },
+  repeat: { h: 'A report goes out every Monday', sub: 'To 6 people', one: 'Weekly report', opts: [['Stop it', 'The Monday report has stopped'], ['Send one last time on 4 January', 'The last report goes out on 4 January']] } };
+let P, open;
+const left = () => Object.keys(P).filter((k) => P[k] === '');
+function start(preset) { P = preset; open = '';
+  const n = Object.keys(P).length;
+  $('#main').innerHTML = `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#project">Customer portal</a></li><li><a href="#settings">Settings</a></li><li aria-current="page">Close</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" style="outline:0">Close Customer portal</h1></div><p class="ui-pagehead__lead">${n ? 'Decide what happens to what is still open.' : 'Nothing is open. All 61 tasks are finished and all hours are billed.'}</p></header>
+  ${n ? `<div class="list">${Object.entries(P).map(([k, v]) => { const o = ALL[k]; return `<div class="it${v !== '' ? ' is-ok' : ''}" data-k="${k}"><span class="dot" aria-hidden="true">${ui.icon('check', 'sm')}</span><div><h2 id="h-${k}">${o.h}</h2>${o.sub ? `<p class="ui-muted">${o.sub}</p>` : ''}${o.rows ? `<button class="ui-btn ui-btn--ghost ui-btn--sm see" aria-expanded="false" aria-controls="m-${k}">Show ${k === 'tasks' ? 'tasks' : k === 'hours' ? 'hours' : 'people'}</button>` : ''}</div><div class="pick"><span class="ui-select"><select aria-labelledby="h-${k}" id="s-${k}" aria-describedby="e-${k}"><option value="">Choose</option>${o.opts.map(([t], i) => `<option value="${i}"${String(v) === String(i) ? ' selected' : ''}>${t}</option>`).join('')}</select></span><p class="ui-error" id="e-${k}" hidden>${ui.icon('alert', 'sm')}<span>Choose one to close the project</span></p></div>${o.rows ? `<div class="more" id="m-${k}" hidden><ul>${o.rows.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>` : ''}</div>`; }).join('')}</div>` : ''}
+  <div class="go"><p class="ui-muted" id="cnt" role="status"></p><a class="ui-btn" href="#settings">Keep it open</a><button class="ui-btn ui-btn--primary" id="go">Close project</button></div>`;
+  count(); }
+function count() { const l = left().length; $('#cnt').textContent = l ? `${l} of ${Object.keys(P).length} still to decide` : 'You can open it again at any time.'; }
+$('#main').addEventListener('change', (e) => { const it = e.target.closest('.it'); if (!it) return; P[it.dataset.k] = e.target.value; it.classList.toggle('is-ok', e.target.value !== ''); $('.ui-error', it).hidden = true; e.target.removeAttribute('aria-invalid'); count(); });
+$('#main').addEventListener('click', (e) => { const s = e.target.closest('.see'); if (s) { const m = $(`#${s.getAttribute('aria-controls')}`); m.hidden = !m.hidden; s.setAttribute('aria-expanded', !m.hidden); s.textContent = s.textContent.replace(m.hidden ? 'Hide' : 'Show', m.hidden ? 'Show' : 'Hide'); return; }
+  if (e.target.closest('#go')) { const l = left(); if (l.length) { l.forEach((k) => { $(`#e-${k}`).hidden = false; $(`#s-${k}`).setAttribute('aria-invalid', 'true'); }); $(`#s-${l[0]}`).focus(); return; } done(); }
+  if (e.target.closest('#back')) { start(P); $('h1').focus(); ui.toast('Customer portal is open again. Its tasks and access are back as they were.', { kind: 'good' }); } });
+function done() { const ks = Object.keys(P); $('#main').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" style="outline:0">Customer portal is closed</h1></div><p class="ui-pagehead__lead">It is in Closed projects, and everybody on it can still read it.</p></header>${ks.length ? `<ul class="sum">${ks.map((k) => `<li>${ui.icon('check')}<span>${ALL[k].opts[P[k]][1]}</span></li>`).join('')}</ul>` : ''}<div class="ui-row ui-row--wrap"><button class="ui-btn" id="back">Open it again</button>${P.hours === '0' ? '<a class="ui-btn ui-btn--primary" href="#invoice">Check the last invoice</a>' : ''}</div>`; ui.settle($('#main')); $('h1').focus({ preventScroll: true }); scrollTo(0, 0); }
+document.addEventListener('ui:state', () => { const s = ui.state;
+  if (s === 'no-permission') { start({}); $('#main').innerHTML = `<div class="ui-empty"><i data-ui-icon="lock"></i><h3>Only the lead can close this project</h3><p>Priya Raghunathan leads Customer portal.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="ask">Ask Priya to close it</button></div></div>`; $('#ask').onclick = (e) => { const b = e.currentTarget; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Asked just now`; }; return; }
+  start(s === 'nothing-open' ? {} : s === 'closed' || s === 'ready' ? { tasks: '0', hours: '0', guests: '1', repeat: '0' } : { tasks: '', hours: '', guests: '0', repeat: '0' });
+  if (s === 'closed') done(); if (s === 'something-missing') $('#go').click(); });
+</script>
+</body>
+</html>

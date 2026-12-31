@@ -3,8 +3,8 @@
 
 Tell someone that an action worked or failed, and let them undo it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: snackbar, toast notification, undo bar, flash message, toaster, promise toast, loading toast, sticky toast, persistent notification, inline undo, copied message, notification popup, undo send, activity log.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: toasts/swipe-away.
+7 options, most useful first. Usefulness 82 of 100, which is how likely a normal product needs this. Also called: snackbar, toast notification, undo bar, flash message, toaster, promise toast, loading toast, sticky toast, persistent notification, inline undo, copied message, notification popup, undo send, activity log, swipe to dismiss, swipe away, swipe to close.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the job takes about 1 second to 1 minute: **Progress toast** (`progress-toast`). One toast goes from working to the result, and people carry on meanwhile. Longer jobs need a page.
 - If the app saves in the background, so an error can come late: **Persistent error toast** (`persistent-error-toast`). An error that leaves by itself is an error nobody knows about.
 - If people press fast down a list and may need to undo one in the middle: **Stacked toasts** (`stacked-toasts`). Every action keeps its own Undo. A single toast only has the last one.
+- If people use the app on a phone and messages cover what they press next: **Swipe to dismiss** (`swipe-away`). A push with the thumb clears it at once, without aiming at a small cross.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Progress toast | A corner | Cancel while it runs | Until opened or closed | One toast per job | A corner, during the whole job |
 | Persistent error toast | A corner, then the Messages list | Any of the last 20 | Until solved or closed | All errors share one toast | A corner, until solved |
 | Stacked toasts | A corner | Any of the last 6 | 10 seconds each, paused when open | Up to 6 in a pile | Most of a side when open |
+| Swipe to dismiss | Bottom of the phone | Yes, until it is pushed away | 8 seconds, or one push | One at a time | The bottom, until pushed away |
 
 ## Options
 
@@ -58,6 +60,11 @@ An error stays until you retry or close it, and is kept in a Messages list. Best
 
 Several toasts pile up; open the pile to undo any one of them. Best for: Clearing a list fast, where the wrong one is noticed two or three presses later. Avoid when: Toasts come one at a time: a single toast with undo is calmer. The finished rows can stay in the list: confirm inline. In the test: Handy when you notice the wrong one late, busy for everything else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/stacked-toasts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/previews/stacked-toasts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/previews/stacked-toasts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/stacked-toasts.html)
+
+### 7. Swipe to dismiss (`swipe-away`)
+
+Push the message off the screen with a finger, sideways or down, to close it. Best for: Toasts on phones and tablets, and small notices that cover something. Avoid when: It is the only way to close it, or the message is about work that still runs.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/swipe-away.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/previews/swipe-away.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/previews/swipe-away-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/toasts/swipe-away.html)
 
 ## Pitfalls
 

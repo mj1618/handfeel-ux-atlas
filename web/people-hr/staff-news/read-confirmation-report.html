@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read confirmation report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  .wrap { max-width: 960px; }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-start; } .top > div { flex: 1 1 320px; min-width: 0; }
+  .sum { margin: var(--sp-6) 0; } .sum b { display: block; margin-bottom: var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+  .rows { list-style: none; margin: 0; padding: 0; } .grp { margin: var(--sp-5) 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-press); display: flex; gap: var(--sp-2); font-size: var(--fs-14); line-height: 20px; } .grp b { font-weight: var(--fw-strong); } .grp span { color: var(--text-muted); }
+  .rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 36px; gap: var(--sp-4); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); line-height: 20px; } .rows li > :nth-child(2) { color: var(--text-muted); }
+  @media (max-width: 640px) { .top .ui-btn { width: 100%; } .rows li { grid-template-columns: minmax(0, 1fr) 44px; gap: 0 var(--sp-3); padding: 8px 0; } .rows li > :nth-child(2) { grid-row: 2; font-size: var(--fs-13); } .rows li > :nth-child(3) { grid-row: 1 / 3; grid-column: 2; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<div class="ui-menu ui-menu--sheet" id="act" popover><button class="ui-menu__item" data-a="ping"><i data-ui-icon="bell"></i><span>Remind only this person</span></button><button class="ui-menu__item" data-a="told"><i data-ui-icon="check"></i><span>I told them in person</span></button></div>
+<script>
+const e = ui.escape, $ = (s, r = document) => r.querySelector(s), S = ui.state, page = $('#page');
+const LEAVE = 'On leave until Monday 4 January', NO = 'Has not opened it', OP = 'Opened it, did not confirm';
+const miss = { Warehouse: [['Callum Fraser', NO], ['Yuki Tanaka', NO], ['Noah Whitfield', NO], ['Eleni Papadaki', OP], ['Rosa Quintero', NO], ['Felix Brandt', NO], ['Imani Mwangi', OP], ['Petr Svoboda', NO], ['Lucia Ferreira', LEAVE], ['Owen Gallagher', NO], ['Hassan Karimi', NO], ['Bianca Rossi', LEAVE], ['Kofi Mensah', NO]],
+  Shops: [['Tariq Aziz', NO], ['Jess Tran', OP], ['Marcus Oyelaran-Whitcombe', NO], ['Sofia Marchetti', LEAVE], ['Ben Castellano', NO], ['Harriet Cole', NO], ['Mateo Alvarez', OP], ['Anneke de Vries', NO], ['Ruth Abramson', LEAVE]], Office: [['Benedikt von Hohenfels-Abernathy', OP]] };
+const SIZE = { Warehouse: 31, Shops: 34, Office: 19 };
+const F = 'Ada Ben Cara Dino Ella Finn Gina Hugo Isla Joel Kira Leo Maya Nils Olga Paul Quinn Rita Sam Tess'.split(' '), L = 'Baker Costa Dunn Evans Fischer Grant Holm Ito Jansen Khan'.split(' ');
+const clock = m => `Today, ${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const P = []; let k = 0;
+for (const t in miss) { miss[t].forEach(([n, w]) => P.push({ n, t, w, ok: '' })); for (let i = miss[t].length; i < SIZE[t]; i++, k++) P.push({ n: `${F[k % 20]} ${L[(k * 3 + Math.floor(k / 20)) % 10]}`, t, w: '', ok: clock(497 + k * 37 % 230) }); }
+if (S === 'all-confirmed') P.forEach(p => { p.ok ||= 'Today, 1:10 pm'; });
+if (S === 'reminded') P.forEach(p => { if (!p.ok && p.w !== LEAVE) p.ping = true; });
+if (S === 'just-sent') P.forEach(p => { p.ok = ''; if (p.w !== LEAVE) p.w = NO; });
+let tab = S === 'confirmed-list' ? 'yes' : 'no', target;
+function draw() {
+  const no = P.filter(p => !p.ok), can = no.filter(p => p.w !== LEAVE && !p.ping), done = P.length - no.length;
+  const btn = !no.length ? '' : S === 'just-sent' ? '' : can.length ? `<button class="ui-btn ui-btn--primary" id="all">Remind ${can.length} ${can.length === 1 ? 'person' : 'people'}</button>` : `<button class="ui-btn ui-btn--done" aria-disabled="true">${ui.icon('check')}Reminded today</button>`;
+  const show = P.filter(p => tab === 'no' ? !p.ok : p.ok);
+  page.innerHTML = `<header class="top"><div><h1 class="h1" tabindex="-1">Who has read “Heavy boxes: always two people”</h1><p class="lead">Sent today at 8:15 am. Everyone should confirm by Thursday 31 December.</p></div>${btn}</header>
+    <div class="sum"><b>${no.length ? S === 'just-sent' ? 'Nobody has confirmed yet' : `${no.length} have not confirmed` : 'All 84 have confirmed'}</b><progress class="ui-progress ui-progress--thick" max="${P.length}" value="${done}" aria-label="Confirmed"></progress><p class="quiet" style="margin-top:6px">${done} of ${P.length} confirmed</p></div>
+    <div class="bar"><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="${tab === 'no'}" data-value="no">Not yet</button><button aria-pressed="${tab === 'yes'}" data-value="yes">Confirmed</button></span><button class="ui-btn ui-btn--ghost" id="csv"><i data-ui-icon="download"></i>Download list</button></div>
+    ${show.length ? Object.keys(SIZE).map(t => { const l = show.filter(p => p.t === t); return l.length ? `<h2 class="grp"><b>${t}</b><span>${l.length} of ${SIZE[t]}</span></h2><ul class="rows">${l.map(p => `<li><span>${e(p.n)}</span><span>${p.ok || (p.w === LEAVE ? LEAVE + '. Told then' : p.w + (p.ping ? '. Reminded today' : ''))}</span>${p.ok ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="act" data-ui-align="end" data-i="${P.indexOf(p)}" aria-label="More for ${e(p.n)}"><i data-ui-icon="more"></i></button>`}</li>`).join('')}</ul>` : ''; }).join('') : tab === 'no' ? '<div class="ui-empty"><i data-ui-art="done"></i><h2>Nobody is missing</h2><p>Keep the list as proof: download it with names and times.</p></div>' : '<div class="ui-empty"><h2>No names yet</h2><p>They appear here as soon as somebody confirms.</p></div>'}`;
+}
+page.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'all') { let n = 0; P.forEach(p => { if (!p.ok && p.w !== LEAVE && !p.ping) { p.ping = true; n++; } }); draw(); $('h1').focus({ preventScroll: true }); ui.toast(`${n} people get a message now. Those on leave get it when they are back.`); }
+  if (b.id === 'csv') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['Name,Team,Confirmed\n' + P.map(p => `"${p.n}","${p.t}","${p.ok || p.w}"`).join('\n')], { type: 'text/csv' })); a.download = 'heavy-boxes-confirmed.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast('Downloading 84 names'); }
+  if (b.dataset.i) target = P[+b.dataset.i]; });
+page.addEventListener('ui:change', ev => { if (!ev.target.closest('.ui-segment')) return; const v = ev.detail.value; setTimeout(() => { tab = v; draw(); $(`.ui-segment [data-value=${v}]`).focus(); }); });
+$('#act').addEventListener('click', ev => { const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return; const p = target, i = P.indexOf(p); ui.hide($('#act'));
+  if (a === 'ping') { p.ping = true; draw(); $(`[data-i="${i}"]`)?.focus(); ui.toast(`${p.n.split(' ')[0]} gets a message now`); }
+  else { p.ok = 'Today, told in person by Grace'; const y = scrollY; draw(); scrollTo(0, y); (document.querySelector('.rows [data-i]') || $('h1')).focus({ preventScroll: true }); ui.toast(`${p.n.split(' ')[0]} counts as told`, { action: 'Undo', onAction() { p.ok = ''; draw(); } }); } });
+draw();
+</script>
+</body>
+</html>

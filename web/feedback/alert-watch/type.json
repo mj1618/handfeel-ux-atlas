@@ -3,7 +3,7 @@
   "name": "Alerts and monitoring",
   "section": "feedback",
   "job": "Hear about real problems early, and about nothing else.",
-  "summary": "Alert list, grouping by owner or cause, limits, muting, retries, missing events and a status board.",
+  "summary": "Alert list, grouping by owner or cause, following, limits, muting, retries, missing events and a status board.",
   "usefulness": 45,
   "aka": [
     "monitoring alerts",
@@ -26,7 +26,14 @@
     "escalation",
     "heartbeat monitor",
     "cron monitor",
-    "dead man’s switch"
+    "dead man’s switch",
+    "follow a task",
+    "watchers",
+    "task followers",
+    "subscribers",
+    "collaborators on a task",
+    "watch issue",
+    "why am I getting this"
   ],
   "tags": [
     "alerts",
@@ -43,6 +50,11 @@
       "if": "You need one page for all problems in the product",
       "use": "alert-list",
       "because": "Worst first, one button per row, and people know it from everywhere."
+    },
+    {
+      "if": "Somebody wants to hear about one task or problem without being responsible for it",
+      "use": "follow-a-task",
+      "because": "A bell on the thing itself, and each message says why it came."
     },
     {
       "if": "People set their own limits, or complain about too many alerts",
@@ -97,6 +109,14 @@
         "Acknowledge, resolve",
         "Good, as cards",
         "Low"
+      ],
+      "follow-a-task": [
+        "Who hears about this one?",
+        "One task at a time",
+        "Only the ones you follow",
+        "Follow, add people, turn down",
+        "Good, panels as sheets",
+        "Low to medium"
       ],
       "threshold-with-history": [
         "When should I be told?",
@@ -165,7 +185,8 @@
     "Tiles as squares, hexagons or a dense grid",
     "A second, lower limit that only warns",
     "Email, text message, phone call or chat as the way to be told",
-    "A public or a team-only link to one alert"
+    "A public or a team-only link to one alert",
+    "Follow, Watch or Subscribe as the word, with a bell or an eye"
   ],
   "pitfalls": [
     "Alerts nobody can do anything about. If there is no next step, it is a figure in a report.",
@@ -178,7 +199,8 @@
     "Acknowledged and then forgotten. Remind the person, and give it back after a time.",
     "Telling everybody. The person who can act should hear it first, the others only if nothing happens.",
     "Waking people for what can wait until the morning. Only critical alerts may break the quiet hours.",
-    "Closing without a reason. Without “false alarm” the limits never improve."
+    "Closing without a reason. Without “false alarm” the limits never improve.",
+    "Messages without a reason. People cannot tell which of five settings to change, so they switch off all of them."
   ],
   "usedIn": [
     "app-home-pages",
@@ -195,7 +217,9 @@
     "trend-charts",
     "status-labels",
     "integrations",
-    "rule-builders"
+    "rule-builders",
+    "task-lists",
+    "comments"
   ],
   "sources": [
     {
@@ -300,6 +324,33 @@
       "publisher": "Datadog",
       "howUsed": "One monitor with its state, graph, events, mute and resolve. Informed the drawer in alert-list.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "About notifications",
+      "url": "https://docs.github.com/en/subscriptions-and-notifications/concepts/about-notifications",
+      "product": "GitHub",
+      "publisher": "GitHub",
+      "howUsed": "Who is subscribed by default, unsubscribing until the next mention, and one reason on each notification in a fixed order. Basis for the reason under each message in follow-a-task.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Notifications",
+      "url": "https://linear.app/docs/notifications",
+      "product": "Linear",
+      "publisher": "Linear",
+      "howUsed": "You are subscribed when you create an issue, get it assigned or are mentioned, and can subscribe or unsubscribe by hand.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Watch, share and comment on a work item",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/watch-share-and-comment-on-an-issue/",
+      "product": "Jira",
+      "publisher": "Atlassian",
+      "howUsed": "A watch button on the item, a list of watchers that people with the right can change, and a setting for watching what you comment on.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -417,6 +468,130 @@
         "empty"
       ],
       "height": 720,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "follow-a-task",
+      "name": "Follow a task (watchers)",
+      "usefulness": 47,
+      "idea": "A bell and the faces of who follows. Followers hear about changes, one person stays in charge.",
+      "bestFor": "Tasks, orders, tickets and problems that one person handles and others want to hear about.",
+      "avoidWhen": "Everybody in a small team needs every change, or the person has to act. Then use a channel, or make them responsible.",
+      "tradeoffs": {
+        "gains": [
+          "Hearing about something no longer means being responsible for it",
+          "People help themselves: no “please keep me posted”",
+          "Each message says why it came, and can be stopped there",
+          "The writer sees how many people a comment reaches"
+        ],
+        "costs": [
+          "People who comment once get messages for weeks unless they turn it down",
+          "Adding others can become noise for them",
+          "Followers may think that somebody else acts"
+        ]
+      },
+      "seenIn": [
+        "GitHub",
+        "Linear",
+        "Jira",
+        "Asana",
+        "ClickUp"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Task page: title, one line, then In charge (one person), Due, Followers",
+          "Followers: up to four faces, the number of people, and at the right the button with a bell: Follow, or Following with an arrow",
+          "A line below says what following gives: “Follow to hear about changes. Tomas stays in charge.”",
+          "Comments, each with how many people were told. Under the comment box: “Tomas and 3 followers will be told.”",
+          "Followers panel: a search box, who follows with the reason (“Added by Tomas”, “Commented”) and a cross, then who does not, with Add",
+          "Messages: who did what, on which task, when, and a grey button with the reason: “You get this because you follow this task”"
+        ],
+        "flow": [
+          "Press Follow. The button says Following, your face joins the others, a message offers Undo",
+          "Press Following: Everything, Only when it is late or done, or Stop following",
+          "Press the faces: add or remove people. Who is added gets one message that says who added them",
+          "Write a comment without following: the line under the box says that you will follow it from then on",
+          "In a message, press the reason: only when it is late or done, stop following, or all message settings"
+        ],
+        "behaviour": [
+          "You follow by yourself after you make a task, comment on it, or are mentioned. Each can be switched off in the settings",
+          "The person in charge always hears about it and has no Follow button. Who hands a task over goes on as a follower",
+          "Several reasons: the strongest is shown, in this order: in charge, mentioned, followed, commented, added",
+          "Nobody gets a message about what they did themselves",
+          "Stop following is final for comments and dates. A new mention still reaches you, and does not make you follow again",
+          "Changes within two minutes come as one message",
+          "Somebody who cannot see the task cannot follow it: the panel offers to ask for access",
+          "Anybody may remove themselves. Removing others needs the right to change the task, and is written in the history"
+        ],
+        "states": [
+          "Default: three follow, you do not",
+          "Following: with what you hear about",
+          "People open: followers with their reasons, others with Add",
+          "Messages: four, each with another reason",
+          "In charge: no Follow button, a line says why",
+          "Nobody: Add people in place of the faces"
+        ],
+        "keyboard": [
+          "Tab: faces, Follow, comment box",
+          "Enter or Space on Follow: follow. On Following: the menu",
+          "In the panel: type to find, Tab to Add or the cross",
+          "Ctrl or Command + Enter: send the comment",
+          "Escape: close, focus back on the button"
+        ],
+        "phone": "Followers get their own row: faces, then Follow over the full width. The panel and menus are sheets. In Messages the reason is a button of 44 px under each message.",
+        "a11y": [
+          "Follow is a toggle with aria-pressed; once pressed it opens a menu",
+          "The faces button is named with everybody: “4 people follow: Joel, Mei, Priya, Nadia. Change”",
+          "The line about what you hear is announced when it changes",
+          "The reason is part of the message, not a tooltip"
+        ],
+        "copy": [
+          "“Follow” and “Following”, “In charge” for the one who acts",
+          "Reasons as whole sentences: “You get this because Joel mentioned you”",
+          "“Stop following this task”, never “Unsubscribe”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "The reason under each message, a swipe offers Stop following"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "notification-centres-on-watch",
+          "how": "The message with one button: Stop following"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "peek-hold-notifications",
+          "how": "The message as it arrives, with the reason in its second line"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page, the followers panel stays open beside the task"
+        }
+      ],
+      "alternatives": [
+        "whose-move",
+        "notification-preferences",
+        "notification-centres",
+        "task-lists"
+      ],
+      "states": [
+        "default",
+        "following",
+        "people-open",
+        "messages",
+        "in-charge",
+        "nobody"
+      ],
+      "height": 700,
       "width": "container",
       "apps": [
         "any"

@@ -3,7 +3,7 @@
 
 A table or board takes all the room, with title and tools in one slim line.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long tables, boards, maps, calendars and editors that people work in for hours
@@ -81,3 +81,4 @@ Title and New order in the first line, search and view switch in the second. The
 - [Table with side peek](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Full-screen editor layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/full-screen-tool.md) in App shells: The document fills the screen, with tools around it that you can hide.
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- Alternative to [Right-to-left layout (RTL)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/right-to-left.md): The whole page is mirrored for Arabic or Hebrew: start is at the right, end at the left.

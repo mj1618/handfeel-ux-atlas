@@ -3,7 +3,7 @@
 
 All campaigns on a month; drag to move them, and see how many emails one person gets.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that send several campaigns a month to lists that overlap.
@@ -93,3 +93,4 @@ A list by week in place of the month, with the count or the warning at the top o
 - [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
 - Alternative to [Marketing dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/marketing-dashboard.md) in Dashboards: Goals on top, cost beside sales for every channel, then what became of each email.
 - Alternative to [Social media calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md) in Post and broadcast composers: Weeks or months of posts, one row per network; drag a post to another day.
+- Alternative to [Marketing plan with budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/marketing-plan-with-budget.md): Campaigns as bars over six months, with the money of each month above them. Drag and it adds up.

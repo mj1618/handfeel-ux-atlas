@@ -3,7 +3,7 @@
 
 Use the product without an account. Enter an email to save your work.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md
 Rebuild it with the product's own components. 
 
 - Best for: Editors, invoice makers, planners, calculators and baskets: tools that are useful in a minute

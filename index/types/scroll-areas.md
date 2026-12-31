@@ -4,7 +4,7 @@
 Move through more than fits on the screen without losing your place.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: scroll area, scrollable container, scroll container, overflow, custom scrollbar, scrollbar, scroll shadow, scroll fade, horizontal scroll, sideways scroll, scroll arrows, auto-scroll, stick to bottom, follow log, jump to latest, new messages button, sticky, sticky sidebar, sticky header, sticky element, affix, pinned, fixed on scroll, sticky footer, back to top, scroll to top, jump to top, reading progress, scroll indicator, scroll progress bar, reading time left.
+7 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: scroll area, scrollable container, scroll container, overflow, custom scrollbar, scrollbar, scroll shadow, scroll fade, horizontal scroll, sideways scroll, scroll arrows, auto-scroll, stick to bottom, follow log, jump to latest, new messages button, sticky, sticky sidebar, sticky header, sticky element, affix, pinned, fixed on scroll, sticky footer, back to top, scroll to top, jump to top, reading progress, scroll indicator, scroll progress bar, reading time left, virtual scrolling, virtual list, virtualized list, virtualised table, windowing, windowed list, big data table, virtual grid, very long list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If new lines keep arriving at the end: a log, a chat, a live feed: **Auto-scroll to newest (stick to bottom)** (`stays-at-the-newest-line`). It follows until somebody reads, and then keeps still.
 - If a page is longer than four screens and its tools are at the top: **Back to top button** (`back-to-top-button`). One press goes up, and a second one brings you back to your row.
 - If people read a long text from start to end: **Reading progress bar** (`reading-progress-line`). They see how much is left and can stop at a good place.
+- If one list has thousands of rows and people jump around in it: **Virtual scrolling (very long list)** (`virtual-list`). Only the rows in view are drawn, so 50,000 rows move like 50.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Horizontal scroll area | Content, left and right | Shadow, cut card, arrows | First column | Good: swipe | Nobody finds the rest |
 | Auto-scroll to newest (stick to bottom) | Lines, by themselves | Count of new lines | The newest line | Good | Jumps while you read |
 | Back to top button | The page, in one jump | Not shown | Way up and way back | Good, above the thumb | Covers the last row |
+| Virtual scrolling (very long list) | Rows, drawn as they come | Bar with years, row count | Place in the list, search | Good, with a wide bar | Browser search finds nothing |
 | Reading progress bar | The page | How full the line is | Time left, sections | Good, as a thin line | Counts footer as text |
 
 ## Options
@@ -54,7 +56,12 @@ Follows new lines until you scroll up, then offers a jump back down. Best for: C
 After two screens a button appears that jumps to the top, and back again. Best for: Long lists and long pages with search, filters or a menu only at the top. Avoid when: The page is under four screens, or the tools stay on top anyway.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/back-to-top-button.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/back-to-top-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/back-to-top-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/back-to-top-button.html)
 
-### 6. Reading progress bar (`reading-progress-line`)
+### 6. Virtual scrolling (very long list) (`virtual-list`)
+
+50,000 rows in one list, but only the ones in view are drawn, so it stays quick. Best for: Orders, logs, stock and other lists of thousands of rows that people move through freely. Avoid when: There are fewer than about 500 rows, or people print the list or search it with the browser.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/virtual-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/virtual-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/virtual-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/virtual-list.html)
+
+### 7. Reading progress bar (`reading-progress-line`)
 
 A thin line on top fills up as you read, with the minutes that are left. Best for: Articles, guides, policies and courses of three minutes or more, read from start to end. Avoid when: People look for one answer in the page: a table of contents serves them better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas/reading-progress-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/reading-progress-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/previews/reading-progress-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/scroll-areas/reading-progress-line.html)
@@ -71,6 +78,7 @@ A thin line on top fills up as you read, with the minutes that are left. Best fo
 - Several parts that stay at once: on a phone they leave half the screen
 - Turning the wheel into sideways movement, or changing how fast the page scrolls
 - Smooth scrolling for people who asked for less motion
+- A list that draws only what is in view and has no search of its own: the browser's search finds nothing in it
 
 ## Often used with it
 

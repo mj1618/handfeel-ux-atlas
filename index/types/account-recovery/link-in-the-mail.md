@@ -3,7 +3,7 @@
 
 Give your email, open the link, choose a new password, and you are signed in.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md
 Rebuild it with the product's own components. 
 
 - Best for: Nearly every product with passwords. The default, and the one to build first.

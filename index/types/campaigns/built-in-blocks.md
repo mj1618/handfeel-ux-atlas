@@ -3,7 +3,7 @@
 
 Build the email from blocks: add, drag and type right in it, with settings at the side.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters and offers with pictures, products and buttons, made by people who do not write code.
@@ -92,5 +92,5 @@ The email fills the screen. Pressing a block shows its toolbar with a gear that 
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
 - [Email compose window](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
 - Alternative to [Block email builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/block-email-builder.md) in Message and email templates: Build the email from a list of blocks: drag them, open one to change it, see it on computer or phone.
+- Alternative to [Subject and preview text with inbox preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/subject-and-preview-line.md): Two fields beside a mock inbox: see the cut-off on a phone, and test two versions.
 - Alternative to [HTML template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates/html-template-editor.md) in Message and email templates: Write HTML with variables and conditions, with the finished email beside it and errors by line.
-- Alternative to [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md) in Post and broadcast composers: Write once for all networks, change it for one where needed, and see each result.

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draggable price tiers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+body { background: var(--surface); }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .warn { color: var(--warn); } .r { text-align: right; }
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: grid; gap: 24px; } .page > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { min-width: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-ui); overflow-wrap: anywhere; } .head h1:focus { outline: none; } .head .end { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; } .head .sub { flex-basis: 100%; margin-top: -6px; color: var(--text-muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; } .split > * { min-width: 0; }
+.side { position: sticky; top: 24px; padding: 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+.h { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); }
+@media (max-width: 860px) { .page { padding: 20px 16px 40px; gap: 20px; } .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 640px) { .head h1 { font-size: 22px; } }
+.plot { position: relative; height: 300px; margin: 28px 0 0; border-bottom: 1px solid var(--line-field); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.blk { position: absolute; bottom: 0; display: flex; justify-content: center; padding: 10px 2px; border: 0; border-top: 2px solid var(--line-field); background: var(--surface-2); color: var(--text); font: var(--fw-strong) var(--fs-16)/22px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; } .blk:hover { background: var(--wash-2); } .blk[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); } .blk:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.cut { position: absolute; top: 0; bottom: 0; z-index: 2; width: 28px; margin-left: -14px; cursor: ew-resize; touch-action: none; } .cut::before { content: ''; position: absolute; left: 13px; top: 0; bottom: 0; width: 2px; background: var(--text); } .cut i { position: absolute; left: 50%; bottom: 40%; width: 14px; height: 32px; margin-left: -7px; border: 2px solid var(--text); border-radius: 7px; background: var(--surface); } .cut b { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); font: var(--fw-strong) var(--fs-14)/20px var(--font-ui); font-variant-numeric: tabular-nums; } .cut:focus-visible { outline: none; } .cut:focus-visible i, .cut.is-drag i { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash-accent); } .cut:focus-visible i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ax { position: relative; height: 28px; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .ax span { position: absolute; white-space: nowrap; top: 6px; transform: translateX(-50%); } .ax span:first-child { transform: none; } .ax span:last-child { transform: translateX(-100%); }
+.ed { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); } .ed .h { flex-basis: 100%; } .ed .ui-field { width: 148px; } .ed .ui-control { background: var(--surface); } .ed .end { margin-left: auto; display: flex; gap: 8px; }
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: var(--fs-16); line-height: 24px; } .try .ui-control { width: 96px; } .try b { font-weight: var(--fw-strong); font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .plot { height: 220px; } .blk { font-size: var(--fs-13); font-weight: var(--fw-medium); } .cut { width: 44px; margin-left: -22px; } .cut::before { left: 21px; } .ed .ui-field { flex: 1 1 120px; width: auto; min-width: 0; } .ed .end { margin: 0; flex-basis: 100%; } .ed .end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><h1>Team plan, price per user</h1><div class="end"><button class="ui-btn ui-btn--primary" type="button" id="save" data-ui-key="mod+s">Save tiers</button></div><p class="sub">Drag a line to change where a price starts.</p></header>
+  <div><div class="plot" id="plot"></div><div class="ax" id="ax" aria-hidden="true"></div></div>
+  <div class="ed" role="group" aria-labelledby="ed-h"><h2 class="h" id="ed-h"></h2><div class="ui-field" id="to-f"><label class="ui-label" for="to">Ends at</label><div class="ui-control"><input class="ui-input ui-input--num" id="to" inputmode="numeric"><span class="ui-control__affix">users</span></div></div><div class="ui-field"><label class="ui-label" for="p">Price each</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="p" inputmode="decimal"></div></div><div class="end"><button class="ui-btn ui-btn--lg" type="button" id="cut">Split in two</button><button class="ui-btn ui-btn--lg" type="button" id="del">Remove</button></div></div>
+  <div><p class="try"><label for="q">A customer with</label><span class="ui-control"><input class="ui-input ui-input--num" id="q" inputmode="numeric" value="64"></span><span>users pays</span><b id="sum" role="status"></b></p><p class="mute small" id="how" style="margin-top:6px"></p></div>
+</main>
+<script>
+const by = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], esc = ui.escape;
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100, money = (n) => ui.money(r2(n));
+const num = (s) => { const t = String(s).replace(/[,\s$%]/g, ''); return t === '' || !isFinite(+t) ? null : +t; };
+const some = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const put = (el, html) => { if (el.uiHtml !== html) { el.innerHTML = html; el.uiHtml = html; } }; // writes only what changed
+// Larkdesk, Team plan, with the same tiers as the table. Borders are stored as the last number of each tier, so tiers always touch.
+let kept = '', T = [{ to: 10, p: 39 }, { to: 50, p: 34 }, { to: 200, p: 29 }, { to: null, p: 25 }], on = 1, MAX = 300;
+const n0 = (n) => n.toLocaleString('en-AU'), start = (i) => i ? T[i - 1].to + 1 : 1, end = (i) => T[i].to ?? MAX;
+const x = (q) => Math.sqrt(Math.min(q, MAX) / MAX) * 100, q = (f) => f * f * MAX; // square root scale: small numbers get more room
+const snap = (n) => n <= 20 ? Math.round(n) : n <= 100 ? Math.round(n / 5) * 5 : n <= 1000 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100;
+const low = (i) => i ? T[i - 1].to + 1 : 1, high = (i) => i < T.length - 2 ? T[i + 1].to - 1 : 99999;
+const fit = () => { const top = T.length > 1 ? T[T.length - 2].to : 100; MAX = [30, 60, 150, 300, 600, 1500, 3000, 6000, 15000, 30000, 60000, 200000].find((m) => m >= top * 1.45); };
+const range = (i) => T[i].to == null ? `${n0(start(i))} users and up` : `${n0(start(i))} to ${n0(T[i].to)} users`;
+function build() { // when the number of tiers changes
+  by('plot').innerHTML = T.map((t, i) => `<button class="blk" type="button" data-i="${i}"></button>`).join('') + T.slice(0, -1).map((t, i) => `<div class="cut" role="slider" tabindex="0" data-c="${i}" aria-orientation="horizontal"><b></b><i></i></div>`).join(''); place();
+}
+function place() {
+  const W = by('plot').clientWidth; let last = -99;
+  const top = Math.max(...T.map((t) => t.p || 0), 1);
+  all('.blk').forEach((el, i) => { const a = i ? x(T[i - 1].to) : 0, b = T[i].to == null ? 100 : x(T[i].to); el.style.cssText = `left:${a}%;width:${b - a}%;height:${28 + 62 * (T[i].p || 0) / top}%`; const t = `$${ui.money(T[i].p || 0, '').replace('.00', '')}`; el.textContent = (b - a) / 100 * W < t.length * (W < 600 ? 7.5 : 9.5) + 10 ? '' : t; el.setAttribute('aria-pressed', i === on); el.setAttribute('aria-label', `${range(i)}, ${money(T[i].p || 0)} each`); });
+  all('.cut').forEach((el, i) => { el.style.left = `${x(T[i].to)}%`; const px = x(T[i].to) / 100 * W, lab = n0(T[i].to), near = i === on || i > on && px - x(T[on].to ?? MAX) / 100 * W < 30 || i < on && T[on].to != null && x(T[on].to) / 100 * W - px < 30; const show = i === on || (!near && px - last >= 30); if (show) last = px; el.querySelector('b').textContent = show ? lab : ''; el.setAttribute('aria-label', `End of tier ${i + 1}`); el.setAttribute('aria-valuemin', low(i)); el.setAttribute('aria-valuemax', high(i)); el.setAttribute('aria-valuenow', T[i].to); el.setAttribute('aria-valuetext', `${T[i].to} users`); });
+  put(by('ax'), [1, ...[0.1, 1 / 3].map((f) => MAX * f), MAX].map((v) => `<span style="left:${v === 1 ? 0 : x(v)}%">${n0(Math.round(v))}${v === MAX ? ' users' : ''}</span>`).join(''));
+  by('ed-h').textContent = range(on)[0].toUpperCase() + range(on).slice(1); by('to-f').hidden = T[on].to == null; by('del').disabled = T.length === 1; by('cut').disabled = T.length > 7 || (T[on].to != null && T[on].to === start(on));
+  if (document.activeElement !== by('to')) by('to').value = T[on].to ?? ''; if (document.activeElement !== by('p')) by('p').value = ui.money(T[on].p || 0, '');
+  const n = Math.floor(num(by('q').value) || 0), parts = []; let sum = 0; T.forEach((t, i) => { if (n < start(i)) return; const k = Math.min(n, t.to ?? n) - start(i) + 1; sum += k * t.p; parts.push(`${n0(k)} at ${money(t.p)}`); });
+  by('sum').textContent = n ? `${money(sum)} a month` : '...'; by('how').textContent = parts.join(', then '); if (JSON.stringify(T) !== kept) fresh();
+}
+const pick = (i) => { on = i; bad('to'); bad('p'); place(); };
+by('plot').addEventListener('click', (e) => { const b = e.target.closest('.blk'); if (b) { pick(+b.dataset.i); } });
+by('plot').addEventListener('pointerdown', (e) => { const c = e.target.closest('.cut'); if (!c || e.button) return; e.preventDefault(); c.focus({ preventScroll: true }); const i = +c.dataset.c, box = by('plot').getBoundingClientRect(), off = e.clientX - (box.left + box.width * x(T[i].to) / 100), was = T[i].to; on = i; bad('to'); place(); c.setPointerCapture(e.pointerId); c.classList.add('is-drag');
+  const move = (m) => { const f = Math.max(0, Math.min(1, (m.clientX - off - box.left) / box.width)); if (Math.abs(m.clientX - e.clientX) < 3 && T[i].to === was) return; T[i].to = Math.max(low(i), Math.min(high(i), MAX - 1, snap(q(f)))); place(); };
+  const stop = (m) => { c.classList.remove('is-drag'); c.removeEventListener('pointermove', move); if (m.type === 'pointercancel') T[i].to = was; const m0 = MAX; fit(); place(); if (m0 !== MAX) ui.say(`The line now goes to ${MAX}`); };
+  c.addEventListener('pointermove', move); c.addEventListener('pointerup', stop, { once: true }); c.addEventListener('pointercancel', stop, { once: true }); });
+by('plot').addEventListener('keydown', (e) => { const c = e.target.closest('.cut'); if (!c) return; const i = +c.dataset.c, d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); T[i].to = Math.max(low(i), Math.min(high(i), T[i].to + d * (e.shiftKey ? 10 : 1))); on = i; fit(); place(); } if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(i); } });
+by('plot').addEventListener('focusin', (e) => { const c = e.target.closest('.cut'); if (c && on !== +c.dataset.c) { on = +c.dataset.c; place(); } });
+const bad = (id, text) => { const el = by(id), f = el.closest('.ui-field'); f.querySelector('.ui-error')?.remove(); el.toggleAttribute('aria-invalid', !!text); if (text) { el.setAttribute('aria-invalid', 'true'); f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${id}-e"><span>${text}</span></p>`); el.setAttribute('aria-describedby', `${id}-e`); } };
+by('to').addEventListener('input', () => { const v = num(by('to').value); if (v == null || v % 1 || v < low(on) || v > high(on)) return; bad('to'); T[on].to = v; fit(); place(); });
+by('to').addEventListener('change', () => { const v = num(by('to').value), hi = high(on); if (v == null || v % 1 || v < low(on) || v > hi) bad('to', hi === 99999 ? `${n0(low(on))} or more` : `${n0(low(on))} to ${n0(hi)}`); });
+by('p').addEventListener('input', () => { const v = num(by('p').value); if (v == null || v < 0) return; bad('p'); T[on].p = v; place(); });
+by('p').addEventListener('change', () => { const v = num(by('p').value); if (v == null || v < 0) bad('p', 'Type a price'); else ui.write(by('p'), ui.money(v, '')); });
+by('q').addEventListener('input', place);
+by('cut').addEventListener('click', () => { const a = start(on), b = T[on].to ?? a * 2 + 20, mid = Math.max(a, Math.min(b - 1, snap((a + b) / 2))); T.splice(on, 0, { to: mid, p: T[on].p }); T[on + 1].p = r2(((T[on].p) + (T[on + 2]?.p ?? T[on].p * 0.8)) / 2); fit(); build(); document.querySelector(`.cut[data-c="${on}"]`).focus(); });
+function remove(i) { if (T.length === 1) return; const was = T.map((t) => ({ ...t })); T.splice(i, 1); T[T.length - 1].to = null; on = Math.min(i, T.length - 1); fit(); build(); document.querySelector(`.blk[data-i="${on}"]`).focus(); ui.toast('Tier removed. The next one takes its place.', { action: 'Undo', onAction() { T = was; on = i; fit(); build(); } }); }
+by('del').addEventListener('click', () => remove(on));
+const fresh = () => { by('save').textContent = 'Save tiers'; by('save').removeAttribute('aria-disabled'); };
+by('save').addEventListener('click', () => { const w = document.querySelector('[aria-invalid="true"]'); if (w) { w.focus(); return; } if (by('save').textContent === 'Saved') return; kept = JSON.stringify(T); by('save').textContent = 'Saved'; by('save').setAttribute('aria-disabled', 'true'); ui.toast(`${some(T.length, 'tier')} saved for the Team plan`, { kind: 'good' }); });
+addEventListener('resize', place);
+build();
+document.addEventListener('ui:state', () => { if (ui.state === 'one-price') { T = [{ to: null, p: 39 }]; on = 0; fit(); build(); } if (ui.state === 'eight-tiers') { T = [5, 10, 25, 50, 100, 200, 500, null].map((to, i) => ({ to, p: 39 - i * 2.5 })); on = 3; fit(); build(); } });
+</script>
+</body>
+</html>

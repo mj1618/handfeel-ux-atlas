@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page regions for screen readers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } .demo { max-width: 1160px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-4) var(--sp-6); align-items: start; }
+  .bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .bar p { margin: 0; flex: 1 1 240px; }
+  .page { border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); padding: var(--sp-5); display: grid; grid-template-columns: 180px minmax(0, 1fr) 190px; gap: var(--sp-6) var(--sp-4); }
+  .page > :is(header, footer) { grid-column: 1 / -1; }
+  /* A region: a dashed frame with its kind and its name on the edge */
+  .reg { position: relative; min-width: 0; border-radius: var(--r-md); padding: var(--sp-4) var(--sp-3) var(--sp-3); outline: 1px dashed var(--line-field); }
+  .reg:focus, .reg.at { outline: 3px solid var(--accent); }
+  .tag { position: absolute; z-index: 1; top: -10px; left: 8px; max-width: calc(100% - 16px); padding: 0 6px; background: var(--surface); color: var(--text); font-size: var(--fs-12); line-height: 20px; border-radius: var(--r-sm); white-space: nowrap; } .tag b { font-weight: var(--fw-strong); } .tag span { color: var(--text-muted); }
+  .reg.at > .tag, .reg:focus > .tag { background: var(--primary); color: var(--on-primary); } .reg.at > .tag span, .reg:focus > .tag span { color: inherit; }
+  .plain .reg:not(:focus, .at) { outline: 0; } .plain .reg:not(:focus, .at) > .tag { display: none; }
+  header.reg { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 200px); align-items: center; gap: var(--sp-4); padding: var(--sp-5) var(--sp-4) var(--sp-4); } .brand { padding: 4px 0; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); } .links a { color: var(--text); text-decoration: none; padding: 4px 0; } .links a:hover { text-decoration: underline; }
+  .reg h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .reg h3 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; } .reg p { margin: 0; } aside.reg p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-bottom: var(--sp-2); }
+  .side-list h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; } .side-list ol { list-style: none; margin: var(--sp-3) 0 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .side-list li + li { border-top: 1px solid var(--line); } .side-list button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); width: 100%; min-height: 40px; align-items: center; padding: 6px var(--sp-3); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .side-list button:hover { background: var(--wash-1); } .side-list button:focus-visible { outline-offset: -2px; } .side-list button span:last-child { color: var(--text-muted); font-size: var(--fs-13); } .side-list [aria-current] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .demo { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .page { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4) var(--sp-3); } header.reg { grid-template-columns: minmax(0, 1fr); } .links a { padding: 10px 0; } .side-list button { min-height: 44px; } .page nav.reg .ui-nav { display: grid; grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Show the regions" id="seg"><button value="named">With names</button><button value="unnamed">Without names</button><button value="plain">Not shown</button></span><p class="ui-small ui-muted" id="say" role="status"></p></div>
+  <div class="page" id="page">
+    <header class="reg" data-kind="banner" data-name="Header"><a class="brand" href="#a">Harrow Street</a>
+      <nav class="reg links" data-kind="navigation" data-name="Shop"><a href="#a">Shop</a><a href="#a">Services</a><a href="#a">Prices</a><a href="#a">Basket</a></nav>
+      <search class="reg" data-kind="search" data-name="Products"><input class="ui-input ui-input--sm" type="search" aria-label="Search products" placeholder="Search products"></search></header>
+    <nav class="reg" data-kind="navigation" data-name="Account"><ul class="ui-nav" id="side"></ul></nav>
+    <main class="reg" data-kind="main" data-name="Your orders"><h2>Your orders</h2><p class="ui-muted">3 orders in December</p><ul class="ui-list ui-list--flush" id="orders"></ul></main>
+    <aside class="reg" data-kind="complementary" data-name="Help"><h3>Something missing?</h3><p>Tell us within 5 working days.</p><a class="ui-link" href="#a">Report a problem</a></aside>
+    <footer class="reg links" data-kind="contentinfo" data-name="Footer"><a href="#a">Contact</a><a href="#a">Delivery</a><a href="#a">Returns</a><a href="#a">Privacy</a></footer>
+  </div>
+  <div class="side-list"><h2 id="lh">What a screen reader lists</h2><p class="ui-small ui-muted" style="margin:0">Press one to go there</p><ol id="list" aria-labelledby="lh"></ol></div>
+</div>
+<script>
+  const $ = id => document.getElementById(id), regs = [...document.querySelectorAll('.reg')], key = k => `<kbd class="ui-kbd">${k}</kbd>`;
+  $('side').innerHTML = ['Overview', 'Orders', 'Invoices', 'Returns', 'Addresses', 'Team'].map((t, i) => `<li><a class="ui-nav__item" href="#a"${i === 1 ? ' aria-current="page"' : ''}><span>${t}</span></a></li>`).join('');
+  $('orders').innerHTML = [['Order #1048', 'Arrives Wednesday 30 December'], ['Order #1031', 'Delivered 14 December'], ['Order #1017', 'Delivered 2 December']].map(([a, b]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span><button class="ui-btn" aria-label="Open ${a}">Open</button></li>`).join('');
+  const last = new Map(); let mode, hinted; // last: the control used last in each region
+  // The browser reads banner, main and contentinfo out by themselves. The others need a name when there are two of a kind.
+  const own = r => ['Header', 'Your orders', 'Footer'].includes(r.dataset.name), called = r => mode === 'unnamed' ? '' : r.dataset.name;
+  function draw() {
+    $('page').classList.toggle('plain', mode === 'plain'); for (const b of $('seg').children) b.setAttribute('aria-pressed', b.value === mode);
+    regs.forEach(r => { r.tabIndex = -1; r.querySelector(':scope > .tag')?.remove(); if (!own(r)) mode === 'unnamed' ? r.removeAttribute('aria-label') : r.setAttribute('aria-label', r.dataset.name); r.insertAdjacentHTML('afterbegin', `<span class="tag" aria-hidden="true">${called(r) ? `<b>${called(r)}</b> ` : ''}<span>${r.dataset.kind}</span></span>`); });
+    $('list').innerHTML = regs.map((r, i) => `<li><button data-i="${i}"><span>${called(r) || r.dataset.kind}</span>${called(r) ? `<span>${r.dataset.kind}</span>` : ''}</button></li>`).join('');
+    $('say').innerHTML = mode === 'unnamed' ? 'Two regions are both called "navigation". Which one is the account menu?' : `${key('F6')} goes to the next region, ${key('Shift')} ${key('F6')} to the one before.`;
+  }
+  const inside = () => { const r = document.activeElement?.closest?.('.reg'); return r ? regs.indexOf(r) : -1; };
+  function mark(i) { regs.forEach((r, k) => r.classList.toggle('at', k === i && r === document.activeElement)); [...$('list').children].forEach((li, k) => k === i ? li.firstChild.setAttribute('aria-current', 'true') : li.firstChild.removeAttribute('aria-current')); }
+  function go(i) { const r = regs[i], back = last.get(r); (back?.isConnected ? back : r).focus({ preventScroll: true }); r.scrollIntoView({ block: 'nearest' }); mark(i); $('say').textContent = `${called(r) ? called(r) + ', ' : ''}${r.dataset.kind}. ${back ? 'Back on what you used last here.' : 'Tab goes to the first thing in it.'}`; }
+  $('page').addEventListener('focusin', e => { const r = e.target.closest('.reg'); if (r && e.target !== r) last.set(r, e.target); mark(regs.indexOf(r)); });
+  $('page').addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+  addEventListener('keydown', e => {
+    if (e.key !== 'F6') return; const i = inside() + (e.shiftKey ? -1 : 1);
+    if (i < 0 || i >= regs.length) { document.activeElement.blur(); mark(-1); $('say').textContent = 'End of the page. The browser has this press, so its address bar can still be reached. F6 again starts over.'; return; } // not prevented on purpose
+    e.preventDefault(); go(i);
+  });
+  $('list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+  $('seg').addEventListener('ui:change', e => { mode = e.detail.value; draw(); });
+  mode = { 'without-names': 'unnamed', 'not-shown': 'plain' }[ui.state] ?? 'named'; draw(); if (ui.state === 'moved') { go(3); regs[3].classList.add('at'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status from your calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .dot { flex: none; width: 14px; height: 14px; display: block; } .dot--ok { color: var(--good); } .dot--busy, .dot--dnd { color: var(--bad); } .dot--away { color: var(--warn); } .dot--off { color: var(--text-muted); }
+  .av { position: relative; display: inline-flex; flex: none; } .av > .dot { position: absolute; right: -4px; bottom: -4px; box-sizing: content-box; padding: 2px; border-radius: 50%; background: var(--dot-bg, var(--surface)); }
+  .top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-bottom: var(--sp-5); } .top > div { flex: 1 1 240px; min-width: 0; } .top b { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top .av > .dot { width: 20px; height: 20px; }
+  .tl { margin-bottom: var(--sp-6); } .tl .ui-label { display: flex; justify-content: space-between; } .bar { position: relative; height: 14px; border-radius: 4px; background: var(--surface-2); margin: 8px 10px 2px; } .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--text-muted); } .bar i.is-on { background: var(--text); }
+  .ev li { display: grid; grid-template-columns: 148px minmax(0, 1fr) 210px; gap: 16px; align-items: center; min-height: 56px; padding: 8px 12px; margin: 0 -12px; border-top: 1px solid var(--line); } .ev li.is-now { background: var(--wash-accent); } .ev li > span:first-child { color: var(--text-muted); } .ev .h { min-height: 32px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .t { overflow-wrap: anywhere; } .t .ui-badge { margin-left: 6px; }
+  .set { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: var(--sp-5); margin-top: var(--sp-2); }
+  @media (max-width: 640px) { .ev .h { display: none; } .ev li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 12px; } .top { gap: 16px; } .top .ui-btn { flex: 1 1 100%; } .bar { margin-inline: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:800px">
+  <div class="head"><h1>Status from your calendar</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>On</span></label></div>
+  <div class="top"><span id="a"></span><div role="status"><b id="s"></b><p class="note" id="n"></p></div><button class="ui-btn" id="free"></button></div>
+  <div class="tl"><label class="ui-label" for="at"><span>What others see at</span><output for="at" id="at-o" class="ui-num"></output></label><div class="bar" id="bar" aria-hidden="true"></div><input class="ui-range" type="range" id="at" min="510" max="1050" step="5" value="640"></div>
+  <ul class="plain ev" id="ev"></ul>
+  <div class="set"><label class="ui-choice"><input class="ui-check" type="checkbox" id="names"><span class="ui-choice__text"><span>Show the name of the event</span><span class="ui-small ui-muted">Private events never show theirs.</span></span></label></div>
+</main>
+<script>
+(() => {
+  const DOT = { ok: '<circle cx="7" cy="7" r="6" fill="currentColor"/>', busy: '<rect x="1.5" y="1.5" width="11" height="11" rx="2.5" fill="currentColor"/>', dnd: '<circle cx="7" cy="7" r="6.5" fill="currentColor"/><path d="M4 7h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>', away: '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4.2V7l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>', off: '<circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/>' };
+  const dot = (s) => `<svg class="dot dot--${s}" viewBox="0 0 14 14" aria-hidden="true">${DOT[s]}</svg>`;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ':00'} ${m % 1440 >= 720 ? 'pm' : 'am'}`;
+  const NOW = 640;
+  const av = (name, n, s, size = '') => `<span class="av"><span class="ui-avatar ${size} ui-avatar--${n}">${name.split(' ').map((x) => x[0]).join('').slice(0, 2)}</span>${s ? dot(s) : ''}</span>`;
+  const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const AS = { ok: 'Available', busy: 'In a meeting', dnd: 'Do not disturb', away: 'Away' }, RANK = { ok: 0, busy: 1, dnd: 2, away: 3 };
+  const EV = [[540, 570, 'Morning round with the warehouse', 'busy'], [630, 660, 'Supplier call, Telford Paper', 'busy'], [750, 795, 'Lunch', 'away'], [840, 930, 'Focus time: prices for the new year', 'dnd'], [900, 930, 'Optional: demo of the label printer', 'ok'], [960, 1005, 'Dentist', 'away', 1]].map(([a, b, t, as, priv]) => ({ a, b, t, as, priv })), DAY = [510, 1050];
+  let at = NOW, hand = null;
+  function state(m) { if (hand && m >= hand.a && m < hand.b) return { s: 'ok', b: hand.b, hand: 1 }; const e = $('on').checked ? EV.filter((x) => m >= x.a && m < x.b && x.as !== 'ok').sort((x, y) => RANK[y.as] - RANK[x.as])[0] : null; return e ? { s: e.as, b: e.b, e } : { s: 'ok' }; }
+  function draw() {
+    const x = state(at), next = $('on').checked && EV.find((e) => e.a > at && e.as !== 'ok'), nm = x.e && $('names').checked && !x.e.priv;
+    $('a').innerHTML = av('Nora Whitfield', 3, x.s, 'ui-avatar--xl'); $('s').textContent = x.s === 'ok' ? 'Available' : `${AS[x.s]} until ${clock(x.b)}`;
+    $('n').textContent = x.hand ? `Set by you until ${clock(x.b)}, then the calendar counts again.` : nm ? x.e.t : x.s === 'ok' ? next ? `Next: ${AS[next.as].toLowerCase()} at ${clock(next.a)}` : $('on').checked ? 'Nothing more in the calendar today' : 'The calendar does not change your status' : x.e.priv ? 'Private event: its name is not shown' : 'The name of the event is not shown';
+    $('at-o').textContent = at === NOW ? `${clock(at)}, now` : clock(at); $('at').setAttribute('aria-valuetext', `${clock(at)}: ${$('s').textContent}`);
+    $('free').hidden = x.s === 'ok' && !x.hand; $('free').textContent = x.hand ? 'Use the calendar again' : x.s === 'away' ? 'I am back' : 'I am free now';
+    $('bar').innerHTML = EV.filter((e) => e.as !== 'ok' && $('on').checked).map((e) => `<i class="${at >= e.a && at < e.b ? 'is-on' : ''}" style="left:${(e.a - DAY[0]) / 5.4}%;width:${(e.b - e.a) / 5.4}%"></i>`).join('');
+    [...$('ev').querySelectorAll('li[data-i]')].forEach((l) => { const e = EV[l.dataset.i]; l.classList.toggle('is-now', at >= e.a && at < e.b); l.querySelector('select').disabled = !$('on').checked; });
+  }
+  $('ev').innerHTML = '<li class="h" aria-hidden="true"><span>Today, 28 December</span><span>In your calendar</span><span>Others see</span></li>' + EV.map((e, i) => `<li data-i="${i}"><span class="ui-num">${clock(e.a).replace(/ [ap]m/, '')} to ${clock(e.b)}</span><span class="t">${esc(e.t)}${e.priv ? '<span class="ui-badge">Private</span>' : ''}</span><span class="ui-select"><select aria-label="${esc(e.t)}: others see">${Object.entries(AS).map(([k, w]) => `<option value="${k}" ${k === e.as ? 'selected' : ''}>${w}</option>`).join('')}</select></span></li>`).join('');
+  $('ev').onchange = (e) => { EV[e.target.closest('li').dataset.i].as = e.target.value; draw(); }; $('at').oninput = () => { at = +$('at').value; draw(); }; $('on').onchange = () => { hand = null; draw(); }; $('names').onchange = draw;
+  $('free').onclick = () => { if (hand) hand = null; else { const x = state(at); hand = { a: at, b: x.b }; } draw(); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state === 'private') at = 970; if (ui.state === 'overlap') at = 905; if (ui.state === 'free-early') hand = { a: 640, b: 660 }; if (ui.state === 'off') $('on').checked = false; $('at').value = at; $('at').dispatchEvent(new Event('input')); }));
+})();
+</script>
+</body>
+</html>

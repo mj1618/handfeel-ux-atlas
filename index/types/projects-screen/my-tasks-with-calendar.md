@@ -102,6 +102,7 @@ A switch Tasks or Calendar under the title. The sentence and the box stay above 
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
 - [Team board with task panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen/team-board-with-task-panel.md): Tasks as cards in status columns; the one you press opens beside the board.
+- Alternative to [Project calendar with deadlines](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/project-deadlines-on-a-month.md) in Calendars: A project’s tasks on a month: bars from start to due, overdue ones on top, drag to a new day.
 
 ## Tested by agents, not by people
 

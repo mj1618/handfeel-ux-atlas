@@ -3,7 +3,7 @@
  "name": "Password reset and session timeout",
  "section": "auth",
  "job": "Get back in after forgetting your password or being signed out.",
- "summary": "Reset by email link or code, session expired and timeout dialogs, and a PIN lock screen.",
+ "summary": "Reset by email link or code, find a user name, session expired and timeout dialogs, and a PIN lock screen.",
  "usefulness": 80,
  "aka": [
   "forgot password",
@@ -19,7 +19,14 @@
   "sign in again",
   "lock screen",
   "PIN lock",
-  "switch user"
+  "switch user",
+  "forgot username",
+  "forgotten user name",
+  "find my account",
+  "recover username",
+  "which email did I use",
+  "sign-in help",
+  "masked email hint"
  ],
  "tags": [
   "account",
@@ -54,6 +61,11 @@
    "if": "Several people take turns at one till or counter",
    "use": "quick-lock",
    "because": "Four digits are quick enough that people really lock, and everybody works under their own name."
+  },
+  {
+   "if": "People sign in with a user name or number, or do not know which email they used",
+   "because": "A password reset does not help them. Send the names to the address or phone, and show none on the page before that is proven.",
+   "use": "find-my-user-name"
   }
  ],
  "compare": {
@@ -105,6 +117,14 @@
     "Everybody keeps their own",
     "PINs get shared",
     "Fair, made for shared screens"
+   ],
+   "find-my-user-name": [
+    "You press Forgot user name",
+    "For the email; not by text",
+    "Access to email or phone",
+    "Not kept, nothing open yet",
+    "No help without either",
+    "Very good, code is offered"
    ]
   }
  },
@@ -131,7 +151,8 @@
   "Counting time in the browser with a timer. It stops when the laptop sleeps. Compare against the clock.",
   "Leaving the last person's email or half-typed password in the form after they sign out or press \"Someone else\".",
   "Keeping the draft only in the browser of a shared computer. The next person can open it.",
-  "A timeout on a product that holds nothing private. It only teaches people to resent you."
+  "A timeout on a product that holds nothing private. It only teaches people to resent you.",
+  "Showing a user name in answer to a name and a phone number. Anybody can look those up."
  ],
  "usedIn": [
   "checkouts",
@@ -256,6 +277,22 @@
    "publisher": "GOV.UK Design System",
    "howUsed": "Allow paste, set no maximum length, refuse common passwords, do not force regular changes.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How to recover your Google Account or Gmail",
+   "url": "https://support.google.com/accounts/answer/7682439?hl=en",
+   "publisher": "Google",
+   "howUsed": "Asks for the phone or recovery email and the full name, proves it, then lists the matching user names.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Authentication Cheat Sheet",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+   "publisher": "OWASP",
+   "howUsed": "The same answer in the same time whether or not an account exists.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -792,6 +829,130 @@
     640
    ],
    "previewPhone": "web/auth/account-recovery/previews/about-to-sign-out-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "id": "find-my-user-name",
+   "name": "Find your user name",
+   "usefulness": 48,
+   "idea": "Give your email or mobile number; the user names that belong to it are sent there.",
+   "bestFor": "Accounts with a user name or customer number, or people who may have signed up with several email addresses",
+   "avoidWhen": "The email is the user name and people have one account. Then the password reset is enough",
+   "tradeoffs": {
+    "gains": [
+     "Saves a call to support",
+     "Finds a second, forgotten account too",
+     "Gives strangers no names"
+    ],
+    "costs": [
+     "One more page to keep safe",
+     "No quick way for people who lost both email and phone",
+     "The answer cannot say whether an account exists"
+    ]
+   },
+   "seenIn": [
+    "Google"
+   ],
+   "spec": {
+    "anatomy": [
+     "\"Find your user name\", with one line: one of these is enough",
+     "Three ways as radio buttons, the fields open under the chosen one: by email, by text message, I have neither any more",
+     "One button that names the result: Send my user name, Text me a code, Ask for a call",
+     "The message: every user name of that address, with the company and a sign-in button each",
+     "The list on the page, after a code by text: user name, company, last used",
+     "On the sign-in page: a masked hint of the name last used on this computer"
+    ],
+    "flow": [
+     "Press \"Forgot user name?\" on the sign-in page",
+     "By email: the names are in the mail. Its button opens sign-in with the name filled in",
+     "By text: type the six figures, then the names stand on the page. Choose one, and only the password is missing",
+     "Neither: name and an old phone number. Support checks and rings back",
+     "Known computer: \"pr•••••••les, last used on this computer\", Use it"
+    ],
+    "behaviour": [
+     "Always the same answer in the same time, whether or not there is an account: \"If ... belongs to an account\"",
+     "No account: the email itself says so, and names other ways. Nothing goes out by text",
+     "Names are shown in full only in the message or after the code. Before that only masked, and only on a computer that signed in before",
+     "Masked: the first two and the last three letters, always the same number of dots",
+     "Name and phone number alone show nothing. They are easy to find out",
+     "The code works for 10 minutes and 5 tries; the mail does not contain the password or a way past it",
+     "At most 3 requests an hour per address, number and network",
+     "The hint goes away after \"Someone else\" on a shared computer, and after 90 days",
+     "Several accounts: the last used first, with something that tells them apart"
+    ],
+    "states": [
+     "Default: by email",
+     "By text message",
+     "By name and phone number",
+     "Sent: look in your email",
+     "Text code",
+     "Two accounts to choose from",
+     "Asked for a call",
+     "Masked hint on the sign-in page"
+    ],
+    "keyboard": [
+     "Up and Down change the way, Tab goes into its field",
+     "Enter sends",
+     "After choosing a name the focus is in the password"
+    ],
+    "phone": "One column. The code from the text message is offered above the keyboard. In the demo the message stands below the card.",
+    "a11y": [
+     "The ways are a radio group; only the fields of the chosen one are in the page",
+     "The dots of a masked name are read as part of it: say \"last used on this computer\" beside it",
+     "The heading of each new page gets the focus"
+    ],
+    "copy": [
+     "\"Email your orders go to\" helps more than \"Registered email address\"",
+     "\"If ... belongs to an account, its user name is there now.\"",
+     "\"I have neither any more\", not \"Other recovery options\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page; the phone's password store usually knows the name already"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "Support asks for an order number and rings the known number back"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "",
+     "how": "Card or booking number instead of the user name"
+    }
+   ],
+   "alternatives": [
+    "link-in-the-mail",
+    "sign-in/pick-your-account",
+    "sign-in/email-first",
+    "sign-in/phone-number-and-code"
+   ],
+   "states": [
+    "default",
+    "by-text",
+    "by-name-and-phone",
+    "sent",
+    "text-code",
+    "two-accounts",
+    "asked-for-a-call",
+    "masked-hint"
+   ],
+   "height": 760,
+   "linkedFrom": [],
+   "path": "web/auth/account-recovery/find-my-user-name.html",
+   "preview": "web/auth/account-recovery/previews/find-my-user-name.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/auth/account-recovery/previews/find-my-user-name-phone.jpg"
   },
   {
    "id": "quick-lock",

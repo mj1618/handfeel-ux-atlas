@@ -3,8 +3,8 @@
 
 Get back in after forgetting your password or being signed out.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: account-recovery/find-my-user-name.
+6 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: forgot password, reset password, password recovery, reset link, reset code, session timeout, session expired, idle timeout, auto sign-out, re-authentication, sign in again, lock screen, PIN lock, switch user, forgot username, forgotten user name, find my account, recover username, which email did I use, sign-in help, masked email hint.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If they forget in the middle of a checkout, or you make an app: **Password reset by code** (`code-on-the-same-page`). The order stays in view, and it took one press less than the link.
 - If the page shows money, health or addresses on shared computers: **Session timeout warning** (`about-to-sign-out`). An open page is the risk, so quiet time has to end it. The warning and the saved draft make that bearable.
 - If several people take turns at one till or counter: **Screen lock with PIN** (`quick-lock`). Four digits are quick enough that people really lock, and everybody works under their own name.
+- If people sign in with a user name or number, or do not know which email they used: **Find your user name** (`find-my-user-name`). A password reset does not help them. Send the names to the address or phone, and show none on the page before that is proven.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Session expired dialog | Session gone, and you press Save | No, a dialog over it | Password or emailed code | Stays on screen, then saves | Page stays readable until sign-out | Very good, a sheet |
 | Password reset by code | You press Forgot password | No | Access to your email | Stays beside the form | Six digits to copy over | Very good, code is offered |
 | Session timeout warning | After 13 quiet minutes | Only if you do not answer | One press, or your password | Saved, hidden, then restored | Interrupts people who sit and read | Fair, phones lock themselves |
+| Find your user name | You press Forgot user name | For the email; not by text | Access to email or phone | Not kept, nothing open yet | No help without either | Very good, code is offered |
 | Screen lock with PIN | Lock button, or 2 quiet minutes | It is hidden, not closed | Four digits or a fingerprint | Everybody keeps their own | PINs get shared | Fair, made for shared screens |
 
 ## Options
@@ -47,7 +49,12 @@ Type a six-digit code and a new password without leaving the page. Best for: For
 A countdown asks if you are still there before it signs you out. Best for: Banking, health, government and staff systems, where an open page on a shared computer is a real risk. Avoid when: Nothing on the page is private, or people read for a long time without touching anything. Keep them signed in. In the test: Polite but firm. You see how long is left, and missing it costs one password.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/about-to-sign-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/about-to-sign-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/about-to-sign-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/about-to-sign-out.html)
 
-### 5. Screen lock with PIN (`quick-lock`)
+### 5. Find your user name (`find-my-user-name`)
+
+Give your email or mobile number; the user names that belong to it are sent there. Best for: Accounts with a user name or customer number, or people who may have signed up with several email addresses. Avoid when: The email is the user name and people have one account. Then the password reset is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/find-my-user-name.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/find-my-user-name.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/find-my-user-name-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/find-my-user-name.html)
+
+### 6. Screen lock with PIN (`quick-lock`)
 
 Lock a shared screen, and unlock it or switch person with four digits. Best for: Tills, front desks, wards and workshops, where several people share one signed-in computer. Avoid when: Everybody has a device of their own. The system's lock does this already. In the test: The fastest of the five. Four digits and the half-done refund is there again.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery/quick-lock.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/quick-lock.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/previews/quick-lock-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/auth/account-recovery/quick-lock.html)
@@ -67,6 +74,7 @@ Lock a shared screen, and unlock it or switch person with four digits. Best for:
 - Leaving the last person's email or half-typed password in the form after they sign out or press "Someone else".
 - Keeping the draft only in the browser of a shared computer. The next person can open it.
 - A timeout on a product that holds nothing private. It only teaches people to resent you.
+- Showing a user name in answer to a name and a phone number. Anybody can look those up.
 
 ## Test results
 

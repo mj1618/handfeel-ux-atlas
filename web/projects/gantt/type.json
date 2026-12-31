@@ -3,7 +3,7 @@
   "name": "Gantt charts, roadmaps and goals",
   "section": "projects",
   "job": "Plan work over weeks and months, see what a change does, and tell people honestly where it stands.",
-  "summary": "Bars with links, lanes by team, now-next-later, workload by week, goals, a hill, and a weekly check.",
+  "summary": "Bars with links, lanes by team, zoom with an overview, now-next-later, workload, goals, a hill and a weekly check.",
   "usefulness": 50,
   "aka": [
     "gantt chart",
@@ -25,7 +25,13 @@
     "goal tracker",
     "hill chart",
     "status check-in",
-    "swimlane timeline"
+    "swimlane timeline",
+    "zoom to fit",
+    "timeline zoom",
+    "timeline minimap",
+    "bird's-eye schedule",
+    "overview strip",
+    "day week month scale"
   ],
   "tags": [
     "planning",
@@ -46,6 +52,11 @@
       "if": "You look after many projects and ask what runs when",
       "use": "bars-by-team",
       "because": "Rough dates are enough, and a crowded team is seen from its lane."
+    },
+    {
+      "if": "The plan runs for many months and people lose their place in it",
+      "use": "zoom-and-overview",
+      "because": "The whole stays in sight while you read the detail. Add it to any chart with bars."
     },
     {
       "if": "People ask what is coming, and you cannot promise dates",
@@ -115,6 +126,14 @@
         "Six weeks at a time",
         "High"
       ],
+      "zoom-and-overview": [
+        "Where am I in the plan?",
+        "Nothing extra, it only shows",
+        "As in the chart it serves",
+        "Years, hundreds of bars",
+        "Strip and two fingers",
+        "Medium"
+      ],
       "goals-and-how-they-go": [
         "Will we get there?",
         "One number every two weeks",
@@ -142,7 +161,7 @@
     }
   },
   "smallVariations": [
-    "Scale: days, weeks, months or quarters, and where today stands when it opens",
+    "Which scales are offered, and where today stands when it opens",
     "What a bar is coloured by: nothing, state, team or project. One at a time, with a legend",
     "What stands on a bar: name, face, percent done, or only the length",
     "Column names of a roadmap: Now, Next, Later, or Doing, Planned, Ideas",
@@ -166,7 +185,9 @@
     "Progress in percent that comes from ticking tasks, and stands at 90% for weeks.",
     "Goals that turn green because green is expected. Ask what will change, and leave the choice to the owner.",
     "Red and green alone for late and on time.",
-    "Today not marked, or out of view when the chart opens."
+    "Today not marked, or out of view when the chart opens.",
+    "Zooming that throws people somewhere else. Keep today, or the middle, where it is.",
+    "A fit button without a way back to the scale and place before."
   ],
   "usedIn": [
     "projects-screen",
@@ -187,7 +208,8 @@
     "segmented-controls",
     "date-time-fields",
     "toasts",
-    "avatars"
+    "avatars",
+    "canvas-editors"
   ],
   "sources": [
     {
@@ -322,6 +344,51 @@
       "publisher": "37signals",
       "howUsed": "All hill charts in one place with their history and notes, the latest first.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Instagantt minimap navigation",
+      "url": "https://www.instagantt.com/help-guide/instagantt-minimap-navigation",
+      "product": "Instagantt",
+      "publisher": "Instagantt",
+      "howUsed": "A small picture of the whole chart; click or drag in it to move the main view. It never changes dates. Basis for the strip in zoom-and-overview.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Gantt navigator",
+      "url": "https://api.highcharts.com/gantt/navigator",
+      "product": "Highcharts Gantt",
+      "publisher": "Highsoft",
+      "howUsed": "A small copy of the whole data below the chart, with controls to zoom into a part and move across it. Basis for the window with handles.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Zooming",
+      "url": "https://docs.dhtmlx.com/gantt/guides/zooming/",
+      "product": "DHTMLX Gantt",
+      "publisher": "DHTMLX",
+      "howUsed": "Named scales from hour to year, zoom to fit picks the closest scale where everything is visible, and a way back to the scale before.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Zoom levels and scale to fit",
+      "url": "https://support.appfire.com/space/DLP/298387108.md",
+      "product": "BigPicture",
+      "publisher": "Appfire",
+      "howUsed": "Fixed steps from 2 weeks to 4 years, a fit from the first start to the last end, and the scale is remembered.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "BirdEyeRange",
+      "url": "https://ui5.sap.com/#/api/sap.gantt.config.BirdEyeRange",
+      "product": "SAP Fiori",
+      "publisher": "SAP",
+      "howUsed": "A bird’s-eye button in the toolbar of the chart works out the stretch of time that shows everything, for all rows or only those in view.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -829,6 +896,134 @@
         "hr",
         "logistics",
         "support"
+      ]
+    },
+    {
+      "id": "zoom-and-overview",
+      "name": "Timeline zoom with overview strip",
+      "usefulness": 40,
+      "idea": "A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all.",
+      "bestFor": "Plans longer than about four months or fifty bars, where people lose their place between the whole and the detail.",
+      "avoidWhen": "The whole plan fits on the screen at a readable scale. Then scale buttons and Today are enough.",
+      "tradeoffs": {
+        "gains": [
+          "You always see where you are in the whole plan",
+          "Something late far away stays visible as a red mark",
+          "Fit whole plan and one press back, without losing the place",
+          "Any scale, not only four fixed ones"
+        ],
+        "costs": [
+          "Takes about 80 px of height",
+          "The window is hard to grab when the plan is long and the view short",
+          "A second thing to keep in step with the chart"
+        ]
+      },
+      "seenIn": [
+        "Instagantt",
+        "SAP Fiori",
+        "Highcharts Gantt",
+        "BigPicture",
+        "DHTMLX Gantt"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: name of the plan, one line with how much is running and late, scale buttons Days, Weeks, Months, Quarters, then Fit whole plan and Today",
+          "Overview strip, 84 px high, full width: at the left the days in view (“13 Dec 2026 to 15 Mar 2027”) and how much that is (“3 months of 23 months in view”)",
+          "In the strip every bar of the plan as a thin line, quarter names on top, the line for today, late ones in red, done ones grey",
+          "The window: a frame over the part in view, with a handle on each side",
+          "Below it the chart: names at the left, header with two lines of dates, bars, today as a strong line",
+          "One line per office move, with its eight steps under it when it is unfolded. A small button beside each name fits that one"
+        ],
+        "flow": [
+          "The chart opens at Weeks with today near the left. Only what is running now is unfolded",
+          "Drag the window: the chart moves along. Drag a handle: the chart shows more or fewer days",
+          "Press an empty part of the strip: the window jumps there. Drag across an empty part: exactly those days are shown",
+          "Press Fit whole plan: everything from the first to the last day, all groups folded, so it fits in height as well. The button now says Back to 3 months and brings back scale, place and open groups",
+          "Press the bar of a move, or the button beside its name: that move fills the width and is unfolded",
+          "Press Today: today comes back, the scale stays"
+        ],
+        "behaviour": [
+          "Scale buttons set 28, 11, 3.6 and 1.7 px for a day. A button looks pressed only while the scale is exactly its own",
+          "Changing the scale keeps today where it is on the screen. When today is out of view the middle stays",
+          "Ctrl or Command and the wheel, or two fingers: zoom around the pointer. The wheel alone scrolls",
+          "The header changes by itself: days from 18 px a day, weeks from 6, months from 2.4, below that quarters",
+          "Between ten days and the whole plan. You cannot zoom out past the whole",
+          "A bar is never narrower than 4 px, and in the strip a late one never narrower than 7 days",
+          "A jump in time also goes down the list: when no row in sight has a bar in these days, the first one that has comes up",
+          "Any zoom by hand forgets the way back",
+          "The strip only moves the view. It never changes a date"
+        ],
+        "states": [
+          "Default: weeks, 3 months of 23 in view",
+          "Whole plan: 13 moves as one line each, quarters on top, Back to 3 months",
+          "One move: fitted to its first and last day, with a little room for the labels",
+          "Days: numbers for every working day",
+          "Short plan: everything fits, so the strip is left out and Fit whole plan is off"
+        ],
+        "keyboard": [
+          "+ and -: zoom in and out",
+          "0: fit the whole plan, and back",
+          "T: today",
+          "Window: Left and Right a week, Page Up and Page Down almost a full view, Home and End",
+          "Handles: Left and Right change the first or the last day by a week",
+          "Arrows in the chart scroll it"
+        ],
+        "phone": "The strip stays, as wide as the screen, with the days in view above it. Names stand above their bars, so there is no left column. Two fingers zoom the chart. Scale buttons, Fit whole plan and Today are full-width rows.",
+        "a11y": [
+          "Window and handles are sliders. Their value is read as dates: “13 Dec 2026 to 15 Mar 2027, 3 months of 23 months in view”",
+          "The picture in the strip is hidden from screen readers; the chart has the names and dates",
+          "Fit and Today announce the new range",
+          "Late has a word beside the bar, not only a colour"
+        ],
+        "copy": [
+          "“Fit whole plan”, not “Zoom to fit”",
+          "“Back to 3 months” says what comes back",
+          "“3 months of 23 months in view”, never a percentage"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same strip across the width, two fingers to zoom, names above the bars"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The strip at the bottom near the thumbs, two fingers on the chart"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "canvas-editors/infinite-canvas",
+          "how": "The same idea in two directions: a small map with a window on it"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Always the whole plan, with the late ones by name"
+        }
+      ],
+      "alternatives": [
+        "bars-and-links",
+        "bars-by-team",
+        "canvas-editors/infinite-canvas",
+        "projects-screen/project-timeline-with-dependencies"
+      ],
+      "states": [
+        "default",
+        "whole-plan",
+        "one-move",
+        "days",
+        "short-plan"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "projects",
+        "property",
+        "logistics",
+        "content"
       ]
     },
     {

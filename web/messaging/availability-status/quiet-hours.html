@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 1040px); margin: 0 auto; padding: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-5); }
+  .head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h2, h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4); } }
+  .dot { flex: none; width: 14px; height: 14px; display: block; } .dot--ok { color: var(--good); } .dot--busy, .dot--dnd { color: var(--bad); } .dot--away { color: var(--warn); } .dot--off { color: var(--text-muted); }
+  .av { position: relative; display: inline-flex; flex: none; } .av > .dot { position: absolute; right: -4px; bottom: -4px; box-sizing: content-box; padding: 2px; border-radius: 50%; background: var(--dot-bg, var(--surface)); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--sp-10); align-items: start; } h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-3); }
+  .left { display: grid; gap: var(--sp-6); } .hrs { display: flex; gap: 8px; align-items: center; } .hrs .ui-select { flex: 1; min-width: 0; max-width: 150px; } .days { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 12px; } .days .ui-btn { min-width: 46px; padding-inline: 6px; } .sum { margin-top: 10px; }
+  .vip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .chat { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .chat header { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); } .chat header .ui-two { flex: 1; min-width: 0; } .msgs { padding: 16px; min-height: 150px; display: flex; flex-direction: column; justify-content: end; gap: 6px; } .msgs .ui-row { justify-content: flex-end; flex-wrap: wrap; }
+  .hint { display: flex; gap: 8px; align-items: start; margin: 0; padding: 0 16px 10px; font-size: var(--fs-13); line-height: 19px; } .hint svg { margin-top: 1px; } .wr { display: flex; gap: 8px; padding: 0 16px 16px; } .wr .ui-input { flex: 1; min-width: 0; }
+  .when { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; } .when .ui-field { flex: 1 1 140px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } } @media (max-width: 640px) { .days .ui-btn { flex: 1; min-width: 40px; } .hrs .ui-select { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="--w:1000px"><div class="head"><h1>Quiet hours</h1></div><div class="two">
+  <div class="left">
+    <section><h2>Notify me only between</h2><div class="hrs"><span class="ui-select"><select id="from" aria-label="From"></select></span><span>and</span><span class="ui-select"><select id="to" aria-label="To"></select></span></div><div class="days" id="days" role="group" aria-label="On these days"></div><p class="note sum" id="sum" role="status"></p></section>
+    <section><h2>Always let through</h2><div class="vip" id="vip"></div><span class="ui-select" style="max-width:240px;display:block"><select id="more" aria-label="Add a person"></select></span></section>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="urg" checked><span class="ui-choice__text"><span>Others can notify me once if it is urgent</span><span class="ui-small ui-muted">One person, once a day.</span></span></label></div>
+  <section aria-labelledby="c-t"><h2 id="c-t">What others see</h2>
+    <div class="when"><div class="ui-field"><label class="ui-label" for="who">Who writes</label><span class="ui-select"><select id="who"><option>Tom Ashdown</option><option>Priya Raman</option></select></span></div><div class="ui-field"><label class="ui-label" for="at">Monday at</label><span class="ui-select"><select id="at"><option value="640">10:40 am</option><option value="1065">5:45 pm</option><option value="1300" selected>9:40 pm</option></select></span></div></div>
+    <div class="chat"><header><span id="a"></span><span class="ui-two"><span>Nora Whitfield</span><small id="h"></small></span></header><div class="msgs" id="ms" role="log" aria-label="Messages"></div><p class="hint" id="hint"></p><form class="wr" id="f"><input class="ui-input" id="tx" aria-label="Message to Nora" placeholder="Write to Nora" autocomplete="off"><button class="ui-btn ui-btn--primary">Send</button></form></div></section>
+</div></main>
+<script>
+(() => {
+  const DOT = { ok: '<circle cx="7" cy="7" r="6" fill="currentColor"/>', busy: '<rect x="1.5" y="1.5" width="11" height="11" rx="2.5" fill="currentColor"/>', dnd: '<circle cx="7" cy="7" r="6.5" fill="currentColor"/><path d="M4 7h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>', away: '<circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4.2V7l1.8 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>', off: '<circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/>' };
+  const dot = (s) => `<svg class="dot dot--${s}" viewBox="0 0 14 14" aria-hidden="true">${DOT[s]}</svg>`;
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ':00'} ${m % 1440 >= 720 ? 'pm' : 'am'}`;
+  const NOW = 640;
+  const av = (name, n, s, size = '') => `<span class="av"><span class="ui-avatar ${size} ui-avatar--${n}">${name.split(' ').map((x) => x[0]).join('').slice(0, 2)}</span>${s ? dot(s) : ''}</span>`;
+  const $ = (id) => document.getElementById(id), esc = ui.escape, D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  let on = [1, 1, 1, 1, 1, 0, 0], vip = ['Priya Raman'], ALL = ['Priya Raman', 'Owen Castellano', 'Naomi Adler', 'Grace Mbeki'], log = [], used = false;
+  const opts = (a, b, v) => { let h = ''; for (let m = a; m <= b; m += 30) h += `<option value="${m}" ${m === v ? 'selected' : ''}>${clock(m)}</option>`; return h; };
+  $('from').innerHTML = opts(300, 1080, 510); $('to').innerHTML = opts(720, 1410, 1050);
+  const F = () => +$('from').value, T = () => +$('to').value;
+  function next() { const m = +$('at').value; if (on[0] && m < F()) return `at ${clock(F())}`; for (let i = 1; i < 8; i++) if (on[i % 7]) return `${i === 1 ? 'tomorrow' : `on ${FULL[i % 7]}`} at ${clock(F())}`; return null; }
+  const quiet = () => { const m = +$('at').value; return !(on[0] && m >= F() && m < T()); };
+  function days() { const r = []; for (let i = 0; i < 7; i++) if (on[i]) { let j = i; while (on[j + 1]) j++; r.push(j === i ? FULL[i] : `${FULL[i]} ${j === i + 1 ? 'and' : 'to'} ${FULL[j]}`); i = j; } return r.join(', '); }
+  function draw() {
+    const q = quiet(), n = next(), me = $('who').value, through = vip.includes(me), bad = F() >= T();
+    $('sum').className = bad ? 'ui-error sum' : 'note sum'; $('sum').textContent = bad ? 'Choose an end that is later than the start.' : on.some(Boolean) ? `${days()}. Messages at other times wait without a sound.` : 'No day chosen, so nothing ever notifies you.';
+    $('vip').innerHTML = vip.map((v) => `<span class="ui-token">${v}<button type="button" data-v="${v}" aria-label="Remove ${v}"><i data-ui-icon="x sm"></i></button></span>`).join('') || '<span class="note">Nobody</span>'; $('more').innerHTML = '<option value="">Add a person</option>' + ALL.filter((x) => !vip.includes(x)).map((x) => `<option>${x}</option>`).join('');
+    $('a').innerHTML = av('Nora Whitfield', 3, q ? 'dnd' : 'ok'); $('h').textContent = q ? n ? `Quiet until ${n.replace('at ', n.startsWith('at') ? '' : 'at ')}` : 'Quiet' : 'Available';
+    $('hint').hidden = !q; $('hint').innerHTML = `${ui.icon(through ? 'bell' : 'bell-off', 'sm')}<span>${through ? 'You get through to Nora at any time.' : `It is ${clock(+$('at').value)}. Nora sees your message ${n || 'when she looks'}.`}</span>`;
+    $('ms').innerHTML = log.map((m, i) => { const last = i === log.length - 1; return `<div class="ui-bubble ui-bubble--me">${esc(m.t)}</div><div class="ui-row"><span class="ui-chat__meta ui-chat__meta--me">${m.n ? 'Nora was notified' : `Sent without a sound`}</span>${!m.n && last && $('urg').checked && !used ? '<button class="ui-btn ui-btn--sm" id="now">Urgent? Notify her now</button>' : ''}</div>`; }).join('') || '<p class="note" style="text-align:center;margin:auto">No messages today</p>';
+  }
+  $('days').innerHTML = D.map((d, i) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-i="${i}" aria-pressed="${!!on[i]}" aria-label="${FULL[i]}">${d}</button>`).join('');
+  $('days').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; on[b.dataset.i] = +!on[b.dataset.i]; b.setAttribute('aria-pressed', !!on[b.dataset.i]); draw(); };
+  $('from').onchange = $('to').onchange = $('urg').onchange = draw; $('who').onchange = $('at').onchange = () => { log = []; used = false; draw(); };
+  $('more').onchange = (e) => { if (e.target.value) vip.push(e.target.value); draw(); }; $('vip').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; vip = vip.filter((x) => x !== b.dataset.v); draw(); $('more').focus(); };
+  $('f').onsubmit = (e) => { e.preventDefault(); const t = $('tx').value.trim(); if (!t) return $('tx').focus(); const n = !quiet() || vip.includes($('who').value); log.push({ t, n }); $('tx').value = ''; draw(); ui.say(n ? 'Nora was notified' : 'Sent without a sound'); };
+  $('ms').onclick = (e) => { if (!e.target.closest('#now')) return; used = true; log[log.length - 1].n = true; draw(); $('tx').focus(); ui.say('Nora was notified'); };
+  document.addEventListener('ui:state', () => queueMicrotask(() => { if (ui.state !== 'work-time' && ui.state !== 'lets-through') log = [{ t: 'The van is loaded for tomorrow. Can you check the list?', n: false }]; if (ui.state === 'work-time') $('at').value = '640'; if (ui.state === 'lets-through') $('who').value = 'Priya Raman'; if (ui.state === 'no-days') { on = [0, 0, 0, 0, 0, 0, 0]; $('days').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', false)); } draw(); }));
+})();
+</script>
+</body>
+</html>

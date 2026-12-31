@@ -3,7 +3,7 @@
 
 One card in the middle of an empty page, with no menu.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-in, confirm, accept, pay, reset, and links opened from an email
@@ -82,3 +82,4 @@ No box, no grey background: the content starts at the top with 16 px at the side
 - [Split with picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in-page-designs/split-picture-sign-in.md) in Sign-in page designs: Form on one half, one large picture of the business on the other, meeting at a shared edge.
 - [Focus mode layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/one-task-no-distraction.md) in App shells: The menu disappears until one task is finished or left.
 - [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md): Let someone get back into their account.
+- Alternative to [Footer at the bottom of short pages (sticky footer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layouts/footer-at-the-bottom.md): On a short page the footer sits at the end of the window; a long page pushes it down.

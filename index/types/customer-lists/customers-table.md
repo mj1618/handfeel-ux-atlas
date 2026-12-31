@@ -91,3 +91,4 @@ Each customer is a card: check box, name, company, email, spent, “Last order: 
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md): Find out who somebody is, what they do, who they report to and how to reach them.
+- Alternative to [Subscriber list](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/subscriber-table.md) in Subscriber lists: Everybody on the mailing list in a table, with who gets mail and who does not as tabs.

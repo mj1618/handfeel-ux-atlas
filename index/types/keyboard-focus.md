@@ -4,7 +4,7 @@
 Always see where the keyboard or remote is, and never lose it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: focus ring, focus state, focus indicator, focus outline, focus visible, keyboard navigation, keyboard accessibility, tab order, focus trap, focus management, restore focus, roving tabindex, skip link, skip to content, skip navigation, TV focus, 10-foot UI, d-pad navigation, spatial navigation, modal focus, return focus, persistence of focus, route change focus, error summary focus, active row, active cell, grid navigation, arrow key navigation, bypass blocks, jump to main content, double ring, universal focus indicator, high contrast focus, D-pad focus, remote control navigation.
+9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: focus ring, focus state, focus indicator, focus outline, focus visible, keyboard navigation, keyboard accessibility, tab order, focus trap, focus management, restore focus, roving tabindex, skip link, skip to content, skip navigation, TV focus, 10-foot UI, d-pad navigation, spatial navigation, modal focus, return focus, persistence of focus, route change focus, error summary focus, active row, active cell, grid navigation, arrow key navigation, bypass blocks, jump to main content, double ring, universal focus indicator, high contrast focus, D-pad focus, remote control navigation, landmarks, ARIA landmarks, page regions, region landmark, F6 navigation, search landmark, focus section, single-key shortcuts, J and K keys, keyboard-first app, G then I.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a page starts with a long menu: **Skip link** (`skip-link`). Two presses instead of twenty, on every page.
 - If controls stand on pictures, dark bands or many colours: **Two-colour ring** (`two-colour-ring`). A light and a dark line together are seen on everything, without a special case.
 - If a TV or a screen that is used with a remote from across the room: **TV focus** (`tv-focus`). A thin ring is not seen from three metres. Size, frame and shadow are.
+- If people work in the app for hours: invoices, mail, tickets, tasks: **Whole app by keyboard (J and K, single keys)** (`whole-app-by-keyboard`). J, K and one letter for each action save a trip to the mouse on every row.
+- If a page has several parts and some people use a screen reader: **Page regions for screen readers (landmarks)** (`page-regions`). Names for the menu, search and content cost nothing and let people jump between them.
 
 ## Compare
 
@@ -26,6 +28,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Focus after a change | Where am I now? | Ring on the next thing | None extra | Thought for each action | Jumps nobody asked for |
 | Focused row or cell | Which row or cell? | Tint, and frame on a cell | Arrows, Space, Enter | High | Mixed up with selected |
 | Skip link | How do I get past this? | Link appears top left | Tab, then Enter | Very small | Target does not take focus |
+| Whole app by keyboard (J and K, single keys) | What can I do from here? | Row, key names on buttons | J K, letters, G then I | High | Letters fire by accident |
+| Page regions for screen readers (landmarks) | Which parts are there? | Not seen, only announced | Screen reader keys, F6 | A few lines | Same name twice |
 | Two-colour ring | Where am I, on any colour? | Light and dark line | Tab | A few lines | Looks heavy on small icons |
 | TV focus | Where am I, from afar? | Larger, framed, lifted | Four arrows, OK, Back | High | Two things look chosen |
 
@@ -56,12 +60,22 @@ One Tab stop for the whole list. Arrow keys move a tinted row or cell. Best for:
 The first Tab shows a link that jumps over the menu to the content. Best for: Websites and apps with a long menu on every page. Avoid when: The page has fewer than about five controls before its content.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/skip-link.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/skip-link.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/skip-link-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/skip-link.html)
 
-### 6. Two-colour ring (`two-colour-ring`)
+### 6. Whole app by keyboard (J and K, single keys) (`whole-app-by-keyboard`)
+
+Move with J and K, act with one letter, and go anywhere with G and a letter. Best for: Mail, tickets, invoices and other queues that the same people work through every day. Avoid when: People come once a month, or work mostly on a phone.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/whole-app-by-keyboard.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/whole-app-by-keyboard.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/whole-app-by-keyboard-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/whole-app-by-keyboard.html)
+
+### 7. Page regions for screen readers (landmarks) (`page-regions`)
+
+The menu, search and content each have a name, so people can jump between them. Best for: Every page that has more than a heading and a text, above all apps with several panels. Avoid when: Never harmful, but a dialog or a single short form needs no regions of its own.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/page-regions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/page-regions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/page-regions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/page-regions.html)
+
+### 8. Two-colour ring (`two-colour-ring`)
 
 A light and a dark line together, seen on any colour or picture. Best for: Heroes, dark bands, pictures, coloured sections, themes that customers choose. Avoid when: Everything stands on one light surface: a plain ring is quieter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/two-colour-ring.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/two-colour-ring.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/two-colour-ring-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/two-colour-ring.html)
 
-### 7. TV focus (`tv-focus`)
+### 9. TV focus (`tv-focus`)
 
 The tile you are on grows, lifts and gets a thick frame. Best for: TV apps, meeting room screens, consoles, kiosks with a remote. Avoid when: People sit at a desk with a mouse.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus/tv-focus.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/tv-focus.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/previews/tv-focus-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/foundations-elements/keyboard-focus/tv-focus.html)
@@ -80,6 +94,8 @@ The tile you are on grows, lifts and gets a thick frame. Best for: TV apps, meet
 - A page that puts the focus into a field by itself, although people came to read
 - A dialog that closes and leaves the focus nowhere
 - Tab stops on every cell of a table of 200 rows
+- Two regions that are both called "navigation". Name every kind that is there more than once
+- A single-letter shortcut that fires while somebody types, or that cannot be turned off
 
 ## Often used with it
 

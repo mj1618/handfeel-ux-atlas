@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bill, split by client</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1040px; margin-inline: auto; }
+  .big { font-size: var(--fs-32); line-height: 1.2; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .head p { margin: var(--sp-1) 0 0; }
+  .how { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: end; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .how .ui-field:first-child { flex: 0 1 340px; } .how .ui-field:nth-child(2) { width: 150px; } .how p { flex: 1 1 200px; margin: 0; }
+  .more { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .more .ui-icon { width: 16px; height: 16px; color: var(--text-muted); transition: rotate var(--dur-1); } .more[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  #foot td { border-top: 2px solid var(--text); font-weight: var(--fw-strong); } .lines { display: grid; gap: 4px; max-width: 480px; margin: 0; padding: var(--sp-2) 0 var(--sp-2) 22px; } .lines div { display: flex; justify-content: space-between; gap: var(--sp-4); } .lines dd { margin: 0; }
+  td.phone { display: none; }
+  @media (max-width: 700px) { .how .ui-field { flex: 1 1 100% !important; width: auto !important; } .head .ui-btn { flex: 1 1 100%; min-height: 48px; } .more { min-height: 40px; } td.phone { display: revert; } .lines { padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="head"><div><h1 id="t"></h1><div class="big" id="sum"></div><p class="ui-muted" id="when"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="make"></button></div>
+  <div class="ui-alert ui-alert--good" id="made" hidden><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1" id="made-t"></p><p>They are drafts. Nobody gets one before you press Send.</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>
+  <div class="how"><div class="ui-field"><label class="ui-label" for="split" id="split-l"></label><span class="ui-select"><select id="split"><option value="even">The same for each client</option><option value="cost">By what each client costs</option><option value="none">Do not pass it on</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="up">Add on top</label><div class="ui-control"><input class="ui-input ui-input--num" id="up" inputmode="decimal" value="20" aria-describedby="up-e"><span class="ui-control__affix">%</span></div></div><p id="keep" role="status"></p><p class="ui-error" id="up-e" hidden style="flex-basis:100%"><span>Write a number from 0 to 200</span></p></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Client</th><th class="is-num">Plan</th><th class="is-num">Extras</th><th class="is-num">Your seats</th><th class="is-num">Costs you</th><th class="is-num">They pay</th></tr></thead><tbody id="rows"></tbody><tbody id="foot"></tbody></table></div>
+</main>
+<script>
+const c = (id, name, group, plan, who, extra = 0, why = '') => ({ id, name, group, plan, who, extra, why });
+const CLIENTS = () => [
+  c('okafor', 'Okafor Dental', 'Clinics', 'Standard', 'Priya'), c('northside', 'Northside Physio', 'Clinics', 'Plus', 'Priya', 1840, '460 text reminders'), c('greenway', 'Greenway Vets', 'Clinics', 'Standard', 'Rosa'),
+  c('lindqvist', 'Lindqvist Eye Care', 'Clinics', 'Standard', 'Rosa'), c('marsh', 'Marsh Road Medical Centre and Day Surgery', 'Clinics', 'Plus', 'Priya', 3120, '780 text reminders'), c('tamsin', 'Tamsin Podiatry', 'Clinics', 'Basic', 'Rosa'), c('halden', 'Halden Chiropractic', 'Clinics', 'Basic', 'Priya'),
+  c('harlow', 'Harlow Florists', 'Shops', 'Standard', 'Malik'), c('pellrowe', 'Pellrowe Books', 'Shops', 'Basic', 'Malik'), c('duarte', 'Duarte Bakery', 'Shops', 'Basic', 'Malik'), c('foster', 'Foster & Finch Homewares', 'Shops', 'Plus', 'Malik', 1200, '6,000 more emails'), c('juniper', 'Juniper Street Hair', 'Shops', 'Standard', 'Rosa'), c('castellan', 'Castellan Cycles', 'Shops', 'Plus', 'Malik'),
+  c('ashby', 'Ashby Electrical', 'Trades', 'Standard', 'Rosa'), c('brightline', 'Brightline Roofing', 'Trades', 'Standard', 'Rosa'), c('vance', 'Vance Garden Care', 'Trades', 'Basic', 'Malik'), c('oriel', 'Oriel Painting', 'Trades', 'Basic', 'Priya'), c('kerr', 'Kerr & Daughters Plumbing', 'Trades', 'Standard', 'Priya')];
+const $ = (id) => document.getElementById(id), esc = ui.escape, PLAN = { Basic: 4900, Standard: 8900, Plus: 14900 }, SEATS = 9600;
+const $$ = (c) => ui.money(c / 100, ''), $m = (c) => ui.money(c / 100);
+let list, how, up, opened, state;
+// Shares in whole cents; the cents that are left over go to the first clients, so the column adds up to the bill.
+function share(total, weights) { const sum = weights.reduce((a, b) => a + b, 0); const out = weights.map((w) => Math.floor(total * w / sum)); let rest = total - out.reduce((a, b) => a + b, 0); for (let i = 0; rest > 0; i += 1, rest -= 1) out[i % out.length] += 1; return out; }
+function work() { const own = list.map((x) => (x.self ? 0 : x.cost + x.extra)), pay = list.filter((x) => !x.self); const s = how === 'none' ? pay.map(() => 0) : share(SEATS, how === 'even' ? pay.map(() => 1) : pay.map((x) => x.cost + x.extra)); let i = 0;
+  return list.map((x, n) => { const seat = x.self ? 0 : s[i++], cost = own[n] + seat; return { ...x, seat, all: cost, bill: Math.round(cost * (100 + up) / 100) }; }); }
+function draw() { const rows = work(), t = (k) => rows.reduce((a, r) => a + r[k], 0), total = rows.reduce((a, r) => a + (r.self ? 0 : r.cost + r.extra), 0) + SEATS, n = rows.filter((r) => !r.self).length, gain = t('bill') - total;
+  $('t').textContent = state === 'month-not-over' ? 'December so far' : 'December bill'; $('sum').textContent = $m(total); $('when').textContent = state === 'month-not-over' ? 'Up to today, Monday 28 December. The bill comes on Friday 1 January.' : `For ${n} clients. Your card ending 4471 is charged on Friday 1 January.`;
+  $('make').textContent = `Make ${n} invoices`; $('make').hidden = state === 'month-not-over' || state === 'invoices-made'; $('made').hidden = state !== 'invoices-made'; $('made-t').textContent = `${n} invoices made, ${$m(t('bill'))} in all`;
+  $('split-l').textContent = `Share out your 4 seats, ${$m(SEATS)}`; $('keep').innerHTML = gain >= 0 ? `Clients pay ${$m(t('bill'))}. <b>You keep ${$m(gain)}.</b>` : `Clients pay ${$m(t('bill'))}. <b>You pay ${$m(-gain)} yourself.</b>`;
+  $('rows').innerHTML = rows.map((r) => { const o = opened.has(r.id), id = `l-${r.id}`; return `<tr><td data-m="title"><button class="more" data-id="${r.id}" aria-expanded="${o}" aria-controls="${id}">${ui.icon('chevron-right', 'sm')}<span>${esc(r.name)}</span></button></td>${r.self ? '<td colspan="5" class="is-num ui-muted" data-m="meta">Pays its own bill</td>' : `<td class="is-num">${$$(r.cost)}</td><td class="is-num">${r.extra ? $$(r.extra) : '<span class="ui-muted">0.00</span>'}</td><td class="is-num">${$$(r.seat)}</td><td class="is-num">${$$(r.all)}</td><td class="is-num" data-m="end"><b>${$$(r.bill)}</b></td><td class="phone" data-m="meta">Costs you ${$$(r.all)}</td>`}</tr>
+    <tr class="ui-table__expand" id="${id}" ${o ? '' : 'hidden'}><td colspan="6" data-m="title"><dl class="lines">${r.self ? `<div><dt>${r.plan} plan and extras</dt><dd>Paid by the client’s own card</dd></div>` : `<div><dt>${r.plan} plan${r.days ? `, ${r.days}` : ''}</dt><dd class="ui-num">${$$(r.cost)}</dd></div>${r.extra ? `<div><dt>${r.why}</dt><dd class="ui-num">${$$(r.extra)}</dd></div>` : ''}${r.seat ? `<div><dt>Share of your 4 seats</dt><dd class="ui-num">${$$(r.seat)}</dd></div>` : ''}<div><dt>${up}% on top</dt><dd class="ui-num">${$$(r.bill - r.all)}</dd></div>`}</dl></td></tr>`; }).join('');
+  $('foot').innerHTML = `<tr><td data-m="title">${n} clients${how === 'none' ? ', without your seats' : ''}</td><td class="is-num">${$$(rows.reduce((a, r) => a + (r.self ? 0 : r.cost), 0))}</td><td class="is-num">${$$(rows.reduce((a, r) => a + (r.self ? 0 : r.extra), 0))}</td><td class="is-num">${$$(t('seat'))}</td><td class="is-num">${$$(t('all'))}</td><td class="is-num" data-m="end">${$$(t('bill'))}</td><td class="phone" data-m="meta">Costs you ${$$(t('all'))}</td></tr>`; }
+$('split').onchange = () => { how = $('split').value; draw(); };
+$('up').oninput = () => { const v = $('up').value.trim().replace(',', '.'), ok = /^\d+(\.\d+)?$/.test(v) && +v <= 200; if (ok) { up = +v; $('up').setAttribute('aria-invalid', false); $('up-e').hidden = true; draw(); } };
+$('up').onchange = () => { const v = $('up').value.trim().replace(',', '.'), ok = /^\d+(\.\d+)?$/.test(v) && +v <= 200; $('up').setAttribute('aria-invalid', !ok); $('up-e').hidden = ok; };
+$('rows').onclick = (e) => { const b = e.target.closest('.more'); if (!b) return; const id = b.dataset.id, o = !opened.has(id); if (o) opened.add(id); else opened.delete(id); b.setAttribute('aria-expanded', o); $(`l-${id}`).hidden = !o; };
+const lock = (on) => { $('split').disabled = on; $('up').disabled = on; };
+$('make').onclick = () => { if ($('up').getAttribute('aria-invalid') === 'true') return $('up').focus(); $('make').setAttribute('aria-busy', true); setTimeout(() => { $('make').removeAttribute('aria-busy'); state = 'invoices-made'; lock(true); draw(); ui.settle($('made')); $('made-t').focus(); }, 900); };
+$('undo').onclick = () => { state = 'default'; lock(false); draw(); $('make').focus(); ui.toast('Invoices taken back'); };
+document.addEventListener('ui:state', () => { state = ui.state; how = state === 'by-cost' ? 'cost' : 'even'; $('split').value = how; up = 20; $('up').value = '20'; opened = new Set(state === 'one-opened' ? ['foster'] : []); lock(state === 'invoices-made');
+  list = CLIENTS().sort((a, b) => a.name.localeCompare(b.name)).map((x) => ({ ...x, cost: PLAN[x.plan] })); const late = list.find((x) => x.id === 'brightline'); late.cost = Math.round(8900 * 17 / 31); late.days = '15 to 31 December'; if (state === 'one-pays-itself') list.find((x) => x.id === 'castellan').self = true;
+  draw(); });
+</script>
+</body>
+</html>

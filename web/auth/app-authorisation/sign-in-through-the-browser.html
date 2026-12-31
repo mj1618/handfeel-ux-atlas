@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in through the browser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); } h1, h2, p, ul { margin: 0; } [hidden] { display: none !important; } h1:focus, h2:focus { outline: 0; }
+  .door { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; justify-items: center; padding: 32px 24px 14px; }
+  .duo { width: 100%; max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; align-content: start; }
+  .fine { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; } .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .win { border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); overflow: clip; box-shadow: var(--shadow); } .bar { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); } .dots { display: flex; gap: 6px; flex: none; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-press); }
+  .bar .url { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--surface); color: var(--text); } .bar .url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .in { min-height: 440px; padding: 32px; display: grid; align-content: center; justify-items: center; gap: 20px; text-align: center; } .in h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } .in > * { max-width: 100%; } .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .m { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--primary); color: var(--on-primary); }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .wide { width: 100%; max-width: 320px; display: grid; gap: 8px; }
+  .who { width: 100%; max-width: 340px; display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); text-align: left; } .who .ui-two { flex: 1; }
+  .none { color: var(--text-muted); } .t { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; min-height: 28px; }
+  .rows { width: 100%; list-style: none; padding: 0; text-align: left; border-top: 1px solid var(--line); } .rows li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .rows span:last-child { color: var(--text-muted); }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 20px; font-size: var(--fs-13); color: var(--text-muted); } .demo .ui-btn[aria-pressed="true"] { color: var(--text); background: var(--wash-2); }
+  #d-win .url { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } #d-win .in { min-height: 0; padding: 12px 0 0; }
+  @media (max-width: 860px) { .door { padding: 14px 12px 12px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 520px; } .in { min-height: 0; padding: 22px 16px; gap: 16px; } .m { width: 40px; height: 40px; } } @media (max-width: 640px) { .t { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="door"><main class="duo">
+  <section aria-label="The app"><p class="cap">The app</p><div class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Planroom</span></div><div class="in" id="app"></div></div></section>
+  <section aria-label="Your browser"><p class="cap">Your browser</p><div class="win"><div class="bar"><span class="url"><i data-ui-icon="lock sm"></i><span id="url"></span></span></div><div class="in" id="web"></div></div></section>
+</main>
+<div class="demo" role="group" aria-label="Demo, not part of the product"><span>Demo:</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="default">Waiting</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="start">Start</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="no-browser">No browser opened</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="window-in-the-app">Window in the app</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="signed-in">Signed in</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="ran-out">Ran out</button></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-win"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Sign in to Planroom</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p class="url"><i data-ui-icon="lock sm"></i>signin.planroom.example</p><div class="in" id="inwin"></div></div></dialog>
+<script>
+  const $ = (i) => document.getElementById(i), I = ui.icon, LINK = 'https://signin.planroom.example/app?request=7f3k2m';
+  const logo = `<span class="m">${I('board')}</span>`, person = '<div class="who"><span class="ui-avatar ui-avatar--2" aria-hidden="true">DW</span><span class="ui-two ui-two--wrap"><b>Dana Whitlock</b><small>dana@fernbank.example</small></span></div>';
+  const head = (h, p = '') => `<div><h2 tabindex="-1">${h}</h2>${p ? `<p class="lead">${p}</p>` : ''}</div>`;
+  const APP = {
+    start: `${logo}${head('Planroom for your computer', 'You sign in on our web page, with everything your browser remembers.')}<div class="wide"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-do="open">Sign in with your browser${I('external')}</button></div>`,
+    wait: `<span class="ui-spinner" role="img" aria-label="Waiting"></span>${head('Continue in your browser', 'We opened a page there. This window goes on by itself.')}<div class="acts"><button class="ui-btn" data-do="again">Open again</button><button class="ui-btn" data-ui-copy="${LINK}">${I('copy')}Copy link</button></div><p class="fine">The browser does not work here? <button class="ui-link t" type="button" data-do="window">Sign in inside the app</button></p><button class="ui-btn ui-btn--ghost" data-do="cancel">Cancel</button>`,
+    none: `${logo}${head('No page opened?', 'Copy the link and paste it into any browser on this computer.')}<div class="wide"><input class="ui-input" readonly aria-label="Sign-in link" value="${LINK}"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-ui-copy="${LINK}">${I('copy')}Copy link</button><button class="ui-btn ui-btn--lg ui-btn--block" data-do="window">Sign in inside the app</button></div><button class="ui-btn ui-btn--ghost" data-do="cancel">Cancel</button>`,
+    out: `${logo}${head('That took too long', 'The page in the browser no longer works. Start again to get a new one.')}<div class="wide"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-do="open">Sign in with your browser${I('external')}</button></div>`,
+    refused: `${logo}${head('You are not signed in', 'You pressed Cancel in the browser.')}<div class="wide"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-do="open">Sign in with your browser${I('external')}</button></div>`,
+    in: `${head('Good afternoon, Dana', '3 projects have news')}<ul class="rows"><li><span>Harbour Street fit-out</span><span>2 comments</span></li><li><span>Library extension</span><span>Due Thursday</span></li><li><span>Office move</span><span>4 new tasks</span></li></ul><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="out">Sign out</button>` };
+  const ask = `${logo}${head('Sign in to the Planroom app?', 'You are signed in here already.')}${person}<div class="wide"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="yes">Continue as Dana</button><button class="ui-btn ui-btn--lg ui-btn--block" data-do="no">Cancel</button></div><p class="fine">You did not start this in the app? Press Cancel.</p>`;
+  const WEB = {
+    blank: '<p class="none">The sign-in page opens here</p>', ask,
+    back: `<span style="color:var(--good)">${I('check-circle')}</span>${head('You can go back to the app', 'Dana Whitlock is signed in there. Close this page if you like.')}<button class="ui-btn" data-do="front">Open Planroom</button>`,
+    no: `${head('Nothing was signed in', 'You can close this page.')}`, out: `${head('This page has run out', 'It works for 10 minutes. Go back to the app and start again.')}` };
+  const mark = (n) => document.querySelectorAll('.demo [data-go]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === n)));
+  function put(a, w, at) { if (a) $('app').innerHTML = APP[a]; $('web').innerHTML = WEB[w]; $('url').textContent = w === 'blank' ? 'New page' : 'signin.planroom.example'; if (at) { const h = $(at).querySelector('h2'); h?.focus(); ui.settle($(at)); if (h) h.scrollIntoView({ block: 'nearest' }); } }
+  const stamp = () => { mark('default'); };
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { if ($('d-win').open) ui.close('d-win'); return ui.setState(g.dataset.go); } const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do, inside = !!b.closest('#d-win');
+    if (d === 'open') { put('wait', 'ask', 'web'); stamp(); } if (d === 'again') { put('', 'ask', 'web'); ui.toast('The page is open in your browser again'); }
+    if (d === 'cancel' || d === 'out') { put('start', 'blank', 'app'); mark('start'); } if (d === 'window') { $('inwin').innerHTML = sign(); ui.open('d-win', b); mark('window-in-the-app'); }
+    if (d === 'yes') { if (inside) ui.close('d-win'); put('in', inside ? 'blank' : 'back', inside ? 'app' : 'web'); mark('signed-in'); ui.say('Signed in as Dana Whitlock'); } if (d === 'no') { put('refused', 'no', 'web'); mark(''); } if (d === 'front') { $('app').querySelector('h2').focus(); $('app').scrollIntoView({ block: 'nearest' }); } });
+  const sign = () => `<form id="wf" class="ui-stack" style="width:100%;text-align:left" novalidate><div class="ui-field"><label class="ui-label" for="w-m">Email</label><input class="ui-input" id="w-m" type="email" autocomplete="username" value="dana@fernbank.example"></div><div class="ui-field"><label class="ui-label" for="w-p">Password</label><input class="ui-input" id="w-p" type="password" autocomplete="current-password" aria-describedby="w-e"><p class="ui-error" id="w-e" hidden>${I('alert', 'sm')}<span>Type your password</span></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Sign in</button><p class="fine">This window does not know what your browser remembers, so you type it all.</p></form>`;
+  document.addEventListener('submit', (e) => { e.preventDefault(); if (!$('w-p').value) { $('w-e').hidden = false; $('w-p').setAttribute('aria-invalid', 'true'); return $('w-p').focus(); } ui.close('d-win'); put('in', 'blank'); mark('signed-in'); setTimeout(() => $('app').querySelector('h2').focus(), 30); });
+  $('d-win').addEventListener('close', () => { if ($('app').querySelector('[data-do="cancel"]')) mark('default'); });
+  document.addEventListener('ui:state', () => { const s = ui.state; mark(s); if (s === 'start') put('start', 'blank'); else if (s === 'no-browser') put('none', 'blank'); else if (s === 'signed-in') put('in', 'back'); else if (s === 'ran-out') put('out', 'out'); else if (s === 'cancelled') put('refused', 'no'); else put('wait', s === 'window-in-the-app' ? 'blank' : 'ask'); if (s === 'window-in-the-app') queueMicrotask(() => { $('inwin').innerHTML = sign(); ui.open('d-win'); }); });
+</script>
+</body>
+</html>

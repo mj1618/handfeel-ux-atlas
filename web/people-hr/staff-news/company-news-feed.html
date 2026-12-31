@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company news feed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } }
+  .wrap { max-width: 720px; }
+  .top { display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; margin-bottom: var(--sp-5); }
+  .must { display: flex; gap: var(--sp-4); align-items: center; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: color-mix(in srgb, var(--warn) 9%, transparent); } .must p { margin: 0; flex: 1; min-width: 0; line-height: 22px; } .must b { font-weight: var(--fw-strong); }
+  .day { margin: var(--sp-8) 0 0; } .post { padding: var(--sp-6) 0; border-bottom: 1px solid var(--line); } .post:first-of-type { padding-top: var(--sp-6); }
+  .by { display: flex; align-items: center; gap: var(--sp-3); } .by .ui-two { flex: 1; min-width: 0; } .new { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--accent); } .new::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .post h2 { margin: var(--sp-3) 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } .post .t { margin: 4px 0 0; line-height: 24px; text-wrap: pretty; white-space: pre-line; overflow-wrap: anywhere; }
+  .pic { display: block; width: 100%; height: auto; margin-top: var(--sp-4); border-radius: var(--r-lg); }
+  .acts { display: flex; gap: var(--sp-2); margin: var(--sp-3) 0 0 -10px; } .acts [aria-pressed=true] { color: var(--accent); background: none; } .acts [aria-pressed=true] svg { fill: color-mix(in srgb, currentColor 25%, transparent); }
+  .talk { margin-top: var(--sp-3); display: grid; gap: var(--sp-4); } .say { display: flex; gap: var(--sp-2); } .say .ui-input { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .must { flex-wrap: wrap; } .must .ui-btn { width: 100%; } .must p { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+  <header class="top"><h1 class="h1" tabindex="-1">News</h1><button class="ui-btn" data-ui-dialog="write" id="w"><i data-ui-icon="edit"></i>Write a post</button></header>
+  <div id="must"></div><div id="feed"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="write" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Write a post</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body ui-stack" id="f" novalidate><div class="ui-field"><label class="ui-label" for="ti">Title</label><input class="ui-input" id="ti" autocomplete="off" autofocus aria-describedby="tie"><p class="ui-error" id="tie" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what is new</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="tx">Text <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="tx" rows="4"></textarea></div>
+  <div class="ui-field"><label class="ui-label" for="to">Who sees it</label><span class="ui-select"><select id="to"><option value="84">Everyone, 84 people</option><option value="31">Warehouse, 31 people</option><option value="34">Shops, 34 people</option><option value="19">Office, 19 people</option></select></span></div></form>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="f" id="go">Post to 84 people</button></div></dialog>
+<script>
+const e = ui.escape, $ = (s, r = document) => r.querySelector(s), S = ui.state;
+const shop = `<svg class="pic" viewBox="0 0 656 240" role="img" aria-label="Drawing of the shop front with a striped awning"><rect width="656" height="240" fill="var(--surface-2)"/><rect x="128" y="44" width="400" height="172" fill="var(--surface)" stroke="var(--line-press)" stroke-width="2"/><rect x="152" y="112" width="150" height="80" fill="color-mix(in srgb, var(--c1) 18%, var(--surface))" stroke="var(--text-muted)" stroke-width="2"/><rect x="326" y="104" width="68" height="112" fill="color-mix(in srgb, var(--c1) 45%, var(--surface))" stroke="var(--text-muted)" stroke-width="2"/><circle cx="382" cy="164" r="3" fill="var(--text)"/><rect x="418" y="112" width="86" height="80" fill="color-mix(in srgb, var(--c1) 18%, var(--surface))" stroke="var(--text-muted)" stroke-width="2"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<path d="M${118 + i * 42} 62h42v24a21 14 0 0 1-42 0z" fill="${i % 2 ? 'var(--surface)' : 'var(--c1)'}" stroke="var(--text-muted)" stroke-width="1.5"/>`).join('')}<path d="M172 192v-18h26v18M180 174c-8-16 10-22 5-32 12 8 14 22 5 32M226 192v-30h16v30M258 192c-4-14-2-20 8-20s12 6 8 20M442 192v-34h12v34M466 192v-22h20v22" fill="var(--surface)" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/><path d="M40 216h576" stroke="var(--text-muted)" stroke-width="2"/></svg>`;
+let posts = [
+  { id: 'a', d: 'Today', who: 'Hannah Lindqvist', c: 3, to: 'Everyone', at: '9:10 am', neu: true, t: 'The Fitzroy shop opens again on Monday', x: 'New floor, new shelves and twice the window. Come by after 4 pm on Monday 4 January, there is cake.', pic: shop, up: 24, me: false, com: [['Dev Malhotra', 'It looks great. I bring the warehouse shift along.', '9:32 am'], ['Priya Raghunathan', 'Can customers already pick up orders there?', '10:05 am']] },
+  { id: 'b', d: 'Today', who: 'Omar Haddad', c: 1, to: 'Everyone', at: '8:40 am', neu: true, t: 'December pay arrives on Wednesday', x: 'Because of the holiday, one day earlier than usual: Wednesday 30 December.', up: 41, me: true, com: [] },
+  { id: 'c', d: 'Last week', who: 'Aisha Bello', c: 5, to: 'Everyone', at: 'Wednesday 23 December', t: 'Welcome, Samuel and Ines', x: 'Samuel Adeyemi answers support emails, Ines Carvalho plans the evening shifts. Both sit on the first floor beside Priya.', more: 'Samuel comes from a bike shop and repairs yours if you ask nicely. Ines worked in a hotel for six years and speaks four languages. If you have a spare headset, she still needs one.', up: 33, me: false, com: [['Luca Ferrante', 'Welcome, both of you.', 'Wed 23 Dec']] },
+  { id: 'd', d: 'Last week', who: 'Tom Becker', c: 4, to: 'Warehouse', at: 'Monday 21 December', t: 'Gate 3 is closed until January', x: 'Use gate 2 for all deliveries. The painters are finished on Friday 8 January.', up: 9, me: false, com: [] }];
+const ini = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
+let open = new Set(S === 'comments-open' ? ['a'] : []), full = new Set();
+const post = p => `<article class="post" data-p="${p.id}" aria-labelledby="h-${p.id}"><div class="by"><span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${ini(p.who)}</span><span class="ui-two"><span>${e(p.who)}</span><small>${e(p.at)}, to ${p.to === 'Everyone' ? 'everyone' : e(p.to)}</small></span>${p.neu ? '<span class="new">New</span>' : ''}</div>
+  <h2 id="h-${p.id}">${e(p.t)}</h2>${p.x ? `<p class="t">${e(p.x)}${p.more ? full.has(p.id) ? '\n\n' + e(p.more) : ` <button class="ui-link" data-more>Read more</button>` : ''}</p>` : ''}${p.pic || ''}
+  <div class="acts"><button class="ui-btn ui-btn--ghost" data-up aria-pressed="${p.me}" aria-label="Like, ${p.up}"><i data-ui-icon="thumb-up"></i><span class="ui-num">${p.up}</span></button><button class="ui-btn ui-btn--ghost" data-com aria-expanded="${open.has(p.id)}"><i data-ui-icon="chat"></i>${p.com.length ? `${p.com.length} ${p.com.length === 1 ? 'comment' : 'comments'}` : 'Comment'}</button></div>
+  ${open.has(p.id) ? `<div class="talk">${p.com.map(c => `<div class="ui-comment"><span class="ui-avatar ui-avatar--${ini(c[0]).charCodeAt(0) % 6 + 1}" aria-hidden="true">${ini(c[0])}</span><div class="ui-comment__head"><b>${e(c[0])}</b><time>${c[2]}</time></div><p class="ui-comment__body">${e(c[1])}</p></div>`).join('')}<form class="say"><input class="ui-input" aria-label="Write a comment" placeholder="Write a comment" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div>` : ''}</article>`;
+function one(p) { const el = $(`[data-p="${p.id}"]`), t = document.createElement('div'); t.innerHTML = post(p); el.replaceWith(t.firstElementChild); }
+function draw() {
+  $('#must').innerHTML = S === 'empty' || S === 'could-not-load' || S === 'nothing-new' ? '' : `<div class="must"><p><b>Heavy boxes: always two people</b><br>Please confirm by Thursday 31 December</p><button class="ui-btn ui-btn--primary" id="read">Read and confirm</button></div>`;
+  if (S === 'could-not-load' && !draw.ok) { $('#feed').innerHTML = `<div class="ui-empty"><i data-ui-icon="offline"></i><h2>News could not be loaded</h2><p>There may be posts you have not seen. Check your connection.</p><div class="ui-empty__actions"><button class="ui-btn" id="retry">Try again</button></div></div>`; return; }
+  if (!posts.length) { $('#feed').innerHTML = `<div class="ui-empty"><i data-ui-art="chat"></i><h2>No news yet</h2><p>What everybody should know goes here: new people, opening hours, changes. All 84 people see it.</p></div>`; return; }
+  let d = ''; $('#feed').innerHTML = posts.map(p => { const h = p.d !== d ? `<p class="day quiet">${d = p.d}</p>` : ''; return h + post(p); }).join('');
+}
+if (S === 'empty') posts = []; if (S === 'nothing-new') posts = posts.slice(2);
+draw();
+$('#page').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return; const p = posts.find(x => x.id === b.closest('.post')?.dataset.p);
+  if (b.id === 'retry') { draw.ok = true; draw(); $('h1').focus(); }
+  if (b.id === 'read') { $('#must').innerHTML = `<div class="must" style="background:none"><p tabindex="-1" style="outline:0"><b>Heavy boxes: always two people</b><br>From Monday 4 January, nobody lifts a box over 20 kg alone. Look for the yellow label, and lift with a second person or the trolley.</p><button class="ui-btn ui-btn--primary" id="conf">I have read this</button></div>`; $('#must p').focus(); ui.settle($('#must')); }
+  if (b.id === 'conf') { $('#must').innerHTML = ''; ui.toast('Confirmed. Tom can see it.', { kind: 'good' }); $('h1').focus(); }
+  if (!p) return;
+  if ('up' in b.dataset) { p.me = !p.me; p.up += p.me ? 1 : -1; b.setAttribute('aria-pressed', p.me); b.setAttribute('aria-label', 'Like, ' + p.up); b.querySelector('span').textContent = p.up; }
+  if ('more' in b.dataset) { full.add(p.id); one(p); const t = $(`[data-p="${p.id}"] .t`); t.tabIndex = -1; t.style.outline = '0'; t.focus({ preventScroll: true }); }
+  if ('com' in b.dataset) { const o = !open.has(p.id); o ? open.add(p.id) : open.delete(p.id); one(p); o ? $(`[data-p="${p.id}"] .say input`).focus() : $(`[data-p="${p.id}"] [data-com]`).focus(); }
+});
+$('#page').addEventListener('submit', ev => { ev.preventDefault(); const i = ev.target.querySelector('input'), v = i.value.trim(); if (!v) return i.focus(); const p = posts.find(x => x.id === ev.target.closest('.post').dataset.p); p.com.push(['Grace Nakamura', v, 'Just now']); one(p); $(`[data-p="${p.id}"] .say input`).focus(); ui.say('Comment sent'); });
+$('#to').onchange = ev => { $('#go').textContent = `Post to ${ev.target.value} people`; };
+$('#ti').oninput = () => { $('#tie').hidden = true; $('#ti').removeAttribute('aria-invalid'); };
+$('#f').onsubmit = ev => { ev.preventDefault(); const t = $('#ti').value.trim(); if (!t) { $('#tie').hidden = false; $('#ti').setAttribute('aria-invalid', 'true'); $('#ti').focus(); return; }
+  const p = { id: 'n' + Date.now(), d: 'Today', who: 'Grace Nakamura', c: 5, to: $('#to').selectedOptions[0].text.split(',')[0], at: 'Just now', t, x: $('#tx').value.trim(), up: 0, me: false, com: [] }, n = $('#to').value;
+  posts.unshift(p); ui.close('write'); $('#f').reset(); $('#go').textContent = 'Post to 84 people'; draw(); ui.toast(`Posted to ${n} people`, { action: 'Take it back', ms: 10000, onAction() { posts = posts.filter(x => x !== p); draw(); } }); };
+</script>
+</body>
+</html>

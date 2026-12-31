@@ -3,7 +3,7 @@
 
 A clock button on every page lists the last ten records you opened.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md
 Rebuild it with the product's own components. 
 
 - Best for: CRM, accounting, help desk and shop admin, where people jump between the same few records of different kinds all day.

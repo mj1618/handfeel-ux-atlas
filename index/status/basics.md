@@ -191,7 +191,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Lookup with recent records `lookup-with-recent-records` | component | 44 | built | `comboboxes` | 0 of 0 | Finds a related record or makes a new one |
 | None of these box `none-of-these` | element | 44 | reviewed | `checkboxes-switches` | 1 of 1 | One answer that clears all the others |
 | Shares that add up to 100 `percent-split` | component | 44 | built | `number-fields` | 1 of 4 | Divide a whole over several rows |
-| Profile card with state `profile-card-with-state` | component | 44 | mapped |  | 0 of 0 | Person's facts and present state |
+| Profile card with state `profile-card-with-state` | component | 44 | built | `availability-status` | 1 of 1 | Person's facts and present state |
 | Refresh button `refresh-button` | element | 44 | built | `content-freshness` | 1 of 2 | Get the newest data and say how old it is |
 | Several dates picker `several-dates-picker` | component | 44 | built | `date-time-fields` | 1 of 3 | Collect separate days that are not a range |
 | Seat or cell picker `slot-grid` | component | 44 | reviewed | `slot-pickers` | 1 of 2 | Pick a free place from a drawn plan or grid |
