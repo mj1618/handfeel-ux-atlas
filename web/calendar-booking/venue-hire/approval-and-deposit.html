@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire approval with deposit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.two { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 100vh; } .left { border-right: 1px solid var(--line); padding: 24px 12px; } .left h1 { padding: 0 12px 12px; } .left h2 { font-size: var(--fs-13); font-weight: 600; color: var(--text-muted); padding: 16px 12px 4px; }
+.r { display: grid; width: 100%; text-align: left; gap: 0 8px; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; cursor: pointer; } .r:hover { background: var(--wash-1); } .r[aria-current] { background: var(--wash-2); } .r:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .r small { color: var(--text-muted); font-size: var(--fs-13); } .r .late { color: var(--bad); } .r b { font-weight: 500; }
+.main { padding: 24px 32px 40px; max-width: 720px; display: grid; gap: 24px; align-content: start; min-width: 0; }
+.checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); } .checks li:last-child { border-bottom: 1px solid var(--line); } .checks .ui-icon { color: var(--text-muted); } .checks .bad .ui-icon { color: var(--bad); } .checks small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+#back { display: none; justify-self: start; margin-left: -8px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .left { border: 0; padding: 16px 4px; } .main { padding: 12px 16px 32px; } .two:not(.open) .main, .two.open .left { display: none; } #back { display: inline-flex; } }
+@media (max-width: 480px) { .money { grid-template-columns: 1fr 1fr; } .acts .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="two" id="two"><nav class="left" aria-label="Hire requests"><h1 class="ui-title">Hire requests</h1><div id="list"></div></nav><main class="main" id="main"></main></div>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const R = [
+  { id: 1, ev: 'Small Business Evening', who: 'Priya Raman, Brightwater Accounting', date: '2027-02-11', a: 17, b: 22, room: 'main', n: 120, extra: 40, st: 'ask', ins: false },
+  { id: 2, ev: 'Regional Schools Science Fair and Prize-giving 2027', who: 'Tom Becker, Oakhill Primary School', date: '2027-03-06', a: 9, b: 16, room: 'main', n: 160, extra: 0, st: 'ask', ins: true, clash: 'Dance school exam, 1 pm to 5 pm, is booked' },
+  { id: 3, ev: 'Staff training day', who: 'Ana Duarte, Kestrel Logistics', date: '2027-01-21', a: 9, b: 15, room: 'garden', n: 40, extra: 40, st: 'held', ins: true, due: '2027-01-04' },
+  { id: 4, ev: 'Retirement lunch', who: 'Marcus Webb', date: '2027-01-16', a: 11, b: 15, room: 'garden', n: 45, extra: 60, st: 'held', ins: true, due: '2026-12-24' },
+  { id: 5, ev: 'Annual general meeting', who: 'Riverside Swim Club', date: '2027-01-14', a: 18, b: 21, room: 'garden', n: 55, extra: 40, st: 'booked', ins: true }];
+R.forEach((r) => { r.total = hire(r.room, r.a, r.b) + r.extra; r.dep = 150; });
+if (ui.state === 'none') R.splice(0, 2); if (ui.state === 'held') { R[0].st = 'held'; R[0].due = '2027-01-08'; } if (ui.state === 'booked') R[0].st = 'booked';
+let at = ui.state === 'none' ? 0 : ui.state === 'clash' ? 2 : ui.state === 'late' ? 4 : 1;
+const late = (r) => r.st === 'held' && r.due < '2026-12-28', G = [['ask', 'To answer'], ['held', 'Waiting for the deposit'], ['booked', 'Booked'], ['no', 'Declined']];
+function side() { $('list').innerHTML = G.map(([k, t]) => { const l = R.filter((r) => r.st === k); return l.length || k === 'ask' ? `<h2>${t}</h2>${l.length ? l.map((r) => `<button class="r" data-id="${r.id}"${r.id === at ? ' aria-current="true"' : ''}><b class="ui-truncate">${r.ev}</b><small class="${late(r) ? 'late' : ''}">${late(r) ? `Deposit is ${plural(Math.round((ui.date.today() - ui.date.fromIso(r.due)) / 864e5), 'day')} late` : `${dayOf(r.date)}, ${ROOMS[r.room].name}`}</small></button>`).join('') : '<p class="ui-muted" style="padding:4px 12px">Nothing to answer</p>'}` : ''; }).join(''); }
+const STEP = { ask: 0, held: 2, booked: 3 };
+function show(focus) { side(); const r = R.find((x) => x.id === at), m = $('main'); if (!r) { m.innerHTML = '<div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title">All requests answered</h2><p>New ones appear here and in your email.</p></div>'; return; }
+  const head = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}All requests</button><div><h2 class="ui-title" id="h" tabindex="-1">${r.ev}</h2><p>${dayOf(r.date)}, ${span(r.a, r.b)}, ${ROOMS[r.room].name}</p><p class="ui-muted">${r.who}, ${r.n} people</p></div>`;
+  const steps = r.st === 'no' ? '' : `<ol class="ui-steps">${['Request', 'Approved', 'Deposit paid', 'Paid in full'].map((s, i) => `<li${i < STEP[r.st] ? ' class="is-done"' : i === STEP[r.st] ? ' aria-current="step"' : ''}>${s}</li>`).join('')}</ol>`;
+  const li = (ok, t, s, x = '') => `<li class="${ok ? '' : 'bad'}">${ui.icon(ok ? 'check' : 'alert')}<span>${t}${s ? `<small>${s}</small>` : ''}</span>${x}</li>`;
+  let body;
+  if (r.st === 'ask') body = `<ul class="checks" aria-label="Checks">${li(!r.clash, r.clash ? 'The room is not free' : 'The room is free', r.clash || '')}${li(r.n <= ROOMS[r.room].fits, `${r.n} people fit`, `Up to ${ROOMS[r.room].fits}`)}${li(r.ins, r.ins ? 'Insurance paper is here' : 'Insurance paper is missing', r.ins ? 'Valid until 30 Jun 2027' : r.asked ? 'Asked for today' : 'You can approve now and get it later', r.ins || r.asked ? '' : '<button class="ui-btn ui-btn--sm" id="ins">Ask for it</button>')}</ul>
+    <div class="money"><div class="ui-field"><label class="ui-label" for="tot">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="tot" inputmode="decimal" value="${r.total}"></div></div><div class="ui-field"><label class="ui-label" for="dep">Deposit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="dep" inputmode="decimal" value="${r.dep}"></div></div><div class="ui-field"><label class="ui-label" for="due">Deposit due</label><span class="ui-select"><select id="due">${['2027-01-04', '2027-01-08', '2027-01-15'].map((d) => `<option value="${d}"${d === (r.due || '2027-01-08') ? ' selected' : ''}>${dayOf(d)}</option>`).join('')}</select></span></div></div>
+    <p class="ui-error" id="err" hidden></p>
+    <div class="acts">${r.clash ? '<button class="ui-btn ui-btn--primary" id="other">Offer Sun 7 Mar instead</button>' : `<button class="ui-btn ui-btn--primary" id="yes">Approve and ask for ${cash(r.dep)}</button>`}<button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="no">Decline</button></div>`;
+  else if (r.st === 'held') body = `<div><p class="big">${cash(r.dep)} ${late(r) ? 'is late' : `due ${dayOf(r.due)}`}</p><p>${late(r) ? `It was due ${dayOf(r.due)}. The room is still held.` : 'The room is held until then. If the deposit is not paid, it becomes free again.'}</p></div><dl class="ui-dl ui-dl--start"><dt>Price</dt><dd>${cash(r.total)}</dd><dt>Left after the deposit</dt><dd>${cash(r.total - r.dep)}, 14 days before the event</dd></dl><div class="acts"><button class="ui-btn ui-btn--primary" id="paid">Record ${cash(r.dep)} as paid</button><button class="ui-btn" id="remind">Send a reminder</button><button class="ui-btn ui-btn--danger-quiet" id="free">Free the room</button></div>`;
+  else if (r.st === 'booked') body = `<div><p class="big">Booked</p><p>${cash(r.dep)} deposit paid. ${cash(r.total - r.dep)} due ${dayOf(ui.date.iso(ui.date.addDays(ui.date.fromIso(r.date), -14)))}.</p></div>${r.ins ? '' : `<ul class="checks">${li(false, 'Insurance paper is missing', r.asked ? 'Asked for today' : 'Needed before the day', r.asked ? '' : '<button class="ui-btn ui-btn--sm" id="ins">Ask for it</button>')}</ul>`}`;
+  else body = '<p class="big">Declined</p><p>The room is free again.</p>';
+  m.innerHTML = head + steps + body; wire(r); if (focus) { ui.settle(m); $('h').focus({ preventScroll: true }); } }
+function to(r, st, text) { const was = { ...r }; r.st = st; show(true); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { Object.assign(r, was); at = r.id; show(true); } }); }
+const amount = (i) => { const n = parseFloat($(i).value.replace(/[$,\s]/g, '')); return n >= 0 ? n : NaN; };
+function wire(r) { const on = (i, f) => { if ($(i)) $(i).onclick = f; };
+  on('back', () => { $('two').classList.remove('open'); document.querySelector(`[data-id="${r.id}"]`)?.focus(); });
+  on('ins', () => { if ($('tot')) { const t = amount('tot'), d = amount('dep'); if (t >= 0) r.total = t; if (d >= 0) r.dep = d; r.due = $('due').value; } r.asked = true; show(); ui.toast(`Asked ${r.who.split(',')[0]} for the insurance paper`); $('h').focus({ preventScroll: true }); });
+  if ($('dep')) { $('dep').oninput = () => { const n = amount('dep'); if ($('yes')) $('yes').textContent = n ? `Approve and ask for ${cash(n)}` : 'Approve'; }; }
+  on('yes', () => { const t = amount('tot'), d = amount('dep'), bad = isNaN(t) || isNaN(d) ? 'Write the price and deposit as numbers, such as 150.' : d > t ? 'The deposit is higher than the price.' : ''; $('err').hidden = !bad; $('err').textContent = bad; if (bad) return $('dep').focus(); r.total = t; r.dep = d; r.due = $('due').value; to(r, d ? 'held' : 'booked', `Approved. ${r.who.split(',')[0]} has an email ${d ? 'with a link to pay ' + cash(d) : 'that says yes'}.`); });
+  on('other', () => { r.date = '2027-03-07'; r.clash = ''; show(true); ui.toast('Sun 7 Mar is free. The date is changed, check and approve.'); });
+  on('paid', () => to(r, 'booked', `${cash(r.dep)} recorded. The room is booked.`)); on('remind', () => ui.toast(`Reminder sent to ${r.who.split(',')[0]}`)); on('free', () => to(r, 'no', 'The room is free again.')); }
+$('list').addEventListener('click', (e) => { const b = e.target.closest('.r'); if (!b) return; at = +b.dataset.id; $('two').classList.add('open'); show(true); });
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog" id="no"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Decline this request?</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="why">Reason, sent to the hirer</label><textarea class="ui-textarea" id="why" autofocus>Sorry, we cannot host this event on that day.</textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="no">Decline request</button></div></dialog>');
+$('no').addEventListener('close', () => { if ($('no').returnValue === 'no') to(R.find((x) => x.id === at), 'no', 'Declined. The reason was sent.'); $('no').returnValue = ''; });
+if (ui.state !== 'default') $('two').classList.add('open'); if (hf.preview) $('two').classList.add('open');
+show();
+</script>
+</body>
+</html>

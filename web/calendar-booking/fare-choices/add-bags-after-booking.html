@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add bags after booking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 760px; margin-inline: auto; padding-bottom: 88px; }
+.when { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.when li { position: relative; padding: 18px 12px 0 0; border-top: 2px solid var(--line-press); }
+.when li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); }
+.when .now { border-color: var(--accent); } .when .now::before { background: var(--accent); border-color: var(--accent); }
+.when strong { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.when .now strong { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+.when li { display: flex; flex-direction: column; justify-content: flex-end; }
+.when .past { color: var(--text-muted); } .when .past strong { text-decoration: line-through; }
+.leg { border-top: 1px solid var(--line-press); } .leg h2 { font-size: var(--fs-16); padding: 14px 0 4px; display: flex; flex-wrap: wrap; gap: 0 10px; } .leg h2 span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); align-self: center; }
+.leg li { display: flex; align-items: center; gap: var(--sp-4); justify-content: space-between; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); } .leg li .ui-two { min-width: 0; } .leg .ui-stepper { flex: none; }
+.pay { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); padding: 12px 0; display: flex; align-items: center; gap: var(--sp-4); z-index: 3; } .pay p { flex: 1; min-width: 0; } .pay b { font-size: var(--fs-20); }
+@media (max-width: 480px) { .when .now strong { font-size: var(--fs-24); line-height: 32px; } .when li { font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#trip">Booking K7QH2M</a></li></ol></nav><div class="ui-pagehead__title"><h1>Add checked bags</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <ol class="when" id="when" aria-label="Price of a 23 kg bag for one flight"></ol>
+  <div id="legs" class="ui-stack ui-stack--lg"></div>
+  <div class="pay" id="pay" data-ui-foot><p aria-live="polite" id="sum"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- One trip in every fare option: Melbourne to Wellington and back, three people ----
+const PEOPLE = [{ id: 'priya', n: 'Priya Raghunathan' }, { id: 'daniel', n: 'Daniel Raghunathan' }, { id: 'max', n: 'Maximiliana Raghunathan-Okonkwo', sub: 'Child, 9' }];
+const LEGS = [{ id: 'out', n: 'Melbourne to Wellington', s: 'To Wellington', d: 'Fri 12 Feb, 9:40 am' }, { id: 'back', n: 'Wellington to Melbourne', s: 'To Melbourne', d: 'Mon 15 Feb, 6:15 pm' }];
+const $$$ = n => '$' + Math.abs(n).toLocaleString('en-AU');
+// Prices for one person, there and back
+const FARE = { light: { n: 'Light', p: 318 }, standard: { n: 'Standard', p: 386 }, flex: { n: 'Flex', p: 524 } };
+// The price is by flight and rises at fixed moments. All three are on the page, so nobody has to guess.
+const PRICE = [38, 55, 75]; let stage, have, add, late;
+const n = () => Object.values(add).reduce((a, b) => a + b, 0), cost = () => LEGS.reduce((t, l) => t + PEOPLE.reduce((a, p) => a + (add[p.id + l.id] || 0), 0) * PRICE[at(l)], 0);
+const at = l => l.id === 'out' ? stage : 0;
+function prices() {
+  const W = [['Until Thu 11 Feb, 9:40 am', 'Now'], ['Last 24 hours', 'Now, until 8:40 am'], ['At the airport', 'At the airport']];
+  $('#when').innerHTML = PRICE.map((p, i) => `<li class="${i === stage ? 'now' : i < stage ? 'past' : ''}"${i === stage ? ' aria-current="step"' : ''}><strong>${$$$(p)}</strong><span>${i === stage && i < 2 ? `<b>Now</b>, ${i ? 'until 8:40 am on Friday' : 'until Thu 11 Feb, 9:40 am'}` : W[i][0]}</span></li>`).join('');
+  $('#lead').textContent = late ? 'Your flight to Wellington leaves in 70 minutes. Bags for it are sold at the check-in desk' : `23 kg each, for one flight. ${stage ? 'The price for Friday’s flight has gone up' : 'The price goes up the day before you fly'}`;
+}
+function draw() {
+  prices();
+  $('#legs').innerHTML = LEGS.map(l => { const off = late && l.id === 'out'; return `<section class="leg"><h2>${l.n}<span>${l.d}${stage && !late ? `, ${$$$(PRICE[at(l)])} a bag` : ''}</span></h2>${off ? `<p style="padding:10px 0 14px;border-top:1px solid var(--line)">Go to desk 14. A bag is ${$$$(75)} there, and the desk closes at 8:55 am.</p>` : `<ul>${PEOPLE.map(p => { const k = p.id + l.id, h = have[k] || 0; return `<li><span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${h ? `${h} ${h === 1 ? 'bag' : 'bags'} paid` : 'No checked bag'}</small></span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer for ${p.n}"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="0" max="${2 - h}" value="${add[k] || 0}" data-k="${k}" aria-label="Bags to add for ${p.n}, ${l.s}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more for ${p.n}"><i data-ui-icon="plus sm"></i></button></div></li>`; }).join('')}</ul>`}</section>`; }).join('');
+  sum();
+}
+function sum() { const k = n(); $('#go').disabled = !k; $('#go').textContent = k ? `Pay ${$$$(cost())}` : 'Pay'; $('#sum').innerHTML = k ? `<b>${k} ${k === 1 ? 'bag' : 'bags'}</b><br><span class="ui-small ui-muted">${(PRICE[2] * k - cost()) > 0 ? `${$$$(PRICE[2] * k - cost())} less than at the airport` : ''}</span>` : '<span class="ui-muted">Nothing added yet. Two bags each at most</span>'; }
+const take = e => { const i = e.target; if (!i.dataset?.k) return; const v = Math.max(0, Math.min(+i.max, parseInt(i.value, 10) || 0)); if (e.type === 'change') i.value = v; add[i.dataset.k] = v; sum(); };
+$('#legs').addEventListener('input', take); $('#legs').addEventListener('change', take);
+$('#go').onclick = () => { const b = $('#go'), k = n(), c = cost(); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); for (const x in add) have[x] = (have[x] || 0) + add[x]; add = {}; draw(); $('h1').tabIndex = -1; $('h1').focus(); ui.toast(`${k} ${k === 1 ? 'bag' : 'bags'} added, ${$$$(c)} paid with the card ending 4471. Receipt sent`, { kind: 'good', ms: 10000 }); }, 900); };
+document.addEventListener('ui:state', () => { const s = ui.state; stage = s === 'last-day' ? 1 : s === 'too-late-online' ? 2 : 0; late = stage === 2; have = s === 'already-has-bags' ? { priyaout: 1, priyaback: 1, danielout: 2 } : {}; add = s === 'nothing-added' || late || s === 'already-has-bags' ? {} : { priyaout: 1, priyaback: 1 }; draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+  /* this option */
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-8); align-items: center; }
+  .plot { height: 440px; } .num { fill: var(--text); } .ring { fill: none; stroke: var(--line); } .ring.is-out { stroke: var(--line-field); } .spoke { stroke: var(--line); } .spoke.is-on { stroke: var(--text); }
+  .shape { fill: none; stroke: var(--_s); stroke-width: 2.5; stroke-linejoin: round; } .gap { stroke-dasharray: 2 6; stroke-linecap: round; } .is-usual { stroke-width: 1.5; stroke-dasharray: 5 4; } .fill { fill: var(--_s); opacity: .2; } .dot { fill: var(--_s); stroke: var(--surface); stroke-width: 1.5; } .open { fill: var(--surface); stroke: var(--_s); stroke-width: 2; }
+  .who { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .who i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-field); flex: none; } .who [aria-pressed="true"] i { background: var(--_s); box-shadow: none; }
+  .scores { width: 100%; border-collapse: collapse; font-size: var(--fs-14); margin-top: var(--sp-4); } .scores th, .scores td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; vertical-align: bottom; } .scores th { font-weight: var(--fw-regular); } .scores tr > :first-child { text-align: left; padding-left: 4px; } .scores thead th { font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } .scores tr.is-on > * { background: var(--wash-1); } .scores .is-top { font-weight: var(--fw-strong); } .scores td.none { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .plot { height: 400px; } } @media (max-width: 640px) { .plot { height: 316px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1>Supplier scores</h1><p>Out of 10, last 12 months</p></div>
+    <span class="ui-segment" id="look" role="group" aria-label="Draw as"><button type="button" data-value="outline" aria-pressed="true">Outline</button><button type="button" data-value="filled" aria-pressed="false">Filled</button><button type="button" data-value="circles" aria-pressed="false">Circle grid</button></span></header>
+  <div class="two">
+    <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div>
+    <div><div class="who" id="who" role="group" aria-label="Suppliers shown, three at most"></div><table class="scores" id="scores"></table></div>
+  </div>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  function placeTip(tip, x, W, html, top = 4) { tip.hidden = false; tip.innerHTML = html; tip.style.top = `${top}px`; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+  /* Reading a point: mouse, finger and arrow keys all go through here. `at` turns a place inside the element into a number. */
+  function reader(el, { count, at, read, press, page = 3, start }) {
+    el.setAttribute('role', 'slider'); el.tabIndex = 0; el.setAttribute('aria-valuemin', 1);
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, own = (e) => !e.target.closest('button'), first = () => start?.() ?? count() - 1;
+    const from = (e) => { const r = el.getBoundingClientRect(); return clamp(at(e.clientX - r.left, e.clientY - r.top), 0, count() - 1); };
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && own(e)) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (own(e)) go(from(e)); else if (e.pointerType === 'mouse') go(null); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    if (press) el.addEventListener('click', (e) => { if (own(e)) press(from(e), e); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? first()); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey) return; const k = i ?? first(), up = el.getAttribute('aria-orientation') === 'vertical' ? -1 : 1, to = { ArrowLeft: k - 1, ArrowDown: k - up, ArrowRight: k + 1, ArrowUp: k + up, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); } else if (press && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(k, e); }
+    });
+    return { get i() { return i; }, go };
+  }
+  const says = (el, name, i, n, text) => { el.setAttribute('aria-label', name); el.setAttribute('aria-valuemax', n); el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', text); };
+
+  /* this option */
+  const AXES = ['On time', 'Quality', 'In stock', 'Few returns', 'Replies', 'Price'], N = AXES.length;
+  const WHO = [['Linden Textiles', [9.1, 8.8, 7.2, 8.4, 6.9, 4.6]], ['Arroyo Ceramics', [5.8, 7.9, 8.6, 5.2, 8.8, 8.3]], ['Northbank Lighting and Hardware', [7.4, 6.1, 5.5, 7.0, 4.8, 7.7]], ['Calder Rugs', [8.2, 9.3, 6.4, null, 7.5, 5.9]]], USUAL = [7.3, 7.2, 7.0, 6.8, 6.9, 6.7];
+  let look = { filled: 'filled', 'circle-grid': 'circles' }[ui.state] ?? 'outline', on = { 'one-supplier': [0], 'missing-score': [1, 3] }[ui.state] ?? [0, 1], seen = null;
+  const plot = $('#plot'), tip = $('.ui-chart__tip'), cls = (k) => `ui-s${k + 1}`, fmt = (v) => (v === null ? 'No score yet' : v.toFixed(1));
+  let g; const spot = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [g.cx + Math.cos(a) * g.R * v / 10, g.cy + Math.sin(a) * g.R * v / 10]; }, poly = (pts) => `M${pts.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')}z`;
+  function shape(vals, c, extra = '') {
+    /* An unknown score is not zero: its neighbours are joined by a dotted line that goes round the hole. */
+    const known = vals.map((v, i) => [i, v]).filter(([, v]) => v !== null), pts = known.map(([i, v]) => spot(i, v)); let s = look === 'filled' && !extra ? `<path class="fill ${c}" d="${poly(pts)}"/>` : '';
+    known.forEach(([i], k) => { const next = known[(k + 1) % known.length][0], a = pts[k], b = pts[(k + 1) % pts.length]; s += `<path class="shape ${c} ${extra}${(next - i + N) % N > 1 ? ' gap' : ''}" d="M${a}L${b}"/>`; });
+    return s;
+  }
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; g = { cx: W / 2, cy: H / 2 + 2, R: Math.min(W / 2 - 78, H / 2 - 34) }; let s = '';
+    for (const v of [2, 4, 6, 8, 10]) s += look === 'circles' ? `<circle class="ring${v === 10 ? ' is-out' : ''}" cx="${g.cx}" cy="${g.cy}" r="${g.R * v / 10}"/>` : `<path class="ring${v === 10 ? ' is-out' : ''}" d="${poly(AXES.map((_, i) => spot(i, v)))}"/>`;
+    AXES.forEach((t, i) => { const [x, y] = spot(i, 10), [lx, ly] = spot(i, 10 + 130 / g.R), side = Math.abs(lx - g.cx) < 4 ? 'middle' : lx > g.cx ? 'start' : 'end'; s += `<line class="spoke${i === seen ? ' is-on' : ''}" x1="${g.cx}" y1="${g.cy}" x2="${x}" y2="${y}"/><text class="${i === seen ? 'mark' : 'ui-chart__tick'}" style="font-size:13px" x="${lx}" y="${ly + (i === 0 ? 0 : i === 3 ? 8 : 4)}" text-anchor="${side}">${t}</text>`; });
+    if (on.length === 1) s += shape(USUAL, 'ui-s0', 'is-usual');
+    on.forEach((k) => { s += shape(WHO[k][1], cls(k)); }); on.forEach((k) => WHO[k][1].forEach((v, i) => { if (v !== null) { const [x, y] = spot(i, v); s += `<circle class="dot ${cls(k)}" cx="${x}" cy="${y}" r="${i === seen ? 6 : 4}"/>`; } }));
+    for (const v of [5, 10]) s += `<text class="ui-chart__tick num halo" x="${g.cx + 5}" y="${g.cy - g.R * v / 10 + (v === 10 ? 14 : 4)}">${v}</text>`;
+    const el = $('svg', plot); el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = s;
+    const rows = on.map((k) => [WHO[k][0], WHO[k][1], cls(k)]); if (on.length === 1) rows.push(['All 14 suppliers', USUAL, 'ui-s0']);
+    $('#scores').innerHTML = `<caption class="ui-sr">Scores out of 10</caption><thead><tr><th scope="col"><span class="ui-sr">Score</span></th>${rows.map(([n]) => `<th scope="col">${esc(n)}</th>`).join('')}</tr></thead><tbody>${AXES.map((t, i) => { const best = Math.max(...rows.map((r) => r[1][i] ?? 0)); return `<tr data-i="${i}" class="${i === seen ? 'is-on' : ''}"><th scope="row">${t}</th>${rows.map((r) => `<td class="${r[1][i] === null ? 'none' : r[1][i] === best ? 'is-top' : ''}">${fmt(r[1][i])}</td>`).join('')}</tr>`; }).join('')}</tbody>`;
+    pick('look', look); $$('#who button').forEach((b, k) => { b.setAttribute('aria-pressed', on.includes(k)); });
+    const i = seen ?? 0; says(plot, 'Supplier scores by subject', i, N, `${AXES[i]}: ${rows.map((r) => `${r[0]} ${fmt(r[1][i])}`).join(', ')}`);
+    if (seen === null) tip.hidden = true; else { const [x, y] = spot(seen, 10); placeTip(tip, clamp(x, 40, W - 40), W, `<b>${AXES[seen]}</b>${rows.map((r) => `<div class="${r[2]}">${esc(r[0])}<b>${fmt(r[1][seen])}</b></div>`).join('')}`, clamp(y, 4, H - 100)); }
+  }
+  $('#who').innerHTML = WHO.map(([n], k) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--wrap ${cls(k)}" aria-pressed="false" data-k="${k}"><i></i>${esc(n)}</button>`).join('');
+  $('#who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; if (on.includes(k)) { if (on.length === 1) return ui.toast('One supplier has to stay.', { replace: 'n', kind: 'info' }); on = on.filter((v) => v !== k); } else if (on.length === 3) return ui.toast('Three shapes at most. Take one away first.', { replace: 'n', kind: 'info' }); else on = [...on, k].sort(); draw(); });
+  $('#look').addEventListener('ui:change', (e) => { look = e.detail.value; draw(); });
+  const read = reader(plot, { count: () => N, start: () => 0, at: (x, y) => Math.round((Math.atan2(y - g.cy, x - g.cx) + Math.PI / 2 + 2 * Math.PI) / (2 * Math.PI / N)) % N, read: (i) => { seen = i; draw(); } });
+  $('#scores').addEventListener('pointerover', (e) => { const i = e.target.closest('[data-i]')?.dataset.i; if (i !== undefined && +i !== seen && e.pointerType === 'mouse') read.go(+i); }); $('#scores').addEventListener('pointerleave', () => read.go(null));
+  new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

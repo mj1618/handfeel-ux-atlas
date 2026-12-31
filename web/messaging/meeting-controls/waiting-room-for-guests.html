@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting room screen for guests</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; }
+  .tile { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; min-height: 120px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; }
+  .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.room { max-width: 1040px; min-height: 100vh; margin: 0 auto; padding: 40px 32px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px 64px; align-content: center; align-items: center; }
+  .room h1 { font-size: 40px; line-height: 48px; letter-spacing: -.02em; text-wrap: balance; }
+  .big { margin: 14px 0 0; font-size: 18px; line-height: 28px; color: var(--text-muted); text-wrap: pretty; }
+  .line { display: flex; align-items: center; gap: 8px; margin-top: 24px; } .line i { width: 14px; height: 14px; border-radius: 50%; background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--line-field); } .line i.is-you { width: 22px; height: 22px; background: var(--accent); box-shadow: none; } .line span { margin-left: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; margin-top: 28px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .msg p { margin: 0; } .msg small { color: var(--text-muted); font-size: var(--fs-13); }
+  .me .tile { min-height: 250px; } .me .ui-row { justify-content: center; margin-top: 12px; }
+  .foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-top: 20px; margin-top: 12px; border-top: 1px solid var(--line); } .foot .ui-btn { margin-left: auto; }
+  .ok { color: var(--good); }
+  @media (max-width: 760px) { .room { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 28px 16px; gap: 24px; } .room h1 { font-size: 26px; line-height: 33px; } .me .tile { min-height: 150px; } .foot .ui-btn { margin-left: 0; flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="room">
+  <div><div role="status"><h1 id="t"></h1><p class="big" id="s"></p></div><div class="line" id="line" aria-hidden="true"></div>
+    <div class="msg" id="msg" hidden><span class="ui-avatar ui-avatar--3" aria-hidden="true">NW</span><div><p id="msg-t"></p><small>Nora Whitfield, just now</small></div></div>
+    <div id="after" hidden style="margin-top:24px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="after-b"></button></div></div>
+  <div class="me" id="me"><div class="tile" id="tile"></div><div class="ui-row"><button class="ui-btn ui-btn--icon ui-btn--lg" id="mic" aria-pressed="true" aria-label="Microphone"><i data-ui-icon="mic"></i></button><button class="ui-btn ui-btn--icon ui-btn--lg" id="cam" aria-pressed="true" aria-label="Camera"><i data-ui-icon="video"></i></button></div></div>
+  <div class="foot" id="foot"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="music"><span>Quiet music</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="ring" checked><span>Sound when it is my turn</span></label><button class="ui-btn" id="leave">Leave</button></div>
+</main>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase();
+  const face = (name, n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${n}" aria-hidden="true">${ini(name)}</span>`;
+  const mmss = (s) => `${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+let before = 2, mode = 'wait', timer = 0, ctx = null, loop = 0;
+  const TXT = {
+    wait: () => before > 1 ? [`${before} people are before you`, `Nora Whitfield will let you in, in about ${before * 5} minutes. Your appointment is at 2:30 pm.`] : before === 1 ? ['One person is before you', 'Nora Whitfield will let you in, in about 5 minutes.'] : ['You are next', 'Nora Whitfield will let you in as soon as she is ready.'],
+    early: () => ['You are early', 'Your appointment with Nora Whitfield is at 2:30 pm, in 25 minutes. Leave this page open, or come back with the same link.'],
+    away: () => ['Nora is not here yet', 'We have told her that you are waiting. You can also call the office on 5550 0142.'],
+    in: () => ['Nora is letting you in', 'Your microphone and camera start as you set them here.'],
+    joined: () => ['You are in the meeting', 'Nora Whitfield can see and hear you now.'],
+    no: () => ['You were not let in', 'The host may not have recognised your name. Check the name and the link, and ask again.'],
+    left: () => ['You left the waiting room', 'Nora was told. You lose your place, and the same link brings you back.'],
+  };
+  function draw() {
+    const [t, s] = TXT[mode](); if ($('t').textContent !== t) $('t').textContent = t; $('s').textContent = s;
+    const q = mode === 'wait'; $('line').hidden = !q; $('line').innerHTML = '<i></i>'.repeat(before) + '<i class="is-you"></i><span>You</span>';
+    const over = ['no', 'left', 'joined'].includes(mode); $('foot').hidden = over; $('me').hidden = mode === 'no' || mode === 'left'; $('after').hidden = !(mode === 'no' || mode === 'left'); $('after-b').textContent = mode === 'no' ? 'Ask again' : 'Wait again'; if (over || mode === 'in') $('msg').hidden = true;
+    const c = $('cam').getAttribute('aria-pressed') === 'true', m = $('mic').getAttribute('aria-pressed') === 'true';
+    $('tile').innerHTML = `${face('Adaeze Okafor', 2, 'ui-avatar--xl')}<span class="note">${c ? 'Camera on' : 'Camera off'}, ${m ? 'microphone on' : 'muted'}</span>`;
+    $('cam').innerHTML = ui.icon('video'); $('mic').innerHTML = ui.icon('mic');
+  }
+  const note = (f, at, len, vol) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + .25); g.gain.exponentialRampToValueAtTime(.0001, at + len); o.connect(g).connect(ctx.destination); o.start(at); o.stop(at + len + .1); };
+  const audio = () => { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); };
+  function music(on) { clearInterval(loop); if (!on) { ctx?.suspend(); return; } audio(); const S = [[261.6, 329.6, 392], [220, 261.6, 329.6], [174.6, 220, 261.6], [196, 246.9, 293.7]]; let i = 0; const bar = () => { S[i++ % 4].forEach((f, k) => note(f, ctx.currentTime + k * .5, 3.6, .035)); }; bar(); loop = setInterval(bar, 3000); }
+  function step() { if (mode !== 'wait') return; if (before > 0) before--; else { mode = 'in'; music(false); $('music').checked = false; if ($('ring').checked && ctx) { audio(); note(523, ctx.currentTime, .7, .08); note(784, ctx.currentTime + .2, .9, .08); } setTimeout(() => { mode = 'joined'; draw(); }, 2500); } draw(); if (before === 1) say('Running five minutes late, sorry. Have your December bank statement ready if you can.'); plan(); }
+  const say = (t) => { $('msg').hidden = false; $('msg-t').textContent = t; ui.say(`Nora Whitfield writes: ${t}`); };
+  const plan = () => { clearTimeout(timer); if (!quick && mode === 'wait') timer = setTimeout(step, 12000); };
+  for (const k of ['mic', 'cam']) $(k).onclick = () => { $(k).setAttribute('aria-pressed', $(k).getAttribute('aria-pressed') !== 'true'); draw(); };
+  document.addEventListener('pointerdown', () => { if (!ctx) try { audio(); } catch {} }, { once: true });
+  $('music').onchange = () => music($('music').checked);
+  $('leave').onclick = () => { mode = 'left'; clearTimeout(timer); music(false); $('music').checked = false; draw(); $('after-b').focus(); };
+  $('after-b').onclick = () => { mode = 'wait'; before = 2; draw(); plan(); $('leave').focus(); };
+  draw();
+  go(() => { const s = ui.state; if (s === 'you-are-next') { before = 0; say('Nearly there. Have your December bank statement ready if you can.'); } if (s === 'early') mode = 'early'; if (s === 'host-not-here') mode = 'away'; if (s === 'being-let-in') mode = 'in'; if (s === 'not-let-in') mode = 'no'; draw(); if (s === 'default') plan(); });
+})();
+</script>
+</body>
+</html>

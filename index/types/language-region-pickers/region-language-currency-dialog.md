@@ -91,6 +91,7 @@ A sheet from the bottom, with one field per line, and Cancel and Save always vis
 - [Country and region page](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
 - [Region suggestion banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/region-suggestion-banner.md): A strip on top offers the site for your country and waits for your answer.
 - [Address form](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- Alternative to [Regions list with what differs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/regions-table.md) in Becoming a seller: One row per region: currency, prices, language, duties and an on switch.
 
 ## Tested by agents, not by people
 

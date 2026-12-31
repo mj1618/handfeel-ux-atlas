@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading menu with sliders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.warm { --surface: color-mix(in oklab, var(--c4) 13%, var(--bg)); background: var(--surface); }
+.art { --size: 1; --lead: 1.55; --wide: 62ch; --face: var(--font-ui); --gap: 0em; font: calc(17px * var(--size)) / var(--lead) var(--face); letter-spacing: var(--gap); max-width: var(--wide); overflow-wrap: break-word; }
+.art h1 { font: 600 1.65em/1.2 var(--face); margin-bottom: .5em; } .art h2 { font: 600 1.15em/1.3 var(--face); margin: 1.5em 0 .4em; } .art p + p, .art ol + p { margin-top: .9em; } .art ol { list-style: decimal; padding-left: 1.4em; } .art li { margin-top: .4em; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.aa { font-size: 18px; font-weight: 600; min-width: 48px; } .page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 80px; } .art { min-height: 560px; }
+#menu { width: 328px; padding: 20px; display: none; gap: 20px; } #menu:popover-open { display: grid; }
+.sl { display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; gap: 10px; align-items: center; text-align: center; color: var(--text-muted); } .sl :first-child { font-size: 14px; } .sl > :last-child { font-size: 24px; line-height: 24px; color: var(--text); }
+.ui-segment.full { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .foot { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 860px) { .bar { padding: 8px 16px; } .page { padding: 20px 16px 48px; } } @media (max-width: 640px) { #menu { width: auto; } }
+</style>
+</head>
+<body>
+<div class="bar"><a class="ui-btn ui-btn--ghost" style="margin-left:-12px" href="#x">Help centre</a><button class="ui-btn aa" id="open" data-ui-popover="menu" data-ui-align="end" aria-label="Reading settings">Aa</button></div>
+<main class="page"><article class="art" id="art"><h1>Returns and refunds</h1>
+<p>You have 30 days to send something back, and it does not matter why. Keep the box if you can. If you threw it away, any strong box will do.</p>
+<p>Put the return label on top, take the parcel to a post office, and ask for the receipt. We pay for the postage inside Australia.</p>
+<h2>When you get your money</h2>
+<p>We check the parcel within two working days of its arrival. The refund then goes to the card or account you paid with. Most banks show it after three to five days.</p>
+<p>Paid with a gift card? The amount goes back on the same card, so please keep it until the refund is there.</p>
+<h2>What cannot come back</h2>
+<ol><li>Gift cards</li><li>Things we made to your measure</li><li>Open food, unless something is wrong with it</li></ol>
+<p>If something arrived broken, write to us first. We send a new one straight away and you keep the old one until we have seen a photo.</p></article></main>
+<div class="ui-popover ui-popover--sheet" id="menu" popover aria-label="Reading settings">
+  <div class="ui-field"><label class="ui-label" for="size"><span>Text size</span> <output class="ui-label__hint" for="size" data-text="{}%"></output></label><div class="sl"><span aria-hidden="true">A</span><input class="ui-range" type="range" id="size" min="80" max="200" step="10" value="100"><span aria-hidden="true">A</span></div></div>
+  <div class="ui-field"><label class="ui-label" for="lead"><span>Line spacing</span> <span class="ui-label__hint" id="leadT"></span></label><input class="ui-range" type="range" id="lead" min="1.3" max="2.1" step="0.1" value="1.55"></div>
+  <div class="ui-field"><span class="ui-label" id="l-w">Line length</span><span class="ui-segment full" role="group" aria-labelledby="l-w" data-k="wide"><button data-value="48ch">Short</button><button data-value="62ch">Normal</button><button data-value="88ch">Wide</button></span></div>
+  <div class="ui-field"><span class="ui-label" id="l-f">Letters</span><span class="ui-segment full" role="group" aria-labelledby="l-f" data-k="face"><button data-value="sans">Plain</button><button data-value="serif" style="font-family:Georgia,serif">Book</button></span></div>
+  <div class="ui-field"><span class="ui-label" id="l-c">Page</span><span class="ui-segment full" role="group" aria-labelledby="l-c" data-k="page"><button data-value="light">Light</button><button data-value="warm">Warm</button><button data-value="dark">Dark</button></span></div>
+  <div class="foot"><button class="ui-btn ui-btn--ghost" id="reset">Back to normal</button><button class="ui-btn" data-ui-close>Done</button></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+// Changes the look and leaves the line you were reading where it was
+function keep(change) { const parts = [...document.querySelectorAll('.art > *')], first = parts.find((e) => e.getBoundingClientRect().bottom > 80), y = first?.getBoundingClientRect().top; change(); if (first && scrollY > 0) scrollBy({ top: first.getBoundingClientRect().top - y, behavior: 'instant' }); }
+const HOME = document.documentElement.dataset.theme;
+function paper(c) { document.documentElement.dataset.theme = c === 'dark' ? 'plain-dark' : c === 'warm' && HOME === 'plain-dark' ? 'plain' : c === 'light' && HOME === 'plain-dark' ? 'plain' : HOME; document.body.classList.toggle('warm', c === 'warm'); }
+const store = (k, v) => { if (hf.preview || ui.state !== 'default') return null; try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch {} return null; };
+const BASE = { size: 100, lead: 1.6, wide: '62ch', face: 'sans', page: HOME === 'plain-dark' ? 'dark' : 'light' }, KEY = 'reading-menu', FACE = { sans: 'var(--font-ui)', serif: 'Georgia, "Times New Roman", serif' };
+let R = { ...BASE, ...store(KEY) }; if (ui.state === 'changed' ) R = { size: 130, lead: 1.8, wide: '48ch', face: 'serif', page: 'warm' }; if (ui.state === 'dark') R.page = 'dark';
+function draw(save) { keep(() => { const a = $('art').style; a.setProperty('--size', R.size / 100); a.setProperty('--lead', R.lead); a.setProperty('--wide', R.wide); a.setProperty('--face', FACE[R.face]); paper(R.page); });
+  $('size').value = R.size; $('lead').value = R.lead; $('leadT').textContent = R.lead < 1.5 ? 'Tight' : R.lead < 1.75 ? 'Normal' : 'Airy'; $('lead').setAttribute('aria-valuetext', $('leadT').textContent); $('size').setAttribute('aria-valuetext', R.size + ' percent');
+  document.querySelectorAll('[data-k]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === R[g.dataset.k]))));
+  $('reset').disabled = Object.keys(BASE).every((k) => R[k] === BASE[k]); if (save) store(KEY, R); }
+['size', 'lead'].forEach((k) => $(k).addEventListener('input', (e) => { R[k] = +e.target.value; draw(true); }));
+document.querySelectorAll('[data-k]').forEach((g) => g.addEventListener('ui:change', (e) => { R[g.dataset.k] = e.detail.value; draw(true); }));
+$('reset').onclick = () => { const was = { ...R }; R = { ...BASE }; draw(true); $('size').focus(); ui.toast('Back to normal', { action: 'Undo', onAction() { R = was; draw(true); } }); };
+draw(); if (hf.preview || ['open', 'changed'].includes(ui.state)) addEventListener('load', () => setTimeout(() => $('open').click(), 60));
+</script>
+</body>
+</html>

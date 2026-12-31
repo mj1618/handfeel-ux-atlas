@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic trips, swiped as work or personal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[tabindex="-1"]:is(h1, h2, h3) { outline: 0; }
+h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; justify-content: center; }
+.deck { position: relative; touch-action: pan-y; }
+.trip { position: relative; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; }
+.trip.drag { cursor: grabbing; }
+.trip.go { transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-3); }
+.trip svg.m { display: block; width: 100%; height: 170px; background: var(--surface-2); }
+.under { position: absolute; inset: 8px 10px -8px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.road { fill: none; stroke: var(--surface); stroke-width: 10; } .path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--strong); stroke: var(--surface); stroke-width: 3; }
+.info { padding: var(--sp-4); display: grid; gap: var(--sp-3); }
+.info .to { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+.stamp { position: absolute; top: var(--sp-4); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-md); font-weight: var(--fw-strong); font-size: var(--fs-20); background: var(--strong); color: var(--on-strong); opacity: 0; }
+.stamp.w { left: var(--sp-4); background: var(--primary); color: var(--on-primary); } .stamp.p { right: var(--sp-4); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-top: var(--sp-5); }
+.done { list-style: none; margin: 0; padding: 0; }
+.done li { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: var(--sp-1) var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.done .ui-input { grid-column: 1; }
+.done .ui-num { text-align: right; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1020px;margin-inline:auto">
+  <div data-ui-when="default repeated-trip" class="cols">
+    <section aria-labelledby="left">
+      <div class="head" style="margin-bottom:var(--sp-4)"><h1 id="left" aria-live="polite"></h1></div>
+      <div class="deck" id="deck"></div>
+      <div class="two"><button class="ui-btn ui-btn--xl" id="pers" data-ui-key="p"><i data-ui-icon="arrow-left sm"></i>Personal</button><button class="ui-btn ui-btn--xl" id="work" data-ui-key="w">Work<i data-ui-icon="arrow-right sm"></i></button></div>
+    </section>
+    <section class="ui-stack">
+      <div class="ui-alert ui-alert--info" id="rule" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="rt"></p><p>You marked this trip as work three times.</p></div><button class="ui-btn ui-btn--sm" id="ry">Always work</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="rn">No</button></div>
+      <div><div class="head"><h2 class="ui-heading" style="margin:0">Work trips in December</h2><b class="ui-num" id="sum"></b></div><ul class="done" id="done" style="margin-top:var(--sp-3)"></ul></div>
+    </section>
+  </div>
+  <div data-ui-when="all-sorted" hidden><div class="ui-empty"><i data-ui-art="done"></i><h3 id="eh" tabindex="-1">Every trip is sorted</h3><p id="ep"></p><div class="ui-empty__actions"><button class="ui-btn" id="again">Undo the last one</button></div></div></div>
+  <div data-ui-when="tracking-off" hidden><div class="ui-empty"><i data-ui-icon="map-pin"></i><h3>Trips are not being recorded</h3><p>Since 23 December the phone lets us see your place only while the app is open. Set Location to Always, or add trips by hand.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="fix">Open phone settings</button><a class="ui-btn" href="#hand" id="hand">Add a trip by hand</a></div></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const day = iso => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const RATE = .88;
+const km = n => `${n.toFixed(1)} km`;
+
+const ALL = [
+  ['Our office', 'Bellbird Primary School', '2026-12-24', '9:12 am', 24, 17.4, 'Showed new chairs'], ['Bellbird Primary School', 'Harbour Bakery', '2026-12-24', '10:35 am', 11, 6.9, 'Collected a return'],
+  ['Harbour Bakery', 'Our office', '2026-12-24', '11:20 am', 22, 16.8, 'Back to the office'], ['Home', 'Marlow Street Swimming Pool', '2026-12-23', '6:05 pm', 9, 5.2, ''],
+  ['Our office', 'Fernside Dental', '2026-12-22', '1:48 pm', 17, 13.4, 'Measured the front office'], ['Home', 'Our office', '2026-12-22', '8:21 am', 19, 14.1, ''], ['Our office', 'Lindgren Architects', '2026-12-21', '3:02 pm', 13, 9.7, 'Planned the office move']
+].map((t, i) => ({ id: i, from: t[0], to: t[1], iso: t[2], at: t[3], min: t[4], km: t[5], why: t[6] }));
+let left, done, hist, busy = false, ruled;
+const value = t => ui.money(t.km * RATE);
+function picture(t) {
+  const x = 60 + Math.round(hash(t.to) * 60), x2 = 330 + Math.round(hash(t.from) * 60), y = 40 + Math.round(hash(t.from + 1) * 30), y2 = 110 + Math.round(hash(t.to + 2) * 25), m = 170 + Math.round(hash(t.at) * 80);
+  return `<svg class="m" viewBox="0 0 440 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[x, m, x2, 24, 418].map(v => `<path class="road" d="M${v} 0V170"/>`).join('')}${[y, y2, 85].map(v => `<path class="road" d="M0 ${v}H440"/>`).join('')}<path class="path" d="M${x} ${y2}H${m}V${y}H${x2}"/><circle class="dot" cx="${x}" cy="${y2}" r="8"/><circle class="dot" cx="${x2}" cy="${y}" r="8"/></svg>`;
+}
+function draw(focus) {
+  const t = left[0]; if (!t) { finish(); return; }
+  $('left').textContent = `${plural(left.length, 'trip')} to sort`;
+  $('deck').innerHTML = (left.length > 1 ? '<div class="under"></div>' : '') + `<article class="trip" id="trip" tabindex="0" aria-label="${t.from} to ${t.to}, ${t.km} km. Left arrow for personal, right arrow for work">${picture(t)}<span class="stamp w">Work</span><span class="stamp p">Personal</span><div class="info"><div><div class="ui-muted">${t.from} to</div><div class="to">${t.to}</div></div><div class="ui-spread"><span class="ui-muted">${day(t.iso)}, ${t.at}, ${t.min} min</span><span class="ui-num"><b>${km(t.km)}</b> <span class="ui-muted">${value(t)}</span></span></div></div></article>`;
+  if (focus) $('trip').focus({ preventScroll: true });
+  side();
+}
+function side() {
+  const w = done.filter(t => t.work); $('sum').textContent = ui.money(w.reduce((s, t) => s + t.km * RATE, 0));
+  $('done').innerHTML = w.length ? w.map(t => `<li><span class="ui-two ui-two--wrap"><span>${t.from} to ${t.to}</span><small>${day(t.iso)}, ${km(t.km)}</small></span><span class="ui-num">${value(t)}</span><input class="ui-input ui-input--sm" data-why="${t.id}" aria-label="What for, ${t.to}" value="${ui.escape(t.why)}" placeholder="What for"></li>`).join('') : '<li class="ui-muted">None yet</li>';
+}
+function sort(work) {
+  if (busy || !left.length) return; busy = true;
+  const el = $('trip'), t = left[0]; el.classList.add('go'); el.querySelector(work ? '.stamp.w' : '.stamp.p').style.opacity = 1;
+  el.style.transform = `translateX(${work ? 110 : -110}%) rotate(${work ? 6 : -6}deg)`; el.style.opacity = 0;
+  const had = document.activeElement === el;
+  setTimeout(() => {
+    left.shift(); const e = { ...t, work }; done.unshift(e); hist.push(e); busy = false;
+    ui.toast(`${t.to}: ${work ? `work, ${value(t)}` : 'personal'}`, { action: 'Undo', onAction: undo });
+    if (work && t.to === 'Bellbird Primary School' && ui.state === 'repeated-trip' && !ruled) { $('rt').textContent = `Always mark ${t.from} to ${t.to} as work?`; $('rule').hidden = false; }
+    draw(had);
+  }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
+}
+function undo() { const e = hist.pop(); if (!e) return; done = done.filter(x => x !== e); left.unshift(ALL[e.id]); if (ui.state === 'all-sorted') { quiet = true; ui.setState('default'); quiet = false; } $('rule').hidden = true; draw(true); }
+let quiet = false;
+function finish() { quiet = true; ui.setState('all-sorted'); quiet = false; ending(); $('eh').focus({ preventScroll: true }); }
+function ending() { const w = done.filter(t => t.work); $('ep').textContent = `${plural(w.length, 'work trip')}, ${km(w.reduce((s, t) => s + t.km, 0))}, ${ui.money(w.reduce((s, t) => s + t.km * RATE, 0))} to claim. New trips turn up here on their own.`; }
+$('work').onclick = () => sort(true); $('pers').onclick = () => sort(false); $('again').onclick = undo;
+$('ry').onclick = () => { ruled = true; $('rule').hidden = true; ui.toast('That trip is now marked as work by itself'); $('trip')?.focus(); };
+$('rn').onclick = () => { ruled = true; $('rule').hidden = true; $('trip')?.focus(); };
+$('fix').onclick = () => ui.toast('The phone opens its settings for this app here'); $('hand').onclick = e => { e.preventDefault(); ui.toast('The form for a trip by hand opens here'); };
+$('done').addEventListener('change', e => { const t = done.find(t => t.id === +e.target.dataset.why); if (t) t.why = e.target.value; });
+$('deck').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); sort(e.key === 'ArrowRight'); } });
+let g = null;
+$('deck').addEventListener('pointerdown', e => { const el = e.target.closest('.trip'); if (!el || busy || e.button) return; g = { el, x: e.clientX, t: e.timeStamp, dx: 0 }; el.setPointerCapture(e.pointerId); el.classList.add('drag'); el.classList.remove('go'); });
+$('deck').addEventListener('pointermove', e => { if (!g) return; g.dx = e.clientX - g.x; g.el.style.transform = `translateX(${g.dx}px) rotate(${g.dx / 40}deg)`; g.el.querySelector('.stamp.w').style.opacity = Math.max(0, Math.min(1, g.dx / 90)); g.el.querySelector('.stamp.p').style.opacity = Math.max(0, Math.min(1, -g.dx / 90)); });
+const drop = e => { if (!g) return; const { el, dx, t } = g, fast = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, e.timeStamp - t) > .5; g = null; el.classList.remove('drag'); if (e.type === 'pointerup' && (Math.abs(dx) > 110 || fast)) return sort(dx > 0); el.classList.add('go'); el.style.transform = ''; el.querySelectorAll('.stamp').forEach(s => { s.style.opacity = 0; }); };
+$('deck').addEventListener('pointerup', drop); $('deck').addEventListener('pointercancel', drop);
+document.addEventListener('ui:state', () => {
+  if (quiet) return; const s = ui.state; ruled = false; $('rule').hidden = true; hist = [];
+  const before = [{ id: 20, from: 'Our office', to: 'Okafor and Daughters', iso: '2026-12-18', km: 11.3, why: 'Yearly order review', work: true }, { id: 21, from: 'Our office', to: 'Harbour Bakery', iso: '2026-12-17', km: 16.8, why: 'Showed new chairs', work: true }];
+  done = before; left = [...ALL];
+  if (s === 'all-sorted') { done = ALL.map(t => ({ ...t, work: !!t.why })).concat(before); hist = [done[6]]; left = []; ending(); return; }
+  draw(); if (s === 'repeated-trip') { done = [{ ...ALL[0], work: true }, ...before]; hist = [done[0]]; left.shift(); draw(); $('rt').textContent = 'Always mark Our office to Bellbird Primary School as work?'; $('rule').hidden = false; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status history grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+  /* this option */
+  .grid { --name: 210px; display: grid; gap: 4px 0; } .row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; } .name { padding-right: var(--sp-3); overflow-wrap: anywhere; } .cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+  .cell { position: relative; height: 30px; padding: 0; border: 0; border-radius: 4px; background: color-mix(in oklab, var(--good) 24%, var(--surface)); cursor: pointer; display: grid; place-items: center; color: var(--text); } .cell svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .cell:hover { box-shadow: 0 0 0 2px var(--line-field); } .cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); z-index: 1; } .late { background: var(--warn); color: var(--surface); } .failed { background: var(--bad); color: var(--surface); } .none { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-field); }
+  .days { color: var(--text-muted); font-size: var(--fs-12); } .days .cells span { white-space: nowrap; justify-self: center; } .days .cells span:last-child { justify-self: end; } .card { border-top: 1px solid var(--line-field); padding-top: var(--sp-4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); min-height: 60px; } .card h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .card p { margin: 0; color: var(--text-muted); }
+  .ui-legend { gap: 4px var(--sp-4); } .ui-legend .cell { width: 18px; height: 18px; cursor: default; } .ui-legend .cell svg { width: 10px; height: 10px; } .ui-legend li::before { display: none; } .ui-legend .cell:hover { box-shadow: none; } .ui-legend .none, .ui-legend .none:hover { box-shadow: inset 0 0 0 1px var(--line-field); }
+  @media (max-width: 640px) { .grid { gap: var(--sp-2) 0; } .row { grid-template-columns: minmax(0, 1fr); } .cells { gap: 2px; } .cell { height: 36px; } .days { order: 9; } .days .name { display: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="title"></h1><p id="sub"></p></div>
+    <div class="tools"><button class="ui-btn ui-btn--icon" type="button" id="older" aria-label="Earlier nights"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" type="button" id="newer" aria-label="Later nights"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="grid" id="grid"></div>
+  <ul class="ui-legend" id="legend"></ul>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  const M3 = ui.date.MONTHS.map((m) => m.slice(0, 3)), D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], TODAY = ui.date.today(), ago = (n) => ui.date.addDays(TODAY, -n);
+  const short = (d) => `${d.getDate()} ${M3[d.getMonth()]}`, long = (d) => `${D3[d.getDay()]} ${short(d)}`;
+  function dice(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  /* this option */
+  const JOBS = [['Bank transactions', '1:00 am', 3], ['Stock count from the warehouse', '1:30 am', 12], ['Prices to the marketplace', '2:15 am', 6], ['Supplier orders', '3:00 am', 4], ['Customer emails', '4:00 am', 9], ['Backup', '4:30 am', 38]], ALL = 56;
+  const WORD = { ok: 'Finished', late: 'Finished late', failed: 'Failed', none: 'Did not run' }, SIGN = { ok: '', late: '<svg viewBox="0 0 16 16"><path d="M8 4v4.5l3 2"/></svg>', failed: '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>', none: '<svg viewBox="0 0 16 16"><path d="M5 8h6"/></svg>' };
+  const WHY = { failed: ['The bank did not answer in 60 seconds.', 'The file had 3 rows without a product number.', 'The marketplace refused the sign-in.', 'One supplier address was not valid.', 'The mail service was busy.', 'The storage was full.'], late: 'It took more than three times as long as usual.', none: 'It was paused by Imogen Hale.' };
+  /* 56 nights, newest last. 0 is 56 nights ago. */
+  const RUNS = JOBS.map((j, k) => { const r = dice(70 + k * 13); return [...Array(ALL)].map(() => { const v = r(); return { s: v < .02 ? 'failed' : v < .055 ? 'late' : 'ok', v: r() }; }); }), put = (k, back, s) => { RUNS[k][ALL - 1 - back].s = s; };
+  if (ui.state === 'all-finished') RUNS.flat().forEach((x) => { x.s = 'ok'; }); else { RUNS.forEach((r) => r.slice(-4).forEach((x) => { x.s = 'ok'; })); [0, 1, 2].forEach((b) => put(2, b, 'failed')); put(2, 3, 'late'); [9, 10, 11].forEach((b) => put(4, b, 'none')); put(5, 6, 'late'); put(1, 12, 'failed'); }
+  const grid = $('#grid'), N = () => (matchMedia('(max-width: 640px)').matches ? 14 : 28); let back = ui.state === 'earlier-nights' ? 28 : 0, sel = null, focus = [0, ALL - 1], busy = null;
+  const night = (d) => ago(ALL - 1 - d), minutes = (k, x) => Math.max(1, Math.round(JOBS[k][2] * (x.s === 'late' ? 3.4 : .85 + x.v * .3)));
+  const tell = (k, d) => { const x = RUNS[k][d]; return x.s === 'ok' || x.s === 'late' ? `Started ${JOBS[k][1]}, took ${minutes(k, x)} minutes. ${x.again ? 'Run again by you.' : x.s === 'late' ? WHY.late : ''}` : x.s === 'failed' ? `Started ${JOBS[k][1]}. ${WHY.failed[k]}` : WHY.none; };
+  function draw() {
+    const n = N(), last = ALL - 1 - back, first = Math.max(0, last - n + 1), days = [...Array(last - first + 1)].map((_, i) => first + i); if (focus[1] < first || focus[1] > last) focus[1] = last;
+    grid.style.setProperty('--n', days.length); grid.innerHTML = `<div class="row days"><span class="name"></span><div class="cells" aria-hidden="true">${days.map((d, i) => `<span>${(days.length - 1 - i) % (n > 14 ? 7 : 6) === 0 ? short(night(d)) : ''}</span>`).join('')}</div></div>` + JOBS.map(([name], k) => `<div class="row" role="group" aria-label="${name}"><span class="name">${name}</span><div class="cells">${days.map((d) => { const s = RUNS[k][d].s; return `<button type="button" class="cell ${s}" data-k="${k}" data-d="${d}" tabindex="${focus[0] === k && focus[1] === d ? 0 : -1}" aria-pressed="${!!sel && sel[0] === k && sel[1] === d}" aria-label="${name}, ${long(night(d))}: ${WORD[s].toLowerCase()}">${SIGN[s]}</button>`; }).join('')}</div></div>`).join('');
+    const bad = JOBS.map(([name], k) => { let c = 0; while (RUNS[k][ALL - 1 - c]?.s === 'failed') c++; return [name, c]; }).filter(([, c]) => c).sort((a, b) => b[1] - a[1]); $('#title').textContent = bad.length ? `${bad[0][0]} failed ${bad[0][1] > 1 ? `${bad[0][1]} nights in a row` : 'last night'}` : 'All jobs finished last night'; $('#sub').textContent = `Nightly jobs, ${long(night(first))} to ${long(night(last))}`;
+    $('#older').disabled = first === 0; $('#newer').disabled = back === 0; card();
+  }
+  function card() {
+    const el = $('#card'); if (!sel) { el.innerHTML = '<p>Press a square to see that night.</p>'; return; } const [k, d] = sel, x = RUNS[k][d];
+    el.innerHTML = `<div><h2>${JOBS[k][0]}, ${long(night(d))}: ${WORD[x.s].toLowerCase()}</h2><p>${tell(k, d)}</p></div>${x.s === 'failed' && d === ALL - 1 ? `<button class="ui-btn ui-btn--primary" type="button" id="again" ${busy ? 'aria-busy="true"' : ''}>Run again now</button>` : ''}`;
+  }
+  $('#legend').innerHTML = Object.keys(WORD).map((s) => `<li><span class="cell ${s}" aria-hidden="true">${SIGN[s]}</span>${WORD[s]}</li>`).join('');
+  const cell = ([k, d]) => $(`.cell[data-k="${k}"][data-d="${d}"]`, grid), choose = (k, d) => { sel = [k, d]; focus = [k, d]; $$('.cells .cell', grid).forEach((b) => { const on = +b.dataset.k === k && +b.dataset.d === d; b.setAttribute('aria-pressed', on); b.tabIndex = on ? 0 : -1; }); card(); };
+  grid.addEventListener('click', (e) => { const b = e.target.closest('.cell'); if (b) choose(+b.dataset.k, +b.dataset.d); });
+  grid.addEventListener('keydown', (e) => { const b = e.target.closest('.cell'); if (!b) return; const last = ALL - 1 - back, first = Math.max(0, last - N() + 1); let k = +b.dataset.k, d = +b.dataset.d; const m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0], Home: [0, first - d], End: [0, last - d] }[e.key]; if (!m) return; e.preventDefault(); k = clamp(k + m[0], 0, JOBS.length - 1); d = clamp(d + m[1], first, last); b.tabIndex = -1; focus = [k, d]; const to = cell(focus); to.tabIndex = 0; to.focus(); });
+  $('#card').addEventListener('click', (e) => { if (!e.target.closest('#again') || busy) return; const [k, d] = sel; busy = setTimeout(() => { busy = null; Object.assign(RUNS[k][d], { s: 'ok', again: true }); draw(); cell([k, d])?.focus(); }, 1400); card(); ui.say('Running'); });
+  $('#older').addEventListener('click', () => { back = Math.min(ALL - N(), back + N()); draw(); }); $('#newer').addEventListener('click', () => { back = Math.max(0, back - N()); draw(); });
+  if (ui.state === 'default') sel = [2, ALL - 1]; if (sel) focus = [...sel]; let was = 0; new ResizeObserver(() => { const w = N(); if (w !== was) { was = w; draw(); } }).observe(grid);
+</script>
+</body>
+</html>

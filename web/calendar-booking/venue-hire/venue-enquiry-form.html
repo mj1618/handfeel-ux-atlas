@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venue hire enquiry form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.setups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.setup { position: relative; display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; text-align: center; }
+.setup input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.setup svg { width: 64px; height: 44px; fill: var(--text-muted); } .setup small { color: var(--text-muted); font-size: var(--fs-13); }
+.setup:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in oklab, var(--accent) 7%, var(--surface)); } .setup:has(:checked) svg { fill: var(--accent); }
+.setup:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.side { position: sticky; top: 24px; }
+@media (max-width: 860px) { .side { position: static; } }
+@media (max-width: 480px) { .setups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px;margin-inline:auto">
+  <div data-ui-when="default empty taken">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Hire a room</h1></div><p class="ui-pagehead__lead">Tell us about your event. Harbour Street Centre answers within 2 working days.</p></header>
+    <div class="ui-with-aside" style="margin-top:24px">
+      <form class="ui-form" id="f" novalidate>
+        <div class="ui-fields">
+          <div class="ui-field"><label class="ui-label" for="what">Event</label><input class="ui-input" id="what" value="Small Business Evening"></div>
+          <div class="ui-field is-third"><label class="ui-label" for="date">Date</label><div class="ui-control" data-ui-date id="dateBox"><input class="ui-input" id="date" data-value="2027-02-11" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field is-third is-keep"><label class="ui-label" for="from">Room from</label><span class="ui-select"><select id="from"></select></span></div>
+          <div class="ui-field is-third is-keep"><label class="ui-label" for="to">Room until</label><span class="ui-select"><select id="to"></select></span></div>
+          <p class="ui-help" id="timeHelp" style="grid-column:1/-1;margin-top:-12px">Include the time to set up and clear away.</p>
+          <div class="ui-field is-half"><label class="ui-label" for="people">People</label><input class="ui-input" id="people" inputmode="numeric" value="120" aria-describedby="fit"></div>
+          <div class="ui-field is-half"><label class="ui-label" for="room">Room</label><span class="ui-select"><select id="room"><option value="main">Main Hall</option><option value="garden">Garden Room</option><option value="meet">Meeting Room 2</option></select></span></div>
+          <fieldset class="ui-field" style="border:0;padding:0;margin:0;min-width:0"><legend class="ui-label" style="padding:0;margin-bottom:6px">Set-up</legend><div class="setups" id="setups"></div>
+            <p class="ui-help" id="fit" aria-live="polite" style="margin-top:8px"></p></fieldset>
+          <fieldset class="ui-choices"><legend>Also needed</legend>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" value="40" data-n="Projector and sound" checked><span>Projector and sound, $40</span></label>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" value="60" data-n="Kitchen"><span>Kitchen, $60</span></label></fieldset>
+          <div class="ui-field is-half"><label class="ui-label" for="name">Your name</label><input class="ui-input" id="name" autocomplete="name" value="Priya Raman"></div>
+          <div class="ui-field is-half"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email" value="priya@brightwater.example"></div>
+          <div class="ui-field"><label class="ui-label" for="note">Anything else? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2"></textarea></div>
+        </div>
+      </form>
+      <aside class="side" aria-label="Guide price">
+        <div><p class="ui-muted">Guide price</p><p class="big" id="sum" aria-live="polite"></p></div>
+        <dl class="lines" id="lines"></dl>
+        <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" form="f">Send request</button>
+        <p class="ui-small ui-muted">Nothing to pay now. The room is yours once we say yes and you pay the $150 deposit.</p>
+      </aside>
+    </div>
+  </div>
+  <section data-ui-when="sent" hidden id="sent" style="max-width:560px;margin:24px auto 0" class="ui-stack ui-stack--lg">
+    <div class="ui-stack ui-stack--sm"><h1 class="ui-title" id="sentH" tabindex="-1">Request sent. Not booked yet.</h1><p>We check the room and write to <b id="sMail"></b> by <b>Wed 30 Dec</b>.</p></div>
+    <dl class="ui-dl ui-dl--start" id="sum2"></dl>
+    <div><button class="ui-btn" id="change">Change the request</button></div>
+  </section>
+</main>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const dots = (list, r = 2) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+const plan = { rows: dots([12, 20, 28].flatMap((y) => [10, 17, 24, 40, 47, 54].map((x) => [x, y + 6]))) + '<rect x="20" y="6" width="24" height="4" rx="1"/>',
+  tables: [[14, 14], [32, 14], [50, 14], [14, 33], [32, 33], [50, 33]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500"/>` + dots([[x - 7, y], [x + 7, y], [x, y - 7], [x, y + 7]], 1.600)).join(''),
+  standing: dots([[12, 12], [22, 20], [34, 10], [46, 16], [54, 30], [40, 28], [28, 34], [14, 30], [50, 40], [38, 40], [20, 40]], 2.500), empty: '<rect x="8" y="6" width="48" height="34" rx="2" fill="none" stroke="currentColor" stroke-width="1.500"/>' };
+const SHARE = { rows: 1, tables: .6, standing: 1, empty: 1 }, NAMES = { rows: 'Rows of chairs', tables: 'Tables', standing: 'Standing', empty: 'Empty room' };
+$('setups').innerHTML = Object.keys(NAMES).map((k, i) => `<label class="setup"><input type="radio" name="setup" value="${k}"${i ? '' : ' checked'}><svg viewBox="0 0 64 44" aria-hidden="true">${plan[k]}</svg><span>${NAMES[k]}</span><small data-fits="${k}"></small></label>`).join('');
+$('from').innerHTML = times(8, 21.5, 17); $('to').innerHTML = times(8.5, 23, 22);
+const setup = () => document.querySelector('[name=setup]:checked').value, fits = (r, s) => Math.round(ROOMS[r].fits * SHARE[s]);
+const day = () => $('dateBox').uiValue ?? '2027-02-11';
+// Sat 13 Feb is the one evening that is known to be taken in the Main Hall
+const taken = () => day() === '2027-02-13' && $('room').value === 'main';
+const say = (el, bad, html) => { el.className = bad ? 'ui-error' : 'ui-help'; el.innerHTML = (bad ? ui.icon('alert', 'sm') : '') + `<span>${html}</span>`; };
+function draw() {
+  const r = $('room').value, a = +$('from').value, b = +$('to').value, n = +$('people').value || 0, s = setup();
+  document.querySelectorAll('[data-fits]').forEach((e) => { e.textContent = 'up to ' + fits(r, e.dataset.fits); });
+  const room = ['meet', 'garden', 'main'].find((k) => fits(k, s) >= n), over = n > fits(r, s);
+  $('people').toggleAttribute('aria-invalid', false); if (over) $('people').setAttribute('aria-invalid', 'true'); else $('people').removeAttribute('aria-invalid');
+  say($('fit'), over, over ? (room ? `${n} people do not fit in the ${ROOMS[r].name} like this. <button type="button" class="ui-link" data-room="${room}">Use the ${ROOMS[room].name}</button>` : fits('main', 'rows') >= n ? `${NAMES[s]} fit up to ${fits('main', s)} here. <button type="button" class="ui-link" data-rows>Use rows of chairs</button>` : 'Our largest room holds 180. Write to us and we help you look elsewhere.') : n ? `${n} people fit.` : 'Up to 180 people in our largest room.');
+  if (b <= a) say($('timeHelp'), true, 'The end is before the start. Choose a later end.');
+  else if (taken()) say($('timeHelp'), true, 'The Main Hall is taken on Sat 13 Feb. You can still ask, or <button type="button" class="ui-link" data-day="2027-02-12">use Fri 12 Feb</button>.');
+  else say($('timeHelp'), false, 'Include the time to set up and clear away.');
+  const extra = [...document.querySelectorAll('[data-n]:checked')], rent = b > a ? hire(r, a, b) : 0, all = rent + extra.reduce((t, x) => t + +x.value, 0);
+  $('sum').textContent = rent ? 'About ' + cash(all) : 'Choose a time';
+  $('lines').innerHTML = (rent ? `<div><dt>${ROOMS[r].name}, ${(b - a)} hours</dt><dd>${cash(rent)}</dd></div>` : '') + extra.map((x) => `<div><dt>${x.dataset.n}</dt><dd>${cash(+x.value)}</dd></div>`).join('');
+}
+document.addEventListener('input', draw); document.addEventListener('ui:change', draw);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-room],[data-rows],[data-day]'); if (!b) return;
+  if (b.dataset.room) { $('room').value = b.dataset.room; $('room').focus(); } else if (b.dataset.day) { $('dateBox').uiSet(b.dataset.day); $('date').focus(); } else { const x = document.querySelector('[value=rows]'); x.checked = true; x.focus(); } draw(); });
+$('f').addEventListener('submit', (e) => { e.preventDefault();
+  document.querySelectorAll('.missing').forEach((x) => x.remove()); let first;
+  for (const [id, text] of [['what', 'Give the event a name, such as Staff lunch'], ['people', 'Say about how many people come'], ['name', 'Tell us who to write to'], ['mail', 'Add an email address, such as name@firm.example']]) {
+    const i = $(id), bad = id === 'mail' ? !/^\S+@\S+\.\S+$/.test(i.value) : !i.value.trim(); if (id !== 'people') i.toggleAttribute('aria-invalid', false), bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid');
+    if (bad) { i.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error missing">${ui.icon('alert', 'sm')}<span>${text}</span></p>`); first ??= i; } }
+  if (!first && +$('to').value <= +$('from').value) first = $('to'); if (!first && $('people').hasAttribute('aria-invalid')) first = $('people');
+  if (first) return first.focus();
+  ui.setState('sent'); summary(); $('sentH').focus(); scrollTo(0, 0); });
+function summary() { $('sMail').textContent = $('mail').value; const rows = [['Event', $('what').value], ['When', `${dayOf(day())} 2027, ${span(+$('from').value, +$('to').value)}`], ['Room', $('room').selectedOptions[0].text], ['People', `${$('people').value}, ${NAMES[setup()].toLowerCase()}`], ['Guide price', $('sum').textContent], ['Reference', 'HS-1184']]; $('sum2').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${ui.escape(v)}</dd>`).join(''); }
+$('change').onclick = () => { ui.setState('default'); $('what').focus(); };
+if (ui.state === 'empty') { ['what', 'people', 'name', 'mail'].forEach((i) => { $(i).value = ''; }); document.querySelectorAll('[data-n]').forEach((x) => { x.checked = false; }); $('people').placeholder = 'About how many'; }
+draw();
+addEventListener('load', () => queueMicrotask(() => { if (ui.state === 'taken') $('dateBox').uiSet('2027-02-13'); draw(); summary(); }));
+</script>
+</body>
+</html>

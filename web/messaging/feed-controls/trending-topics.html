@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trending topics list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 640px); margin: 0 auto; padding: var(--sp-6) var(--sp-6) 72px; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+  .post > .ui-avatar { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .post__head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; min-height: 36px; }
+  .post__head > .ui-two { flex: 1 1 0; min-width: 0; }
+  .post__head > .ui-btn { flex: none; margin: -4px -6px 0 0; }
+  .post__text { grid-column: 2; margin: 0; font-size: 15px; line-height: 23px; overflow-wrap: anywhere; text-wrap: pretty; }
+  .post__why { grid-column: 2; margin: 0 0 4px; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 72px; } }
+.head { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 12px; } .head h1 { flex: 1 1 auto; margin: 0; font-size: var(--fs-20); line-height: 28px; }
+  .tr { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; border-top: 1px solid var(--line); }
+  .tr__n { font-size: var(--fs-20); font-weight: var(--fw-strong); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tr__go { display: grid; gap: 1px; width: 100%; padding: 12px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .tr__go:hover { background: var(--wash-1); }
+  .tr__go b { font-size: var(--fs-16); line-height: 22px; overflow-wrap: anywhere; } .tr__go span { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; } .tr__go span:first-of-type { font-size: var(--fs-14); line-height: 20px; color: var(--text); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin: 0 -2px; scrollbar-width: none; mask-image: linear-gradient(to right, var(--text) calc(100% - 28px), transparent); }
+  .chips .ui-btn { flex: none; border-radius: 99px; } .chips .ui-btn[aria-current] { background: var(--wash-accent); border-color: var(--accent); color: var(--accent); }
+  .back { margin: 0 0 8px -10px; }
+  .few { margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="v-list">
+    <div class="head"><h1>Trending in <span id="where"></span></h1><button class="ui-btn" data-ui-menu="place"><i data-ui-icon="map-pin sm"></i>Change place</button></div>
+    <p class="note few" id="few" hidden></p>
+    <ol class="plain" id="list"></ol>
+    <p class="note" style="padding-top:14px;border-top:1px solid var(--line)">Counted by how many people wrote about it in the last 24 hours, at 2:40 pm.</p>
+  </div>
+  <div id="v-topic" hidden>
+    <button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>Trending</button>
+    <nav class="chips" id="chips" aria-label="Trending topics"></nav>
+    <div class="head" style="margin:8px 0 0"><h2 class="ui-title" id="t-name" tabindex="-1" style="flex:1 1 auto;margin:0"></h2><button class="ui-btn ui-btn--toggle" id="follow" aria-pressed="false">Follow topic</button></div>
+    <p class="note" id="t-n"></p>
+    <ul class="plain" id="posts"></ul>
+  </div>
+</main>
+<div class="ui-menu" id="place" popover aria-label="Place"></div>
+<div class="ui-menu" id="more" popover aria-label="About this topic"><button class="ui-menu__item" data-do="hide"><i data-ui-icon="eye-off"></i><span>Not interested in this</span></button><button class="ui-menu__item" data-do="follow"><i data-ui-icon="bell"></i><span>Follow this topic</span></button></div>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const POSTS = [
+    { id: 1, who: 'Priya Raghunathan', co: 'Pellrowe Ceramics', n: 5, ago: '12 min', topic: 'Postage', follow: true, text: 'The 3 kg rate goes up to $14.20 on 11 January. We are moving everything under 2 kg to the small box, which stays at $9.80.' },
+    { id: 2, who: 'Malik Osei', co: 'Osei Cycles', n: 2, ago: '1 hr', topic: 'Stocktake', follow: true, text: 'Stocktake done by 2 pm, for the first time ever. Two people count, one types, and nobody talks to the person typing.' },
+    { id: 3, who: 'Tomasz Wieczorek', co: 'Paper and Thread', n: 3, ago: '5 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'What four card terminals cost us on the same $8,400 week: from $92 to $161. The cheapest one had the highest monthly fee.' },
+    { id: 4, who: 'Ailsa McKinnon', co: 'McKinnon and Sons Hardware', n: 1, ago: '3 hr', topic: 'Returns', why: 'Priya Raghunathan liked it', text: 'We stopped asking for a reason on the returns form. Returns stayed the same, emails about them halved.' },
+    { id: 5, who: 'Imogen Karras', co: 'Karras Flowers', n: 4, ago: '7 hr', topic: 'Opening hours', follow: true, text: 'Does anyone close between 2 and 4 in January? Our till says we should.' },
+    { id: 6, who: 'Window Ideas Daily', co: '41,000 followers', n: 6, ago: '9 hr', topic: 'Shop windows', ai: true, why: 'it is popular with shops near you', text: 'Ten window ideas for the new year. Number 4: one product, one lamp, nothing else.' },
+    { id: 7, who: 'Margaux Oyelaran', co: 'Oyelaran Books', n: 2, ago: '11 hr', topic: 'Hiring', why: 'Malik Osei follows her', text: 'We put the pay in the first line of our Saturday job advert and got 22 applications. The last one without it got 4.' },
+    { id: 8, who: 'Rosa Delgado', co: 'Delgado Deli', n: 1, ago: '14 hr', topic: 'Postage', follow: true, text: 'Our courier lost 3 of 40 parcels this month. Filling in the claim forms took longer than packing all three again.' },
+    { id: 9, who: 'Henrik Aaltonen', co: 'Northcote Lighting', n: 5, ago: '16 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'Ask your bank for the debit rate on its own. Ours had us on the credit rate for both, for two years.' },
+  ];
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2);
+  const face = (p) => `<span class="ui-avatar ui-avatar--${p.n}" aria-hidden="true">${ini(p.who)}</span>`;
+  const post = (p, { why = '', end = '', body = '' } = {}) => `<li class="post" data-id="${p.id}">${face(p)}<div class="post__head"><span class="ui-two"><b class="ui-strong">${esc(p.who)}</b><small>${esc(p.co)}, ${p.ago}</small></span>${end}</div>${body || `<p class="post__text">${esc(p.text)}</p>`}${why}</li>`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+const TOPICS = [['Parcel prices', 'Rates for 3 kg and over go up on 11 January', 'Postage'], ['Stocktake', 'Most shops count between Christmas and New Year', 'Stocktake'], ['Card surcharge ban', 'New rules on card fees start in October', 'Card fees'], ['Returns after Christmas', 'The first full week of returns', 'Returns'], ['January opening hours', 'Shops ask who closes in the afternoon', 'Opening hours'], ['Saturday staff', 'School holidays: more people look for work', 'Hiring'], ['Window displays', 'What replaces the Christmas window', 'Shop windows'], ['Lost parcels', 'One courier has had delays since Tuesday', 'Postage']].map(([name, why, topic], i) => ({ i, name, why, topic }));
+  const PLACES = { Fitzroy: [18, 24, 6, 15, 21, 3, 9, 12], Victoria: [642, 588, 301, 274, 190, 122, 88, 71], Australia: [2840, 2105, 2390, 1220, 640, 512, 390, 418] };
+  let place = 'Victoria', out = new Set(), cur = null, following = new Set(), fallback = '', y = 0;
+  const top = () => TOPICS.map((t) => ({ ...t, n: PLACES[place][t.i] })).filter((t) => !out.has(t.i)).sort((a, b) => b.n - a.n);
+  const num = (n) => n.toLocaleString('en-AU');
+  function draw() {
+    $('where').textContent = place; $('few').hidden = !fallback; $('few').textContent = fallback;
+    $('list').innerHTML = top().map((t, k) => `<li class="tr"><span class="tr__n" aria-hidden="true">${k + 1}</span><button class="tr__go" data-t="${t.i}"><b>${esc(t.name)}</b><span>${esc(t.why)}</span><span>${num(t.n)} people${following.has(t.i) ? ', you follow it' : ''}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-m="${t.i}" aria-label="More about ${esc(t.name)}"><i data-ui-icon="more"></i></button></li>`).join('');
+    $('place').innerHTML = Object.keys(PLACES).map((p) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p === place}" data-p="${p}"><i data-ui-icon="check"></i><span>${p}</span></button>`).join('') + '<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-p="Kew"><i data-ui-icon="check"></i><span>Kew</span></button>';
+    ui.enhance($('list')); ui.enhance($('place'));
+  }
+  function open(i) {
+    cur = i; const t = top().find((x) => x.i === i); $('v-list').hidden = true; $('v-topic').hidden = false;
+    $('chips').innerHTML = top().map((x) => `<button class="ui-btn ui-btn--sm" data-t="${x.i}" ${x.i === i ? 'aria-current="true"' : ''}>${esc(x.name)}</button>`).join('');
+    $('t-name').textContent = t.name; $('t-n').textContent = `${num(t.n)} people in ${place} in the last 24 hours. ${t.why}.`;
+    $('posts').innerHTML = POSTS.filter((p) => p.topic === t.topic).map((p) => post(p)).join(''); mark();
+    const c = $('chips').querySelector('[aria-current]'); $('chips').scrollLeft = c.offsetLeft - $('chips').offsetLeft - 40;
+  }
+  const mark = () => { const on = following.has(cur); $('follow').setAttribute('aria-pressed', on); $('follow').textContent = on ? 'Following topic' : 'Follow topic'; };
+  const follow = (i) => { following.has(i) ? following.delete(i) : following.add(i); };
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('.tr__go'), m = e.target.closest('[data-m]'); if (m) cur = +m.dataset.m; if (b) { y = scrollY; open(+b.dataset.t); scrollTo(0, 0); $('t-name').focus({ preventScroll: true }); } });
+  $('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { open(+b.dataset.t); $('chips').querySelector('[aria-current]').focus({ preventScroll: true }); ui.say(TOPICS[cur].name); } });
+  $('back').onclick = () => { $('v-topic').hidden = true; $('v-list').hidden = false; draw(); scrollTo(0, y); document.querySelector(`[data-t="${cur}"]`)?.focus({ preventScroll: true }); };
+  $('follow').onclick = () => { follow(cur); mark(); };
+  $('more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const i = cur; ui.hide($('more')); if (d === 'follow') { follow(i); draw(); ui.toast(following.has(i) ? `You follow ${TOPICS[i].name}` : `You no longer follow ${TOPICS[i].name}`); return; } const k = top().findIndex((t) => t.i === i); out.add(i); draw(); ui.settle($('list')); ($('list').querySelectorAll('.tr__go')[k] || $('back')).focus({ preventScroll: true }); ui.toast(`${TOPICS[i].name} is hidden`, { action: 'Undo', onAction() { out.delete(i); draw(); } }); });
+  $('place').addEventListener('click', (e) => { const p = e.target.closest('[data-p]')?.dataset.p; if (!p) return; ui.hide($('place')); quiet(p); });
+  function quiet(p) { if (PLACES[p]) { place = p; fallback = ''; } else { place = 'Victoria'; fallback = `Too few people write in ${p} to call anything a trend, so this is Victoria.`; } draw(); ui.say(fallback || `Trending in ${place}`); }
+  draw();
+  go(() => { const s = ui.state; if (s === 'topic') open(0); if (s === 'small-place') { place = 'Fitzroy'; draw(); } if (s === 'too-quiet') quiet('Kew'); });
+})();
+</script>
+</body>
+</html>

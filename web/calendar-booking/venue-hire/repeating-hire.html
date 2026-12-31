@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeating hire with a list of dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.rule { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.5fr) minmax(0, 1.35fr) minmax(0, 1.1fr) minmax(0, .85fr); gap: 10px; }
+.dates { border-top: 1px solid var(--line); } .d { display: grid; grid-template-columns: 24px 116px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.d b { font-weight: 500; } .d .ui-icon { color: var(--text-muted); } .d.clash { padding: 14px 0; align-items: start; } .d.clash > .ui-icon { color: var(--bad); } .d.clash b { font-weight: 600; } .d.off b, .d.off .t { color: var(--text-muted); text-decoration: line-through; }
+.fixes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .t { min-width: 0; } .p { display: inline-flex; align-items: center; gap: 8px; } .side { position: sticky; top: 24px; }
+@media (max-width: 860px) { .side { position: sticky; top: auto; bottom: 0; background: var(--surface); margin-inline: -16px; border-radius: 0; border-width: 1px 0 0; padding: 12px 16px; gap: 8px; z-index: 3; } .side .big { font-size: 20px; line-height: 28px; } .side .lines, .side .hint { display: none; } .rule { grid-template-columns: 1fr 1fr; } .rule > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .d { grid-template-columns: 24px minmax(0, 1fr) auto; } .d .t { grid-column: 2 / -1; } .d > .p { grid-column: 3; grid-row: 1; } .d:not(.clash):not(.fixed):not(.off) .t { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1040px;margin-inline:auto">
+  <div data-ui-when="default sorted allfree" class="ui-with-aside">
+    <section class="ui-stack ui-stack--lg" style="min-width:0">
+      <div><h1 class="ui-title">Hire a room every week</h1><p class="ui-muted">Evening bookkeeping class, 20 people</p></div>
+      <div class="rule">
+        <div class="ui-field"><label class="ui-label" for="room">Room</label><span class="ui-select"><select id="room"><option value="garden">Garden Room</option><option value="main">Main Hall</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="every">Repeats</label><span class="ui-select"><select id="every"><option value="7">Every week</option><option value="14">Every 2 weeks</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="wd">On</label><span class="ui-select"><select id="wd"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="at">Starts</label><span class="ui-select"><select id="at"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="n">Times</label><span class="ui-select"><select id="n"></select></span></div>
+      </div>
+      <div><h2 id="head" class="ui-title" style="margin-bottom:12px" aria-live="polite"></h2><ul class="dates" id="dates"></ul></div>
+    </section>
+    <aside class="side" aria-label="Price for all dates">
+      <div><p class="ui-muted" id="cnt"></p><p class="big" id="sum"></p></div><dl class="lines" id="lines"></dl>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="send"></button>
+      <p class="ui-small ui-muted hint" id="hint"></p>
+    </aside>
+  </div>
+  <section data-ui-when="sent" hidden class="ui-stack ui-stack--lg" style="max-width:560px;margin:24px auto 0"><div class="ui-stack ui-stack--sm"><h1 class="ui-title" id="sentH" tabindex="-1"></h1><p>We answer by <b>Wed 30 Dec</b>. The dates are kept for you until then. You pay month by month, not all at once.</p></div><ul class="dates" id="list2"></ul><div><button class="ui-btn" id="back">Change the dates</button></div></section>
+</main>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const LEN = 1.5, TAKEN = { garden: { '2027-01-26': ['Closed for Australia Day', 'shut'], '2027-02-16': ['Another hire until 8 pm', 8], '2027-01-27': ['Another hire until 7:30 pm', 7.5 + 12] }, main: { '2027-01-26': ['Closed for Australia Day', 'shut'], '2027-03-09': ['Another hire until 9:30 pm', 'late'] } };
+TAKEN.garden['2027-02-16'][1] = 20;
+let fix = {}, open = null;
+$('wd').innerHTML = [1, 2, 3, 4, 5].map((d) => `<option value="${d}"${d === 2 ? ' selected' : ''}>${ui.date.DAYS[d]}</option>`).join('');
+$('at').innerHTML = times(9, 20, 18); $('n').innerHTML = [4, 6, 8, 10, 12, 20, 40].map((n) => `<option${n === 12 ? ' selected' : ''}>${n}</option>`).join('');
+function list() { const step = +$('every').value, wd = +$('wd').value, r = $('room').value, at = +$('at').value; let d = ui.date.fromIso('2027-01-11'); while (d.getDay() !== wd) d = ui.date.addDays(d, 1);
+  return Array.from({ length: +$('n').value }, (_, i) => { const iso = ui.date.iso(ui.date.addDays(d, i * step)), t = ui.state === 'allfree' ? null : TAKEN[r][iso], busy = t && (t[1] === 'shut' || t[1] === 'late' || t[1] > at); const o = { iso, r, at, why: busy ? t[0] : '', shut: t?.[1] === 'shut', until: typeof t?.[1] === 'number' ? t[1] : null }; const f = fix[iso];
+    if (busy && f) { o.fixed = f; if (f === 'room') o.r = r === 'garden' ? 'main' : 'garden'; if (f === 'later') o.at = t[1]; if (f === 'move') o.on = ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), 1)); }
+    if (f === 'skip') o.fixed = 'skip'; o.go = !busy || (f && f !== 'skip'); if (f === 'skip') o.go = false; o.price = hire(o.r, o.at, o.at + LEN); return o; }); }
+function row(o) { const day = dayOf(o.on || o.iso), base = `<b>${dayOf(o.iso)}</b>`;
+  if (o.why && !o.fixed) { const other = o.r === 'garden' ? 'main' : 'garden'; const b = []; if (!o.shut) b.push(['room', `${ROOMS[other].name}, ${cash(hire(other, o.at, o.at + LEN))}`]); if (o.until && o.until + LEN <= 23) b.push(['later', `Start at ${clock(o.until)}`]); if (o.shut) b.push(['move', `${dayOf(ui.date.iso(ui.date.addDays(ui.date.fromIso(o.iso), 1)))} instead`]); b.push(['skip', 'Skip this date']);
+    return `<li class="d clash" data-iso="${o.iso}">${ui.icon('alert', 'sm')}${base}<div class="t"><span>${o.why}</span><div class="fixes" role="group" aria-label="What to do on ${dayOf(o.iso)}">${b.map(([k, t]) => `<button class="ui-btn ui-btn--sm" data-fix="${k}">${t}</button>`).join('')}</div></div></li>`; }
+  if (!o.go) return `<li class="d off" data-iso="${o.iso}"><span></span>${base}<span class="t">Skipped</span><span class="p"><button class="ui-btn ui-btn--link" data-undo aria-label="Put ${dayOf(o.iso)} back">Put back</button></span></li>`;
+  if (o.fixed) return `<li class="d fixed" data-iso="${o.iso}">${ui.icon('check', 'sm')}<b>${day}</b><span class="t">${ROOMS[o.r].name}, ${span(o.at, o.at + LEN)} <button class="ui-btn ui-btn--link" data-undo aria-label="Change ${day}">Change</button></span><span class="p"><span class="ui-num">${cash(o.price)}</span> <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fix="skip" aria-label="Skip ${day}"><i data-ui-icon="x sm"></i></button></span></li>`;
+  return `<li class="d" data-iso="${o.iso}">${ui.icon('check', 'sm')}${base}<span class="t ui-muted">${span(o.at, o.at + LEN)}</span><span class="p"><span class="ui-num">${cash(o.price)}</span> <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fix="skip" aria-label="Skip ${dayOf(o.iso)}"><i data-ui-icon="x sm"></i></button></span></li>`; }
+function draw() { const all = list(), go = all.filter((o) => o.go), bad = all.filter((o) => o.why && !o.fixed), sum = go.reduce((t, o) => t + o.price, 0);
+  $('head').textContent = bad.length ? `${bad.length} of ${all.length} dates ${bad.length === 1 ? 'needs' : 'need'} a decision` : `${plural(go.length, 'date')}, all free`;
+  $('dates').innerHTML = [...bad, ...all.filter((o) => !bad.includes(o))].map(row).join('');
+  $('cnt').textContent = `${plural(go.length, 'date')}, ${go.length ? dayOf(go[0].iso) + ' to ' + dayOf(go.at(-1).on || go.at(-1).iso) : 'none chosen'}`; $('sum').textContent = cash(sum);
+  const by = {}; go.forEach((o) => { const k = `${ROOMS[o.r].name}, ${cash(o.price)} each`; by[k] = [(by[k]?.[0] || 0) + 1, (by[k]?.[1] || 0) + o.price]; }); $('lines').innerHTML = Object.entries(by).map(([k, [n, p]]) => `<div><dt>${n} × ${k}</dt><dd>${cash(p)}</dd></div>`).join('');
+  $('send').textContent = `Request ${plural(go.length, 'date')}`; $('send').setAttribute('aria-disabled', String(!go.length)); $('hint').textContent = bad.length ? `The ${bad.length === 1 ? 'date' : bad.length + ' dates'} without a decision ${bad.length === 1 ? 'is' : 'are'} left out.` : 'You pay month by month.'; return go; }
+$('dates').addEventListener('click', (e) => { const b = e.target.closest('[data-fix],[data-undo]'); if (!b) return; const iso = b.closest('li').dataset.iso, was = fix[iso]; if (b.dataset.fix) fix[iso] = b.dataset.fix; else delete fix[iso]; draw(); ui.settle($('dates'));
+  const next = document.querySelector('.clash button') || document.querySelector(`[data-iso="${iso}"] button`); next?.focus({ preventScroll: true });
+  if (b.dataset.fix) ui.say(b.dataset.fix === 'skip' ? 'Skipped' : 'Changed'); });
+['room', 'every', 'wd', 'at', 'n'].forEach((i) => $(i).addEventListener('change', () => { fix = {}; draw(); }));
+function sent() { const go = draw(); $('sentH').textContent = `${plural(go.length, 'date')} requested, ${cash(go.reduce((t, o) => t + o.price, 0))}`; $('list2').innerHTML = go.map((o) => `<li class="d"><span></span><b>${dayOf(o.on || o.iso)}</b><span class="t" style="display:block">${ROOMS[o.r].name}, ${span(o.at, o.at + LEN)}</span><span class="p ui-num">${cash(o.price)}</span></li>`).join(''); }
+$('send').onclick = () => { if ($('send').getAttribute('aria-disabled') === 'true') return; sent(); ui.setState('sent'); scrollTo(0, 0); $('sentH').focus(); };
+$('back').onclick = () => { ui.setState('default'); $('send').focus(); };
+if (ui.state === 'sorted' || ui.state === 'sent') fix = { '2027-01-26': 'move', '2027-02-16': 'later' };
+draw(); if (ui.state === 'sent') sent();
+</script>
+</body>
+</html>

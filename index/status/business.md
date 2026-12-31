@@ -173,7 +173,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Candidate profile `candidate-profile` | page | 39 | built | `candidate-pages` | 2 of 2 | CV, scores and notes |
 | Contract page `contract-page` | page | 39 | built | `contracts` | 2 of 2 | Clauses, parties and signatures |
 | Contracts list `contracts-list` | page | 39 | built | `contracts` | 3 of 3 | Contracts with dates and state |
-| Mileage log `mileage-log` | component | 39 | mapped |  | 0 of 5 | Distance claim by map, odometer or auto tracking |
+| Mileage log `mileage-log` | component | 39 | built | `expense-logs` | 3 of 5 | Distance claim by map, odometer or auto tracking |
 | Offboarding checklist `offboarding-checklist` | flow | 39 | built | `offboarding` | 5 of 5 | Return kit, access off, final pay |
 | Personal budget planner `personal-budget-planner` | screen | 39 | built | `budgets-forecasts` | 1 of 5 | Limits per spending group and how much is left |
 | Post a job `post-a-job` | flow | 39 | mapped |  | 0 of 0 | Writes and publishes a job |
@@ -182,7 +182,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Savings goal `savings-goal` | component | 39 | built | `savings-goals` | 7 of 9 | Name, picture, target, auto save |
 | Vaccination record and schedule `vaccination-record-and-schedule` | component | 39 | built | `vaccinations-allergies` | 4 of 6 | Vaccines by age with given, due and overdue |
 | Allergy list `allergy-list` | component | 38 | built | `vaccinations-allergies` | 1 of 1 | Substances, reactions and severity; says so when none are known |
-| Bank rules editor `bank-rules-editor` | screen | 38 | mapped |  | 0 of 0 | Conditions that match or post bank lines on their own |
+| Bank rules editor `bank-rules-editor` | screen | 38 | built | `expense-logs` | 1 of 1 | Conditions that match or post bank lines on their own |
 | Cycle tracker `cycle-tracker` | screen | 38 | built | `health-diaries` | 2 of 7 | Past and expected days, symptoms and fertile days in a calendar or ring |
 | Document expiry list `document-expiry-tracker` | screen | 38 | built | `hr-screen` | 1 of 4 | Licences and papers that run out, before they do |
 | Failed payments chase `failed-payment-recovery` | screen | 38 | reviewed | `billing-pages` | 1 of 3 | Retry, text, block |
@@ -223,7 +223,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Cash up `cash-up` | component | 36 | reviewed | `point-of-sale` | 1 of 6 | Notes by kind, sum, over or short |
 | Certificate `certificate` | component | 36 | reviewed | `printed-documents` | 1 of 5 | Prove that something was finished, checkable by a code |
 | Document made from questions `document-made-from-questions` | flow | 36 | mapped |  | 0 of 2 | Answers fill a contract or court form |
-| Ticket setup for an event `event-ticket-setup` | screen | 36 | mapped |  | 0 of 3 | Kinds, prices, numbers, sale times and codes |
+| Ticket setup for an event `event-ticket-setup` | screen | 36 | built | `venue-hire` | 3 of 3 | Kinds, prices, numbers, sale times and codes |
 | Gradebook `gradebook` | screen | 36 | built | `education-screen` | 1 of 6 | Students by task grid with totals |
 | Health summary home `health-summary-home` | screen | 36 | mapped |  | 0 of 3 | Main body numbers today with what stands out |
 | Hide amounts switch `hide-amounts-switch` | component | 36 | mapped |  | 0 of 6 | Masks amounts so others nearby cannot read them |
@@ -239,7 +239,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Rental application `rental-application` | flow | 36 | built | `insurance-and-loans` | 1 of 1 | History, income, references and fee |
 | Table floor plan `table-floor-plan` | screen | 36 | reviewed | `point-of-sale` | 1 of 3 | Tables by state, time, server |
 | Ticket automation rules `ticket-automation-rules` | page | 36 | reviewed | `automation-builders` | 0 of 0 | If this, then that, for requests |
-| Transaction category picker `transaction-category-picker` | component | 36 | mapped |  | 0 of 4 | Puts a payment into a spending group, and teaches the app |
+| Transaction category picker `transaction-category-picker` | component | 36 | built | `expense-logs` | 3 of 4 | Puts a payment into a spending group, and teaches the app |
 | Transaction rules `transaction-rules` | component | 36 | reviewed | `rule-builders` | 1 of 1 | If the shop is this, then use that category |
 | Vehicle detail page `vehicle-detail-page` | page | 36 | reviewed | `listing-detail-pages` | 1 of 1 | One car with history, price and finance |
 | Vehicles for sale `vehicle-listing` | page | 36 | built | `vehicle-listings` | 3 of 3 | Cars with filters |

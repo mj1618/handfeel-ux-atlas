@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP allow list in report-only mode</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 880px; margin-inline: auto; }
+.mode { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+.mode .ui-choice--card { align-items: flex-start; }
+.big { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-3) var(--sp-6); }
+.big h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.012em; text-wrap: balance; }
+.who { border-top: 1px solid var(--line-press); }
+.who > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-5); align-items: center; padding: 12px 0; min-height: 64px; border-bottom: 1px solid var(--line); }
+.who b { font-weight: var(--fw-strong); }
+.who small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.who .hint { color: var(--text); }
+.done { color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+@media (max-width: 640px) { .mode { grid-template-columns: minmax(0, 1fr); } .who > li { grid-template-columns: minmax(0, 1fr); } .who .ui-row .ui-btn { flex: 1; } .big .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>IP allow list</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="mode" role="radiogroup" aria-label="Allow list">
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="m" value="off"><span class="ui-choice__text"><b>Off</b><span class="ui-small ui-muted">Everyone gets in</span></span></label>
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="m" value="watch"><span class="ui-choice__text"><b>Report only</b><span class="ui-small ui-muted">Everyone gets in, we note who would not</span></span></label>
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="m" value="on"><span class="ui-choice__text"><b>On</b><span class="ui-small ui-muted">Other networks are blocked</span></span></label></div>
+  <section class="ui-stack" id="out"></section>
+</main>
+<dialog class="ui-dialog" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="sure-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go through them first</button><button class="ui-btn ui-btn--danger" data-ui-close="on">Turn on anyway</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- Addresses and ranges, IPv4 and IPv6, as [version, first, last] ----
+const ME = '203.0.113.24';
+function num(s) {
+  if (/^\d+(\.\d+){3}$/.test(s)) { const p = s.split('.').map(Number); return p.some(n => n > 255) ? null : [4, p.reduce((a, n) => a * 256n + BigInt(n), 0n)]; }
+  if (!/^[0-9a-f:]+$/i.test(s) || !s.includes(':') || s.split('::').length > 2) return null;
+  const [a, b] = s.split('::').map(x => x ? x.split(':') : []); if (b === undefined ? a.length !== 8 : a.length + b.length > 7) return null;
+  const all = b === undefined ? a : [...a, ...Array(8 - a.length - b.length).fill('0'), ...b]; return all.some(x => !x || x.length > 4) ? null : [6, all.reduce((t, x) => t * 65536n + BigInt(parseInt(x, 16)), 0n)];
+}
+function range(s) { const [ip, bits, more] = s.trim().split('/'), n = num(ip); if (!n || more !== undefined) return null; const w = n[0] === 4 ? 32 : 128; if (bits !== undefined && (!/^\d+$/.test(bits) || +bits > w)) return null; const b = bits === undefined ? w : +bits, size = 1n << BigInt(w - b), first = n[1] / size * size; return { v: n[0], first, last: first + size - 1n, bits: b, w }; }
+const has = (r, s) => { const n = num(s); return !!(r && n && n[0] === r.v && n[1] >= r.first && n[1] <= r.last); };
+const dot = n => [24n, 16n, 8n, 0n].map(k => String((n >> k) & 255n)).join('.');
+const count = r => r.bits === r.w ? '1 address' : r.v === 6 ? 'IPv6 range' : `${(r.last - r.first + 1n).toLocaleString('en-AU')} addresses`;
+const SEEN = () => [
+  { id: 'me', who: 'You', ip: ME, place: 'Home internet, Brunswick', n: '14 sign-ins, last one today', name: 'Imogen at home' },
+  { id: 'ol', who: 'Oluwaseun Adebayo-Fitzgerald', ip: '2001:db8:9:1::/64', place: 'Home internet, Geelong', n: '31 sign-ins, last one today', name: 'Oluwaseun at home' },
+  { id: 'job', who: 'Stock sync', ip: '192.0.2.200', place: 'An integration, not a person', n: '412 requests, last one 9 minutes ago', name: 'Stock sync', hint: 'Stock levels stop updating if this is blocked' },
+  { id: 'mo', who: 'Malik Osei and 2 others', ip: '198.18.40.0/22', place: 'Mobile network', n: '9 sign-ins, last one yesterday', name: 'Mobile network', hint: 'Anyone on this mobile network would get in. The company VPN is safer' },
+  { id: 'pr', who: 'Priya Raghunathan', ip: '198.18.7.61', place: 'Hotel, Hobart', n: '2 sign-ins, last one 22 December', name: 'Hotel, Hobart' }];
+let mode, seen, nets;
+const open = () => seen.filter(s => !s.did);
+function draw() {
+  $(`[name=m][value=${mode}]`).checked = true; const o = open(), k = o.length, all = seen.length;
+  $('#lead').innerHTML = `${nets} allowed networks, in use by 23 people`;
+  const act = s => s.did ? `<span class="done">${ui.icon(s.did === 'yes' ? 'check' : 'x', 'sm')}${s.did === 'yes' ? 'Allowed' : mode === 'on' ? 'Stays blocked' : 'Will be blocked'}<button class="ui-btn ui-btn--link" data-a="re" aria-label="Change ${esc(s.who)}">Change</button></span>` : `<span class="ui-row"><button class="ui-btn" data-a="yes" aria-label="Allow ${esc(s.who)}, ${esc(s.place)}">Allow</button><button class="ui-btn ui-btn--ghost" data-a="no" aria-label="${mode === 'on' ? 'Keep blocked' : 'Block'} ${esc(s.who)}, ${esc(s.place)}">${mode === 'on' ? 'Keep blocked' : 'Block'}</button></span>`;
+  const list = seen.length ? `<ul class="who">${seen.map(s => `<li data-id="${s.id}"><span><b>${esc(s.who)}</b><small>${esc(s.place)}, <span class="mono">${s.ip}</span></small><small>${s.n}</small>${s.hint && !s.did ? `<small class="hint">${s.hint}</small>` : ''}</span>${act(s)}</li>`).join('')}</ul>` : '';
+  $('#out').innerHTML = mode === 'off' ? `<div class="big"><div><h2>Find out who it would block</h2><p class="ui-muted">Report only changes nothing for anybody. After a week you know which networks are missing.</p></div><button class="ui-btn ui-btn--primary" data-a="watch">Start report only</button></div>`
+    : !all ? `<div class="ui-empty">${ui.icon('clock')}<h3>Nobody from another network yet</h3><p>Report only began today, 9:05 am. Give it a week, so that people at home and on the road show up.</p></div>`
+    : `<div class="big"><div aria-live="polite"><h2 id="h" tabindex="-1">${mode === 'on' ? (k ? `${k} ${k === 1 ? 'network' : 'networks'} blocked since this morning` : 'Nobody is waiting') : k ? `${k} ${k === 1 ? 'network' : 'networks'} would be blocked` : 'Ready to turn on'}</h2><p class="ui-muted">${mode === 'on' ? 'They saw a page that says to ask you' : k ? 'Since 21 December. Decide each one, then turn it on' : `${seen.filter(s => s.did === 'yes').length} networks added, ${seen.filter(s => s.did === 'no').length} will be blocked`}</p></div>${mode === 'watch' ? `<button class="ui-btn${k ? '' : ' ui-btn--primary'}" data-a="on">Turn on</button>` : ''}</div>${list}`;
+}
+function turnOn() {
+  const o = open(), self = seen.find(s => s.id === 'me' && s.did !== 'yes');
+  const go = () => { mode = 'on'; draw(); $('[name=m][value=on]').focus(); ui.toast('The allow list is on', { action: 'Undo', ms: 10000, onAction() { mode = 'watch'; draw(); } }); };
+  if (self) { draw(); ui.toast('Allow your own address first, or you lock yourself out', { kind: 'bad' }); ($('[data-id=me] [data-a=yes]') || $('[data-id=me] [data-a=re]'))?.focus(); return; }
+  if (!o.length) return go();
+  $('#sure-t').textContent = `Block ${o.length === 1 ? o[0].who : o.length + ' networks'} now?`; $('#sure-p').textContent = `Not decided yet: ${o.map(s => s.who).join(', ')}.`;
+  const d = $('#sure'); d.onclose = () => { if (d.returnValue === 'on') go(); else draw(); d.returnValue = ''; }; ui.open('sure');
+}
+document.addEventListener('change', e => { if (e.target.name !== 'm') return; if (e.target.value === 'on') return turnOn(); mode = e.target.value; draw(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, s = seen.find(x => x.id === b.closest('li')?.dataset.id);
+  if (a === 'watch') { mode = 'watch'; seen = []; draw(); $('[name=m][value=watch]').focus(); return; } if (a === 'on') return turnOn();
+  if (a === 're') { if (s.did === 'yes') nets--; s.did = ''; draw(); $(`[data-id=${s.id}] [data-a=yes]`).focus(); return; }
+  if (a === 'no' && s.id === 'me') return ui.toast('That is your own address. You would lock yourself out', { kind: 'bad' });
+  s.did = a; if (a === 'yes') nets++; draw(); const n = open(); (n.length ? $(`[data-id=${(n.find(x => seen.indexOf(x) > seen.indexOf(s)) || n[0]).id}] [data-a=yes]`) : $('.big [data-a=on]') || $('#h')).focus();
+});
+document.addEventListener('ui:state', () => { const s = ui.state; seen = SEEN(); nets = 3; mode = 'watch';
+  if (s === 'ready') { seen.forEach((x, i) => { x.did = i > 2 ? 'no' : 'yes'; }); nets = 6; } if (s === 'off') mode = 'off'; if (s === 'just-started') seen = [];
+  if (s === 'on') { mode = 'on'; nets = 6; seen = seen.slice(3); } draw(); });
+</script>
+</body>
+</html>

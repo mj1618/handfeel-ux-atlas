@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket types as rows with limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.fill { display: grid; gap: 8px; } .fill .big { font-size: 24px; line-height: 32px; }
+.tk { border-top: 1px solid var(--line); } .tk:last-child { border-bottom: 1px solid var(--line); }
+.h, .row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 108px 200px 28px; gap: 12px; align-items: center; } .h { font-size: var(--fs-13); color: var(--text-muted); padding: 0 12px 8px; } .when, .h span:nth-child(4) { padding-left: 20px; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+.row { width: 100%; min-height: 60px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .row:hover { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row b { font-weight: 600; } .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .row > .ui-icon { transition: rotate .15s; } .row[aria-expanded="true"] > .ui-icon { rotate: 180deg; }
+.edit { padding: 8px 12px 20px; } .edit .ui-fields { max-width: 640px; } .codes li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; min-height: 48px; border-top: 1px solid var(--line); }
+.addcode { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: 8px; align-items: end; max-width: 460px; }
+@media (max-width: 720px) { .h { display: none; } .row { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 2px 12px; padding-inline: 4px; } .row .when { padding: 0; grid-column: 1; grid-row: 2; } .row .left { grid-column: 2; grid-row: 2; } .row > .ui-icon { grid-column: 3; grid-row: 1; } .edit { padding-inline: 4px; } }
+@media (max-width: 420px) { .addcode { grid-template-columns: minmax(0, 1fr) 96px; } .addcode .ui-btn { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:920px;margin-inline:auto">
+  <div class="ui-spread"><div><h1 class="ui-title">Tickets</h1><p class="ui-muted">Small Business Evening, Thu 11 Feb, Main Hall</p></div><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add ticket</button></div>
+  <section class="fill" id="fill" aria-live="polite"></section>
+  <section aria-label="Ticket types"><div class="h" id="hd" aria-hidden="true"><span>Ticket</span><span class="num">Price</span><span class="num">Sold</span><span>On sale</span><span></span></div><div id="list"></div></section>
+  <section class="ui-stack" id="codeBox"><h2 class="ui-title" style="font-size:16px">Discount codes</h2><ul class="codes" id="codes"></ul>
+    <form class="addcode" id="cf" novalidate><div class="ui-field"><label class="ui-label" for="cn">New code</label><input class="ui-input" id="cn" autocapitalize="characters" placeholder="MEMBER20"></div><div class="ui-field"><label class="ui-label" for="cp">Takes off</label><div class="ui-control"><input class="ui-input ui-input--num" id="cp" inputmode="numeric" value="20"><span class="ui-control__affix">%</span></div></div><button class="ui-btn ui-btn--lg">Add code</button><p class="ui-error" id="ce" hidden style="grid-column:1/-1"></p></form></section>
+</main>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const HALL = 180; let uid = 9, open = null;
+let T = [{ id: 1, name: 'Standard', price: 35, n: 120, sold: 64, from: '2026-12-14', to: '2027-02-10', max: 8, code: '' }, { id: 2, name: 'Member', price: 25, n: 40, sold: 22, from: '2026-12-14', to: '2027-02-10', max: 2, code: 'MEMBER' }, { id: 3, name: 'At the door', price: 45, n: 20, sold: 0, from: '2027-02-11', to: '2027-02-11', max: 4, code: '' }];
+let C = [{ c: 'EARLY10', p: 10, used: 12 }];
+if (ui.state === 'empty') { T = []; C = []; } if (ui.state === 'over') T[0].n = 140; if (ui.state === 'edit') open = 1; if (ui.state === 'soldout') { T[0].sold = 120; T[1].sold = 40; }
+const D = (s) => dayOf(s).slice(4), sale = (t) => t.sold >= t.n ? 'Sold out' : t.from > '2026-12-28' ? `Opens ${D(t.from)}` : t.to < '2026-12-28' ? `Ended ${D(t.to)}` : `Until ${D(t.to)}`;
+function fill() { const n = T.reduce((s, t) => s + t.n, 0), over = n > HALL, sold = T.reduce((s, t) => s + t.sold, 0), money = T.reduce((s, t) => s + t.sold * t.price, 0);
+  $('fill').hidden = !T.length; $('fill').innerHTML = `<p class="big">${sold} of ${n} sold, ${cash(money)}</p><progress class="ui-progress ui-progress--thick" max="${Math.max(n, 1)}" value="${sold}" aria-label="Tickets sold"></progress>${over ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${n - HALL} more tickets than places. The Main Hall holds ${HALL}.</span></p>` : n < HALL ? `<p class="ui-muted">${HALL - n} of ${HALL} places have no ticket yet.</p>` : `<p class="ui-muted">The tickets match the ${HALL} places of the hall.</p>`}`; }
+const rowIn = (t) => `<span><b class="nm">${ui.escape(t.name) || 'New ticket'}</b>${t.code ? `<small>Needs the code ${ui.escape(t.code)}</small>` : ''}</span><span class="num pr">${t.price ? cash(t.price) : 'Free'}</span><span class="num left">${t.sold} of ${t.n}</span><span class="when ui-muted">${sale(t)}</span>${ui.icon('chevron-down', 'sm')}`;
+const F = (id, l, x, c = 'is-half') => `<div class="ui-field ${c}"><label class="ui-label" for="${id}">${l}</label>${x}</div>`;
+const date = (id, v) => `<div class="ui-control" data-ui-date data-k="${id}"><input class="ui-input" id="${id}" data-value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>`;
+const edit = (t) => `<div class="edit" id="edit"><div class="ui-fields">${F('e-name', 'Name', `<input class="ui-input" id="e-name" data-k="name" value="${ui.escape(t.name)}">`, '')}${F('e-price', 'Price', `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="e-price" data-k="price" inputmode="decimal" value="${t.price}"></div>`, 'is-third is-keep')}${F('e-n', 'How many', `<input class="ui-input ui-input--num" id="e-n" data-k="n" inputmode="numeric" value="${t.n}">`, 'is-third is-keep')}${F('e-max', 'Most per order', `<input class="ui-input ui-input--num" id="e-max" data-k="max" inputmode="numeric" value="${t.max}">`, 'is-third is-keep')}${F('from', 'On sale from', date('from', t.from))}${F('to', 'Last day of sale', date('to', t.to))}${F('e-code', 'Only with a code <span class="ui-label__hint">Optional</span>', `<input class="ui-input" id="e-code" data-k="code" value="${ui.escape(t.code)}" placeholder="Everybody can buy it">`, '')}<p class="ui-error" id="ee" hidden></p></div><div class="ui-row" style="margin-top:16px"><button class="ui-btn" id="ok">Done</button>${t.sold ? `<span class="ui-small ui-muted">${t.sold} sold, so it cannot be deleted. Set the last day to stop sales.</span>` : '<button class="ui-btn ui-btn--danger-quiet" id="del">Delete ticket</button>'}</div></div>`;
+function draw() { fill(); $('hd').hidden = !T.length; $('codeBox').hidden = !T.length; $('add').hidden = !T.length;
+  $('list').innerHTML = T.length ? T.map((t) => `<div class="tk"><button class="row" data-id="${t.id}" aria-expanded="${open === t.id}">${rowIn(t)}</button>${open === t.id ? edit(t) : ''}</div>`).join('') : '<div class="ui-empty"><h2 class="ui-title">What does it cost to come?</h2><p>Start with one ticket. You can add more kinds later.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-first="35">Paid ticket</button><button class="ui-btn" data-first="0">Free ticket</button></div></div>';
+  $('codes').innerHTML = C.map((c, i) => `<li><span><b>${ui.escape(c.c)}</b>, ${c.p}% off</span><span class="ui-muted">Used ${c.used} times</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${i}" aria-label="Remove ${ui.escape(c.c)}">${ui.icon('x', 'sm')}</button></li>`).join(''); }
+// Typing changes only the row above and the total, never the fields themselves
+$('list').addEventListener('input', (e) => { const k = e.target.dataset.k, t = T.find((x) => x.id === open); if (!t || !k) return; const v = e.target.value.trim(), num = parseFloat(v.replace(/[$,\s]/g, '')); let err = '';
+  if (k === 'name' || k === 'code') t[k] = k === 'code' ? v.toUpperCase() : v; else if (!(num >= 0)) err = 'Write a number, such as 35.'; else if (k === 'n' && num < t.sold) err = `${t.sold} are sold already, so it cannot be fewer.`; else t[k] = k === 'price' ? num : Math.round(num);
+  $('ee').hidden = !err; $('ee').textContent = err; if (err) e.target.setAttribute('aria-invalid', 'true'); else e.target.removeAttribute('aria-invalid'); live(t); });
+$('list').addEventListener('ui:change', (e) => { const t = T.find((x) => x.id === open), k = e.target.dataset.k; if (!t || !e.detail.value || !['from', 'to'].includes(k)) return; t[k] = e.detail.value; const bad = t.to < t.from; $('ee').hidden = !bad; $('ee').textContent = bad ? 'The last day is before the first day of sale.' : ''; live(t); });
+const live = (t) => { document.querySelector(`.row[data-id="${t.id}"]`).innerHTML = rowIn(t); fill(); };
+function add(price) { const left = Math.max(0, HALL - T.reduce((s, t) => s + t.n, 0)), t = { id: ++uid, name: T.length ? '' : 'Standard', price, n: T.length ? left || 10 : HALL, sold: 0, from: '2026-12-28', to: '2027-02-10', max: 8, code: '' }; T.push(t); open = t.id; draw(); $('e-name').focus(); $('e-name').select(); }
+$('add').onclick = () => add(35);
+$('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.first) add(+b.dataset.first); else if (b.dataset.id) { const id = +b.dataset.id; open = open === id ? null : id; draw(); document.querySelector(`.row[data-id="${id}"]`).focus({ preventScroll: true }); }
+  else if (b.id === 'ok') { const t = T.find((x) => x.id === open); if (!t.name) { $('ee').hidden = false; $('ee').textContent = 'Give the ticket a name buyers understand, such as Student.'; return $('e-name').focus(); } if (!$('ee').hidden) return; const id = open; open = null; draw(); document.querySelector(`.row[data-id="${id}"]`).focus({ preventScroll: true }); }
+  else if (b.id === 'del') { const i = T.findIndex((x) => x.id === open), t = T[i]; T.splice(i, 1); open = null; draw(); (document.querySelector('.row') || document.querySelector('[data-first]')).focus(); ui.toast(`${t.name || 'Ticket'} deleted`, { action: 'Undo', onAction() { T.splice(i, 0, t); draw(); } }); } });
+$('codes').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const i = +b.dataset.rm, [c] = C.splice(i, 1); draw(); $('cn').focus({ preventScroll: true }); ui.toast(`${c.c} no longer works`, { action: 'Undo', onAction() { C.splice(i, 0, c); draw(); } }); });
+$('cf').addEventListener('submit', (e) => { e.preventDefault(); const c = $('cn').value.trim().toUpperCase().replace(/\s+/g, ''), p = +$('cp').value; const err = !c ? 'Type a code, such as MEMBER20.' : C.some((x) => x.c === c) ? `${c} exists already.` : !(p > 0 && p <= 100) ? 'Take off between 1 and 100 percent.' : ''; $('ce').hidden = !err; $('ce').textContent = err; if (err) return $(p > 0 && p <= 100 ? 'cn' : 'cp').focus(); C.push({ c, p, used: 0 }); $('cn').value = ''; draw(); $('cn').focus(); ui.say(`${c} added`); });
+draw();
+</script>
+</body>
+</html>

@@ -79,3 +79,4 @@ The same pins. Each takes a press within 44 px. Use the plain or number form; pi
 - [Price pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/price-pins.md): Each pin is a label with its price, so people compare without opening.
 - [Marker clusters](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts/marker-clusters.md): Pins close together become one circle with their number; press it to zoom in.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
+- Alternative to [Pick-up point map with list](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/pickup-point-map.md) in Pick-up points and drop-off: A list on the left and numbered pins on the right. Press either one to choose.

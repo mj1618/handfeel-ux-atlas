@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regions list with currency, prices, language and duties</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { max-width: 1040px; margin-inline: auto; padding: 40px 32px 72px; } main > *, .stack > *, .two > * { min-width: 0; }
+h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+@media (max-width: 640px) { .top { padding: 8px 16px; } main { padding: 24px 16px 56px; } h1 { font-size: 24px; line-height: 32px; } }
+/* This option */
+main { max-width: 1120px; padding-top: 32px; } .hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 16px 24px; margin-bottom: 24px; }
+.ui-table .same { color: var(--text-muted); } .ui-table td:first-child .ui-two > span { white-space: normal; } .nm { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); text-align: left; cursor: pointer; min-height: 24px; } .nm:hover { text-decoration: underline; text-underline-offset: 3px; } tr[data-r] { cursor: pointer; }
+.ui-dialog__body.stack { gap: 24px; } .see { padding: 14px 16px; background: var(--surface-2); border-radius: var(--r-md); } .see b { font-size: var(--fs-20); line-height: 28px; } .rest { margin-top: 20px; } .toks { display: flex; flex-wrap: wrap; gap: 6px; }
+.ph { display: none; } @media (max-width: 688px) { .ph { display: inline; white-space: pre-wrap; } } @media (max-width: 640px) { .hd .ui-btn { width: 100%; } .nm { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main>
+<div class="hd"><div><h1>Regions</h1><p class="lead">Buyers see the currency, prices and language of the region they are in.</p></div><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add region</button></div>
+<div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th>Region</th><th>Currency</th><th>Prices</th><th>Language</th><th>Duties</th><th>Selling</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="q rest" id="rest"></p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="dr" data-ui-strict aria-labelledby="dt"><form id="f" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+<div class="ui-dialog__body stack"><div class="ui-field" id="nmf"><label class="ui-label" for="rn">Name</label><input class="ui-input" id="rn" autofocus></div>
+<div class="ui-field" id="cf"><label class="ui-label" for="ct">Countries</label><div class="ui-combo" data-ui-combo data-ui-multi id="cts"><div class="ui-control"><input class="ui-input" id="ct" placeholder="Add a country"></div><div class="ui-listbox" role="listbox" aria-label="Countries" id="ctl"></div></div><p class="ui-help" id="mv" role="status"></p></div>
+<div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="cu">Currency</label><span class="ui-select"><select id="cu"><option value="AUD">AUD $</option><option value="NZD">NZD $</option><option value="GBP">GBP £</option><option value="EUR">EUR €</option><option value="USD">USD $</option></select></span></div><div class="ui-field is-half is-keep"><label class="ui-label" for="up">Prices</label><div class="ui-control"><input class="ui-input ui-input--num" id="up" inputmode="numeric" aria-describedby="uph"><span class="ui-control__affix">%</span></div></div></div><p class="ui-help" id="uph" style="margin-top:-16px">Above or below your Australian prices. −5 is 5% less.</p>
+<div class="see" aria-live="polite"><p class="q">Linen duvet cover set, $189.00 at home</p><p><b class="ui-num" id="see"></b></p></div>
+<div class="ui-field"><label class="ui-label" for="la">Language</label><span class="ui-select"><select id="la"><option>English</option><option>English, French, German</option><option>German</option><option>French</option></select></span></div>
+<div class="ui-field" id="du"><span class="ui-label" id="dul">Import duties</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="dul"><label class="ui-choice"><input class="ui-radio" type="radio" name="du" value="At checkout"><span class="ui-choice__text"><span>Buyer pays at checkout</span><span class="ui-small ui-muted">No surprise at the door</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="du" value="On delivery"><span class="ui-choice__text"><span>Buyer pays on delivery</span><span class="ui-small ui-muted">The courier asks for it</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="du" value="You pay"><span class="ui-choice__text"><span>You pay</span><span class="ui-small ui-muted">Taken from your payout</span></span></label></div></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="del">Remove</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sv">Save</button></div></form></dialog>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const D = ui.date, today = D.today(), MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const day = (n) => { const d = D.addDays(today, n); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; };
+  /** Shows or clears the error under a field. True when the field is fine. */
+  const field = (input, message) => { const f = input.closest('.ui-field'); let e = $('.ui-error', f); if (message && !e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = input.id + '-e'; f.append(e); } if (e) { e.hidden = !message; e.innerHTML = message ? ui.icon('alert', 'sm') + '<span>' + ui.escape(message) + '</span>' : ''; } if (message) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', e.id); } else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); } return !message; };
+  const RATE = { AUD: 1, NZD: 1.09, GBP: .49, EUR: .57, USD: .66 }, SY = { AUD: '$', NZD: 'NZ$', GBP: '£', EUR: '€', USD: 'US$' }, CN = ['Australia', 'Austria', 'Belgium', 'Canada', 'France', 'Germany', 'Ireland', 'Italy', 'Japan', 'Netherlands', 'New Zealand', 'Singapore', 'Spain', 'Switzerland', 'United Kingdom', 'United States'];
+  const START = () => [{ id: 'au', n: 'Australia', c: ['Australia'], cu: 'AUD', up: 0, la: 'English', du: 'None', on: true, home: true }, { id: 'nz', n: 'New Zealand', c: ['New Zealand'], cu: 'NZD', up: 0, la: 'English', du: 'At checkout', on: true }, { id: 'eu', n: 'European Union', c: ['Austria', 'Belgium', 'France', 'Germany', 'Ireland', 'Italy', 'Netherlands', 'Spain'], cu: 'EUR', up: 12, la: 'English, French, German', du: 'At checkout', on: true }, { id: 'uk', n: 'United Kingdom', c: ['United Kingdom'], cu: 'GBP', up: 8, la: 'English', du: 'At checkout', on: true }, { id: 'us', n: 'United States', c: ['United States'], cu: 'USD', up: 15, la: 'English', du: '', on: false }];
+  let R = START(), cur = null, pend = [], turn = false;
+  const up = (n) => n === 0 ? 'Same as Australia' : Math.abs(n) + '% ' + (n > 0 ? 'higher' : 'lower'), show = (cu, n) => SY[cu] + (Math.ceil(189 * RATE[cu] * (1 + n / 100)) - (cu === 'AUD' && !n ? 0 : .05)).toFixed(2);
+  function draw() { $('#rows').innerHTML = R.map((r) => '<tr data-r="' + r.id + '"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="nm" type="button" data-e="' + r.id + '">' + ui.escape(r.n) + '</button><small>' + (r.home ? 'Your home region' : r.c.length > 3 ? r.c.length + ' countries' : r.c.length > 1 || r.c[0] !== r.n ? ui.escape(r.c.join(', ')) : '1 country') + '</small></span></td><td data-m="end">' + r.cu + '</td><td data-m="meta"' + (r.up ? '' : ' class="same"') + '>' + (r.home ? 'Your prices' : up(r.up)) + '<span class="ph">. ' + r.la + '</span></td><td>' + r.la + '</td><td data-m="status">' + (r.du ? (r.home ? '<span class="same"><span class="ph">Duties: </span>None</span>' : '<span class="ph">Duties: </span>' + r.du) : '<span class="ui-badge ui-badge--warn">Choose who pays<span class="ph"> duties</span></span>') + '</td><td data-m="meta-end">' + (r.home ? '<span class="same">Always on</span>' : '<input class="ui-switch" type="checkbox" role="switch" data-on="' + r.id + '" aria-label="Sell to ' + ui.escape(r.n) + '"' + (r.on ? ' checked' : '') + '>') + '</td></tr>').join(''); const all = new Set(R.flatMap((r) => r.c)); $('#rest').textContent = R.length === 1 ? 'Buyers in other countries can look but not order.' : 'Buyers in all other countries see your Australian shop and cannot order.'; }
+  const opts = () => { const l = CN.filter((c) => c !== 'Australia'); $('#ctl').innerHTML = l.map((c) => { const o = R.find((r) => r !== cur && r.c.includes(c)); return '<div class="ui-option" role="option" data-value="' + c + '" data-label="' + c + '" aria-selected="' + pend.includes(c) + '"><span class="ui-option__text">' + c + '</span>' + (o ? '<span class="ui-option__end">In ' + ui.escape(o.n) + '</span>' : '') + '</div>'; }).join(''); $('#cts').uiRefresh?.(); $('#cts').uiSet?.(pend); };
+  const see = () => { const n = parseFloat($('#up').value.replace('−', '-')) || 0; $('#see').textContent = show($('#cu').value, n); };
+  const moved = () => { const m = pend.map((c) => [c, R.find((r) => r !== cur && r.c.includes(c))]).filter((x) => x[1]); $('#mv').textContent = m.length ? m.map((x) => x[0] + ' moves here from ' + x[1].n).join('. ') + '.' : ''; };
+  function edit(id, by) { turn = false; cur = R.find((r) => r.id === id) || null; const r = cur || { n: '', c: [], cu: 'AUD', up: 0, la: 'English', du: 'At checkout' }; pend = [...r.c]; $('#dt').textContent = cur ? r.n : 'Add region'; $('#rn').value = r.n; $('#nmf').hidden = $('#cf').hidden = $('#du').hidden = !!r.home; $('#cu').value = r.cu; $('#cu').disabled = $('#up').disabled = !!r.home; $('#up').value = String(r.up).replace('-', '−'); $('#la').value = r.la; $$('[name=du]').forEach((x) => { x.checked = x.value === r.du; }); $('#del').hidden = !cur || !!r.home; $('#sv').textContent = cur ? 'Save' : 'Add region'; $$('#f [aria-invalid]').forEach((x) => field(x, '')); opts(); moved(); see(); ui.open('dr', by); }
+  $('#cts').addEventListener('ui:change', (e) => { pend = [].concat(e.detail.value || []); if (!$('#rn').value.trim() && pend.length === 1) { $('#rn').value = pend[0]; } field($('#ct'), ''); moved(); });
+  $('#cu').onchange = see; $('#up').addEventListener('input', see); $('#f').addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) field(e.target, ''); });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const n = +$('#up').value.replace('−', '-'), home = cur?.home; const ok = (home || field($('#rn'), $('#rn').value.trim() ? '' : 'Give it a name') & field($('#ct'), pend.length ? '' : 'Add at least one country')) & field($('#up'), Number.isFinite(n) && n > -91 && n < 201 ? '' : 'A number from −90 to 200'); if (!ok) return $('#f [aria-invalid]').focus(); const before = structuredClone(R); R.forEach((r) => { if (r !== cur && !home) r.c = r.c.filter((c) => !pend.includes(c)); }); const v = home ? { la: $('#la').value } : { n: $('#rn').value.trim(), c: pend, cu: $('#cu').value, up: n, la: $('#la').value, du: $('[name=du]:checked')?.value || '' }; if (turn && v.du) v.on = true; if (cur) Object.assign(cur, v); else R.push({ id: 'n' + Date.now(), on: true, ...v }); const nm = v.n || cur.n; R = R.filter((r) => r.c.length); draw(); ui.close('dr'); ui.toast(cur ? (v.on ? 'You now sell to ' + nm : nm + ' saved') : 'You now sell to ' + nm, { kind: 'good', action: 'Undo', onAction() { R = before; draw(); } }); });
+  $('#del').onclick = () => { const before = structuredClone(R), n = cur.n; R = R.filter((r) => r !== cur); draw(); ui.close('dr'); $('#add').focus(); ui.toast('No longer selling to ' + n, { action: 'Undo', onAction() { R = before; draw(); } }); };
+  $('#add').onclick = (e) => edit(null, e.currentTarget);
+  $('#rows').addEventListener('click', (e) => { if (e.target.closest('[data-on]')) return; const t = e.target.closest('[data-r]'); if (t) edit(t.dataset.r, $('[data-e]', t)); });
+  $('#rows').addEventListener('change', (e) => { const r = R.find((x) => x.id === e.target.dataset.on); if (!r) return; if (e.target.checked && !r.du) { e.target.checked = false; edit(r.id, e.target); turn = true; ui.say('First choose who pays import duties'); $('[name=du]').focus(); ui.toast('First choose who pays the duties', { kind: 'warn' }); return; } r.on = e.target.checked; ui.toast(r.on ? 'You sell to ' + r.n + ' again' : 'Buyers in ' + r.n + ' can no longer order'); });
+  document.addEventListener('ui:state', () => { const s = ui.state; R = START(); if (s === 'only-home') R = R.slice(0, 1); draw(); if (s === 'edit-region' || s === 'add-region') queueMicrotask(() => edit(s === 'edit-region' ? 'eu' : null, $('#add'))); });
+})();
+</script>
+</body>
+</html>

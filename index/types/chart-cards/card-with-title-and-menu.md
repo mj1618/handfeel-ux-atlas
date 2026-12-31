@@ -83,3 +83,4 @@ One card per row at full width. The menu comes up as a sheet from the bottom. Th
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - Alternative to [Chart and table switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/chart-or-table.md): A switch shows the same data as a chart, as rows, or both at once.
 - Alternative to [Export a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/export-the-chart.md): A dialog shows the picture as it will be saved, with a choice of picture, PDF or data.
+- Alternative to [Chart toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/chart-toolbar.md) in Chart tools and marks: A row of small tools over the chart: zoom, back, table, save, full screen.

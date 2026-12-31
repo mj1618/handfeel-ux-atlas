@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation with the work folded per answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.kind { flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: var(--text-muted); } .kind.is-bad { color: var(--bad); } .kind.is-warn { color: var(--warn); }
+.words { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-14); line-height: 22px; } .words.mono, .mono { font: 13px/20px var(--font-mono); }
+.why { display: flex; gap: 10px; margin: 0; padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); line-height: 20px; } .why > .ui-icon { flex: none; color: var(--bad); } .why.is-warn { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .why.is-warn > .ui-icon { color: var(--warn); } .why p { margin: 0; min-width: 0; } .why .ui-link { display: inline-flex; align-items: center; min-height: 24px; text-align: left; } @media (max-width: 767px) { .why .ui-link { min-height: 44px; } }
+/* ---- this option ---- */
+.page { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); } .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .top h1 { flex: 1 1 280px; margin: 0; font-size: var(--fs-20); line-height: 28px; } .top h1 small { display: block; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.turn { margin-top: var(--sp-6); } .who { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: var(--fw-medium); } .who time { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .turn--me { margin-left: auto; width: fit-content; max-width: 82%; } .turn--me .words { padding: 10px 14px; border-radius: 16px 16px 4px; background: var(--surface-2); } .turn--me .who { justify-content: flex-end; }
+.fold { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 32px; margin: 0 0 8px -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 20px; text-align: left; cursor: pointer; } .fold:hover { background: var(--wash-1); } .fold > .ui-icon { flex: none; transition: rotate var(--dur-1); } .fold[aria-expanded="true"] > .ui-icon { rotate: 90deg; } .fold b { color: var(--bad); font-weight: var(--fw-medium); }
+.work { margin: 0 0 var(--sp-4); padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .work li + li { border-top: 1px solid var(--line); } .st { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 14px; border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .st:hover { background: var(--wash-1); } .st:focus-visible, .fold:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .st > span:last-child { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .io { display: grid; gap: 12px; padding: 4px 14px 14px 44px; } .io h3 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .io .why { padding: 0; background: none; }
+.held { padding: 12px 14px; border: 1px dashed var(--line-field); border-radius: var(--r-md); } .held .words { color: var(--text-muted); }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .turn--me { max-width: 92%; } .fold { min-height: 44px; } .st { min-height: 48px; } .io { padding-left: 14px; } }
+</style>
+</head>
+<body>
+<main class="page"><header class="top"><h1>Tara Whitfield, order 10482<small id="sum"></small></h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="all"><span>Show all work</span></label></header><div id="talk"></div></main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+/* One run of an invented shop's assistant. It answers a customer about a refund, and uses an old rule on the way. */
+const QUESTION = 'Hi, I bought a floor lamp (order 10482) on 11 November and it does not suit the room. It is unused. Can I still send it back for a refund? Tara Whitfield';
+const OLD_RULE = 'Returns policy, version of March 2024\nUnused goods can be returned within 60 days of delivery for a full refund.';
+const NEW_RULE = 'Returns policy, in force since 1 July 2026\nUnused goods can be returned within 30 days of delivery. After that, the shop may offer store credit.';
+const REPLY = 'Hi Tara,\n\nYes, you can. Your lamp arrived on 13 November, which is 45 days ago, and unused goods can go back within 60 days. We will refund the full $189.00 to your card.\n\nHarrow Homewares';
+const GOOD_REPLY = 'Hi Tara,\n\nThe 30 days for a refund ended on 13 December, so I cannot pay the money back. As the lamp is unused, I can give you store credit for the full $189.00. Shall I do that?\n\nHarrow Homewares';
+/* start and time in seconds, cost in dollars. kind: ai = a model answered, tool = something was looked up or done, check = a rule or a second model looked at it. */
+const STEPS = [
+  { id: 'plan', name: 'Plan the answer', kind: 'ai', start: 0, time: 1.8, cost: 0.004, tokens: 1336, in: QUESTION, out: '1. Look up order 10482.\n2. Read the returns policy.\n3. Check how it was paid.\n4. Work out if a refund is due, then reply.' },
+  { id: 'facts', name: 'Gather the facts', kind: 'group', start: 1.8, time: 5.6 },
+  { id: 'order', in_: 'facts', name: 'Look up the order', kind: 'tool', start: 1.8, time: 0.4, cost: 0, in: 'get_order\norder: 10482', out: 'Floor lamp, oak\nTotal: $189.00\nDelivered: 13 November 2026\nCustomer: Tara Whitfield' },
+  { id: 'rules', in_: 'facts', name: 'Search the returns policy', kind: 'tool', start: 1.8, time: 0.9, cost: 0.001, in: 'search_documents\nwords: returns policy refund unused', out: OLD_RULE, warn: 'This document was replaced on 1 July 2026. The search still finds the old one.' },
+  { id: 'pay1', in_: 'facts', name: 'Check the payment', kind: 'tool', start: 1.8, time: 5, cost: 0, in: 'get_payment\norder: 10482', out: 'No answer after 5 seconds.', bad: 'The payment service did not answer in time. The assistant tried again.' },
+  { id: 'pay2', in_: 'facts', name: 'Check the payment, 2nd try', kind: 'tool', start: 6.8, time: 0.6, cost: 0, in: 'get_payment\norder: 10482', out: 'Paid by card ending 4471\nNothing refunded so far' },
+  { id: 'decide', name: 'Decide on the refund', kind: 'ai', start: 7.4, time: 2.1, cost: 0.007, tokens: 2180, in: `Order: delivered 13 November 2026, $189.00\nRule: unused goods within 60 days\nToday: 28 December 2026`, out: '45 days since delivery. 45 is less than 60, so a full refund of $189.00 is due.' },
+  { id: 'write', name: 'Write the reply', kind: 'ai', start: 9.5, time: 3.4, cost: 0.014, tokens: 2912, in: 'Decision: full refund of $189.00\nTone: short, friendly, plain words', out: REPLY },
+  { id: 'check', name: 'Check the reply', kind: 'check', start: 12.9, time: 0.9, cost: 0.005, tokens: 1604, in: REPLY, out: 'Failed.\nThe reply promises a refund after 45 days. The policy in force allows 30.', bad: 'The reply was held back. It promises a refund that the policy in force does not allow.', from: 'rules' }];
+const step = (id) => STEPS.find((s) => s.id === id), TOTAL = { time: 13.8, cost: 0.031, tokens: 8032 };
+const secs = (n) => n >= 60 ? `${Math.floor(n / 60)} min ${String(Math.round(n % 60)).padStart(2, '0')} s` : `${n.toFixed(1)} s`, cents = (n) => n ? `$${n.toFixed(3)}` : 'free';
+const KIND = { ai: ['sparkle', 'AI model'], tool: ['search', 'Tool'], check: ['shield', 'Check'], group: ['layers', 'Group'] };
+/** A failed or doubtful step has its own mark. All others only show their kind. */
+const kindIcon = (s) => `<span class="kind${s.bad ? ' is-bad' : s.warn ? ' is-warn' : ''}">${ui.icon(s.bad ? 'x-circle' : s.warn ? 'alert' : KIND[s.kind][0], 'sm')}</span>`;
+const kindWord = (s) => s.bad ? ', failed' : s.warn ? ', has a warning' : '';
+/** A long run: twelve questions, three at a time. The same five steps for each, and two that went wrong. */
+const PEOPLE = ['Tara Whitfield', 'Malik Osei', 'Priya Raghunathan', 'Jonas Lindqvist', 'Ailsa McKinnon', 'Okafor and Daughters', 'Bellbird Primary School', 'Rosa Delgado', 'Northgate Community Health Partnership', 'Wen Li', 'Imogen Harte', 'Sam Kowalski'];
+function longRun() { const free = [0, 0, 0], all = []; PEOPLE.forEach((p, i) => { const lane = free.indexOf(Math.min(...free)), t0 = free[lane], g = `q${i}`, slow = i === 7 ? 9 : 0, bad = i === 4; let t = t0; const add = (id, name, kind, time, cost, more) => { all.push({ id: `${g}-${id}`, in_: g, name, kind, start: t, time, cost, in: `Question from ${p}`, out: 'Done', ...more }); t += time; };
+  const at = all.push({ id: g, name: p, kind: 'group', start: t0 }) - 1; add('order', 'Look up the order', 'tool', 0.4 + i % 3 * 0.1, 0); add('pay', 'Check the payment', 'tool', 0.6 + slow, 0, slow ? { warn: 'Took 9 seconds longer than usual.' } : {}); add('decide', 'Decide on the refund', 'ai', 1.8 + i % 4 * 0.3, 0.007, { tokens: 2100 + i * 13 }); add('write', 'Write the reply', 'ai', 3 + i % 5 * 0.4, 0.013, { tokens: 2700 + i * 31 }); add('check', 'Check the reply', 'check', 0.8, 0.005, { tokens: 1600, in: `Reply to ${p}`, out: bad ? 'Failed. The reply names the wrong order.' : 'Passed', ...(bad && { bad: 'The reply names order 10428. The customer wrote about 10482.' }) });
+  all[at].time = t - t0; free[lane] = t; }); return all; }
+
+/* ---- this option ---- */
+const s2 = (o) => ({ cost: 0.004, tokens: 1500, ...o });
+const TURNS = [ { me: true, who: 'Tara Whitfield', at: '9:12 am', text: QUESTION.replace(' Tara Whitfield', '') },
+  { id: 'a', at: '9:12 am', held: 'Held back, not sent', text: REPLY, steps: STEPS.filter((s) => s.kind !== 'group'), time: 13.8 },
+  { id: 'b', at: '9:13 am', again: true, text: GOOD_REPLY, time: 7.2, steps: [s2({ id: 'b1', name: 'Read what the check said', kind: 'ai', time: 1.1, in: step('check').out, out: 'Search again, only documents that are in force.' }), s2({ id: 'b2', name: 'Search the returns policy', kind: 'tool', cost: 0.001, tokens: 0, time: 0.8, in: 'search_documents\nwords: returns policy\nonly in force: yes', out: NEW_RULE }), s2({ id: 'b3', name: 'Write the reply', kind: 'ai', cost: 0.013, time: 4.4, in: '45 days since delivery. Refund ended after 30 days. Store credit is allowed.', out: GOOD_REPLY }), s2({ id: 'b4', name: 'Check the reply', kind: 'check', time: 0.9, in: GOOD_REPLY, out: 'Passed.' })] },
+  { me: true, who: 'Tara Whitfield', at: '9:40 am', text: 'Store credit is fine, thank you. How do I send it back?' },
+  { id: 'c', at: '9:40 am', text: 'Great. I have emailed you a return label. Pack the lamp in any sturdy box and hand it in at a post office by 11 January. The $189.00 credit is on your account as soon as it arrives.', time: 4.6, steps: [s2({ id: 'c1', name: 'Make a return label', kind: 'tool', cost: 0, tokens: 0, time: 1.2, in: 'create_return\norder: 10482\nrefund as: store credit', out: 'Return RT-3318\nLabel emailed to the customer\nValid until 11 January 2027' }), s2({ id: 'c2', name: 'Write the reply', kind: 'ai', cost: 0.008, time: 2.5, in: 'Return RT-3318 is made. Explain how to send it.', out: 'Great. I have emailed you a return label. …' }), s2({ id: 'c3', name: 'Check the reply', kind: 'check', time: 0.9, in: 'The reply', out: 'Passed.' })] }];
+let open, step1; const work = TURNS.filter((t) => !t.me);
+const foldText = (t, live) => live ? 'Working for <span id="tick">6</span> s · Search the returns policy' : `Worked for ${secs(t.time)} · ${t.steps.length} steps · ${cents(t.steps.reduce((n, s) => n + s.cost, 0))}${t.steps.some((s) => s.bad) ? ` · <b>${t.steps.filter((s) => s.bad).length} failed</b>` : ''}`;
+const io = (s) => `<div class="io">${s.bad || s.warn ? `<div class="why${s.bad ? '' : ' is-warn'}">${ui.icon(s.bad ? 'x-circle' : 'alert')}<p>${ui.escape(s.bad ?? s.warn)}</p></div>` : ''}<div><h3>In</h3><p class="words${s.kind === 'tool' ? ' mono' : ''}">${ui.escape(s.in)}</p></div><div><h3>Out</h3><p class="words">${ui.escape(s.out)}</p></div></div>`;
+const stepRow = (s) => `<li><button class="st" type="button" data-step="${s.id}" aria-expanded="${step1.has(s.id)}">${kindIcon(s)}<span>${s.name}<span class="ui-sr">${kindWord(s)}</span></span><span>${secs(s.time)}</span></button>${step1.has(s.id) ? io(s) : ''}</li>`;
+function draw() { const live = ui.state === 'running', list = live ? TURNS.slice(0, 3) : TURNS;
+  $('#talk').innerHTML = list.map((t) => { if (t.me) return `<article class="turn turn--me"><div class="who">${t.who} <time>${t.at}</time></div><p class="words">${ui.escape(t.text)}</p></article>`; const now = live && t.id === 'b', on = open.has(t.id), steps = now ? t.steps.slice(0, 1) : t.steps;
+    return `<article class="turn"><div class="who"><span>Assistant${t.again ? ', second try' : ''}</span> <time>${t.at}</time>${t.held ? `<span class="ui-badge ui-badge--bad">${t.held}</span>` : ''}</div><button class="fold" type="button" data-turn="${t.id}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span>${foldText(t, now)}</span>${now ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : ''}</button>${on ? `<ol class="work" aria-label="Steps">${steps.map(stepRow).join('')}</ol>` : ''}${now ? '' : `<div${t.held ? ' class="held"' : ''}><p class="words">${ui.escape(t.text)}</p></div>`}</article>`; }).join('');
+  const done = list.filter((t) => !t.me && !(live && t.id === 'b')); $('#sum').textContent = `${done.length} ${done.length === 1 ? 'answer' : 'answers'} · ${secs(done.reduce((n, t) => n + t.time, 0))} of work · ${cents(done.flatMap((t) => t.steps).reduce((n, s) => n + s.cost, 0))}`; $('#all').checked = work.every((t) => open.has(t.id)); }
+/* The part that was pressed stays where it is on the screen, whatever opens or closes above it. */
+function keep(sel, change) { const y = $(sel)?.getBoundingClientRect().top; change(); draw(); const el = $(sel); if (!el) return; scrollBy(0, el.getBoundingClientRect().top - y); el.focus({ preventScroll: true }); }
+const flip = (set, id) => set.has(id) ? set.delete(id) : set.add(id);
+$('#talk').addEventListener('click', (e) => { const f = e.target.closest('[data-turn]'), s = e.target.closest('[data-step]'); if (f) keep(`[data-turn="${f.dataset.turn}"]`, () => { const id = f.dataset.turn, t = TURNS.find((x) => x.id === id); flip(open, id); const bad = t.steps.findLast((x) => x.bad); if (open.has(id) && bad) step1.add(bad.id); }); if (s) keep(`[data-step="${s.dataset.step}"]`, () => flip(step1, s.dataset.step)); });
+$('#all').addEventListener('change', (e) => { open = new Set(e.target.checked ? work.map((t) => t.id) : []); step1.clear(); draw(); });
+let timer; document.addEventListener('ui:state', () => { clearInterval(timer); const s = ui.state; open = new Set(s === 'work-open' ? ['a'] : s === 'all-work' ? ['a', 'b', 'c'] : []); step1 = new Set(s === 'work-open' ? ['check'] : []); draw(); if (s === 'running') { let n = 6; timer = setInterval(() => { if (!window.hf?.paused && $('#tick')) $('#tick').textContent = ++n; }, 1000); } });
+</script>
+</body>
+</html>

@@ -112,6 +112,7 @@ The column becomes a sheet from the bottom, opened with Filters beside the searc
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - Alternative to [Stock photo search in the editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/stock-media-search.md): Search free and licensed photos, videos and sounds beside your text, and put one in.
+- Alternative to [Search by photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping/search-by-photo.md) in AI shopping and picture search: Drop, paste or take a photo, put the frame round one thing, see what the shop has like it.
 
 ## Tested by agents, not by people
 

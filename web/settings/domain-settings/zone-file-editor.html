@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone file editor with a review of changes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 1240px; margin-inline: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; }
+.ed { display: grid; grid-template-columns: 52px minmax(0, 1fr); border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
+.ed:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; }
+.gut { overflow: hidden; height: 500px; padding: 12px 0; background: var(--bg); color: var(--text-muted); text-align: right; user-select: none; }
+.gut, #src { font: 13px/22px var(--font-mono); }
+.gut span { display: block; height: 22px; padding-right: 10px; border-right: 3px solid transparent; }
+.gut .is-new { border-color: var(--accent); color: var(--text); }
+.gut .is-bad { border-color: var(--bad); color: var(--bad); font-weight: 600; }
+#src { display: block; width: 100%; height: 500px; padding: 12px; border: 0; outline: 0; resize: none; background: none; color: var(--text); white-space: pre; overflow: auto; tab-size: 4; }
+.chg { display: grid; gap: var(--sp-4); }
+.chg h2 { font-size: var(--fs-16); line-height: 24px; }
+.chg ul { border-top: 1px solid var(--line); }
+.chg li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); display: grid; gap: 4px; }
+.chg code { display: block; }
+.chg .minus { text-decoration: line-through; color: var(--text-muted); }
+.chg .go { display: block; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.chg .go:hover b { text-decoration: underline; }
+.clip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.act { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .gut, #src { height: 300px; } #src { font-size: 16px; } .act { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0; border-top: 1px solid var(--line); } .act .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Zone file</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="openf"><i data-ui-icon="upload"></i>Open a file</button><button class="ui-btn" id="down"><i data-ui-icon="download"></i>Download</button><input type="file" id="file" accept=".txt,.zone,.db,text/plain" hidden aria-label="Zone file"></div>
+    <p class="ui-pagehead__lead">harrowstreet.example, all DNS records as text</p></header>
+  <div class="two">
+    <div class="ed"><div class="gut" id="gut" aria-hidden="true"></div><textarea id="src" aria-label="Zone file of harrowstreet.example" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+    <section class="chg" aria-labelledby="ct"><h2 id="ct" aria-live="polite"></h2><div id="cl"></div>
+      <div class="act" id="act"><button class="ui-btn ui-btn--primary" id="save"></button><button class="ui-btn" id="undo">Discard</button></div></section>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- The records of one shop's domain, the same in every DNS option ----
+const DOMAIN = 'harrowstreet.example';
+const KEY = 'v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx7Vd3kQ2mTz9Lw0RbYc5NfUeJ8sGh1PaXoWqKi6TnZrC4vEyMlDgSu';
+const RECORDS = () => [
+  ['A', '@', '192.0.2.44'], ['AAAA', '@', '2001:db8:44::10'], ['MX', '@', 'mx1.postbox.example', 10], ['MX', '@', 'mx2.postbox.example', 20],
+  ['TXT', '@', 'v=spf1 include:_spf.postbox.example -all'], ['TXT', '@', 'cartwell-verify=7f3a91c2'], ['CAA', '@', '0 issue "certs.example"'],
+  ['CNAME', 'help', 'harrowstreet.tidedesk.example'], ['TXT', 'postbox._domainkey', KEY], ['CNAME', 'shop', 'stores.cartwell.example'],
+  ['A', 'staging', '192.0.2.80'], ['CNAME', 'www', 'harrowstreet.example'],
+].map(([type, name, value, prio], i) => ({ id: 'r' + i, type, name, value, prio, ttl: 'auto' }));
+const full = n => n === '@' ? DOMAIN : n + '.' + DOMAIN;
+const V4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+const isV6 = s => { if (!/^[0-9a-f:]+$/i.test(s) || !s.includes(':') || s.split('::').length > 2 || /:::/.test(s)) return false; const p = s.split(':').filter(Boolean); return p.every(x => x.length < 5) && (s.includes('::') ? p.length < 8 : p.length === 8); };
+const isHost = s => /^(?=.{1,253}\.?$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}\.?$/i.test(s);
+// What people paste: with the domain, with quotes, with https://, with a dot at the end
+const tidyName = s => { s = s.trim().toLowerCase().replace(/\.$/, ''); if (!s || s === DOMAIN) return '@'; return s.endsWith('.' + DOMAIN) ? s.slice(0, -DOMAIN.length - 1) : s; };
+const tidyValue = (t, s) => { s = s.trim(); if (t === 'TXT') return s.replace(/^"([\s\S]*)"$/, '$1'); if (t === 'CNAME' || t === 'MX') return s.replace(/^https?:\/\//i, '').replace(/[/.]+$/, '').toLowerCase(); return s; };
+// The first thing that is wrong, with the field it belongs to
+function wrong(r, all) {
+  const others = all.filter(x => x.id !== r.id), v = r.value;
+  if (!/^(@|\*|(\*\.)?[a-z0-9_]([a-z0-9_.-]*[a-z0-9])?)$/.test(r.name) || r.name.includes('..')) return ['name', 'Use letters, numbers, dashes and dots, or @ for the domain itself'];
+  if (!v) return ['value', { A: 'Enter an IPv4 address, such as 192.0.2.44', AAAA: 'Enter an IPv6 address, such as 2001:db8::1', CNAME: 'Enter the name it points to', MX: 'Enter the name of the mail server', TXT: 'Paste the text you were given', CAA: 'Enter a value such as 0 issue "certs.example"' }[r.type]];
+  if (r.type === 'A' && !V4.test(v)) return ['value', isV6(v) ? 'This is an IPv6 address. Change the type to AAAA' : isHost(v) ? 'This is a name. Change the type to CNAME' : 'An IPv4 address has four numbers from 0 to 255, such as 192.0.2.44'];
+  if (r.type === 'AAAA' && !isV6(v)) return ['value', V4.test(v) ? 'This is an IPv4 address. Change the type to A' : 'That is not a full IPv6 address, such as 2001:db8::1'];
+  if ((r.type === 'CNAME' || r.type === 'MX') && !isHost(v)) return ['value', V4.test(v) ? (r.type === 'MX' ? 'A mail server needs a name, not a number' : 'This is a number. Change the type to A') : 'Enter a full name with its ending, such as stores.cartwell.example'];
+  if (r.type === 'CAA' && !/^\d+ (issue|issuewild|iodef) ".*"$/.test(v)) return ['value', 'Write it like 0 issue "certs.example"'];
+  if (r.type === 'CNAME' && r.name === '@') return ['name', 'The domain itself cannot be a CNAME. Use an A record, or a name such as www'];
+  const same = others.filter(x => x.name === r.name);
+  if (r.type === 'CNAME' && same.length) return ['name', `${full(r.name)} already has ${same[0].type === 'A' ? 'an A' : 'a ' + same[0].type} record. A CNAME has to be the only one with its name`];
+  const cn = same.find(x => x.type === 'CNAME'); if (cn) return ['name', `${full(r.name)} is a CNAME for ${cn.value}, so it can have no other record`];
+  if (r.type === 'TXT' && /^v=spf1\b/i.test(v) && same.some(x => x.type === 'TXT' && /^v=spf1\b/i.test(x.value))) return ['value', 'There is already an SPF line. Two of them make mail fail: edit the one you have'];
+  if (same.some(x => x.type === r.type && x.value === v)) return ['value', 'This record is already in the list'];
+  return null;
+}
+const says = r => ({ A: `${full(r.name)} opens the server at ${r.value}`, AAAA: `${full(r.name)} opens the server at ${r.value}`, CNAME: `${full(r.name)} goes to ${r.value}`, MX: `Mail to @${full(r.name)} goes to ${r.value}`, TXT: `A line of text on ${full(r.name)}`, CAA: `Who may issue certificates for ${full(r.name)}` })[r.type];
+const ORIGIN = `; ${DOMAIN}
+$ORIGIN ${DOMAIN}.
+$TTL 300
+
+; Website
+@         IN  A      192.0.2.44
+@         IN  AAAA   2001:db8:44::10
+www       IN  CNAME  ${DOMAIN}.
+staging   IN  A      192.0.2.80
+
+; Mail
+@         IN  MX     10 mx1.postbox.example.
+@         IN  MX     20 mx2.postbox.example.
+@         IN  TXT    "v=spf1 include:_spf.postbox.example -all"
+postbox._domainkey  IN  TXT  "${KEY}"
+
+; Shop and help desk
+shop      IN  CNAME  stores.cartwell.example.
+help      IN  CNAME  harrowstreet.tidedesk.example.
+@         IN  TXT    "cartwell-verify=7f3a91c2"
+@         IN  CAA    0 issue "certs.example"
+`;
+const DRAFT = ORIGIN.replace(/^help .*\n/m, 'news      IN  CNAME  pages.loopletter.example.\n').replace('192.0.2.80', '192.0.2.81');
+let saved = ORIGIN, now;
+const src = $('#src');
+// One record per line. Every fault has its line and says what to do.
+function parse(text) {
+  const out = [], bad = []; let ttl0 = '300', last = '@';
+  text.split('\n').forEach((raw, i) => {
+    let l = '', q = false; for (const c of raw) { if (c === '"') q = !q; if (c === ';' && !q) break; l += c; }
+    const no = i + 1, err = m => bad.push({ no, m });
+    if (!l.trim()) return; if (q) return err('The closing quote is missing');
+    if (/^\$ORIGIN\s+/.test(l)) { if (tidyName(l.trim().split(/\s+/)[1]) !== '@') err(`$ORIGIN has to be ${DOMAIN}.`); return; }
+    if (/^\$TTL\s+/.test(l)) { ttl0 = l.trim().split(/\s+/)[1]; if (!/^\d+[smhdw]?$/i.test(ttl0)) err('$TTL needs a number of seconds'); return; }
+    if (/^\$/.test(l)) return err(`${l.trim().split(/\s+/)[0]} cannot be used here`);
+    if (/[()]/.test(l.replace(/"[^"]*"/g, ''))) return err('Write the record on one line, without brackets');
+    const t = l.trim().split(/\s+/); let name = /^\s/.test(l) ? last : t.shift(), ttl = ttl0; last = name;
+    while (t.length && (/^\d+[smhdw]?$/i.test(t[0]) || /^IN$/i.test(t[0]))) { const x = t.shift(); if (!/^IN$/i.test(x)) ttl = x; }
+    const type = (t.shift() || '').toUpperCase();
+    if (!['A', 'AAAA', 'CNAME', 'MX', 'TXT', 'CAA'].includes(type)) return err(type ? `“${type}” is not a record type we know` : 'A type and a value are missing');
+    let prio; if (type === 'MX') { if (!/^\d+$/.test(t[0] || '')) return err('An MX record needs a priority before the server, such as 10'); prio = +t.shift(); }
+    let value = type === 'TXT' ? (l.match(/"[^"]*"/g) || [t.join(' ')]).map(s => s.replace(/"/g, '')).join('') : t.join(' ');
+    if ((type === 'CNAME' || type === 'MX') && value && !value.endsWith('.')) return err(value.includes('.') ? `Put a dot at the end: ${value}. Without it, ${DOMAIN} is added` : `Write the full name with a dot at the end`);
+    out.push({ id: 'l' + no, no, type, name: tidyName(name), value: tidyValue(type, value), prio, ttl });
+  });
+  out.forEach((r, i) => { const w = wrong(r, out.slice(0, i)); if (w) bad.push({ no: r.no, m: w[1] }); });
+  return { out, bad: bad.sort((a, b) => a.no - b.no) };
+}
+const key = r => [r.type, r.name, r.value, r.prio, r.ttl].join('|');
+function diff(a, b) {
+  const ka = a.map(key), kb = b.map(key), gone = a.filter(r => !kb.includes(key(r))), fresh = b.filter(r => !ka.includes(key(r))), list = [];
+  for (const n of fresh) { const i = gone.findIndex(o => o.type === n.type && o.name === n.name); list.push(i < 0 ? { kind: 'Added', n } : { kind: 'Changed', o: gone.splice(i, 1)[0], n }); }
+  return [...list, ...gone.map(o => ({ kind: 'Deleted', o }))].sort((x, y) => (x.n?.no ?? 1e4) - (y.n?.no ?? 1e4));
+}
+const line = r => `<span class="clip">${r.prio != null ? r.prio + ' ' : ''}${esc(r.value)}</span>`;
+function read() {
+  const base = parse(saved).out, p = parse(src.value), d = p.bad.length ? [] : diff(base, p.out); now = { ...p, d };
+  const old = saved.split('\n'), badAt = new Set(p.bad.map(b => b.no)), known = new Set(old), n = src.value.split('\n');
+  $('#gut').innerHTML = n.map((l, i) => `<span class="${badAt.has(i + 1) ? 'is-bad' : !known.has(l) ? 'is-new' : ''}">${i + 1}</span>`).join('') + '<span></span>'; $('#gut').scrollTop = src.scrollTop;
+  const c = d.length, b = p.bad.length;
+  $('#ct').textContent = b ? `${b} ${b === 1 ? 'line needs' : 'lines need'} fixing` : c ? `${c} ${c === 1 ? 'change' : 'changes'}, not saved yet` : 'No changes';
+  const noMail = !b && base.some(r => r.type === 'MX') && !p.out.some(r => r.type === 'MX');
+  $('#cl').innerHTML = (noMail ? `<p class="ui-error" style="margin-bottom:12px">${ui.icon('alert', 'sm')}<span>No mail record is left. Mail to @${DOMAIN} will bounce.</span></p>` : '') + (b ? `<ul>${p.bad.map(x => `<li><button class="go" data-line="${x.no}"><b>Line ${x.no}</b><br>${esc(x.m)}</button></li>`).join('')}</ul>`
+    : c ? `<ul>${d.map(x => `<li><span><b>${x.kind}</b> ${(x.n || x.o).type} ${esc((x.n || x.o).name)}</span>${x.o ? `<code class="minus">${line(x.o)}</code>` : ''}${x.n ? `<code>${line(x.n)}${x.o && x.o.ttl !== x.n.ttl ? ` TTL ${esc(x.n.ttl)}` : ''}</code>` : ''}</li>`).join('')}</ul>` : `<p class="ui-small ui-muted">Edit the text. What will change is listed here before anything is saved.</p>`);
+  $('#act').hidden = !c && !b && src.value === saved; $('#save').hidden = !b && !c && src.value === saved; $('#save').textContent = b ? 'Go to the first' : c ? `Save ${c} ${c === 1 ? 'change' : 'changes'}` : 'Save comments';
+}
+function go(no) { const l = src.value.split('\n'); let at = 0; for (let i = 0; i < no - 1; i++) at += l[i].length + 1; src.focus(); src.setSelectionRange(at, at + l[no - 1].length); src.scrollTop = Math.max(0, (no - 6) * 22); src.scrollLeft = 0; }
+let wait; src.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(read, 200); });
+src.addEventListener('scroll', () => { $('#gut').scrollTop = src.scrollTop; });
+const set = t => { ui.write(src, t); clearTimeout(wait); read(); };
+function save() { clearTimeout(wait); read(); if (now.bad.length) return go(now.bad[0].no); if (src.value === saved) return; const n = now.d.length, before = saved; saved = src.value; read(); src.focus(); ui.toast(n ? `${n} ${n === 1 ? 'change' : 'changes'} saved. Live within 5 minutes` : 'Comments saved', { action: 'Undo', ms: 10000, onAction() { saved = before; set(before); } }); }
+$('#save').onclick = save;
+$('#undo').onclick = () => { const t = src.value; set(saved); src.focus(); ui.toast('Changes discarded', { action: 'Undo', onAction() { set(t); } }); };
+$('#cl').addEventListener('click', e => { const b = e.target.closest('[data-line]'); if (b) go(+b.dataset.line); });
+document.addEventListener('keydown', e => { if (ui.isKey(e, 'mod+s')) { e.preventDefault(); save(); } });
+$('#openf').onclick = () => $('#file').click();
+$('#file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 262144) return ui.toast('That file is over 256 KB', { kind: 'bad' }); set((await f.text()).replace(/\r\n?/g, '\n')); src.focus(); ui.toast(`${f.name} is in the editor. Nothing is saved yet`); };
+$('#down').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([src.value], { type: 'text/plain' })); a.download = DOMAIN + '.zone'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast(`${a.download} downloaded`); };
+document.addEventListener('ui:state', () => { const s = ui.state; saved = ORIGIN;
+  src.value = s === 'no-changes' ? ORIGIN : s === 'mistakes' ? DRAFT.replace('loopletter.example.', 'loopletter.example').replace('192.0.2.81', '192.0.2.810') : s === 'mail-would-stop' ? ORIGIN.replace(/@ +IN +MX.*\n/g, '') : DRAFT; read(); });
+</script>
+</body>
+</html>

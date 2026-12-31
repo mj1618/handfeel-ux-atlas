@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail merge with a preview per person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: grid; gap: 20px; } .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; } .col { display: grid; gap: 12px; min-width: 0; } .col > .ui-row { min-height: 36px; flex-wrap: wrap; }
+  #text { min-height: 330px; font-size: var(--fs-16); line-height: 1.65; padding: 16px; }
+  .paper { min-height: 330px; box-sizing: border-box; padding: 16px 20px; border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-16); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; } .paper mark { background: color-mix(in oklab, var(--accent) 15%, var(--surface)); color: inherit; border-radius: 4px; padding: 1px 3px; } .paper .gap { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); color: var(--bad); font-weight: 600; }
+  .who { flex: 1; min-width: 0; text-align: center; } .step { display: flex; align-items: center; gap: 8px; }
+  .fix { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; } .fix[hidden] { display: none; } .fix .ui-error { grid-column: 1 / -1; margin: 0; }
+  .sw { display: none; } #done[hidden], #work[hidden] { display: none; } #dh { outline: 0; } #err .ui-btn { margin-left: 6px; }
+  @media (max-width: 860px) { .wrap { padding: 16px; } .two { grid-template-columns: minmax(0, 1fr); } .sw { display: flex; } .sw button { flex: 1; } .two[data-show=write] .col:last-child, .two[data-show=look] .col:first-child { display: none; } .bar .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><div id="work" style="display:contents"><div class="bar"><h1 class="ui-title">Payment reminder</h1><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send"></button></div>
+  <div class="ui-segment sw" id="sw" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-value="write">Write</button><button type="button" aria-pressed="false" data-value="look">Preview</button></div>
+  <div class="two" id="two" data-show="write"><div class="col"><div class="ui-row" id="fields" role="group" aria-label="Put in a field"></div><textarea class="ui-textarea" id="text" aria-label="Email" aria-describedby="err" spellcheck="false"></textarea><p class="ui-error" id="err" hidden></p></div>
+    <div class="col"><div class="step"><button class="ui-btn ui-btn--icon" type="button" id="prev" aria-label="Customer before"><i data-ui-icon="chevron-left"></i></button><span class="ui-two who" id="who" role="status"></span><button class="ui-btn ui-btn--icon" type="button" id="next" aria-label="Next customer"><i data-ui-icon="chevron-right"></i></button></div>
+      <form class="fix" id="fix" novalidate hidden><div class="ui-field"><label class="ui-label" for="val" id="lab"></label><input class="ui-input" id="val" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Save</button><p class="ui-error" id="bad" hidden></p></form><div class="paper" id="paper" tabindex="0" role="region" aria-label="Email to this customer"></div></div></div></div>
+  <section class="ui-empty" id="done" hidden><i data-ui-art="done"></i><h2 class="ui-title" id="dh" tabindex="-1"></h2><p id="dp"></p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="back">Undo</button></div></section></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+
+/* ---- this option ---- */
+const F = { 'First name': (c) => c.first, 'Company': (c) => c.name, 'Amount owed': (c) => money(c.owed), 'Invoice': (c) => c.inv, 'Due date': (c) => c.due }, KEY = { 'First name': 'first', Email: 'email' };
+const TEXT = 'Hi {First name},\n\nyour invoice {Invoice} for {Amount owed} was due on {Due date}. Could you pay it this week?\n\nIf you have paid already, thank you, and please ignore this.\n\nMalik Osei\nNorthside Supplies';
+let list, at, timer; const text = $('#text'), used = () => [...text.value.matchAll(/\{([^{}\n]*)\}/g)].map((m) => m[1]);
+/* What stops an email from going out: an empty field that the text uses, or an address that cannot work. */
+const wrong = (c) => used().includes('First name') && !c.first ? 'First name' : !goodMail(c.email) ? 'Email' : '';
+const unknown = () => used().find((f) => !(f in F));
+$('#fields').innerHTML = `<span class="ui-small ui-muted">Put in</span>${Object.keys(F).map((f) => `<button class="ui-btn ui-btn--sm" type="button" data-f="${f}">${f}</button>`).join('')}`;
+function preview() {
+  const c = list[at], w = wrong(c); $('#who').innerHTML = `<span class="ui-strong">${esc(c.name)}</span><small>${esc(c.email)}, ${at + 1} of ${list.length}</small>`;
+  $('#paper').innerHTML = esc(text.value).replace(/\{([^{}\n]*)\}/g, (m, f) => f in F ? (F[f](c) ? `<mark>${esc(F[f](c))}</mark>` : `<mark class="gap">${f.toLowerCase()} missing</mark>`) : `<mark class="gap">${m}</mark>`);
+  $('#fix').hidden = !w; if (w && $('#fix').dataset.k !== `${at}${w}`) { $('#lab').textContent = w === 'Email' ? `Email of ${c.first || c.name}` : `First name at ${c.name}`; $('#val').value = c[KEY[w]]; $('#bad').hidden = true; } $('#fix').dataset.k = w ? `${at}${w}` : '';
+}
+function count() { const no = list.filter(wrong).length, n = list.length - no, u = unknown(), b = $('#send'); b.textContent = u ? 'Send' : no ? `Fix ${no} before you send` : `Send ${n} emails`; b.setAttribute('aria-disabled', !!u); b.classList.toggle('ui-btn--primary', true);
+  $('#err').hidden = !u; if (u) { const near = Object.keys(F).find((f) => f[0].toLowerCase() === (u[0] || '').toLowerCase()); $('#err').innerHTML = `<span>There is no field “${esc(u)}”.${near ? `<button class="ui-btn ui-btn--sm" type="button" data-near="${near}">Use ${near}</button>` : ' Choose one above.'}</span>`; } }
+const draw = () => { preview(); count(); };
+const go = (i, focus) => { at = (i + list.length) % list.length; draw(); if (focus && !$('#fix').hidden) $('#val').focus({ preventScroll: true }); };
+const show = (v) => { $('#two').dataset.show = v; $$('#sw button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+const type = (t) => { text.focus(); document.execCommand('insertText', false, t); };
+$('#fields').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) type(`{${b.dataset.f}}`); };
+$('#err').onclick = (e) => { const b = e.target.closest('[data-near]'); if (b) { const u = `{${unknown()}}`, i = text.value.indexOf(u); text.focus(); text.setSelectionRange(i, i + u.length); type(`{${b.dataset.near}}`); } };
+text.oninput = draw; $('#prev').onclick = () => go(at - 1); $('#next').onclick = () => go(at + 1); $('#sw').addEventListener('ui:change', (e) => show(e.detail.value));
+$('#paper').onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at + d); } };
+$('#fix').onsubmit = (e) => { e.preventDefault(); const c = list[at], w = wrong(c), v = $('#val').value.trim(), no = !v ? 'Write it here, or take the field out of the text' : w === 'Email' && !goodMail(v) ? 'Add the ending, such as .example' : ''; $('#bad').hidden = !no; $('#bad').textContent = no; $('#val').setAttribute('aria-invalid', !!no); if (no) return $('#val').focus(); c[KEY[w]] = v; const n = list.findIndex(wrong); ui.say('Saved'); if (n >= 0) go(n, true); else { draw(); $('#send').focus({ preventScroll: true }); ui.settle($('.bar')); } };
+$('#send').onclick = () => { if (unknown()) return text.focus(); const n = list.findIndex(wrong); if (n >= 0) { show('look'); return go(n, true); } sent(); };
+function sent() { $('#work').style.display = 'none'; $('#done').hidden = false; $('#dh').textContent = `${list.length} emails are on their way`; $('#dp').textContent = 'Each customer gets an own copy. You can still call them back for 10 seconds.'; $('#back').hidden = false; $('#dh').focus({ preventScroll: true }); ui.settle($('#done')); clearTimeout(timer); timer = setTimeout(() => { $('#back').hidden = true; $('#dh').textContent = `${list.length} emails sent`; $('#dp').textContent = 'Replies come to your inbox. If one comes back, we tell you here.'; }, 10000); }
+$('#back').onclick = () => { clearTimeout(timer); work(); $('#send').focus(); ui.toast('Nothing was sent'); };
+const work = () => { $('#work').style.display = 'contents'; $('#done').hidden = true; };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); list = CUST.map((c) => ({ ...c })); text.value = TEXT; at = 0; $('#fix').dataset.k = ''; work(); show('write'); if (s === 'sent') { list[2].first = 'Farah'; list[6].email += '.example'; draw(); return sent(); } if (s === 'missing-name') { at = 2; show('look'); } if (s === 'unknown-field') text.value = TEXT.replace('{First name}', '{Frist name}'); draw(); });
+</script>
+</body>
+</html>

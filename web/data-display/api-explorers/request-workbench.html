@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API workbench with saved requests</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+code, .mono { font-family: var(--font-mono); }
+.verb { flex: none; font: 600 12px/20px var(--font-mono); color: var(--text-muted); } .verb--write { color: var(--text); }
+.path { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+.ui-code code { font: inherit; padding: 0; background: none; } .ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); } .t-k { color: var(--accent); }
+.ans__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 40px; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.ans__head b { color: var(--text); font-weight: var(--fw-strong); } .ans__head .ui-icon { flex: none; } .ans__head .is-good { color: var(--good); } .ans__head .is-bad { color: var(--bad); } .ans__state { display: inline-flex; align-items: center; gap: 6px; } .ans__end { margin-left: auto; }
+.ans__why { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); }
+.ui-segment { max-width: 100%; }
+@media (max-width: 640px) { .ui-code__head { min-height: 52px; } }
+/* ---- this option ---- */
+.wb { display: grid; grid-template-columns: 256px minmax(0, 1fr); height: 100vh; min-height: 560px; } .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); } .side__head { display: flex; align-items: center; gap: 8px; padding: 12px; } .side__head .ui-segment { flex: 1; } .side__head .ui-segment button { flex: 1; } .list { flex: 1; overflow-y: auto; padding: 0 8px 12px; } .list h2 { margin: 12px 8px 4px; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-muted); }
+.req { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; min-height: 34px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .req:hover { background: var(--wash-1); } .req[aria-current="true"] { background: var(--wash-2); font-weight: var(--fw-medium); } .req span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .req small { font-size: var(--fs-12); color: var(--text-muted); } .req small.is-bad { color: var(--bad); } .none { padding: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .name { display: flex; align-items: center; gap: 8px; padding: 12px var(--sp-5) 0; } .name h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .name__end { display: flex; gap: 8px; margin-left: auto; } #menu { display: none; }
+.line { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 8px; padding: 12px var(--sp-5); border-bottom: 1px solid var(--line); } .line .ui-control__addon { font: 13px var(--font-mono); } .live { margin: 0; padding: 8px var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+.two { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; } .half { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .half + .half { border-left: 1px solid var(--line); } .half > h2 { margin: 0; padding: 10px var(--sp-5); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+#body { flex: 0 1 360px; width: auto; min-height: 160px; margin: 0 var(--sp-5) var(--sp-5); padding: 10px 12px; font: 13px/20px var(--font-mono); resize: none; white-space: pre; } .rows { display: grid; gap: 8px; padding: 0 var(--sp-5) var(--sp-5); } .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } #bad { padding: 0 var(--sp-5) 12px; margin: 0; }
+.half .ans__head { border: 0; min-height: 40px; padding: 0 var(--sp-5); } .half .ans__why { border: 0; padding: 0 var(--sp-5); } .half .ui-code { flex: 1; min-height: 0; border: 0; border-radius: 0; background: none; } .half .ui-code pre { height: 100%; box-sizing: border-box; overflow: auto; padding: 4px var(--sp-5) var(--sp-5); }
+@media (max-width: 860px) { .wb { display: block; height: auto; } .side { display: none; } .side.is-open { display: flex; position: fixed; inset: 0; z-index: 5; } #menu { display: inline-flex; } .name { padding: 12px var(--sp-4) 0; flex-wrap: wrap; } .name h1 { flex: 1; } .name__end { width: 100%; margin: 0; } .name__end .ui-select { flex: 1; } .line { grid-template-columns: 104px minmax(0, 1fr); padding: 12px var(--sp-4); } .line > .ui-btn { grid-column: 1 / -1; } .two { grid-template-columns: minmax(0, 1fr); } .half + .half { border: 0; border-top: 1px solid var(--line); } .half > h2, .half .ans__head, #bad { padding-inline: var(--sp-4); } #body { margin-inline: var(--sp-4); min-height: 180px; font-size: 16px; line-height: 24px; } .rows { padding-inline: var(--sp-4); } .half .ui-code pre { padding-inline: var(--sp-4); } .live { padding-inline: var(--sp-4); } }
+@media (min-width: 861px) { #sideclose { display: none; } }
+</style>
+</head>
+<body>
+<div class="wb">
+  <aside class="side" id="side" aria-label="Requests"><div class="side__head"><span class="ui-segment" role="group" aria-label="Show" id="which"><button type="button" data-value="saved" aria-pressed="true">Saved</button><button type="button" data-value="history" aria-pressed="false">History</button></span><button class="ui-btn ui-btn--icon" id="new" data-ui-tip="New request" data-ui-tip-side="bottom"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="sideclose" aria-label="Close the list"><i data-ui-icon="x"></i></button></div><div class="list" id="list"></div></aside>
+  <main class="main">
+    <div class="name"><button class="ui-btn ui-btn--icon" id="menu" aria-label="Saved requests"><i data-ui-icon="menu"></i></button><h1 id="title"></h1><span class="ui-badge" id="changed" hidden>Not saved</span><div class="name__end"><span class="ui-select"><select id="env" aria-label="Send to"><option value="sandbox">Sandbox</option><option value="live">Live</option></select></span><button class="ui-btn" id="code">Code</button><button class="ui-btn" id="save" data-ui-tip="Save" data-ui-tip-key="mod+s">Save</button></div></div>
+    <form class="line" id="line"><span class="ui-select"><select id="method" aria-label="Method"><option>GET</option><option>POST</option></select></span><div class="ui-control"><input class="ui-input mono" id="url" aria-label="Address, after /v1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="/invoices"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send" data-ui-tip="Send" data-ui-tip-key="mod+enter">Send</button></form>
+    <p class="live" id="live" hidden><b>Live.</b> Requests change real invoices and customers.</p>
+    <div class="two"><section class="half" aria-labelledby="h-in"><h2 id="h-in"></h2><textarea class="ui-textarea" id="body" aria-labelledby="h-in" spellcheck="false" autocapitalize="off" wrap="off"></textarea><p class="ui-error" id="bad" hidden></p><div class="rows" id="rows" hidden></div></section>
+    <section class="half" aria-label="Answer" id="ans"></section></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--sm" id="named"><form method="dialog" id="nameform"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save this request</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autofocus autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="nameok">Save</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="codes"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Code for this request</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-code"><div class="ui-code__head"><span id="langs"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#snip">Copy</button></div><pre id="snip" tabindex="0" role="region" aria-label="Code"><code></code></pre></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send this to live?</h2></div><div class="ui-dialog__body"><p id="sure-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--danger" id="sure-ok" data-ui-close="yes">Send to live</button></div></dialog>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const NODE_CALL = 'fetch'; // only a word in the example code: nothing here goes to a network
+const BASE = 'https://api.harrow.example/v1';
+const SAYS = { 200: 'OK', 201: 'Created', 400: 'Not valid', 401: 'No valid key', 402: 'Payment failed', 404: 'Not found', 409: 'Already done', 429: 'Too many requests', 503: 'Not available' };
+/* The calls of an invented invoicing service, with the words that explain them. */
+const CALLS = [
+  { id: 'create-invoice', group: 'Invoices', method: 'POST', path: '/invoices', name: 'Create an invoice', text: 'Makes a draft invoice for a customer. Nothing is sent until you send it.', params: [
+    { name: 'customer', type: 'string', need: true, value: 'cus_2841', text: 'The id of the customer who pays.' },
+    { name: 'amount', type: 'number', need: true, value: '480', text: 'Before tax, in dollars.' },
+    { name: 'due_days', type: 'number', value: '30', text: 'Days until it is due. 14 when left out.' },
+    { name: 'note', type: 'string', value: '', eg: 'Website care, January', text: 'Printed under the total.' }] },
+  { id: 'list-invoices', group: 'Invoices', method: 'GET', path: '/invoices', name: 'List invoices', text: 'Gives your invoices, the newest first.', params: [
+    { name: 'status', type: 'string', value: 'open', of: ['', 'draft', 'open', 'paid'], text: 'Only invoices in this state.' },
+    { name: 'limit', type: 'number', value: '2', text: 'How many to give, 1 to 100.' }] },
+  { id: 'get-invoice', group: 'Invoices', method: 'GET', path: '/invoices/{id}', name: 'Get one invoice', text: 'Gives one invoice by its id.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The id of the invoice.' }] },
+  { id: 'pay-invoice', group: 'Invoices', method: 'POST', path: '/invoices/{id}/payments', name: 'Record a payment', text: 'Marks all or part of an invoice as paid.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The invoice that is paid.' },
+    { name: 'amount', type: 'number', need: true, value: '528', text: 'What was paid, in dollars.' },
+    { name: 'method', type: 'string', value: 'bank_transfer', of: ['bank_transfer', 'card', 'cash'], text: 'How it was paid.' }] },
+  { id: 'list-customers', group: 'Customers', method: 'GET', path: '/customers', name: 'List customers', text: 'Gives your customers in order of name.', params: [
+    { name: 'limit', type: 'number', value: '3', text: 'How many to give, 1 to 100.' }] },
+  { id: 'create-customer', group: 'Customers', method: 'POST', path: '/customers', name: 'Create a customer', text: 'Adds somebody you can invoice.', params: [
+    { name: 'name', type: 'string', need: true, value: 'Marlow Street Dental', text: 'Company or person, as printed on invoices.' },
+    { name: 'email', type: 'string', need: true, value: 'accounts@marlow.example', text: 'Where invoices are sent.' }] }];
+const callOf = (id) => CALLS.find((c) => c.id === id);
+const invoice = (n, customer, amount, status, due) => ({ id: `inv_${n}`, status, customer, subtotal: amount, tax: Math.round(amount * 10) / 100, total: Math.round(amount * 110) / 100, due });
+let db; function fresh() { db = { next: 2048, nextCustomer: 3107,
+  customers: [{ id: 'cus_2841', name: 'Bellbird Primary School', email: 'office@bellbird.example' }, { id: 'cus_1926', name: 'Northgate Community Health Partnership', email: 'accounts@northgate.example' }, { id: 'cus_0417', name: 'Okafor and Daughters', email: 'hello@okafor.example' }],
+  invoices: [invoice(2047, 'cus_1926', 1950, 'open', '2027-01-21'), invoice(2046, 'cus_2841', 480, 'open', '2027-01-14'), invoice(2045, 'cus_0417', 220, 'paid', '2026-12-18'), invoice(2044, 'cus_2841', 480, 'draft', '2027-01-27')] }; } fresh();
+/** A call and what was filled in become one request. Empty values are left out. */
+function request(call, values = Object.fromEntries(call.params.map((p) => [p.name, p.value]))) {
+  const r = { method: call.method, path: call.path, query: {}, body: call.method === 'GET' ? null : {} };
+  for (const p of call.params) { const raw = String(values[p.name] ?? '').trim();
+    if (p.in === 'path') { r.path = r.path.replace(`{${p.name}}`, raw ? encodeURIComponent(raw) : `{${p.name}}`); continue; }
+    if (raw) (r.body ?? r.query)[p.name] = p.type === 'number' && !Number.isNaN(+raw) ? +raw : raw; }
+  return r;
+}
+const queryOf = (r) => { const q = new URLSearchParams(r.query ?? {}).toString(); return q ? `?${q}` : ''; };
+/** The practice service. It checks as a real one would and says which value is wrong. */
+function answerTo({ method, path, query = {}, body, key = true }) {
+  const no = (status, code, message, param) => ({ status, json: { error: { code, message, ...(param && { param }) } } });
+  if (!key) return no(401, 'key_missing', 'Send your key in the Authorization header.');
+  const find = (id) => db.invoices.find((i) => i.id === id), at = `${method} ${path}`; let m;
+  const some = (list) => { const n = query.limit === undefined ? 10 : +query.limit; return n >= 1 && n <= 100 ? { status: 200, json: { data: list.slice(0, n), more: list.length > n } } : no(400, 'out_of_range', 'limit must be a number from 1 to 100.', 'limit'); };
+  const amount = () => body?.amount === undefined ? no(400, 'missing', 'amount is needed.', 'amount') : typeof body.amount !== 'number' || body.amount <= 0 ? no(400, 'not_a_number', 'amount must be a number above 0, such as 480.', 'amount') : null;
+  if (at === 'GET /invoices') return some(db.invoices.filter((i) => !query.status || i.status === query.status));
+  if (at === 'GET /customers') return some(db.customers);
+  if (at === 'POST /customers') { if (!body?.name) return no(400, 'missing', 'name is needed.', 'name'); if (!/^\S+@\S+\.\S+$/.test(body.email ?? '')) return no(400, 'not_an_email', 'email must be an address, such as name@company.example.', 'email');
+    const c = { id: `cus_${db.nextCustomer++}`, name: body.name, email: body.email }; db.customers.push(c); return { status: 201, json: c }; }
+  if (at === 'POST /invoices') { if (!body?.customer) return no(400, 'missing', 'customer is needed.', 'customer'); if (!db.customers.some((c) => c.id === body.customer)) return no(404, 'no_customer', `There is no customer ${body.customer}. Try cus_2841.`, 'customer'); const bad = amount(); if (bad) return bad;
+    const days = body.due_days ?? 14; if (typeof days !== 'number' || days < 0 || days > 365) return no(400, 'out_of_range', 'due_days must be a number from 0 to 365.', 'due_days');
+    const i = { ...invoice(db.next++, body.customer, body.amount, body.status === 'open' || body.send ? 'open' : 'draft', ui.date.iso(ui.date.addDays(ui.date.today(), days))), ...(body.note && { note: body.note }), ...(body.reminders && { reminders: body.reminders }), ...(body.pay_by && { pay_by: body.pay_by }) }; db.invoices.unshift(i); return { status: 201, json: i }; }
+  if ((m = /^\/invoices\/([^/]+)(\/payments)?$/.exec(path))) { const i = find(decodeURIComponent(m[1])); if (!i) return no(404, 'no_invoice', m[1].includes('{') || m[1].includes('%7B') ? 'id is needed.' : `There is no invoice ${decodeURIComponent(m[1])}. Try inv_2046.`, 'id');
+    if (method === 'GET' && !m[2]) return { status: 200, json: i };
+    if (method === 'POST' && m[2]) { const bad = amount(); if (bad) return bad; if (i.status === 'paid') return no(409, 'already_paid', `${i.id} is already paid.`, 'id'); const left = Math.max(0, Math.round((i.total - (i.paid ?? 0) - body.amount) * 100) / 100); i.paid = i.total - left; if (!left) i.status = 'paid'; return { status: 201, json: { invoice: i.id, amount: body.amount, method: body.method ?? 'bank_transfer', left_to_pay: left, invoice_status: i.status } }; } }
+  return no(404, 'no_such_call', `${method} ${path} does not exist.`);
+}
+/** Sends it. Takes about as long as a real call, and fails as one does without a connection. */
+function send(r) { const ms = 180 + Math.round(Math.random() * 160); return new Promise((ok, fail) => setTimeout(() => ui.state === 'offline' ? fail(new Error('offline')) : ok({ ...answerTo(r), ms }), ms + 180)); }
+const pretty = (v) => JSON.stringify(v, null, 2);
+function codeFor(lang, r) {
+  const url = `${BASE}${r.path}${queryOf(r)}`, deep = (v, pad) => pretty(v).split('\n').join(`\n${pad}`);
+  if (lang === 'node') return `const answer = await ${NODE_CALL}("${url}", {\n  method: "${r.method}",\n  headers: {\n    Authorization: \`Bearer \${process.env.HARROW_KEY}\`,${r.body ? '\n    "Content-Type": "application/json",' : ''}\n  },${r.body ? `\n  body: JSON.stringify(${deep(r.body, '  ')}),` : ''}\n});\nconsole.log(await answer.json());`;
+  if (lang === 'python') return `import os, requests\n\nanswer = requests.${r.method.toLowerCase()}(\n    "${url}",\n    headers={"Authorization": f"Bearer {os.environ['HARROW_KEY']}"},${r.body ? `\n    json=${deep(r.body, '    ').replace(/: true/g, ': True').replace(/: false/g, ': False')},` : ''}\n)\nprint(answer.json())`;
+  return `curl ${r.method === 'GET' ? '' : `-X ${r.method} `}"${url}" \\\n  -H "Authorization: Bearer $HARROW_KEY"${r.body ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${deep(r.body, '  ').replace(/'/g, "'\\''")}'` : ''}`;
+}
+/** Quiet colours: texts, keywords. The words before a colon stay black. */
+function paint(code) { let out = '', at = 0; for (const m of code.matchAll(/("(?:[^"\\\n]|\\.)*")(?!\s*:)|\b(const|await|import|true|false|null|True|False)\b/g)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; } return out + ui.escape(code.slice(at)); }
+const LANGS = [['curl', 'cURL'], ['node', 'Node'], ['python', 'Python']]; let lang = 'curl';
+const langs = () => `<span class="ui-segment" role="group" aria-label="Language">${LANGS.map(([v, n]) => `<button type="button" data-value="${v}" aria-pressed="${v === lang}">${n}</button>`).join('')}</span>`;
+/** The field that fits a value. Its name in the page is the name of the value. */
+const fieldFor = (p, id) => p.of ? `<span class="ui-select"><select id="${id}" data-param="${p.name}">${p.of.map((o) => `<option value="${o}"${o === p.value ? ' selected' : ''}>${o || 'any'}</option>`).join('')}</select></span>` : `<input class="ui-input mono" id="${id}" data-param="${p.name}" value="${ui.escape(p.value)}"${p.eg ? ` placeholder="${p.eg}"` : ''}${p.type === 'number' ? ' inputmode="decimal"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+const valuesIn = (at) => Object.fromEntries($$('[data-param]', at).map((f) => [f.dataset.param, f.value]));
+/** What came back: state in words, time, the text. Errors name the value that caused them. */
+const answerHead = (a, end = '') => a.off ? `<span class="ans__state is-bad">${ui.icon('x-circle', 'sm')}<b>No answer</b></span>${end}` : `<span class="ans__state"><span class="${a.status < 300 ? 'is-good' : 'is-bad'}">${ui.icon(a.status < 300 ? 'check-circle' : 'x-circle', 'sm')}</span><b>${a.status} ${SAYS[a.status]}</b></span><span class="ui-num">${a.ms} ms</span>${end}`;
+const whyOff = 'The request did not reach the service. Check your connection, then send it again. Nothing was created.';
+/** Marks the field an error is about, and clears the others. */
+function markFields(at, a) { $$('[data-param]', at).forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); $(`#${f.id}-e`)?.remove(); }); const e = a?.json?.error, f = e?.param && $(`[data-param="${e.param}"]`, at); if (!f) return; f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${f.id}-e`); (f.closest('.ui-select') ?? f).insertAdjacentHTML('afterend', `<p class="ui-error" id="${f.id}-e">${ui.icon('alert', 'sm')}<span>${ui.escape(e.message)}</span></p>`); }
+const spoken = (a) => a.off ? 'No answer. Check your connection.' : `${a.status} ${SAYS[a.status]}${a.json.error ? `. ${a.json.error.message}` : ''}`;
+
+/* ---- this option ---- */
+const J = (o) => pretty(o);
+const START = [ { id: 1, folder: 'Invoicing', name: 'New invoice, Bellbird', method: 'POST', url: '/invoices', body: J({ customer: 'cus_2841', amount: 480, due_days: 30 }) }, { id: 2, folder: 'Invoicing', name: 'Open invoices', method: 'GET', url: '/invoices?status=open&limit=2', body: '' }, { id: 3, folder: 'Invoicing', name: 'Invoice 2046', method: 'GET', url: '/invoices/inv_2046', body: '' }, { id: 4, folder: 'Invoicing', name: 'Payment for 2046', method: 'POST', url: '/invoices/inv_2046/payments', body: J({ amount: 528, method: 'bank_transfer' }) }, { id: 5, folder: 'Customers', name: 'First 3 customers', method: 'GET', url: '/customers?limit=3', body: '' }, { id: 6, folder: 'Customers', name: 'Customer with a wrong email', method: 'POST', url: '/customers', body: J({ name: 'Marlow Street Dental', email: 'accounts@marlow' }) }];
+let saved, history, cur, which = 'saved', nextId = 10, turn = 0, open = () => {};
+$('#langs').innerHTML = langs();
+const live = () => $('#env').value === 'live';
+const state = () => ({ method: $('#method').value, url: $('#url').value.trim(), body: $('#body').value });
+const same = (a, b) => a && a.method === b.method && a.url === b.url && (a.method === 'GET' || a.body === b.body);
+const base = () => saved.find((s) => s.id === cur);
+const verb = (m) => `<span class="verb ${m === 'GET' ? '' : 'verb--write'}">${m}</span>`;
+function drawList() { const L = $('#list'); $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === which));
+  L.innerHTML = which === 'saved' ? (saved.length ? [...new Set(saved.map((s) => s.folder))].map((f) => `<h2>${f}</h2>${saved.filter((s) => s.folder === f).map((s) => `<button class="req" type="button" data-id="${s.id}" aria-current="${s.id === cur}" title="${ui.escape(s.name)}">${verb(s.method)}<span>${ui.escape(s.name)}</span></button>`).join('')}`).join('') : '<p class="none">Nothing saved yet. Send a request, then press Save to keep it here.</p>')
+    : history.length ? `<h2>Today</h2>${history.map((h, i) => `<button class="req" type="button" data-h="${i}" title="${ui.escape(h.url)}">${verb(h.method)}<span class="mono" style="font-size:13px">${ui.escape(h.url)}</span><small class="${h.status < 300 ? '' : 'is-bad'}">${h.status || 'none'}</small></button>`).join('')}` : '<p class="none">Everything you send is listed here.</p>'; }
+function drawTop() { const s = state(), b = base(), dirty = !same(b, s); $('#title').textContent = b?.name ?? 'New request'; $('#changed').hidden = !dirty || !s.url; $('#save').disabled = !dirty || !s.url; const get = s.method === 'GET'; $('#body').hidden = get; $('#rows').hidden = !get; $('#h-in').textContent = get ? 'Values in the address' : 'Body, as JSON'; $('#bad').hidden = true; $('#live').hidden = !live(); $('#send').textContent = live() ? 'Send to live' : 'Send'; }
+/* The address and the rows say the same thing. Only the one that is not being typed in is written. */
+function rowsFromUrl() { const q = [...new URLSearchParams($('#url').value.split('?')[1] ?? '')]; $('#rows').innerHTML = [...q, ['', '']].map(row).join(''); }
+const row = ([k, v]) => `<div class="pair"><input class="ui-input mono" aria-label="Name" placeholder="name" value="${ui.escape(k)}" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="ui-input mono" aria-label="Value" placeholder="value" value="${ui.escape(v)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+function urlFromRows() { const q = new URLSearchParams($$('.pair').map((p) => $$('input', p).map((i) => i.value.trim())).filter(([k]) => k)).toString(); $('#url').value = $('#url').value.split('?')[0] + (q ? `?${q}` : ''); const last = $$('.pair').at(-1); if ($$('input', last).some((i) => i.value)) last.insertAdjacentHTML('afterend', row(['', ''])); drawTop(); }
+function load(r, id) { turn++; $('#send').setAttribute('aria-busy', 'false'); cur = id; $('#method').value = r.method; $('#url').value = r.url; $('#body').value = r.body; rowsFromUrl(); drawTop(); drawList(); quietAnswer(); $('#side').classList.remove('is-open'); }
+const quietAnswer = () => { $('#ans').innerHTML = `<h2>Answer</h2><p class="none" style="padding:0 20px">Press Send, or ${ui.keyText('mod+enter')}.</p>`; };
+/** Turns what was typed into a request, or says which line of the JSON is wrong. */
+function toRequest() { const s = state(), [path, q] = s.url.split('?'); let body = null; if (s.method !== 'GET') { try { body = JSON.parse(s.body || '{}'); } catch (e) { const at = +(/position (\d+)/.exec(e.message)?.[1] ?? s.body.length), line = s.body.slice(0, at).split('\n').length; $('#bad').hidden = false; $('#bad').innerHTML = `${ui.icon('alert', 'sm')}<span>The JSON is not complete near line ${line}. Look for a missing comma, quote or bracket.</span>`; ui.say(`The JSON is not complete near line ${line}`); $('#body').focus(); return; } } return { method: s.method, path: path.startsWith('/') ? path : `/${path}`, query: Object.fromEntries(new URLSearchParams(q ?? '')), body }; }
+function showAnswer(a) { $('#ans').innerHTML = `<div class="ans__head">${answerHead(a, a.off ? '' : '<button class="ui-btn ui-btn--ghost ui-btn--sm ans__end" data-ui-copy="#got">Copy</button>')}</div>${a.off ? `<p class="ans__why">${whyOff}</p>` : `<div class="ui-code"><pre id="got" tabindex="0" role="region" aria-label="Answer"><code>${paint(pretty(a.json))}</code></pre></div>`}`; }
+async function go(instant, agreed) { $('#bad').hidden = true; if (!$('#url').value.trim()) { $('#url').focus(); return; } const r = toRequest(); if (!r) return;
+  if (live() && r.method !== 'GET' && !agreed && !instant) { $('#sure-t').textContent = `${r.method} ${r.path} changes real data.`; return ui.open('sure', $('#send')); }
+  const mine = ++turn, s = state(); $('#send').setAttribute('aria-busy', 'true'); let a; try { a = instant ? { ...answerTo(r), ms: 212 } : await send(r); } catch { a = { off: true }; } if (mine !== turn) return; $('#send').setAttribute('aria-busy', 'false'); history.unshift({ ...s, status: a.status ?? 0 }); showAnswer(a); if (which === 'history') drawList(); ui.say(spoken(a)); if (!instant && innerWidth <= 860) $('#ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+function save() { const s = state(), b = base(); if ($('#save').disabled) return; if (b) { Object.assign(b, s); drawTop(); drawList(); ui.toast(`Saved ${b.name}`); } else { $('#nm').value = `${s.method === 'GET' ? 'Get' : 'Send'} ${s.url.split('?')[0].slice(1)}`; ui.open('named', $('#save')); $('#nm').select(); } }
+function saveNew() { const name = $('#nm').value.trim(); if (!name) return $('#nm').focus(); const s = { id: nextId++, folder: /customers/.test($('#url').value) ? 'Customers' : 'Invoicing', name, ...state() }; saved.push(s); cur = s.id; which = 'saved'; ui.close('named'); drawTop(); drawList(); ui.toast(`Saved ${name}`); }
+$('#line').addEventListener('submit', (e) => { e.preventDefault(); if ($('#send').getAttribute('aria-busy') !== 'true') go(); });
+$('#url').addEventListener('input', () => { rowsFromUrl(); drawTop(); }); $('#rows').addEventListener('input', urlFromRows); $('#body').addEventListener('input', drawTop); $('#method').addEventListener('change', drawTop); $('#env').addEventListener('change', drawTop);
+$('#which').addEventListener('ui:change', (e) => { which = e.detail.value; drawList(); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('.req'); if (!b) return; if (b.dataset.id) load(saved.find((s) => s.id === +b.dataset.id), +b.dataset.id); else { const h = history[+b.dataset.h]; load(h, saved.find((s) => same(s, h))?.id); } });
+$('#new').onclick = () => { load({ method: 'GET', url: '', body: '{\n  \n}' }); $('#url').focus(); }; $('#menu').onclick = () => { $('#side').classList.add('is-open'); $('#sideclose').focus(); }; $('#sideclose').onclick = () => { $('#side').classList.remove('is-open'); $('#menu').focus(); };
+$('#save').onclick = save; $('#nameok').onclick = saveNew; $('#nameform').addEventListener('submit', (e) => { e.preventDefault(); saveNew(); });
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'yes') go(false, true); $('#sure').returnValue = ''; });
+$('#code').onclick = () => { const r = toRequest(); if (!r) return; open = () => { $('#snip code').innerHTML = paint(codeFor(lang, r)); }; open(); ui.open('codes', $('#code')); }; $('#langs').addEventListener('ui:change', (e) => { lang = e.detail.value; open(); });
+document.addEventListener('keydown', (e) => { if (document.querySelector('dialog[open]')) return; if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#line').requestSubmit(); } if (ui.isKey(e, 'mod+s')) { e.preventDefault(); save(); } if (e.key === 'Escape') $('#side').classList.remove('is-open'); });
+document.addEventListener('ui:state', () => { fresh(); const s = ui.state; saved = s === 'empty' ? [] : structuredClone(START); history = s === 'empty' ? [] : [{ ...START[3], status: 201 }, { ...START[5], status: 400 }, { ...START[1], status: 200 }]; which = s === 'history' ? 'history' : 'saved'; $('#env').value = s === 'live' ? 'live' : 'sandbox'; if (s === 'empty') return load({ method: 'GET', url: '', body: '{\n  \n}' }); load(saved[s === 'error' ? 5 : 0], s === 'error' ? 6 : 1); if (s === 'offline') showAnswer({ off: true }); else if (s !== 'live') go(true); });
+</script>
+</body>
+</html>

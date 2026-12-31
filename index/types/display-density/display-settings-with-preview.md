@@ -79,3 +79,4 @@ The preview stays at the top, about 230 px high, while the settings scroll under
 - [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
 - [Density for the whole product](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-for-the-whole-product.md): Choose it once in the account menu, and every page, form and list follows.
 - Alternative to [Accessibility settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
+- Alternative to [Reading menu with sliders (Aa)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/reading-menu.md) in Reading comfort and accessibility reports: One Aa button opens size, line spacing, line length, letters and page colour.

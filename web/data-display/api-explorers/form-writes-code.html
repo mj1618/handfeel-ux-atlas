@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form that writes the code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+code, .mono { font-family: var(--font-mono); }
+.verb { flex: none; font: 600 12px/20px var(--font-mono); color: var(--text-muted); } .verb--write { color: var(--text); }
+.path { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+.ui-code code { font: inherit; padding: 0; background: none; } .ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); } .t-k { color: var(--accent); }
+.ans__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 40px; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.ans__head b { color: var(--text); font-weight: var(--fw-strong); } .ans__head .ui-icon { flex: none; } .ans__head .is-good { color: var(--good); } .ans__head .is-bad { color: var(--bad); } .ans__state { display: inline-flex; align-items: center; gap: 6px; } .ans__end { margin-left: auto; }
+.ans__why { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); }
+.ui-segment { max-width: 100%; }
+@media (max-width: 640px) { .ui-code__head { min-height: 52px; } }
+/* ---- this option ---- */
+.page { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--sp-8); max-width: 1160px; margin: 0 auto; padding: var(--sp-8); align-items: start; } .page h1 { margin: 0 0 var(--sp-5); font-size: var(--fs-20); line-height: 28px; } .form { display: grid; gap: var(--sp-5); }
+.right { position: sticky; top: var(--sp-8); min-width: 0; } .ui-code__head { min-height: 48px; padding: 0 8px; } #snip { padding: 12px 0; font-size: 14px; line-height: 24px; min-height: 240px; } #snip code { display: block; width: max-content; min-width: 100%; }
+.ln { display: block; padding: 0 16px; min-height: 24px; transition: background var(--dur-3); } .ln[data-of] { cursor: pointer; } .ln.is-on { background: var(--wash-accent); } .ln.is-new { background: color-mix(in oklab, var(--good) 18%, transparent); transition: none; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: var(--sp-3); font-size: var(--fs-13); } .foot p { flex: 1 1 200px; margin: 0; min-width: 0; line-height: 20px; }
+.bar { display: none; }
+@media (max-width: 860px) { .bar { display: flex; align-items: center; gap: 12px; position: fixed; inset: auto 0 0; z-index: 2; padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .bar code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-13); } #copy { display: none; } .page { padding-bottom: 88px !important; } .page { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-5) var(--sp-4); } .page h1 { margin-bottom: var(--sp-4); } .right { top: auto; position: static; } #snip { font-size: 13px; line-height: 22px; min-height: 0; } .ln { min-height: 22px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <form class="form" id="form" onsubmit="return false">
+    <h1 style="margin:0">Create an invoice</h1>
+    <div class="ui-field" data-of="customer"><label class="ui-label" for="f-customer">Customer</label><span class="ui-select"><select id="f-customer" data-param="customer"></select></span></div>
+    <div class="ui-field" data-of="amount"><label class="ui-label" for="f-amount">Amount before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-amount" data-param="amount" inputmode="decimal" value="480" autocomplete="off"></div></div>
+    <div class="ui-field" data-of="due_days"><label class="ui-label" for="f-due">Due</label><span class="ui-select"><select id="f-due" data-param="due_days"><option value="7">In 7 days</option><option value="">In 14 days, as usual</option><option value="30" selected>In 30 days</option><option value="60">In 60 days</option></select></span></div>
+    <div class="ui-field" data-of="pay_by"><span class="ui-label" id="l-pay">Can be paid by</span><div class="ui-choices" role="group" aria-labelledby="l-pay"><label class="ui-choice"><input class="ui-check" type="checkbox" value="bank_transfer" data-pay checked><span>Bank transfer</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="card" data-pay><span>Card</span></label></div></div>
+    <div class="ui-field" data-of="send"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="f-send"><span>Email it at once</span></label></div>
+    <div class="ui-field" data-of="reminders"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="f-rem"><span>Remind them when it is late</span></label></div>
+  </form>
+  <section class="right" aria-label="Code">
+    <div class="ui-code"><div class="ui-code__head"><span id="langs"></span><button class="ui-btn ui-btn--primary" id="copy" style="margin-left:auto" data-ui-copy="#snip"><i data-ui-icon="copy sm"></i>Copy code</button></div><pre id="snip" tabindex="0" role="region" aria-label="Code for these choices"><code></code></pre></div>
+    <div class="foot"><p id="said" role="status" class="ui-muted"></p><button class="ui-btn" id="run"><i data-ui-icon="play sm"></i>Run in the sandbox</button></div>
+  </section>
+</main>
+<div class="bar"><code id="last" aria-hidden="true"></code><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-copy="#snip"><i data-ui-icon="copy sm"></i>Copy code</button></div>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const NODE_CALL = 'fetch'; // only a word in the example code: nothing here goes to a network
+const BASE = 'https://api.harrow.example/v1';
+const SAYS = { 200: 'OK', 201: 'Created', 400: 'Not valid', 401: 'No valid key', 402: 'Payment failed', 404: 'Not found', 409: 'Already done', 429: 'Too many requests', 503: 'Not available' };
+/* The calls of an invented invoicing service, with the words that explain them. */
+const CALLS = [
+  { id: 'create-invoice', group: 'Invoices', method: 'POST', path: '/invoices', name: 'Create an invoice', text: 'Makes a draft invoice for a customer. Nothing is sent until you send it.', params: [
+    { name: 'customer', type: 'string', need: true, value: 'cus_2841', text: 'The id of the customer who pays.' },
+    { name: 'amount', type: 'number', need: true, value: '480', text: 'Before tax, in dollars.' },
+    { name: 'due_days', type: 'number', value: '30', text: 'Days until it is due. 14 when left out.' },
+    { name: 'note', type: 'string', value: '', eg: 'Website care, January', text: 'Printed under the total.' }] },
+  { id: 'list-invoices', group: 'Invoices', method: 'GET', path: '/invoices', name: 'List invoices', text: 'Gives your invoices, the newest first.', params: [
+    { name: 'status', type: 'string', value: 'open', of: ['', 'draft', 'open', 'paid'], text: 'Only invoices in this state.' },
+    { name: 'limit', type: 'number', value: '2', text: 'How many to give, 1 to 100.' }] },
+  { id: 'get-invoice', group: 'Invoices', method: 'GET', path: '/invoices/{id}', name: 'Get one invoice', text: 'Gives one invoice by its id.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The id of the invoice.' }] },
+  { id: 'pay-invoice', group: 'Invoices', method: 'POST', path: '/invoices/{id}/payments', name: 'Record a payment', text: 'Marks all or part of an invoice as paid.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The invoice that is paid.' },
+    { name: 'amount', type: 'number', need: true, value: '528', text: 'What was paid, in dollars.' },
+    { name: 'method', type: 'string', value: 'bank_transfer', of: ['bank_transfer', 'card', 'cash'], text: 'How it was paid.' }] },
+  { id: 'list-customers', group: 'Customers', method: 'GET', path: '/customers', name: 'List customers', text: 'Gives your customers in order of name.', params: [
+    { name: 'limit', type: 'number', value: '3', text: 'How many to give, 1 to 100.' }] },
+  { id: 'create-customer', group: 'Customers', method: 'POST', path: '/customers', name: 'Create a customer', text: 'Adds somebody you can invoice.', params: [
+    { name: 'name', type: 'string', need: true, value: 'Marlow Street Dental', text: 'Company or person, as printed on invoices.' },
+    { name: 'email', type: 'string', need: true, value: 'accounts@marlow.example', text: 'Where invoices are sent.' }] }];
+const callOf = (id) => CALLS.find((c) => c.id === id);
+const invoice = (n, customer, amount, status, due) => ({ id: `inv_${n}`, status, customer, subtotal: amount, tax: Math.round(amount * 10) / 100, total: Math.round(amount * 110) / 100, due });
+let db; function fresh() { db = { next: 2048, nextCustomer: 3107,
+  customers: [{ id: 'cus_2841', name: 'Bellbird Primary School', email: 'office@bellbird.example' }, { id: 'cus_1926', name: 'Northgate Community Health Partnership', email: 'accounts@northgate.example' }, { id: 'cus_0417', name: 'Okafor and Daughters', email: 'hello@okafor.example' }],
+  invoices: [invoice(2047, 'cus_1926', 1950, 'open', '2027-01-21'), invoice(2046, 'cus_2841', 480, 'open', '2027-01-14'), invoice(2045, 'cus_0417', 220, 'paid', '2026-12-18'), invoice(2044, 'cus_2841', 480, 'draft', '2027-01-27')] }; } fresh();
+/** A call and what was filled in become one request. Empty values are left out. */
+function request(call, values = Object.fromEntries(call.params.map((p) => [p.name, p.value]))) {
+  const r = { method: call.method, path: call.path, query: {}, body: call.method === 'GET' ? null : {} };
+  for (const p of call.params) { const raw = String(values[p.name] ?? '').trim();
+    if (p.in === 'path') { r.path = r.path.replace(`{${p.name}}`, raw ? encodeURIComponent(raw) : `{${p.name}}`); continue; }
+    if (raw) (r.body ?? r.query)[p.name] = p.type === 'number' && !Number.isNaN(+raw) ? +raw : raw; }
+  return r;
+}
+const queryOf = (r) => { const q = new URLSearchParams(r.query ?? {}).toString(); return q ? `?${q}` : ''; };
+/** The practice service. It checks as a real one would and says which value is wrong. */
+function answerTo({ method, path, query = {}, body, key = true }) {
+  const no = (status, code, message, param) => ({ status, json: { error: { code, message, ...(param && { param }) } } });
+  if (!key) return no(401, 'key_missing', 'Send your key in the Authorization header.');
+  const find = (id) => db.invoices.find((i) => i.id === id), at = `${method} ${path}`; let m;
+  const some = (list) => { const n = query.limit === undefined ? 10 : +query.limit; return n >= 1 && n <= 100 ? { status: 200, json: { data: list.slice(0, n), more: list.length > n } } : no(400, 'out_of_range', 'limit must be a number from 1 to 100.', 'limit'); };
+  const amount = () => body?.amount === undefined ? no(400, 'missing', 'amount is needed.', 'amount') : typeof body.amount !== 'number' || body.amount <= 0 ? no(400, 'not_a_number', 'amount must be a number above 0, such as 480.', 'amount') : null;
+  if (at === 'GET /invoices') return some(db.invoices.filter((i) => !query.status || i.status === query.status));
+  if (at === 'GET /customers') return some(db.customers);
+  if (at === 'POST /customers') { if (!body?.name) return no(400, 'missing', 'name is needed.', 'name'); if (!/^\S+@\S+\.\S+$/.test(body.email ?? '')) return no(400, 'not_an_email', 'email must be an address, such as name@company.example.', 'email');
+    const c = { id: `cus_${db.nextCustomer++}`, name: body.name, email: body.email }; db.customers.push(c); return { status: 201, json: c }; }
+  if (at === 'POST /invoices') { if (!body?.customer) return no(400, 'missing', 'customer is needed.', 'customer'); if (!db.customers.some((c) => c.id === body.customer)) return no(404, 'no_customer', `There is no customer ${body.customer}. Try cus_2841.`, 'customer'); const bad = amount(); if (bad) return bad;
+    const days = body.due_days ?? 14; if (typeof days !== 'number' || days < 0 || days > 365) return no(400, 'out_of_range', 'due_days must be a number from 0 to 365.', 'due_days');
+    const i = { ...invoice(db.next++, body.customer, body.amount, body.status === 'open' || body.send ? 'open' : 'draft', ui.date.iso(ui.date.addDays(ui.date.today(), days))), ...(body.note && { note: body.note }), ...(body.reminders && { reminders: body.reminders }), ...(body.pay_by && { pay_by: body.pay_by }) }; db.invoices.unshift(i); return { status: 201, json: i }; }
+  if ((m = /^\/invoices\/([^/]+)(\/payments)?$/.exec(path))) { const i = find(decodeURIComponent(m[1])); if (!i) return no(404, 'no_invoice', m[1].includes('{') || m[1].includes('%7B') ? 'id is needed.' : `There is no invoice ${decodeURIComponent(m[1])}. Try inv_2046.`, 'id');
+    if (method === 'GET' && !m[2]) return { status: 200, json: i };
+    if (method === 'POST' && m[2]) { const bad = amount(); if (bad) return bad; if (i.status === 'paid') return no(409, 'already_paid', `${i.id} is already paid.`, 'id'); const left = Math.max(0, Math.round((i.total - (i.paid ?? 0) - body.amount) * 100) / 100); i.paid = i.total - left; if (!left) i.status = 'paid'; return { status: 201, json: { invoice: i.id, amount: body.amount, method: body.method ?? 'bank_transfer', left_to_pay: left, invoice_status: i.status } }; } }
+  return no(404, 'no_such_call', `${method} ${path} does not exist.`);
+}
+/** Sends it. Takes about as long as a real call, and fails as one does without a connection. */
+function send(r) { const ms = 180 + Math.round(Math.random() * 160); return new Promise((ok, fail) => setTimeout(() => ui.state === 'offline' ? fail(new Error('offline')) : ok({ ...answerTo(r), ms }), ms + 180)); }
+const pretty = (v) => JSON.stringify(v, null, 2);
+function codeFor(lang, r) {
+  const url = `${BASE}${r.path}${queryOf(r)}`, deep = (v, pad) => pretty(v).split('\n').join(`\n${pad}`);
+  if (lang === 'node') return `const answer = await ${NODE_CALL}("${url}", {\n  method: "${r.method}",\n  headers: {\n    Authorization: \`Bearer \${process.env.HARROW_KEY}\`,${r.body ? '\n    "Content-Type": "application/json",' : ''}\n  },${r.body ? `\n  body: JSON.stringify(${deep(r.body, '  ')}),` : ''}\n});\nconsole.log(await answer.json());`;
+  if (lang === 'python') return `import os, requests\n\nanswer = requests.${r.method.toLowerCase()}(\n    "${url}",\n    headers={"Authorization": f"Bearer {os.environ['HARROW_KEY']}"},${r.body ? `\n    json=${deep(r.body, '    ').replace(/: true/g, ': True').replace(/: false/g, ': False')},` : ''}\n)\nprint(answer.json())`;
+  return `curl ${r.method === 'GET' ? '' : `-X ${r.method} `}"${url}" \\\n  -H "Authorization: Bearer $HARROW_KEY"${r.body ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${deep(r.body, '  ').replace(/'/g, "'\\''")}'` : ''}`;
+}
+/** Quiet colours: texts, keywords. The words before a colon stay black. */
+function paint(code) { let out = '', at = 0; for (const m of code.matchAll(/("(?:[^"\\\n]|\\.)*")(?!\s*:)|\b(const|await|import|true|false|null|True|False)\b/g)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; } return out + ui.escape(code.slice(at)); }
+const LANGS = [['curl', 'cURL'], ['node', 'Node'], ['python', 'Python']]; let lang = 'curl';
+const langs = () => `<span class="ui-segment" role="group" aria-label="Language">${LANGS.map(([v, n]) => `<button type="button" data-value="${v}" aria-pressed="${v === lang}">${n}</button>`).join('')}</span>`;
+/** The field that fits a value. Its name in the page is the name of the value. */
+const fieldFor = (p, id) => p.of ? `<span class="ui-select"><select id="${id}" data-param="${p.name}">${p.of.map((o) => `<option value="${o}"${o === p.value ? ' selected' : ''}>${o || 'any'}</option>`).join('')}</select></span>` : `<input class="ui-input mono" id="${id}" data-param="${p.name}" value="${ui.escape(p.value)}"${p.eg ? ` placeholder="${p.eg}"` : ''}${p.type === 'number' ? ' inputmode="decimal"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+const valuesIn = (at) => Object.fromEntries($$('[data-param]', at).map((f) => [f.dataset.param, f.value]));
+/** What came back: state in words, time, the text. Errors name the value that caused them. */
+const answerHead = (a, end = '') => a.off ? `<span class="ans__state is-bad">${ui.icon('x-circle', 'sm')}<b>No answer</b></span>${end}` : `<span class="ans__state"><span class="${a.status < 300 ? 'is-good' : 'is-bad'}">${ui.icon(a.status < 300 ? 'check-circle' : 'x-circle', 'sm')}</span><b>${a.status} ${SAYS[a.status]}</b></span><span class="ui-num">${a.ms} ms</span>${end}`;
+const whyOff = 'The request did not reach the service. Check your connection, then send it again. Nothing was created.';
+/** Marks the field an error is about, and clears the others. */
+function markFields(at, a) { $$('[data-param]', at).forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); $(`#${f.id}-e`)?.remove(); }); const e = a?.json?.error, f = e?.param && $(`[data-param="${e.param}"]`, at); if (!f) return; f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${f.id}-e`); (f.closest('.ui-select') ?? f).insertAdjacentHTML('afterend', `<p class="ui-error" id="${f.id}-e">${ui.icon('alert', 'sm')}<span>${ui.escape(e.message)}</span></p>`); }
+const spoken = (a) => a.off ? 'No answer. Check your connection.' : `${a.status} ${SAYS[a.status]}${a.json.error ? `. ${a.json.error.message}` : ''}`;
+
+/* ---- this option ---- */
+document.documentElement.style.setProperty('--bar-bottom', innerWidth <= 860 ? '72px' : '0px'); $('#langs').innerHTML = langs(); $('#f-customer').innerHTML = db.customers.map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
+let shown = [], on = '';
+/** Only what differs from the usual is written, so the code stays as short as it can be. */
+function wanted() { const v = valuesIn($('#form')), pays = $$('[data-pay]:checked').map((x) => x.value), amount = v.amount.replace(/[,\s$]/g, ''), b = { customer: v.customer, amount: Number.isNaN(+amount) || !amount ? v.amount : +amount }; if (v.due_days) b.due_days = +v.due_days; if (pays.join() !== 'bank_transfer') b.pay_by = pays; if ($('#f-send').checked) b.send = true; if ($('#f-rem').checked) b.reminders = { after_days: [3, 10] }; return { method: 'POST', path: '/invoices', query: {}, body: b }; }
+/** Each line knows the field that wrote it. A line that is new or different lights up for a second. */
+function draw(quiet) { const code = codeFor(lang, wanted()).split('\n'); let of = '', depth = 0; const lines = code.map((t) => { const m = /^\s*"(customer|amount|due_days|pay_by|send|reminders)":/.exec(t); if (m) { of = m[1]; depth = 0; } const mine = of; depth += (t.match(/[[{]/g) ?? []).length - (t.match(/[\]}]/g) ?? []).length; if (of && (depth < 0)) { of = ''; return { t, of: '' }; } if (of && depth === 0) of = ''; return { t, of: mine }; });
+  const was = new Set(shown.map((l) => l.t.replace(/,$/, ''))); $('#snip code').innerHTML = lines.map((l) => `<span class="ln${l.of && l.of === on ? ' is-on' : ''}${!quiet && !was.has(l.t.replace(/,$/, '')) ? ' is-new' : ''}"${l.of ? ` data-of="${l.of}"` : ''}>${paint(l.t)}\n</span>`).join(''); shown = lines;
+  const changed = $$('.is-new'); if (changed.length) $('#last').textContent = changed[0].textContent.trim(); else if (quiet) $('#last').textContent = 'POST /invoices'; if (changed.length) setTimeout(() => changed.forEach((x) => x.classList.remove('is-new')), 900); const first = changed[0], box = $('#snip'); if (first && box.scrollHeight > box.clientHeight) first.scrollIntoView({ block: 'nearest' }); }
+const light = (name) => { on = name ?? ''; $$('.ln').forEach((l) => l.classList.toggle('is-on', !!on && l.dataset.of === on)); };
+const say = (html, bad) => { $('#said').className = bad ? '' : 'ui-muted'; $('#said').innerHTML = html; };
+const idle = () => say('The code changes with every choice.');
+$('#form').addEventListener('input', () => { markFields($('#form')); draw(); idle(); });
+$('#form').addEventListener('focusin', (e) => light(e.target.closest('[data-of]')?.dataset.of)); $('#form').addEventListener('focusout', () => light());
+$('#form').addEventListener('pointerover', (e) => { if (!$('#form').contains(document.activeElement)) light(e.target.closest('[data-of]')?.dataset.of); }); $('#form').addEventListener('pointerleave', () => { if (!$('#form').contains(document.activeElement)) light(); });
+$('#snip').addEventListener('click', (e) => { const l = e.target.closest('.ln[data-of]'); if (l && !String(getSelection())) $(`#form [data-of="${l.dataset.of}"] :is(input, select)`).focus(); });
+$('#langs').addEventListener('ui:change', (e) => { lang = e.detail.value; draw(true); });
+async function run(instant) { const b = $('#run'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); let a; const r = wanted(); try { a = instant ? { ...answerTo(r), ms: 212 } : await send(r); } catch { a = { off: true }; } b.setAttribute('aria-busy', 'false');
+  if (a.off) return say(`<b>No answer.</b> ${whyOff}`, true); if (a.json.error) { say(`<b>${a.status} ${SAYS[a.status]}.</b> ${ui.escape(a.json.error.message)}`, true); $('#f-amount').setAttribute('aria-invalid', a.json.error.param === 'amount'); return; }
+  say(`<b>It works.</b> Sandbox invoice <code>${a.json.id}</code> for ${ui.money(a.json.total)} with tax${a.json.status === 'open' ? ', emailed' : ', still a draft'}.`, true); }
+$('#run').onclick = () => run();
+document.addEventListener('ui:state', () => { fresh(); const s = ui.state; $('#f-amount').value = s === 'error' ? 'four hundred' : '480'; $('#f-send').checked = $('#f-rem').checked = s === 'all-options'; $('[value="card"]').checked = s === 'all-options'; $('#f-due').value = s === 'shortest' ? '' : '30'; idle(); draw(true); if (s === 'ran' || s === 'error') run(true); });
+</script>
+</body>
+</html>

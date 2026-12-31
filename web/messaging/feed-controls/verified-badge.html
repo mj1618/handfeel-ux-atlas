@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified badge with who checked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 640px); margin: 0 auto; padding: var(--sp-6) var(--sp-6) 72px; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+  .post > .ui-avatar { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .post__head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; min-height: 36px; }
+  .post__head > .ui-two { flex: 1 1 0; min-width: 0; }
+  .post__head > .ui-btn { flex: none; margin: -4px -6px 0 0; }
+  .post__text { grid-column: 2; margin: 0; font-size: 15px; line-height: 23px; overflow-wrap: anywhere; text-wrap: pretty; }
+  .post__why { grid-column: 2; margin: 0 0 4px; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 72px; } }
+h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  section + section { margin-top: 32px; }
+  .r { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .r > .ui-avatar { width: 44px; height: 44px; } .r .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
+  .nm { display: flex; align-items: center; gap: 2px; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .nm > span { min-width: 0; overflow-wrap: anywhere; }
+  .r p { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .v { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -4px 0; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--accent); cursor: pointer; } .v:hover, .v[aria-expanded="true"] { background: var(--wash-1); } .v svg { width: 20px; height: 20px; } .v--old { color: var(--text-muted); }
+  @media (min-width: 641px) { #why { width: 330px; } } #why h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } #why dl { margin: 12px 0; } #why .note { padding-top: 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .v { width: 44px; height: 44px; margin: -10px -4px; } .r--act { grid-template-columns: 44px minmax(0, 1fr); } .r--act > .ui-btn { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section><h2>On a company or person</h2><div id="who"></div></section>
+  <section><h2>On a record</h2><div id="rec"></div></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="why" popover aria-label="About this mark"></div>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const POSTS = [
+    { id: 1, who: 'Priya Raghunathan', co: 'Pellrowe Ceramics', n: 5, ago: '12 min', topic: 'Postage', follow: true, text: 'The 3 kg rate goes up to $14.20 on 11 January. We are moving everything under 2 kg to the small box, which stays at $9.80.' },
+    { id: 2, who: 'Malik Osei', co: 'Osei Cycles', n: 2, ago: '1 hr', topic: 'Stocktake', follow: true, text: 'Stocktake done by 2 pm, for the first time ever. Two people count, one types, and nobody talks to the person typing.' },
+    { id: 3, who: 'Tomasz Wieczorek', co: 'Paper and Thread', n: 3, ago: '5 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'What four card terminals cost us on the same $8,400 week: from $92 to $161. The cheapest one had the highest monthly fee.' },
+    { id: 4, who: 'Ailsa McKinnon', co: 'McKinnon and Sons Hardware', n: 1, ago: '3 hr', topic: 'Returns', why: 'Priya Raghunathan liked it', text: 'We stopped asking for a reason on the returns form. Returns stayed the same, emails about them halved.' },
+    { id: 5, who: 'Imogen Karras', co: 'Karras Flowers', n: 4, ago: '7 hr', topic: 'Opening hours', follow: true, text: 'Does anyone close between 2 and 4 in January? Our till says we should.' },
+    { id: 6, who: 'Window Ideas Daily', co: '41,000 followers', n: 6, ago: '9 hr', topic: 'Shop windows', ai: true, why: 'it is popular with shops near you', text: 'Ten window ideas for the new year. Number 4: one product, one lamp, nothing else.' },
+    { id: 7, who: 'Margaux Oyelaran', co: 'Oyelaran Books', n: 2, ago: '11 hr', topic: 'Hiring', why: 'Malik Osei follows her', text: 'We put the pay in the first line of our Saturday job advert and got 22 applications. The last one without it got 4.' },
+    { id: 8, who: 'Rosa Delgado', co: 'Delgado Deli', n: 1, ago: '14 hr', topic: 'Postage', follow: true, text: 'Our courier lost 3 of 40 parcels this month. Filling in the claim forms took longer than packing all three again.' },
+    { id: 9, who: 'Henrik Aaltonen', co: 'Northcote Lighting', n: 5, ago: '16 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'Ask your bank for the debit rate on its own. Ours had us on the credit rate for both, for two years.' },
+  ];
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2);
+  const face = (p) => `<span class="ui-avatar ui-avatar--${p.n}" aria-hidden="true">${ini(p.who)}</span>`;
+  const post = (p, { why = '', end = '', body = '' } = {}) => `<li class="post" data-id="${p.id}">${face(p)}<div class="post__head"><span class="ui-two"><b class="ui-strong">${esc(p.who)}</b><small>${esc(p.co)}, ${p.ago}</small></span>${end}</div>${body || `<p class="post__text">${esc(p.text)}</p>`}${why}</li>`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+const pts = Array.from({ length: 9 }, (_, i) => { const a = (i / 8) * Math.PI * 2 - Math.PI / 2; return [(10 + 7.4 * Math.cos(a)).toFixed(2), (10 + 7.4 * Math.sin(a)).toFixed(2)]; });
+  const seal = `M${pts[0].join(' ')}` + pts.slice(1).map((p) => `A3.1 3.1 0 0 1 ${p.join(' ')}`).join('') + 'Z';
+  const tick = (old) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${seal}" ${old ? 'fill="none" stroke="currentColor" stroke-width="1.5"' : 'fill="currentColor"'}/>${old ? '<path d="M10 6.4v4M10 13.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="m6.7 10.2 2.2 2.2 4.4-4.6" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'}</svg>`;
+  const V = {
+    co: { t: 'This is Pellrowe Ceramics', by: 'Shopkeepers Network', on: '3 November 2026', what: 'Business number, and the web address pellrowe.example', not: 'It says who they are. It does not say that what they sell or write is good.' },
+    me: { t: 'This is Priya Raghunathan', by: 'Pellrowe Ceramics', on: '4 November 2026', what: 'She works there and has an address at pellrowe.example', not: 'The company can take this mark back when she leaves.' },
+    bank: { t: 'This account belongs to Telford Paper', by: 'Nora Whitfield, accounts', on: '9 December 2026', what: 'Called the number on their last invoice and read the digits back', not: 'The mark goes away by itself if the account number changes.' },
+    old: { t: 'Not checked since it changed', by: 'Nora Whitfield, accounts', on: '2 June 2026', what: 'The account ending 8820. It was changed to 1093 on 22 December', not: 'Call them on a number you already have before you pay.' },
+  };
+  let old = true;
+  const mark = (k, o) => `<button class="v ${o ? 'v--old' : ''}" data-ui-popover="why" data-v="${k}" aria-label="${o ? 'Check has run out' : 'Checked'}: ${esc(V[k].t)}">${tick(o)}</button>`;
+  const p = (n, i, name, sub, m, sq) => `<div class="r"><span class="ui-avatar ${sq ? 'ui-avatar--square' : ''} ui-avatar--${n}" aria-hidden="true">${i}</span><div><div class="nm"><span>${name}</span>${m}</div><p>${sub}</p></div></div>`;
+  function draw() {
+    $('who').innerHTML = p(5, 'PC', 'Pellrowe Ceramics', 'pellrowe.example, 12,400 followers', mark('co'), 1) + p(5, 'PR', 'Priya Raghunathan', 'Pellrowe Ceramics', mark('me')) + p(3, 'PC', 'Pellrowe Ceramics Sale', 'Joined 2 days ago, 14 followers', '', 1);
+    $('rec').innerHTML = `<div class="r"><span class="ico"><i data-ui-icon="bank"></i></span><div><div class="nm"><span>Telford Paper</span>${mark('bank')}</div><p>Account ending 4471. Checked 9 December</p></div></div><div class="r r--act"><span class="ico"><i data-ui-icon="bank"></i></span><div><div class="nm"><span>Brunswick Crates</span>${mark('old', old)}</div><p>${old ? 'Account ending 1093. Changed on 22 December, not checked since' : 'Account ending 1093. Checked today'}</p></div>${old ? '<button class="ui-btn" id="check">Mark as checked</button>' : ''}</div>`;
+    ui.enhance($('who')); ui.enhance($('rec'));
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const v = V[b.dataset.v]; $('why').innerHTML = `<h3>${esc(v.t)}</h3><dl class="ui-dl ui-dl--start"><dt>Checked by</dt><dd>${esc(v.by)}</dd><dt>On</dt><dd>${v.on}</dd><dt>How</dt><dd>${esc(v.what)}</dd></dl><p class="note">${esc(v.not)}</p>`; requestAnimationFrame(() => { if (innerWidth > 640 && $('why').matches(':popover-open')) ui.place($('why'), b, { side: 'right' }); }); }, true);
+  $('rec').addEventListener('click', (e) => { if (!e.target.closest('#check')) return; const was = { ...V.old }; old = false; V.old = { t: 'This account belongs to Brunswick Crates', by: 'You', on: '28 December 2026', what: 'You confirmed the account ending 1093', not: 'The mark goes away by itself if the account number changes.' }; draw(); document.querySelector('[data-v="old"]').focus(); ui.toast('Brunswick Crates marked as checked', { action: 'Undo', onAction() { old = true; V.old = was; draw(); } }); });
+  draw();
+  go(() => { const s = ui.state, o = (k) => setTimeout(() => document.querySelector(`[data-v="${k}"]`).click(), 60); if (s === 'why-open' || (quick && s === 'default')) o('co'); if (s === 'run-out') o('old'); });
+})();
+</script>
+</body>
+</html>

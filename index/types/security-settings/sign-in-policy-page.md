@@ -84,3 +84,4 @@ One column. Switches stay at the right, buttons go under their text at full widt
 - [Policy per group](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/policy-per-group.md): A table of rules by group. Each follows the company until it gets its own rule.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md): Prove it is really you, with something besides a password.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
+- Alternative to [IP allow list](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/ip-allow-list.md) in Domain and network settings: A short list of networks with a note for each. Your own address is offered first.

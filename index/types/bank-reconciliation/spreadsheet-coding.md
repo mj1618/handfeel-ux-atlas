@@ -93,6 +93,7 @@ No grid. One entry per payee with the number of lines, the sum and one account f
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 - Alternative to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
+- Alternative to [Category list with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/category-list-with-search.md) in Mileage and transaction rules: Press the category in a row, type two letters and choose; the likely one is on top.
 
 ## Tested by agents, not by people
 

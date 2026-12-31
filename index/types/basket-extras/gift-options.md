@@ -86,3 +86,6 @@ One column. Wrapping stays three in a row. The preview of the card comes after t
 - [Gifts for several people, by address or link](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/gift-recipients.md): Say who gets which present. Type their address, or let them fill it in by a link.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- Alternative to [Paid add-ons with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/paid-add-ons.md) in Personalised products: Tick extras such as longer straps or wrapping. The button shows the new total.
+- Alternative to [Order note in the cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/order-note.md) in Personalised products: A quiet link in the cart opens a box for words to the shop.
+- Alternative to [Gift message per item](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/gift-message-per-item.md) in Personalised products: Each item can have its own message, shown as it will be printed on a card or slip.

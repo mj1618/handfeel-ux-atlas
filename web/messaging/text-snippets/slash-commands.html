@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slash commands for a bot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  .room { display: flex; flex-direction: column; max-width: 760px; height: 100vh; min-height: 560px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; } .room > h1 { padding: 18px 0 14px; border-bottom: 1px solid var(--line); }
+  .log { flex: 1; min-height: 0; overflow: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 18px; }
+  .m { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 2px 12px; } .m > .ui-avatar { grid-row: span 3; } .m__h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .m p { margin: 0; overflow-wrap: anywhere; }
+  .m.is-you { margin: 0 -12px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); } .only { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; margin-bottom: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .ans { margin-top: 6px; display: grid; gap: 10px; justify-items: start; } .ans .ui-dl { width: min(360px, 100%); } .say { position: relative; padding: 0 0 20px; }
+  .say .ui-control { height: 52px; } .say .ui-input { font-size: var(--fs-16); } .list { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); max-height: 330px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .list[hidden] { display: none; } .list .ui-option { min-height: 44px; } .list code { font: 600 var(--fs-14)/20px var(--font-mono); } .list code span { font-weight: 400; }
+  .help { margin: 6px 4px 0; min-height: 20px; font-size: var(--fs-13); color: var(--text-muted); } .help.is-bad { color: var(--bad); }
+  @media (max-width: 640px) { .room { padding: 0 16px; } .m.is-you { margin: 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="room"><h1 class="ui-title">Orders team</h1><div class="log" id="log" role="log" tabindex="0" aria-label="Messages"></div>
+  <form class="say" id="say" data-ui-foot><div class="ui-listbox list" id="list" role="listbox" aria-label="Commands" hidden></div><div class="ui-control"><input class="ui-input" id="in" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-label="Message to Orders team" aria-describedby="help" placeholder="Message, or / for a command" autocomplete="off" autocapitalize="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></div><p class="help" id="help" role="status"></p></form></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+
+/* ---- this option ---- */
+const STOCK = { 'Paper cups 250 ml': ['1,240', 'Aisle 4'], 'Paper cups 350 ml': ['60', 'Aisle 4'], 'Moving boxes, size M': ['18', 'Aisle 9'], 'Napkins, white': ['3,900', 'Aisle 2'], 'Oven gloves': ['0', 'Aisle 7'] };
+/* A command: what it is called, what it needs, what it does, and the values it can offer. */
+const CMD = [
+  { n: '/stock', a: 'product', d: 'See how many are left and where', of: () => Object.keys(STOCK), run: (v) => { const k = Object.keys(STOCK).find((x) => x.toLowerCase() === v.toLowerCase()); return k && { h: `<b>${k}</b>`, dl: [['In stock', STOCK[k][0]], ['Where', STOCK[k][1]]] }; } },
+  { n: '/invoice', a: 'number or customer', d: 'Show an invoice', of: () => CUST.map((c) => `${c.inv} ${c.name}`), run: (v) => { const c = CUST.find((x) => ui.matches(`${x.inv} ${x.name}`, v)); return c && { h: `<b>${c.inv}</b>, ${esc(c.name)}`, dl: [['Amount', money(c.owed)], ['Was due', c.due]] }; } },
+  { n: '/remind', a: 'when and what', d: 'Get a reminder here', of: () => ['at 3 pm call the driver', 'tomorrow stocktake'], run: (v) => ({ h: `I will remind you: <b>${esc(v)}</b>`, dl: [], own: true }) },
+  { n: '/away', a: '', d: 'Tell the team you are away', run: () => ({ h: 'You are shown as away until you write again.', dl: [], own: true }) },
+  { n: '/help', a: '', d: 'All commands of the bot', run: () => ({ h: CMD.slice(0, 4).map((c) => `<b>${c.n}</b> ${c.d.toLowerCase()}`).join('<br>'), dl: [] }) },
+];
+const inp = $('#in'), list = $('#list'), log = $('#log'); let shutAt = null, timer, last = 0;
+const person = (who, col, text, when) => `<article class="m"><span class="ui-avatar ui-avatar--${col}">${who.split(' ').map((x) => x[0]).join('')}</span><div class="m__h"><b>${who}</b><span class="ui-small ui-muted">${when}</span></div><p>${text}</p></article>`;
+const bot = (r, all, cmd, i) => `<article class="m ${all ? '' : 'is-you'}" data-a="${i}">${all ? '' : `<div class="only">${icon('eye-off', 'sm')}Only you can see this</div>`}<span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span><div class="m__h"><b>Northside bot</b><span class="ui-small ui-muted">${all ? `Malik used ${esc(cmd)}` : 'Now'}</span></div><div class="ans"><p>${r.h}</p>${r.dl.length ? `<dl class="ui-dl ui-dl--start">${r.dl.map(([a, b]) => `<dt>${a}</dt><dd class="ui-num">${b}</dd>`).join('')}</dl>` : ''}${all ? '' : `<div class="ui-row ui-row--wrap">${r.own || cmd === '/help' ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-all>Show to everyone</button>'}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-gone>Dismiss</button></div>`}</div></article>`;
+const nav = ui.listbox(inp, list, { first: true, pick(o) { choose(o); } });
+const parse = () => { const v = inp.value, c = CMD.find((x) => v.toLowerCase() === x.n || v.toLowerCase().startsWith(`${x.n} `)); return { v, c, arg: c ? v.slice(c.n.length).trim() : '', in: c && v.length > c.n.length }; };
+/* First the commands that begin with what was typed, then the values the chosen command can take. */
+function look() {
+  const p = parse(); help(); let h = '';
+  if (p.v[0] === '/' && shutAt !== p.v) { if (p.in) { if (p.c.of) { const l = p.c.of().filter((x) => ui.matches(x, p.arg) && x.toLowerCase() !== p.arg.toLowerCase()).slice(0, 5); h = l.length ? `<div class="ui-listbox__label">${p.c.a[0].toUpperCase() + p.c.a.slice(1)}</div>${l.map((x) => `<div class="ui-option" role="option" data-v="${esc(x)}"><span class="ui-option__text">${p.arg ? ui.mark(x, p.arg) : esc(x)}</span></div>`).join('')}` : ''; } }
+    else { const l = CMD.filter((c) => c.n.startsWith(p.v.toLowerCase())); h = l.length ? `<div class="ui-listbox__label">Northside bot</div>${l.map((c) => `<div class="ui-option" role="option" data-c="${c.n}"><span class="ui-option__text"><code>${c.n}${c.a ? ` <span>${c.a}</span>` : ''}</code></span><span class="ui-option__end">${c.d}</span></div>`).join('')}` : ''; } }
+  list.innerHTML = h; list.hidden = !h; inp.setAttribute('aria-expanded', !!h); nav.refresh();
+}
+function help(t, bad) { const p = parse(); $('#help').classList.toggle('is-bad', !!bad); $('#help').textContent = t || (p.c && p.c.a && p.in ? `${p.c.n} ${p.c.a}. Enter to send.` : ''); }
+function choose(o) { if (list.hidden) return; if (o.dataset.c) { const c = CMD.find((x) => x.n === o.dataset.c); inp.value = c.a ? `${c.n} ` : c.n; last = Date.now(); if (!c.a) { shutAt = inp.value; } look(); inp.focus(); } else { inp.value = `${parse().c.n} ${o.dataset.v}`; shutAt = inp.value; last = Date.now(); look(); help(); inp.focus(); } }
+function put(html) { log.insertAdjacentHTML('beforeend', html); log.scrollTop = log.scrollHeight; }
+function send(now) {
+  const p = parse(), v = p.v.trim(); if (!v) return;
+  if (v[0] === '/') { if (!p.c) { const near = CMD.find((c) => c.n[1] === v[1]?.toLowerCase()); return help(`There is no ${v.split(' ')[0]}.${near ? ` Did you mean ${near.n}?` : ' Type / to see them all.'}`, true); }
+    if (p.c.a && !p.arg) { inp.value = `${p.c.n} `; shutAt = null; look(); return help(`Add the ${p.c.a}.`, true); }
+    const r = p.c.run(p.arg), cmd = v; if (!r) return help(`No ${p.c.a} like “${p.arg}”.`, true); inp.value = ''; shutAt = null; look();
+    const go = () => { $('.is-wait')?.remove(); put(bot(r, false, cmd, 1)); const a = log.lastElementChild; a.r = r; a.cmd = cmd; ui.say('Answer from Northside bot, only you can see it'); }; if (now) return go(); put('<p class="ui-small ui-muted ui-row is-wait" style="margin:0"><span class="ui-spinner ui-spinner--sm"></span>Northside bot is looking</p>'); timer = setTimeout(go, 600); return; }
+  inp.value = ''; put(person('Malik Osei', 2, esc(v), 'Now')); look();
+}
+inp.oninput = () => { shutAt = null; look(); };
+inp.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); shutAt = inp.value; look(); } if (e.key === 'Tab' && !list.hidden && !e.shiftKey && nav.active) { e.preventDefault(); choose(nav.active); } if (e.key === 'Enter' && !list.hidden) { const p = parse(); if (p.in && p.arg && p.c.n === '/remind') { e.preventDefault(); e.stopImmediatePropagation(); send(); } } }, true);
+$('#say').onsubmit = (e) => { e.preventDefault(); if (Date.now() - last > 150) send(); };
+log.onclick = (e) => { const a = e.target.closest('[data-a]'); if (!a) return; if (e.target.closest('[data-all]')) { const d = document.createElement('div'); d.innerHTML = bot(a.r, true, a.cmd); a.replaceWith(d.firstElementChild); inp.focus(); ui.toast('Everyone in Orders team can see it now'); } if (e.target.closest('[data-gone]')) { a.remove(); inp.focus(); } };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); shutAt = null; log.innerHTML = person('Priya Raghunathan', 5, 'Bellbird asks for 500 small cups by Wednesday. Do we have them?', '2:14 pm') + person('Tom Achterberg', 3, 'I am out until three. Malik, can you check?', '2:15 pm'); inp.value = '';
+  if (s === 'default') { inp.value = '/'; look(); } else if (s === 'needs-a-value') { inp.value = '/stock '; look(); } else if (s === 'wrong-command') { inp.value = '/stok'; look(); send(); } else { inp.value = '/stock Paper cups 250 ml'; shutAt = inp.value; send(true); if (s === 'shown-to-everyone') $('[data-all]').click(); } });
+</script>
+</body>
+</html>

@@ -84,3 +84,4 @@ Presents first, then the people below each other. The page behind the link is ma
 - [Gift options with wrap and message](https://mj1618.github.io/handfeel-ux-atlas/index/types/basket-extras/gift-options.md): One switch opens wrapping, a card with your words, and a parcel without prices.
 - [Group order cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/ordering-for-several.md) in Shopping carts: Several people add their own things to one order; one person closes it and pays.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
+- Alternative to [Gift message per item](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-personalisers/gift-message-per-item.md) in Personalised products: Each item can have its own message, shown as it will be printed on a card or slip.

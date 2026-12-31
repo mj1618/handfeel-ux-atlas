@@ -106,12 +106,12 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Seller home page `seller-home-page` | page | 40 | built | `app-home-pages` | 1 of 5 | A seller's or host's day: orders or arrivals, money and to-dos |
 | Shaded period on a chart `shaded-period-on-a-chart` | element | 40 | built | `chart-parts` | 1 of 3 | Marks a stretch of time that matters, such as a sale or an outage |
 | Threshold coloured line `threshold-coloured-line` | component | 40 | built | `chart-parts` | 1 of 2 | A line that changes colour where it goes past a limit |
-| Amount or share switch `amount-or-share-switch` | element | 39 | mapped |  | 0 of 2 | Show numbers or percent of the total |
-| Anomaly markers on a chart `anomaly-markers-on-a-chart` | element | 39 | mapped |  | 1 of 3 | Points out odd values and says what may be behind them |
+| Amount or share switch `amount-or-share-switch` | element | 39 | built | `chart-tools` | 2 of 2 | Show numbers or percent of the total |
+| Anomaly markers on a chart `anomaly-markers-on-a-chart` | element | 39 | built | `chart-tools` | 2 of 3 | Points out odd values and says what may be behind them |
 | Box plot `box-plot` | component | 39 | built | `pattern-charts` | 1 of 3 | Middle, usual range and outliers per group |
-| Chart toolbar `chart-toolbar` | component | 39 | mapped |  | 0 of 3 | Small row of tools over a chart: zoom, save, table, full screen |
+| Chart toolbar `chart-toolbar` | component | 39 | built | `chart-tools` | 1 of 3 | Small row of tools over a chart: zoom, save, table, full screen |
 | Live chart `live-chart` | component | 39 | built | `live-charts` | 3 of 3 | A chart that moves on as new data comes |
-| Radar chart `radar-chart` | component | 39 | mapped |  | 0 of 3 | Several scores of one or a few things on one round shape |
+| Radar chart `radar-chart` | component | 39 | built | `relationship-charts` | 1 of 3 | Several scores of one or a few things on one round shape |
 | Stock dashboard `stock-dashboard` | page | 39 | built | `stock-dashboards` | 5 of 5 | Stock in, out and left, and what runs low |
 | Weekly or monthly digest `weekly-or-monthly-digest` | page | 39 | mapped |  | 1 of 3 | What changed this week or month, on a page or by mail |
 | Click heat map `click-heat-map` | screen | 38 | built | `session-replays` | 4 of 4 | Where people press, look and scroll on a page |
@@ -121,26 +121,26 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Daily sales summary `daily-sales-summary` | screen | 37 | built | `subscription-metrics` | 2 of 2 | End of day: sales, tax, tips, refunds, cash |
 | Dashboard states for new accounts `dashboard-states-for-new-accounts` | component | 37 | mapped |  | 0 of 3 | What a dashboard shows before there is any data |
 | Decomposition tree `decomposition-tree` | component | 37 | reviewed | `analytics-report-pages` | 1 of 2 | Split a number by one cause after another |
-| Diverging bar chart `diverging-bar-chart` | component | 37 | mapped |  | 0 of 2 | Amounts above and below zero or a target |
-| Full-screen chart `full-screen-chart` | component | 37 | mapped |  | 1 of 3 | Opens one chart large, with more tools |
-| Legend with values `legend-with-values` | component | 37 | mapped |  | 0 of 3 | Key as a small table with last, lowest and highest |
+| Diverging bar chart `diverging-bar-chart` | component | 37 | built | `relationship-charts` | 2 of 3 | Amounts above and below zero or a target |
+| Full-screen chart `full-screen-chart` | component | 37 | built | `chart-tools` | 2 of 3 | Opens one chart large, with more tools |
+| Legend with values `legend-with-values` | component | 37 | built | `chart-tools` | 1 of 3 | Key as a small table with last, lowest and highest |
 | Live counter `live-counter` | element | 37 | built | `live-charts` | 2 of 3 | How many people or things there are right now |
-| Normal range behind a line `normal-range-behind-a-line` | component | 37 | mapped |  | 0 of 2 | Shows if a value is outside what is usual for that day |
+| Normal range behind a line `normal-range-behind-a-line` | component | 37 | built | `chart-tools` | 1 of 2 | Shows if a value is outside what is usual for that day |
 | SaaS dashboard `saas-dashboard` | page | 37 | built | `subscription-metrics` | 2 of 2 | Recurring income, churn and sign-ups |
 | Text themes chart `text-themes-chart` | component | 37 | built | `form-responses` | 1 of 2 | What people write about most, with a count and quotes |
 | Wall display `wall-display` | screen | 37 | reviewed | `dashboards` `dashboards-on-tv` | 1 of 2 | Large live figures for a room, no mouse |
-| Attendance dashboard `attendance-dashboard` | page | 36 | mapped |  | 0 of 3 | Who is in, late or away, today and by month |
+| Attendance dashboard `attendance-dashboard` | page | 36 | built | `attendance` | 3 of 3 | Who is in, late or away, today and by month |
 | Auto-refresh control `auto-refresh-control` | element | 36 | built | `live-charts` | 2 of 4 | How often to load again, or pause |
 | Colour scale key `colour-scale-key` | element | 36 | mapped |  | 0 of 3 | Read a value from a shade |
 | Customer report `customer-report` | page | 36 | mapped |  | 0 of 3 | Buyers by orders, spend and last visit |
 | Live shop view `live-visitors` | screen | 36 | built | `live-charts` | 2 of 2 | Who is in the shop now, carts and orders on a map or globe |
 | Quadrant chart `quadrant-chart` | component | 36 | built | `pattern-charts` | 1 of 3 | Place items in four named boxes by two scales |
 | Query builder `query-builder` | screen | 36 | reviewed | `report-builders` | 1 of 5 | Ask a database step by step without code |
-| Sankey diagram `sankey-diagram` | component | 36 | mapped |  | 0 of 3 | Bands show how amounts flow from sources to ends |
+| Sankey diagram `sankey-diagram` | component | 36 | built | `relationship-charts` | 1 of 3 | Bands show how amounts flow from sources to ends |
 | Session replay `session-replay` | screen | 36 | built | `session-replays` | 3 of 3 | Plays back what a visitor did |
 | Social media dashboard `social-media-dashboard` | page | 36 | built | `social-dashboards` | 3 of 3 | Followers, reach and best posts by network |
-| Sales activity report by person `staff-activity-report` | screen | 36 | mapped |  | 0 of 2 | Calls, texts, mails, visits and meetings per person and week, each count opening its list |
-| State timeline `state-timeline` | component | 36 | mapped |  | 0 of 3 | When each thing was up, idle or down, as coloured bars |
+| Sales activity report by person `staff-activity-report` | screen | 36 | built | `attendance` | 2 of 2 | Calls, texts, mails, visits and meetings per person and week, each count opening its list |
+| State timeline `state-timeline` | component | 36 | built | `relationship-charts` | 2 of 3 | When each thing was up, idle or down, as coloured bars |
 | Status monitoring board `status-monitoring-board` | screen | 36 | built | `alert-watch` | 1 of 3 | Every service or place with its state and trend |
 | Uptime bars `uptime-bars` | component | 36 | reviewed | `status-pages` | 1 of 2 | One small bar a day: was the service up |
 | Attribution report `attribution-report` | page | 35 | mapped |  | 0 of 3 | Which channels get credit for a sale |

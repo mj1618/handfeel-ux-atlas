@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift message per item</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 20px; }
+main > *, .g > *, .row > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+
+.line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: start; } .line:first-child { border-top: 0; padding-top: 0; } .line > * { min-width: 0; } .pic { width: 64px; height: 64px; border-radius: var(--r-md); background: oklch(.955 .006 85); display: block; } .line b { font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .wide { grid-column: 2 / -1; }
+.said { white-space: pre-wrap; overflow-wrap: anywhere; } .slip { background: oklch(1 0 0); color: oklch(.2 0 0); border: 1px solid oklch(.86 0 0); box-shadow: var(--shadow); padding: 24px; display: grid; gap: 14px; } .slip .q { color: oklch(.42 0 0); }
+@media (max-width: 640px) { .line { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 12px; } .pic { width: 48px; height: 48px; } }
+/* This option */
+main { max-width: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .left { display: grid; gap: 20px; } .ed { grid-column: 1 / -1; display: grid; gap: 16px; padding: 16px; margin-top: 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .names > *, .ed > * { min-width: 0; } .ed .ui-textarea { min-height: 96px; }
+.desk { display: grid; gap: 16px; padding: 28px; border-radius: var(--r-lg); background: var(--surface-2); position: sticky; top: 16px; } .card { width: min(100%, 340px); justify-self: center; aspect-ratio: 148 / 105; align-content: center; text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.45; } .card.long { font-size: 14px; aspect-ratio: auto; min-height: 240px; } .slip .box { border: 1px solid oklch(.7 0 0); padding: 12px 14px; font-family: Georgia, serif; line-height: 1.5; display: grid; gap: 6px; } .ghost { color: oklch(.45 0 0); font-style: italic; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .desk { padding: 16px; position: static; } } @media (max-width: 640px) { #pay { width: 100%; } .line > .wide { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main><div class="two">
+  <section class="left"><div class="t"><h1 class="big">Your cart</h1><p class="ui-muted">Add a message to anything that is a gift.</p></div><ul id="lines"></ul><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="pay" type="button"></button></div></section>
+  <aside class="desk" id="desk"><h2 class="q" id="cap"></h2><div id="paper"></div></aside>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const PIC = { bag: '<path d="M22 28C21 8 43 8 42 28" fill="none" stroke="oklch(.8 .035 80)" stroke-width="4"/><path d="M14 25H50L53 54H11z" fill="oklch(.91 .035 85)" stroke="oklch(.74 .04 80)"/><path d="M23 41H41" stroke="oklch(.42 .11 255)" stroke-width="4"/>', mug: '<path d="M45 28h4a6 6 0 0 1 0 13h-4" fill="none" stroke="oklch(.5 .08 230)" stroke-width="4"/><path d="M17 20H46V42a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8z" fill="oklch(.55 .09 230)"/><path d="M17 20H46" stroke="oklch(.35 .06 230)" stroke-width="3"/>', candle: '<path d="M22 28H42V54H22z" fill="oklch(.86 .06 60)"/><path d="M32 28V22" stroke="oklch(.3 0 0)" stroke-width="2"/><path d="M32 10q7 8 0 13-7-5 0-13z" fill="oklch(.8 .15 75)"/>' };
+const ITEMS = [{ id: 'bag', n: 'Canvas tote bag', d: 'Printed “Matilda”', p: 44 }, { id: 'mug', n: 'Enamel mug', d: 'Blue', p: 18 }, { id: 'candle', n: 'Beeswax candle', d: '20 cm, set of 2', p: 14 }];
+const pic = id => `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${PIC[id]}</svg>`;
+const MAX = 180, msg = {}; let open = null, draft = null, shown = null;
+const total = () => ITEMS.reduce((s, i) => s + i.p + (msg[i.id]?.on === 'card' ? 3 : 0), 0);
+function paper() {
+  const id = open || shown, m = open ? draft : msg[id], it = ITEMS.find(i => i.id === id); $('desk').hidden = !m; if (!m) return; $('cap').textContent = `Goes with the ${it.n.toLowerCase()}`;
+  const body = `<p>${m.to ? 'Dear ' + esc(m.to) + ',' : '<span class="ghost">Dear ...</span>'}</p><p class="said">${m.text.trim() ? esc(m.text.trim()) : '<span class="ghost">Your message</span>'}</p><p>${esc(m.from)}</p>`;
+  $('paper').innerHTML = m.on === 'card' ? `<div class="slip card${m.text.length > 110 ? ' long' : ''}">${body}</div>` : `<div class="slip"><div class="ui-spread"><b>Packing slip</b><span class="q">No prices</span></div><p>1 × ${it.n}</p><div class="box">${body}</div></div>`;
+}
+const narrow = matchMedia('(max-width: 860px)'); narrow.onchange = () => draw();
+function draw(focus) {
+  document.querySelector('.two').append($('desk'));
+  $('lines').innerHTML = ITEMS.map(i => { const m = msg[i.id], o = open === i.id; return `<li class="line" data-id="${i.id}">${pic(i.id)}<div class="t"><b>${i.n}</b><span class="q">${i.d}</span></div><span class="num">${ui.money(i.p)}</span>${o ? editor(i) : m ? `<div class="wide g" style="gap:8px"><p class="said"><b>To ${esc(m.to || 'them')}:</b> ${esc(m.text)}</p><p class="q">${m.on === 'card' ? 'On a card, +$3.00' : 'On the packing slip, free'}</p><div class="acts"><button class="ui-btn ui-btn--sm" type="button" data-open aria-label="Edit message for ${i.n}">Edit</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-del aria-label="Remove message for ${i.n}">Remove</button></div></div>` : `<div class="wide"><button class="ui-btn ui-btn--sm" type="button" data-open aria-label="Add gift message to ${i.n}"><i data-ui-icon="gift sm"></i>Add gift message</button></div>`}</li>`; }).join('');
+  $('pay').textContent = `Check out, ${ui.money(total())}`; paper(); if (open && narrow.matches) $('ed').lastElementChild.before($('desk')); if (focus) $('lines').querySelector(focus)?.focus();
+}
+function editor(i) { const others = ITEMS.filter(o => o !== i && !msg[o.id]).length; return `<form class="ed" id="ed" novalidate aria-label="Gift message for ${i.n}"><div class="names"><div class="ui-field"><label class="ui-label" for="to">To</label><input class="ui-input" id="to" maxlength="30" autocomplete="off" value="${esc(draft.to)}"></div><div class="ui-field"><label class="ui-label" for="from">From</label><input class="ui-input" id="from" maxlength="30" autocomplete="off" value="${esc(draft.from)}"></div></div>
+  <div class="ui-field"><label class="ui-label" for="text">Message <span class="ui-label__hint" id="left"></span></label><textarea class="ui-textarea" id="text" aria-describedby="err">${esc(draft.text)}</textarea><p class="ui-error" id="err" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>
+  <div class="g" style="gap:8px"><p class="ui-label" id="onl">Printed on</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="onl"><label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="slip"${draft.on === 'slip' ? ' checked' : ''}><span class="ui-choice__text"><span>Packing slip, without prices</span><span class="ui-small ui-muted">Free</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="on" value="card"${draft.on === 'card' ? ' checked' : ''}><span class="ui-choice__text"><span>Folded card</span><span class="ui-small ui-muted">+$3.00</span></span></label></div></div>
+  ${others ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="same"><span>Use it for the other ${others === 1 ? 'item' : others + ' items'} too</span></label>` : ''}
+  <div class="acts"><button class="ui-btn ui-btn--primary">Save message</button><button class="ui-btn ui-btn--ghost" type="button" data-no>Cancel</button></div></form>`; }
+function count() { const n = MAX - $('text').value.length; $('left').textContent = n < 0 ? `${-n} too many` : `${n} left`; }
+function edit(id) { if (open && open !== id && !keep()) return; open = id; draft = { to: '', from: Object.values(msg)[0]?.from || '', text: '', on: 'slip', ...msg[id] }; draw(); count(); $(draft.to ? 'text' : 'to').focus(); $('pay').classList.remove('ui-btn--primary'); }
+function shut(focus) { const id = open; open = draft = null; $('pay').classList.add('ui-btn--primary'); draw(focus ? `[data-id="${id}"] [data-open]` : ''); }
+function bad(t) { setErr(t); $('text').focus(); return false; } function setErr(t) { $('err').hidden = !t; $('err').querySelector('span').textContent = t; $('text').setAttribute('aria-invalid', !!t); }
+// Saves what is written. An empty message that was never touched is simply closed.
+function keep() { if (!draft.text.trim()) { if (!draft.to.trim()) { shut(); return true; } return bad('Write a message, or press Cancel'); } if (draft.text.length > MAX) return bad(`Take ${draft.text.length - MAX} characters away. More does not fit.`); const m = { ...draft, to: draft.to.trim(), from: draft.from.trim(), text: draft.text.trim() }; const same = $('same')?.checked; msg[open] = m; if (same) ITEMS.forEach(i => { if (!msg[i.id]) msg[i.id] = { ...m }; }); shown = open; shut(true); return true; }
+$('lines').addEventListener('input', e => { if (!draft) return; if (e.target.id in draft) draft[e.target.id] = e.target.value; if (e.target.id === 'text') { count(); if (e.target.value.length <= MAX) setErr(''); } if (e.target.name === 'on') draft.on = e.target.value; paper(); });
+$('lines').addEventListener('submit', e => { e.preventDefault(); if (!draft.text.trim()) return bad('Write a message, or press Cancel'); keep(); });
+$('lines').addEventListener('click', e => { const id = e.target.closest('.line')?.dataset.id; if (e.target.closest('[data-open]')) edit(id); if (e.target.closest('[data-no]')) shut(true); if (e.target.closest('[data-del]')) { const old = msg[id]; delete msg[id]; if (shown === id) shown = Object.keys(msg)[0]; draw(`[data-id="${id}"] [data-open]`); ui.toast('Message removed', { action: 'Undo', onAction() { msg[id] = old; shown = id; draw(); } }); } });
+$('lines').addEventListener('focusin', e => { const id = e.target.closest('.line')?.dataset.id; if (!open && msg[id] && shown !== id) { shown = id; paper(); } });
+$('pay').onclick = () => { if (open && !keep()) return; const n = Object.keys(msg).length; ui.toast(n ? `Checkout opens here, with ${n} message${n === 1 ? '' : 's'}` : 'Checkout opens here'); };
+const M = { to: 'Matilda', from: 'Imogen and Dad', text: 'Happy birthday! For swimming, for books, and for everything you find on the way home.', on: 'card' };
+if (ui.state === 'default') { draw(); queueMicrotask(() => { edit('bag'); Object.assign(draft, M); draw(); count(); }); }
+else { if (ui.state === 'saved') { msg.bag = M; msg.candle = { to: 'Theodore', from: 'Imogen', text: 'Thank you for looking after the garden.', on: 'slip' }; shown = 'bag'; } draw(); if (ui.state === 'too-long') queueMicrotask(() => { edit('bag'); Object.assign(draft, M, { text: M.text + ' ' + M.text + ' Love from all of us.' }); draw(); count(); keep(); }); }
+</script>
+</body>
+</html>

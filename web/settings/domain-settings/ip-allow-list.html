@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP allow list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 800px; margin-inline: auto; }
+.sw { display: flex; gap: var(--sp-4); align-items: center; justify-content: space-between; padding: var(--sp-4) 0; border-block: 1px solid var(--line); }
+.sw > span { min-width: 0; }
+.sw b { display: block; font-size: var(--fs-16); line-height: 24px; }
+.nets > li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 140px; gap: 2px var(--sp-4); align-items: center; padding: 10px 0; min-height: 60px; border-bottom: 1px solid var(--line); }
+.nets { border-top: 1px solid var(--line-press); }
+.nets li.me { background: var(--wash-accent); margin-inline: -12px; padding-inline: 12px; }
+.nets b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.nets .ui-muted { display: block; }
+.do { white-space: nowrap; text-align: right; }
+.new { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) 150px; gap: var(--sp-3); align-items: start; padding: var(--sp-4); background: var(--bg); border-radius: var(--r-lg); }
+.new__end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--sp-2); }
+.new__end p { flex: 1 1 220px; min-width: 0; }
+.test { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); align-items: end; }
+.test output { min-height: var(--h-lg); display: flex; align-items: center; gap: 8px; }
+@media (max-width: 640px) { .nets > li { grid-template-columns: minmax(0, 1fr) auto; } .nets > li > :nth-child(2) { grid-column: 1; } .nets .do { grid-column: 2; grid-row: 1 / span 2; } .nets li.me .do { grid-column: 1 / -1; grid-row: auto; margin-top: 6px; } .new, .test { grid-template-columns: minmax(0, 1fr); } .new__end p { flex-basis: 100%; } .new__end p:empty { display: none; } .new__end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>IP allow list</h1></div><p class="ui-pagehead__lead">The networks people can open Harrow Street from</p></header>
+  <div><label class="sw"><span><b id="st"></b><span class="ui-small ui-muted" id="sd"></span></span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on" aria-labelledby="st" aria-describedby="sd"></label>
+    <div class="ui-alert ui-alert--bad" id="guard" role="alert" tabindex="-1" style="margin-top:16px" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title" id="gt"></p><p id="gp"></p></div><button class="ui-btn ui-btn--sm" id="gb"></button></div></div>
+  <section class="ui-stack"><div class="ui-heading"><h2>Allowed networks</h2><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add network</button></div>
+    <div id="box" hidden></div><ul class="nets" id="list"></ul></section>
+  <section class="test"><div class="ui-field"><label class="ui-label" for="t">Would this address get in?</label><input class="ui-input" id="t" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="198.51.100.7"></div><output for="t" id="to"></output></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- Addresses and ranges, IPv4 and IPv6, as [version, first, last] ----
+const ME = '203.0.113.24';
+function num(s) {
+  if (/^\d+(\.\d+){3}$/.test(s)) { const p = s.split('.').map(Number); return p.some(n => n > 255) ? null : [4, p.reduce((a, n) => a * 256n + BigInt(n), 0n)]; }
+  if (!/^[0-9a-f:]+$/i.test(s) || !s.includes(':') || s.split('::').length > 2) return null;
+  const [a, b] = s.split('::').map(x => x ? x.split(':') : []); if (b === undefined ? a.length !== 8 : a.length + b.length > 7) return null;
+  const all = b === undefined ? a : [...a, ...Array(8 - a.length - b.length).fill('0'), ...b]; return all.some(x => !x || x.length > 4) ? null : [6, all.reduce((t, x) => t * 65536n + BigInt(parseInt(x, 16)), 0n)];
+}
+function range(s) { const [ip, bits, more] = s.trim().split('/'), n = num(ip); if (!n || more !== undefined) return null; const w = n[0] === 4 ? 32 : 128; if (bits !== undefined && (!/^\d+$/.test(bits) || +bits > w)) return null; const b = bits === undefined ? w : +bits, size = 1n << BigInt(w - b), first = n[1] / size * size; return { v: n[0], first, last: first + size - 1n, bits: b, w }; }
+const has = (r, s) => { const n = num(s); return !!(r && n && n[0] === r.v && n[1] >= r.first && n[1] <= r.last); };
+const dot = n => [24n, 16n, 8n, 0n].map(k => String((n >> k) & 255n)).join('.');
+const count = r => r.bits === r.w ? '1 address' : r.v === 6 ? 'IPv6 range' : `${(r.last - r.first + 1n).toLocaleString('en-AU')} addresses`;
+const BASE = () => [{ id: 1, note: 'Fitzroy office', ip: '198.51.100.0/24' }, { id: 2, note: 'Company VPN', ip: '192.0.2.10' }, { id: 3, note: 'Pellrowe Accounting, year-end audit', ip: '2001:db8:77:10::/64', until: 'Until Fri 15 January' }];
+const UNTIL = { '': 'Always', day: 'For 24 hours', week: 'For 7 days' };
+let nets, on = false, form = null, serial = 10;
+const covers = (ip, l = nets) => l.find(n => has(range(n.ip), ip));
+function draw() {
+  $('#on').checked = on; $('#st').textContent = on ? 'Only these networks get in' : 'Everyone can sign in from anywhere'; $('#sd').textContent = on ? 'Anyone else sees a page that says to ask an owner' : 'The list below is not in use yet';
+  const mine = covers(ME);
+  $('#list').innerHTML = (mine ? '' : `<li class="me"><b>You are here now</b><span><code>${ME}</code><span class="ui-small ui-muted">Not in the list</span></span><span class="do"><button class="ui-btn" data-a="me">Add my address</button></span></li>`) +
+    nets.map(n => `<li data-id="${n.id}"><b>${esc(n.note || 'No note')}${n === mine ? ' <span class="ui-badge" style="margin-left:4px">You</span>' : ''}</b><span><code>${esc(n.ip)}</code><span class="ui-small ui-muted">${count(range(n.ip))}${n.until ? '. ' + n.until : ''}</span></span><span class="do"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="edit" data-ui-tip="Edit" aria-label="Edit ${esc(n.note || n.ip)}"><i data-ui-icon="edit"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="rm" data-ui-tip="Remove" aria-label="Remove ${esc(n.note || n.ip)}"><i data-ui-icon="trash"></i></button></span></li>`).join('');
+  test();
+}
+const guard = (t, p, b, fn) => { const g = $('#guard'); g.hidden = !t; if (!t) return; $('#gt').textContent = t; $('#gp').textContent = p; $('#gb').textContent = b; $('#gb').onclick = fn; };
+const undo = (text, b) => ui.toast(text, { action: 'Undo', onAction() { nets = b; if (on && !covers(ME)) on = false; draw(); } });
+function turnOn() { on = true; guard(); draw(); $('#on').focus(); ui.toast('Only these networks get in now', { action: 'Undo', ms: 10000, onAction() { on = false; draw(); } }); }
+$('#on').onchange = e => {
+  if (!e.target.checked) { on = false; guard(); draw(); return; }
+  if (covers(ME)) return turnOn();
+  e.target.checked = false; guard('You would lock yourself out', `Your address ${ME} is not in the list.`, 'Add mine and turn on', () => { nets = [{ id: serial++, note: 'My address', ip: ME }, ...nets]; turnOn(); }); $('#gb').focus();
+};
+// ---- One form for adding and editing ----
+function check(ip, self) {
+  if (!ip) return 'Enter an address or a range'; const r = range(ip);
+  if (!r) return /[a-z]\.[a-z]/i.test(ip) ? 'Use the number of the network, not a name' : /-|\*/.test(ip) ? 'Write a range with a slash, such as 198.51.100.0/24' : 'An address looks like 198.51.100.7, a range like 198.51.100.0/24';
+  if (!r.bits) return 'This lets the whole internet in. To do that, turn the list off'; if (r.v === 4 && r.bits < 16) return `This lets in ${count(r)}. The widest range is /16`;
+  const o = nets.find(n => { const x = range(n.ip); return n.id !== self && x.v === r.v && x.first <= r.first && x.last >= r.last; }); return o ? `Already covered by ${o.note || o.ip}` : '';
+}
+function open(n) {
+  form = n ? n.id : 'new'; const b = $('#box'); b.hidden = false; guard();
+  b.innerHTML = `<form class="new" novalidate aria-label="${n ? 'Edit network' : 'Add network'}"><div class="ui-field"><label class="ui-label" for="ip">Address or range</label><input class="ui-input" id="ip" value="${esc(n?.ip || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ie"><p class="ui-error" id="ie" hidden></p></div>
+   <div class="ui-field"><label class="ui-label" for="note">Whose network is it?</label><input class="ui-input" id="note" value="${esc(n?.note || '')}" maxlength="60" placeholder="Fitzroy office"></div>
+   <div class="ui-field"><label class="ui-label" for="un">How long</label><span class="ui-select"><select id="un">${n?.until ? `<option value="keep">${n.until}</option>` : ''}${Object.entries(UNTIL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></span></div>
+   <div class="new__end"><p class="ui-small ui-muted" id="say" aria-live="polite"></p><button type="button" class="ui-btn" data-a="no">Cancel</button><button class="ui-btn ui-btn--primary">${n ? 'Save network' : 'Add to list'}</button></div></form>`;
+  const ip = $('#ip'), err = m => { const e = $('#ie'); e.hidden = !m; e.innerHTML = m ? ui.icon('alert', 'sm') + `<span>${esc(m)}</span>` : ''; m ? ip.setAttribute('aria-invalid', 'true') : ip.removeAttribute('aria-invalid'); };
+  const say = () => { const r = range(ip.value); $('#say').textContent = r && r.bits ? (r.v === 4 && r.bits < 32 ? `${count(r)}, ${dot(r.first)} to ${dot(r.last)}` : count(r)) : ''; };
+  ip.oninput = () => { say(); if (ip.getAttribute('aria-invalid')) err(check(ip.value.trim(), n?.id)); }; ip.onchange = () => ip.value.trim() && err(check(ip.value.trim(), n?.id)); say();
+  $('.new').onsubmit = e => { e.preventDefault(); const v = ip.value.trim(), m = check(v, n?.id); err(m); if (m) return ip.focus();
+    const was = nets, k = $('#un').value, D = ui.date, until = k === 'keep' ? n.until : k ? 'Until ' + D.DAYS[D.addDays(D.today(), k === 'day' ? 1 : 7).getDay()].slice(0, 3) + ' ' + D.text(D.addDays(D.today(), k === 'day' ? 1 : 7), false) : '';
+    const x = { id: n?.id || serial++, ip: v, note: $('#note').value.trim(), until }, next = n ? nets.map(o => o.id === n.id ? x : o) : [x, ...nets];
+    if (on && !covers(ME, next)) return err(`Your own address ${ME} would be out. Add it first`); nets = next; shut(); draw(); $(`[data-id="${x.id}"] [data-a=edit]`).focus(); undo(n ? 'Network saved' : 'Network added', was); };
+  $('.new').onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); back(); } }; ip.focus();
+}
+const shut = () => { form = null; $('#box').hidden = true; $('#box').innerHTML = ''; };
+const back = () => { const id = form; shut(); ($(`[data-id="${id}"] [data-a=edit]`) || $('#add')).focus(); };
+$('#add').onclick = () => open();
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const n = nets.find(x => x.id == b.closest('li')?.dataset.id), was = nets;
+  if (b.dataset.a === 'no') back(); if (b.dataset.a === 'edit') open(n);
+  if (b.dataset.a === 'me') { nets = [{ id: serial++, note: 'My address', ip: ME }, ...nets]; guard(); draw(); $('#on').focus(); undo('Your address is in the list', was); }
+  if (b.dataset.a === 'rm') { const next = nets.filter(x => x !== n); if (on && !covers(ME, next)) { guard('You would lock yourself out', `You are using ${n.note || n.ip} right now.`, 'Turn the list off', () => { on = false; guard(); draw(); $('#on').focus(); }); $('#guard').focus(); return; } nets = next; guard(); draw(); ($('#list [data-a=rm]') || $('#add')).focus(); undo(`${n.note || n.ip} removed`, was); }
+});
+function test() { const v = $('#t').value.trim(), o = $('#to'); if (!v) { o.textContent = ''; return; } if (!num(v)) { o.textContent = 'Enter one full address'; return; } const n = covers(v); o.innerHTML = n ? `${ui.icon('check')}<span><b>Yes</b>, through ${esc(n.note || n.ip)}</span>` : on ? `${ui.icon('x')}<span><b>No</b>, no network in the list has it</span>` : `${ui.icon('x')}<span><b>Not once the list is on</b></span>`; }
+$('#t').oninput = test;
+document.addEventListener('ui:state', () => { const s = ui.state; nets = BASE(); on = false; shut(); guard(); $('#t').value = '';
+  if (s === 'on') { nets.unshift({ id: 9, note: 'Imogen at home', ip: ME }); on = true; $('#t').value = '198.51.100.7'; } if (s === 'empty') nets = [];
+  draw(); if (s === 'own-address-missing') { $('#on').checked = true; $('#on').onchange({ target: $('#on') }); } if (s === 'too-wide') { open(); $('#ip').value = '0.0.0.0/0'; $('#ip').onchange(); } });
+</script>
+</body>
+</html>

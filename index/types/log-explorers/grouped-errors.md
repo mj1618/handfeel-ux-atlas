@@ -89,6 +89,7 @@ Each error is a card: title, place, trend, people hit, since and owner. On the p
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/sync-errors-by-reason.md) in Integrations, API keys and webhooks: Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - Alternative to [Error page with stack trace](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/stack-trace.md) in Error pages and deployments: The failing line of code with its values, who was hit, and the change it came from.
+- Alternative to [Sandbox with test scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/test-scenarios.md) in API explorers: Pick the result you want to see, such as a declined card, and run the request that causes it.
 
 ## Tested by agents, not by people
 

@@ -71,6 +71,6 @@ A notification with amount and shop, answered right there: Approve or Not me. Be
 
 ## Often used with it
 
-[Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md)
+[Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Mileage and transaction rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=company-cards. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-cards.json

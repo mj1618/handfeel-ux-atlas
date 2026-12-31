@@ -79,3 +79,4 @@ The list stands under the chart, each part 44 px high. The menu comes up from be
 - [Drill-through menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/drill-through-menu.md): Press a bar for a menu: see its records, zoom in to days, or break it down.
 - [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
 - Alternative to [Compare two selections](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/compare-two-selections.md) in Filters: Set filters for A and for B, and read both side by side in one table and one chart.
+- Alternative to [Measure menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/measure-menu.md) in Chart tools and marks: The chart’s title is a menu: choose another measure, or show it as percent.

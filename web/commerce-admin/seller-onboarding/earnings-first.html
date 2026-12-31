@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings calculator before sign-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { max-width: 1040px; margin-inline: auto; padding: 40px 32px 72px; } main > *, .stack > *, .two > * { min-width: 0; }
+h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+@media (max-width: 640px) { .top { padding: 8px 16px; } main { padding: 24px 16px 56px; } h1 { font-size: 24px; line-height: 32px; } }
+/* This option */
+main { max-width: 1040px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 80px; align-items: start; } .set { grid-column: 2; grid-row: 1 / span 2; } .sums { display: grid; gap: 20px; }
+.fig { font-size: 60px; line-height: 64px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .say { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.res { display: grid; gap: 24px; } .set { display: grid; gap: 28px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); } .set output { font-weight: var(--fw-strong); color: var(--text); font-size: var(--fs-16); } .set .ui-label { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.ui-totals { margin: 0; width: 100%; } form { display: grid; gap: 20px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .two > * { grid-column: auto; grid-row: auto; } .set { padding: 20px 16px; gap: 24px; } .fig { font-size: 48px; line-height: 52px; } .res .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark"><i data-ui-icon="store sm"></i></span>Harbour Market</span><a class="ui-btn ui-btn--ghost" href="#x">Sign in</a></header>
+<main>
+<div class="two" id="calc">
+  <section class="res" aria-label="What you could earn"><div><h1 class="say" id="say">You could earn about</h1><p class="fig" id="fig"></p><p class="lead" id="per"></p></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="start">Start selling</button></div></section>
+  <section class="set" aria-label="Your products">
+    <div class="ui-field"><label class="ui-label" for="cat">What do you sell?</label><span class="ui-select"><select id="cat"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="pr">Usual price <output for="pr" data-text="${}"></output></label><input class="ui-range" type="range" id="pr" min="10" max="400" step="5"></div>
+    <div class="ui-field"><label class="ui-label" for="n">Products you list <output for="n"></output></label><input class="ui-range" type="range" id="n" min="1" max="60"></div>
+  </section>
+  <section class="sums" aria-label="How we get there"><dl class="ui-totals" id="tot"></dl><p class="q" id="src"></p></section>
+</div>
+<section id="join" hidden class="stack" style="max-width:480px;gap:28px"><div><h1 tabindex="-1">Start your shop</h1><p class="lead" id="keep"></p></div>
+  <form novalidate id="f"><div class="ui-field"><label class="ui-label" for="shopn">Shop name</label><input class="ui-input" id="shopn" autocomplete="organization"></div><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="email"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Create my shop</button><button class="ui-btn ui-btn--lg" type="button" id="back">Back to the figures</button></div><p class="q">Free until you sell. We ask for ID and bank account before the first payout.</p></form></section>
+<section id="done" hidden class="stack" style="max-width:480px;gap:24px"><div><h1 tabindex="-1" id="dh"></h1><p class="lead">Confirm your email, then add your first product.</p></div><dl class="ui-dl ui-dl--rows" id="ds"></dl><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="first">Add my first product</button></div></section>
+</main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const D = ui.date, today = D.today(), MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const day = (n) => { const d = D.addDays(today, n); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; };
+  /** Shows or clears the error under a field. True when the field is fine. */
+  const field = (input, message) => { const f = input.closest('.ui-field'); let e = $('.ui-error', f); if (message && !e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = input.id + '-e'; f.append(e); } if (e) { e.hidden = !message; e.innerHTML = message ? ui.icon('alert', 'sm') + '<span>' + ui.escape(message) + '</span>' : ''; } if (message) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', e.id); } else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); } return !message; };
+  /* sold: how many times one listed product sells in a month, in the middle of comparable shops; p: usual price */
+  const C = { home: { t: 'Bedding and towels', sold: .42, p: 90, n: 212 }, light: { t: 'Lamps and lighting', sold: .3, p: 130, n: 148 }, kitchen: { t: 'Kitchen and table', sold: .55, p: 45, n: 304 }, garden: { t: 'Garden furniture', sold: .16, p: 240, n: 86 }, piano: { t: 'Musical instruments', sold: 0, p: 200, n: 7 } };
+  $('#cat').innerHTML = Object.entries(C).map(([k, c]) => '<option value="' + k + '">' + c.t + '</option>').join('');
+  const W = (n) => '$' + Math.round(n).toLocaleString('en-AU'), near = (n) => Math.round(n / (n > 1000 ? 50 : 10)) * (n > 1000 ? 50 : 10);
+  function draw() { const c = C[$('#cat').value], p = +$('#pr').value, n = +$('#n').value, few = c.n < 30;
+    /* dearer than usual sells slower, cheaper a little faster */
+    const units = few ? 1 : n * c.sold * Math.min(1.5, Math.pow(c.p / p, .6)), sales = units * p, fee = sales * .08, pay = sales * .02 + units * .3, own = sales - fee - pay;
+    $('#say').textContent = few ? 'From one sale you keep' : 'You could earn about'; $('#fig').textContent = few ? ui.money(own) : W(near(own));
+    $('#per').textContent = few ? 'after our fees, at a price of ' + W(p) : 'a month after our fees, before delivery and what the goods cost you';
+    $('#tot').innerHTML = '<dt>' + (few ? 'One sale' : 'About ' + Math.max(1, Math.round(units)) + (Math.round(units) > 1 ? ' sales' : ' sale') + ' of ' + W(p)) + '</dt><dd>' + (few ? ui.money(sales) : W(sales)) + '</dd><dt>Harbour Market, 8%</dt><dd>' + (few ? ui.money(-fee) : '\u2212' + W(fee)) + '</dd><dt>Card payments, 2% and 30c</dt><dd>' + (few ? ui.money(-pay) : '\u2212' + W(pay)) + '</dd><div class="ui-totals__sum"><dt>You keep</dt><dd>' + (few ? ui.money(own) : W(own)) + '</dd></div>';
+    $('#src').textContent = few ? 'Only ' + c.n + ' shops here sell ' + c.t.toLowerCase() + ', too few for an honest monthly figure.' : 'Based on ' + c.n + ' shops with ' + c.t.toLowerCase() + ', last 12 months. Half of them earned between ' + W(near(own * .55)) + ' and ' + W(near(own * 1.7)) + '. New shops usually need 3 months to get there.';
+    clearTimeout(draw.t); draw.t = setTimeout(() => ui.say($('#say').textContent + ' ' + $('#fig').textContent), 700); }
+  const only = (id) => { for (const x of ['calc', 'join', 'done']) $('#' + x).hidden = x !== id; if (id !== 'calc') { $('#' + id + ' h1').focus({ preventScroll: true }); ui.settle($('#' + id)); } scrollTo(0, 0); };
+  function join() { $('#keep').textContent = C[$('#cat').value].t + ' at about ' + W($('#pr').value) + '. We keep these for your first product.'; only('join'); }
+  function made() { $('#dh').textContent = $('#shopn').value.trim() + ' is yours'; $('#ds').innerHTML = [['Address', 'harbourmarket.example/' + $('#shopn').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')], ['Sells', C[$('#cat').value].t], ['Price to start from', W($('#pr').value)]].map((r) => '<div><dt>' + r[0] + '</dt><dd>' + ui.escape(r[1]) + '</dd></div>').join(''); only('done'); }
+  $('#start').onclick = join; $('#back').onclick = () => { only('calc'); $('#start').focus({ preventScroll: true }); }; $('#first').onclick = () => ui.toast('This opens the product form with ' + W($('#pr').value) + ' filled in');
+  $('#cat').onchange = () => { $('#pr').value = C[$('#cat').value].p; $('#pr').dispatchEvent(new Event('input', { bubbles: true })); }; for (const x of ['#pr', '#n']) $(x).addEventListener('input', draw);
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const ok = field($('#shopn'), $('#shopn').value.trim().length > 2 ? '' : 'Use at least 3 letters') & field($('#mail'), /^\S+@\S+\.\S+$/.test($('#mail').value.trim()) ? '' : 'Write it like name@shop.example'); if (ok) made(); else $('[aria-invalid]').focus(); });
+  $('#f').addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) field(e.target, ''); });
+  document.addEventListener('ui:state', () => { const s = ui.state; $('#cat').value = s === 'too-few-shops' ? 'piano' : 'home'; $('#pr').value = s === 'too-few-shops' ? 200 : 90; $('#n').value = 25; queueMicrotask(() => { for (const x of ['#pr', '#n']) $(x).dispatchEvent(new Event('input', { bubbles: true })); }); draw(); if (s === 'sign-up') join(); else if (s === 'shop-created') { $('#shopn').value = 'Rahimi Homeware'; $('#mail').value = 'nadia@rahimi.example'; made(); } else only('calc'); });
+})();
+</script>
+</body>
+</html>

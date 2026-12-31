@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle to search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the shop: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .pic { display: block; flex: none; width: 56px; height: 56px; border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; } .pic svg { display: block; width: 100%; height: 100%; }
+  .hits { display: grid; gap: var(--sp-4); min-width: 0; } .hits h2 { margin: 0; }
+  .top { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--sp-4); align-items: center; } .top .pic { width: 132px; height: 132px; border-radius: var(--r-lg); }
+  .top__t { display: grid; gap: 4px; justify-items: start; } .top__t p { margin: 0; } .top__t b { font-size: var(--fs-16); } .top__t .ui-btn { margin-top: 6px; }
+  .more { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .more li { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .more .ui-two { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .top { grid-template-columns: 96px minmax(0, 1fr); } .top .pic { width: 96px; height: 96px; } }
+  /* ---- this option ---- */
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; transition: max-width var(--dur-2); } .page h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 16px; }
+  .page .room { display: block; width: 100%; height: auto; border-radius: var(--r-lg); } .page p { font-size: var(--fs-16); line-height: 1.65; max-width: 64ch; }
+  .head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  .veil { position: fixed; inset: 0; z-index: 20; cursor: crosshair; touch-action: none; background: oklch(.2 .02 260 / .16); box-shadow: inset 0 0 0 3px var(--accent); outline: 0; user-select: none; -webkit-user-select: none; } .veil[hidden] { display: none; }
+  .veil > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .veil > svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .tip { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 16px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-14); white-space: nowrap; } .tip button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
+  .key { position: absolute; padding: 0; border: 0; border-radius: 10px; background: none; pointer-events: none; } .key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .res { position: fixed; z-index: 21; right: 24px; top: 24px; width: 380px; max-height: calc(100vh - 48px); box-sizing: border-box; overflow: auto; padding: 20px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .res[hidden] { display: none; } .res .ui-spread { flex-wrap: nowrap; }
+  body.is-open .page { max-width: 660px; margin-left: max(24px, calc((100vw - 660px - 404px - 60px) / 2)); }
+  @media (max-width: 1120px) { body.is-open .page { max-width: 760px; margin: 0 auto; } .res { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 50vh; border-radius: var(--r-lg) var(--r-lg) 0 0; } body.is-open .page { padding-bottom: 52vh; } }
+  @media (max-width: 640px) { .page { padding: 16px 16px 40px; } .res { padding: 16px; } .res .top { grid-template-columns: 84px minmax(0, 1fr); } .res .top .pic { width: 84px; height: 84px; } .tip { font-size: var(--fs-13); } .tip button { width: 44px; height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<article class="page"><div class="head"><h1>A reading corner in a small flat</h1><button class="ui-btn" type="button" id="on" data-ui-key="mod+j" aria-label="Circle to search"><i data-ui-icon="search"></i>Circle</button></div>
+  <div id="pic"></div>
+  <p>Two square metres are enough. Put the <span data-word="wool blend">wool blend</span> chair with its back to the wall, and the lamp behind your shoulder, so that light falls on the page and not in your eyes. A lamp of <span data-word="2700 K">2700 K</span> gives the warm light of an evening. The table only has to hold a cup and a book.</p></article>
+<div class="veil" id="veil" tabindex="0" role="group" aria-label="Circle a thing to search for it. Tab goes from thing to thing, Escape ends" hidden><svg aria-hidden="true"><path id="l1" stroke="oklch(1 0 0)" stroke-width="9"/><path id="l2" stroke="var(--accent)" stroke-width="4.5"/></svg><div id="keys"></div><div class="tip" id="tip"><span>Draw round anything</span><button type="button" id="off" aria-label="End"><i data-ui-icon="x"></i></button></div></div>
+<section class="res hits" id="res" aria-label="What you circled" hidden></section>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the shop: furniture and lamps. The same products and pictures in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui, usd = (n) => `$${n.toLocaleString('en-AU')}`;
+const ok = (l, c, h) => `oklch(${l} ${c} ${h})`, WOOD = ok(.62, .07, 65), DARK = ok(.36, .02, 60);
+const HUE = { olive: [.55, .06, 125], rust: [.58, .11, 45], blue: [.52, .07, 245], grey: [.68, .01, 260], cream: [.9, .03, 90], white: [.95, .01, 90], black: [.34, .01, 260], oak: [.72, .07, 75], green: [.5, .07, 160] };
+const tone = ([l, c, h], d = 0) => ok((l + d).toFixed(2), c, h);
+/* Every picture is drawn in a square of 120. */
+const DRAW = {
+  chair(c, k) { const m = HUE[c], a = tone(m), b = tone(m, -.07), t = tone(m, .06), low = k === 'low', wing = k === 'wing';
+    return `<path d="M30 90l-4 20M90 90l4 20" stroke="${WOOD}" stroke-width="4.5" stroke-linecap="round"/>` + (wing ? `<path d="M30 74V26q0-13 13-13h34q13 0 13 13v48z" fill="${b}"/><path d="M30 60V26q0-11 9-12v52zM90 60V26q0-11-9-12v52z" fill="${a}"/>` : `<path d="M26 74V${low ? 48 : 40}q0-${low ? 14 : 22} 34-${low ? 14 : 22}t34 ${low ? 14 : 22}v${low ? 26 : 34}z" fill="${b}"/>`) + `<rect x="22" y="74" width="76" height="20" rx="6" fill="${b}"/><rect x="28" y="62" width="64" height="19" rx="8" fill="${t}"/><rect x="14" y="56" width="17" height="37" rx="8" fill="${a}"/><rect x="89" y="56" width="17" height="37" rx="8" fill="${a}"/>`; },
+  lamp(c, k) { const s = tone(HUE[c]), m = k === 'arc' ? DARK : ok(.7, .09, 85), l = `stroke="${m}" stroke-width="2.6" fill="none" stroke-linecap="round"`, sh = (x, y) => `<path d="M${x - 17} ${y}h34l9 26h-52z" fill="${s}"/><path d="M${x - 26} ${y + 26}h52l-1-4h-50z" fill="${tone(HUE[c], -.08)}"/>`;
+    return k === 'arc' ? `<ellipse cx="32" cy="110" rx="17" ry="3.4" fill="${m}"/><path d="M32 110V48q0-36 32-36 24 0 24 22" ${l}/><path d="M68 46a20 14 0 0 1 40 0z" fill="${s}"/>` : k === 'tripod' ? `<path d="M60 44v26M60 62l-20 48M60 62l20 48M60 62l3 45" ${l}/>${sh(60, 14)}` : k === 'table' ? `<ellipse cx="60" cy="84" rx="19" ry="22" fill="${tone(HUE.green)}"/><path d="M60 62V48" ${l}/>${sh(60, 24)}` : `<ellipse cx="60" cy="110" rx="17" ry="3.4" fill="${m}"/><path d="M60 110V38" ${l}/>${sh(60, 12)}`; },
+  table(c, k) { const a = tone(HUE[c]), b = tone(HUE[c], -.12), top = (x, y, r) => `<ellipse cx="${x}" cy="${y + 4}" rx="${r}" ry="7" fill="${b}"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="7" fill="${a}"/>`;
+    return k === 'shelf' ? `<path d="M28 44v66M92 44v66" stroke="${b}" stroke-width="5"/><rect x="28" y="80" width="64" height="5" fill="${b}"/><rect x="22" y="38" width="76" height="8" rx="2" fill="${a}"/>` : k === 'nest' ? `<path d="M22 46l-4 64M70 46l4 64" stroke="${b}" stroke-width="4"/>${top(46, 42, 32)}<path d="M62 70l-3 40M100 70l3 40" stroke="${b}" stroke-width="4"/>${top(82, 66, 25)}` : `<path d="M38 50l-8 60M82 50l8 60M60 52v58" stroke="${b}" stroke-width="4.5" stroke-linecap="round"/>${top(60, 46, 38)}`; },
+  pot(c) { const g = tone(HUE.green), d = tone(HUE.green, -.08); return `<path d="M60 74Q56 40 36 26q2 30 24 48M60 74q0-40 20-56 4 32-20 56" fill="${g}"/><path d="M60 76Q46 56 22 54q12 22 38 22M60 76q12-22 38-22-10 22-38 22" fill="${d}"/><path d="M38 74h44l-6 36H44z" fill="${tone(HUE[c])}"/><path d="M36 70h48v8H36z" fill="${tone(HUE[c], -.07)}"/>`; },
+  rug(c) { return `<path d="M26 46h68l20 40H6z" fill="${tone(HUE[c])}"/><path d="M32 52h56l14 28H18z" fill="none" stroke="${tone(HUE[c], -.14)}" stroke-width="2.4"/><path d="M42 60h36l6 12H36z" fill="none" stroke="${tone(HUE[c], -.14)}" stroke-width="2"/>`; },
+};
+const KIND = { chair: 'Armchair', lamp: 'Floor lamp', table: 'Side table', pot: 'Plant pot', rug: 'Rug' };
+const P = [
+  ['alma', 'chair', 'Alma armchair', 549, 'olive', 'round', '78 cm wide, wool blend', 78, 4], ['perrin', 'chair', 'Perrin reading chair', 420, 'blue', 'round', '70 cm wide, cotton', 70, 3], ['kester', 'chair', 'Kester low armchair', 489, 'rust', 'low', '82 cm wide, corduroy', 82, 9], ['tamar', 'chair', 'Tamar wing chair', 690, 'grey', 'wing', '74 cm wide, wool', 74, 5],
+  ['arden', 'lamp', 'Arden floor lamp', 189, 'cream', 'floor', '156 cm high, dims', 38, 3], ['marlow', 'lamp', 'Marlow tripod lamp', 129, 'white', 'tripod', '148 cm high, does not dim', 48, 2], ['tilda', 'lamp', 'Tilda arc lamp', 259, 'black', 'arc', '190 cm high, dims', 95, 6], ['wren', 'lamp', 'Wren table lamp', 79, 'cream', 'table', '52 cm high, does not dim', 30, 2],
+  ['corin', 'table', 'Corin side table', 145, 'oak', 'round', '45 cm across, solid oak', 45, 4], ['edda', 'table', 'Edda table with shelf', 98, 'white', 'shelf', '40 cm wide, painted', 40, 3], ['halden', 'table', 'Halden nesting tables', 210, 'oak', 'nest', 'Two tables, 60 and 40 cm', 60, 8],
+  ['terra', 'pot', 'Terra plant pot', 38, 'rust', '', '24 cm across, clay', 24, 2], ['fenn', 'pot', 'Fenn plant pot', 45, 'white', '', '28 cm across, glazed', 28, 2],
+  ['sable', 'rug', 'Sable wool rug', 340, 'cream', '', '170 by 240 cm', 170, 5], ['dune', 'rug', 'Dune flat rug', 220, 'grey', '', '160 by 230 cm', 160, 4],
+].map(([id, kind, name, price, colour, shape, fact, width, days]) => ({ id, kind, name, price, colour, shape, fact, width, days }));
+const by = (id) => P.find((p) => p.id === id);
+const pic = (p) => `<span class="pic"><svg viewBox="0 0 120 120" aria-hidden="true">${DRAW[p.kind](p.colour, p.shape)}</svg></span>`;
+const come = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `Arrives ${ui.date.text(d, false)}`; };
+/* The basket: one press puts it in, the toast takes it out again. */
+const basket = new Set();
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const id = b.dataset.add, had = basket.has(id); had ? basket.delete(id) : basket.add(id); marks(); ui.toast(had ? `${by(id).name} is out of your basket` : `${by(id).name} is in your basket`, { action: 'Undo', onAction() { had ? basket.add(id) : basket.delete(id); marks(); } }); });
+const face = (id, big) => { const has = basket.has(id); return big ? (has ? `${icon('check')}In your basket` : big === 'name' ? `Add ${esc(by(id).name)}` : 'Add to basket') : icon(has ? 'check' : 'plus'); };
+function marks() { $$('[data-add]').forEach((b) => { const big = b.dataset.big; b.innerHTML = face(b.dataset.add, big); b.setAttribute('aria-pressed', basket.has(b.dataset.add)); b.classList.toggle('ui-btn--done', basket.has(b.dataset.add)); if (big && !('second' in b.dataset)) b.classList.toggle('ui-btn--primary', !basket.has(b.dataset.add)); }); }
+const addBtn = (p, big, main = true) => `<button class="ui-btn ${basket.has(p.id) ? 'ui-btn--done' : big && main ? 'ui-btn--primary' : ''} ${big ? '' : 'ui-btn--icon'}" type="button" data-add="${p.id}" ${big ? `data-big="${big === true ? 'yes' : big}"${main ? '' : ' data-second'}` : `aria-label="Add ${esc(p.name)} to the basket"`} aria-pressed="${basket.has(p.id)}">${face(p.id, big)}</button>`;
+/* A list of finds: the closest one large, the rest in rows. */
+const finds = (list, tag = 'Closest match', why = (p) => p.fact) => `<div class="top">${pic(list[0])}<div class="top__t"><p class="ui-small ui-muted">${tag}</p><b>${esc(list[0].name)}</b><p>${usd(list[0].price)}</p><p class="ui-small ui-muted">${esc(why(list[0]))}</p>${addBtn(list[0], true)}</div></div>${list.length > 1 ? `<ul class="more">${list.slice(1, 4).map((p) => `<li>${pic(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(why(p))}</small></span><span class="ui-num">${usd(p.price)}</span>${addBtn(p)}</li>`).join('')}</ul>` : ''}`;
+/* Words added to a search: a colour, "under 300", "cheaper". */
+function narrow(list, words) { const w = words.toLowerCase(), c = Object.keys(HUE).find((k) => w.includes(k)), n = +(w.match(/(?:under|below|max|up to)\s*\$?(\d+)/) || [])[1]; let r = list.filter((p) => (!c || p.colour === c) && (!n || p.price <= n)); if (/cheap/.test(w)) r = [...r].sort((a, b) => a.price - b.price); return { list: r, known: !!(c || n || /cheap/.test(w)) }; }
+/* ---- the room in the photo, and where each thing stands in it ---- */
+const ROOM = [['rug', 'rug', 'sable', 176, 238, 310], ['pot', 'pot', 'terra', 20, 214, 150], ['table', 'table', 'corin', 142, 238, 128], ['chair', 'chair', 'alma', 236, 160, 208], ['lamp', 'lamp', 'arden', 400, 84, 272]].map(([id, kind, match, x, y, s]) => ({ id, kind, match, x, y, s }));
+const EDGE = { chair: [14, 18, 92, 94], lamp: [32, 10, 56, 104], table: [20, 38, 80, 74], pot: [20, 18, 80, 93], rug: [6, 46, 108, 40] };
+ROOM.forEach((o) => { const [a, b, w, h] = EDGE[o.kind], k = o.s / 120; o.box = [o.x + a * k, o.y + b * k, w * k, h * k]; o.p = by(o.match); });
+const W = 640, H = 440;
+const roomArt = () => `<svg class="room" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo of a living room corner with an armchair, a floor lamp, a side table, a plant and a rug"><rect width="${W}" height="${H}" fill="${ok(.93, .015, 85)}"/><rect y="346" width="${W}" height="94" fill="${ok(.8, .045, 70)}"/><path d="M0 346h${W}M0 376h${W}M0 410h${W}" stroke="${ok(.74, .05, 70)}"/><rect x="56" y="44" width="136" height="168" fill="${ok(.97, .005, 90)}"/><rect x="66" y="54" width="54" height="148" fill="${ok(.87, .04, 230)}"/><rect x="128" y="54" width="54" height="148" fill="${ok(.89, .035, 230)}"/><rect x="268" y="52" width="92" height="74" fill="${ok(.98, .005, 90)}" stroke="${WOOD}" stroke-width="4"/><path d="M276 118l24-30 18 20 12-14 22 24z" fill="${ok(.66, .05, 160)}"/>${ROOM.map((o) => `<svg x="${o.x}" y="${o.y}" width="${o.s}" height="${o.s}" viewBox="0 0 120 120">${DRAW[o.kind](o.p.colour, o.p.shape)}</svg>`).join('')}</svg>`;
+const alike = (kind, first) => { const f = by(first), l = P.filter((p) => p.kind === kind && p !== f); return [f, ...l]; };
+/* The thing a drawn box means: the one it covers best. */
+const share = ([ax, ay, aw, ah], [bx, by_, bw, bh]) => { const w = Math.min(ax + aw, bx + bw) - Math.max(ax, bx), h = Math.min(ay + ah, by_ + bh) - Math.max(ay, by_); return w > 0 && h > 0 ? w * h / (aw * ah + bw * bh - w * h) : 0; };
+const meant = (b) => { const l = ROOM.map((o) => [share(b, o.box), o]).sort((a, c) => c[0] - a[0]); return l[0][0] > .12 ? l[0][1] : null; };
+
+/* ---- this option ---- */
+const WORDS = { 'wool blend': ['Wool blend', 'Wool mixed with another fibre, often nylon. It wears better than pure wool and costs less.', ['alma', 'tamar']], '2700 K': ['2700 K', 'The colour of the light, in kelvin. 2700 is warm like an old bulb. 4000 is the neutral light of an office.', ['arden', 'tilda']] };
+$('#pic').innerHTML = roomArt(); const veil = $('#veil'), res = $('#res');
+let pts = [], chosen = null, on = false;
+/* Everything that can be circled, with its place on the screen now. */
+function things() { const r = $('#pic .room').getBoundingClientRect(), k = r.width / W; return [...ROOM.map((o) => ({ o, name: KIND[o.kind], b: [r.left + o.box[0] * k, r.top + o.box[1] * k, o.box[2] * k, o.box[3] * k] })), ...$$('[data-word]').map((w) => { const q = w.getBoundingClientRect(); return { w: w.dataset.word, name: w.dataset.word, b: [q.left - 4, q.top - 5, q.width + 8, q.height + 10] }; })]; }
+function mode(v) { on = v; veil.hidden = !v; if (!v) { close(); $('#on').focus({ preventScroll: true }); } else { line([]); $('#tip').hidden = false; keys(); veil.focus({ preventScroll: true }); ui.say('Draw round anything, or press Tab to go from thing to thing'); } }
+function keys() { $('#keys').innerHTML = things().map((t, i) => `<button class="key" type="button" data-i="${i}" aria-label="Search for ${esc(t.name)}" style="left:${t.b[0]}px;top:${t.b[1]}px;width:${t.b[2]}px;height:${t.b[3]}px"></button>`).join(''); }
+function line(p) { const d = p.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(''); $('#l1').setAttribute('d', d); $('#l2').setAttribute('d', d); }
+function close() { res.hidden = true; line([]); chosen = null; document.body.classList.remove('is-open'); }
+function mark() { const t = chosen && things().find((x) => x.name === chosen); if (t) ring(t.b); if (on) keys(); }
+/* The ring that stays, drawn like a pen: once round, and a little past the start. */
+function ring([x, y, w, h]) { const p = []; for (let i = 0; i <= 44; i++) { const a = -2.2 + i / 40 * Math.PI * 2, k = 1 + (i - 20) / 40 * .07; p.push([x + w / 2 + Math.cos(a) * (w * .6 + 8) * k, y + h / 2 + Math.sin(a) * (h * .56 + 8) * k]); } line(p); }
+function open(t) {
+  line([]); chosen = t?.name || null; res.hidden = false; document.body.classList.add('is-open');
+  const head = (h) => `<div class="ui-spread"><h2 class="ui-title">${h}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close">${icon('x')}</button></div>`;
+  if (!t) res.innerHTML = `${head('Nothing found there')}<p style="margin:0">Draw round one whole thing, or tap it.</p>`;
+  else if (t.w) { const [h, x, l] = WORDS[t.w]; res.innerHTML = `${head(h)}<p style="margin:0">${x}</p>${finds(l.map(by), 'In the shop')}`; }
+  else res.innerHTML = head(`${KIND[t.o.kind]}s like this`) + finds(alike(t.o.kind, t.o.match));
+  $('#tip').hidden = true; const show = () => { if (t?.o && matchMedia('(max-width: 1120px)').matches) { const y = things().find((x) => x.name === chosen)?.b; if (y && y[1] + y[3] > innerHeight / 2) scrollBy({ top: y[1] + y[3] - innerHeight / 2 + 20 }); } mark(); }; show(); setTimeout(show, 220); ui.say(res.innerText.split('\n').slice(0, 4).join(', '));
+}
+/* The line decides: a ring takes the thing it holds, a tap or a scribble the thing under it. */
+function read(p) { const x = p.map((q) => q[0]), y = p.map((q) => q[1]), b = [Math.min(...x), Math.min(...y), Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)], c = [b[0] + b[2] / 2, b[1] + b[3] / 2], all = things(), within = (t) => c[0] > t.b[0] - 6 && c[0] < t.b[0] + t.b[2] + 6 && c[1] > t.b[1] - 6 && c[1] < t.b[1] + t.b[3] + 6;
+  const best = all.map((t) => [share(b, t.b), t]).sort((a, d) => d[0] - a[0])[0]; return best[0] > .15 ? best[1] : all.filter(within).sort((a, d) => a.b[2] * a.b[3] - d.b[2] * d.b[3])[0]; }
+veil.onpointerdown = (e) => { if (e.button || e.target.closest('.tip')) return; close(); pts = [[e.clientX, e.clientY]]; veil.setPointerCapture(e.pointerId); };
+veil.onpointermove = (e) => { if (pts.length) { pts.push([e.clientX, e.clientY]); line(pts); } };
+veil.onpointerup = () => { if (!pts.length) return; const p = pts; pts = []; open(read(p)); }; veil.onpointercancel = () => { pts = []; line([]); };
+veil.addEventListener('wheel', () => { mode(false); }, { passive: true });
+$('#keys').addEventListener('click', (e) => { const b = e.target.closest('.key'); if (b) { open(things()[b.dataset.i]); $('[data-shut]').focus({ preventScroll: true }); } });
+veil.onkeydown = (e) => { if (e.target === veil && e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); $('.key').focus({ preventScroll: true }); } };
+$('#on').onclick = () => mode(true); $('#off').onclick = () => mode(false); res.addEventListener('click', (e) => { if (e.target.closest('[data-shut]')) mode(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) { e.preventDefault(); if (!res.hidden) { close(); $('#tip').hidden = false; keys(); veil.focus({ preventScroll: true }); } else mode(false); } });
+addEventListener('scroll', mark, { passive: true }); new ResizeObserver(mark).observe($('#pic'));
+document.addEventListener('ui:state', () => { const s = ui.state; on = false; veil.hidden = true; close(); line([]); if (s === 'off') return; on = true; veil.hidden = false; $('#tip').hidden = false; keys(); if (s === 'ready') return; if (s === 'nothing-there') return open(null); open(things().find((t) => t.name === (s === 'a-word' ? 'wool blend' : 'Floor lamp'))); });
+</script>
+</body>
+</html>

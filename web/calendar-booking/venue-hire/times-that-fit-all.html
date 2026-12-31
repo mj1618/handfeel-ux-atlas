@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Times that fit person, room and equipment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.need { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dayrow { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; } .dayrow > b { font-weight: 600; line-height: 36px; } .slots { display: flex; flex-wrap: wrap; gap: 8px; } .slots p { line-height: 36px; color: var(--text-muted); }
+.slot { min-width: 96px; justify-content: center; font-variant-numeric: tabular-nums; } .slot[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.got li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 0; } .got .ui-icon { color: var(--text-muted); } .got li + li { border-top: 1px solid var(--line); }
+.side { position: sticky; top: 24px; }
+@media (max-width: 860px) { .side { position: sticky; top: auto; bottom: 0; background: var(--surface); margin-inline: -16px; border-width: 1px 0 0; border-radius: 0; padding: 12px 16px 16px; gap: 8px; } .side[data-none] { display: none; } .got { display: none; } .side .short { display: block !important; } }
+@media (max-width: 480px) { .need { grid-template-columns: 1fr; gap: 8px; } .need .ui-field { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; } .dayrow { grid-template-columns: 1fr; gap: 4px; } .slot { flex: 1 1 28%; min-width: 0; max-width: 33%; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1040px;margin-inline:auto"><div class="ui-with-aside">
+  <section class="ui-stack ui-stack--lg" style="min-width:0">
+    <div><h1 class="ui-title">Book presentation training</h1><p class="ui-muted">90 minutes, up to 14 people. Every time below has all three free.</p></div>
+    <div class="need" id="need"></div>
+    <div><div class="ui-spread" style="margin-bottom:12px"><h2 class="ui-title" style="font-size:16px" id="head" aria-live="polite"></h2></div><div id="days"></div></div>
+  </section>
+  <aside class="side" id="side" aria-label="Your booking"></aside>
+</div></main>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+// One need: a trainer, a room and a projector kit for 90 minutes. Busy hours per day, Mon 11 to Fri 15 Jan 2027
+const LEN = 1.5, DAYS = ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15'];
+const THINGS = { ana: ['Ana Duarte', 'person'], tom: ['Tom Becker', 'person'], meet: ['Meeting Room 2', 'room'], garden: ['Garden Room', 'room'], kit1: ['Projector kit 1', 'gear'], kit2: ['Projector kit 2', 'gear'] };
+const BUSY = { ana: [[[8, 12]], [[8, 18]], [[13, 18]], [[8, 11], [15, 16]], [[12, 14]]], tom: [[[10, 15]], [[8, 18]], [[8, 18]], [[13, 18]], [[8, 18]]], garden: [[[9, 13]], [], [[8, 10]], [[8, 9.5], [16, 18]], [[8, 12]]], meet: [[[14, 18]], [[9, 11]], [[12, 14]], [[9, 13]], [[13, 16]]], kit1: [[[8, 13]], [], [[10, 12]], [[10, 12]], [[8, 18]]], kit2: [[[8, 18]], [], [[8, 18]], [[8, 18]], [[8, 11]]] };
+const clashOf = (k, d, a) => BUSY[k][d].find(([x, y]) => a < y && a + LEN > x);
+const kinds = (t) => Object.keys(THINGS).filter((k) => THINGS[k][1] === t);
+const ICON = { person: 'user', room: 'pin', gear: 'video' }, LABEL = { person: 'Trainer', room: 'Room', gear: 'Equipment' }, ANY = { person: 'Any trainer', room: 'Any room', gear: 'Projector kit' };
+const pick = { person: '', room: '', gear: 'any' }; let sel = null, booked = false, moreOf = null;
+$('need').innerHTML = Object.keys(LABEL).map((t) => `<div class="ui-field"><label class="ui-label" for="n-${t}">${LABEL[t]}</label><span class="ui-select"><select id="n-${t}">${t === 'gear' ? '<option value="any">Projector kit</option><option value="none">Nothing</option>' : `<option value="">${ANY[t]}</option>` + kinds(t).map((k) => `<option value="${k}">${THINGS[k][0]}</option>`).join('')}</select></span></div>`).join('');
+// For one time: the first free one of each kind, in list order, or null when one is missing
+function match(d, a, p = pick) { const out = {}; for (const t of Object.keys(LABEL)) { if (p[t] === 'none') continue; const pool = p[t] && p[t] !== 'any' ? [p[t]] : kinds(t); const k = pool.find((x) => !clashOf(x, d, a)); if (!k) return null; out[t] = k; } return out; }
+const slots = (d, p) => { const l = []; for (let a = 8; a + LEN <= 18; a += .5) if (match(d, a, p)) l.push(a); return l; };
+const count = (p) => DAYS.reduce((n, _, d) => n + slots(d, p).length, 0);
+function why(d) { const t = Object.keys(LABEL).filter((x) => pick[x] !== 'none').find((x) => slots(d, { person: '', room: '', gear: 'any', ...pick, [x]: x === 'gear' ? 'none' : '' }).length); const all = Object.keys(LABEL).filter((x) => pick[x] !== 'none').find((x) => { const pool = pick[x] && pick[x] !== 'any' ? [pick[x]] : kinds(x); return pool.every((k) => { for (let a = 8; a + LEN <= 18; a += .5) if (!clashOf(k, d, a)) return false; return true; }); });
+  const n = all || t; return !n ? 'They are never free at the same time' : pick[n] && pick[n] !== 'any' ? `${THINGS[pick[n]][0]} is taken` : n === 'person' ? 'No trainer is free' : n === 'room' ? 'No room is free' : 'Both projector kits are out'; }
+function draw() { const n = count(pick);
+  $('head').textContent = n ? `${plural(n, 'time')} from Mon 11 to Fri 15 Jan` : 'No time fits all three this week';
+  if (!n) { const ways = Object.keys(LABEL).map((t) => { const p = { ...pick, [t]: t === 'gear' ? 'none' : '' }; return [t, pick[t] && pick[t] !== 'none' ? count(p) : 0]; }).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
+    $('days').innerHTML = `<div class="ui-stack">${ways.map(([t, c]) => `<div class="ui-spread" style="border-top:1px solid var(--line);padding-top:12px"><span>${t === 'gear' ? 'Without the projector kit' : 'With ' + ANY[t].toLowerCase()}: <b>${plural(c, 'time')}</b></span><button class="ui-btn" data-free="${t}">Show ${c === 1 ? 'it' : 'them'}</button></div>`).join('') || '<p>Try the next week, or call the centre.</p>'}</div>`; }
+  else $('days').innerHTML = DAYS.map((iso, d) => { const l = slots(d), cut = moreOf === d ? l : l.slice(0, 8); return `<div class="dayrow"><b>${dayOf(iso)}</b><div class="slots" role="group" aria-label="${dayOf(iso)}">${cut.map((a) => `<button class="ui-btn slot" data-d="${d}" data-a="${a}" aria-pressed="${sel?.d === d && sel.a === a}">${clock(a)}</button>`).join('') || `<p>${why(d)}</p>`}${l.length > cut.length ? `<button class="ui-btn ui-btn--ghost" data-more="${d}">${l.length - cut.length} more</button>` : ''}</div></div>`; }).join('');
+  side(); }
+function side() { const s = $('side'); s.toggleAttribute('data-none', !sel); if (!sel) { s.innerHTML = '<p class="ui-muted">Choose a time. The trainer, room and kit come with it.</p>'; return; }
+  const m = match(sel.d, sel.a), when = `${dayOf(DAYS[sel.d])}, ${clock(sel.a)}`; s.innerHTML = `<div><h2 class="ui-title" id="when" tabindex="-1">${booked ? 'Booked: ' : ''}${when}</h2><p class="ui-muted">Until ${clock(sel.a + LEN)}</p><p class="short" style="display:none">${Object.values(m).map((k) => THINGS[k][0]).join(', ')}</p></div><ul class="got">${Object.entries(m).map(([t, k]) => `<li>${ui.icon(ICON[t])}<span>${THINGS[k][0]}</span></li>`).join('')}</ul>${booked ? '<button class="ui-btn ui-btn--block" id="undo">Cancel booking</button>' : `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="book">Book all ${Object.keys(m).length === 3 ? 'three' : 'two'}, ${cash(180 + (m.room === 'meet' ? 48 : 83) + (m.gear ? 40 : 0))}</button>`}`;
+  if ($('book')) $('book').onclick = () => { booked = true; side(); ui.settle(s); $('when').focus({ preventScroll: true }); ui.say('Booked'); }; if ($('undo')) $('undo').onclick = () => { booked = false; side(); ui.settle(s); $('when').focus({ preventScroll: true }); ui.toast('Booking cancelled. All three are free again.'); }; }
+$('days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.free) { const t = b.dataset.free, v = t === 'gear' ? 'none' : ''; pick[t] = v; $('n-' + t).value = v; draw(); $('n-' + t).focus(); return; }
+  if (b.dataset.more) { moreOf = +b.dataset.more; draw(); document.querySelectorAll(`[data-d="${moreOf}"]`)[8]?.focus(); return; }
+  sel = { d: +b.dataset.d, a: +b.dataset.a }; booked = false; document.querySelectorAll('.slot').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); side(); const m = match(sel.d, sel.a); ui.say('With ' + Object.values(m).map((k) => THINGS[k][0]).join(', ')); });
+Object.keys(LABEL).forEach((t) => $('n-' + t).addEventListener('change', (e) => { pick[t] = e.target.value; booked = false; if (sel && !match(sel.d, sel.a)) { sel = null; ui.say('That time no longer fits'); } draw(); }));
+if (ui.state === 'none') { pick.person = 'tom'; pick.room = 'meet'; } if (ui.state === 'default' || ui.state === 'booked') sel = { d: 3, a: 13 }; if (ui.state === 'booked') booked = true;
+['person', 'room'].forEach((t) => { $('n-' + t).value = pick[t]; });
+if (sel && !match(sel.d, sel.a)) sel = { d: 0, a: slots(0)[0] }; draw();
+</script>
+</body>
+</html>

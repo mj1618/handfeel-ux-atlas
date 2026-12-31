@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order note, folded link in the cart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 20px; }
+main > *, .g > *, .row > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+
+.line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); align-items: start; } .line:first-child { border-top: 0; padding-top: 0; } .line > * { min-width: 0; } .pic { width: 64px; height: 64px; border-radius: var(--r-md); background: oklch(.955 .006 85); display: block; } .line b { font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .wide { grid-column: 2 / -1; }
+.said { white-space: pre-wrap; overflow-wrap: anywhere; } .slip { background: oklch(1 0 0); color: oklch(.2 0 0); border: 1px solid oklch(.86 0 0); box-shadow: var(--shadow); padding: 24px; display: grid; gap: 14px; } .slip .q { color: oklch(.42 0 0); }
+@media (max-width: 640px) { .line { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 12px; } .pic { width: 48px; height: 48px; } }
+/* This option */
+#cart { display: grid; gap: 24px; } .note { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; display: grid; gap: 10px; } .note .ui-textarea { min-height: 88px; } .sum { display: grid; gap: 6px; } .sum div { display: flex; justify-content: space-between; } .sum .all { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .kept { display: grid; gap: 4px; } #add { justify-self: start; margin-left: -10px; } .hi { border: 2px solid oklch(.2 0 0); padding: 12px 14px; display: grid; gap: 4px; } .hi p:last-child { font-size: var(--fs-16); line-height: 24px; } @media (max-width: 640px) { #pay { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<section id="cart"><h1 class="big">Your cart</h1><ul id="lines"></ul>
+  <div class="note" id="note"></div>
+  <dl class="sum"><div><dt>Delivery</dt><dd class="num">$6.00</dd></div><div class="all"><dt>Total</dt><dd class="num">$82.00</dd></div></dl>
+  <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="pay" type="button">Check out</button></div></section>
+<section id="slip" class="g" style="gap:20px" hidden></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const PIC = { bag: '<path d="M22 28C21 8 43 8 42 28" fill="none" stroke="oklch(.8 .035 80)" stroke-width="4"/><path d="M14 25H50L53 54H11z" fill="oklch(.91 .035 85)" stroke="oklch(.74 .04 80)"/><path d="M23 41H41" stroke="oklch(.42 .11 255)" stroke-width="4"/>', mug: '<path d="M45 28h4a6 6 0 0 1 0 13h-4" fill="none" stroke="oklch(.5 .08 230)" stroke-width="4"/><path d="M17 20H46V42a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8z" fill="oklch(.55 .09 230)"/><path d="M17 20H46" stroke="oklch(.35 .06 230)" stroke-width="3"/>', candle: '<path d="M22 28H42V54H22z" fill="oklch(.86 .06 60)"/><path d="M32 28V22" stroke="oklch(.3 0 0)" stroke-width="2"/><path d="M32 10q7 8 0 13-7-5 0-13z" fill="oklch(.8 .15 75)"/>' };
+const ITEMS = [{ id: 'bag', n: 'Canvas tote bag', d: 'Printed “Matilda”', p: 44 }, { id: 'mug', n: 'Enamel mug', d: 'Blue', p: 18 }, { id: 'candle', n: 'Beeswax candle', d: '20 cm, set of 2', p: 14 }];
+const pic = id => `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${PIC[id]}</svg>`;
+const MAX = 200; let note = '', was = ''; $('lines').innerHTML = ITEMS.map(i => `<li class="line">${pic(i.id)}<div class="t"><b>${i.n}</b><span class="q">${i.d}</span></div><span class="num">${ui.money(i.p)}</span></li>`).join('');
+function closed(focus) {
+  $('note').innerHTML = note ? `<div class="kept"><p class="q">Note for the shop</p><p class="said" id="said">${esc(note)}</p></div><div class="acts"><button class="ui-btn ui-btn--sm" type="button" id="edit">Edit note</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="del">Remove</button></div>` : `<button class="ui-btn ui-btn--ghost" type="button" id="add"><i data-ui-icon="plus"></i>Add a note for the shop</button>`;
+  if ($('add')) $('add').onclick = opened; if ($('edit')) $('edit').onclick = opened;
+  if ($('del')) $('del').onclick = () => { const old = note; note = ''; closed(true); ui.toast('Note removed', { action: 'Undo', onAction() { note = old; closed(true); } }); };
+  if (focus) ($('edit') || $('add')).focus();
+}
+function opened() {
+  was = note; $('note').innerHTML = `<div class="ui-field"><label class="ui-label" for="txt">Note for the shop <span class="ui-label__hint" id="left"></span></label><textarea class="ui-textarea" id="txt" aria-describedby="h e"></textarea><p class="ui-error" id="e" hidden>${ui.icon('alert', 'sm')}<span></span></p><p class="ui-help" id="h">Read by the person who packs. Change the address or day at checkout.</p></div><div class="acts"><button class="ui-btn" type="button" id="save">Save note</button><button class="ui-btn ui-btn--ghost" type="button" id="no">Cancel</button></div>`;
+  const t = $('txt'); t.value = note; t.focus(); t.setSelectionRange(note.length, note.length); const count = () => { const n = MAX - t.value.length; $('left').textContent = n < 0 ? `${-n} too many` : n <= 50 ? `${n} left` : ''; if (n >= 0) { $('e').hidden = true; t.removeAttribute('aria-invalid'); } }; count(); t.oninput = count;
+  $('save').onclick = () => save(true); $('no').onclick = () => closed(true); t.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); if (t.value.trim() === was) closed(true); } if (ui.isKey(e, 'mod+enter')) save(true); };
+}
+function save(focus) { const t = $('txt'); if (t.value.length > MAX) { $('e').hidden = false; $('e').querySelector('span').textContent = `Take ${t.value.length - MAX} characters away, or it will not fit on the slip.`; t.setAttribute('aria-invalid', 'true'); t.focus(); return false; } note = t.value.trim(); closed(focus); return true; }
+function slip() { $('cart').hidden = true; $('slip').hidden = false; $('slip').innerHTML = `<div class="t"><h1 class="big" tabindex="-1">This is what the packer sees</h1><p class="ui-muted">The note is on top of the packing slip, before the list.</p></div><div class="slip"><div class="ui-spread"><b>Packing slip</b><span class="num">HS10482</span></div>${note ? `<div class="hi"><p class="q">Note from Imogen Kerr</p><p class="said">${esc(note)}</p></div>` : ''}<ul class="t">${ITEMS.map(i => `<li class="ui-spread"><span>${i.n}, ${i.d}</span><span class="num">1</span></li>`).join('')}</ul></div><div><button class="ui-btn" type="button" id="back">Back to the cart</button></div>`; $('slip').querySelector('h1').focus(); ui.settle($('slip')); $('back').onclick = () => { $('slip').hidden = true; $('cart').hidden = false; $('pay').focus(); }; }
+$('pay').onclick = () => { if ($('txt') && !save()) return; slip(); };
+const TEXT = 'Please leave the candle out of the bag. The bag is for my daughter and she must not see it before Friday.'; if (['saved', 'packing-slip', 'too-long'].includes(ui.state)) note = TEXT; if (ui.state === 'too-long') note = TEXT + ' ' + TEXT; closed(); if (['open', 'too-long'].includes(ui.state)) queueMicrotask(() => { opened(); if (ui.state === 'too-long') save(); }); if (ui.state === 'packing-slip') slip();
+</script>
+</body>
+</html>

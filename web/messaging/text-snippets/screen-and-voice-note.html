@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One key keeps the screen and a voice note</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 100vh; } .rec { max-width: 620px; padding: 32px 40px 120px; display: grid; gap: 24px; align-content: start; } .rec h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .rec p { margin: 4px 0 0; }
+  .in { padding: 32px 24px; border-left: 1px solid var(--line); min-width: 0; } .in ul { margin: 12px 0 0; padding: 0; list-style: none; } .in li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); } .in li p { margin: 0 0 4px; } .in li .ui-row { grid-column: 2; flex-wrap: wrap; min-width: 0; gap: 4px; } .in li > div { min-width: 0; }
+  .thumb { position: relative; display: block; width: 104px; height: 78px; padding: 0; overflow: hidden; border: 1px solid var(--line-press); border-radius: 8px; background: var(--surface); cursor: zoom-in; } .thumb > div { position: absolute; left: 0; top: 0; width: 620px; transform: scale(.167); transform-origin: 0 0; pointer-events: none; text-align: left; } .big { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; } .thumb .rec, .big .rec { padding: 24px 32px; }
+  .hold { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 5; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-radius: 99px; min-width: 250px; } .hold { margin-left: -190px; }
+  .talk { position: fixed; z-index: 4; inset: 0; background: oklch(.2 .02 260 / .55); box-shadow: inset 0 0 0 4px var(--bad); display: grid; align-content: end; justify-items: center; padding: 0 20px 96px; } .talk[hidden] { display: none; } .talk > div { width: min(520px, 100%); box-sizing: border-box; padding: 18px 20px; border-radius: 16px; background: var(--surface-float); box-shadow: var(--shadow); } .talk p { margin: 0; min-height: 52px; font-size: var(--fs-16); line-height: 1.6; } .wave { display: flex; align-items: center; gap: 3px; height: 28px; margin-top: 8px; } .wave i { flex: 1; border-radius: 2px; background: var(--bad); height: 14%; transition: height .1s; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); align-content: start; } .rec { padding: 20px 16px; max-width: none; } .in { border: 0; padding: 0 16px 110px; order: -1; padding-top: 20px; } .hold { margin: 0; bottom: 16px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><div class="rec" id="rec"></div><section class="in" aria-label="Notes"><h2 class="ui-title">Notes</h2><ul id="list"></ul><div class="ui-empty" id="none" hidden><i data-ui-icon="mic"></i><h3>Nothing yet</h3><p>Hold the button, or the N key, and say what this is about.</p></div></section></main>
+<div class="talk" id="talk" hidden><div><p id="words" aria-live="polite"></p><div class="wave" id="wave" aria-hidden="true"></div></div></div>
+<button class="ui-btn ui-btn--primary ui-btn--xl hold" type="button" id="hold"><i data-ui-icon="mic"></i><span id="hl">Hold and speak</span></button>
+<dialog class="ui-dialog ui-dialog--lg" id="view"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="vt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="big" id="vb"></div></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+/* ---- the customer page that the notes are written over ---- */
+const record = () => `<header class="rec__h"><h1>Marchetti Catering</h1><p class="ui-muted">Rosa Marchetti, customer since 2019</p></header><dl class="ui-dl ui-dl--rows"><div><dt>Owes now</dt><dd class="ui-num"><b>$4,290.00</b></dd></div><div><dt>Oldest invoice</dt><dd>INV-2031, 28 days late</dd></div><div><dt>Phone</dt><dd class="ui-num">03 5550 0142</dd></div><div><dt>Delivery</dt><dd>Tuesdays before 7 am, side door</dd></div></dl><div class="ui-heading"><h2>Last orders</h2></div><ul class="ui-list ui-list--flush">${[['Order 4182', '22 Dec', 1240], ['Order 4131', '8 Dec', 860.5], ['Order 4090', '24 Nov', 2189.5]].map(([a, b, c]) => `<li class="ui-list__row"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end ui-num">${money(c)}</span></li>`).join('')}</ul>`;
+
+/* ---- this option ---- */
+$('#rec').innerHTML = record(); $('#wave').innerHTML = '<i></i>'.repeat(32);
+/* In the demo the microphone hears ready-made sentences. In a product this is real speech to text. */
+const SAY = ['Rosa will pay the oldest invoice on Thursday, remind me then.', 'Check why order 4090 was so much bigger than the others.', 'The side door sticks, tell the driver to ring first.'];
+let N = [], said = 0, rec = null, tick, down = 0, latch = false;
+const shot = () => { const c = $('#rec').cloneNode(true); c.removeAttribute('id'); return c.outerHTML; };
+const day = (t) => (/thursday/i.test(t) ? 'Thursday, 9 am' : /tomorrow/i.test(t) ? 'Tomorrow, 9 am' : '');
+function draw(fresh) { $('#none').hidden = N.length > 0; $('#list').innerHTML = N.map((n, i) => `<li><button class="thumb" type="button" data-v="${i}" aria-label="Open the kept screen"><div aria-hidden="true" inert>${n.pic}</div></button><div><p>${n.text ? esc(n.text) : '<span class="ui-muted">Screen only, nothing said</span>'}</p><span class="ui-small ui-muted">${n.when}</span></div><div class="ui-row">${n.set ? `<span class="ui-small">${icon('bell', 'sm')} ${n.set}</span>` : day(n.text) ? `<button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-r="${i}">${icon('bell', 'sm')}Remind me ${day(n.text)}</button>` : ''}<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-d="${i}">Delete</button></div></li>`).join(''); }
+/* The screen is kept at the moment of the press, before anything covers it. */
+function start(line) { if (rec) return; rec = { pic: shot(), text: '', line: line || SAY[said++ % SAY.length], t: Date.now() }; $('#talk').hidden = false; $('#words').textContent = 'Listening'; $('#hl').textContent = 'Let go to save'; $('#hold').setAttribute('aria-pressed', 'true'); let i = 0; const w = rec.line.split(' '); tick = setInterval(() => { i++; $$('#wave i').forEach((b) => { b.style.height = `${14 + Math.random() * 80}%`; }); if (i % 2 && i > 3) { rec.text = w.slice(0, (i - 3) >> 1).join(' '); if (rec.text) $('#words').textContent = rec.text; } }, 110); }
+function end(save) { if (!rec) return; clearInterval(tick); const r = rec, long = Date.now() - r.t; rec = null; latch = false; $('#talk').hidden = true; $('#hl').textContent = 'Hold and speak'; $('#hold').setAttribute('aria-pressed', 'false'); if (!save) return ui.say('Not kept'); const n = { pic: r.pic, text: long < 900 ? '' : r.text, when: 'Now, Marchetti Catering' }; N.unshift(n); draw(); ui.toast(n.text ? 'Kept: the screen and your words' : 'Kept: the screen', { action: 'Undo', onAction() { N = N.filter((x) => x !== n); draw(); } }); }
+/* Hold to speak. A short press keeps it running, and the next press ends it. */
+const press = () => { if (rec) { latch = false; down = 0; return end(true); } down = Date.now(); start(); };
+const lift = () => { if (!rec || !down) return; if (Date.now() - down < 350) { latch = true; down = 0; $('#hl').textContent = 'Press to save'; } else { down = 0; end(true); } };
+const hold = $('#hold'); hold.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); hold.focus({ preventScroll: true }); hold.setPointerCapture(e.pointerId); press(); }; hold.onpointerup = lift; hold.onpointercancel = () => { down = 0; end(false); }; hold.oncontextmenu = (e) => e.preventDefault();
+const mine = (e) => (e.key.toLowerCase() === 'n' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, dialog[open]')) || ((e.key === ' ' || e.key === 'Enter') && e.target === hold);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rec) { e.preventDefault(); down = 0; return end(false); } if (mine(e)) { e.preventDefault(); if (!e.repeat) press(); } }); document.addEventListener('keyup', (e) => { if (mine(e)) { e.preventDefault(); lift(); } }); addEventListener('blur', () => { if (rec && down) { down = 0; end(true); } });
+$('#list').onclick = (e) => { const v = e.target.closest('[data-v]'), r = e.target.closest('[data-r]'), d = e.target.closest('[data-d]'); if (v) { const n = N[v.dataset.v]; $('#vt').textContent = n.text || 'Kept screen'; $('#vb').innerHTML = `<div inert>${n.pic}</div>`; ui.open('view', v); } if (r) { const n = N[r.dataset.r]; n.set = day(n.text); draw(); $(`[data-d="${N.indexOf(n)}"]`).focus({ preventScroll: true }); ui.say('Reminder set'); } if (d) { const i = +d.dataset.d, n = N[i]; N.splice(i, 1); draw(); ($$('[data-d]')[Math.min(i, N.length - 1)] || hold).focus({ preventScroll: true }); ui.toast('Note deleted', { action: 'Undo', onAction() { N.splice(i, 0, n); draw(); } }); } };
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(tick); rec = null; $('#talk').hidden = true; said = 0; const p = shot(); N = s === 'no-notes' ? [] : [{ pic: p, text: SAY[0], when: 'Today, 10:12 am, Marchetti Catering' }, { pic: p, text: SAY[2], when: 'Yesterday, 4:40 pm, Marchetti Catering' }]; if (s === 'nothing-said') N.unshift({ pic: p, text: '', when: 'Now, Marchetti Catering' }); said = 1; draw(); $('#hl').textContent = 'Hold and speak'; if (s === 'recording') { start(SAY[1]); latch = true; $('#hl').textContent = 'Press to save'; } });
+</script>
+</body>
+</html>

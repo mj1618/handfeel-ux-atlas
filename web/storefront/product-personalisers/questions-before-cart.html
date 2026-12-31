@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Required questions before add to cart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 20px; }
+main > *, .g > *, .row > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+
+main { max-width: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .side { display: grid; gap: 22px; } .side > * { min-width: 0; }
+.stage { display: grid; place-items: center; padding: 20px; border-radius: var(--r-lg); background: oklch(.955 .006 85); } .stage > svg { display: block; width: min(100%, 460px); height: auto; } .price { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.pickers { display: flex; flex-wrap: wrap; gap: 8px; } .pk { position: relative; display: grid; align-content: center; justify-items: center; min-width: 64px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .pk input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pk:hover { background: var(--wash-1); } .pk:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .pk:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pk.ink { min-width: 44px; padding: 6px 12px 6px 10px; display: flex; gap: 8px; align-items: center; } .ink i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-field); }
+legend { margin-bottom: 8px; } .added { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .stage > svg { width: min(100%, 250px); } .stage { padding: 12px; } } @media (max-width: 640px) { .buy { width: 100%; } }
+/* This option */
+.qs > li { border-top: 1px solid var(--line); padding: 14px 0; display: grid; gap: 12px; } .qs > li:last-child { border-bottom: 1px solid var(--line); } .hd { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; min-height: 32px; } .hd h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .now .hd h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .hd .n { font-variant-numeric: tabular-nums; color: var(--text-muted); } .hd svg { color: var(--accent); } .hd .a { color: var(--text); font-weight: var(--fw-strong); } .later h2 { color: var(--text-muted); }
+.ans { display: grid; gap: 8px; } .an { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; width: 100%; padding: 12px 16px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .an:hover { background: var(--wash-1); } .an[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .an:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .an b { font-weight: var(--fw-medium); } .an .q { grid-column: 1; }
+.flds { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; align-items: start; } .flds.one { grid-template-columns: minmax(0, 1fr); } @media (max-width: 640px) { .stage > svg { width: min(100%, 180px); } }
+</style>
+</head>
+<body>
+<main><div class="two">
+  <div class="stage" id="stage"></div>
+  <form class="side" id="f" novalidate>
+    <div class="t"><h1 class="big">Canvas tote bag</h1><p class="price" id="price" role="status"></p></div>
+    <ol class="qs" id="qs"></ol>
+    <div id="buy"><button class="ui-btn ui-btn--primary ui-btn--lg buy" id="go"></button></div>
+    <div class="added" id="added" hidden></div>
+  </form>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, money = n => '$' + (n % 1 ? n.toFixed(2) : n);
+const INK = { black: ['Black', 'oklch(.24 .01 60)'], blue: ['Blue', 'oklch(.42 .11 255)'], red: ['Red', 'oklch(.5 .17 28)'], green: ['Green', 'oklch(.42 .08 155)'] };
+const FONT = { serif: ['Classic', '600 1px Georgia, "Times New Roman", serif'], sans: ['Plain', '700 1px "Helvetica Neue", Arial, sans-serif'], script: ['Handwritten', '500 1px "Snell Roundhand", "Segoe Script", "Comic Sans MS", cursive'], mono: ['Typewriter', '600 1px "Courier New", Courier, monospace'] };
+const fontCss = (k, size) => FONT[k][1].replace('1px', size + 'px');
+// The bag, drawn. The print area is 180 by 160 units, 26 by 23 cm on the real one.
+const bag = (art = '', o = {}) => `<svg viewBox="0 ${o.long ? -70 : 0} 400 ${o.long ? 530 : 460}" role="img" aria-label="${esc(o.label || 'Canvas tote bag')}"><g fill="none" stroke-linecap="round"><path d="M138 190C132 ${o.long ? '-90 268 -90' : '10 268 10'} 262 190" stroke="oklch(.74 .035 80)" stroke-width="17"/><path d="M130 200C124 ${o.long ? '-70 276 -70' : '34 276 34'} 270 200" stroke="oklch(.86 .035 83)" stroke-width="17"/></g><path d="M66 150H334L350 428Q351 442 336 442H64Q49 442 50 428Z" fill="oklch(.925 .03 85)" stroke="oklch(.76 .04 80)" stroke-width="1.5"/><path d="M65 168H335" stroke="oklch(.76 .04 80)" stroke-dasharray="5 4"/><g fill="oklch(.86 .035 83)"><path d="M121 150h17v54h-17zM262 150h17v54h-17z"/></g>${o.zip ? '<path d="M70 158H330" stroke="oklch(.45 .02 80)" stroke-width="6" stroke-dasharray="3 2"/><rect x="318" y="155" width="8" height="24" rx="3" fill="oklch(.6 .03 80)"/>' : ''}${art}${o.pocket ? '<g><path d="M126 330H274V424H126z" fill="oklch(.9 .035 83)" stroke="oklch(.7 .04 80)" stroke-dasharray="5 4"/><path d="M126 342H274" stroke="oklch(.7 .04 80)"/></g>' : ''}</svg>`;
+// Makes text as large as the space allows, never larger than max
+function fit(el, w, max) { el.style.fontSize = max + 'px'; const b = el.getComputedTextLength(); if (b > w) el.style.fontSize = max * w / b + 'px'; }
+// Letters, digits and simple signs can be printed; the rest is named in the message
+const cannot = s => [...new Set([...s].filter(c => !/[\p{Script=Latin}\d\s.,'’!?&+\-–:/()#]/u.test(c) && c !== '\u200d' && c !== '\ufe0f'))];
+function setError(input, box, text) { input.setAttribute('aria-invalid', !!text); box.hidden = !text; box.querySelector('span').textContent = text || ''; }
+const picks = (name, map, on, draw, cls = '') => Object.entries(map).map(([k, v]) => `<label class="pk ${cls}"><input type="radio" name="${name}" value="${k}"${k === on ? ' checked' : ''}>${draw(k, v)}</label>`).join('');
+const Q = [{ id: 'straps', q: 'How long should the straps be?', short: 'Straps', go: 'Choose the straps', a: [['short', 'Short', 'To carry in the hand', 0], ['long', 'Long', 'To wear over the shoulder', 4]] },
+  { id: 'print', q: 'What should we print?', short: 'Print', go: 'Choose the print', a: [['none', 'Nothing', '', 0], ['name', 'A name', '', 12], ['number', 'A name and number', 'Like on a team shirt', 14]] },
+  { id: 'wrap', q: 'Is it a gift?', short: 'Gift', go: 'Say if it is a gift', a: [['no', 'No', '', 0], ['yes', 'Yes, wrap it', 'No price inside', 5]] }];
+const got = {}; let open = 0, name = '', num = '';
+const ans = q => q.a.find(a => a[0] === got[q.id]), needs = () => got.print === 'name' || got.print === 'number', words = () => !needs() || name.trim() && !cannot(name).length && (got.print === 'name' || /^\d{1,2}$/.test(num)), done = i => ans(Q[i]) && (Q[i].id !== 'print' || printOk), total = () => 32 + Q.reduce((s, q) => s + (ans(q)?.[3] || 0), 0); let printOk = false;
+function art() { const n = needs() ? name.trim() : '', b = got.print === 'number' ? num : ''; $('stage').innerHTML = bag(`<text id="t1" x="200" y="${b ? 246 : 300}" text-anchor="middle" dominant-baseline="central" style='font:${fontCss('sans', 40)};fill:${INK.blue[1]}'>${esc(b ? n.toUpperCase() : n)}</text>${b ? `<text x="200" y="328" text-anchor="middle" dominant-baseline="central" style='font:${fontCss('sans', 120)};fill:${INK.blue[1]}'>${esc(b)}</text>` : ''}`, { long: got.straps === 'long', label: `Canvas tote bag${n ? ' printed with ' + n + ' ' + b : ''}` }); if (n) fit($('t1'), 178, b ? 34 : 50); $('price').textContent = money(total()); }
+function draw(focus) {
+  $('qs').innerHTML = Q.map((q, i) => { const a = ans(q), d = done(i), now = i === open; const said = d ? a[1] + (q.id === 'print' && needs() ? `: ${esc(name.trim())}${got.print === 'number' ? ' ' + esc(num) : ''}` : '') : '';
+    return `<li class="${now ? 'now' : d ? 'ok' : 'later'}" data-i="${i}"><div class="hd">${d && !now ? ui.icon('check') : `<span class="n">${i + 1}</span>`}<h2 tabindex="-1">${now ? q.q : d ? `${q.short}: <span class="a">${said}</span>` : q.short}</h2>${d && !now ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-open="${i}" aria-label="Change ${q.short.toLowerCase()}">Change</button>` : ''}</div>${now ? `<div class="ans">${q.a.map(o => `<button class="an" type="button" data-a="${o[0]}" aria-pressed="${got[q.id] === o[0]}"><b>${o[1]}</b><span class="ui-num">${o[3] ? '+' + money(o[3]) : ''}</span>${o[2] ? `<span class="q">${o[2]}</span>` : ''}</button>`).join('')}</div>${q.id === 'print' && needs() ? fields() : ''}` : ''}</li>`; }).join('');
+  const i = Q.findIndex((q, i) => !done(i)); $('go').textContent = i < 0 ? `Add to cart, ${money(total())}` : i === 1 && needs() ? 'Next' : Q[i].go; $('go').classList.toggle('ui-btn--primary', true); art();
+  if (focus) $('qs').querySelector(focus)?.focus();
+}
+const fields = () => `<div class="flds${got.print === 'name' ? ' one' : ''}"><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" maxlength="14" autocomplete="off" value="${esc(name)}" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>${got.print === 'number' ? `<div class="ui-field"><label class="ui-label" for="no">Number</label><input class="ui-input" id="no" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc(num)}" aria-describedby="no-e"><p class="ui-error" id="no-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>` : ''}</div>`;
+function advance() { const n = Q.findIndex((q, i) => !done(i)); open = n; draw(n < 0 ? '' : '.now h2'); ui.settle($('qs')); if (n < 0) $('go').focus(); else ui.say(`Question ${n + 1} of 3`); }
+function checkPrint() { if (!needs()) return true; const x = cannot(name); setError($('nm'), $('nm-e'), !name.trim() ? 'Type the name' : x.length ? `We cannot print ${x.join(' ')}` : ''); if ($('no')) setError($('no'), $('no-e'), /^\d{1,2}$/.test(num) ? '' : '0 to 99'); if (words()) return true; $('f').querySelector('[aria-invalid=true]').focus(); return false; }
+$('qs').addEventListener('click', e => { const a = e.target.closest('[data-a]'), o = e.target.closest('[data-open]'); if (o) { if (open === 1 && !done(1) && got.print && !words()) printOk = false; open = +o.dataset.open; draw('.now [aria-pressed=true]'); } if (!a) return; const q = Q[open]; got[q.id] = a.dataset.a; if (q.id === 'print') { printOk = false; if (needs()) return draw('#nm'); printOk = true; } advance(); });
+$('qs').addEventListener('input', e => { if (e.target.id === 'nm') name = e.target.value; if (e.target.id === 'no') num = e.target.value; if (!$('nm-e').hidden || $('no-e') && !$('no-e').hidden) { if (e.target.id === 'nm') setError(e.target, $('nm-e'), ''); else setError(e.target, $('no-e'), ''); } art(); });
+function added() { open = -1; draw(); $('buy').hidden = true; $('added').hidden = false; $('added').innerHTML = `<h2 class="h" tabindex="-1">In your cart, ${money(total())}</h2><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="cart">View cart</button><button class="ui-btn" type="button" id="more">Add another</button></div>`; $('added').querySelector('h2').focus(); ui.settle($('added')); $('cart').onclick = () => ui.toast('The cart opens here'); $('more').onclick = () => { $('added').hidden = true; $('buy').hidden = false; delete got.print; printOk = false; name = num = ''; open = 1; draw('.now h2'); }; }
+$('f').onsubmit = e => { e.preventDefault(); if (!$('added').hidden) return; if (open === 1 && needs()) { if (!checkPrint()) return; printOk = true; } const i = Q.findIndex((q, i) => !done(i)); if (i < 0) { if (open >= 0) { open = -1; draw(); } return added(); } if (open !== i) { open = i; draw('.now h2'); } else if (needs() && i === 1) advance(); else { const f = $('qs').querySelector('.now .an'); f.focus(); ui.say(Q[i].q); } };
+if (ui.state === 'name-and-number') { got.straps = 'long'; got.print = 'number'; name = 'Matilda'; num = '7'; open = 1; } if (['all-answered', 'added'].includes(ui.state)) { Object.assign(got, { straps: 'long', print: 'number', wrap: 'yes' }); name = 'Matilda'; num = '7'; printOk = true; open = -1; } draw(); if (ui.state === 'added') added();
+</script>
+</body>
+</html>

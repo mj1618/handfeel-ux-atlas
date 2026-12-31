@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bags, seats and extras for each person and flight</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; }
+.grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.grid th, .grid td { text-align: left; font-weight: var(--fw-regular); padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; }
+.grid thead th { border-color: var(--line-press); vertical-align: bottom; } .grid thead b, .grid tbody th b { display: block; font-weight: var(--fw-medium); } .grid small { font-size: var(--fs-13); color: var(--text-muted); }
+.grid .ui-select { width: 100%; } .grid .set select { border-color: var(--accent); background-color: var(--wash-accent); }
+.leg { display: none; }
+.sum { position: sticky; top: 24px; display: grid; gap: var(--sp-4); }
+.sum h2 { font-size: var(--fs-16); } .sum .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+.sum li { display: flex; gap: 12px; justify-content: space-between; padding: 6px 0; } .sum ul { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; }
+.lead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .sum { top: auto; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); padding: 10px 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; z-index: 3; } .sum ul, .sum h2 { display: none; } .sum .big { font-size: var(--fs-20); line-height: 26px; } }
+@media (max-width: 640px) { .grid, .grid tbody, .grid tr { display: block; } .grid thead { display: none; } .grid tbody tr { padding: 14px 0; border-bottom: 1px solid var(--line-press); } .grid tbody th { display: block; padding: 0 0 6px; border: 0; } .grid tbody th b { font-weight: var(--fw-strong); } .grid tbody td { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px; align-items: center; padding: 4px 0; border: 0; } .leg { display: block; font-size: var(--fs-13); color: var(--text-muted); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Bags, seats and extras</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="wrap"><div class="ui-stack">
+    <div class="ui-tabs" role="tablist" aria-label="Extras" id="tabs"><button class="ui-tab" role="tab" aria-controls="pane" data-value="bags">Bags</button><button class="ui-tab" role="tab" aria-controls="pane" data-value="seats">Seats</button><button class="ui-tab" role="tab" aria-controls="pane" data-value="meals">Meals</button><button class="ui-tab" role="tab" aria-controls="pane" data-value="cover">Insurance</button></div>
+    <div id="pane"><div class="lead"><p class="ui-small ui-muted" id="help"></p><button class="ui-btn ui-btn--sm" id="same"></button></div><table class="grid" id="grid"></table></div></div>
+    <aside class="sum" aria-label="Total" data-ui-foot><div><h2>Total for 3 people</h2><p class="big ui-num" id="total" aria-live="polite"></p><p class="ui-small ui-muted" id="tsub"></p></div><ul id="lines"></ul><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Continue</button></aside></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- One trip in every fare option: Melbourne to Wellington and back, three people ----
+const PEOPLE = [{ id: 'priya', n: 'Priya Raghunathan' }, { id: 'daniel', n: 'Daniel Raghunathan' }, { id: 'max', n: 'Maximiliana Raghunathan-Okonkwo', sub: 'Child, 9' }];
+const LEGS = [{ id: 'out', n: 'Melbourne to Wellington', s: 'To Wellington', d: 'Fri 12 Feb, 9:40 am' }, { id: 'back', n: 'Wellington to Melbourne', s: 'To Melbourne', d: 'Mon 15 Feb, 6:15 pm' }];
+const $$$ = n => '$' + Math.abs(n).toLocaleString('en-AU');
+// Prices for one person, there and back
+const FARE = { light: { n: 'Light', p: 318 }, standard: { n: 'Standard', p: 386 }, flex: { n: 'Flex', p: 524 } };
+const OPT = {
+  bags: { one: 'checked bag', help: 'Everyone has a small bag for under the seat', list: [['', 'Small bag only', 0], ['c', 'Cabin bag 10 kg', 25], ['b1', '1 checked bag, 23 kg', 38], ['b1c', 'Cabin and checked bag', 58], ['b2', '2 checked bags', 84]] },
+  seats: { help: 'Without a choice, you get a seat at check-in. A child always sits next to an adult', list: [['', 'No choice', 0], ['w', 'Window', 12], ['a', 'Aisle', 12], ['m', 'Middle', 9], ['l', 'Extra legroom', 29]], child: ['l'] },
+  meals: { help: 'Water and tea are free on board', list: [['', 'No meal', 0], ['p', 'Pasta, vegetarian', 16], ['ch', 'Chicken and rice', 16], ['v', 'Vegan curry', 16], ['g', 'Gluten free plate', 16], ['k', 'Children’s box', 11]] },
+  cover: { trip: true, help: 'For the whole trip. Cancel within 14 days and get it all back', list: [['', 'No insurance', 0], ['m', 'Medical', 31], ['f', 'Medical, cancelling and bags', 54]] } };
+let tab = 'bags', set, std = false;
+const legs = t => OPT[t].trip ? ['trip'] : ['out', 'back'], item = (t, v) => OPT[t].list.find(o => o[0] === v);
+const cost = (t, v) => std && t === 'bags' ? { '': 0, c: 0, b1: 0, b1c: 0, b2: 46 }[v] : std && t === 'seats' && v !== 'l' ? 0 : item(t, v)[2];
+const get = (t, p, l) => set[t + p + l] || (std && t === 'bags' ? 'b1c' : '');
+const label = (t, o) => `${o[1]}${cost(t, o[0]) ? ', $' + cost(t, o[0]) : ''}`;
+function draw() {
+  const o = OPT[tab]; $('#help').textContent = o.help; $('#lead').textContent = std ? 'Your Standard fare has a cabin bag, a checked bag and a seat for everyone' : 'Your Light fare has none of these. Skip what you do not need';
+  $('#grid').innerHTML = `<caption class="ui-sr">${tab}</caption><thead><tr><th scope="col"><span class="ui-sr">Person</span></th>${o.trip ? '<th scope="col"><b>Whole trip</b><small>12 to 15 February</small></th>' : LEGS.map(l => `<th scope="col"><b>${l.s}</b><small>${l.d}</small></th>`).join('')}</tr></thead><tbody>${PEOPLE.map(p => `<tr><th scope="row"><b>${p.n}</b>${p.sub ? `<small>${p.sub}</small>` : ''}</th>${legs(tab).map((l, i) => { const v = get(tab, p.id, l); return `<td class="${v ? 'set' : ''}"><span class="leg">${o.trip ? 'Whole trip' : LEGS[i].s}</span><span class="ui-select"><select data-p="${p.id}" data-l="${l}" aria-label="${p.n}, ${o.trip ? 'whole trip' : LEGS[i].s}">${o.list.filter(x => !(p.sub && o.child?.includes(x[0]))).map(x => `<option value="${x[0]}"${x[0] === v ? ' selected' : ''}>${label(tab, x)}</option>`).join('')}</select></span></td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  $('#go').textContent = { bags: 'Next: seats', seats: 'Next: meals', meals: 'Next: insurance', cover: 'Continue to payment' }[tab];
+  sum();
+}
+function sum() {
+  const f = FARE[std ? 'standard' : 'light'], rows = Object.keys(OPT).map(t => { let n = 0, c = 0; for (const p of PEOPLE) for (const l of legs(t)) { const v = get(t, p.id, l); if (v) { n++; c += cost(t, v); } } return [t, n, c]; }), add = rows.reduce((a, r) => a + r[2], 0);
+  $('#total').textContent = $$$(f.p * 3 + add); $('#tsub').textContent = add ? `${$$$(add)} of it for extras` : 'No extras added';
+  $('#lines').innerHTML = `<li><span>3 ${f.n} fares</span><span class="ui-num">${$$$(f.p * 3)}</span></li>` + rows.filter(r => r[1]).map(r => `<li><span>${{ bags: 'Bags', seats: 'Seats', meals: 'Meals', cover: 'Insurance' }[r[0]]}</span><span class="ui-num">${r[2] ? $$$(r[2]) : 'Included'}</span></li>`).join('');
+  const first = legs(tab).map(l => get(tab, 'priya', l)), rest = PEOPLE.slice(1).every(p => legs(tab).every((l, i) => get(tab, p.id, l) === first[i])); $('#same').hidden = rest || !first.some(Boolean); $('#same').textContent = 'Same as Priya for everyone';
+}
+$('#tabs').addEventListener('ui:change', e => { tab = e.detail.value; draw(); });
+$('#grid').addEventListener('change', e => { const s = e.target; set[tab + s.dataset.p + s.dataset.l] = s.value; s.closest('td').classList.toggle('set', !!s.value); sum(); });
+$('#same').onclick = () => { const was = { ...set }; for (const p of PEOPLE.slice(1)) for (const l of legs(tab)) { const v = get(tab, 'priya', l); set[tab + p.id + l] = p.sub && OPT[tab].child?.includes(v) ? 'm' : v; } draw(); $('#grid select').focus(); ui.toast('Same for everyone', { action: 'Undo', onAction() { set = was; draw(); } }); };
+$('#go').onclick = () => { const t = Object.keys(OPT), i = t.indexOf(tab); if (i < 3) { $$('#tabs .ui-tab')[i + 1].click(); $('#grid select').focus(); } else { const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Next: pay ${$('#total').textContent}`); }, 700); } };
+document.addEventListener('ui:state', () => { const s = ui.state; std = s === 'fare-includes-bags'; set = s === 'nothing-added' || std ? {} : { bagspriyaout: 'b1', bagspriyaback: 'b1', bagsdanielout: 'c' }; if (s === 'seats') Object.assign(set, { seatspriyaout: 'w', seatsmaxout: 'm' });
+  draw(); if (s === 'seats') queueMicrotask(() => $$('#tabs .ui-tab')[1].click()); });
+</script>
+</body>
+</html>

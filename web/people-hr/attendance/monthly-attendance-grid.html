@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly attendance grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.bar h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0; min-width: 9.5em; }
+.bar .end { margin-inline-start: auto; }
+.keys { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.keys .ui-btn[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-13); }
+th { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-12); padding: var(--sp-1) 0; text-align: center; }
+th.d b { display: block; font-weight: var(--fw-medium); color: var(--text); font-size: var(--fs-13); }
+th.d.now b { color: var(--accent); }
+.nm { position: sticky; left: 0; z-index: 1; background: var(--bg); text-align: left; font-size: var(--fs-13); color: var(--text); padding-inline-end: var(--sp-3); width: 190px; max-width: 190px; }
+tbody th { height: 34px; border-top: 1px solid var(--line); }
+.nm span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+td { border-top: 1px solid var(--line); padding: 1px; text-align: center; }
+td.off { background: var(--surface-2); min-width: 18px; }
+td.sum { font-variant-numeric: tabular-nums; min-width: 40px; }
+th.sum { min-width: 40px; }
+.c { display: grid; place-items: center; width: 100%; min-width: 24px; height: 30px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-12); font-weight: var(--fw-strong); cursor: pointer; }
+.c:hover { background: var(--wash-2); }
+.c:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.c.in::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--line-field); }
+.c.late { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); color: var(--text); }
+.c.sick, .c.leave { background: var(--wash-2); color: var(--text); }
+.c.none { background: var(--bad); color: var(--surface); }
+.c.fixed { box-shadow: inset 0 -2px 0 var(--accent); }
+.dim .c:not(.hit) { background: none; color: transparent; }
+.dim .c:not(.hit)::before { opacity: .35; }
+tr[hidden] { display: none; }
+.weeks { display: none; }
+@media (min-width: 641px) { #cell { width: 300px; } }
+@media (max-width: 900px) {
+  .weeks { display: flex; align-items: center; gap: var(--sp-2); justify-content: space-between; }
+  .nm { width: 116px; max-width: 116px; padding-inline-end: var(--sp-2); }
+  .sum, [data-w]:not(.on) { display: none; }
+  .c { height: 44px; font-size: var(--fs-14); }
+  .bar h1 { min-width: 0; flex: 1; }
+  .bar .end { margin: 0; width: 100%; }
+  .bar .end .ui-select { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="gap:var(--sp-4)">
+  <div class="bar">
+    <button class="ui-btn ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button>
+    <h1 id="month" aria-live="polite"></h1>
+    <button class="ui-btn ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button>
+    <div class="end"><span class="ui-select"><select id="team" aria-label="Team"><option value="">All teams</option><option>Warehouse</option><option>Office</option><option>Sales</option></select></span></div>
+  </div>
+  <div class="ui-alert" id="closed" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>November is closed. Pay went out on 30 November, so days can be read and not changed.</p></div></div>
+  <div class="keys" role="group" aria-label="Show only" id="keys"></div>
+  <div class="weeks"><button class="ui-btn ui-btn--icon" id="wb" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><b id="wt" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="wn" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div>
+  <div class="wrap"><table role="grid" aria-labelledby="month" id="grid"></table></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="cell" popover aria-label="One day"></div>
+<script>
+/* The same fifteen people in every option of this type. Made up, and the same on every load. */
+const PEOPLE = [
+  ['Aisha Rahman', 'Warehouse', 480, 960], ['Ben Kowalczyk', 'Warehouse', 480, 960], ['Chloe Tran', 'Warehouse', 720, 1200],
+  ["Daniel O'Rourke", 'Warehouse', 480, 960], ['Emeka Obi', 'Warehouse', 480, 960], ['Grace Lindqvist', 'Office', 540, 1020],
+  ['Hannah Weiss', 'Office', 540, 1020], ['Isabel Montgomery-Castellanos', 'Office', 540, 1020], ['Kofi Mensah', 'Office', 540, 1020],
+  ['Jonah Reid', 'Sales', 540, 1020], ['Lena Fischer', 'Sales', 540, 1020], ['Marcus Adeyemi', 'Sales', 540, 1020],
+  ['Priya Nair', 'Sales', 540, 1020], ['Sofia Marchetti', 'Sales', 540, 1020], ['Tom Whitfield', 'Sales', 540, 1020]
+].map(([name, team, from, to], i) => ({ i, name, first: name.split(' ')[0], team, from, to, phone: `0491 570 ${String(156 + i * 7).padStart(3, '0')}` }));
+const byName = first => PEOPLE.find(p => p.first === first);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const span = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${Math.floor(hash(p.name) * 6) + 1}" aria-hidden="true">${p.name.split(/[ -]/).map(w => w[0]).slice(0, 2).join('')}</span>`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const TODAY = '2026-12-28', NOW = 9 * 60 + 24;
+const LATE = { Ben: { '10-19': 14, '11-09': 22, '11-11': 9, '11-23': 31, '11-30': 18, '12-07': 26, '12-14': 41, '12-21': 33 }, Tom: { '11-05': 12, '12-02': 16 }, Kofi: { '12-15': 8 }, Isabel: { '12-09': 21 } };
+const AWAY = { Hannah: [['12-21', '12-31', 'leave']], Lena: [['12-14', '12-16', 'leave']], Jonah: [['12-23', '12-24', 'leave'], ['11-18', '11-18', 'sick']], Emeka: [['12-08', '12-09', 'sick'], ['12-28', '12-28', 'sick']], Grace: [['12-02', '12-02', 'sick']], Sofia: [['12-18', '12-18', 'sick']], Ben: [['11-12', '11-13', 'sick']], Aisha: [['11-02', '11-06', 'leave']] };
+const NONE = { Aisha: '12-10', Marcus: '12-17', Kofi: '12-03' };
+const KIND = { in: 'On time', late: 'Late', sick: 'Sick', leave: 'Leave', none: 'No record', hol: 'Public holiday', off: 'Weekend', next: 'Not yet' };
+/* one person, one day */
+function dayOf(p, iso) {
+  const md = iso.slice(5), wd = ui.date.fromIso(iso).getDay();
+  if (wd === 0 || wd === 6) return { kind: 'off' };
+  if (md === '12-25') return { kind: 'hol' };
+  const away = (AWAY[p.first] || []).find(a => md >= a[0] && md <= a[1]);
+  if (away) return { kind: away[2] };
+  if (iso > TODAY) return { kind: 'next' };
+  if (NONE[p.first] === md) return { kind: 'none' };
+  const late = (LATE[p.first] || {})[md] || 0, r = hash(p.name + iso);
+  return { kind: late ? 'late' : 'in', late, in: p.from + (late || 2 - Math.floor(r * 13)), out: iso === TODAY ? null : p.to + Math.floor(hash(iso + p.name) * 15) - 2 };
+}
+const dayText = iso => { const d = ui.date.fromIso(iso); return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`; };
+
+const $ = id => document.getElementById(id);
+const LETTER = { in: '', late: 'L', sick: 'S', leave: 'A', none: '?', next: '' };
+const fixed = {};
+let m = 11, team = '', only = '', week = 0, at = [0, 0], cur = null;
+const iso = d => `2026-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const days = () => new Date(2026, m + 1, 0).getDate();
+const get = (p, day) => fixed[p.i + day] || (day === TODAY && (p.first === 'Ben' || p.first === 'Tom') ? { kind: 'next', today: true } : day === TODAY && p.first === 'Chloe' ? { kind: 'next' } : dayOf(p, day));
+const weekOf = d => Math.floor((d - 1 + (new Date(2026, m, 1).getDay() + 6) % 7) / 7);
+
+function draw() {
+  const n = days(), name = ui.date.MONTHS[m].length > 3 ? ui.date.MONTHS[m] : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m];
+  $('month').textContent = `${name} 2026`; $('next').disabled = m === 11; $('prev').disabled = m === 9; $('closed').hidden = m === 11;
+  if (m !== 11) $('closed').querySelector('p').textContent = `${name} is closed. Its pay has gone out, so days can be read and not changed.`;
+  const people = PEOPLE.filter(p => !team || p.team === team), all = { none: 0, late: 0, sick: 0, leave: 0 };
+  const cls = d => `${weekOf(d) === week ? 'on' : ''}`;
+  let head = '<thead><tr><th class="nm">Name</th>', body = '';
+  for (let d = 1; d <= n; d++) head += `<th class="d ${cls(d)} ${iso(d) === TODAY ? 'now' : ''}" data-w="${weekOf(d)}" scope="col">${ui.date.DAYS[new Date(2026, m, d).getDay()][0]}<b>${d}</b></th>`;
+  head += '<th class="sum">Late</th><th class="sum">Sick</th><th class="sum">Leave</th></tr></thead>';
+  people.forEach((p, r) => {
+    const sum = { late: 0, sick: 0, leave: 0 };
+    body += `<tr><th class="nm" scope="row" title="${ui.escape(p.name)}"><span>${ui.escape(p.name)}</span></th>`;
+    for (let d = 1; d <= n; d++) {
+      const x = get(p, iso(d)), k = x.kind, w = `data-w="${weekOf(d)}" class="${cls(d)}`;
+      if (k in all) all[k]++; if (k in sum) sum[k]++;
+      if (k === 'off' || k === 'hol') { body += `<td ${w} off">${k === 'hol' ? '<span class="ui-sr">Public holiday</span>' : ''}</td>`; continue; }
+      body += `<td ${w}"><button class="c ${k} ${only === k ? 'hit' : ''} ${fixed[p.i + iso(d)] ? 'fixed' : ''}" tabindex="-1" data-p="${p.i}" data-r="${r}" data-d="${d}" aria-label="${ui.escape(p.name)}, ${d} ${name}: ${KIND[k]}">${LETTER[k]}</button></td>`;
+    }
+    body += `<td class="sum">${sum.late || ''}</td><td class="sum">${sum.sick || ''}</td><td class="sum">${sum.leave || ''}</td></tr>`;
+  });
+  $('grid').innerHTML = head + `<tbody class="${only ? 'dim' : ''}">${body}</tbody>`;
+  $('keys').innerHTML = [['none', '?', 'No record'], ['late', 'L', 'Late'], ['sick', 'S', 'Sick'], ['leave', 'A', 'Leave']].map(([k, l, t]) => `<button class="ui-btn ui-btn--sm" data-only="${k}" aria-pressed="${only === k}"><span class="c ${k}" style="width:20px;min-width:20px;height:20px" aria-hidden="true">${l}</span>${t} <b>${all[k]}</b></button>`).join('');
+  const f = [...$('grid').querySelectorAll('.c')]; const keep = f.find(c => +c.dataset.r === at[0] && +c.dataset.d === at[1]) || f.find(c => c.offsetParent) || f[0]; if (keep) keep.tabIndex = 0;
+  const inWeek = Array.from({ length: n }, (_, i) => i + 1).filter(d => weekOf(d) === week);
+  $('wt').textContent = `${inWeek[0]} to ${inWeek.at(-1)} ${name}`; $('wb').disabled = week === 0; $('wn').disabled = week === weekOf(n);
+}
+function openCell(b) {
+  const p = PEOPLE[+b.dataset.p], day = iso(+b.dataset.d), x = get(p, day), d = ui.date.fromIso(day);
+  cur = { p, day }; at = [+b.dataset.r, +b.dataset.d];
+  const title = `<div><b>${ui.escape(p.name)}</b><div class="ui-small ui-muted">${ui.date.DAYS[d.getDay()]} ${d.getDate()} ${$('month').textContent.split(' ')[0]}</div></div>`;
+  const facts = x.today ? `<p>No clock-in yet. Due at ${clock(p.from)}.</p>` : x.in ? `<dl class="ui-dl"><dt>Due</dt><dd class="ui-num">${clock(p.from)}</dd><dt>In</dt><dd class="ui-num">${clock(x.in)}${x.late ? `, ${x.late} min late` : ''}</dd><dt>Out</dt><dd class="ui-num">${x.out ? clock(x.out) : 'Still here'}</dd></dl>` : `<p>${x.kind === 'none' ? 'No clock-in, and no leave or sick day was entered.' : x.kind === 'next' ? 'This day has not happened yet.' : KIND[x.kind] + (x.by ? ', set by you' : '')}</p>`;
+  const edit = m === 11 && (x.kind !== 'next' || x.today) ? `<div class="ui-field"><label class="ui-label" for="set">Change to</label><span class="ui-select"><select id="set"><option value="">Leave as it is</option>${['in', 'late', 'sick', 'leave'].filter(k => k !== x.kind).map(k => `<option value="${k}">${KIND[k]}</option>`).join('')}</select></span></div>` : '';
+  $('cell').innerHTML = `<div class="ui-stack">${title}${facts}${edit}</div>`;
+  ui.show($('cell'), b);
+}
+const cellAt = () => $('grid').querySelector(`.c[data-r="${at[0]}"][data-d="${at[1]}"]`);
+document.addEventListener('change', e => {
+  if (e.target.id === 'team') { team = e.target.value; at = [0, 0]; draw(); }
+  if (e.target.id === 'set' && e.target.value) {
+    const { p, day } = cur, id = p.i + day, was = fixed[id], k = e.target.value;
+    fixed[id] = { kind: k, by: true, ...(k === 'in' ? { in: p.from, out: p.to } : {}), ...(k === 'late' ? { in: p.from + 15, late: 15, out: p.to } : {}) };
+    ui.hide($('cell')); draw(); cellAt()?.focus();
+    ui.toast(`${p.first}, ${+day.slice(8)} December: ${KIND[k].toLowerCase()}`, { action: 'Undo', onAction() { was ? fixed[id] = was : delete fixed[id]; draw(); cellAt()?.focus(); } });
+  }
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('td .c'); if (c) return openCell(c);
+  const k = e.target.closest('[data-only]'); if (k) {
+    only = only === k.dataset.only ? '' : k.dataset.only;
+    const hit = only && PEOPLE.filter(p => !team || p.team === team).flatMap(p => Array.from({ length: days() }, (_, i) => i + 1).filter(d => get(p, iso(d)).kind === only)).sort((a, b) => a - b);
+    if (hit && hit.length && !hit.some(d => weekOf(d) === week)) week = weekOf(hit[0]);
+    draw(); $('keys').querySelector(`[data-only="${k.dataset.only}"]`).focus(); return;
+  }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'prev' || b.id === 'next') { m += b.id === 'next' ? 1 : -1; week = b.id === 'next' ? 0 : weekOf(days()); at = [0, 0]; draw(); }
+  if (b.id === 'wb' || b.id === 'wn') { week += b.id === 'wn' ? 1 : -1; at = [0, 0]; draw(); }
+});
+$('grid').addEventListener('keydown', e => {
+  const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; const b = e.target.closest('.c'); if (!step || !b) return;
+  e.preventDefault(); let r = +b.dataset.r, d = +b.dataset.d, to = null;
+  for (let i = 0; i < 40 && !to; i++) { r += step[0]; d += step[1]; if (r < 0 || d < 1 || d > days() || r > 14) break; const c = $('grid').querySelector(`.c[data-r="${r}"][data-d="${d}"]`); if (c && c.offsetParent) to = c; }
+  if (to) { b.tabIndex = -1; to.tabIndex = 0; at = [r, d]; to.focus(); }
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; m = s === 'closed-month' ? 10 : 11; only = s === 'only-late' ? 'late' : ''; team = ''; $('team').value = '';
+  week = weekOf(m === 11 ? 28 : 30); if (s === 'day-open') week = weekOf(14); draw();
+  if (s === 'day-open') setTimeout(() => { const b = $('grid').querySelector('.c[data-p="1"][data-d="14"]'); if (b) openCell(b); }, 50);
+});
+</script>
+</body>
+</html>

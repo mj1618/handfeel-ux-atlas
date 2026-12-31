@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity table by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+.bar h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0; }
+.bar p { margin: 0; }
+.t { width: 100%; border-collapse: collapse; }
+.t th, .t td { padding: 0 var(--sp-3); height: 52px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.t th:first-child, .t td:first-child { text-align: left; padding-inline-start: 0; width: 32%; }
+.t thead th { height: 40px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+.t .ui-sort { margin-inline: auto 0; padding-inline: 0; }
+.t .ui-sort .ui-icon { order: -1; }
+.n { border: 0; background: none; font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; color: var(--text); min-width: 44px; min-height: 36px; padding: 0 var(--sp-2); margin-inline-end: calc(-1 * var(--sp-2)); border-radius: var(--r-sm); text-align: right; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 4px; }
+.n:hover { background: var(--wash-2); }
+.n[aria-expanded="true"] { background: var(--wash-accent); }
+.nil { color: var(--text-muted); padding-inline-end: 0; }
+.name { display: flex; align-items: center; gap: var(--sp-3); border: 0; background: none; font: inherit; color: var(--text); text-align: left; padding: var(--sp-1) var(--sp-2) var(--sp-1) 0; border-radius: var(--r-sm); cursor: pointer; min-height: 44px; min-width: 0; }
+.name:hover .ui-two > span { text-decoration: underline; text-underline-offset: 3px; }
+.name > .ui-icon { transition: transform var(--dur-2); color: var(--text-muted); }
+.name[aria-expanded="true"] > .ui-icon { transform: rotate(90deg); }
+.sub td { height: 38px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); }
+.sub td:first-child { padding-inline-start: 80px; }
+.sub .n { font-size: var(--fs-14); min-height: 28px; }
+.all td { font-weight: var(--fw-strong); border-bottom: 0; }
+.all .n { font-weight: var(--fw-strong); }
+.k { display: none; }
+@media (max-width: 700px) {
+  .t, .t tbody { display: block; } .t thead { display: none; }
+  .t tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); padding: var(--sp-2) 0 var(--sp-3); }
+  .t td { border: 0; height: auto; padding: 0; text-align: left; }
+  .t td:first-child { grid-column: 1 / -1; width: auto; }
+  .t td:not(:first-child) { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: var(--sp-1); min-height: 44px; }
+  .k { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .n { min-height: 44px; min-width: 28px; margin: 0; padding: 0; text-align: left; }
+  .nil { min-width: 28px; }
+  .sub { background: var(--surface-2); padding-inline: var(--sp-3) !important; }
+  .sub td:first-child { padding: 0; color: var(--text); }
+  .sub .n { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:960px;margin-inline:auto;gap:var(--sp-4)">
+  <div class="bar">
+    <button class="ui-btn ui-btn--icon" id="wb" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button>
+    <button class="ui-btn ui-btn--icon" id="wn" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button>
+    <div aria-live="polite"><h1 id="wt"></h1></div>
+  </div>
+  <div class="ui-alert ui-alert--warn" id="gap" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Calls are missing since Wednesday</p><p>The phone system has not sent any since 23 December, 1:40 pm. The other counts are complete.</p></div></div>
+  <table class="t" id="t"></table>
+  <div class="ui-empty" id="none" hidden><h3>Nothing is logged for this week yet</h3><p>It is Monday, 9:24 am. Calls and emails show here a few minutes after they happen.</p><div class="ui-empty__actions"><button class="ui-btn" id="lw">See last week</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="list" aria-labelledby="lt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="lb"></div></dialog>
+<script>
+/* The same fifteen people in every option of this type. Made up, and the same on every load. */
+const PEOPLE = [
+  ['Aisha Rahman', 'Warehouse', 480, 960], ['Ben Kowalczyk', 'Warehouse', 480, 960], ['Chloe Tran', 'Warehouse', 720, 1200],
+  ["Daniel O'Rourke", 'Warehouse', 480, 960], ['Emeka Obi', 'Warehouse', 480, 960], ['Grace Lindqvist', 'Office', 540, 1020],
+  ['Hannah Weiss', 'Office', 540, 1020], ['Isabel Montgomery-Castellanos', 'Office', 540, 1020], ['Kofi Mensah', 'Office', 540, 1020],
+  ['Jonah Reid', 'Sales', 540, 1020], ['Lena Fischer', 'Sales', 540, 1020], ['Marcus Adeyemi', 'Sales', 540, 1020],
+  ['Priya Nair', 'Sales', 540, 1020], ['Sofia Marchetti', 'Sales', 540, 1020], ['Tom Whitfield', 'Sales', 540, 1020]
+].map(([name, team, from, to], i) => ({ i, name, first: name.split(' ')[0], team, from, to, phone: `0491 570 ${String(156 + i * 7).padStart(3, '0')}` }));
+const byName = first => PEOPLE.find(p => p.first === first);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const span = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${Math.floor(hash(p.name) * 6) + 1}" aria-hidden="true">${p.name.split(/[ -]/).map(w => w[0]).slice(0, 2).join('')}</span>`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const TODAY = '2026-12-28', NOW = 9 * 60 + 24;
+const LATE = { Ben: { '10-19': 14, '11-09': 22, '11-11': 9, '11-23': 31, '11-30': 18, '12-07': 26, '12-14': 41, '12-21': 33 }, Tom: { '11-05': 12, '12-02': 16 }, Kofi: { '12-15': 8 }, Isabel: { '12-09': 21 } };
+const AWAY = { Hannah: [['12-21', '12-31', 'leave']], Lena: [['12-14', '12-16', 'leave']], Jonah: [['12-23', '12-24', 'leave'], ['11-18', '11-18', 'sick']], Emeka: [['12-08', '12-09', 'sick'], ['12-28', '12-28', 'sick']], Grace: [['12-02', '12-02', 'sick']], Sofia: [['12-18', '12-18', 'sick']], Ben: [['11-12', '11-13', 'sick']], Aisha: [['11-02', '11-06', 'leave']] };
+const NONE = { Aisha: '12-10', Marcus: '12-17', Kofi: '12-03' };
+const KIND = { in: 'On time', late: 'Late', sick: 'Sick', leave: 'Leave', none: 'No record', hol: 'Public holiday', off: 'Weekend', next: 'Not yet' };
+/* one person, one day */
+function dayOf(p, iso) {
+  const md = iso.slice(5), wd = ui.date.fromIso(iso).getDay();
+  if (wd === 0 || wd === 6) return { kind: 'off' };
+  if (md === '12-25') return { kind: 'hol' };
+  const away = (AWAY[p.first] || []).find(a => md >= a[0] && md <= a[1]);
+  if (away) return { kind: away[2] };
+  if (iso > TODAY) return { kind: 'next' };
+  if (NONE[p.first] === md) return { kind: 'none' };
+  const late = (LATE[p.first] || {})[md] || 0, r = hash(p.name + iso);
+  return { kind: late ? 'late' : 'in', late, in: p.from + (late || 2 - Math.floor(r * 13)), out: iso === TODAY ? null : p.to + Math.floor(hash(iso + p.name) * 15) - 2 };
+}
+const dayText = iso => { const d = ui.date.fromIso(iso); return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`; };
+/* What the six sales people did, day by day. Every count below is counted from this list. */
+const SALES = PEOPLE.filter(p => p.team === 'Sales');
+const KINDS = [['calls', 'Calls', 'call'], ['texts', 'Texts', 'text'], ['emails', 'Emails', 'email'], ['visits', 'Visits', 'visit'], ['meetings', 'Meetings', 'meeting']];
+const PACE = { Jonah: [4.4, 3.2, 6.1, .5, .5], Lena: [7.6, 2.1, 8.4, .9, 1], Marcus: [2.6, 1.1, 9.8, .3, .7], Priya: [8.3, 4.6, 7.2, 1.3, 1.2], Sofia: [6.2, 3.8, 5.4, 1.1, .8], Tom: [5.1, 5.7, 3.3, 1.8, .6] };
+const CUSTOMERS = ['Bellbird Primary School', 'Harbour Bakery', 'Fernside Dental', 'Okafor and Daughters', 'Lindgren Architects', 'Eastgate Physiotherapy', 'Marlow Street Medical Centre', 'Quill and Ledger Accountants', 'Tideway Rowing Club', 'Sunnyside Early Learning', 'Brightwater Property Management', 'Ashdown Legal'];
+const RESULT = { calls: ['Spoke, wants a quote', 'No answer', 'Left a message', 'Spoke, call back in January', 'Order confirmed'], texts: ['Delivery time sent', 'Asked for a good time to call', 'Thanked for the order'], emails: ['Quote sent', 'Price list sent', 'Answered a question on delivery', 'Followed up a quote'], visits: ['Showed new chairs', 'Measured the front office', 'Collected a return'], meetings: ['Yearly order review', 'Planned the office move', 'New contact introduced'] };
+const DONE = [];
+const awayOn = (first, md) => ({ Lena: md >= '12-14' && md <= '12-16', Jonah: md === '12-23' || md === '12-24' || md === '11-18', Sofia: md === '12-18' }[first] || md === '12-25');
+for (let d = ui.date.fromIso('2026-11-30'); ui.date.iso(d) <= '2026-12-24'; d = ui.date.addDays(d, 1)) {
+  const iso = ui.date.iso(d);
+  if (d.getDay() % 6 === 0) continue;
+  for (const p of SALES) if (!awayOn(p.first, iso.slice(5))) KINDS.forEach(([kind], k) => {
+    const n = Math.floor(PACE[p.first][k] * (.6 + .8 * hash(p.name + iso + kind)) + hash(kind + iso + p.first));
+    for (let j = 0; j < n; j++) { const r = hash(`${j}${kind}${iso}${p.name}`); DONE.push({ who: p.first, iso, kind, at: 545 + Math.floor(r * 460), to: CUSTOMERS[Math.floor(hash(`${p.name}${iso}${j}${kind}x`) * 12)], result: RESULT[kind][Math.floor(hash(`${iso}${kind}${j}${p.first}`) * RESULT[kind].length)] }); }
+  });
+}
+DONE.sort((a, b) => b.iso.localeCompare(a.iso) || b.at - a.at);
+const did = (who, kind, from, to) => DONE.filter(x => (!who || x.who === who) && (!kind || x.kind === kind) && x.iso >= from && x.iso <= to);
+/* a list of single things done, grouped by day */
+function doneList(items) {
+  let last = '', html = '';
+  for (const x of items) {
+    if (x.iso !== last) { html += `${last ? '</ul>' : ''}<h3 class="ui-list__group"><b>${dayText(x.iso)}</b></h3><ul class="ui-list ui-list--flush">`; last = x.iso; }
+    html += `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${x.to}</span><small>${x.result}</small></span><span class="ui-list__end ui-num ui-muted">${clock(x.at)}</span></li>`;
+  }
+  return html + (last ? '</ul>' : '');
+}
+
+const $ = id => document.getElementById(id);
+const WEEKS = ['2026-11-30', '2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28'];
+let w = 3, sort = '', dir = -1, open = '';
+const end = i => ui.date.iso(ui.date.addDays(ui.date.fromIso(WEEKS[i]), 6));
+const nice = i => { const [a, b] = [WEEKS[i], end(i)]; return `${+a.slice(8)} ${a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? '' : ui.date.MONTHS[+a.slice(5, 7) - 1].slice(0, 3) + ' '}to ${+b.slice(8)} ${b < '2027' ? 'December' : 'January'}`; };
+const items = (who, kind, i) => did(who, kind, WEEKS[i], end(i)).filter(x => !(ui.state === 'calls-missing' && x.kind === 'calls' && x.iso >= '2026-12-23'));
+const away = (first, i) => { const n = Array.from({ length: 5 }, (_, d) => dayOf(byName(first), ui.date.iso(ui.date.addDays(ui.date.fromIso(WEEKS[i]), d))).kind); const l = n.filter(k => k === 'leave').length, s = n.filter(k => k === 'sick').length; return l ? `On leave ${plural(l, 'day')}` : s ? `Sick ${plural(s, 'day')}` : ''; };
+const num = (who, kind, i) => { const n = items(who, kind, i).length, lab = kind ? KINDS.find(k => k[0] === kind)[1] : 'All'; return n ? `<button class="n" data-who="${who}" data-kind="${kind}" data-i="${i}" aria-haspopup="dialog" aria-label="${n} ${lab.toLowerCase()}, ${who || 'everyone'}, ${nice(i)}">${n}</button>` : '<span class="nil">0</span>'; };
+const cells = (who, i) => KINDS.map(([k, t]) => `<td><span class="k">${t}</span>${num(who, k, i)}</td>`).join('') + `<td><span class="k">All</span>${num(who, '', i)}</td>`;
+function draw() {
+  $('wt').textContent = (w === 3 ? 'Last week, ' : w === 4 ? 'This week, ' : '') + nice(w);
+  $('wb').disabled = w === 0; $('wn').disabled = w === 4;
+  $('gap').hidden = ui.state !== 'calls-missing' || w !== 3;
+  const empty = !items('', '', w).length; $('none').hidden = !empty; $('t').hidden = empty; if (empty) return;
+  const rows = [...SALES].sort((a, b) => sort ? dir * (items(a.first, sort === 'all' ? '' : sort, w).length - items(b.first, sort === 'all' ? '' : sort, w).length) || a.i - b.i : a.name.localeCompare(b.name));
+  const h = (k, t) => `<th scope="col" aria-sort="${sort === k ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" data-sort="${k}">${t}<svg class="ui-icon ui-icon--sm" aria-hidden="true" viewBox="0 0 20 20"><use href="#i-arrow-${sort === k && dir > 0 ? 'up' : 'down'}"/></svg></button></th>`;
+  $('t').innerHTML = `<thead><tr><th scope="col">Person</th>${KINDS.map(([k, t]) => h(k, t)).join('')}${h('all', 'All')}</tr></thead><tbody>` + rows.map(p => {
+    const a = away(p.first, w), on = open === p.first;
+    return `<tr><td><button class="name" data-open="${p.first}" aria-expanded="${on}" aria-label="${p.name}${a ? ', ' + a.toLowerCase() : ''}, weeks before">${ui.icon('chevron-right', 'sm')}${face(p)}<span class="ui-two"><span>${p.name}</span>${a ? `<small>${a}</small>` : ''}</span></button></td>${cells(p.first, w)}</tr>` +
+      (on ? [w - 1, w - 2, w - 3].filter(i => i >= 0).map(i => `<tr class="sub"><td>${nice(i)}${away(p.first, i) ? `, ${away(p.first, i).toLowerCase()}` : ''}</td>${cells(p.first, i)}</tr>`).join('') || '<tr class="sub"><td colspan="7">No earlier weeks</td></tr>' : '');
+  }).join('') + `<tr class="all"><td>Whole team</td>${cells('', w)}</tr></tbody>`;
+}
+function show(who, kind, i) {
+  const x = items(who, kind, i), t = kind ? KINDS.find(k => k[0] === kind) : ['', 'activities', 'activity'];
+  $('lt').textContent = `${plural(x.length, t[2], t[1].toLowerCase())}, ${who ? byName(who).name : 'whole team'}`;
+  $('lb').innerHTML = `<p class="ui-muted" style="margin-top:0">${nice(i)}</p>` + doneList(x.slice(0, 60)).replace(/<h3/g, '<h3') + (x.length > 60 ? `<p class="ui-muted">The first 60 of ${x.length}. Press a single number for a shorter list.</p>` : '');
+  $('lb').scrollTop = 0; ui.open('list');
+}
+document.addEventListener('click', e => {
+  const n = e.target.closest('.n'); if (n) return show(n.dataset.who, n.dataset.kind, +n.dataset.i);
+  const o = e.target.closest('[data-open]'); if (o) { open = open === o.dataset.open ? '' : o.dataset.open; draw(); return document.querySelector(`[data-open="${o.dataset.open}"]`).focus(); }
+  const s = e.target.closest('[data-sort]'); if (s) { const k = s.dataset.sort; if (sort !== k) { sort = k; dir = -1; } else if (dir < 0) dir = 1; else sort = ''; draw(); document.querySelector(`[data-sort="${k}"]`).focus(); }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'wb' || b.id === 'wn' || b.id === 'lw') { w = b.id === 'lw' ? 3 : w + (b.id === 'wn' ? 1 : -1); draw(); if (b.id === 'lw' || b.disabled) $('wb').focus(); }
+});
+document.addEventListener('ui:state', () => { w = ui.state === 'nothing-yet' ? 4 : 3; sort = ''; open = ui.state === 'weeks-open' ? 'Marcus' : ''; draw(); if (ui.state === 'list-open') setTimeout(() => show('Priya', 'calls', 3), 50); });
+</script>
+</body>
+</html>

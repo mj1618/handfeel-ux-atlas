@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed picker with your own feeds</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 640px); margin: 0 auto; padding: var(--sp-6) var(--sp-6) 72px; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+  .post > .ui-avatar { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .post__head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; min-height: 36px; }
+  .post__head > .ui-two { flex: 1 1 0; min-width: 0; }
+  .post__head > .ui-btn { flex: none; margin: -4px -6px 0 0; }
+  .post__text { grid-column: 2; margin: 0; font-size: 15px; line-height: 23px; overflow-wrap: anywhere; text-wrap: pretty; }
+  .post__why { grid-column: 2; margin: 0 0 4px; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 72px; } }
+.top { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+  .pick { flex: 0 1 auto; min-width: 0; margin-left: -10px; padding-inline: 10px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .pick span { overflow: hidden; text-overflow: ellipsis; }
+  .top #edit { margin-left: auto; }
+  .what { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .hits { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .hits p { margin: 0; font-size: var(--fs-13); line-height: 19px; } .hits p + p { color: var(--text-muted); }
+  #feeds { min-width: 280px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="ui-sr">Feed</h1>
+  <div class="top"><button class="ui-btn ui-btn--ghost ui-btn--lg pick" id="pick" data-ui-menu="feeds"><span id="now"></span><i data-ui-icon="chevron-down"></i></button><button class="ui-btn" id="edit" hidden>Edit feed</button></div>
+  <p class="note what" id="what"></p>
+  <ul class="plain" id="list"></ul>
+  <div class="ui-empty" id="none" hidden><h2 class="ui-title">Nothing yet</h2><p>No post of the last 30 days has these words. New ones will turn up here.</p><div class="ui-empty__actions"><button class="ui-btn" id="none-edit">Change the words</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="feeds" popover aria-label="Choose a feed"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="make" data-ui-strict>
+  <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="make-t">New feed</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="words">Posts with any of these words</label><input class="ui-input" id="words" placeholder="returns, refund" autocomplete="off" aria-describedby="words-h" autofocus><p class="ui-help" id="words-h">Put a comma between them.</p></div>
+    <div class="ui-field"><label class="ui-label" for="nm">Name <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nm" maxlength="30" autocomplete="off"></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="only"><span>Only from people I follow</span></label>
+    <div class="hits" role="status" id="hits"></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="del" hidden>Delete feed</button><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Make feed</button></div>
+</dialog>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const POSTS = [
+    { id: 1, who: 'Priya Raghunathan', co: 'Pellrowe Ceramics', n: 5, ago: '12 min', topic: 'Postage', follow: true, text: 'The 3 kg rate goes up to $14.20 on 11 January. We are moving everything under 2 kg to the small box, which stays at $9.80.' },
+    { id: 2, who: 'Malik Osei', co: 'Osei Cycles', n: 2, ago: '1 hr', topic: 'Stocktake', follow: true, text: 'Stocktake done by 2 pm, for the first time ever. Two people count, one types, and nobody talks to the person typing.' },
+    { id: 3, who: 'Tomasz Wieczorek', co: 'Paper and Thread', n: 3, ago: '5 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'What four card terminals cost us on the same $8,400 week: from $92 to $161. The cheapest one had the highest monthly fee.' },
+    { id: 4, who: 'Ailsa McKinnon', co: 'McKinnon and Sons Hardware', n: 1, ago: '3 hr', topic: 'Returns', why: 'Priya Raghunathan liked it', text: 'We stopped asking for a reason on the returns form. Returns stayed the same, emails about them halved.' },
+    { id: 5, who: 'Imogen Karras', co: 'Karras Flowers', n: 4, ago: '7 hr', topic: 'Opening hours', follow: true, text: 'Does anyone close between 2 and 4 in January? Our till says we should.' },
+    { id: 6, who: 'Window Ideas Daily', co: '41,000 followers', n: 6, ago: '9 hr', topic: 'Shop windows', ai: true, why: 'it is popular with shops near you', text: 'Ten window ideas for the new year. Number 4: one product, one lamp, nothing else.' },
+    { id: 7, who: 'Margaux Oyelaran', co: 'Oyelaran Books', n: 2, ago: '11 hr', topic: 'Hiring', why: 'Malik Osei follows her', text: 'We put the pay in the first line of our Saturday job advert and got 22 applications. The last one without it got 4.' },
+    { id: 8, who: 'Rosa Delgado', co: 'Delgado Deli', n: 1, ago: '14 hr', topic: 'Postage', follow: true, text: 'Our courier lost 3 of 40 parcels this month. Filling in the claim forms took longer than packing all three again.' },
+    { id: 9, who: 'Henrik Aaltonen', co: 'Northcote Lighting', n: 5, ago: '16 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'Ask your bank for the debit rate on its own. Ours had us on the credit rate for both, for two years.' },
+  ];
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2);
+  const face = (p) => `<span class="ui-avatar ui-avatar--${p.n}" aria-hidden="true">${ini(p.who)}</span>`;
+  const post = (p, { why = '', end = '', body = '' } = {}) => `<li class="post" data-id="${p.id}">${face(p)}<div class="post__head"><span class="ui-two"><b class="ui-strong">${esc(p.who)}</b><small>${esc(p.co)}, ${p.ago}</small></span>${end}</div>${body || `<p class="post__text">${esc(p.text)}</p>`}${why}</li>`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+let feeds = [
+    { id: 'following', icon: 'users', name: 'Following', what: 'People you follow, newest first', get: () => POSTS.filter((p) => p.follow) },
+    { id: 'foryou', icon: 'sparkle', name: 'For you', what: 'Picked for you from everybody, with the reason below each', get: () => [3, 4, 7, 6, 1, 9].map((id) => POSTS.find((p) => p.id === id)) },
+    { id: 'post', own: 1, name: 'Postage and couriers', words: 'postage, courier, parcel, kg rate', only: false },
+    { id: 'fees', own: 1, name: 'Card fees', words: 'card, bank', only: false },
+  ], cur = 'following', editing = null;
+  const split = (w) => w.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const find = (words, only) => { const w = split(words); return w.length ? POSTS.filter((p) => (!only || p.follow) && w.some((x) => `${p.text} ${p.topic}`.toLowerCase().includes(x))) : []; };
+  const F = (id = cur) => feeds.find((f) => f.id === id);
+  const item = (f) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${f.id === cur}" data-feed="${f.id}"><i data-ui-icon="check"></i><span>${esc(f.name)}</span></button>`;
+  function draw() {
+    const f = F(), l = f.own ? find(f.words, f.only) : f.get();
+    $('now').textContent = f.name; $('pick').setAttribute('aria-label', `Feed: ${f.name}. Choose another`);
+    $('what').textContent = f.own ? `Posts with ${split(f.words).join(' or ')}${f.only ? ', from people you follow' : ', from everybody'}, newest first` : f.what;
+    $('edit').hidden = !f.own; $('none').hidden = !!l.length;
+    $('list').innerHTML = l.map((p) => post(p, f.id === 'foryou' && !p.follow ? { why: `<p class="post__why" style="margin:8px 0 0">Suggested because ${esc(p.why)}</p>` } : {})).join('');
+    $('feeds').innerHTML = feeds.filter((x) => !x.own).map(item).join('') + '<div class="ui-menu__sep"></div><div class="ui-menu__label">Your feeds</div>' + feeds.filter((x) => x.own).map(item).join('') + `<button class="ui-menu__item" id="new"><i data-ui-icon="plus"></i><span>New feed</span></button>`;
+    ui.enhance($('feeds'));
+  }
+  const auto = () => { const w = split($('words').value)[0] || ''; return w && w[0].toUpperCase() + w.slice(1); };
+  function count() {
+    const l = find($('words').value, $('only').checked), any = split($('words').value).length;
+    $('nm').placeholder = auto() || 'Returns'; $('save').disabled = !any;
+    $('hits').innerHTML = !any ? '<p>The posts that fit show here.</p>' : l.length ? `<p><b>${l.length} ${l.length === 1 ? 'post fits' : 'posts fit'}</b> from the last 30 days</p><p>${esc(l[0].who)}: ${esc(l[0].text.slice(0, 80))}...</p>` : '<p><b>No post fits yet</b></p><p>Try a shorter word, such as return instead of returned goods.</p>';
+  }
+  function edit(f) { editing = f || null; $('make-t').textContent = f ? 'Edit feed' : 'New feed'; $('save').textContent = f ? 'Save' : 'Make feed'; $('del').hidden = !f; $('words').value = f ? f.words : ''; $('nm').value = f ? f.name : ''; $('only').checked = f ? f.only : false; count(); ui.open('make', $('pick')); }
+  $('feeds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('feeds')); if (b.id === 'new') return edit(); cur = b.dataset.feed; draw(); scrollTo(0, 0); ui.say(`${F().name}, ${$('list').children.length} posts`); $('pick').focus(); });
+  $('words').oninput = count; $('only').onchange = count; $('edit').onclick = $('none-edit').onclick = () => edit(F());
+  const save = () => { if ($('save').disabled) return; const d = { words: $('words').value, name: $('nm').value.trim() || auto(), only: $('only').checked }; if (editing) Object.assign(editing, d); else { const f = { id: 'f' + Date.now(), own: 1, ...d }; feeds.push(f); cur = f.id; } ui.close('make'); draw(); ui.toast(editing ? 'Feed saved' : `${d.name} is in your list of feeds`); };
+  $('save').onclick = save; for (const k of ['words', 'nm']) $(k).onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } };
+  $('del').onclick = () => { const f = editing, i = feeds.indexOf(f); ui.close('make'); feeds.splice(i, 1); cur = 'following'; draw(); ui.toast(`${f.name} deleted`, { action: 'Undo', onAction() { feeds.splice(i, 0, f); cur = f.id; draw(); } }); };
+  draw();
+  go(() => { const s = ui.state; if (s === 'own-feed') { cur = 'post'; draw(); } if (s === 'new-feed') { edit(); $('words').value = 'returns, refund'; count(); } if (s === 'nothing-found') { feeds.push({ id: 'x', own: 1, name: 'Gift cards', words: 'gift card, voucher', only: false }); cur = 'x'; draw(); } if (s === 'menu-open' || (quick && s === 'default')) setTimeout(() => $('pick').click(), 60); });
+})();
+</script>
+</body>
+</html>

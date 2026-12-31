@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fare comparison in columns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; padding-bottom: 96px; }
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.cmp col.k { width: 22%; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 11px 16px; font-weight: var(--fw-regular); }
+.cmp tbody th, .cmp tbody td { border-top: 1px solid var(--line); }
+.cmp tbody th { padding-left: 0; color: var(--text-muted); }
+.cmp td small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.cmp .no { color: var(--text-muted); }
+.cmp .on { background: var(--wash-accent); }
+.cmp thead .on { border-radius: var(--r-lg) var(--r-lg) 0 0; } .cmp tbody tr:last-child .on { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.pick { display: grid; gap: 2px; cursor: pointer; }
+.pick b { font-size: var(--fs-16); line-height: 24px; display: flex; align-items: center; gap: 8px; }
+.pick strong { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.yes { display: flex; gap: 8px; } .yes .ui-icon { flex: none; margin-top: 2px; }
+.acc { display: none; }
+.pay { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line-press); z-index: 5; }
+.pay > div { max-width: 1040px; margin: auto; padding: 12px 32px; display: flex; align-items: center; gap: var(--sp-4); }
+.pay p { flex: 1; min-width: 0; } .pay p b { font-size: var(--fs-20); line-height: 26px; }
+@media (max-width: 700px) {
+  .cmp { display: none; } .acc { display: grid; gap: var(--sp-3); } .pay > div { padding: 10px 16px; }
+  .acc section { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .acc section.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .acc label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px; min-height: 72px; align-items: center; cursor: pointer; } .acc label b { font-size: var(--fs-16); } .acc label small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .acc label strong { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+  .acc dl { display: grid; margin: 0 14px; padding-bottom: 8px; } .acc dl > div { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); } .acc dt { color: var(--text-muted); } .acc dd small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Choose your fare</h1></div><p class="ui-pagehead__lead">Melbourne to Wellington, 12 to 15 February. One person, there and back</p></header>
+  <table class="cmp" id="cmp"></table>
+  <div class="acc" id="acc" role="radiogroup" aria-label="Fare"></div>
+  <div id="more"><button class="ui-btn" id="all" aria-expanded="false"></button></div>
+</main>
+<div class="pay" data-ui-foot><div><p aria-live="polite"><b id="sum"></b><br><span class="ui-small ui-muted" id="sub"></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Continue</button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- One trip in every fare option: Melbourne to Wellington and back, three people ----
+const PEOPLE = [{ id: 'priya', n: 'Priya Raghunathan' }, { id: 'daniel', n: 'Daniel Raghunathan' }, { id: 'max', n: 'Maximiliana Raghunathan-Okonkwo', sub: 'Child, 9' }];
+const LEGS = [{ id: 'out', n: 'Melbourne to Wellington', s: 'To Wellington', d: 'Fri 12 Feb, 9:40 am' }, { id: 'back', n: 'Wellington to Melbourne', s: 'To Melbourne', d: 'Mon 15 Feb, 6:15 pm' }];
+const $$$ = n => '$' + Math.abs(n).toLocaleString('en-AU');
+// Prices for one person, there and back
+const FARE = { light: { n: 'Light', p: 318 }, standard: { n: 'Standard', p: 386 }, flex: { n: 'Flex', p: 524 } };
+// Every row is in the same place in every fare. The last ones only show under "All fare rules".
+const ROWS = [
+  ['Small bag', ['Under the seat', 'Under the seat', 'Under the seat']],
+  ['Cabin bag, 10 kg', [['No', 'Add for $25 a flight'], 'Included', 'Included']],
+  ['Checked bag, 23 kg', [['No', 'Add for $38 a flight'], 'Included', 'Included']],
+  ['Seat', [['Given at check-in', 'Choose from $9 a flight'], 'Choose a standard seat', 'Choose any seat, also legroom']],
+  ['Change the date', [['No'], ['$60', 'Plus any difference in price'], ['Free', 'Plus any difference in price']]],
+  ['Cancel', [['No money back'], ['Travel credit', 'Valid for 12 months'], ['Money back', 'To your card, until 24 hours before']]],
+  ['Correct a name', ['$20', 'Free', 'Free'], 1], ['Miss the first flight', [['The way back is cancelled'], ['The way back is cancelled'], 'The way back stays'], 1], ['Earlier flight, same day', [['No'], '$40', 'Free'], 1], ['Points', ['320', '780', '1,570'], 1]];
+const KEYS = Object.keys(FARE), ADDS = { light: 'Small bag only. No changes', standard: 'Bags, a seat, changes for $60', flex: 'Any seat, free changes, money back' };
+let pick = 'standard', all = false, sold = '';
+const cell = v => { const [a, b] = [].concat(v), no = /^No\b/.test(a) || /cancelled/.test(a); return (a === 'Included' ? `<span class="yes">${ui.icon('check')}Included</span>` : `<span class="${no ? 'no' : ''}">${a}</span>`) + (b ? `<small>${b}</small>` : ''); };
+function draw() {
+  const rows = ROWS.filter(r => all || !r[2]), rel = k => sold === k ? 'Sold out' : k === KEYS.find(x => x !== sold) ? 'Lowest fare' : `${$$$(FARE[k].p - FARE[KEYS[KEYS.indexOf(k) - 1]].p)} more`;
+  $('#cmp').innerHTML = `<caption class="ui-sr">What each fare includes</caption><colgroup><col class="k"><col><col><col></colgroup><thead><tr><td></td>${KEYS.map((k, i) => `<th scope="col" class="${k === pick ? 'on' : ''}"><label class="pick"><b><input class="ui-radio" type="radio" name="fare" value="${k}"${k === pick ? ' checked' : ''}${k === sold ? ' disabled' : ''}>${FARE[k].n}</b><strong>${$$$(FARE[k].p)}</strong><span class="ui-small ui-muted">${i && !sold ? '+' + rel(k).replace(' more', '') + ' on ' + FARE[KEYS[i - 1]].n : rel(k)}</span></label></th>`).join('')}</tr></thead><tbody>${rows.map(([n, v]) => `<tr><th scope="row">${n}</th>${v.map((c, i) => `<td class="${KEYS[i] === pick ? 'on' : ''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#acc').innerHTML = KEYS.map(k => `<section class="${k === pick ? 'on' : ''}"><label><input class="ui-radio" type="radio" name="fare-p" value="${k}"${k === pick ? ' checked' : ''}${k === sold ? ' disabled' : ''}><span><b>${FARE[k].n}</b><small>${k === sold ? 'Sold out' : ADDS[k]}</small></span><strong>${$$$(FARE[k].p)}</strong></label>${k === pick ? `<dl>${rows.map(([n, v]) => `<div><dt>${n}</dt><dd>${cell(v[KEYS.indexOf(k)])}</dd></div>`).join('')}</dl>` : ''}</section>`).join('');
+  $('#all').textContent = all ? 'Fewer rules' : 'All fare rules'; $('#all').setAttribute('aria-expanded', all);
+  $('#sum').textContent = `${$$$(FARE[pick].p * 3)} for 3 people`; $('#sub').textContent = `${FARE[pick].n}, all taxes and fees`;
+}
+document.addEventListener('change', e => { if (!/^fare/.test(e.target.name)) return; pick = e.target.value; const n = e.target.name; draw(); $(`[name=${n}][value=${pick}]`).focus({ preventScroll: true }); });
+$('#all').onclick = () => { all = !all; draw(); };
+$('#go').onclick = () => { const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`${FARE[pick].n} chosen. Next: names of the travellers`); }, 700); };
+document.addEventListener('ui:state', () => { const s = ui.state; all = s === 'all-rules'; sold = s === 'light-sold-out' ? 'light' : ''; pick = s === 'flex-chosen' ? 'flex' : s === 'light-sold-out' ? 'standard' : 'light'; draw(); });
+</script>
+</body>
+</html>

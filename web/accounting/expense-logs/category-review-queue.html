@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category review queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[tabindex="-1"]:is(h1, h2, h3) { outline: 0; }
+.wrap { width: 100%; max-width: 620px; margin-inline: auto; display: grid; gap: var(--sp-5); }
+.prog { display: flex; align-items: center; gap: var(--sp-4); } .prog progress { flex: 1; } .prog span { white-space: nowrap; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); }
+.top { display: flex; justify-content: space-between; gap: var(--sp-4); align-items: baseline; flex-wrap: wrap; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0; }
+.top strong { font-size: var(--fs-24); font-variant-numeric: tabular-nums; }
+.pays { list-style: none; margin: 0; padding: 0; max-height: 268px; overflow-y: auto; border-block: 1px solid var(--line); }
+.pays li + li { border-top: 1px solid var(--line); }
+.pays label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 44px; cursor: pointer; padding-inline-end: var(--sp-2); }
+.pays input:not(:checked) ~ * { color: var(--text-muted); text-decoration: line-through; }
+.choices { display: grid; gap: var(--sp-2); }
+.choices .ui-btn--primary { justify-content: center; }
+.rest { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.rest .ui-btn { flex: 1; }
+.foot { display: flex; justify-content: space-between; gap: var(--sp-3); }
+#skip { margin-inline-start: auto; }
+#see { margin-top: var(--sp-1); }
+.sums { list-style: none; margin: 0; padding: 0; } .sums li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+@media (max-width: 480px) { .card { padding: var(--sp-4); } .rest .ui-btn { flex: 1 1 40%; } kbd.ui-kbd { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="wrap" data-ui-when="default one-left-out not-known">
+    <div class="prog"><progress class="ui-progress" id="bar" aria-label="Sorted"></progress><span class="ui-small ui-muted" id="n" aria-live="polite"></span></div>
+    <section class="card" id="card" aria-labelledby="h"></section>
+    <div class="foot"><button class="ui-btn ui-btn--ghost" id="undo" data-ui-key="z">Undo</button><button class="ui-btn ui-btn--ghost" id="skip" data-ui-key="s">Not now</button></div>
+  </div>
+  <div class="wrap" data-ui-when="done" hidden><div><h1 id="dh" tabindex="-1"></h1><p class="ui-muted" id="dp" style="margin:var(--sp-1) 0 0"></p></div><ul class="sums" id="sums"></ul><div class="ui-row"><button class="ui-btn" id="undo2">Undo the last one</button></div></div>
+  <div data-ui-when="nothing-new" hidden><div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing to sort</h3><p>41 payments came in this month, and all of them followed what you chose before.</p></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet ui-popover--flush" id="pop" popover aria-label="Another category" style="width:300px"><div style="padding:var(--sp-3) var(--sp-3) var(--sp-1)"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" role="combobox" aria-expanded="true" aria-controls="opts" aria-label="Find a category" placeholder="Find a category" autocomplete="off" autofocus></div></div><div class="ui-listbox" id="opts" role="listbox" aria-label="Categories" style="max-height:300px;overflow-y:auto;border:0;box-shadow:none"></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const day = iso => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* The same categories and payments in every option about bank lines. */
+const CATS = [
+  ['Vehicles', [['Fuel', 'petrol diesel gas servo'], ['Parking and tolls', 'car park toll'], ['Vehicle repairs', 'mechanic tyres service']]],
+  ['Office', [['Software', 'apps subscription licence'], ['Stationery', 'paper pens toner'], ['Phone and internet', 'mobile broadband'], ['Electricity', 'power energy'], ['Rent', 'lease']]],
+  ['People', [['Meals and coffee', 'lunch dinner food cafe'], ['Travel', 'train taxi flight hotel'], ['Training', 'course']]],
+  ['Customer work', [['Materials', 'timber hardware supplies'], ['Subcontractors', 'contractor labour']]],
+  ['Money', [['Sales', 'income revenue'], ['Bank fees', 'charges'], ['Insurance', 'cover']]]
+];
+const ICON = { Fuel: 'gear', 'Parking and tolls': 'map-pin', 'Vehicle repairs': 'gear', Software: 'laptop', Stationery: 'edit', 'Phone and internet': 'phone', Electricity: 'bolt', Rent: 'building', 'Meals and coffee': 'heart', Travel: 'briefcase', Training: 'star', Materials: 'box', Subcontractors: 'users', Sales: 'trend-up', 'Bank fees': 'bank', Insurance: 'shield' };
+const SHOPS = [
+  ['Harbour Fuel', 'HARBOUR FUEL 0412 BRUNSWICK', 'Fuel', 12, 62, 38], ['Corner Espresso', 'SQ *CORNER ESPRESSO', 'Meals and coffee', 11, 9, 16],
+  ['Ironbark Hardware', 'IRONBARK HARDWARE 221', 'Materials', 7, 34, 210], ['Northline Rail', 'NORTHLINE RAIL TOPUP', 'Travel', 5, 40, 0],
+  ['Citypark', 'CITYPARK 88 LONSDALE', 'Parking and tolls', 6, 14, 18], ['Plainsail', 'PLAINSAIL* SUBSCRIPTION', 'Software', 3, 89, 0],
+  ['Kestrel Energy', 'KESTREL ENERGY DD', 'Electricity', 2, 214, 46], ['Account fee', 'ACCOUNT KEEPING FEE', 'Bank fees', 3, 10, 0],
+  ['Bellbird Primary School', 'TRANSFER BELLBIRD PRIMARY INV', 'Sales', 3, -1850, -900], ['MRQ Holdings', 'MRQ HOLDINGS 7731', '', 2, 128, 60]
+];
+/* 54 bank lines from October to December, newest first */
+const LINES = SHOPS.flatMap(([shop, raw, cat, n, base, more], s) => Array.from({ length: n }, (_, i) => {
+  const d = ui.date.addDays(ui.date.fromIso('2026-12-27'), -Math.floor((i + .15 + hash(shop + i) * .7) * 84 / n));
+  return { id: `${s}-${i}`, shop, raw, cat, iso: ui.date.iso(d), amount: more ? Math.round((base + hash(`${i}${shop}a`) * more) * 100) / 100 : base };
+})).sort((a, b) => b.iso.localeCompare(a.iso) || a.id.localeCompare(b.id));
+const cash = n => n < 0 ? `+${ui.money(-n)}` : ui.money(n);
+
+const NEXT = { Fuel: ['Vehicle repairs', 'Travel'], 'Meals and coffee': ['Travel', 'Stationery'], Materials: ['Stationery', 'Vehicle repairs'], 'Parking and tolls': ['Travel', 'Fuel'], Travel: ['Parking and tolls', 'Meals and coffee'], Software: ['Phone and internet', 'Training'], Electricity: ['Phone and internet', 'Rent'] };
+const ORDER = ['Harbour Fuel', 'Corner Espresso', 'Ironbark Hardware', 'Citypark', 'Northline Rail', 'Plainsail', 'Kestrel Energy', 'MRQ Holdings'];
+let queue, hist, open = false, out, always, total;
+const group = s => LINES.filter(l => l.shop === s);
+const pays = () => group(queue[0]), kept = () => pays().filter(l => !out.has(l.id));
+function draw(focus) {
+  if (!queue.length) return finish();
+  const all = pays(), k = kept(), l = all[0], sum = k.reduce((s, x) => s + x.amount, 0), g = l.cat, some = k.length < all.length;
+  $('bar').max = total; $('bar').value = total - queue.length; $('n').textContent = `${plural(queue.length, 'business', 'businesses')} left`;
+  $('undo').hidden = !hist.length; $('skip').hidden = queue.length < 2;
+  const span = all.length > 1 ? `${day(all.at(-1).iso)} to ${day(l.iso)}` : day(l.iso);
+  $('card').innerHTML = `<div><div class="top"><h1 id="h">${ui.escape(l.shop)}</h1><strong>${cash(sum)}</strong></div><button class="ui-btn ui-btn--link ui-btn--fold" id="see" aria-expanded="${open}" style="margin-inline-start:calc(-1 * var(--sp-1))">${some ? `${k.length} of ${all.length} payments` : plural(all.length, 'payment')}, ${span}${ui.icon(open ? 'chevron-up' : 'chevron-down', 'sm')}</button></div>` +
+    (open ? `<ul class="pays" tabindex="-1">${all.map(x => `<li><label><input class="ui-check" type="checkbox" data-id="${x.id}" ${out.has(x.id) ? '' : 'checked'} aria-label="${day(x.iso)}, ${cash(x.amount)}"><span>${day(x.iso)}</span><span class="ui-num">${cash(x.amount)}</span></label></li>`).join('')}</ul>` : '') +
+    `<div class="choices">${g ? `<button class="ui-btn ui-btn--primary ui-btn--xl" data-c="${g}" id="yes" ${k.length ? '' : 'disabled'}>Yes, ${g.toLowerCase()} <kbd class="ui-kbd">1</kbd></button>` : '<p style="margin:0">We have not seen this one before. What did you pay for?</p>'}<div class="rest">${(g ? NEXT[g] : ['Rent', 'Insurance']).map((c, i) => `<button class="ui-btn ui-btn--lg" data-c="${c}" ${k.length ? '' : 'disabled'}>${c} <kbd class="ui-kbd">${i + (g ? 2 : 1)}</kbd></button>`).join('')}<button class="ui-btn ui-btn--lg" id="other" ${k.length ? '' : 'disabled'}>Another${ui.icon('chevron-down', 'sm')}</button></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="always" ${always ? 'checked' : ''}><span>Do the same with new ones from ${ui.escape(l.shop)}</span></label>`;
+  if (focus) ($('yes') || $('card').querySelector('[data-c]')).focus({ preventScroll: true });
+}
+function choose(c) {
+  const shop = queue[0], k = kept(), left = pays().length - k.length; if (!k.length) return;
+  hist.push({ shop, c, n: k.length, sum: k.reduce((s, x) => s + x.amount, 0), always, out: new Set(out), left }); queue.shift(); out = new Set(); open = false; always = true;
+  ui.toast(`${shop}: ${plural(k.length, 'payment')} to ${c}${left ? `, ${left} left for later` : ''}`); draw(true); if (queue.length) ui.settle($('card'), 300);
+}
+function undo() { const h = hist.pop(); if (!h) return; queue.unshift(h.shop); out = h.out; always = h.always; if (ui.state === 'done') { hold = true; ui.setState('default'); hold = false; } ui.toast.clear(); draw(true); }
+function finish() { hold = true; ui.setState('done'); hold = false; ending(); $('dh').focus({ preventScroll: true }); }
+function ending() {
+  const n = hist.reduce((s, h) => s + h.n, 0), left = hist.reduce((s, h) => s + h.left, 0), by = {}; hist.forEach(h => { by[h.c] = (by[h.c] || 0) + h.sum; });
+  $('dh').textContent = `${plural(n, 'payment')} sorted`; $('dp').textContent = `${plural(hist.filter(h => h.always).length, 'business', 'businesses')} will be sorted by themselves from now on.${left ? ` ${plural(left, 'payment')} left out for later.` : ''}`;
+  $('sums').innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([c, s]) => `<li><span>${c}</span><span class="ui-num">${ui.money(s)}</span></li>`).join('');
+}
+function options() { const q = $('q').value.trim(), low = q.toLowerCase(); $('opts').innerHTML = CATS.map(([t, c]) => { const h = c.filter(([n, w]) => !q || ui.matches(n, q) || w.split(' ').some(x => x.startsWith(low))); return h.length ? `<div class="ui-listbox__label">${t}</div>` + h.map(([n]) => `<div class="ui-option" role="option" data-value="${n}"><span class="ui-option__text">${ui.mark(n, q)}</span></div>`).join('') : ''; }).join('') || '<p class="ui-muted" style="padding:var(--sp-3);margin:0">No category by that name</p>'; nav.refresh(); }
+const nav = ui.listbox($('q'), $('opts'), { first: true, pick(o) { ui.hide($('pop')); choose(o.dataset.value); } });
+$('q').oninput = options;
+$('undo').onclick = undo; $('undo2').onclick = undo;
+$('skip').onclick = () => { queue.push(queue.shift()); out = new Set(); open = false; always = true; draw(true); };
+$('card').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) return choose(b.dataset.c); if (b.id === 'see') { open = !open; draw(); $('see').focus(); } if (b.id === 'other') { $('q').value = ''; options(); ui.show($('pop'), b, { align: 'end' }); } });
+$('card').addEventListener('change', e => { if (e.target.id === 'always') always = e.target.checked; const id = e.target.dataset.id; if (id) { const top = $('card').querySelector('.pays').scrollTop; out.has(id) ? out.delete(id) : out.add(id); draw(); $('card').querySelector('.pays').scrollTop = top; $('card').querySelector(`[data-id="${id}"]`).focus({ preventScroll: true }); } });
+document.addEventListener('keydown', e => { if (e.target.closest('input:not([type=checkbox])') || e.metaKey || e.ctrlKey || e.altKey || e.repeat || $('card').closest('[hidden]')) return; if (/^[1-3]$/.test(e.key)) { const b = $('card').querySelectorAll('[data-c]')[e.key - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); } } });
+let hold = false;
+document.addEventListener('ui:state', () => {
+  if (hold) return; const s = ui.state; queue = [...ORDER]; total = queue.length; hist = []; out = new Set(); open = false; always = true;
+  if (s === 'done') { hist = ORDER.map(shop => ({ shop, c: group(shop)[0].cat || 'Rent', n: group(shop).length, sum: group(shop).reduce((a, x) => a + x.amount, 0), always: true, out: new Set(), left: 0 })); queue = []; return ending(); }
+  if (s === 'one-left-out') { queue = ORDER.slice(2); open = true; out.add(group('Ironbark Hardware').slice().sort((a, b) => b.amount - a.amount)[0].id); }
+  if (s === 'not-known') queue = ['MRQ Holdings'];
+  draw();
+});
+</script>
+</body>
+</html>

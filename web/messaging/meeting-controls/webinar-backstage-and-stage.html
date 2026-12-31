@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webinar with backstage and stage</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; }
+  .tile { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; min-height: 120px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; }
+  .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .top h1 { flex: 1 1 180px; min-width: 0; font-size: var(--fs-16); line-height: 24px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: calc(100vh - 62px); }
+  .main { padding: 20px; display: grid; align-content: start; gap: 24px; min-width: 0; } .side { border-left: 1px solid var(--line); padding: 8px 20px 20px; min-width: 0; }
+  .lab { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 10px; } .lab h2 { font-size: var(--fs-16); }
+  .stage { display: grid; gap: 12px; padding: 12px; border: 2px solid var(--line-field); border-radius: var(--r-lg); min-height: 280px; } .is-live .stage { border-color: var(--bad); }
+  .on { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; } .on .tile { min-height: 190px; }
+  .shown { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-16); line-height: 24px; } .shown span { flex: 1; min-width: 0; } .shown .ui-btn { --_bg: transparent; --_fg: inherit; --_line: color-mix(in oklab, var(--on-strong) 45%, transparent); }
+  .back { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 24px; } .back li { display: flex; align-items: center; gap: 10px; min-height: 56px; border-top: 1px solid var(--line); } .back .ui-two { flex: 1 1 0; }
+  .q { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; } .q p { margin: 0; text-wrap: pretty; } .q .ui-row { justify-content: flex-start; } .q.is-on { margin: 0 -12px; padding-inline: 12px; background: var(--wash-accent); border-radius: var(--r-md); }
+  .res { display: grid; gap: 8px; } .res div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; } .res progress { grid-column: 1 / -1; }
+  .side .ui-tabs { gap: var(--sp-4); }
+  .chat { display: grid; gap: 12px; padding: 14px 0; } .chat p { margin: 0; } .say { display: flex; gap: 8px; } .say .ui-input { flex: 1 1 0; min-width: 0; }
+  .count { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 640px) { .top { padding: 10px 16px; } .top h1 { flex-basis: 100%; } .top > .ui-btn { margin-left: auto; } .main { padding: 16px; } .side { padding-inline: 16px; } .stage { min-height: 0; } .on { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .on .tile { min-height: 132px; padding: 8px; } .tile:only-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main id="all">
+  <header class="top"><h1>Year-end stocktake in one afternoon</h1><span class="ui-badge" id="live" role="status"></span><span class="ui-num ui-muted" id="seen"></span><button class="ui-btn ui-btn--primary" id="go"></button></header>
+  <div class="cols">
+    <div class="main">
+      <section><div class="lab"><h2>On stage</h2><span class="note" id="st"></span></div><div class="stage"><div id="shown"></div><div class="on" id="on"></div></div></section>
+      <section><div class="lab"><h2 id="bs" tabindex="-1">Backstage</h2><span class="note">The audience cannot see or hear them</span></div><ul class="plain back" id="off"></ul></section>
+    </div>
+    <aside class="side" aria-label="Audience">
+      <div class="ui-tabs" role="tablist" aria-label="Audience"><button class="ui-tab" role="tab" aria-controls="p-q" id="t-q">Questions <span class="ui-tab__n" id="qn"></span></button><button class="ui-tab" role="tab" aria-controls="p-p" id="t-p">Polls</button><button class="ui-tab" role="tab" aria-controls="p-c" id="t-c">Chat</button></div>
+      <div id="p-q"></div><div id="p-p" hidden></div>
+      <div id="p-c" hidden><div class="chat" id="chat"></div><form class="say" id="say"><input class="ui-input" id="msg" aria-label="Write to everybody" placeholder="Write to everybody" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div>
+    </aside>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="cd"><div class="ui-dialog__body ui-stack" style="text-align:center;padding-top:28px"><p>You go live in</p><div class="count ui-num" id="cd-n" role="status">3</div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="end"><div class="ui-dialog__head"><h2 class="ui-dialog__title">End the webinar for everybody?</h2></div><div class="ui-dialog__body"><p id="end-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep going</button><button class="ui-btn ui-btn--danger" data-ui-close="end">End webinar</button></div></dialog>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase();
+  const face = (name, n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${n}" aria-hidden="true">${ini(name)}</span>`;
+  const mmss = (s) => `${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+let ppl = [{ id: 1, name: 'Nora Whitfield', n: 3, role: 'Host, you', on: 1 }, { id: 2, name: 'Tomasz Wieczorek', n: 4, role: 'Speaks first', on: 1 }, { id: 3, name: 'Imogen Karras', n: 1, role: 'Speaks second' }, { id: 4, name: 'Malik Osei', n: 2, role: 'Speaker, no sound yet', bad: 1 }];
+  let qs = [{ id: 1, who: 'Rosa Delgado', v: 31, t: 'Do I have to count things I bought but have not paid for yet?' }, { id: 2, who: 'Henrik Aaltonen', v: 18, t: 'What do you do with stock that is broken but could be sold cheaper?' }, { id: 3, who: 'Someone', v: 9, t: 'Can two shops count on different days?' }, { id: 4, who: 'Ngaire Tamihana', v: 4, t: 'Will we get the checklist afterwards?' }];
+  let polls = [{ id: 1, t: 'When do you count your stock?', a: [['Before New Year', 0], ['In January', 0], ['In June', 0], ['I do not', 0]], s: 'new' }, { id: 2, t: 'Would you count with a phone?', a: [['Yes', 0], ['No', 0], ['I do already', 0]], s: 'new' }];
+  let chat = [['Callum Wrigglesworth', 'Good afternoon from Bendigo'], ['Mei Tanaka', 'Sound is fine here']];
+  let live = false, over = false, sec = 0, show = null, waiting = 214, tick = 0, votes = 0;
+  const TARGET = { 1: [96, 58, 31, 12], 2: [88, 41, 36] };
+  function head() { $('all').classList.toggle('is-live', live); $('live').className = `ui-badge ${live ? 'ui-badge--bad' : ''}`; $('live').textContent = over ? 'Ended' : live ? `Live ${mmss(sec)}` : 'Not live'; $('seen').textContent = over ? '' : live ? `${waiting} watching` : `${waiting} waiting`; $('go').hidden = over; $('go').textContent = live ? 'End webinar' : 'Go live'; $('go').className = `ui-btn ${live ? 'ui-btn--danger-quiet' : 'ui-btn--primary'}`; $('st').textContent = over ? 'The audience has left' : live ? 'The audience sees and hears this now' : 'What the audience will see when you go live'; }
+  function stage() {
+    const on = ppl.filter((p) => p.on), q = qs.find((x) => x.id === show);
+    $('on').innerHTML = on.map((p) => `<div class="tile">${face(p.name, p.n, 'ui-avatar--xl')}<b>${esc(p.name)}</b><button class="ui-btn ui-btn--sm" data-off="${p.id}" aria-label="Take ${esc(p.name)} off stage">Take off</button></div>`).join('');
+    $('shown').innerHTML = q ? `<div class="shown"><span>${esc(q.t)}</span><button class="ui-btn ui-btn--sm" data-unshow>Take off</button></div>` : ''; $('shown').hidden = !q;
+    const off = ppl.filter((p) => !p.on); $('off').innerHTML = off.map((p) => `<li>${face(p.name, p.n)}<span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.role)}</small></span><button class="ui-btn ui-btn--sm" data-on="${p.id}" aria-label="Bring ${esc(p.name)} on stage">Bring on</button></li>`).join('') || '<li class="ui-muted">Everybody is on stage</li>';
+  }
+  function questions() {
+    const open = qs.filter((q) => !q.done).sort((a, b) => (b.id === show) - (a.id === show) || b.v - a.v); $('qn').textContent = open.length;
+    $('p-q').innerHTML = open.map((q) => `<div class="q ${q.id === show ? 'is-on' : ''}"><p>${esc(q.t)}</p><span class="note">${esc(q.who)}, ${q.v} want to know</span><div class="ui-row">${q.id === show ? `<button class="ui-btn ui-btn--sm" data-done="${q.id}">Answered</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-unshow>Take off stage</button>` : `<button class="ui-btn ui-btn--sm" data-show="${q.id}">Show on stage</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-done="${q.id}">Answered</button>`}</div></div>`).join('') || '<div class="ui-empty"><h3>No open questions</h3><p>New ones turn up here, the most wanted first.</p></div>';
+  }
+  function poll() {
+    $('p-p').innerHTML = polls.map((p) => { const sum = p.a.reduce((s, a) => s + a[1], 0); return `<div class="q" data-poll="${p.id}"><p><b>${esc(p.t)}</b></p>${p.s === 'new' ? `<span class="note">${p.a.map((a) => a[0]).join(', ')}</span>` : `<div class="res">${p.a.map((a) => `<div><span>${a[0]}</span><span class="ui-num">${sum ? Math.round(a[1] / sum * 100) : 0}%</span><progress class="ui-progress" max="${sum || 1}" value="${a[1]}" aria-label="${a[0]}"></progress></div>`).join('')}</div><span class="note ui-num">${sum} of ${waiting} answered${p.s === 'done' ? ', closed' : ''}</span>`}<div class="ui-row">${p.s === 'new' ? `<button class="ui-btn ui-btn--sm" data-start="${p.id}" ${live ? '' : 'disabled'}>Start poll</button>${live ? '' : '<span class="note">Once you are live</span>'}` : p.s === 'run' ? `<button class="ui-btn ui-btn--sm" data-close="${p.id}">Close and show result</button>` : '<span class="note">The audience sees the result</span>'}</div></div>`; }).join('');
+  }
+  const talk = () => { $('chat').innerHTML = chat.map(([w, t]) => `<div><p class="note">${esc(w)}</p><p>${esc(t)}</p></div>`).join(''); };
+  const all = () => { head(); stage(); questions(); poll(); talk(); };
+  function start() { live = true; sec = 0; all(); clearInterval(tick); if (!quick) tick = setInterval(() => { sec++; $('live').textContent = `Live ${mmss(sec)}`; const p = polls.find((x) => x.s === 'run'); if (p && p.a.some((a, i) => a[1] < TARGET[p.id][i])) { p.a.forEach((a, i) => { a[1] = Math.min(TARGET[p.id][i], a[1] + Math.ceil(TARGET[p.id][i] / 9)); }); const f = document.activeElement?.dataset?.close; poll(); if (f) document.querySelector(`[data-close="${f}"]`)?.focus({ preventScroll: true }); } }, 1000); }
+  let cd = 0;
+  $('go').onclick = () => { if (live) { $('end-t').textContent = `${waiting} people are watching. They see a thank-you page, and the recording is ready in about 20 minutes. Speakers stay backstage.`; return ui.open('end'); } let n = 3; $('cd-n').textContent = n; ui.open('cd'); clearInterval(cd); cd = setInterval(() => { n--; if (n) $('cd-n').textContent = n; else { clearInterval(cd); ui.close('cd', 'go'); } }, 1000); };
+  $('cd').addEventListener('close', () => { clearInterval(cd); if ($('cd').returnValue === 'go') { start(); ui.settle(document.querySelector('.top')); ui.say('You are live'); } $('cd').returnValue = ''; });
+  $('end').addEventListener('close', () => { if ($('end').returnValue !== 'end') return; clearInterval(tick); live = false; over = true; show = null; ppl.forEach((p) => p.on = 0); all(); $('on').innerHTML = `<p class="note">Ended after ${mmss(sec)}. The recording will be ready in about 20 minutes.</p>`; $('bs').focus(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-on],[data-off],[data-show],[data-unshow],[data-done],[data-start],[data-close]'); if (!b) return; const d = b.dataset;
+    if (d.on) { if (over) return ui.toast('The webinar has ended'); const p = ppl.find((x) => x.id === +d.on); p.on = 1; stage(); document.querySelector(`[data-off="${p.id}"]`).focus({ preventScroll: true }); ui.say(`${p.name} is on stage`); if (p.bad && live) ui.toast(`${p.name} has no sound yet`, { kind: 'warn' }); }
+    if (d.off) { const p = ppl.find((x) => x.id === +d.off); if (live && ppl.filter((x) => x.on).length === 1) return ui.toast('Bring somebody else on first. The audience would see an empty stage.', { kind: 'warn' }); p.on = 0; stage(); (document.querySelector(`[data-on="${p.id}"]`)).focus({ preventScroll: true }); ui.say(`${p.name} is backstage`); }
+    if (d.show) { show = +d.show; stage(); questions(); ui.settle($('p-q')); document.querySelector(`#p-q [data-done="${show}"]`).focus({ preventScroll: true }); }
+    if ('unshow' in d) { const was = show; show = null; stage(); questions(); document.querySelector(`#p-q [data-show="${was}"]`)?.focus({ preventScroll: true }); }
+    if (d.done) { const q = qs.find((x) => x.id === +d.done), was = show; q.done = 1; if (show === q.id) show = null; stage(); questions(); ui.settle($('p-q')); $('t-q').focus({ preventScroll: true }); ui.toast('Marked as answered', { action: 'Undo', onAction() { q.done = 0; show = was; stage(); questions(); } }); }
+    if (d.start) { const run = polls.find((p) => p.s === 'run'); if (run) run.s = 'done'; polls.find((p) => p.id === +d.start).s = 'run'; poll(); document.querySelector(`[data-close="${d.start}"]`).focus({ preventScroll: true }); ui.settle($('p-p')); }
+    if (d.close) { polls.find((p) => p.id === +d.close).s = 'done'; poll(); $('t-p').focus({ preventScroll: true }); }
+  });
+  $('say').onsubmit = (e) => { e.preventDefault(); const t = $('msg').value.trim(); if (!t) return; chat.push(['Nora Whitfield, host', t]); $('msg').value = ''; talk(); };
+  all();
+  go(() => { const s = ui.state; if (s === 'live') { start(); sec = 724; show = 1; all(); } if (s === 'poll-running') { start(); sec = 902; polls[0].s = 'run'; polls[0].a.forEach((a, i) => { a[1] = Math.round(TARGET[1][i] / 2); }); all(); $('t-p').click(); } if (s === 'end-question') { start(); sec = 3240; head(); $('go').click(); } });
+})();
+</script>
+</body>
+</html>

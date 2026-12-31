@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready-made reading styles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.warm { --surface: color-mix(in oklab, var(--c4) 13%, var(--bg)); background: var(--surface); }
+.art { --size: 1; --lead: 1.55; --wide: 62ch; --face: var(--font-ui); --gap: 0em; font: calc(17px * var(--size)) / var(--lead) var(--face); letter-spacing: var(--gap); max-width: var(--wide); overflow-wrap: break-word; }
+.art h1 { font: 600 1.65em/1.2 var(--face); margin-bottom: .5em; } .art h2 { font: 600 1.15em/1.3 var(--face); margin: 1.5em 0 .4em; } .art p + p, .art ol + p { margin-top: .9em; } .art ol { list-style: decimal; padding-left: 1.4em; } .art li { margin-top: .4em; }
+.lay { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; max-width: 1120px; margin: 0 auto; padding: 32px; align-items: start; } .pal { position: sticky; top: 24px; display: grid; gap: 16px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; } .cd { position: relative; display: grid; gap: 2px; justify-items: center; align-content: center; min-height: 100px; padding: 10px 6px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--bgc); color: var(--fgc); cursor: pointer; text-align: center; } .cd input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cd b { font: 600 var(--fz)/1.2 var(--fc); letter-spacing: var(--gp); } .cd span { font-size: var(--fs-13); overflow-wrap: anywhere; } .cd:has(:checked) { outline: 2px solid var(--accent); outline-offset: 1px; } .cd:has(:focus-visible) { outline-width: 4px; }
+.adj { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; } .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+@media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 24px; } .pal { position: static; order: -1; } .cards { display: flex; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scroll-snap-type: x proximity; } .cd { flex: 0 0 104px; min-height: 92px; } .adj { grid-template-columns: 1fr 1fr; } .adj > .line { flex-wrap: wrap; } .adj > :last-child:not(.line) { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="lay">
+  <article class="art" id="art"><h1>Returns and refunds</h1>
+<p>You have 30 days to send something back, and it does not matter why. Keep the box if you can. If you threw it away, any strong box will do.</p>
+<p>Put the return label on top, take the parcel to a post office, and ask for the receipt. We pay for the postage inside Australia.</p>
+<h2>When you get your money</h2>
+<p>We check the parcel within two working days of its arrival. The refund then goes to the card or account you paid with. Most banks show it after three to five days.</p>
+<p>Paid with a gift card? The amount goes back on the same card, so please keep it until the refund is there.</p>
+<h2>What cannot come back</h2>
+<ol><li>Gift cards</li><li>Things we made to your measure</li><li>Open food, unless something is wrong with it</li></ol>
+<p>If something arrived broken, write to us first. We send a new one straight away and you keep the old one until we have seen a photo.</p></article>
+  <aside class="pal" aria-label="Reading style"><h2 class="ui-title" style="font-size:16px">Reading style</h2><fieldset class="cards" id="cards" aria-label="Reading style"></fieldset>
+    <div class="adj"><div class="line"><span id="l1">Text size</span><span class="ui-btn-group" role="group" aria-labelledby="l1"><button class="ui-btn" data-s="-.1" aria-label="Smaller text">A−</button><button class="ui-btn" data-s=".1" aria-label="Larger text">A+</button></span></div><div class="line"><span id="l2">Line spacing</span><span class="ui-btn-group" role="group" aria-labelledby="l2"><button class="ui-btn ui-btn--icon" data-l="-.15" aria-label="Lines closer"><i data-ui-icon="minus sm"></i></button><button class="ui-btn ui-btn--icon" data-l=".15" aria-label="Lines further apart"><i data-ui-icon="plus sm"></i></button></span></div>
+      <form id="keepIt" hidden><div class="ui-field"><label class="ui-label" for="nm">Keep this as your own style</label><div class="ui-row"><div class="ui-control" style="flex:1"><input class="ui-input" id="nm" value="My style" maxlength="24"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Keep</button></div></div></form></div></aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+// Changes the look and leaves the line you were reading where it was
+function keep(change) { const parts = [...document.querySelectorAll('.art > *')], first = parts.find((e) => e.getBoundingClientRect().bottom > 80), y = first?.getBoundingClientRect().top; change(); if (first && scrollY > 0) scrollBy({ top: first.getBoundingClientRect().top - y, behavior: 'instant' }); }
+const HOME = document.documentElement.dataset.theme;
+function paper(c) { document.documentElement.dataset.theme = c === 'dark' ? 'plain-dark' : c === 'warm' && HOME === 'plain-dark' ? 'plain' : c === 'light' && HOME === 'plain-dark' ? 'plain' : HOME; document.body.classList.toggle('warm', c === 'warm'); }
+const store = (k, v) => { if (hf.preview || ui.state !== 'default') return null; try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch {} return null; };
+const SANS = 'var(--font-ui)', SERIF = 'Georgia, "Times New Roman", serif', KEY = 'reading-styles';
+let L = [{ id: 'plain', name: 'Standard', size: 1, lead: 1.55, face: SANS, gap: 0, page: 'light' }, { id: 'large', name: 'Large', size: 1.35, lead: 1.6, face: SANS, gap: 0, page: 'light' }, { id: 'book', name: 'Book', size: 1.15, lead: 1.65, face: SERIF, gap: 0, page: 'warm' }, { id: 'open', name: 'Open spacing', size: 1.1, lead: 1.95, face: SANS, gap: .05, page: 'light' }, { id: 'night', name: 'Night', size: 1.05, lead: 1.65, face: SANS, gap: 0, page: 'dark' }];
+let on = 'plain', now, saved = store(KEY); if (saved?.L) ({ L, on } = saved);
+if (ui.state === 'own') { L.push({ id: 'me', name: 'Evenings at home', size: 1.45, lead: 1.8, face: SERIF, gap: 0, page: 'warm', own: 1 }); on = 'me'; } if (ui.state === 'book' || hf.preview || ui.state === 'changed') on = 'book';
+now = { ...L.find((x) => x.id === on) }; if (ui.state === 'changed') { now.size = 1.35; now.lead = 1.95; }
+const diff = () => { const s = L.find((x) => x.id === on); return Math.abs(s.size - now.size) > .01 || Math.abs(s.lead - now.lead) > .01; };
+// The colours of both themes are read once, so a card looks the same whatever the page looks like now
+const both = Object.fromEntries(['plain', 'plain-dark'].map((t) => { document.documentElement.dataset.theme = t; const c = getComputedStyle(document.documentElement); return [t, ['--surface', '--text', '--bg', '--c4'].map((k) => c.getPropertyValue(k).trim())]; })); document.documentElement.dataset.theme = HOME;
+const [P, N] = [both.plain, both['plain-dark']], LOOK = { light: [P[0], P[1]], warm: [`color-mix(in oklab, ${P[3]} 13%, ${P[2]})`, P[1]], dark: [N[0], N[1]] };
+function cards() { $('cards').innerHTML = L.map((s) => `<label class="cd" style="--bgc:${LOOK[s.page][0]};--fgc:${LOOK[s.page][1]};--fz:${Math.round(24 * s.size)}px;--fc:${ui.escape(s.face)};--gp:${s.gap}em"><input type="radio" name="st" value="${s.id}"${s.id === on ? ' checked' : ''}><b aria-hidden="true">Aa</b><span>${ui.escape(s.name)}</span></label>`).join(''); }
+function apply() { keep(() => { const a = $('art').style; a.setProperty('--size', now.size); a.setProperty('--lead', now.lead); a.setProperty('--face', now.face); a.setProperty('--gap', now.gap + 'em'); paper(now.page); }); $('keepIt').hidden = !diff(); $$('[data-s="-.1"]').setAttribute('aria-disabled', String(now.size <= .85)); $$('[data-s=".1"]').setAttribute('aria-disabled', String(now.size >= 2)); $$('[data-l="-.15"]').setAttribute('aria-disabled', String(now.lead <= 1.35)); $$('[data-l=".15"]').setAttribute('aria-disabled', String(now.lead >= 2.2)); }
+const $$ = (s) => document.querySelector(s), save = () => store(KEY, { L, on });
+$('cards').addEventListener('change', (e) => { on = e.target.value; now = { ...L.find((x) => x.id === on) }; apply(); save(); });
+$$('.adj').addEventListener('click', (e) => { const b = e.target.closest('[data-s],[data-l]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; if (b.dataset.s) now.size = Math.min(2, Math.max(.8, +(now.size + +b.dataset.s).toFixed(2))); else now.lead = Math.min(2.25, Math.max(1.3, +(now.lead + +b.dataset.l).toFixed(2))); apply(); ui.say(b.dataset.s ? `Text ${Math.round(now.size * 100)} percent` : `Line spacing ${now.lead}`); });
+$('keepIt').addEventListener('submit', (e) => { e.preventDefault(); const name = $('nm').value.trim() || 'My style', s = { ...now, id: 's' + (L.length + 1), name, own: 1 }; L = [...L.filter((x) => x.name !== name), s]; on = s.id; cards(); apply(); save(); const c = $$(`[value="${s.id}"]`); c.focus(); c.closest('.cd').scrollIntoView({ block: 'nearest', inline: 'center' }); ui.toast(`${name} is kept, and used from now on`, { action: 'Undo', onAction() { L = L.filter((x) => x !== s); on = 'plain'; now = { ...L[0] }; cards(); apply(); save(); } }); });
+cards(); apply();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price breakdown on press</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 760px; margin-inline: auto; }
+.st { border-top: 1px solid var(--line-press); }
+.st > li { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px var(--sp-5); align-items: center; }
+.top h2 { font-size: var(--fs-16); line-height: 24px; } .top small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.price { display: grid; justify-items: end; gap: 0; padding: 4px 8px; margin: 0; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; min-height: 48px; }
+.price:hover { background: var(--wash-1); } .price strong { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; font-variant-numeric: tabular-nums; }
+.price span { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-13); color: var(--text); text-decoration: underline; text-underline-offset: 3px; } .price .ui-icon { transition: transform var(--dur-1); } .price[aria-expanded=true] .ui-icon { transform: rotate(180deg); }
+.bd { margin-top: 14px; padding: 16px 20px; background: var(--bg); border-radius: var(--r-lg); }
+.bd dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px var(--sp-5); } .bd dd { text-align: right; font-variant-numeric: tabular-nums; } .bd .sub { color: var(--text-muted); font-size: var(--fs-13); padding-left: 16px; } .bd dd.sub { padding: 0; }
+.bd .sum { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); padding-top: 9px; }
+.bd p { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); }
+.bd .fold { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; min-height: 24px; } .bd .fold:hover { text-decoration: underline; } .bd .fold .ui-icon { flex: none; transition: transform var(--dur-1); } .bd .fold[aria-expanded=true] .ui-icon { transform: rotate(180deg); }
+@media (max-width: 640px) { .top { grid-template-columns: minmax(0, 1fr) auto; } .top > div { grid-column: 1 / -1; } .price { justify-self: start; justify-items: start; text-align: left; margin-left: -8px; } .bd { padding: 14px; } .bd .fold { min-height: 44px; } .bd dd { align-self: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Flight and hotel in Wellington</h1></div><p class="ui-pagehead__lead">Fri 12 to Mon 15 February, 3 nights, 3 people. Every price is the total</p></header>
+  <ul class="st" id="st"></ul>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- One trip in every fare option: Melbourne to Wellington and back, three people ----
+const PEOPLE = [{ id: 'priya', n: 'Priya Raghunathan' }, { id: 'daniel', n: 'Daniel Raghunathan' }, { id: 'max', n: 'Maximiliana Raghunathan-Okonkwo', sub: 'Child, 9' }];
+const LEGS = [{ id: 'out', n: 'Melbourne to Wellington', s: 'To Wellington', d: 'Fri 12 Feb, 9:40 am' }, { id: 'back', n: 'Wellington to Melbourne', s: 'To Melbourne', d: 'Mon 15 Feb, 6:15 pm' }];
+const $$$ = n => '$' + Math.abs(n).toLocaleString('en-AU');
+// Prices for one person, there and back
+const FARE = { light: { n: 'Light', p: 318 }, standard: { n: 'Standard', p: 386 }, flex: { n: 'Flex', p: 524 } };
+const N = ['Fri 12 Feb', 'Sat 13 Feb', 'Sun 14 Feb'];
+const S = [
+  { id: 'h', n: 'Hillcrest Apartments', d: 'Two bedrooms and a kitchen, cable car', nights: [154, 189, 149], clean: 85, tax: 87, fee: 24, later: 0 },
+  { id: 'q', n: 'Quayside Rooms', d: 'Family room, 5 minutes from the harbour', nights: [198, 236, 172], clean: 0, tax: 91, fee: 24, later: 0 },
+  { id: 'l', n: 'The Old Post Office Hotel and Conference Centre', d: 'Family room, breakfast included', nights: [265, 265, 228], clean: 0, tax: 114, fee: 24, later: 36 }];
+let open, nights;
+const fl = FARE.light.p * 3, room = s => s.nights.reduce((a, b) => a + b, 0), total = s => fl + room(s) + s.clean + s.tax + s.fee;
+const row = (a, b, c = '') => `<dt class="${c}">${a}</dt><dd class="${c}">${b}</dd>`;
+function draw() {
+  $('#st').innerHTML = S.map(s => { const o = open === s.id; return `<li data-id="${s.id}"><div class="top"><div><h2>${s.n}</h2><small>${s.d}${s.later && !o ? '. Parking costs extra' : ''}</small></div><button class="price" aria-expanded="${o}" aria-controls="bd-${s.id}" aria-label="${$$$(total(s))} total for 3 people, what is in it"><strong>${$$$(total(s))}</strong><span>${o ? 'Hide details' : 'What is in it'}${ui.icon('chevron-down', 'sm')}</span></button><button class="ui-btn" data-a="pick" aria-label="Choose ${s.n}">Choose</button></div>
+   <div class="bd" id="bd-${s.id}"${o ? '' : ' hidden'}><dl>${row('Flights for 3, with taxes', $$$(fl))}${row(`<button class="fold" aria-expanded="${nights}">3 nights, about ${$$$(Math.round(room(s) / 3))} each${ui.icon('chevron-down', 'sm')}</button>`, $$$(room(s)))}${nights ? s.nights.map((p, i) => row(N[i], $$$(p), 'sub')).join('') : ''}${s.clean ? row('Cleaning, once', $$$(s.clean)) : ''}${row('Hotel taxes', $$$(s.tax))}${row('Our booking fee', $$$(s.fee))}${row('Total you pay today', $$$(total(s)), 'sum')}</dl>${s.later ? `<p><b>Not in this price:</b> parking, ${$$$(s.later)} for 3 nights, if you need it. You pay the hotel</p>` : ''}</div></li>`; }).join('');
+}
+$('#st').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('li').dataset.id;
+  if (b.classList.contains('price')) { open = open === id ? '' : id; draw(); $(`[data-id=${id}] .price`).focus({ preventScroll: true }); } else if (b.classList.contains('fold')) { nights = !nights; draw(); $(`[data-id=${id}] .fold`).focus({ preventScroll: true }); } else ui.toast(`${S.find(s => s.id === id).n}. You will pay ${$$$(total(S.find(s => s.id === id)))}`); });
+document.addEventListener('ui:state', () => { const s = ui.state; open = s === 'all-closed' ? '' : s === 'extra-at-hotel' ? 'l' : 'h'; nights = s === 'each-night'; draw(); });
+</script>
+</body>
+</html>

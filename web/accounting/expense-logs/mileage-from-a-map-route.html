@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mileage from a map route</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[tabindex="-1"]:is(h1, h2, h3) { outline: 0; }
+.two { display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; gap: var(--sp-4) var(--sp-8); align-items: start; }
+.two > * { grid-column: 1; min-width: 0; } .two > .map { grid-column: 2; grid-row: 1 / span 6; }
+h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.stops { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.stop { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; }
+.stop:not(:has([data-del])) { grid-template-columns: 24px minmax(0, 1fr); }
+.pin { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); font-weight: var(--fw-strong); }
+.sum { border-top: 1px solid var(--line); padding-top: var(--sp-4); display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.sum strong { font-size: var(--fs-32); line-height: var(--lh-32); font-variant-numeric: tabular-nums; }
+.map { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); position: sticky; top: var(--sp-4); }
+.map svg { display: block; width: 100%; height: auto; }
+.road { fill: none; stroke: var(--surface); stroke-width: 9; } .road.big { stroke-width: 15; }
+.water { fill: color-mix(in oklab, var(--info) 16%, var(--surface-2)); } .park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); }
+.path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.path.other { stroke: var(--line-field); cursor: pointer; }
+.hit { fill: none; stroke: transparent; stroke-width: 26; cursor: pointer; pointer-events: stroke; }
+.pt circle { fill: var(--strong); stroke: var(--surface); stroke-width: 3; } .pt text { fill: var(--on-strong); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.ways { padding: var(--sp-3); background: var(--surface); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ways .ui-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); }
+.fix { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .two > .map { grid-column: 1; grid-row: auto; position: static; } }
+@media (max-width: 640px) { .ways .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1100px;margin-inline:auto">
+    <form data-ui-when="default no-stops corrected unknown-place" class="two" id="f" novalidate>
+      <h1>Add a trip</h1>
+      <div class="ui-stack ui-stack--sm">
+        <ol class="stops" id="stops"></ol>
+        <div><button class="ui-btn ui-btn--sm" type="button" id="more"><i data-ui-icon="plus sm"></i>Add a stop</button></div>
+      </div>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="back" checked><span>And back again</span></label>
+      <div class="map"><svg id="map" viewBox="0 0 640 460" role="img" aria-label="Map of the route"></svg><div class="ways" id="ways" role="group" aria-label="Route"></div></div>
+      <div class="ui-fields">
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="due">Date</label><div class="ui-control" data-ui-date><input class="ui-input" id="due" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="why">What for</label><input class="ui-input" id="why" value="Showed new chairs"><p class="ui-error" id="why-e" hidden></p></div>
+      </div>
+      <div class="ui-stack ui-stack--sm">
+        <div class="sum" aria-live="polite"><div><div class="ui-strong" id="dist"></div><div class="ui-small ui-muted" id="how"></div></div><strong id="amt"></strong></div>
+        <div class="fix"><button class="ui-btn ui-btn--link" type="button" id="wrong">Drove a different distance?</button></div>
+        <div class="ui-fields" id="own" hidden>
+          <div class="ui-field is-third is-keep"><label class="ui-label" for="okm">Distance driven</label><div class="ui-control"><input class="ui-input ui-input--num" id="okm" inputmode="decimal"><span class="ui-control__affix">km</span></div></div>
+          <div class="ui-field" style="grid-column:span 4"><label class="ui-label" for="owhy">Why it differs</label><input class="ui-input" id="owhy" placeholder="Bridge closed, went around"></div>
+        </div>
+        <p class="ui-error" id="err" hidden></p>
+      </div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add trip</button>
+    </form>
+  <div data-ui-when="added" hidden class="ui-stack ui-stack--lg" style="max-width:620px;margin-inline:auto;width:100%">
+    <div><h1 id="okh" tabindex="-1"></h1><p class="ui-muted" id="okp" style="margin:var(--sp-1) 0 0"></p></div>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="new">Add another trip</button><button class="ui-btn" id="undo">Undo</button></div>
+    <div><h2 class="ui-heading">Trips in December</h2><ul class="ui-list ui-list--flush" id="done"></ul></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const day = iso => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const RATE = .88;
+const km = n => `${n.toFixed(1)} km`;
+
+/* A small invented town: streets on a grid, places at corners. 1 unit is 0.028 km. */
+const X = [50, 150, 260, 370, 480, 590], Y = [50, 140, 230, 320, 410], UNIT = .028;
+const PLACES = { 'Our office, 14 Quarry Road': [0, 3], 'Bellbird Primary School': [4, 1], 'Harbour Bakery': [5, 3], 'Fernside Dental': [2, 0], 'Okafor and Daughters': [1, 1], 'Lindgren Architects': [3, 4], 'Warehouse, 3 Mill Lane': [2, 3], 'Home': [0, 0] };
+let stops = [], way = 0, own = false, seq = 0;
+let saved = [{ t: 'Our office to Harbour Bakery and back', iso: '2026-12-21', km: 33.6, a: 29.57 }, { t: 'Our office to Fernside Dental', iso: '2026-12-16', km: 13.4, a: 11.79 }];
+const P = n => PLACES[n], xy = ([i, j]) => [X[i], Y[j]];
+/* way 0 goes through town, way 1 around on the ring road (the lowest row) */
+function leg(a, b, w) {
+  const [ax, ay] = xy(a), [bx, by] = xy(b);
+  if (ax !== bx) { const m = w ? Y[4] : Math.min(Math.max(Y[2], Math.min(ay, by)), Math.max(ay, by)); return [[ax, ay], [ax, m], [bx, m], [bx, by]]; }
+  return [[ax, ay], [bx, ay], [bx, by]];
+}
+const len = p => p.slice(1).reduce((s, q, i) => s + Math.abs(q[0] - p[i][0]) + Math.abs(q[1] - p[i][1]), 0);
+const named = () => stops.map(s => s.v).filter(v => PLACES[v]);
+const route = w => { const n = named(); return n.slice(1).flatMap((v, i) => leg(P(n[i]), P(v), w)); };
+const dist = w => { const n = named(); return Math.round(n.slice(1).reduce((s, v, i) => s + len(leg(P(n[i]), P(v), w)), 0) * UNIT * ($('back').checked ? 2 : 1) * 10) / 10; };
+const same = () => dist(0) === dist(1);
+const driven = () => { const t = $('okm').value.replace(/[^\d.]/g, ''); return own && t ? +t : null; };
+const total = () => driven() ?? dist(way);
+
+function map() {
+  const g = X.map(x => `<path class="road" d="M${x} 0V460"/>`).join('') + Y.map((y, i) => `<path class="road ${i === 4 ? 'big' : ''}" d="M0 ${y}H640"/>`).join('');
+  const d = w => 'M' + route(w).map(p => p.join(' ')).join('L'), ok = named().length > 1;
+  let o = `<path class="water" d="M640 0V28C600 40 560 20 520 26S440 10 420 0Z"/><rect class="park" x="162" y="334" width="86" height="64" rx="6"/><rect class="park" x="384" y="64" width="84" height="62" rx="6"/>` + g;
+  if (ok && !same()) o += `<path class="path other" d="${d(1 - way)}"/><path class="hit" data-way="${1 - way}" d="${d(1 - way)}"/>`;
+  if (ok) o += `<path class="path" d="${d(way)}"/>`;
+  stops.forEach((s, i) => { if (P(s.v)) { const [x, y] = xy(P(s.v)); o += `<g class="pt"><circle cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y + 5}">${i + 1}</text></g>`; } });
+  $('map').innerHTML = o;
+  $('ways').hidden = !ok;
+  $('ways').innerHTML = !ok ? '' : same() ? '<span class="ui-small ui-muted">There is one sensible way</span>' : [0, 1].map(w => `<button class="ui-btn" type="button" data-way="${w}" aria-pressed="${w === way}">${w ? 'Ring road' : 'Through town'} <span class="ui-num ui-muted">${km(dist(w))}</span></button>`).join('');
+}
+function sum() {
+  const n = total(), ok = named().length > 1 || driven();
+  $('dist').textContent = ok ? km(n) : 'No distance yet';
+  $('how').textContent = !ok ? 'Choose where you started and where you went' : driven() ? `The map says ${km(dist(way))}` : `${ui.money(RATE)} per km`;
+  $('amt').textContent = ok ? ui.money(n * RATE) : ui.money(0);
+  $('add').textContent = ok ? `Add trip, ${ui.money(n * RATE)}` : 'Add trip';
+}
+const refresh = () => { map(); sum(); };
+function drawStops(focus) {
+  $('stops').innerHTML = stops.map((s, i) => `<li class="stop"><span class="pin" aria-hidden="true">${i + 1}</span><div class="ui-combo" data-ui-combo data-k="${s.k}"><div class="ui-control"><input class="ui-input" id="s${s.k}" aria-label="${i === 0 ? 'Start' : i === stops.length - 1 ? 'Last stop' : 'Stop ' + (i + 1)}" placeholder="${i === 0 ? 'Where you started' : 'Where you went'}" value="${ui.escape(s.v)}"></div><div class="ui-listbox" role="listbox" aria-label="Places">${Object.keys(PLACES).map(p => `<div class="ui-option" role="option" data-value="${p}" aria-selected="${p === s.v}"><span class="ui-option__text">${p}</span></div>`).join('')}</div></div>${stops.length > 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${s.k}" aria-label="Remove stop ${i + 1}"><i data-ui-icon="x sm"></i></button>` : ''}</li>`).join('');
+  refresh(); if (focus) $('s' + focus)?.focus();
+}
+$('stops').addEventListener('ui:change', e => { const s = stops.find(s => s.k === +e.target.closest('[data-k]').dataset.k); s.v = e.detail.value || ''; fail(''); refresh(); });
+$('stops').addEventListener('change', e => { const s = stops.find(s => 's' + s.k === e.target.id), t = e.target.value.trim(); if (s && t && !PLACES[t] && !Object.keys(PLACES).some(p => p.toLowerCase().startsWith(t.toLowerCase()))) { s.v = ''; refresh(); fail(`“${t}” is not on the map. Pick a place from the list, or write the distance yourself.`); } });
+$('stops').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { stops = stops.filter(s => s.k !== +b.dataset.del); drawStops(); $('more').focus(); } });
+$('more').onclick = () => { stops.push({ k: ++seq, v: '' }); drawStops(seq); };
+$('back').onchange = refresh;
+document.addEventListener('click', e => { const w = e.target.closest('[data-way]'); if (w) { way = +w.dataset.way; refresh(); $('ways').querySelector(`[data-way="${way}"]`).focus(); } });
+function showOwn(on) { own = on; $('own').hidden = !on; $('wrong').textContent = on ? 'Use the distance from the map' : 'Drove a different distance?'; if (!on) { $('okm').value = ''; $('owhy').value = ''; } sum(); }
+$('wrong').onclick = () => { showOwn(!own); if (own) $('okm').focus(); };
+$('okm').oninput = sum;
+const fail = t => { $('err').hidden = !t; $('err').innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${ui.escape(t)}</span>` : ''; };
+$('f').onsubmit = e => {
+  e.preventDefault(); fail(''); $('why-e').hidden = true; $('why').removeAttribute('aria-invalid');
+  if (named().length < 2 && !driven()) { fail('Choose where you started and where you went.'); $('s' + (stops.find(s => !s.v) || stops[0]).k).focus(); return; }
+  if (own && driven() && !$('owhy').value.trim()) { fail(`Say why it was not ${km(dist(way))}. Whoever approves it will ask.`); $('owhy').focus(); return; }
+  if (!$('why').value.trim()) { $('why-e').hidden = false; $('why-e').textContent = 'Say what the trip was for'; $('why').setAttribute('aria-invalid', 'true'); $('why').focus(); return; }
+  const n = named(), iso = document.querySelector('[data-ui-date]').uiValue || '2026-12-28';
+  saved.unshift({ t: n.length > 1 ? `${n.map(x => x.split(',')[0]).join(' to ')}${$('back').checked ? ' and back' : ''}` : $('why').value, iso, km: total(), a: total() * RATE });
+  ui.setState('added');
+};
+function done() {
+  const s = saved[0]; $('okh').textContent = `Added ${ui.money(s.a)}`; $('okp').textContent = `${s.t}, ${km(s.km)}, ${day(s.iso)}`;
+  $('done').innerHTML = saved.map(s => `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${ui.escape(s.t)}</span><small>${day(s.iso)}, ${km(s.km)}</small></span><span class="ui-list__end ui-num">${ui.money(s.a)}</span></li>`).join('') + `<li class="ui-list__row"><b class="ui-list__main">Total</b><b class="ui-list__end ui-num">${ui.money(saved.reduce((a, s) => a + s.a, 0))}</b></li>`;
+  $('okh').focus({ preventScroll: true });
+}
+$('new').onclick = () => { ui.setState('no-stops'); $('s' + stops[1].k)?.focus(); };
+$('undo').onclick = () => { saved.shift(); ui.setState('back'); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  if (s === 'back') { document.querySelector('[data-ui-when="default no-stops corrected unknown-place"]').hidden = false; return; }
+  if (s === 'added') { if (saved.length < 3) saved.unshift({ t: 'Our office to Bellbird Primary School and back', iso: '2026-12-28', km: 34.2, a: 30.1 }); return done(); }
+  way = 0; seq = 2; $('back').checked = true; fail('');
+  stops = [{ k: 1, v: 'Our office, 14 Quarry Road' }, { k: 2, v: s === 'no-stops' || s === 'unknown-place' ? '' : 'Bellbird Primary School' }];
+  $('why').value = s === 'no-stops' ? '' : 'Showed new chairs';
+  showOwn(s === 'corrected'); if (s === 'corrected') { $('okm').value = '38.5'; $('owhy').value = 'Bridge closed, went around'; }
+  drawStops();
+  if (s === 'unknown-place') { $('s2').value = 'Tideway'; fail('“Tideway” is not on the map. Pick a place from the list, or write the distance yourself.'); }
+});
+</script>
+</body>
+</html>

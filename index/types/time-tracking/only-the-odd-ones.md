@@ -89,6 +89,7 @@ One column. The two bars stand under the reason, and the answers are full-width 
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Timesheet filled from the plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/confirm-planned-hours.md): The planned shifts are filled in already. Change only the day that was different.
 - Alternative to [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
+- Alternative to [Monthly attendance grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/monthly-attendance-grid.md) in Attendance and staff activity: People down the side, days across; only late, sick, leave and missing days carry a letter.
 
 ## Tested by agents, not by people
 

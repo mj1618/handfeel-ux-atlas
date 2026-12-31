@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat plan with price colours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.stage { text-align: center; font-size: var(--fs-13); color: var(--text-muted); border: 1px solid var(--line-press); border-radius: 4px; padding: 6px; margin: 0 15% 20px; }
+.plan { user-select: none; max-width: 660px; margin-inline: auto; } .rw { display: grid; grid-template-columns: 40px repeat(4, minmax(0, 1fr)) 12px repeat(7, minmax(0, 1fr)) 12px repeat(4, minmax(0, 1fr)); gap: 4px; align-items: center; margin-bottom: 4px; }
+.rw .ltr { height: 32px; min-width: 0; padding: 0; } .s { aspect-ratio: 1; min-width: 0; border: 0; padding: 0; border-radius: 5px 5px 8px 8px; font: 600 12px/1 var(--font-ui); display: grid; place-items: center; cursor: pointer; background: var(--z); color: var(--on); touch-action: none; } .s:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; z-index: 1; } .s[data-sold] { cursor: not-allowed; }
+.z1 { --z: color-mix(in oklab, var(--c3) 88%, var(--text)); --on: var(--surface); } .z2 { --z: color-mix(in oklab, var(--c1) 26%, var(--surface)); --on: var(--text); } .z3 { --z: color-mix(in oklab, var(--c4) 26%, var(--surface)); --on: var(--text); } .z0 { --z: var(--surface); --on: var(--text-muted); } .s.z0 { box-shadow: inset 0 0 0 1px var(--line-field); }
+.zone { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 100px; gap: 12px; align-items: center; padding: 8px; border-radius: var(--r-md); cursor: pointer; } .zone:has(:checked) { background: var(--wash-2); box-shadow: inset 0 0 0 2px var(--accent); } .zone > input[type=radio] { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .zone:has([type=radio]:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; } .zone .ui-control { position: relative; } .zone i { width: 32px; height: 32px; border-radius: 6px; background: var(--z); color: var(--on); display: grid; place-items: center; font: 600 14px/1 var(--font-ui); } .zone .z0 { box-shadow: inset 0 0 0 1px var(--line-field); } .zone small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; } .pal { order: -1; position: sticky; top: 0; z-index: 2; background: var(--surface); padding-block: 8px; } .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .zone { grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 6px; } .zone i { width: 28px; height: 28px; } .zone .ui-control { grid-column: 1 / -1; } .zone:not(:has(:checked)) .ui-control { display: none; } }
+@media (max-width: 640px) { .rw { gap: 2px; grid-template-columns: 40px repeat(4, minmax(0, 1fr)) 5px repeat(7, minmax(0, 1fr)) 5px repeat(4, minmax(0, 1fr)); margin-bottom: 0; } .rw .ltr { height: 44px; } .s { touch-action: auto; aspect-ratio: auto; height: 30px; } .s span { display: none; } .hint-d { display: none; } }
+@media (min-width: 641px) { .hint-p { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="ui-spread"><div><h1 class="ui-title">Seats and prices</h1><p class="ui-muted">Small Business Evening, Main Hall, 180 seats</p></div><div class="ui-row"><button class="ui-btn" id="undo" data-ui-key="mod+z" disabled><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--primary" id="save">Save prices</button></div></div>
+  <div class="wrap">
+    <section aria-label="Seat plan"><div class="plan"><div class="stage">Stage</div><div id="plan" role="group" aria-label="Seats. Arrow keys move, Space gives the chosen price"></div></div>
+      <p class="ui-small ui-muted hint-d" style="text-align:center;margin-top:12px">Press or drag over seats. A row letter does the whole row.</p><p class="ui-small ui-muted hint-p" style="text-align:center;margin-top:12px">Press a row letter for the whole row, or single seats.</p></section>
+    <aside class="ui-stack pal"><fieldset style="border:0;margin:0;padding:0;min-width:0"><legend class="ui-title" style="font-size:16px;padding:0;margin-bottom:8px">Choose a price, then paint</legend><div class="zones" id="zones"></div></fieldset>
+      <div class="ui-spread" id="tot" aria-live="polite" style="border-top:1px solid var(--line);padding-top:12px"></div></aside>
+  </div>
+</main>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const ROWS = 'ABCDEFGHIJKL', N = 15; let Z = [{ id: 1, name: 'Front', price: 55 }, { id: 2, name: 'Middle', price: 40 }, { id: 3, name: 'Back', price: 25 }, { id: 0, name: 'Not for sale', price: 0 }], cur = 1, past = [];
+const start = () => [...ROWS].flatMap((_, r) => Array.from({ length: N }, (_, c) => r < 3 ? 1 : r < 8 ? 2 : r === 11 && c > 10 ? 0 : 3)); let S = start(); if (ui.state === 'one') S = S.map(() => 2);
+const sold = new Set(ui.state === 'sold' ? [18, 19, 20, 21, 50, 51, 52, 66, 67] : []), name = (i) => `Row ${ROWS[Math.floor(i / N)]}, seat ${i % N + 1}`, zone = (id) => Z.find((z) => z.id === id), txt = (z) => z.id ? `${z.name}, ${cash(z.price)}` : z.name;
+$('zones').innerHTML = Z.map((z) => `<div class="zone"><input type="radio" name="z" value="${z.id}"${z.id === cur ? ' checked' : ''} aria-label="${z.name}"><i class="z${z.id}" aria-hidden="true">${z.id || '×'}</i><span><b style="font-weight:600">${z.name}</b><small data-n="${z.id}"></small></span>${z.id ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" value="${z.price}" data-p="${z.id}" aria-label="Price of ${z.name}"></div>` : ''}</div>`).join('');
+$('plan').innerHTML = [...ROWS].map((l, r) => `<div class="rw"><button class="ui-btn ui-btn--ghost ltr" data-row="${r}" aria-label="Whole row ${l}">${l}</button>${Array.from({ length: N }, (_, c) => `${c === 4 || c === 11 ? '<span></span>' : ''}<button class="s" data-i="${r * N + c}" tabindex="-1"><span></span></button>`).join('')}</div>`).join('');
+const E = [...document.querySelectorAll('.s')]; let at = 0; E[0].tabIndex = 0;
+function draw() { E.forEach((e, i) => { const z = zone(S[i]); e.className = 's z' + S[i]; e.firstChild.textContent = sold.has(i) ? '✓' : S[i] || '×'; e.toggleAttribute('data-sold', sold.has(i)); e.setAttribute('aria-label', `${name(i)}, ${txt(z)}${sold.has(i) ? ', sold' : ''}`); }); sums(); }
+function sums() { let all = 0, n = 0; Z.forEach((z) => { const k = S.filter((x) => x === z.id).length; document.querySelector(`[data-n="${z.id}"]`).textContent = plural(k, 'seat'); if (z.id) { all += k * z.price; n += k; } }); $('tot').innerHTML = `<span>${n} seats for sale</span><b>${cash(all)} if all are sold</b>`; $('undo').disabled = !past.length; }
+function paint(list) { let miss = 0, did = 0; list.forEach((i) => { if (sold.has(i)) { if (S[i] !== cur) miss++; } else if (S[i] !== cur) { S[i] = cur; did++; } }); draw(); return [did, miss]; }
+function act(list) { const was = [...S], [d, m] = paint(list); if (d) past.push(was); sums(); if (m) ui.toast(`${plural(m, 'sold seat')} kept the old price`); if (d) ui.say(`${plural(d, 'seat')}: ${txt(zone(cur))}`); }
+let drag = null;
+$('plan').addEventListener('pointerdown', (e) => { const s = e.target.closest('.s'); if (!s || e.button) return; if (matchMedia('(max-width: 640px)').matches) return; e.preventDefault(); drag = { was: [...S], miss: 0 }; focus(+s.dataset.i); drag.miss += paint([+s.dataset.i])[1]; });
+addEventListener('pointermove', (e) => { if (!drag) return; const s = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.s'); if (s) drag.miss = Math.max(drag.miss, paint([+s.dataset.i])[1]); });
+const stop = () => { if (!drag) return; if (drag.was.some((x, i) => x !== S[i])) past.push(drag.was); if (drag.miss) ui.toast('A sold seat keeps its price'); drag = null; sums(); }; addEventListener('pointerup', stop); addEventListener('pointercancel', stop);
+$('plan').addEventListener('click', (e) => { const b = e.target.closest('[data-row]'), s = e.target.closest('.s'); if (s && matchMedia('(max-width: 640px)').matches && e.detail) { focus(+s.dataset.i); act([+s.dataset.i]); } if (b) act(Array.from({ length: N }, (_, c) => +b.dataset.row * N + c)); });
+function focus(i) { E[at].tabIndex = -1; at = i; E[at].tabIndex = 0; E[at].focus({ preventScroll: true }); }
+$('plan').addEventListener('keydown', (e) => { if (!e.target.matches('.s')) return; const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key]; if (d) { e.preventDefault(); const t = at + d; if (t < 0 || t >= S.length || (Math.abs(d) === 1 && Math.floor(t / N) !== Math.floor(at / N))) return; focus(t); if (e.shiftKey) act([t]); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); act([at]); } else if (/^[0-3]$/.test(e.key)) { cur = +e.key; document.querySelector(`[name=z][value="${cur}"]`).checked = true; ui.say(txt(zone(cur))); } });
+$('zones').addEventListener('change', (e) => { if (e.target.name === 'z') cur = +e.target.value; });
+$('zones').addEventListener('focusin', (e) => { if (e.target.dataset.p) { cur = +e.target.dataset.p; document.querySelector(`[name=z][value="${cur}"]`).checked = true; } });
+$('zones').addEventListener('input', (e) => { const id = +e.target.dataset.p; if (!id) return; const n = parseFloat(e.target.value.replace(/[$,\s]/g, '')); if (n >= 0) { zone(id).price = n; e.target.removeAttribute('aria-invalid'); } else e.target.setAttribute('aria-invalid', 'true'); draw(); });
+$('undo').onclick = () => { if (past.length) { S = past.pop(); draw(); ui.say('Undone'); } };
+$('save').onclick = () => { const b = document.querySelector('[data-p][aria-invalid]'); if (b) { ui.toast('Write the price as a number, such as 40', { kind: 'bad' }); return b.focus(); } ui.toast('Prices saved. Buyers see them now.', { kind: 'good' }); };
+draw();
+</script>
+</body>
+</html>

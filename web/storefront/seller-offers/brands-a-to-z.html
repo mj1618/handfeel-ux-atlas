@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brands A to Z with jump letters and search</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 36px 32px 72px; } main > *, .stack > *, .two > * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .tight { display: grid; gap: 4px; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .pic { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+/* This option */
+main { max-width: 1080px; } .find { display: grid; grid-template-columns: minmax(0, 420px) 200px; gap: 12px; margin: 20px 0 12px; } .find > * { min-width: 0; }
+.az { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line-press); padding: 8px 0; margin-inline: -8px; } .az ol { display: flex; justify-content: space-between; } .az button { min-width: 32px; min-height: 36px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .az button:hover { background: var(--wash-1); } .az button[aria-current] { background: var(--primary); color: var(--on-primary); } .az button[aria-disabled] { color: var(--text-muted); font-weight: var(--fw-regular); cursor: default; background: none; text-decoration: line-through; }
+.sec { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 16px; padding: 20px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 60px; } .sec h2 { font-size: 28px; line-height: 36px; } .names { columns: 3 220px; column-gap: 32px; } .names li { break-inside: avoid; } .names a { display: flex; gap: 10px; align-items: baseline; min-height: 36px; padding: 6px 0; color: inherit; text-decoration: none; } .names a:hover span { text-decoration: underline; text-underline-offset: 3px; } .names span { min-width: 0; overflow-wrap: anywhere; font-size: var(--fs-16); line-height: 24px; } .names small { color: var(--text-muted); font-size: var(--fs-13); }
+.no { padding: 32px 0; display: grid; gap: 16px; justify-items: start; }
+@media (max-width: 1000px) { .az ol { overflow-x: auto; gap: 0; scrollbar-width: none; mask-image: linear-gradient(90deg, var(--text) 88%, transparent); } }
+@media (max-width: 640px) { .find { grid-template-columns: minmax(0, 1fr); gap: 8px; } .az { margin-inline: -16px; } .az ol { padding-inline: 12px; } .az button { min-width: 44px; min-height: 44px; } .sec { grid-template-columns: 40px minmax(0, 1fr); padding: 12px 0; } .sec h2 { font-size: 24px; line-height: 44px; } .names { columns: 1; } .names a { min-height: 44px; align-items: center; } }
+</style>
+</head>
+<body>
+<main><h1 id="h"></h1>
+<div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a brand" placeholder="Find a brand" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="dep" aria-label="Department"></select></span></div>
+<nav class="az" id="az" aria-label="Jump to a letter"><ol></ol></nav><div id="out"></div></main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], M = (n) => ui.money(n);
+  const D = ui.date, today = D.today(), MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const day = (n) => { const d = D.addDays(today, n); return n === 1 ? 'tomorrow' : WD[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3); };
+  const DEP = ['Power tools', 'Hand tools', 'Lighting', 'Paint', 'Garden', 'Workwear'];
+  const BRANDS = 'Abelton Forge:1:22,Adderly:2:14,Aldane:0:31,Amberlux:2:58,Ansholt:5:19,Arbourne:4:44,Ashdown and Pike:1:17,Banfield:0:26,Barrowby:4:35,Beckwith:1:63,Birchall:3:28,Blenholm:5:12,Brackley Steel:1:47,Brightmere:2:39,Calder Ridge:5:52,Camberlite:2:21,Carrowmore:3:18,Castor and Finch:4:9,Colthurst:0:33,Cresswell:3:71,Dalloway:2:16,Darnfield:4:27,Denholt:0:42,Dovetail and Sons:1:36,Drummore:5:24,Eastlake Garden:4:66,Edgeworth:1:29,Ellerby:3:13,Elmstead:4:8,Fairlight:2:34,Farrowdale:3:25,Fenwright:1:51,Fernhollow:4:23,Forrester:5:40,Gablehurst:3:15,Garrick:1:19,Glenmoor:4:32,Granholm:0:55,Greystoke Workwear:5:37,Hadleigh:2:11,Halden:0:148,Harrowgate:1:26,Hexley:0:20,Holmquist:4:30,Hollins:3:17,Ironbark Tools:1:74,Isbourne:2:9,Ivelow:3:12,Jarrold:1:14,Jessamy:4:21,Kelmscote:3:33,Kestrel:0:46,Kingsdown:5:18,Knapwell:1:23,Lambourne:2:41,Larkfield:4:57,Leighton Lamps:2:29,Lockeridge:1:38,Lynhurst:3:10,Maddox and Wray:5:26,Marlowe Paint:3:88,Merrivale:4:19,Millbrook:1:45,Morland:0:24,Netherby:4:16,Norvane:0:67,Northmoor:5:49,Oakhanger:1:31,Orrin:2:22,Osterley:3:14,Padstow Garden:4:28,Pellrowe:1:20,Penhallow:5:13,Pinderfield:0:35,Quarrington:3:11,Ravensworth:1:27,Redmarsh:0:54,Ridgeway:5:61,Rushmere:4:15,Saltmarsh:3:24,Sandholme:4:37,Selwick:2:18,Stannard:1:92,Steelhaven:1:33,Sunderby:2:26,Tallisker Row:5:17,Tamworth Lane:3:20,Thornbury:4:48,Torvald:0:79,Trellick:2:12,Ullathorne:1:9,Umberley:3:16,Vantry:0:39,Verdane:4:43,Vexford:2:14,Wainscott:3:30,Wardlow:5:22,Westerby:1:18,Whitcombe:4:25,Winterbourne:5:34,Wrenfield:2:19,Yarrowby:4:11,Yelverton:1:13,Zandvoort Light:2:36'.split(',').map((x) => { const [n, d, c] = x.split(':'); return { n, d: DEP[d], c: +c }; });
+  const AZ = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']; let dep = '', asked = new Set(); $('#dep').innerHTML = '<option value="">All departments</option>' + DEP.map((d) => '<option>' + d + '</option>').join(''); $('#h').textContent = 'All ' + BRANDS.length + ' brands';
+  $('#az ol').innerHTML = AZ.map((l) => '<li><button type="button" data-l="' + l + '">' + l + '</button></li>').join('');
+  /* how many letters are wrong, missing or swapped */
+  const dist = (a, b) => { const d = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1]), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99); return d[a.length][b.length]; };
+  const near = (q) => BRANDS.map((b) => ({ b, d: Math.min(dist(q, b.n.toLowerCase()), dist(q, b.n.toLowerCase().split(' ')[0]), q.length > 3 ? dist(q, b.n.toLowerCase().slice(0, q.length)) + .5 : 99) })).filter((x) => x.d <= Math.max(1, q.length / 3)).sort((a, b) => a.d - b.d).slice(0, 3).map((x) => x.b);
+  const li = (b, q) => '<li><a href="#x" data-b="' + b.n + '"><span>' + (q ? ui.mark(b.n, q) : b.n) + '</span><small>' + b.c + '</small></a></li>';
+  function draw() { const q = $('#q').value.trim(), l = BRANDS.filter((b) => (!dep || b.d === dep) && (!q || ui.matches(b.n, q))).sort((a, b) => q ? (b.n.toLowerCase().startsWith(q.toLowerCase()) - a.n.toLowerCase().startsWith(q.toLowerCase())) || a.n.localeCompare(b.n) : a.n.localeCompare(b.n)); $('#az').hidden = !!q; const has = new Set(l.map((b) => b.n[0])); $$('#az button').forEach((b) => { if (has.has(b.dataset.l)) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); });
+    if (q && l.length) $('#out').innerHTML = '<div class="sec" style="grid-template-columns:minmax(0,1fr)"><ul class="names">' + l.map((b) => li(b, q)).join('') + '</ul></div>';
+    else if (q) { const other = dep && BRANDS.filter((b) => ui.matches(b.n, q)), n = other?.length ? other : near(q.toLowerCase()), w = ui.escape(q); $('#out').innerHTML = '<div class="no"><p>' + (other?.length ? 'Not in ' + dep.toLowerCase() + ', but in other departments:' : n.length ? 'No brand is written “' + w + '”. Did you mean:' : 'We do not sell “' + w + '”.') + '</p>' + (n.length ? '<ul class="names" style="columns:1">' + n.map((b) => li(b)).join('') + '</ul>' : asked.has(q) ? '<p class="ui-row">' + ui.icon('check') + 'We will write to you if that changes.</p>' : '<button class="ui-btn" id="ask">Tell me when you do</button>') + '</div>'; }
+    else $('#out').innerHTML = AZ.filter((x) => has.has(x)).map((x) => '<section class="sec" id="L-' + x + '" aria-labelledby="H-' + x + '"><h2 id="H-' + x + '" tabindex="-1">' + x + '</h2><ul class="names">' + l.filter((b) => b.n[0] === x).map((b) => li(b)).join('') + '</ul></section>').join(''); mark(); clearTimeout(draw.t); if (q) draw.t = setTimeout(() => ui.say(l.length + (l.length === 1 ? ' brand' : ' brands')), 500); }
+  let hold = 0; const cur = (l) => $$('#az button').forEach((b) => { if (b.dataset.l === l) { if (!b.hasAttribute('aria-current')) { b.setAttribute('aria-current', 'true'); const o = $('#az ol'); if (o.scrollWidth > o.clientWidth + 4) o.scrollTo({ left: b.offsetLeft - o.clientWidth / 2 + 22 }); } } else b.removeAttribute('aria-current'); });
+  function mark() { if (Date.now() < hold || $('#q').value.trim()) return; const s = $$('.sec[id]'); if (!s.length) return; let c = s[0]; for (const x of s) if (x.getBoundingClientRect().top < 90) c = x; cur(c.id.slice(2)); } addEventListener('scroll', mark, { passive: true });
+  const jump = (l) => { const s = $('#L-' + l); if (!s) return; hold = Date.now() + 400; scrollTo(0, s.getBoundingClientRect().top + scrollY - $('#az').offsetHeight); $('#H-' + l).focus({ preventScroll: true }); cur(l); };
+  $('#az').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b && !b.hasAttribute('aria-disabled')) jump(b.dataset.l); };
+  $('#az').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const l = $$('#az button:not([aria-disabled])'), i = l.indexOf(document.activeElement); if (i > -1) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } });
+  $('#q').addEventListener('input', () => { draw(); }); $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#out a')?.focus(); if (e.key === 'ArrowDown') { e.preventDefault(); $('#out a')?.focus(); } }); $('#dep').onchange = () => { dep = $('#dep').value; draw(); };
+  $('#out').onclick = (e) => { const a = e.target.closest('[data-b]'); if (a) { e.preventDefault(); ui.toast('This opens the page of ' + a.dataset.b); } if (e.target.closest('#ask')) { asked.add($('#q').value.trim()); draw(); ui.say('We will write to you if that changes'); } };
+  document.addEventListener('ui:state', () => { const s = ui.state; $('#q').value = { searching: 'gar', misspelled: 'holden', 'not-sold': 'Brixwell' }[s] || ''; dep = s === 'one-department' ? 'Paint' : ''; $('#dep').value = dep; draw(); queueMicrotask(() => $('#q').dispatchEvent(new Event('input', { bubbles: true }))); });
+})();
+</script>
+</body>
+</html>

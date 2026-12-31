@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot menu under the chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  body { background: var(--surface-2); } .ph { display: flex; flex-direction: column; width: min(440px, 100%); height: 100vh; min-height: 600px; max-height: 860px; margin: 0 auto; background: var(--surface); overflow: hidden; } .ph header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .ph h1 { font-size: var(--fs-16); line-height: 1.3; }
+  .log { flex: 1; min-height: 0; overflow: auto; padding: 16px; } .log > :first-child { margin-top: auto; } .log .ui-bubble { max-width: 84%; } .pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; } .log .ui-bubble b { font-weight: 600; }
+  .bar { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); } .bar .ui-control { flex: 1; min-width: 0; } .bar .ui-btn { flex: none; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); } .tiles[hidden] { display: none; } .tiles button { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 116px; padding: 10px 6px; border: 0; background: var(--surface); color: var(--text); font: 600 var(--fs-14)/1.25 var(--font-ui); cursor: pointer; text-align: center; overflow-wrap: anywhere; } .tiles button:hover { background: var(--wash-1); } .tiles button:active { background: var(--wash-3); } .tiles button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; } .tiles svg { width: 44px; height: 44px; color: var(--accent); stroke-width: 1.2; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="ph"><header><span class="ui-avatar ui-avatar--square ui-avatar--mark">N</span><span class="ui-two"><h1>Northside Supplies</h1><small id="sub">Bot, answers at once</small></span></header><div class="ui-chat log" id="log" role="log" tabindex="0" aria-label="Messages"></div>
+  <form class="bar" id="bar"><button class="ui-btn ui-btn--lg" type="button" id="menu" aria-expanded="true" aria-controls="tiles"><i data-ui-icon="grid"></i>Menu</button><div class="ui-control"><input class="ui-input" id="in" aria-label="Message" placeholder="Or write" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></div></form>
+  <div class="tiles" id="tiles" role="group" aria-label="Menu"></div></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+
+/* ---- this option ---- */
+/* Six things at most, as whole phrases. A press writes the phrase into the chat, so the person sees what was asked. */
+const T = [['truck', 'Where is my order?'], ['receipt', 'Pay an invoice'], ['refresh', 'Order again'], ['box', 'Return something'], ['clock', 'Opening hours'], ['chat', 'Talk to a person']];
+const A = {
+  'Where is my order?': ['Which one?', ['Order 4182', 'Order 4131']], 'Order 4182': ['<b>Order 4182 comes tomorrow, before 7 am.</b> The driver rings at the side door.', ['Change the day', 'That is all']], 'Order 4131': ['<b>Delivered on 8 December.</b> Rosa signed for it.', ['Return something', 'That is all']], 'Change the day': ['Which day suits you?', ['Wednesday', 'Thursday']], Wednesday: ['Done. <b>Order 4182 comes on Wednesday, before 7 am.</b>'], Thursday: ['Done. <b>Order 4182 comes on Thursday, before 7 am.</b>'],
+  'Pay an invoice': [`One invoice is open: <b>INV-2031, ${money(4290)}</b>, 28 days late.`, ['Send me the payment link', 'I have paid it']], 'Send me the payment link': ['It is in your email, rosa@marchetti.example.'], 'I have paid it': ['Thank you. Transfers take up to 2 days to show. We look again on Wednesday.'],
+  'Order again': [`Your last order was <b>${money(1240)}</b> on 22 December. The same again?`, ['Yes, the same', 'Not now']], 'Yes, the same': ['It is in your basket. Nothing is ordered until you check out.'], 'Not now': ['All right.'],
+  'Return something': ['From which order?', ['Order 4182', 'Order 4131']], 'Opening hours': ['<b>Monday to Friday, 7 am to 4 pm.</b> Closed on 1 January.'], 'Talk to a person': ['<b>Priya answers in about 5 minutes.</b> Write what it is about, she can see this chat.'], 'That is all': ['Good. The menu is here when you need it.'],
+};
+const log = $('#log'), tiles = $('#tiles'), inp = $('#in'); let timer, human = false, ret = false;
+tiles.innerHTML = T.map(([i, t]) => `<button type="button" data-t="${t}">${icon(i)}<span>${t}</span></button>`).join('');
+function menu(v) { tiles.hidden = !v; $('#menu').setAttribute('aria-expanded', v); $('#menu').innerHTML = `${icon(v ? 'chevron-down' : 'grid')}Menu`; log.scrollTop = log.scrollHeight; }
+const put = (h) => { log.insertAdjacentHTML('beforeend', h); log.scrollTop = log.scrollHeight; };
+/* Buttons under an answer belong to that answer: they go when something else is said. */
+function say(q, now) { clearTimeout(timer); $('.is-wait')?.remove(); $('.pick')?.remove(); put(`<div class="ui-bubble ui-bubble--me">${esc(q)}</div>`); if (T.some((t) => t[1] === q) || now) menu(false); if (human && !A[q]) return;
+  if (T.some((t) => t[1] === q)) ret = q === 'Return something'; const w = q.toLowerCase(), k = Object.keys(A).find((x) => x.toLowerCase() === w) || (/where|track|deliver/.test(w) ? T[0][1] : /pay|invoice|owe/.test(w) ? T[1][1] : /return|broken|back/.test(w) ? T[3][1] : /open|hour|close/.test(w) ? T[4][1] : /person|human|help/.test(w) ? T[5][1] : /again|order/.test(w) ? T[2][1] : '');
+  let a = A[k]; if (ret && /^Order /.test(q)) { a = [`The label for ${q.toLowerCase()} is in your email. The driver takes it along on the next delivery.`]; ret = false; } if (!a) a = ['I do not know that one. Choose from the menu, or talk to a person.', ['Talk to a person']];
+  const go = () => { $('.is-wait')?.remove(); put(`<div class="ui-bubble">${a[0]}</div>${a[1] ? `<div class="pick">${a[1].map((x) => `<button class="ui-btn" type="button" data-t="${x}">${x}</button>`).join('')}</div>` : ''}`); if (k === 'Talk to a person') { human = true; $('#sub').textContent = 'Priya Raghunathan, in about 5 minutes'; } if (!A[k]) menu(true); if (!now) { if (!$('.pick')) { if (document.activeElement === document.body || tiles.contains(document.activeElement)) $('#menu').focus({ preventScroll: true }); } else { ui.settle($('.pick')); if (document.activeElement !== inp) $('.pick button').focus({ preventScroll: true }); } } };
+  if (now) return go(); put('<div class="ui-bubble is-wait" aria-label="The bot is writing"><span class="ui-spinner ui-spinner--sm"></span></div>'); timer = setTimeout(go, 550); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) say(b.dataset.t); });
+$('#menu').onclick = () => { menu(tiles.hidden); if (!tiles.hidden) ui.settle(tiles); };
+$('#bar').onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (v) { inp.value = ''; say(v); } inp.focus(); };
+tiles.onkeydown = (e) => { const b = $$('button', tiles), i = b.indexOf(document.activeElement), d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key]; if (d && b[i + d]) { e.preventDefault(); b[i + d].focus(); } };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tiles.hidden) { menu(false); $('#menu').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); human = ret = false; $('#sub').textContent = 'Bot, answers at once'; log.innerHTML = '<span class="ui-chat__day">Today</span><div class="ui-bubble">Good morning, Rosa. What can I do for you?</div>'; menu(s === 'default'); if (s === 'choose-an-order') say(T[0][1], true); if (s === 'answered') { say(T[0][1], true); say('Order 4182', true); } if (s === 'not-understood') say('Do you sell ladders', true); if (s === 'a-person') say('Talk to a person', true); });
+</script>
+</body>
+</html>

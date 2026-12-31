@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS records table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 1040px; margin-inline: auto; }
+#tbl .t-type { font-weight: var(--fw-strong); width: 84px; }
+.t-name { width: 220px; overflow-wrap: anywhere; }
+#bad { padding: 4px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.t-ttl { width: 104px; color: var(--text-muted); white-space: nowrap; }
+.t-do { width: 88px; white-space: nowrap; text-align: right; }
+#tbl td { padding-block: 8px; }
+.val { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; font-size: var(--fs-13); color: var(--text-muted); }
+.rec { display: grid; grid-template-columns: 112px minmax(0, 1.1fr) minmax(0, 1.6fr) 124px; gap: var(--sp-4) var(--sp-3); align-items: start; padding: var(--sp-4); background: var(--bg); border-radius: var(--r-lg); }
+.rec.is-mx { grid-template-columns: 112px minmax(0, 1.1fr) minmax(0, 1.4fr) 84px 124px; }
+.rec__end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.rec__end p { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.rec .ui-field { min-width: 0; }
+#tbl .ui-table__expand > td { padding: 4px 0 12px; }
+@container ui-table (max-width: 640px) { #tbl tbody tr:not(.ui-table__expand) { padding: 10px 0; column-gap: 10px; } #tbl tbody tr:not(.ui-table__expand)[hidden] { display: none; } #tbl tbody tr:not(.ui-table__expand) > td { padding: 0; } #tbl .t-type { grid-row: 1; min-width: 0; } #tbl [data-m=meta] { grid-column: 1 / 3; } #tbl [data-m=meta] .val { color: var(--text); } #tbl tbody tr.ui-table__expand { display: block; padding: 0 0 12px; } #tbl tbody tr.ui-table__expand[hidden] { display: none; } #tbl .ui-table__expand > td { display: block; } }
+@media (max-width: 760px) { .rec, .rec.is-mx { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rec .f-name, .rec .f-value { grid-column: 1 / -1; } .rec .f-type { grid-row: 1; } .rec .f-ttl { grid-row: 1; grid-column: 2; } .rec .f-prio { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .t-type, .t-name, .t-do, .t-ttl { width: auto; } #tbl .t-do { grid-row: 1 / span 2; } .find { flex: 1 1 100%; } .rec__end p { flex-basis: 100%; } .rec__end p:empty { display: none; } .rec__end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>DNS records</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add record</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-alert ui-alert--warn" id="lock" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Changes here would do nothing</p><p>harrowstreet.example uses the name servers of Pellhost. Edit its records there, or move the domain to us.</p></div><button class="ui-btn ui-btn--sm" data-ui-copy="ns1.pellrowe.example, ns2.pellrowe.example">Copy our name servers</button></div>
+  <div id="addbox" hidden></div>
+  <div class="ui-toolbar" id="bar"><div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a name or value" aria-label="Find a record"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="type" aria-label="Type"><option value="">All types</option><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option><option>CAA</option></select></span></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" id="tbl" data-ui-sort>
+    <thead><tr><th aria-sort="none"><button class="ui-sort">Type<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort">Name<i data-ui-icon="arrow-down"></i></button></th><th>Value</th><th>TTL</th><th><span class="ui-sr">Actions</span></th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden></div>
+</main>
+<dialog class="ui-dialog" id="del"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="del-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="del-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="delete">Delete record</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- The records of one shop's domain, the same in every DNS option ----
+const DOMAIN = 'harrowstreet.example';
+const KEY = 'v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx7Vd3kQ2mTz9Lw0RbYc5NfUeJ8sGh1PaXoWqKi6TnZrC4vEyMlDgSu';
+const RECORDS = () => [
+  ['A', '@', '192.0.2.44'], ['AAAA', '@', '2001:db8:44::10'], ['MX', '@', 'mx1.postbox.example', 10], ['MX', '@', 'mx2.postbox.example', 20],
+  ['TXT', '@', 'v=spf1 include:_spf.postbox.example -all'], ['TXT', '@', 'cartwell-verify=7f3a91c2'], ['CAA', '@', '0 issue "certs.example"'],
+  ['CNAME', 'help', 'harrowstreet.tidedesk.example'], ['TXT', 'postbox._domainkey', KEY], ['CNAME', 'shop', 'stores.cartwell.example'],
+  ['A', 'staging', '192.0.2.80'], ['CNAME', 'www', 'harrowstreet.example'],
+].map(([type, name, value, prio], i) => ({ id: 'r' + i, type, name, value, prio, ttl: 'auto' }));
+const full = n => n === '@' ? DOMAIN : n + '.' + DOMAIN;
+const V4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+const isV6 = s => { if (!/^[0-9a-f:]+$/i.test(s) || !s.includes(':') || s.split('::').length > 2 || /:::/.test(s)) return false; const p = s.split(':').filter(Boolean); return p.every(x => x.length < 5) && (s.includes('::') ? p.length < 8 : p.length === 8); };
+const isHost = s => /^(?=.{1,253}\.?$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}\.?$/i.test(s);
+// What people paste: with the domain, with quotes, with https://, with a dot at the end
+const tidyName = s => { s = s.trim().toLowerCase().replace(/\.$/, ''); if (!s || s === DOMAIN) return '@'; return s.endsWith('.' + DOMAIN) ? s.slice(0, -DOMAIN.length - 1) : s; };
+const tidyValue = (t, s) => { s = s.trim(); if (t === 'TXT') return s.replace(/^"([\s\S]*)"$/, '$1'); if (t === 'CNAME' || t === 'MX') return s.replace(/^https?:\/\//i, '').replace(/[/.]+$/, '').toLowerCase(); return s; };
+// The first thing that is wrong, with the field it belongs to
+function wrong(r, all) {
+  const others = all.filter(x => x.id !== r.id), v = r.value;
+  if (!/^(@|\*|(\*\.)?[a-z0-9_]([a-z0-9_.-]*[a-z0-9])?)$/.test(r.name) || r.name.includes('..')) return ['name', 'Use letters, numbers, dashes and dots, or @ for the domain itself'];
+  if (!v) return ['value', { A: 'Enter an IPv4 address, such as 192.0.2.44', AAAA: 'Enter an IPv6 address, such as 2001:db8::1', CNAME: 'Enter the name it points to', MX: 'Enter the name of the mail server', TXT: 'Paste the text you were given', CAA: 'Enter a value such as 0 issue "certs.example"' }[r.type]];
+  if (r.type === 'A' && !V4.test(v)) return ['value', isV6(v) ? 'This is an IPv6 address. Change the type to AAAA' : isHost(v) ? 'This is a name. Change the type to CNAME' : 'An IPv4 address has four numbers from 0 to 255, such as 192.0.2.44'];
+  if (r.type === 'AAAA' && !isV6(v)) return ['value', V4.test(v) ? 'This is an IPv4 address. Change the type to A' : 'That is not a full IPv6 address, such as 2001:db8::1'];
+  if ((r.type === 'CNAME' || r.type === 'MX') && !isHost(v)) return ['value', V4.test(v) ? (r.type === 'MX' ? 'A mail server needs a name, not a number' : 'This is a number. Change the type to A') : 'Enter a full name with its ending, such as stores.cartwell.example'];
+  if (r.type === 'CAA' && !/^\d+ (issue|issuewild|iodef) ".*"$/.test(v)) return ['value', 'Write it like 0 issue "certs.example"'];
+  if (r.type === 'CNAME' && r.name === '@') return ['name', 'The domain itself cannot be a CNAME. Use an A record, or a name such as www'];
+  const same = others.filter(x => x.name === r.name);
+  if (r.type === 'CNAME' && same.length) return ['name', `${full(r.name)} already has ${same[0].type === 'A' ? 'an A' : 'a ' + same[0].type} record. A CNAME has to be the only one with its name`];
+  const cn = same.find(x => x.type === 'CNAME'); if (cn) return ['name', `${full(r.name)} is a CNAME for ${cn.value}, so it can have no other record`];
+  if (r.type === 'TXT' && /^v=spf1\b/i.test(v) && same.some(x => x.type === 'TXT' && /^v=spf1\b/i.test(x.value))) return ['value', 'There is already an SPF line. Two of them make mail fail: edit the one you have'];
+  if (same.some(x => x.type === r.type && x.value === v)) return ['value', 'This record is already in the list'];
+  return null;
+}
+const says = r => ({ A: `${full(r.name)} opens the server at ${r.value}`, AAAA: `${full(r.name)} opens the server at ${r.value}`, CNAME: `${full(r.name)} goes to ${r.value}`, MX: `Mail to @${full(r.name)} goes to ${r.value}`, TXT: `A line of text on ${full(r.name)}`, CAA: `Who may issue certificates for ${full(r.name)}` })[r.type];
+let recs = RECORDS(), only = false, openForm = null, serial = 100, locked = false;
+const TTL = { auto: 'Automatic', 300: '5 minutes', 3600: '1 hour', 86400: '1 day' };
+const dead = r => r.type === 'CNAME' && r.value === 'harrowstreet.tidedesk.example';
+const row = r => {
+  const q = $('#q').value;
+  return `<tr data-id="${r.id}"><td class="t-type" data-m="check">${r.type}</td><td class="t-name" data-m="title" data-value="${r.name === '@' ? ' ' : esc(r.name)}"><span${r.name === '@' ? ' title="The domain itself"' : ''}>${ui.mark(r.name, q)}</span></td>
+  <td data-m="meta"><code class="val">${r.type === 'MX' ? `<span class="ui-muted">${r.prio}</span> ` : ''}${ui.mark(r.value, q)}</code>${dead(r) ? '<p class="note"><span class="ui-badge ui-badge--warn">No answer</span> Tidedesk has nothing at this address</p>' : ''}${r.fresh ? '<p class="note">Saved. Reaches everyone within 5 minutes</p>' : ''}</td>
+  <td class="t-ttl">${TTL[r.ttl]}</td><td class="t-do" data-m="end">${locked ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="edit" data-ui-tip="Edit" aria-label="Edit ${r.type} ${esc(r.name)}"><i data-ui-icon="edit"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="del" data-ui-tip="Delete" aria-label="Delete ${r.type} ${esc(r.name)}"><i data-ui-icon="trash"></i></button>`}</td></tr>`;
+};
+function draw() {
+  const q = $('#q').value, t = $('#type').value;
+  const hit = recs.filter(r => (!t || r.type === t) && (!only || dead(r)) && ui.matches(`${r.type} ${full(r.name)} ${r.name} ${r.value}`, q));
+  const bad = recs.filter(dead).length;
+  $('#lead').innerHTML = `${DOMAIN}, ${recs.length} ${recs.length === 1 ? 'record' : 'records'}${bad ? `. <button class="ui-link" id="bad">${only ? 'Show all' : bad + ' needs a look'}</button>` : ''}`;
+  $('#rows').innerHTML = hit.map(row).join('');
+  $('#wrap').hidden = !hit.length; $('#bar').hidden = !recs.length;
+  const e = $('#none'); e.hidden = !!hit.length;
+  if (!hit.length) e.innerHTML = recs.length ? `<h3>No record matches</h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all records</button></div>` : `${ui.art('box')}<h3>No records yet</h3><p>Until there is one, ${DOMAIN} opens nothing and gets no mail.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-add>Add the first record</button></div>`;
+  $('#add').hidden = locked || !recs.length;
+}
+// ---- One form for adding and editing. It opens where the record is ----
+const LABEL = { A: ['IPv4 address', '192.0.2.44'], AAAA: ['IPv6 address', '2001:db8::1'], CNAME: ['Points to', 'stores.cartwell.example'], MX: ['Mail server', 'mx1.postbox.example'], TXT: ['Text', 'Paste it as you got it'], CAA: ['Value', '0 issue "certs.example"'] };
+function form(r) {
+  const f = document.createElement('form'); f.className = 'rec'; f.noValidate = true; f.setAttribute('aria-label', r.id ? 'Edit record' : 'Add record');
+  f.innerHTML = `<div class="ui-field f-type"><label class="ui-label" for="f-type">Type</label><span class="ui-select"><select id="f-type">${Object.keys(LABEL).map(t => `<option${t === r.type ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>
+  <div class="ui-field f-name"><label class="ui-label" for="f-name">Name</label><input class="ui-input" id="f-name" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@ for the domain itself" value="${esc(r.name)}"><p class="ui-error" id="e-name" hidden></p></div>
+  <div class="ui-field f-value"><label class="ui-label" for="f-value"></label><input class="ui-input" id="f-value" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(r.value)}"><p class="ui-error" id="e-value" hidden></p></div>
+  <div class="ui-field f-prio"><label class="ui-label" for="f-prio">Priority</label><input class="ui-input ui-input--num" id="f-prio" inputmode="numeric" value="${r.prio ?? 10}"></div>
+  <div class="ui-field f-ttl"><label class="ui-label" for="f-ttl">TTL</label><span class="ui-select"><select id="f-ttl">${Object.entries(TTL).map(([k, v]) => `<option value="${k}"${k === String(r.ttl) ? ' selected' : ''}>${v}</option>`).join('')}</select></span></div>
+  <div class="rec__end"><p class="ui-small" id="f-says" aria-live="polite"></p><button class="ui-btn" type="button" data-a="cancel">Cancel</button><button class="ui-btn ui-btn--primary">Save record</button></div>`;
+  const g = s => $('#f-' + s, f);
+  const read = () => ({ id: r.id, type: g('type').value, name: tidyName(g('name').value), value: tidyValue(g('type').value, g('value').value), prio: Math.min(65535, parseInt(g('prio').value, 10) || 0), ttl: g('ttl').value });
+  const err = (k, m) => { const e = $('#e-' + k, f); e.hidden = !m; e.innerHTML = m ? ui.icon('alert', 'sm') + `<span>${esc(m)}</span>` : ''; if (m) { g(k).setAttribute('aria-invalid', 'true'); g(k).setAttribute('aria-describedby', 'e-' + k); } else g(k).removeAttribute('aria-invalid'); };
+  const kind = () => { const t = g('type').value; f.classList.toggle('is-mx', t === 'MX'); $('.f-prio', f).hidden = t !== 'MX'; $('.f-value .ui-label', f).textContent = LABEL[t][0]; g('value').placeholder = LABEL[t][1]; tell(); };
+  const tell = () => { const x = read(); g('says').textContent = x.value && !['value'].includes((wrong(x, []) || [])[0]) ? says(x) : ''; };
+  const test = (soft) => { const x = read(), w = wrong(x, recs); err('name', w && w[0] === 'name' ? w[1] : ''); err('value', w && w[0] === 'value' && !(soft && !x.value) ? w[1] : ''); return w; };
+  g('type').onchange = () => { kind(); test(true); };
+  f.addEventListener('input', () => { tell(); for (const k of ['name', 'value']) if (g(k).getAttribute('aria-invalid')) test(true); });
+  f.addEventListener('change', e => { if (e.target === g('name') || e.target === g('value')) test(true); });
+  f.onsubmit = e => { e.preventDefault(); const w = test(false); if (w) { g(w[0]).focus(); return; } save(read(), r); };
+  f.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); shut(true); } });
+  $('[data-a=cancel]', f).onclick = () => shut(true);
+  kind(); f.test = test; return f;
+}
+function shut(back) {
+  if (!openForm) return; const { id, el } = openForm; openForm = null;
+  (el.closest('.ui-table__expand') || el).remove(); $('#addbox').hidden = true;
+  const tr = id && $(`tr[data-id="${id}"]`); if (tr) tr.hidden = false;
+  if (back) (tr ? $('[data-a=edit]', tr) : $('#add').hidden ? $('[data-add]') : $('#add'))?.focus();
+}
+function edit(id) {
+  shut(); const r = recs.find(x => x.id === id), tr = $(`tr[data-id="${id}"]`), el = form(r), ex = document.createElement('tr');
+  ex.className = 'ui-table__expand'; ex.innerHTML = '<td colspan="5"></td>'; ex.firstChild.append(el); tr.after(ex); tr.hidden = true; openForm = { id, el }; $('#f-value', el).focus();
+}
+function add(preset = {}) { shut(); const el = form({ type: 'A', name: '', value: '', ttl: 'auto', ...preset }); $('#addbox').replaceChildren(el); $('#addbox').hidden = false; openForm = { id: null, el }; $('#f-type').focus(); return el; }
+function save(x, old) {
+  const before = recs.slice(), isNew = !x.id; if (isNew) x.id = 'n' + serial++; x.fresh = true;
+  recs = isNew ? [x, ...recs] : recs.map(r => r.id === x.id ? x : r);
+  openForm = null; $('#addbox').hidden = true; $('#addbox').replaceChildren(); if (isNew) { $('#q').value = ''; $('#type').value = ''; only = false; }
+  draw(); $(`tr[data-id="${x.id}"] [data-a=edit]`)?.focus();
+  ui.toast(isNew ? `${x.type} record added` : `${x.type} record saved`, { action: 'Undo', onAction() { recs = before; shut(); draw(); } });
+  setTimeout(() => { x.fresh = false; const n = $(`tr[data-id="${x.id}"] .note`); if (n && !dead(x)) n.remove(); }, 12000);
+}
+function drop(id) {
+  const r = recs.find(x => x.id === id), i = recs.indexOf(r), before = recs.slice();
+  const go = () => { recs = recs.filter(x => x !== r); draw(); (($$('#rows tr')[Math.min(i, recs.length - 1)] || document).querySelector('[data-a=del]'))?.focus(); ui.toast(`${r.type} ${r.name} deleted`, { action: 'Undo', ms: 10000, onAction() { recs = before; draw(); } }); };
+  const last = t => r.type === t && r.name === '@' && recs.filter(x => x.type === t && x.name === '@').length === 1;
+  const risk = last('MX') ? ['Stop all mail to this domain?', `This is the last mail record. Mail to addresses ending in @${DOMAIN} will bounce.`] : last('A') ? ['Take the website offline?', `${DOMAIN} will not open for most visitors without this record.`] : null;
+  if (!risk) return go();
+  $('#del-t').textContent = risk[0]; $('#del-p').textContent = risk[1]; const d = $('#del'); d.onclose = () => { if (d.returnValue === 'delete') go(); d.returnValue = ''; }; ui.open('del');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.closest('tr')?.dataset.id;
+  if (b.id === 'add' || 'add' in b.dataset) add(); else if (b.id === 'bad') { only = !only; shut(); draw(); $('#bad')?.focus(); } else if (b.id === 'clear') { $('#q').value = ''; $('#type').value = ''; only = false; draw(); $('#q').focus(); }
+  else if (b.dataset.a === 'edit') edit(id); else if (b.dataset.a === 'del') { shut(); drop(id); }
+});
+$('#q').addEventListener('input', () => { shut(); draw(); }); $('#type').onchange = () => { shut(); draw(); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; shut(); recs = RECORDS(); locked = s === 'managed-elsewhere'; $('#lock').hidden = !locked;
+  if (s === 'empty') recs = [];
+  if (s === 'many') recs.push(...Array.from({ length: 188 }, (_, i) => ({ id: 'm' + i, type: i % 4 ? 'CNAME' : 'A', name: ['north', 'south', 'press', 'trade', 'events', 'returns', 'gift', 'wholesale-orders'][i % 8] + '-' + (i + 1), value: i % 4 ? 'stores.cartwell.example' : '192.0.2.' + (i % 250 + 1), ttl: 'auto' })));
+  draw();
+  if (s === 'adding') add({ type: 'CNAME', name: 'news', value: 'pages.loopletter.example' });
+  if (s === 'name-conflict') add({ type: 'CNAME', name: 'staging', value: 'preview.cartwell.example' }).test();
+});
+</script>
+</body>
+</html>

@@ -76,4 +76,5 @@ The slider goes. Minus, percentage and plus stand in the middle under the sheet,
 - [Tables on small screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables.md): Let someone find a record or compare figures from a wide table on a phone.
 - [Density switch on the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/display-density/density-switch.md): Compact, Standard or Comfortable: one press above the table changes the rows.
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- Alternative to [Text size buttons (A− and A+)](https://mj1618.github.io/handfeel-ux-atlas/index/types/reading-settings/text-size-buttons.md) in Reading comfort and accessibility reports: A small A and a large A. Press until the text is right.
 - Alternative to [Zoom buttons and drag](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-buttons.md) in Pan and zoom: Minus, percentage and plus in a corner. Drag to move, or use the wheel, a pinch or keys.

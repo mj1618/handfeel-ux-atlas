@@ -78,3 +78,4 @@ Cards stand under each other, the bill comes last.
 - [Add-ons with a running total](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras/add-ons-with-total.md): A step with longer time, add-ons and things to take. The total and end time follow.
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
 - [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md): Tell one person by email what happened to their thing, and let them act or stop worrying.
+- Alternative to [Add bags after booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/add-bags-after-booking.md) in Flight fares and baggage: Today’s price for a bag, the later prices beside it, and plus and minus for each person.

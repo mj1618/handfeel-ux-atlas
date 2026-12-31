@@ -94,6 +94,7 @@ One column: title, steps downwards with their dates, statement, button, then the
 - [Order status email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - Alternative to [Return without an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-without-an-account.md): Order number and email open the return. No sign-in, and a return number at the end.
+- Alternative to [QR return code without printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/qr-return-code.md) in Pick-up points and drop-off: One large code on your phone. The counter scans it and prints the label.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal range behind a line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+  /* this option */
+  .plot { height: 360px; } .head h1 { font-size: var(--fs-20); line-height: 28px; } .band { fill: color-mix(in oklab, var(--text-muted) 20%, var(--surface)); } .mid { fill: none; stroke: color-mix(in oklab, var(--text-muted) 70%, var(--surface)); stroke-width: 1.5; stroke-dasharray: 4 4; } .past { fill: none; stroke: color-mix(in oklab, var(--text-muted) 42%, var(--surface)); stroke-width: 1.25; stroke-linejoin: round; } .past.is-on { stroke: var(--text); stroke-width: 2; }
+  .today { fill: none; stroke: var(--c1); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } .odd { stroke: var(--bad); } .end { fill: var(--c1); stroke: var(--surface); stroke-width: 2; } .end.odd { fill: var(--bad); stroke: var(--surface); }
+  .ui-legend li::before { display: none; } .ui-legend svg { width: 22px; height: 14px; } @media (max-width: 640px) { .plot { height: 290px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="title"></h1><p id="sub"></p></div><span class="ui-segment" id="how" role="group" aria-label="Compare with"><button type="button" data-value="band" aria-pressed="true">Usual range</button><button type="button" data-value="lines" aria-pressed="false">Last 8 Mondays</button></span></header>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div>
+  <ul class="ui-legend" id="legend"></ul>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  const M3 = ui.date.MONTHS.map((m) => m.slice(0, 3)), D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], TODAY = ui.date.today(), ago = (n) => ui.date.addDays(TODAY, -n);
+  const short = (d) => `${d.getDate()} ${M3[d.getMonth()]}`, long = (d) => `${D3[d.getDay()]} ${short(d)}`;
+  function dice(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const tick = (n) => `${n < 0 ? '−' : ''}$${Math.abs(n) >= 1000 ? `${+(Math.abs(n) / 1000).toFixed(1)}k` : Math.abs(n)}`;
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(lo, hi, parts = 4) { const raw = Math.max(1e-9, hi - lo) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m, r = (v) => +v.toFixed(6); return { step, bottom: r(Math.floor(lo / step + .001) * step), top: r(Math.ceil(hi / step - .001) * step) }; }
+  const path = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Scale, grid and dates. The marks are drawn on top. */
+  function frame(plot, { n, lo = 0, hi, label, now = null, fmt = tick, parts = 4, L = 48, R = 8, T = 16, B = 30 }) {
+    const W = plot.clientWidth, H = plot.clientHeight, { step, bottom, top } = scale(lo, hi, parts), slot = (W - L - R) / n, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - (v - bottom) / (top - bottom)); let s = '';
+    for (let v = bottom; v <= top + step / 9; v += step) { const z = Math.abs(v) < step / 9; s += `<line class="${z ? 'ui-chart__base' : 'ui-chart__grid'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(z ? 0 : +v.toFixed(6))}</text>`; }
+    const names = [...Array(n)].map((_, i) => label(i)), wide = Math.max(...names.map((t) => t.length)) * 6.6 + 14, every = [1, 2, 3, 4, 6, 7, 14, 28, 56].find((k) => k * slot >= wide) ?? n;
+    s += names.map((t, i) => (i === now || (n - 1 - i) % every === 0 && (now === null || Math.abs(now - i) >= every) ? `<text class="ui-chart__tick${i === now ? ' is-now' : ''}" x="${clamp(x(i), L + 4, W - R - t.length * 2)}" y="${H - 8}" text-anchor="middle">${t}</text>` : '')).join('');
+    return { W, H, L, R, T, B, x, y, slot, bottom, top, step, s, at: (px) => clamp(Math.floor((px - L) / slot), 0, n - 1) };
+  }
+  const paint = (plot, g, s) => { const el = $('svg', plot); el.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`); el.innerHTML = s; };
+  function placeTip(tip, x, W, html, top = 4) { tip.hidden = false; tip.innerHTML = html; tip.style.top = `${top}px`; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+  /* Reading a point: mouse, finger and arrow keys all go through here. `at` turns a place inside the element into a number. */
+  function reader(el, { count, at, read, press, page = 3, start }) {
+    el.setAttribute('role', 'slider'); el.tabIndex = 0; el.setAttribute('aria-valuemin', 1);
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, own = (e) => !e.target.closest('button'), first = () => start?.() ?? count() - 1;
+    const from = (e) => { const r = el.getBoundingClientRect(); return clamp(at(e.clientX - r.left, e.clientY - r.top), 0, count() - 1); };
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && own(e)) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (own(e)) go(from(e)); else if (e.pointerType === 'mouse') go(null); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); });
+    if (press) el.addEventListener('click', (e) => { if (own(e)) press(from(e), e); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? first()); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey) return; const k = i ?? first(), up = el.getAttribute('aria-orientation') === 'vertical' ? -1 : 1, to = { ArrowLeft: k - 1, ArrowDown: k - up, ArrowRight: k + 1, ArrowUp: k + up, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); } else if (press && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(k, e); }
+    });
+    return { get i() { return i; }, go };
+  }
+  const says = (el, name, i, n, text) => { el.setAttribute('aria-label', name); el.setAttribute('aria-valuemax', n); el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', text); };
+
+  /* this option */
+  /* Net sales per hour. Today is Monday and it is just after 2 pm, so 14 hours are complete. */
+  const SHAPE = [8, 4, 2, 2, 3, 6, 22, 58, 104, 148, 182, 205, 236, 228, 210, 196, 188, 204, 232, 268, 254, 188, 96, 36], HOURS = 24, DONE = 14, FEW = ui.state === 'too-few-weeks', r = dice(31), COUNT = FEW ? 3 : 8;
+  const PAST = [...Array(COUNT)].map(() => { const day = .86 + r() * .28; return SHAPE.map((v) => Math.round(v * day * (.84 + r() * .32))); }), f = ui.state === 'as-usual' ? () => 1 : ui.state === 'higher-than-usual' ? (h) => (h > 8 ? 1.38 : 1) : (h) => (h > 10 ? .46 : 1.02), NOW = SHAPE.slice(0, DONE).map((v, h) => Math.round(v * f(h) * (.96 + r() * .08)));
+  /* Usual: without the lowest and the highest Monday at each hour, so that one odd day does not widen the range. */
+  const at = SHAPE.map((_, h) => PAST.map((p) => p[h]).sort((a, b) => a - b)), LO = at.map((l) => l[1]), HI = at.map((l) => l[l.length - 2]), MID = at.map((l) => (l.length % 2 ? l[(l.length - 1) / 2] : (l[l.length / 2 - 1] + l[l.length / 2]) / 2));
+  const side = (h) => (FEW || h >= DONE ? 0 : NOW[h] < LO[h] - 1 ? -1 : NOW[h] > HI[h] + 1 ? 1 : 0), hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`; let how = ui.state === 'last-weeks' || FEW ? 'lines' : 'band', seen = null, g; const plot = $('#plot'), tip = $('.ui-chart__tip');
+  let since = DONE; while (since > 0 && side(since - 1) && side(since - 1) === side(DONE - 1)) since--; const end = since < DONE ? side(DONE - 1) : 0, SO = sum(NOW), sums = PAST.map((p) => sum(p.slice(0, DONE))).sort((a, b) => a - b), usual = [sums[1], sums.at(-2)];
+  $('#title').textContent = FEW ? `${dollars(SO)} so far today` : end ? `Sales are ${end < 0 ? 'lower' : 'higher'} than usual since ${hour(since)}` : 'Sales are as usual for a Monday'; $('#sub').textContent = FEW ? 'Too few Mondays yet to say what is usual. The range appears after 5.' : `${dollars(SO)} so far today, usually ${dollars(usual[0])} to ${dollars(usual[1])} by 2 pm`;
+  function draw() {
+    if (!plot.clientWidth) return; pick('how', how); $('#how button').toggleAttribute('disabled', FEW); if (FEW) $$('#how button')[1].textContent = 'Last 3 Mondays'; g = frame(plot, { n: HOURS, hi: Math.max(...NOW, ...PAST.flat()), label: hour, now: seen }); const P = (v) => v.map((n, h) => [g.x(h), g.y(n)]); let s = g.s;
+    if (how === 'band') s += `<path class="band" d="${path(P(HI))}L${path(P(LO).reverse()).slice(1)}z"/><path class="mid" d="${path(P(MID))}"/>`; else s += PAST.map((p) => `<path class="past" d="${path(P(p))}"/>`).join('');
+    if (seen !== null) s += `<line class="cross" x1="${g.x(seen)}" x2="${g.x(seen)}" y1="${g.T}" y2="${g.y(0)}"/>`; const p = P(NOW); s += `<path class="today" d="${path(p)}"/>`; for (let h = 1; h < DONE; h++) if (side(h) && (side(h - 1) || h === DONE - 1)) s += `<path class="today odd" d="${path([p[h - 1], p[h]])}"/>`; const h = Math.min(seen ?? DONE - 1, DONE - 1); s += `<circle class="end${side(h) ? ' odd' : ''}" cx="${p[h][0]}" cy="${p[h][1]}" r="6"/>`; if (seen === null) s += `<text class="mark halo" x="${p.at(-1)[0] + 12}" y="${p.at(-1)[1] + 5}">Today</text>`; paint(plot, g, s);
+    $('#legend').innerHTML = `<li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="today" d="M2 7h18"/></svg>Today</li>${end || NOW.some((_, k) => side(k)) ? '<li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="today odd" d="M2 7h18"/></svg>Outside the usual range</li>' : ''}${how === 'band' ? '<li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="band" width="22" height="14" rx="2"/><path class="mid" d="M0 7h22"/></svg>Usual for a Monday</li>' : `<li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="past" d="M1 3l7 4 7-5 6 3M1 11l7-3 7 3 6-4"/></svg>Last ${COUNT} Mondays</li>`}`;
+    const i = seen ?? DONE - 1, word = i >= DONE ? 'not yet' : `${dollars(NOW[i])}${side(i) ? `, ${side(i) < 0 ? 'lower' : 'higher'} than usual` : ''}`, range = FEW ? `${dollars(Math.min(...at[i]))} to ${dollars(Math.max(...at[i]))}` : `${dollars(LO[i])} to ${dollars(HI[i])}`; says(plot, 'Net sales per hour today', i, HOURS, `${hour(i)}: ${word}, ${FEW ? 'last 3 Mondays' : 'usually'} ${range}`);
+    if (seen === null) tip.hidden = true; else placeTip(tip, g.x(seen), g.W, `<b>${hour(i)} to ${hour(i + 1)}</b>${i < DONE ? `<div class="ui-s1">Today<b>${dollars(NOW[i])}</b></div>` : ''}<div class="ui-s0">${FEW ? 'Last 3 Mondays' : 'Usual'}<b>${range}</b></div>${i < DONE && side(i) ? `<p>${dollars(Math.abs(NOW[i] - (side(i) < 0 ? LO[i] : HI[i])))} ${side(i) < 0 ? 'under' : 'over'} the range</p>` : ''}`);
+  }
+  $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); }); reader(plot, { count: () => HOURS, start: () => DONE - 1, at: (x) => g.at(x), read: (i) => { seen = i; draw(); } }); new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

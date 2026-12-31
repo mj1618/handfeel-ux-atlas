@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabin bag size check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 1000px; margin-inline: auto; }
+.wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.size { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.verdict h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.012em; text-wrap: balance; display: flex; gap: 10px; }
+.verdict h2 .ui-icon { flex: none; margin-top: 6px; } .verdict .ok { color: var(--good); } .verdict .no { color: var(--bad); }
+.pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
+.pics figure { margin: 0; min-width: 0; } .pics svg { display: block; width: 100%; height: auto; }
+.pics figcaption { padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.pics figcaption span { font-size: var(--fs-13); color: var(--text-muted); }
+.lim { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; } .bag { fill: color-mix(in oklab, var(--accent) 22%, var(--surface)); stroke: var(--accent); stroke-width: 1.5; } .off { fill: var(--surface-2); stroke: var(--text-muted); } .over { fill: color-mix(in oklab, var(--bad) 30%, var(--surface)); stroke: var(--bad); }
+.pics text { font: 12px var(--font-ui); fill: var(--text-muted); }
+.pics text.bad { fill: var(--bad); font-weight: 600; }
+@media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .pics { gap: var(--sp-4); } .pics text { font-size: 20px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Will your bag fit?</h1></div></header>
+  <div class="wrap">
+    <form class="ui-stack ui-stack--lg" id="f" novalidate>
+      <div class="ui-segment" role="group" aria-label="Unit" id="unit" style="justify-self:start"><button type="button" aria-pressed="true" data-value="cm">cm, kg</button><button type="button" aria-pressed="false" data-value="in">in, lb</button></div>
+      <div class="ui-stack ui-stack--sm"><div class="size"><div class="ui-field"><label class="ui-label" for="h">Height</label><input class="ui-input ui-input--num" id="h" inputmode="decimal"></div><div class="ui-field"><label class="ui-label" for="w">Width</label><input class="ui-input ui-input--num" id="w" inputmode="decimal"></div><div class="ui-field"><label class="ui-label" for="d">Depth</label><input class="ui-input ui-input--num" id="d" inputmode="decimal"></div></div><p class="ui-help">Measure with wheels, handles and full pockets</p></div>
+      <div class="ui-field"><label class="ui-label" for="kg">Weight <span class="ui-label__hint">Optional</span></label><div class="ui-control" style="max-width:140px"><input class="ui-input ui-input--num" id="kg" inputmode="decimal"><span class="ui-control__affix" id="ku">kg</span></div></div>
+      <p class="ui-error" id="err" hidden></p>
+      <div class="ui-field"><label class="ui-label" for="like">Or start from a common bag</label><span class="ui-select"><select id="like"><option value="">Choose one</option><option value="30 20 10">Handbag</option><option value="40 28 18">Laptop backpack</option><option value="55 35 23">Cabin suitcase</option><option value="56 32 28">Travel backpack, 40 litres</option><option value="68 45 27">Medium suitcase</option></select></span></div>
+    </form>
+    <div class="ui-stack ui-stack--lg"><div class="verdict" aria-live="polite"><h2 id="v"></h2><p class="ui-muted" id="vs"></p><p style="margin-top:14px" id="act"></p></div>
+      <div class="pics" id="pics"></div></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+const LIM = [{ k: 'under', n: 'Small bag, under the seat', max: [40, 30, 20], kg: 7, cost: 'In every fare' }, { k: 'cabin', n: 'Cabin bag, overhead', max: [56, 36, 23], kg: 10, cost: '$25 a flight on Light' }];
+let u = 'cm', on = false; const F = ['h', 'w', 'd'], IN = 2.54, LB = 0.45359237;
+const val = id => { const n = parseFloat($('#' + id).value.replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : null; };
+const cm = id => { const n = val(id); return n && (u === 'cm' ? n : n * IN); }, kilo = () => { const n = val('kg'); return n && (u === 'cm' ? n : n * LB); };
+const show = n => u === 'cm' ? `${+n.toFixed(1)} cm` : `${+(n / IN).toFixed(1)} in`, showKg = n => u === 'cm' ? `${+n.toFixed(1)} kg` : `${+(n / LB).toFixed(1)} lb`;
+// A bag may go in any way round, so the longest side is held against the longest limit.
+function draw() {
+  const raw = F.map(cm), full = raw.every(Boolean), s = full ? [...raw].sort((a, b) => b - a) : [0, 0, 0], kg = kilo(), odd = full && s[0] > 200;
+  const fits = LIM.map(l => l.max.map((m, i) => Math.max(0, s[i] - m > .05 ? s[i] - m : 0))), ok = fits.map((o, i) => full && o.every(x => !x) && !(kg > LIM[i].kg + .05));
+  const why = i => { const o = fits[i], side = ['long', 'wide', 'deep'], p = o.map((x, k) => x ? `${show(x)} too ${side[k]}` : '').filter(Boolean); if (kg > LIM[i].kg + .05) p.push(`${showKg(kg - LIM[i].kg)} too heavy`); return p.join(', '); };
+  const V = $('#v'), S = $('#vs'), A = $('#act'); $('#err').hidden = !odd; $('#err').innerHTML = odd ? ui.icon('alert', 'sm') + '<span>That is over 2 metres. Check the numbers and the unit</span>' : '';
+  if (!full || odd) { V.textContent = 'Type the size of your bag'; S.textContent = 'The answer and a drawing to scale appear here'; A.innerHTML = ''; }
+  else if (ok[0]) { V.innerHTML = `<span class="ok">${ui.icon('check-circle')}</span>Fits under the seat, free`; S.textContent = 'It goes with every fare. Nothing to add'; A.innerHTML = ''; }
+  else if (ok[1]) { V.innerHTML = `<span class="ok">${ui.icon('check-circle')}</span>Fits as a cabin bag`; S.textContent = `For under the seat it is ${why(0)}`; A.innerHTML = `<button class="ui-btn ${on ? 'ui-btn--done' : 'ui-btn--primary'}" id="add"${on ? ' aria-disabled="true"' : ''}>${on ? ui.icon('check') + 'Cabin bag added' : 'Add a cabin bag, $25 a flight'}</button>`; }
+  else { const heavy = fits[1].every(x => !x); V.innerHTML = `<span class="no">${ui.icon('x-circle')}</span>${heavy ? 'Too heavy for the cabin' : 'Too big for the cabin'}`; S.textContent = `As a cabin bag it is ${why(1)}. At the gate it costs $75`; A.innerHTML = `<button class="ui-btn ${on ? 'ui-btn--done' : 'ui-btn--primary'}" id="add"${on ? ' aria-disabled="true"' : ''}>${on ? ui.icon('check') + 'Checked bag added' : 'Check it in instead, $38 a flight'}</button>`; }
+  // Both drawings share one scale: 3 px for 1 cm. Front view left, side view right.
+  const top = Math.max(60, Math.min(s[0], 90)), k = 190 / top, H = 224;
+  $('#pics').innerHTML = LIM.map((l, i) => { const view = (x, wi, wl, over) => { const bh = Math.min(s[0], 90) * k, bw = Math.min(wi, 60) * k, lh = l.max[0] * k, lw = wl * k, y = 204; return (full && !odd ? `<rect class="bag${over ? i ? ' over' : ' off' : ''}" x="${x - bw / 2}" y="${y - bh}" width="${bw}" height="${bh}" rx="5"/>` : '') + `<rect class="lim" x="${x - lw / 2}" y="${y - lh}" width="${lw}" height="${lh}" rx="5"/>`; }, o = fits[i];
+    return `<figure><svg viewBox="0 0 280 ${H}" role="img" aria-label="${l.n}: ${full && !odd ? ok[i] ? 'fits' : why(i) : 'no size yet'}">${view(92, s[1], l.max[1], o[0] || o[1])}${view(222, s[2], l.max[2], o[0] || o[2])}<text x="92" y="220" text-anchor="middle">Front</text><text x="222" y="220" text-anchor="middle">Side</text></svg><figcaption><b>${l.n}</b><span>${l.max.map(m => u === 'cm' ? m : +(m / IN).toFixed(1)).join(' × ')} ${u}, ${showKg(l.kg)}. ${l.cost}</span></figcaption></figure>`; }).join('');
+}
+$('#f').addEventListener('input', e => { if (e.target.id !== 'like') { on = false; $('#like').value = ''; draw(); } }); $('#f').onsubmit = e => e.preventDefault();
+const put = a => F.forEach((id, i) => { $('#' + id).value = a[i] ? +(u === 'cm' ? a[i] : a[i] / IN).toFixed(1) : ''; });
+$('#like').onchange = e => { if (e.target.value) { on = false; put(e.target.value.split(' ').map(Number)); draw(); } };
+$('#unit').addEventListener('ui:change', e => { if (e.detail.value === u) return; const a = F.map(cm), k = kilo(); u = e.detail.value; put(a); $('#kg').value = k ? +(u === 'cm' ? k : k / LB).toFixed(1) : ''; $('#ku').textContent = u === 'cm' ? 'kg' : 'lb'; draw(); });
+document.addEventListener('click', e => { if (e.target.closest('#add') && !on) { on = true; draw(); $('#add').focus(); ui.toast('Added for both flights', { action: 'Undo', onAction() { on = false; draw(); } }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; on = false; put({ empty: [], 'fits-under-seat': [38, 28, 18], 'too-big': [68, 45, 27], 'too-heavy': [55, 35, 22] }[s] || [55, 35, 22]); $('#kg').value = s === 'too-heavy' ? 13 : ''; draw(); });
+</script>
+</body>
+</html>

@@ -181,7 +181,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Cost by team or project `cost-by-team` | screen | 37 | mapped |  | 0 of 3 | Share the bill between departments |
 | Personal default values `default-values` | component | 37 | mapped |  | 0 of 2 | Values filled in for me every time |
 | Free trial ended page `free-trial-ended-page` | page | 37 | built | `trial-status` | 0 of 0 | What stops and how to go on |
-| IP allow list `ip-allow-list` | component | 37 | mapped |  | 0 of 2 | Only let people in from known networks |
+| IP allow list `ip-allow-list` | component | 37 | built | `domain-settings` | 2 of 2 | Only let people in from known networks |
 | Scheduled jobs `scheduled-jobs` | page | 37 | built | `automation-runs` | 3 of 5 | What runs by itself, when, and how it went |
 | Site visibility and password `site-visibility` | component | 37 | mapped |  | 0 of 1 | Public, hidden from search, with password or members only |
 | Block list `contact-block-list` | page | 36 | mapped |  | 0 of 3 | People, numbers or words I do not want to hear from |

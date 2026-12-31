@@ -90,3 +90,5 @@ The same row, edge to edge, moved with the thumb. The chip at the edge is cut th
 - [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
 - [Single-column feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- Alternative to [Following and For you tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/following-and-for-you-tabs.md) in Feed controls: Two tabs on top: posts from people you follow, or posts picked for you.
+- Alternative to [Trending topics list](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/trending-topics.md) in Feed controls: A ranked list of what many people write about now, with a line that says why.

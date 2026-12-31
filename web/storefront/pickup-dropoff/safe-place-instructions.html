@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If nobody is home: safe place and door code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 20px; }
+main > *, .g > *, .row > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+
+.find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .where { max-width: 360px; }
+.pt { border: 1px solid var(--line); border-top-width: 0; background: var(--surface); } .pt:first-child, .grp + .pt { border-top-width: 1px; border-radius: var(--r-lg) var(--r-lg) 0 0; } .pt:last-child, .pt:has(+ .grp) { border-radius: 0 0 var(--r-lg) var(--r-lg); } .grp + .pt:has(+ .grp), .grp + .pt:last-child, .pt:first-child:last-child { border-radius: var(--r-lg); }
+.pt > label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 16px; cursor: pointer; } .pt > label > input { margin-top: 2px; } .pt > label:hover { background: var(--wash-1); } .pt.on, .pt.on > label:hover { background: var(--wash-accent); } .pt.off > label { cursor: default; background: none; } .pt.off b { color: var(--text-muted); }
+.pt b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grp { padding: 0 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); } .pt + .grp { padding-top: 20px; }
+.more { padding: 0 16px 16px 48px; display: grid; gap: 12px; } .wk { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 20px; font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .wk dt { color: var(--text-muted); }
+.done { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .facts { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px 12px; } .facts svg { color: var(--text-muted); }
+@media (max-width: 640px) { .more { padding-left: 16px; } .more .ui-btn { width: 100%; } .done { padding: 16px; } .where { max-width: none; } }
+/* This option */
+main { max-width: 1000px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 48px; align-items: start; } form { display: grid; gap: 24px; } .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } legend { margin-bottom: 8px; }
+.d { position: relative; display: grid; gap: 8px; align-content: start; min-height: 88px; padding: 14px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .d input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .d span { font-weight: var(--fw-medium); } .d:hover { background: var(--wash-1); } .d:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .d:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .d:has(:disabled) { cursor: default; color: var(--text-muted); background: var(--surface-2); border-color: var(--line); }
+.note { display: grid; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .note p { overflow-wrap: anywhere; } #say { font-size: var(--fs-16); line-height: 24px; } #codebox { max-width: 260px; } #more { max-width: 460px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } .d { min-height: 76px; padding: 12px; } #more, #codebox { max-width: none; } form .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<div class="t"><h1 class="big">If nobody is home, where should we leave it?</h1><p class="ui-muted" id="sub">Arrives Wednesday 30 December, 22 Mill Road.</p></div>
+<div class="ui-alert ui-alert--info" id="sig" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Somebody has to sign for this parcel</p><p>It is worth more than $500, so we cannot leave it outside.</p></div></div>
+<div class="two" id="edit">
+  <form id="f" novalidate>
+    <fieldset><legend class="ui-sr">Safe place</legend><div class="tiles" id="tiles"></div></fieldset>
+    <div class="ui-field" id="more"><label class="ui-label" for="det" id="det-l"></label><input class="ui-input" id="det" maxlength="60" autocomplete="off" aria-describedby="det-e"><p class="ui-error" id="det-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field" id="codebox"><label class="ui-label" for="code">Door or gate code <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="code" maxlength="12" autocomplete="off" aria-describedby="code-h"><p class="ui-help" id="code-h">Only the driver sees it, only that day.</p></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="keep" checked><span>Use this for my next orders too</span></label>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button></div>
+  </form>
+  <aside class="note" aria-live="polite"><h2 class="q">What the driver reads</h2><p id="say"></p></aside>
+</div>
+<section id="done" class="done" hidden></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const all = (a, b) => Array(7).fill([a, b]), week = (wd, sat, sun) => [sun, wd, wd, wd, wd, wd, sat];
+// h: opening hours from Sunday to Saturday; x, y: place on the map, 130 units are 1 km
+const PLACES = [
+  { id: 'station', name: 'Station Locker', kind: 'Locker', at: '2 Station Street', x: 430, y: 275, h: all(0, 24), s: 'Open day and night', hol: true },
+  { id: 'news', name: 'Corner News', kind: 'Shop', at: '118 Albert Street', x: 352, y: 320, h: week([7, 18], [8, 13], null), s: 'Weekdays 7 am to 6 pm, Saturday to 1 pm' },
+  { id: 'pharmacy', name: 'Albert Street Pharmacy', kind: 'Shop', at: '241 Albert Street', x: 440, y: 367, h: week([8.5, 20], [9, 17], [10, 16]), s: 'Every day, weekdays to 8 pm' },
+  { id: 'post', name: 'Brunel Post Office', kind: 'Post office', at: '15 High Street', x: 290, y: 260, h: week([9, 17], [9, 12], null), s: 'Weekdays 9 am to 5 pm, Saturday to noon' },
+  { id: 'fuel', name: 'Night Owl Fuel', kind: 'Shop', at: '390 High Street', x: 520, y: 200, h: all(6, 23), s: 'Every day 6 am to 11 pm', hol: true },
+  { id: 'market', name: 'Market Hall Locker', kind: 'Locker', at: '8 Canal Road', x: 260, y: 415, h: all(7, 21), s: 'Every day 7 am to 9 pm', full: 'Full until Friday', hol: true },
+  { id: 'hardware', name: 'Okafor and Daughters Hardware and Garden Supplies', kind: 'Shop', at: '77 East Parade', x: 600, y: 445, h: week([7, 17], [8, 15], null), s: 'Weekdays 7 am to 5 pm, Saturday to 3 pm' },
+  { id: 'store', name: 'Harrow Street store', kind: 'Our store', at: '6 King Street', x: 720, y: 200, h: week([10, 18], [10, 18], [11, 17]), s: 'Every day, weekdays 10 am to 6 pm' }];
+const place = id => PLACES.find(p => p.id === id), READY = '2026-12-30', KEPT = '2027-01-06', HOLIDAY = '2027-01-01';
+const day = iso => { const d = ui.date.fromIso(iso); return ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const clock = h => h === 0 || h === 24 ? 'midnight' : (Math.floor(h) % 12 || 12) + (h % 1 ? ':30' : '') + (h < 12 ? ' am' : ' pm');
+const hoursOn = (p, iso) => iso === HOLIDAY && !p.hol ? null : p.h[ui.date.fromIso(iso).getDay()];
+const hoursText = h => !h ? 'Closed' : h[1] - h[0] === 24 ? 'Day and night' : clock(h[0]) + ' to ' + clock(h[1]);
+const days7 = Array.from({ length: 7 }, (_, i) => ui.date.iso(ui.date.addDays(ui.date.fromIso(READY), i)));
+const weekList = p => '<dl class="wk">' + days7.map(d => '<dt>' + day(d) + '</dt><dd>' + hoursText(hoursOn(p, d)) + (d === HOLIDAY && !p.hol ? ', holiday' : '') + '</dd>').join('') + '</dl>';
+// A postcode is a spot on the map. Distances follow from it; codes that end in 99 have nothing near.
+function homeOf(code) { if (code === '3056') return { x: 400, y: 300 }; const n = +code; return code.endsWith('99') ? { x: 3000, y: 300 } : { x: 160 + n * 37 % 520, y: 130 + n * 53 % 340 }; }
+const metres = (p, home) => Math.max(100, Math.round(Math.hypot(p.x - home.x, p.y - home.y) / 1.3) * 10);
+const km = m => m < 1000 ? Math.round(m / 100) * 100 + ' m' : (m / 1000).toFixed(1) + ' km';
+const nearest = home => PLACES.map(p => ({ p, m: metres(p, home) })).filter(o => o.m <= 5000).sort((a, b) => a.m - b.m);
+const pin = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10A6 6 0 0 0 4 8c0 4.8 6 10 6 10z"/><circle cx="10" cy="8" r="2"/></svg>';
+// One row. Its details and the button that decides stay hidden until it is chosen.
+function row({ p, m }, extra = '') {
+  return `<li class="pt${p.full ? ' off' : ''}" data-id="${p.id}"><label><input class="ui-radio" type="radio" name="pt" value="${p.id}"${p.full ? ' disabled' : ''}><span class="t"><b>${esc(p.name)}</b><span class="q">${p.kind}, ${p.at}</span><span class="q">${p.full || p.s}</span>${extra}</span><span class="km">${km(m)}</span></label><div class="more" hidden>${weekList(p)}<div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-take="${p.id}">Collect here</button></div></div></li>`;
+}
+function choose(list, id) {
+  list.querySelectorAll('.pt').forEach(li => { const on = li.dataset.id === id; li.classList.toggle('on', on); li.querySelector('.more').hidden = !on; li.querySelector('input').checked = on; });
+}
+function doneCard(p) {
+  return `<div class="t"><h2 class="big" tabindex="-1">Collect from ${esc(p.name)}</h2><p>${p.at}, Brunel</p></div>
+  <div class="facts">${ui.icon('calendar')}<p><b>Ready ${day(READY)}</b>, after 2 pm. We text you when it is there.</p>${ui.icon('clock')}<p>Kept until ${day(KEPT)}. ${p.s}.</p>${ui.icon(p.kind === 'Locker' ? 'lock' : 'user')}<p>${p.kind === 'Locker' ? 'The text has the code that opens your door.' : 'Bring the code from the text, or your ID.'}</p></div>
+  <div class="acts"><button class="ui-btn" type="button" data-change>Change</button></div>`;
+}
+function readCode(input, error) {
+  const v = input.value.trim(), bad = !/^\d{4}$/.test(v);
+  input.setAttribute('aria-invalid', bad); error.hidden = !bad; return bad ? '' : v;
+}
+const home2 = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17.500V3h10v14.500M3 17.500h14M12.500 10v1"/></svg>'.replace(/500/g, '5');
+const T = [['front', 'Front door', home2, 'Where exactly', 'Behind the bench', 'Leave it at the front door'], ['back', 'Back or side', ui.icon('home'), 'How to get there', 'Through the side gate, on the left', 'Leave it at the back or side of the house'], ['garage', 'Garage or shed', ui.icon('lock'), 'Where exactly', 'Shed door is not locked', 'Leave it in the garage or shed'], ['desk', 'Reception', ui.icon('bell'), 'Name on the parcel shelf', 'Unit 4', 'Hand it to reception'], ['neighbour', 'With a neighbour', ui.icon('users'), 'Which neighbour', 'Malik at number 24', 'Give it to a neighbour'], ['point', 'Do not leave it', ui.icon('store'), '', '', 'Do not leave it outside. Take it to Corner News, 118 Albert Street']];
+let spot = 'front'; const kept = {}; const t = () => T.find(o => o[0] === spot);
+$('tiles').innerHTML = T.map(o => `<label class="d"><input type="radio" name="spot" value="${o[0]}">${o[2]}<span>${o[1]}</span></label>`).join('');
+function sentence() { const d = $('det').value.trim().replace(/\.$/, ''), c = $('code').value.trim(), o = t(); return (spot === 'neighbour' && d ? `Give it to the neighbour: ${d}` : o[5] + (d && o[3] ? '. ' + d : '')) + '.' + (c && spot !== 'point' ? ` Door code ${c}.` : ''); }
+function show() { $('say').textContent = sentence(); }
+function set(v) { spot = v; const o = t(); document.querySelectorAll('[name=spot]').forEach(i => i.checked = i.value === v); $('more').hidden = !o[3]; $('codebox').hidden = v === 'point'; $('det-l').innerHTML = o[3] + (v === 'neighbour' ? '' : ' <span class="ui-label__hint">Optional</span>'); $('det').placeholder = o[4] ? 'Such as: ' + o[4] : ''; $('det').value = kept[v] || ''; $('det').removeAttribute('aria-invalid'); $('det-e').hidden = true; show(); }
+$('tiles').onchange = e => { kept[spot] = $('det').value; set(e.target.value); }; $('det').oninput = () => { show(); if (!$('det-e').hidden && $('det').value.trim()) { $('det-e').hidden = true; $('det').removeAttribute('aria-invalid'); } }; $('code').oninput = show;
+function save() { $('edit').hidden = true; $('sig').hidden = true; $('done').hidden = false; $('done').innerHTML = `<div class="t"><h2 class="h" tabindex="-1">Saved. The driver will read this</h2><p>${esc(sentence())}</p></div><p class="q">${$('keep').checked ? 'Also used for your next orders.' : 'For this parcel only.'} We send a photo when it is there.</p><div class="acts"><button class="ui-btn" type="button" id="change">Change</button></div>`; $('done').querySelector('h2').focus(); ui.settle($('done')); $('change').onclick = () => { $('done').hidden = true; $('edit').hidden = false; document.querySelector('[name=spot]:checked').focus(); }; }
+$('f').onsubmit = e => { e.preventDefault(); if (spot === 'neighbour' && !$('det').value.trim()) { $('det-e').hidden = false; $('det-e').querySelector('span').textContent = 'Add a name or a house number'; $('det').setAttribute('aria-invalid', 'true'); return $('det').focus(); } save(); };
+kept.front = 'Behind the bench'; $('code').value = '4471#'; set('front');
+if (ui.state === 'neighbour') { kept.neighbour = 'Malik at number 24'; set('neighbour'); }
+if (ui.state === 'needs-signature') { $('sig').hidden = false; document.querySelectorAll('[name=spot]').forEach(i => i.disabled = ['front', 'back', 'garage'].includes(i.value)); set('neighbour'); }
+if (ui.state === 'saved') save();
+</script>
+</body>
+</html>

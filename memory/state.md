@@ -1,6 +1,6 @@
 # State
 
-As of 2026-12-31. **Nothing is half finished.** 494 web types with 3,528 options and 325 device components are built. Seven waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 54 types from pieces rated 36 to 39, 114 options that are new ways of common pieces, found in rounds 6 to 8 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed. Before anybody relies on them, an expert has to check the medical wording (`vaccinations-allergies`, `patient-lists`, `clinic-websites`, `health-topic-pages`) and the safety steps in `trades-websites`, gas above all.
+As of 2026-12-31. **Nothing is half finished.** 512 web types with 3,651 options and 325 device components are built. Eight waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 72 types from pieces rated 36 to 39, 114 options that are new ways of common pieces, found in rounds 6 to 8 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed. Before anybody relies on them, an expert has to check the medical wording (`vaccinations-allergies`, `patient-lists`, `clinic-websites`, `health-topic-pages`) and the safety steps in `trades-websites`, gas above all.
 
 **Where the work stands**
 - **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
@@ -67,6 +67,8 @@ Met in the waves of 2026-12-31, each reported by a builder and not fixed:
 - **Negative figures** in `ui-figs` break after the minus sign on a phone.
 - **Combobox** also empties the field when the typed text fits nothing. For free text with suggestions use a plain input with `ui.listbox`.
 - **`<output for>` beside a `ui-range`** is overwritten with the bare number: use a span.
+- **`autofocus`** in a dialog filled at `ui:open` is ignored: call `focus()` yourself.
+- **Reflowing tables:** use each `data-m` value once per row, or two cells lie on top of each other on a phone.
 - **Missing:** tokens for a surface that stays dark, or always light (codes, slides), in every theme; `[hidden]` that wins over a local `display`.
 
 ## Faults in the test tools

@@ -79,6 +79,7 @@ Add or Change stands above each purpose, and the values take the full width. The
 
 - phone: The same page. The host’s sign-in fills in from the phone’s password manager, which makes this the best way to set up a domain there.
 - terminal: The command opens the host in the browser for the yes and waits for the records. See [Sign-in on the command line](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/component.json): Run login, say yes in the browser and carry on. A code for servers, and a token for scripts. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/terminal/sign-in-on-terminal/)
+- Equivalent to [DNS records grouped by service](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/dns-by-service.md) in Domain and network settings: Website, email, shop: each service is one line that says if it works and holds its records.
 
 ## Also consider
 

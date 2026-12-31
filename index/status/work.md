@@ -183,12 +183,12 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Epic with its tasks `epic-progress` | component | 36 | mapped |  | 1 of 2 | A large piece of work with the parts below and how far it is |
 | Event type and colour picker `event-colours` | component | 36 | mapped |  | 0 of 2 | Mark an event by kind, such as focus, travel or private |
 | Move many dates at once `move-dates` | flow | 36 | mapped |  | 1 of 3 | Shift the rest of a plan when one date slips, seeing what changes |
-| Book person, room and equipment together `multi-resource-booking` | component | 36 | mapped |  | 0 of 2 | Offers a time only when all that is needed is free |
+| Book person, room and equipment together `multi-resource-booking` | component | 36 | built | `venue-hire` | 2 of 2 | Offers a time only when all that is needed is free |
 | Out of office and focus time `out-of-office-event` | component | 36 | mapped |  | 0 of 2 | Blocks time and turns down invitations with a message |
 | Project request form `project-intake` | flow | 36 | mapped |  | 0 of 2 | People ask for work; the team scores it and says yes or no |
 | Related and duplicate tasks `related-tasks` | component | 36 | mapped |  | 0 of 2 | Link pieces of work and close doubles into one |
 | Double booking warning `schedule-conflicts` | component | 36 | mapped |  | 0 of 3 | Shows what a new time clashes with and what else is possible |
-| Venue hire request `venue-hire` | flow | 36 | mapped |  | 0 of 4 | Ask for a hall, room or pitch for an event with set-up and price |
+| Venue hire request `venue-hire` | flow | 36 | built | `venue-hire` | 4 of 4 | Ask for a hall, room or pitch for an event with set-up and price |
 | Who is the booking for `who-is-it-for` | component | 36 | built | `booking-forms` | 1 of 2 | Book for yourself, a child or somebody else |
 | Work in progress limit `wip-limit` | component | 36 | reviewed | `kanban` `wip-limit-kanban` | 1 of 3 | A column warns when it holds too much |
 | Booking report `booking-figures` | page | 35 | mapped |  | 0 of 5 | How full the diary is, missed visits and what brings most |

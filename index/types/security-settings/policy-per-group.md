@@ -80,3 +80,4 @@ A list for one group, chosen on top. Under each rule: “As company”, or what 
 - [Sign-in and security policy page](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-policy-page.md): One page of rules, each saying how many people it touches before you change it.
 - [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- Alternative to [IP allow list](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/ip-allow-list.md) in Domain and network settings: A short list of networks with a note for each. Your own address is offered first.

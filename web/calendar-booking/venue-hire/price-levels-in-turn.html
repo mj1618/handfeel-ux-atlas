@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early bird price levels that open in turn</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.now { display: grid; gap: 4px; } .now .big span { font-weight: 400; font-size: 16px; }
+.stairs { position: relative; height: 188px; display: grid; align-items: end; border-bottom: 1px solid var(--line-press); margin-top: 8px; } .stairs button { grid-row: 1; height: var(--h); border: 0; border-radius: 6px 6px 0 0; background: var(--surface-2); color: var(--text); font: inherit; padding: 10px 12px; text-align: left; display: grid; align-content: start; cursor: pointer; min-width: 0; margin-right: 3px; } .stairs b { font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums; } .stairs small { font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .stairs .on { background: var(--accent); color: var(--on-accent); } .stairs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pin { position: absolute; bottom: 0; top: 0; left: var(--x); border-left: 2px solid var(--text); pointer-events: none; } .try { margin-top: 10px; }
+.lv { display: grid; grid-template-columns: 24px minmax(0, 1fr) 104px 96px 168px 40px; gap: 12px; align-items: end; padding: 14px 0; border-top: 1px solid var(--line); } .lv > b { line-height: 40px; } .lv .ui-label { white-space: nowrap; } .lv + .lv .ui-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .lv.on > b { color: var(--accent); } .lv .ui-error { grid-column: 2 / -1; }
+@media (max-width: 760px) { .lv { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 40px; } .lv + .lv .ui-label { position: static; clip-path: none; width: auto; height: auto; } .lv .nm { grid-column: 2 / 4; } .lv .pr { grid-column: 2; } .lv .qt { grid-column: 3; } .lv .un { grid-column: 2 / 4; } .lv .rm { grid-column: 4; grid-row: 1; } .stairs button { padding: 8px 6px; } .stairs b { font-size: 16px; line-height: 22px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:920px;margin-inline:auto">
+  <div><h1 class="ui-title">Ticket price levels</h1><p class="ui-muted">Small Business Evening, Thu 11 Feb, 180 places</p></div>
+  <section><div class="now" aria-live="polite"><p class="big" id="n1"></p><p id="n2"></p></div>
+    <div class="stairs" id="stairs"></div>
+    <div class="ui-field try"><label class="ui-label" for="day"><span>See another day</span> <span class="ui-label__hint" id="dayT"></span></label><input class="ui-range" type="range" id="day" min="0" max="45" value="0"></div></section>
+  <section><h2 class="ui-title" style="font-size:16px">Levels</h2><p class="ui-muted" style="margin-bottom:12px">A level ends when it is sold out or on its last day. Then the next one opens by itself.</p><div id="lv"></div><button class="ui-btn" id="add" style="margin-top:12px"><i data-ui-icon="plus"></i>Add a level</button></section>
+</main>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const HALL = 180, OPEN = '2026-12-14', EVENT = '2027-02-11', num = (iso) => Math.round((ui.date.fromIso(iso) - ui.date.fromIso(OPEN)) / 864e5), NOW = num('2026-12-28'), LAST = num(EVENT);
+let uid = 5, L = [{ id: 1, name: 'Early bird', price: 25, n: 50, sold: 36, to: '2027-01-08' }, { id: 2, name: 'Standard', price: 35, n: 100, sold: 0, to: '2027-02-04' }, { id: 3, name: 'Last chance', price: 45, n: 30, sold: 0, to: EVENT }];
+if (ui.state === 'soldout') { L[0].sold = 50; L[1].sold = 12; } if (ui.state === 'one') L = [{ id: 2, name: 'Standard', price: 35, n: 180, sold: 41, to: EVENT }]; if (ui.state === 'order') L[1].to = '2027-01-05';
+// The first level that is neither sold out nor past its last day
+const level = (d) => L.findIndex((l, i) => (l.sold < l.n) && num(l.to) >= d);
+const D = (iso) => dayOf(iso), isoAt = (d) => ui.date.iso(ui.date.addDays(ui.date.fromIso(OPEN), d));
+const bad = (i) => i && L[i].to <= L[i - 1].to ? `${L[i].name || 'This level'} ends before ${L[i - 1].name || 'the level above'} does. Choose a day after ${D(L[i - 1].to)}.` : '';
+function sum() { const d = NOW + +$('day').value, i = level(d), l = L[i], today = d === NOW, next = L[i + 1];
+  $('n1').innerHTML = l ? `${l.price ? cash(l.price) : 'Free'} <span>${today ? 'is what buyers pay today' : `on ${D(isoAt(d))}`}</span>` : 'Not on sale';
+  $('n2').innerHTML = !l ? 'Every level has ended or is sold out.' : today ? `${ui.escape(l.name)}: ${l.n - l.sold} left, until ${D(l.to)} at the latest.${next ? ` Then ${cash(next.price)}.` : ''}` : `${ui.escape(l.name)}, or a later level if this one sells out first.`;
+  $('dayT').textContent = today ? 'Today' : D(isoAt(d));
+  const hi = Math.max(...L.map((x) => x.price), 1), cols = []; let was = 0; L.forEach((x) => { const e = Math.min(LAST, Math.max(was + 3, num(x.to))); cols.push(Math.max(e - was, 3)); was = e; }); const all = cols.reduce((a, b) => a + b, 0);
+  $('stairs').style.gridTemplateColumns = cols.map((c) => `minmax(0, ${Math.max(c, all * .2)}fr)`).join(' ');
+  $('stairs').innerHTML = L.map((x, k) => `<button type="button" data-go="${x.id}" class="${k === i ? 'on' : ''}" style="--h:${76 + 104 * x.price / hi}px" aria-label="${ui.escape(x.name)}, ${cash(x.price)}, edit"><b>${x.price ? cash(x.price) : 'Free'}</b><small>${ui.escape(x.name)}</small><small>${x.sold ? (x.sold >= x.n ? 'Sold out' : `${x.sold} of ${x.n} sold`) : `until ${D(x.to).slice(4)}`}</small></button>`).join('');
+  document.querySelectorAll('.lv').forEach((e, k) => { e.classList.toggle('on', k === i); const m = bad(k), p = e.querySelector('.ui-error'); p.hidden = !m; p.textContent = m; });
+  const n = L.reduce((a, x) => a + x.n, 0); $('add').disabled = L.length >= 5; if (n !== HALL) $('n2').innerHTML += ` <b>${n > HALL ? `${n - HALL} tickets too many for the hall.` : `${HALL - n} places are in no level.`}</b>`; }
+const field = (l, k, t, x) => `<div class="ui-field ${{ name: 'nm', price: 'pr', n: 'qt', to: 'un' }[k]}"><label class="ui-label" for="f-${k}${l.id}">${t}</label>${x}</div>`;
+function draw() { $('lv').innerHTML = L.map((l, i) => `<div class="lv" data-id="${l.id}"><b>${i + 1}</b>${field(l, 'name', 'Name', `<input class="ui-input" id="f-name${l.id}" data-k="name" value="${ui.escape(l.name)}">`)}${field(l, 'price', 'Price', `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-price${l.id}" data-k="price" inputmode="decimal" value="${l.price}"></div>`)}${field(l, 'n', 'Tickets', `<input class="ui-input ui-input--num" id="f-n${l.id}" data-k="n" inputmode="numeric" value="${l.n}">`)}${field(l, 'to', 'Last day', `<div class="ui-control" data-ui-date data-k="to"><input class="ui-input" id="f-to${l.id}" data-value="${l.to}" data-min="2026-12-28" data-max="${EVENT}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>`)}<button class="ui-btn ui-btn--ghost ui-btn--icon rm" data-rm aria-label="Remove ${ui.escape(l.name)}"${l.sold || L.length < 2 ? ' disabled' : ''}>${ui.icon('x', 'sm')}</button><p class="ui-error" hidden></p></div>`).join(''); sum(); }
+const of = (e) => L.find((l) => l.id === +e.target.closest('.lv')?.dataset.id);
+$('lv').addEventListener('input', (e) => { const l = of(e), k = e.target.dataset.k; if (!l || !k) return; if (k === 'name') l.name = e.target.value; else { const n = parseFloat(e.target.value.replace(/[$,\s]/g, '')), ok = n >= (k === 'n' ? Math.max(1, l.sold) : 0); if (ok) { l[k] = k === 'n' ? Math.round(n) : n; e.target.removeAttribute('aria-invalid'); } else e.target.setAttribute('aria-invalid', 'true'); sum(); if (!ok) { const p = e.target.closest('.lv').querySelector('.ui-error'); p.hidden = false; p.textContent = k === 'n' && n < l.sold ? `${l.sold} are sold already, so it cannot be fewer.` : 'Write a number, such as 25.'; } return; } sum(); });
+$('lv').addEventListener('ui:change', (e) => { const l = of(e); if (l && e.detail.value && e.target.dataset.k === 'to') { l.to = e.detail.value; sum(); } });
+$('lv').addEventListener('click', (e) => { if (!e.target.closest('[data-rm]')) return; const l = of(e), i = L.indexOf(l); L.splice(i, 1); draw(); $('add').focus({ preventScroll: true }); ui.toast(`${l.name || 'Level'} removed`, { action: 'Undo', onAction() { L.splice(i, 0, l); draw(); } }); });
+$('add').onclick = () => { const p = L.at(-1), n = Math.max(10, HALL - L.reduce((a, x) => a + x.n, 0)); if (p.to >= EVENT) { p.to = ui.date.iso(ui.date.addDays(ui.date.fromIso(EVENT), -7)); if (L.length > 1 && p.to <= L.at(-2).to) p.to = ui.date.iso(ui.date.addDays(ui.date.fromIso(L.at(-2).to), 1)); } const l = { id: ++uid, name: `Level ${L.length + 1}`, price: p.price + 10, n, sold: 0, to: EVENT }; L.push(l); draw(); $('f-name' + l.id).focus(); $('f-name' + l.id).select(); };
+$('stairs').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { $('f-price' + b.dataset.go).focus(); $('f-price' + b.dataset.go).select(); } });
+$('day').addEventListener('input', sum);
+draw(); if (ui.state === 'later') addEventListener('load', () => { $('day').value = 20; sum(); });
+</script>
+</body>
+</html>

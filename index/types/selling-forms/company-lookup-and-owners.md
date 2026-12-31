@@ -83,3 +83,4 @@ The steps are a row at the top, with words only for the current one. Name, share
 - [Business verification checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/business-verification-checklist.md): What is due now and by when, what can wait, and what you can already do.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [ID, tax, PIN and expiry date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields.md): Take a number from a paper or from memory without mistakes, and keep it private.
+- Alternative to [Seller registration in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/seller-registration-steps.md) in Becoming a seller: Five short steps, from business to papers, then a date for the answer.

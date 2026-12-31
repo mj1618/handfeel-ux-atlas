@@ -82,3 +82,4 @@ Lengths in two rows of four, then the calendar, then the times in two columns. A
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md): Choose the service, then the person, then a time that fits both.
 - [Preferred days and times first](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/your-times-first.md): Tick the days and hours that suit you; only free times that fit are listed, soonest first.
 - [Agenda with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/agenda-with-free-gaps.md) in Calendars: A day-by-day list where each free gap is its own row, with a button to fill it.
+- Alternative to [Live calendar with instant price](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/live-calendar-and-price.md) in Venue hire, linked bookings and event tickets: Drag your event on the rooms’ day. Set-up time and the exact price follow, then book.

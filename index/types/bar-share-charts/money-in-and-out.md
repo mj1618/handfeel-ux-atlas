@@ -91,3 +91,4 @@ Months become rows: name, two thin bars across, net at the right. Up and down pu
 - [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- Alternative to [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, diverging and state charts: Bands as wide as their amounts run from start to end; press a name to follow it.

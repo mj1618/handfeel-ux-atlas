@@ -1,0 +1,876 @@
+{
+  "id": "ai-run-traces",
+  "name": "AI run traces",
+  "section": "ai",
+  "job": "See what an AI did step by step, and where it went wrong.",
+  "summary": "Trace tree, waterfall, folded conversation, re-run from a step, running log and message queue.",
+  "usefulness": 38,
+  "aka": [
+    "agent trace",
+    "LLM observability",
+    "agent debugger",
+    "agent run trace",
+    "LLM trace viewer",
+    "AI trace viewer",
+    "run trace",
+    "run tree",
+    "agent trail",
+    "agent observability",
+    "multi-agent rewind and edit",
+    "time travel debugging",
+    "live process log loader",
+    "AI state loading",
+    "terminal log loader",
+    "message queue",
+    "queued messages",
+    "prompt queue",
+    "send while busy"
+  ],
+  "tags": [
+    "ai",
+    "agents",
+    "trace",
+    "debugging",
+    "log",
+    "cost",
+    "latency",
+    "queue",
+    "tokens"
+  ],
+  "decide": [
+    {
+      "if": "Somebody must find out why an answer was wrong",
+      "use": "trace-tree",
+      "because": "It opens on the failed step and leads back to the step that caused it."
+    },
+    {
+      "if": "The answers are right but too slow",
+      "use": "trace-waterfall",
+      "because": "Length and overlap show at once which step everything waits for."
+    },
+    {
+      "if": "Support or product people read the runs, not engineers",
+      "use": "conversation-trace",
+      "because": "It reads like the chat the customer had. The work is one press away."
+    },
+    {
+      "if": "The cause is known and you want to test a fix",
+      "use": "rewind-and-rerun",
+      "because": "Only the changed step and those after it run again, and both answers stand side by side."
+    },
+    {
+      "if": "A person waits for a job of one to ten minutes",
+      "use": "running-log",
+      "because": "Stage, time and the last lines prove that it works, then it folds into a result."
+    },
+    {
+      "if": "People have the next request ready before the AI has finished",
+      "use": "message-queue",
+      "because": "They write on, and nothing interrupts the present job."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Answers the question",
+      "For whom",
+      "When",
+      "Finds a wrong step",
+      "Shows time",
+      "On a phone"
+    ],
+    "rows": {
+      "trace-tree": [
+        "Which step went wrong, and why",
+        "Developers",
+        "Afterwards, also live",
+        "Very well",
+        "As a figure",
+        "Good, list then step"
+      ],
+      "trace-waterfall": [
+        "Where did the time go",
+        "Developers",
+        "Afterwards, also live",
+        "Failures only",
+        "Best: length and overlap",
+        "Good, bars under the names"
+      ],
+      "conversation-trace": [
+        "What did the customer get",
+        "Support, product, reviewers",
+        "Afterwards, also live",
+        "Well, by reading",
+        "As a figure per answer",
+        "Very good"
+      ],
+      "rewind-and-rerun": [
+        "Would this change fix it",
+        "Developers, prompt writers",
+        "After finding the cause",
+        "Tests a fix for it",
+        "As a figure",
+        "Works, better at a desk"
+      ],
+      "running-log": [
+        "Is it still working, how far",
+        "The person who waits",
+        "While it runs",
+        "Only the last error",
+        "A clock and stages",
+        "Very good"
+      ],
+      "message-queue": [
+        "What will it do next",
+        "Everybody who chats",
+        "While it runs",
+        "Not meant for it",
+        "A clock",
+        "Very good"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Show time, cost or tokens beside each step",
+    "Icons for model, tool and check, or words",
+    "A picture of the steps as a graph above the tree",
+    "Raw JSON behind a second tab",
+    "Lines of the tree drawn or left out",
+    "A copy button on each input and output",
+    "How many log lines are seen while it runs: two to five",
+    "Queue folded to one line when it has more than about six",
+    "Up arrow in the empty box edits the last queued message"
+  ],
+  "pitfalls": [
+    "Opening on the first step. People come because something is wrong: open on the step that failed.",
+    "Marking only where it broke. The cause is often an earlier step that looked fine, so link to it.",
+    "Showing raw JSON first. Show the text a person would read, raw data one step away.",
+    "A colour for each kind of step. Then the failed one does not stand out.",
+    "Hundreds of equal lines in a long run. Fold by question or task, and pass a problem up to the folded line.",
+    "Re-running steps that send, pay or delete. Switch them off in a re-run and say so.",
+    "Only a spinner for minutes. Show the stage, the count and a clock.",
+    "A log that jumps to the end while somebody reads further up.",
+    "Sending queued messages after the AI has failed or was stopped. Pause the queue.",
+    "Sending a queued message while it is being edited.",
+    "Private data in traces. Mask names and numbers for people who do not need them."
+  ],
+  "usedIn": [
+    "ai-assistant-pages",
+    "automation-runs",
+    "ai-screen",
+    "app-builders"
+  ],
+  "goesWith": [
+    "agent-work",
+    "prompt-boxes",
+    "log-explorers",
+    "ai-answers",
+    "long-jobs"
+  ],
+  "sources": [
+    {
+      "title": "LLM traces",
+      "url": "https://arize.com/docs/phoenix/tracing/llm-traces",
+      "publisher": "Arize Phoenix",
+      "howUsed": "A tree of steps. Choosing one shows its messages, documents, time, tokens and errors. Basis for trace-tree.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Observability overview",
+      "url": "https://langfuse.com/docs/observability/overview",
+      "publisher": "Langfuse",
+      "howUsed": "Nested steps of a run with time, input and output for each. Basis for trace-tree.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Timeline view",
+      "url": "https://langfuse.com/changelog/2024-06-12-timeline-view",
+      "publisher": "Langfuse",
+      "howUsed": "Steps along a time axis show slow steps and what ran at the same time. Basis for trace-waterfall.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Traces",
+      "url": "https://posthog.com/docs/ai-observability/traces",
+      "publisher": "PostHog",
+      "howUsed": "A waterfall above the tree with errors in red, and a view as a conversation. Informed trace-waterfall and conversation-trace.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sessions",
+      "url": "https://langfuse.com/docs/observability/features/sessions",
+      "publisher": "Langfuse",
+      "howUsed": "Runs of one chat are read as one conversation, and each turn opens its trace. Basis for conversation-trace.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use time travel",
+      "url": "https://docs.langchain.com/oss/python/langgraph/use-time-travel",
+      "publisher": "LangChain",
+      "howUsed": "Run again from an earlier point, with or without a change. Earlier steps are kept, and the original stays. Basis for rewind-and-rerun.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Checkpointing",
+      "url": "https://code.claude.com/docs/en/checkpointing",
+      "publisher": "Anthropic",
+      "howUsed": "A list of earlier points to go back to, with a choice of what is restored. Informed rewind-and-rerun.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "AI loading",
+      "url": "https://kokonutui.com/docs/ai/ai-loading",
+      "publisher": "Kokonut UI",
+      "howUsed": "Steps with the latest log lines under the running one, a clock, and a summary at the end. Basis for running-log.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Track agent sessions",
+      "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/track-copilot-sessions",
+      "publisher": "GitHub",
+      "howUsed": "Progress, length and a log while it works, with stop and a follow-up that is read after the present step. Informed running-log and message-queue.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Message queue",
+      "url": "https://docs.replit.com/references/agent/message-queue",
+      "publisher": "Replit",
+      "howUsed": "Queued follow-ups can be edited, dragged, removed or sent into the present turn. Basis for message-queue.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Queue",
+      "url": "https://elements.ai-sdk.dev/components/queue",
+      "publisher": "Vercel AI Elements",
+      "howUsed": "A list above the prompt box with buttons on each entry. Informed message-queue.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "trace-tree",
+      "name": "Trace tree with step details",
+      "usefulness": 38,
+      "idea": "All steps as a tree on the left. Choose one to read what went in, what came out and what it cost.",
+      "bestFor": "Finding out why an answer was wrong, in a product with tools, searches and several model calls.",
+      "avoidWhen": "The question is only why it was slow, or the readers are not technical.",
+      "tradeoffs": {
+        "gains": [
+          "Shows which step belongs to which",
+          "Opens on the problem, and leads back to its cause",
+          "Holds everything about a step in one place"
+        ],
+        "costs": [
+          "One step at a time: comparing two means going back and forth",
+          "Overlap and waiting are hard to see"
+        ]
+      },
+      "seenIn": [
+        "Langfuse",
+        "Arize Phoenix"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top line: the question the run was about, a verdict (\"Reply held back\"), time, cost and number of steps, and at the right \"Next of 3 problems\"",
+          "Left, 420 px: the tree. Each line: mark for its kind (model, tool, check, group), name, and one figure. Time or Cost above the tree",
+          "A failed step has a red mark instead of its kind, a doubtful one an amber one",
+          "Right: name, kind, time, cost and tokens in one line. Then what is wrong, in a sentence. Then what came out, then what went in"
+        ],
+        "flow": [
+          "The run opens with the failed step chosen",
+          "Read why it failed. The link \"The 60 days came from Search the returns policy\" goes to the step that caused it",
+          "\"Next of 3 problems\" goes to the next failed or doubtful step, and starts again after the last",
+          "Press any step to read it. Press the arrow of a group to fold it"
+        ],
+        "behaviour": [
+          "What came out stands above what went in, because that is where the fault shows",
+          "Text is shown as text with its line breaks, not as JSON",
+          "A group shows the time from its first start to its last end, and the sum of the costs",
+          "A folded group shows the worst mark of what is inside",
+          "From 30 steps on, groups start folded and a search field appears over the tree. It searches names and keeps the group of each hit",
+          "While a run is going, steps are added at the end, the newest has a spinner, and the chosen step does not change",
+          "If nothing went wrong, it opens on the last answer and there is no button for problems"
+        ],
+        "states": [
+          "default: a failed check is open, with the way to its cause",
+          "all-good: \"Reply sent\", no marks",
+          "running: steps come in one by one",
+          "many-steps: 60 steps of 12 questions, folded, with search"
+        ],
+        "keyboard": [
+          "Up and down: between steps. Right and left: open and fold a group",
+          "Enter: read the step",
+          "N: next problem"
+        ],
+        "phone": "The tree fills the screen. A step opens as its own page with \"All steps\" to go back. \"Next of 3 problems\" is full width at the top.",
+        "a11y": [
+          "A tree with treeitem and aria-expanded. \"Failed\" and \"has a warning\" are part of the name, never only a colour",
+          "The step area takes the focus when it was opened from a link",
+          "The end of a running run is announced"
+        ],
+        "copy": [
+          "Name steps by purpose: \"Search the returns policy\", with the tool name inside",
+          "The problem is a sentence that says what happened and what it led to"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Tree first, then one step per page"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "An indented list with time and cost, and a number to open a step"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Both columns, the tree narrower"
+        }
+      ],
+      "alternatives": [
+        "trace-waterfall",
+        "conversation-trace",
+        "log-explorers/trace-waterfall",
+        "agent-work/tool-call-card"
+      ],
+      "states": [
+        "default",
+        "all-good",
+        "running",
+        "many-steps"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "trace-waterfall",
+      "name": "Trace waterfall for an AI run",
+      "usefulness": 34,
+      "idea": "Each step is a bar on one time axis, so waiting and overlap are visible at once.",
+      "bestFor": "Making an assistant faster, and runs with many steps at the same time.",
+      "avoidWhen": "You need to read long texts, or the run is a simple chain of two steps.",
+      "tradeoffs": {
+        "gains": [
+          "The slowest step is seen without reading a figure",
+          "Shows what ran at the same time and what waited",
+          "Says the finding in a sentence on top"
+        ],
+        "costs": [
+          "Short steps shrink to a sliver",
+          "Texts are second: they open below the bar"
+        ]
+      },
+      "seenIn": [
+        "Langfuse timeline",
+        "PostHog",
+        "Honeycomb Agent Timeline"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title that is the answer: \"5.0 of 13.8 seconds went on waiting for a payment lookup\". Below: what the run was, steps, time, cost",
+          "What the three colours mean (AI model, tool or check, failed), a switch \"Only what sets the total time\", and zoom",
+          "Table: step names at the left, 260 px, a time axis at the top, one bar per step with its seconds behind it",
+          "Groups are thin lines over the time of what is inside"
+        ],
+        "flow": [
+          "Read the title",
+          "Press a bar: what went in and out opens below that line",
+          "Turn on \"Only what sets the total time\": steps that nobody waited for become outlines",
+          "Zoom in: the bars get wider, the names stay in place, and it scrolls sideways"
+        ],
+        "behaviour": [
+          "Bars start and end at real times from the run, never one after the other by guess",
+          "What sets the total: from the last step back, always the step that ended just before the next could start",
+          "The axis picks steps of 0.5, 1, 2, 5, 10, 20 or 30 seconds, so that 4 to 7 marks fit",
+          "A bar is never thinner than 3 px. Its time always stands beside it",
+          "Zoom doubles, up to 8 times, and keeps the middle in place",
+          "In a long run groups are folded, except those with a problem",
+          "While it runs, bars grow and the title says for how long"
+        ],
+        "states": [
+          "default: the whole run",
+          "longest-path: only the steps that set the total are filled",
+          "step-open: the failed lookup with its texts",
+          "many-steps: 12 questions, three at a time",
+          "running: bars grow"
+        ],
+        "keyboard": [
+          "Up and down: between lines",
+          "Enter: open the step, or fold the group",
+          "Tab: switch and zoom"
+        ],
+        "phone": "Each name stands above its bar, and the bar has the full width. No zoom: the run always fits, and times stand beside the bars.",
+        "a11y": [
+          "Every line is a button that says name, start and length",
+          "Colour is backed by a mark: a failed step has its own icon",
+          "The axis is hidden from screen readers, because each line says its times"
+        ],
+        "copy": [
+          "The title is the finding, with the figure first",
+          "Times with one decimal: \"5.0 s\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Name above the bar, no zoom"
+        },
+        {
+          "formFactor": "large screen",
+          "ref": "",
+          "how": "The same with more runs below each other"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Bars drawn with characters"
+        }
+      ],
+      "alternatives": [
+        "trace-tree",
+        "log-explorers/trace-waterfall",
+        "gantt"
+      ],
+      "states": [
+        "default",
+        "longest-path",
+        "step-open",
+        "many-steps",
+        "running"
+      ],
+      "height": 620,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "conversation-trace",
+      "name": "Conversation with the work folded per answer",
+      "usefulness": 35,
+      "idea": "Reads like the chat. Over each answer one line says how long it worked. Open it to see the steps.",
+      "bestFor": "Reviewing what customers were told, for support leads, product people and anybody who is not an engineer.",
+      "avoidWhen": "Runs without a conversation, such as nightly jobs, or the question is about speed.",
+      "tradeoffs": {
+        "gains": [
+          "Starts from what the customer saw",
+          "Quiet: the work takes one line until somebody asks",
+          "The whole history, so a wrong answer is seen with what followed"
+        ],
+        "costs": [
+          "A fault is found by reading, unless a check marked it",
+          "Long chats need scrolling"
+        ]
+      },
+      "seenIn": [
+        "Langfuse sessions",
+        "PostHog conversation view"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Header: customer and order, number of answers, time, cost, and the switch \"Show all work\"",
+          "Customer messages at the right in a bubble, answers at the left as plain text",
+          "Over each answer: \"Worked for 13.8 s · 8 steps · $0.031\", and \"2 failed\" in red if so",
+          "Opened: a list of the steps with time. Each opens to what went in and out",
+          "An answer that was held back has a dashed frame and the words \"Held back, not sent\""
+        ],
+        "flow": [
+          "Read the chat",
+          "See \"2 failed\" over an answer and press the line: the steps open, and the last failed one is open already",
+          "Press another step to read it",
+          "\"Show all work\" opens the steps of every answer"
+        ],
+        "behaviour": [
+          "Everything starts folded",
+          "The line that was pressed stays where it is on the screen, whatever opens",
+          "What the customer did not get is never shown like a normal answer",
+          "Several tries at one answer are separate: \"Assistant, second try\"",
+          "While it works, the line counts the seconds and names the present step"
+        ],
+        "states": [
+          "default: all folded",
+          "work-open: the first answer with its failed check",
+          "all-work: the steps of every answer",
+          "running: the second try is being made"
+        ],
+        "keyboard": [
+          "Tab: from line to line",
+          "Enter or Space: open or close"
+        ],
+        "phone": "The same column with smaller edges. Lines and steps are at least 44 px high.",
+        "a11y": [
+          "Each message is an article with its author and time",
+          "The line is a button with aria-expanded, and the steps are a list",
+          "\"Failed\" is a word in the line"
+        ],
+        "copy": [
+          "\"Worked for\", then time, steps, cost, always in this order",
+          "\"Held back, not sent\" instead of \"blocked\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same column"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The steps may open at the side instead of in between"
+        }
+      ],
+      "alternatives": [
+        "trace-tree",
+        "ai-answers/thinking-indicator",
+        "session-replays"
+      ],
+      "states": [
+        "default",
+        "work-open",
+        "all-work",
+        "running"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "rewind-and-rerun",
+      "name": "Rewind and re-run from a step",
+      "usefulness": 33,
+      "idea": "Go back to one step, change it, and run on from there. Old and new answer stand side by side.",
+      "bestFor": "Testing a fix for a prompt or a tool on a real case, without running everything again.",
+      "avoidWhen": "Steps cannot be repeated, or nobody but the author may change prompts.",
+      "tradeoffs": {
+        "gains": [
+          "Tests one change at a time",
+          "Saves the time and cost of the steps before it",
+          "The original is never changed"
+        ],
+        "costs": [
+          "One case proves little: a fix needs a test on many",
+          "The run has to be stored step by step"
+        ]
+      },
+      "seenIn": [
+        "LangGraph time travel",
+        "Claude Code rewind"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top: the case, and once there is more than one, the versions: Original, Run 2, Run 3",
+          "Left, 340 px: the steps. A line \"Runs again from here\" stands above the chosen one",
+          "Right: name of the step, how many steps stay as they are, what is wrong with it, and a field with its text",
+          "Buttons: \"Run on from here\", and next to it \"Nothing is sent to the customer\"",
+          "After running: the verdict as the title, both answers side by side with check, time and cost, and what was changed"
+        ],
+        "flow": [
+          "Choose the step. A failed check offers \"Go to the step it came from\"",
+          "Change the text. For a model step it is what the model is told, for a tool step what it gives back",
+          "Press \"Run on from here\": the steps after it run one by one, those before stay",
+          "Read \"The new reply passes the check\" and compare",
+          "\"Use this reply\" puts it in the drafts, or \"Change something else\" goes on from this version"
+        ],
+        "behaviour": [
+          "Steps that send, pay or delete are only pretended in a re-run",
+          "Each run is a new version that remembers which one it came from. Nothing is overwritten",
+          "Text that was changed but not run is kept while looking at other steps. \"Put it back\" undoes it",
+          "Stopping throws the unfinished version away",
+          "Time and cost of a version count only what was run again",
+          "If nothing was changed it still runs, and says that the result may be the same"
+        ],
+        "states": [
+          "default: the doubtful step, ready to change",
+          "running: the later steps run again",
+          "compare: old and new answer, and the change",
+          "still-fails: another change that did not help",
+          "failed-step: the failed check, with the way to its cause"
+        ],
+        "keyboard": [
+          "Tab: steps, field, buttons",
+          "Cmd or Ctrl + Enter: run on from here"
+        ],
+        "phone": "Steps on top, the field below. Choosing a step scrolls to the field. After running, the new answer comes first and the old one below it.",
+        "a11y": [
+          "The chosen step has aria-current=\"step\"",
+          "While running, the focus is on Stop. Afterwards it is on the result, and the verdict is announced",
+          "Old and new have words in their title, not only a place"
+        ],
+        "copy": [
+          "The button says from where: \"Run on from here\"",
+          "Title of the result is the verdict, also when it fails: \"The new reply still fails the check\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "For looking at a result and trying one change"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A list of earlier points to go back to"
+        }
+      ],
+      "alternatives": [
+        "trace-tree",
+        "agent-work/watch-then-take-over",
+        "change-history"
+      ],
+      "states": [
+        "default",
+        "running",
+        "compare",
+        "still-fails",
+        "failed-step"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "running-log",
+      "name": "Running log with timer and summary",
+      "usefulness": 37,
+      "idea": "Stages with a clock and the last log lines while it works. When it is done it folds into a result.",
+      "bestFor": "A job of one to ten minutes that somebody watches or comes back to.",
+      "avoidWhen": "It takes less than ten seconds, or the reader does not care how it is done.",
+      "tradeoffs": {
+        "gains": [
+          "Proof that it works, without reading everything",
+          "Ends as two lines: what came out and what needs you",
+          "The whole log is there for those who want it"
+        ],
+        "costs": [
+          "Moving lines draw the eye, also when nothing needs it",
+          "Stages have to be known before"
+        ]
+      },
+      "seenIn": [
+        "Kokonut UI AI loading",
+        "GitHub Copilot sessions"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: what it is doing, \"You can leave this page. It goes on.\", and the clock in large figures",
+          "Stages, three to five, below each other: done with its time, running with a count (11 of 24), still to come in grey",
+          "Under the running stage: the last four lines of the log, newest at the bottom, in code letters",
+          "Foot: \"Show the log\" at the left, Stop at the right",
+          "Opened log: time and line, in a box of its own, with \"Newest line\" when scrolled up"
+        ],
+        "flow": [
+          "It starts, and the first line appears within a second",
+          "A finished stage closes to one line with its time, and the next one opens",
+          "Open the log: the four lines go away and the whole log takes their place",
+          "At the end the stages fold away. The head says \"21 replies are ready to send\" and \"3 need you. Took 1 min 17 s.\"",
+          "\"Look at the 3\" opens the log at the first one that was held back"
+        ],
+        "behaviour": [
+          "The clock is real time and goes on counting when a stage hangs",
+          "Counts go up by finished items only",
+          "New lines are added. Old ones are never drawn again, so text can be selected while it runs",
+          "The log follows the end until somebody scrolls up. Then it stands still and offers \"Newest line\"",
+          "Lines that need somebody are red, also in the finished log",
+          "Stop keeps what is finished and says how much that is. \"Go on from here\" continues",
+          "A failure stays on its stage, says what was tried, and offers to try again from there"
+        ],
+        "states": [
+          "default: third stage running",
+          "log-open: the whole log, following the end",
+          "done: folded into the result",
+          "stopped: what was kept, and \"Go on from here\"",
+          "failed: the order system does not answer"
+        ],
+        "keyboard": [
+          "Tab: Show the log, Stop, then the log",
+          "Arrow keys and Page up in the log: scroll, which also stops the following"
+        ],
+        "phone": "The same card in full width. Stop and the other main buttons fill the line.",
+        "a11y": [
+          "The clock has role=\"timer\" and is not read out by itself",
+          "A new stage and the end are announced, single lines are not",
+          "The short lines are hidden from screen readers, the whole log is a region"
+        ],
+        "copy": [
+          "Stages are verbs: \"Look up the orders\"",
+          "The end says what came out first, then how long it took",
+          "Say what is kept after Stop: \"11 of 24 replies are written and saved as drafts.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same card. Away from the app: a message when it is done or needs somebody"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Stage, count and time, and a tap at the end"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Lines that scroll, with the stage kept in the last line"
+        }
+      ],
+      "alternatives": [
+        "agent-work/steps-in-plain-words",
+        "long-jobs/stages-with-names",
+        "log-explorers/live-log-stream",
+        "log-explorers/step-log"
+      ],
+      "states": [
+        "default",
+        "log-open",
+        "done",
+        "stopped",
+        "failed"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "message-queue",
+      "name": "Queued messages above the prompt box",
+      "usefulness": 36,
+      "idea": "Keep writing while the AI is busy. Messages wait in a list you can sort, edit, or send at once.",
+      "bestFor": "Assistants that work for minutes, where people think of the next thing meanwhile.",
+      "avoidWhen": "Answers come in seconds. Then an ordinary prompt box is enough.",
+      "tradeoffs": {
+        "gains": [
+          "No waiting and nothing to remember",
+          "The present job is not interrupted by accident",
+          "What waits can still be changed"
+        ],
+        "costs": [
+          "Queued requests can be out of date when their turn comes",
+          "Two ways to send have to be understood"
+        ]
+      },
+      "seenIn": [
+        "Replit",
+        "Cursor",
+        "Claude Code",
+        "Vercel AI Elements"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Conversation. At its end what the AI does now, for how long, and Stop",
+          "Directly on top of the prompt box, joined to it: \"3 queued\", Remove all, and the waiting messages in order",
+          "Each message: handle to drag, its text on one line, Send now, and more (move up, move down, edit, remove)",
+          "Prompt box: text, Send now, and \"Add to queue\" as the filled button. When the AI is free there is only \"Send\""
+        ],
+        "flow": [
+          "Type and press Enter: the message joins the end of the queue",
+          "When the job ends, the first one goes out by itself and appears in the conversation",
+          "Press the text of a message: it can be edited in place, with Keep and Cancel",
+          "Drag the handle, or use the arrow keys on it: the order changes",
+          "\"Send now\" on a message or in the box: it goes into the present job, which carries on. Under it stands \"Read after the present step\""
+        ],
+        "behaviour": [
+          "Enter always does the harmless thing: it waits its turn. Sending at once takes its own button or key",
+          "Messages go one at a time, the next only after the one before has ended",
+          "While a message is edited it is not sent. If it is the first, the queue waits for it",
+          "After Stop or a failure the queue is paused: \"Paused, 3 waiting\" with \"Go on\"",
+          "Removing one or all can be undone",
+          "More than six: the list scrolls in itself, and the prompt box stays where it is"
+        ],
+        "states": [
+          "default: working, three queued",
+          "nothing-queued: working, no list, \"Add to queue\" is ready",
+          "editing: the second message is open",
+          "many: seven queued, the list scrolls",
+          "paused: stopped, with \"Go on\""
+        ],
+        "keyboard": [
+          "Enter: add to the queue, or send when the AI is free",
+          "Shift + Enter: new line",
+          "Cmd or Ctrl + Enter: send now",
+          "Arrow up in the empty box: edit the last queued message",
+          "Arrow up and down on the handle: move",
+          "Escape while editing: cancel"
+        ],
+        "phone": "\"Send now\" of each message moves into its menu, which comes up from the bottom. Handles are 44 px high.",
+        "a11y": [
+          "The queue is an ordered list with its number in the heading",
+          "\"Queued as number 4\" and \"Moved to number 2 of 3\" are announced",
+          "Every handle names its message. Everything dragging does, the keys and the menu do too",
+          "After removing, the focus goes to the next message, and at the end to the prompt box"
+        ],
+        "copy": [
+          "\"Add to queue\" and \"Send now\", never two kinds of \"Send\"",
+          "Say when it is read: \"Read after the present step\"",
+          "Placeholder while busy: \"What should it do next?\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list, with a menu from the bottom"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Say the next request; it is added to the end"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Type on while it works. The waiting lines stand above the prompt"
+        }
+      ],
+      "alternatives": [
+        "prompt-boxes/steer-while-it-works",
+        "agent-work/all-that-is-running",
+        "trees-reordering"
+      ],
+      "states": [
+        "default",
+        "nothing-queued",
+        "editing",
+        "many",
+        "paused"
+      ],
+      "height": 600,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    }
+  ],
+  "created": "2026-12-31"
+}

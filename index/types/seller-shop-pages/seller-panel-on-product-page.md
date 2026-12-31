@@ -94,6 +94,7 @@ A sheet that comes up from below over the product, with its name and cross alway
 - [Reviews-first seller page](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/reviews-first-seller-page.md): Score, star bars and newest reviews come first; products stand beside them.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
+- Alternative to [All offers in a drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/all-offers-drawer.md) in Other sellers and brands: "See all 7 offers" opens them at the side; add one there and stay on the page.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coloured frame around the shared window</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; }
+  .tile { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; min-height: 120px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; }
+  .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.desk { position: relative; height: 100vh; min-height: 600px; overflow: hidden; background: color-mix(in oklab, var(--surface-2) 70%, var(--line)); }
+  .win { position: absolute; display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+  .win__top { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--line); cursor: grab; touch-action: none; user-select: none; } .win__top b { flex: 1 1 0; min-width: 0; font-weight: var(--fw-medium); }
+  .win__in { padding: 8px 16px 16px; overflow: auto; }
+  #quote { left: 6%; top: 84px; width: 600px; } #mail { right: 5%; top: 210px; width: 430px; }
+  .win.is-shared { outline: 4px solid var(--accent); outline-offset: 0; } .win.is-shared.is-paused { outline-style: dashed; }
+  .tag { position: absolute; left: -4px; bottom: 100%; margin-bottom: 4px; display: flex; align-items: center; gap: 4px 12px; min-height: 40px; max-width: calc(100% + 8px); padding: 2px 4px 2px 14px; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .tag { margin-bottom: 0; } .tag .ui-btn { --_bg: var(--surface); --_fg: var(--text); --_line: transparent; flex: none; }
+  .dock { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); max-width: calc(100% - 24px); }
+  .hid { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); width: max-content; max-width: calc(100% - 24px); } .hid .ui-btn { --_bg: var(--surface); --_fg: var(--text); --_line: transparent; flex: none; }
+  .ml li { padding: 10px 0; border-top: 1px solid var(--line); } .ml li:first-child { border: 0; }
+  @media (max-width: 760px) { #quote, #mail { left: 8px; right: 8px; top: 60px; bottom: 84px; width: auto !important; transform: none !important; } .win:not(.is-front) { display: none; } .win__top { cursor: default; } .win__top .min { display: none; } .hid { top: 8px; } .desk:not(.is-clean) .win:not(.is-shared) { top: 72px; } }
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+  <h1 class="ui-sr">Your screen while you share one window</h1>
+  <section class="win" id="mail" aria-label="Mail"><div class="win__top"><b class="ui-truncate">Mail</b><button class="ui-btn ui-btn--ghost ui-btn--sm share" data-share="mail">Share this instead</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm min" data-min="mail" aria-label="Minimise Mail"><i data-ui-icon="minus"></i></button></div><div class="win__in"><ul class="plain ml"><li><span class="ui-two"><b>Rosa Delgado</b><small>Can you look at my overdue tax bill before Friday?</small></span></li><li><span class="ui-two"><b>Payroll</b><small>December payslips are ready to check</small></span></li><li><span class="ui-two"><b>Priya Raghunathan</b><small>Private: about my salary review</small></span></li><li><span class="ui-two"><b>Telford Paper</b><small>Your invoice for $318.40</small></span></li></ul></div></section>
+  <section class="win" id="quote" aria-label="Quarterly figures"><div class="win__top"><b class="ui-truncate">Quarterly figures</b><button class="ui-btn ui-btn--ghost ui-btn--sm share" data-share="quote">Share this instead</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm min" data-min="quote" aria-label="Minimise Quarterly figures"><i data-ui-icon="minus"></i></button></div><div class="win__in"><table class="ui-table"><thead><tr><th>To 31 December</th><th class="is-num">This year</th><th class="is-num">Last year</th></tr></thead><tbody><tr><td>Sales</td><td class="is-num">128,410</td><td class="is-num">117,960</td></tr><tr><td>Cost of goods</td><td class="is-num">61,205</td><td class="is-num">58,310</td></tr><tr><td>Wages</td><td class="is-num">31,880</td><td class="is-num">29,400</td></tr><tr><td>Rent and power</td><td class="is-num">11,940</td><td class="is-num">11,205</td></tr><tr><td>Card fees</td><td class="is-num">1,926</td><td class="is-num">1,770</td></tr><tr><td><b>Left over</b></td><td class="is-num"><b>21,459</b></td><td class="is-num"><b>17,275</b></td></tr></tbody></table></div></section>
+  <div class="hid" id="hid" role="status" hidden></div>
+  <nav class="dock" aria-label="Windows"><button class="ui-btn ui-btn--ghost" data-win="quote"><i data-ui-icon="table"></i>Figures</button><button class="ui-btn ui-btn--ghost" data-win="mail"><i data-ui-icon="mail"></i>Mail</button></nav>
+</main>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase();
+  const face = (name, n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${n}" aria-hidden="true">${ini(name)}</span>`;
+  const mmss = (s) => `${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+const NAME = { quote: 'Quarterly figures', mail: 'Mail' };
+  let shared = 'quote', front = 'quote', min = new Set(), pos = { quote: [0, 0], mail: [0, 0] };
+  const small = () => innerWidth <= 760;
+  function draw() {
+    for (const k in NAME) {
+      const w = $(k), on = shared === k; w.classList.toggle('is-shared', on); w.classList.toggle('is-front', front === k); w.style.zIndex = front === k ? 2 : 1; w.hidden = min.has(k); w.style.transform = `translate(${pos[k][0]}px, ${pos[k][1]}px)`;
+      w.querySelector('.tag')?.remove(); if (on) w.insertAdjacentHTML('afterbegin', `<div class="tag" role="status"><span>6 people see this window</span><button class="ui-btn ui-btn--sm" data-stop>Stop</button></div>`);
+      const s = w.querySelector('.share'); s.hidden = on; s.textContent = shared ? 'Share this instead' : 'Share this window';
+      const b = document.querySelector(`[data-win="${k}"]`); b.setAttribute('aria-current', front === k && !min.has(k)); 
+    }
+    $('desk').classList.toggle('is-clean', !shared);
+    const away = shared && (min.has(shared) || (small() && front !== shared)); $('hid').hidden = !away;
+    if (away) $('hid').innerHTML = min.has(shared) ? `<span>They see a still picture of ${NAME[shared]}</span><button class="ui-btn ui-btn--sm" data-win="${shared}">Bring back</button>` : `<span>They do not see this. They see ${NAME[shared]}</span><button class="ui-btn ui-btn--sm" data-stop>Stop</button>`;
+  }
+  document.addEventListener('click', (e) => {
+    const w = e.target.closest('[data-win]'), m = e.target.closest('[data-min]'), s = e.target.closest('[data-share]'), x = e.target.closest('[data-stop]');
+    if (w) { front = w.dataset.win; min.delete(front); draw(); document.querySelector(`.dock [data-win="${front}"]`).focus({ preventScroll: true }); }
+    if (m) { min.add(m.dataset.min); front = m.dataset.min === 'quote' ? 'mail' : 'quote'; draw(); document.querySelector(`.dock [data-win="${m.dataset.min}"]`).focus(); }
+    if (s) { shared = front = s.dataset.share; draw(); $(shared).querySelector('[data-stop]').focus(); ui.say(`6 people see ${NAME[shared]} now`); }
+    if (x) { const was = shared; shared = null; draw(); const b = $(was).querySelector('.share'); (b.offsetParent ? b : document.querySelector(`.dock [data-win="${was}"]`)).focus(); ui.toast('You stopped sharing. Nobody sees your windows.', { action: 'Share again', onAction() { shared = was; draw(); } }); }
+  });
+  for (const k in NAME) {
+    $(k).addEventListener('pointerdown', () => { if (front !== k) { front = k; draw(); } });
+    const t = $(k).querySelector('.win__top'); t.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || small()) return; const [x0, y0] = pos[k], sx = e.clientX, sy = e.clientY, r = $(k).getBoundingClientRect(); t.setPointerCapture(e.pointerId); t.onpointermove = (m) => { pos[k] = [Math.max(x0 - r.left + 8, Math.min(x0 + innerWidth - r.left - 120, x0 + m.clientX - sx)), Math.max(y0 - r.top + 48, Math.min(y0 + innerHeight - r.top - 120, y0 + m.clientY - sy))]; $(k).style.transform = `translate(${pos[k][0]}px, ${pos[k][1]}px)`; }; t.onpointerup = t.onpointercancel = () => { t.onpointermove = null; }; });
+  }
+  addEventListener('resize', draw);
+  draw();
+  go(() => { const s = ui.state; if (s === 'other-window-in-front') { front = 'mail'; pos.mail = small() ? [0, 0] : [-260, 0]; } if (s === 'minimised') { min.add('quote'); front = 'mail'; } if (s === 'stopped') shared = null; draw(); });
+})();
+</script>
+</body>
+</html>

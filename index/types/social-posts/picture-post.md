@@ -87,3 +87,4 @@ Pictures go to the edges of the card. The viewer fills the screen, with the text
 - [Product picture galleries](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-galleries.md): See a product from all sides before buying it.
 - [Masonry picture feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
 - Alternative to [Text post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-posts/text-post.md): Person, time and text, cut after six lines, with like, comment and share below.
+- Alternative to [Sensitive content cover](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/sensitive-content-cover.md) in Feed controls: The photo is blurred and says why. Press Show to see it, Cover to hide it again.

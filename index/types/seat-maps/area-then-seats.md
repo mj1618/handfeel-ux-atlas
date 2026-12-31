@@ -81,4 +81,5 @@ Plan with short names on top, the list below it. The seats of a wide area scroll
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md): All seats on one plan; press the free ones you want.
 - [Best seats together](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/best-seats-together.md): Say how many people and what you pay; get three groups of seats to choose from.
 - [Standard, Plus and VIP ticket cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/ticket-levels-as-cards.md) in Ticket type and quantity pickers: Levels side by side. Each card says what it adds to the one before.
+- Alternative to [Seat plan with price colours](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/seat-plan-with-prices.md) in Venue hire, linked bookings and event tickets: Choose a price and paint seats or whole rows with it. The income adds up beside it.
 - Alternative to [Press an area to zoom to it](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-to-area.md) in Pan and zoom: Press a room, on the plan or in the list, and it fills the view. One button leads back.

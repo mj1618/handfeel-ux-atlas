@@ -86,3 +86,4 @@ One column. The copy of the email stands under the form. The sum and the button 
 - [Self-service return request](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/self-service-return-request.md): The customer picks items, a reason and what they want, and gets a return code at once.
 - [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md): Look up one past order: where it is, what it cost, and what can still be done.
 - [Refund status tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-status-tracker.md): Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
+- Alternative to [Return label to print](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/printable-return-label.md) in Pick-up points and drop-off: See the label, pick the paper, print it, then see where to stick it.

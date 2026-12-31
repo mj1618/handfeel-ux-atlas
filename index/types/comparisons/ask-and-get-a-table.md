@@ -85,3 +85,4 @@ Three narrow columns stay side by side. The name of each row stands above its th
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md): Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/weighted-scoring.md): Say how much each point matters, and the list sorts itself by score.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- Alternative to [AI shopping assistant](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-shopping/ai-shopping-assistant.md) in AI shopping and picture search: Say what you need; get one best pick with its reason, two others, and chips to change it.

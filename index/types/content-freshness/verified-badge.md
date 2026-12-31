@@ -80,3 +80,4 @@ The list and the page are two screens with a way back. The panel comes up from t
 - [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md): Show what state something is in, or which tags it has, and whether somebody must act.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [Last updated date](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/last-updated-date.md): A quiet line under the title says when the page was changed and last checked.
+- Alternative to [Verified badge with who checked](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/verified-badge.md) in Feed controls: A tick right after the name. Press it to see who checked, when and how.

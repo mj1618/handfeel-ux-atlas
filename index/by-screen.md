@@ -93,6 +93,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 - community-groups (group page; connections list): post-composers, avatars, content-moderation
+- meeting-controls (Waiting room, screen sharing and webinar controls; lobby): polls, meeting-notes
 
 ## Projects
 
@@ -219,3 +220,4 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, hiring
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions
 - candidate-pages (Candidates and job offers; applicant profile): hiring, signature-requests, signature-fields, event-editors, comments
+- attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, pay-runs, table-filters, sales-targets

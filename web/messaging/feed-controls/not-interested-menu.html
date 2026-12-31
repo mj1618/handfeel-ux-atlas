@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not interested menu, with why you see a post</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .wrap { max-width: var(--w, 640px); margin: 0 auto; padding: var(--sp-6) var(--sp-6) 72px; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+  .post > .ui-avatar { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .post__head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; min-height: 36px; }
+  .post__head > .ui-two { flex: 1 1 0; min-width: 0; }
+  .post__head > .ui-btn { flex: none; margin: -4px -6px 0 0; }
+  .post__text { grid-column: 2; margin: 0; font-size: 15px; line-height: 23px; overflow-wrap: anywhere; text-wrap: pretty; }
+  .post__why { grid-column: 2; margin: 0 0 4px; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 72px; } }
+.gone { padding: 16px; margin: 12px 0; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: 12px; }
+  .gone + .post { border-top: 0; }
+  .gone__top { display: flex; align-items: center; gap: 12px; } .gone__top b { flex: 1 1 0; min-width: 0; }
+  .gone .ui-row--wrap { gap: 8px; }
+  .why { display: grid; } .why li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); } .why li:first-child { border-top: 0; } .why li > span { flex: 1 1 0; min-width: 0; text-wrap: pretty; }
+  #why-d .note { padding-top: 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .gone .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="ui-sr">Posts for you</h1><ul class="plain" id="list"></ul></main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="About this post"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="why-d">
+  <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Why you see this post</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><ul class="plain why" id="why"></ul><p class="note">Your messages, orders and sales are never used to choose posts.</p></div>
+</dialog>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const POSTS = [
+    { id: 1, who: 'Priya Raghunathan', co: 'Pellrowe Ceramics', n: 5, ago: '12 min', topic: 'Postage', follow: true, text: 'The 3 kg rate goes up to $14.20 on 11 January. We are moving everything under 2 kg to the small box, which stays at $9.80.' },
+    { id: 2, who: 'Malik Osei', co: 'Osei Cycles', n: 2, ago: '1 hr', topic: 'Stocktake', follow: true, text: 'Stocktake done by 2 pm, for the first time ever. Two people count, one types, and nobody talks to the person typing.' },
+    { id: 3, who: 'Tomasz Wieczorek', co: 'Paper and Thread', n: 3, ago: '5 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'What four card terminals cost us on the same $8,400 week: from $92 to $161. The cheapest one had the highest monthly fee.' },
+    { id: 4, who: 'Ailsa McKinnon', co: 'McKinnon and Sons Hardware', n: 1, ago: '3 hr', topic: 'Returns', why: 'Priya Raghunathan liked it', text: 'We stopped asking for a reason on the returns form. Returns stayed the same, emails about them halved.' },
+    { id: 5, who: 'Imogen Karras', co: 'Karras Flowers', n: 4, ago: '7 hr', topic: 'Opening hours', follow: true, text: 'Does anyone close between 2 and 4 in January? Our till says we should.' },
+    { id: 6, who: 'Window Ideas Daily', co: '41,000 followers', n: 6, ago: '9 hr', topic: 'Shop windows', ai: true, why: 'it is popular with shops near you', text: 'Ten window ideas for the new year. Number 4: one product, one lamp, nothing else.' },
+    { id: 7, who: 'Margaux Oyelaran', co: 'Oyelaran Books', n: 2, ago: '11 hr', topic: 'Hiring', why: 'Malik Osei follows her', text: 'We put the pay in the first line of our Saturday job advert and got 22 applications. The last one without it got 4.' },
+    { id: 8, who: 'Rosa Delgado', co: 'Delgado Deli', n: 1, ago: '14 hr', topic: 'Postage', follow: true, text: 'Our courier lost 3 of 40 parcels this month. Filling in the claim forms took longer than packing all three again.' },
+    { id: 9, who: 'Henrik Aaltonen', co: 'Northcote Lighting', n: 5, ago: '16 hr', topic: 'Card fees', why: 'you read 6 posts about card fees this week', text: 'Ask your bank for the debit rate on its own. Ours had us on the credit rate for both, for two years.' },
+  ];
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2);
+  const face = (p) => `<span class="ui-avatar ui-avatar--${p.n}" aria-hidden="true">${ini(p.who)}</span>`;
+  const post = (p, { why = '', end = '', body = '' } = {}) => `<li class="post" data-id="${p.id}">${face(p)}<div class="post__head"><span class="ui-two"><b class="ui-strong">${esc(p.who)}</b><small>${esc(p.co)}, ${p.ago}</small></span>${end}</div>${body || `<p class="post__text">${esc(p.text)}</p>`}${why}</li>`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+const REASON = {
+    3: [['topic', 'You read 6 posts about card fees this week'], ['person', 'Malik Osei, whom you follow, follows Tomasz Wieczorek']],
+    4: [['person', 'Priya Raghunathan, whom you follow, liked it'], ['topic', 'You wrote about returns on 14 December']],
+    6: [['topic', 'Shops near Fitzroy read it a lot today'], ['ai', 'It is marked as made with AI, and you have not left those out']],
+    7: [['person', 'Malik Osei, whom you follow, follows Margaux Oyelaran'], ['topic', 'You opened a post about hiring on Friday']],
+    9: [['topic', 'You read 6 posts about card fees this week']],
+  };
+  let feed = [3, 4, 6, 9, 7].map((id) => ({ ...POSTS.find((p) => p.id === id) })), cur = null;
+  const by = (id) => feed.find((p) => p.id === +id);
+  const less = { topic: (p) => `Fewer posts about ${p.topic.toLowerCase()}`, person: (p) => `Fewer posts from ${p.who}`, ai: () => 'No posts made with AI', seen: () => 'I have seen it already' };
+  const done = { topic: (p) => `You will see fewer posts about ${p.topic.toLowerCase()}`, person: (p) => `You will see fewer posts from ${p.who}`, ai: () => 'You will not see posts made with AI', seen: () => 'You will not see this post again' };
+  const same = { topic: (p, q) => q.topic === p.topic, person: (p, q) => q.who === p.who, ai: (p, q) => q.ai, seen: () => false };
+  const row = (p) => {
+    if (p.by) return '';
+    if (!p.out) return post(p, { end: `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="menu" data-more="${p.id}" aria-label="More about the post by ${esc(p.who)}"><i data-ui-icon="more"></i></button>` });
+    const also = feed.filter((q) => q.by === p.id).length;
+    return `<li class="gone" data-id="${p.id}"><div class="gone__top"><b role="status">${p.out === 'ask' ? 'Post hidden' : esc(done[p.out](p))}</b><button class="ui-btn ui-btn--sm" data-undo="${p.id}">Undo</button></div>${p.out === 'ask' ? `<div class="ui-row ui-row--wrap" role="group" aria-label="Tell us why">${['topic', 'person', ...(p.ai ? ['ai'] : []), 'seen'].map((k) => `<button class="ui-btn ui-btn--sm ui-btn--wrap" data-less="${k}" data-id="${p.id}">${esc(less[k](p))}</button>`).join('')}</div>` : also ? `<p class="note">${also} more ${also === 1 ? 'post' : 'posts'} further down went with it.</p>` : ''}</li>`;
+  };
+  function draw() { $('list').innerHTML = feed.map(row).join(''); ui.enhance($('list')); }
+  const focus = (id, sel) => document.querySelector(`#list [data-id="${id}"] ${sel}`)?.focus({ preventScroll: true });
+  function hide(p, how) { feed.forEach((q) => { if (q.by === p.id) q.by = null; }); p.out = how; if (how !== 'ask') feed.forEach((q, i) => { if (i > feed.indexOf(p) && !q.out && same[how](p, q)) q.by = p.id; }); draw(); ui.settle(document.querySelector(`#list [data-id="${p.id}"]`)); focus(p.id, '[data-undo]'); }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b) return; cur = by(b.dataset.more); $('menu').innerHTML = `<button class="ui-menu__item" data-do="ask"><i data-ui-icon="eye-off"></i><span>Not interested</span></button><button class="ui-menu__item" data-do="why"><i data-ui-icon="info"></i><span>Why am I seeing this?</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="person"><i data-ui-icon="user"></i><span>Fewer from ${esc(cur.who)}</span></button><button class="ui-menu__item" data-do="topic"><i data-ui-icon="tag"></i><span>Fewer about ${esc(cur.topic.toLowerCase())}</span></button>`; ui.enhance($('menu')); }, true);
+  $('menu').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('menu')); if (d === 'why') return why(cur); hide(cur, d); });
+  function why(p) { cur = p; $('why').innerHTML = REASON[p.id].map(([k, t]) => `<li><span>${esc(t)}</span><button class="ui-btn ui-btn--sm" data-why="${k}">${k === 'ai' ? 'Leave out AI' : k === 'topic' ? 'Fewer like this' : `Fewer from ${esc(p.who.split(' ')[0])}`}</button></li>`).join(''); ui.open('why-d', document.querySelector(`[data-more="${p.id}"]`)); }
+  $('why').addEventListener('click', (e) => { const k = e.target.closest('[data-why]')?.dataset.why; if (!k) return; const p = cur; $('why-d').addEventListener('close', () => setTimeout(() => hide(p, k)), { once: true }); ui.close('why-d'); });
+  $('list').addEventListener('click', (e) => { const l = e.target.closest('[data-less]'), u = e.target.closest('[data-undo]'); if (l) hide(by(l.dataset.id), l.dataset.less); if (u) { const p = by(u.dataset.undo); p.out = null; feed.forEach((q) => { if (q.by === p.id) q.by = null; }); draw(); focus(p.id, '[data-more]'); } });
+  draw();
+  go(() => { const s = ui.state; if (s === 'hidden') { by(3).out = 'ask'; draw(); } if (s === 'fewer') { const p = by(3); p.out = 'topic'; by(9).by = 3; draw(); } if (s === 'why') why(by(3)); if (s === 'menu-open' || (quick && s === 'default')) setTimeout(() => document.querySelector('[data-more="3"]').click(), 60); });
+})();
+</script>
+</body>
+</html>

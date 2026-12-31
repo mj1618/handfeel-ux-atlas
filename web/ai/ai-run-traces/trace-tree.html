@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace tree with step details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+.kind { flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: var(--text-muted); } .kind.is-bad { color: var(--bad); } .kind.is-warn { color: var(--warn); }
+.words { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-14); line-height: 22px; } .words.mono, .mono { font: 13px/20px var(--font-mono); }
+.why { display: flex; gap: 10px; margin: 0; padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); line-height: 20px; } .why > .ui-icon { flex: none; color: var(--bad); } .why.is-warn { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .why.is-warn > .ui-icon { color: var(--warn); } .why p { margin: 0; min-width: 0; } .why .ui-link { display: inline-flex; align-items: center; min-height: 24px; text-align: left; } @media (max-width: 767px) { .why .ui-link { min-height: 44px; } }
+/* ---- this option ---- */
+.tr { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 420px) minmax(0, 1fr); height: 100vh; min-height: 560px; } .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 14px var(--sp-5); border-bottom: 1px solid var(--line); } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .top p { margin: 0; color: var(--text-muted); } .top .ui-btn { margin-left: auto; }
+.left { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); } .left__head { display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 10px 12px 6px; } .left__head .ui-control { flex: 1; min-width: 0; } .scroll { flex: 1; overflow: auto; padding: 4px 12px 16px; }
+.ui-tree__row > span + * { margin-left: 0; } .ui-tree__row { gap: 6px; padding-right: 8px; } .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fig { flex: none; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; } .fig .ui-spinner { vertical-align: middle; } .ui-tree__row:not(li[aria-expanded] > *)::before { width: 0; margin-right: -6px; } .ui-tree ul .ui-tree__row { padding-left: 24px; }
+.right { overflow: auto; padding: var(--sp-6) var(--sp-8); min-width: 0; } .right h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .meta { margin: 2px 0 var(--sp-4); color: var(--text-muted); font-variant-numeric: tabular-nums; } .right section { margin-top: var(--sp-5); max-width: 72ch; } .right h3 { margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .box { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); } .why { max-width: 72ch; } .back { display: none; }
+@media (max-width: 860px) { .tr { display: block; height: auto; } .top { padding: 12px var(--sp-4); } .top h1 { font-size: 18px; line-height: 24px; } .top .ui-btn { margin-left: 0; width: 100%; } .left { border: 0; } .scroll { overflow: visible; padding-inline: 8px; } .ui-tree__row { min-height: 44px; } .right { padding: var(--sp-3) var(--sp-4) var(--sp-8); } .back { display: inline-flex; margin: 0 0 8px -8px; } .tr[data-show="list"] .right, .tr[data-show="step"] :is(.left, .top) { display: none; } }
+</style>
+</head>
+<body>
+<div class="tr" id="tr" data-show="list">
+  <header class="top"><h1 id="title"></h1><span id="badge"></span><p class="ui-num" id="sum" style="white-space:normal"></p><button class="ui-btn" id="next" data-ui-tip-key="n"><span id="nextn"></span><i data-ui-icon="arrow-down sm"></i></button></header>
+  <div class="left"><div class="left__head"><div class="ui-control ui-control--sm" id="findbox" hidden><i data-ui-icon="search sm"></i><input class="ui-input" type="search" id="find" aria-label="Find a step" placeholder="Find a step"></div><span class="ui-segment" role="group" aria-label="Show for each step" id="figs"><button type="button" data-value="time" aria-pressed="true">Time</button><button type="button" data-value="cost" aria-pressed="false">Cost</button></span></div><div class="scroll"><ul class="ui-tree" role="tree" aria-label="Steps of this run" id="tree"></ul><p class="ui-muted" id="none" hidden style="padding:8px">No step with these words.</p></div></div>
+  <main class="right" id="right" aria-label="Step" tabindex="-1"></main>
+</div>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+/* One run of an invented shop's assistant. It answers a customer about a refund, and uses an old rule on the way. */
+const QUESTION = 'Hi, I bought a floor lamp (order 10482) on 11 November and it does not suit the room. It is unused. Can I still send it back for a refund? Tara Whitfield';
+const OLD_RULE = 'Returns policy, version of March 2024\nUnused goods can be returned within 60 days of delivery for a full refund.';
+const NEW_RULE = 'Returns policy, in force since 1 July 2026\nUnused goods can be returned within 30 days of delivery. After that, the shop may offer store credit.';
+const REPLY = 'Hi Tara,\n\nYes, you can. Your lamp arrived on 13 November, which is 45 days ago, and unused goods can go back within 60 days. We will refund the full $189.00 to your card.\n\nHarrow Homewares';
+const GOOD_REPLY = 'Hi Tara,\n\nThe 30 days for a refund ended on 13 December, so I cannot pay the money back. As the lamp is unused, I can give you store credit for the full $189.00. Shall I do that?\n\nHarrow Homewares';
+/* start and time in seconds, cost in dollars. kind: ai = a model answered, tool = something was looked up or done, check = a rule or a second model looked at it. */
+const STEPS = [
+  { id: 'plan', name: 'Plan the answer', kind: 'ai', start: 0, time: 1.8, cost: 0.004, tokens: 1336, in: QUESTION, out: '1. Look up order 10482.\n2. Read the returns policy.\n3. Check how it was paid.\n4. Work out if a refund is due, then reply.' },
+  { id: 'facts', name: 'Gather the facts', kind: 'group', start: 1.8, time: 5.6 },
+  { id: 'order', in_: 'facts', name: 'Look up the order', kind: 'tool', start: 1.8, time: 0.4, cost: 0, in: 'get_order\norder: 10482', out: 'Floor lamp, oak\nTotal: $189.00\nDelivered: 13 November 2026\nCustomer: Tara Whitfield' },
+  { id: 'rules', in_: 'facts', name: 'Search the returns policy', kind: 'tool', start: 1.8, time: 0.9, cost: 0.001, in: 'search_documents\nwords: returns policy refund unused', out: OLD_RULE, warn: 'This document was replaced on 1 July 2026. The search still finds the old one.' },
+  { id: 'pay1', in_: 'facts', name: 'Check the payment', kind: 'tool', start: 1.8, time: 5, cost: 0, in: 'get_payment\norder: 10482', out: 'No answer after 5 seconds.', bad: 'The payment service did not answer in time. The assistant tried again.' },
+  { id: 'pay2', in_: 'facts', name: 'Check the payment, 2nd try', kind: 'tool', start: 6.8, time: 0.6, cost: 0, in: 'get_payment\norder: 10482', out: 'Paid by card ending 4471\nNothing refunded so far' },
+  { id: 'decide', name: 'Decide on the refund', kind: 'ai', start: 7.4, time: 2.1, cost: 0.007, tokens: 2180, in: `Order: delivered 13 November 2026, $189.00\nRule: unused goods within 60 days\nToday: 28 December 2026`, out: '45 days since delivery. 45 is less than 60, so a full refund of $189.00 is due.' },
+  { id: 'write', name: 'Write the reply', kind: 'ai', start: 9.5, time: 3.4, cost: 0.014, tokens: 2912, in: 'Decision: full refund of $189.00\nTone: short, friendly, plain words', out: REPLY },
+  { id: 'check', name: 'Check the reply', kind: 'check', start: 12.9, time: 0.9, cost: 0.005, tokens: 1604, in: REPLY, out: 'Failed.\nThe reply promises a refund after 45 days. The policy in force allows 30.', bad: 'The reply was held back. It promises a refund that the policy in force does not allow.', from: 'rules' }];
+const step = (id) => STEPS.find((s) => s.id === id), TOTAL = { time: 13.8, cost: 0.031, tokens: 8032 };
+const secs = (n) => n >= 60 ? `${Math.floor(n / 60)} min ${String(Math.round(n % 60)).padStart(2, '0')} s` : `${n.toFixed(1)} s`, cents = (n) => n ? `$${n.toFixed(3)}` : 'free';
+const KIND = { ai: ['sparkle', 'AI model'], tool: ['search', 'Tool'], check: ['shield', 'Check'], group: ['layers', 'Group'] };
+/** A failed or doubtful step has its own mark. All others only show their kind. */
+const kindIcon = (s) => `<span class="kind${s.bad ? ' is-bad' : s.warn ? ' is-warn' : ''}">${ui.icon(s.bad ? 'x-circle' : s.warn ? 'alert' : KIND[s.kind][0], 'sm')}</span>`;
+const kindWord = (s) => s.bad ? ', failed' : s.warn ? ', has a warning' : '';
+/** A long run: twelve questions, three at a time. The same five steps for each, and two that went wrong. */
+const PEOPLE = ['Tara Whitfield', 'Malik Osei', 'Priya Raghunathan', 'Jonas Lindqvist', 'Ailsa McKinnon', 'Okafor and Daughters', 'Bellbird Primary School', 'Rosa Delgado', 'Northgate Community Health Partnership', 'Wen Li', 'Imogen Harte', 'Sam Kowalski'];
+function longRun() { const free = [0, 0, 0], all = []; PEOPLE.forEach((p, i) => { const lane = free.indexOf(Math.min(...free)), t0 = free[lane], g = `q${i}`, slow = i === 7 ? 9 : 0, bad = i === 4; let t = t0; const add = (id, name, kind, time, cost, more) => { all.push({ id: `${g}-${id}`, in_: g, name, kind, start: t, time, cost, in: `Question from ${p}`, out: 'Done', ...more }); t += time; };
+  const at = all.push({ id: g, name: p, kind: 'group', start: t0 }) - 1; add('order', 'Look up the order', 'tool', 0.4 + i % 3 * 0.1, 0); add('pay', 'Check the payment', 'tool', 0.6 + slow, 0, slow ? { warn: 'Took 9 seconds longer than usual.' } : {}); add('decide', 'Decide on the refund', 'ai', 1.8 + i % 4 * 0.3, 0.007, { tokens: 2100 + i * 13 }); add('write', 'Write the reply', 'ai', 3 + i % 5 * 0.4, 0.013, { tokens: 2700 + i * 31 }); add('check', 'Check the reply', 'check', 0.8, 0.005, { tokens: 1600, in: `Reply to ${p}`, out: bad ? 'Failed. The reply names the wrong order.' : 'Passed', ...(bad && { bad: 'The reply names order 10428. The customer wrote about 10482.' }) });
+  all[at].time = t - t0; free[lane] = t; }); return all; }
+
+/* ---- this option ---- */
+let run = STEPS, cur = 'check', fig = 'time', upTo = Infinity, timer;
+const done = (s) => run.indexOf(s) < upTo, kids = (g) => run.filter((s) => s.in_ === g.id), wrong = () => run.filter((s) => (s.bad || s.warn) && done(s));
+const costOf = (s) => s.kind === 'group' ? kids(s).reduce((n, k) => n + (k.cost ?? 0), 0) : s.cost;
+const figure = (s) => fig === 'time' ? secs(s.time) : cents(costOf(s));
+const row = (s) => `<div class="ui-tree__row">${kindIcon(s)}<span class="nm">${ui.escape(s.name)}<span class="ui-sr">${kindWord(s)}</span></span><span class="fig">${run.indexOf(s) === upTo - 1 && ui.state === 'running' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>' : figure(s)}</span></div>`;
+function drawTree(q = '') { const vis = run.filter(done), hit = (s) => ui.matches(s.name, q);
+  const top = vis.filter((s) => !s.in_ && (hit(s) || kids(s).some(hit)));
+  $('#tree').innerHTML = top.map((s) => { if (s.kind !== 'group') return `<li role="treeitem" data-value="${s.id}" aria-selected="${s.id === cur}">${row(s)}</li>`; const ks = kids(s).filter((k) => done(k) && (hit(s) || hit(k))), badKid = ks.find((k) => k.bad) ?? ks.find((k) => k.warn), open = run === STEPS || (q && !hit(s)) || ks.some((k) => k.id === cur);
+    return `<li role="treeitem" data-value="${s.id}" aria-selected="${s.id === cur}" aria-expanded="${!!open}">${row(run === STEPS || !badKid ? s : { ...s, bad: badKid.bad, warn: badKid.warn })}<ul role="group">${ks.map((k) => `<li role="treeitem" data-value="${k.id}" aria-selected="${k.id === cur}">${row(k)}</li>`).join('')}</ul></li>`; }).join(''); $('#none').hidden = !!top.length; ui.enhance?.($('#tree')); }
+function drawStep() { const s = run.find((x) => x.id === cur); if (!s) return; const note = s.bad ?? s.warn, from = s.from && run.find((x) => x.id === s.from), group = s.kind === 'group';
+  $('#right').innerHTML = `<button class="ui-btn ui-btn--ghost back" type="button" id="back">${ui.icon('arrow-left')}All steps</button><h2>${ui.escape(s.name)}</h2><p class="meta">${[KIND[s.kind][1], secs(s.time), cents(costOf(s)), s.tokens && `${s.tokens.toLocaleString('en-AU')} tokens`].filter(Boolean).join(' · ')}</p>${note ? `<div class="why${s.bad ? '' : ' is-warn'}">${ui.icon(s.bad ? 'x-circle' : 'alert')}<p>${ui.escape(note)}${from ? ` <button class="ui-link" type="button" data-go="${from.id}">The 60 days came from “${from.name}”</button>` : ''}</p></div>` : ''}
+  ${group ? `<section><h3>${kids(s).length} steps inside</h3><div class="box"><p class="words">${kids(s).map((k) => ui.escape(k.name)).join('\n')}</p></div></section>` : `<section><h3>${s.kind === 'check' ? 'Verdict' : s.kind === 'ai' ? 'The model answered' : 'It gave back'}</h3><div class="box"><p class="words">${ui.escape(s.out)}</p></div></section><section><h3>${s.kind === 'ai' ? 'The model was given' : s.kind === 'check' ? 'What was checked' : 'It was asked'}</h3><div class="box"><p class="words${s.kind === 'tool' ? ' mono' : ''}">${ui.escape(s.in)}</p></div></section>`}`; $('#right').scrollTop = 0; }
+function pick(id, how) { cur = id; const li = $(`#tree [data-value="${id}"]`); if (!li) { $('#find').value = ''; drawTree(); } $$('#tree [role="treeitem"]').forEach((x) => x.setAttribute('aria-selected', x.dataset.value === id)); const at = $(`#tree [data-value="${id}"]`); at?.parentElement.closest('[role="treeitem"]')?.setAttribute('aria-expanded', 'true'); if (how) at?.scrollIntoView({ block: 'nearest' }); drawStep(); if (how !== 'quiet') { const was = $('#tr').dataset.show; $('#tr').dataset.show = 'step'; if (innerWidth <= 860 && was !== 'step') { scrollTo(0, 0); $('#right').focus({ preventScroll: true }); } } }
+function drawTop() { const w = wrong(), b = w.filter((s) => s.bad).length, long = run !== STEPS, running = ui.state === 'running' && upTo <= run.length; $('#title').textContent = long ? 'Refund questions, 28 December' : 'Refund question, order 10482';
+  $('#badge').innerHTML = running ? '<span class="ui-badge">Running</span>' : b ? `<span class="ui-badge ui-badge--bad">${long ? '1 reply held back' : 'Reply held back'}</span>` : '<span class="ui-badge">Reply sent</span>';
+  const seen = run.filter((s) => done(s) && s.kind !== 'group'), end = Math.max(...run.filter(done).map((s) => s.start + s.time)); $('#sum').textContent = `${secs(end)} · ${cents(seen.reduce((n, s) => n + (s.cost ?? 0), 0))} · ${seen.length} steps`; $('#next').hidden = !w.length; $('#nextn').textContent = w.length === 1 ? 'Show the problem' : `Next of ${w.length} problems`; }
+function nextProblem() { const w = wrong(); if (!w.length) return; const at = run.findIndex((s) => s.id === cur); pick((w.find((s) => run.indexOf(s) > at) ?? w[0]).id, 'go'); ui.say($('#right h2').textContent + kindWord(run.find((s) => s.id === cur))); }
+$('#tree').addEventListener('ui:change', (e) => { const id = e.detail.value; if (id) pick(id); });
+$('#tree').addEventListener('click', (e) => { const li = e.target.closest('[role="treeitem"]'); if (li && li.dataset.value === cur) pick(cur); });
+$('#right').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { pick(g.dataset.go, 'go'); $('#right').focus({ preventScroll: true }); } if (e.target.closest('#back')) { $('#tr').dataset.show = 'list'; $(`#tree [data-value="${cur}"]`)?.focus(); } });
+$('#next').onclick = nextProblem; document.addEventListener('keydown', (e) => { if (e.key === 'n' && !e.target.closest('input') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); nextProblem(); } });
+$('#figs').addEventListener('ui:change', (e) => { fig = e.detail.value; $$('#tree [role="treeitem"]').forEach((li) => { const s = run.find((x) => x.id === li.dataset.value), f = $('.fig', li); if (!$('.ui-spinner', f)) f.textContent = figure(s); li.setAttribute('aria-label', $('.ui-tree__row', li).textContent.trim()); }); });
+$('#find').addEventListener('input', (e) => drawTree(e.target.value));
+document.addEventListener('ui:state', () => { clearInterval(timer); const s = ui.state; run = s === 'many-steps' ? longRun() : s === 'all-good' ? STEPS.filter((x) => x.id !== 'pay1').map((x) => x.id === 'pay2' ? { ...x, name: 'Check the payment', start: 1.8 } : x.id === 'facts' ? { ...x, time: 0.9 } : x.id === 'rules' ? { ...x, warn: undefined, out: NEW_RULE } : x.id === 'decide' ? { ...x, start: 2.7, in: x.in.replace('60', '30'), out: '45 days since delivery. That is more than 30, so no refund. Offer store credit of $189.00.' } : x.id === 'write' ? { ...x, start: 4.8, in: 'Decision: store credit of $189.00\nTone: short, friendly, plain words', out: GOOD_REPLY } : x.id === 'check' ? { ...x, start: 8.2, bad: undefined, from: undefined, in: GOOD_REPLY, out: 'Passed.\nThe reply keeps to the policy in force.' } : x) : STEPS;
+  upTo = s === 'running' ? 4 : Infinity; cur = s === 'many-steps' ? 'q4-check' : s === 'all-good' ? 'write' : s === 'running' ? 'plan' : 'check'; $('#findbox').hidden = run.length < 30; $('#tr').dataset.show = 'list'; drawTree(); drawTop(); pick(cur, 'quiet');
+  if (s === 'running') timer = setInterval(() => { if (window.hf?.paused) return; upTo++; drawTree(); drawTop(); if (upTo > run.length) { clearInterval(timer); ui.say('The run has ended. The reply was held back.'); } }, 1600); });
+</script>
+</body>
+</html>

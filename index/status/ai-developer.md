@@ -96,7 +96,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 2 of 5 | Stop AI costs before they surprise someone |
 | Task assigned to an agent `assign-to-agent` | component | 39 | built | `agent-work` | 1 of 3 | Give work to an agent the way it is given to a colleague |
 | AI mode switch `assistant-mode-switch` | component | 39 | built | `ai-mode-controls` | 3 of 3 | Choose the kind of work: chat, search, plan, build |
-| Assistant over the screen `assistant-overlay` | component | 39 | mapped |  | 0 of 5 | Ask about what is showing now without leaving it |
+| Assistant over the screen `assistant-overlay` | component | 39 | built | `ai-shopping` | 3 of 5 | Ask about what is showing now without leaving it |
 | Database browser `database-browser` | screen | 39 | built | `database-browsers` | 4 of 4 | Look into tables and change a row with care |
 | Error detail page `error-detail-page` | page | 39 | built | `error-tracking` | 3 of 3 | One fault: where, for whom, since when and what came before |
 | AI research report `research-report` | screen | 39 | built | `research-reports` | 3 of 3 | Follow a long search and read a long report with sources |
@@ -106,16 +106,16 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Context window meter `context-meter` | element | 38 | built | `ai-mode-controls` | 2 of 3 | How much more the AI can hold |
 | Deployments list `deployments` | screen | 38 | built | `error-tracking` | 4 of 7 | What is live, what came before and who did it |
 | JSON viewer `json-viewer` | component | 38 | built | `code-blocks` | 1 of 4 | Open nested data, search it and copy a value or its path |
-| AI work with running log `live-process-log` | component | 38 | mapped |  | 0 of 0 | Long work with a running log, time and summary |
+| AI work with running log `live-process-log` | component | 38 | built | `ai-run-traces` | 1 of 1 | Long work with a running log, time and summary |
 | Compare AI models `model-comparison` | screen | 38 | built | `ai-mode-controls` | 3 of 4 | Give several models the same question and choose |
-| Search with a picture or camera `visual-search` | flow | 38 | mapped |  | 0 of 10 | Point at a thing or circle it to learn what it is |
-| Try-it panel for an API `api-explorers` | component | 37 | mapped |  | 0 of 7 | Send a real call from the page that explains it |
-| AI trace viewer `llm-trace-viewer` | screen | 37 | mapped |  | 0 of 4 | See each model and tool call of a run with time, text and cost |
+| Search with a picture or camera `visual-search` | flow | 38 | built | `ai-shopping` | 3 of 10 | Point at a thing or circle it to learn what it is |
+| Try-it panel for an API `api-explorers` | component | 37 | built | `api-explorers` | 6 of 7 | Send a real call from the page that explains it |
+| AI trace viewer `llm-trace-viewer` | screen | 37 | built | `ai-run-traces` | 4 of 4 | See each model and tool call of a run with time, text and cost |
 | Thinking effort control `reasoning-effort` | element | 37 | built | `ai-mode-controls` | 2 of 3 | Trade speed for care in one step |
 | Questions the AI could not answer `unanswered-questions` | screen | 37 | built | `assistant-setup` | 1 of 2 | Find gaps in the sources from what people asked |
 | Explanation of an automatic decision `automated-decision-explainer` | component | 36 | mapped |  | 0 of 3 | Tell someone how a machine decided and how to object |
-| DNS records editor `dns-records` | screen | 36 | mapped |  | 0 of 0 | List, check and edit DNS lines |
-| Queued messages to an AI `queued-messages` | component | 36 | mapped |  | 0 of 3 | Write the next requests while it is still busy |
+| DNS records editor `dns-records` | screen | 36 | built | `domain-settings` | 3 of 3 | List, check and edit DNS lines |
+| Queued messages to an AI `queued-messages` | component | 36 | built | `ai-run-traces` | 1 of 4 | Write the next requests while it is still busy |
 | Undo log of an agent `agent-undo-log` | component | 35 | mapped |  | 1 of 2 | Take back single things an agent did |
 | AI grouping by meaning `ai-grouping` | component | 35 | mapped |  | 1 of 3 | Sort loose notes, answers or tabs into named groups |
 | Build log `build-log` | component | 35 | reviewed | `log-explorers` | 1 of 3 | Read a run as it happens and find the line that failed |

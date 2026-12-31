@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank rules editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.rules { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rules li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); }
+.pick { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-1); align-items: center; text-align: left; border: 0; background: none; font: inherit; color: var(--text); padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-3); cursor: pointer; min-width: 0; }
+.rules li:hover { background: var(--wash-1); } .rules li.on { background: var(--wash-accent); }
+.pick .no { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.moves { display: flex; padding-inline-end: var(--sp-1); }
+.moves .ui-btn { width: 28px; padding: 0; }
+.part { display: grid; gap: var(--sp-3); }
+.part h2 { font-size: var(--fs-16); margin: 0; }
+.cond { display: grid; grid-template-columns: 150px 150px minmax(0, 1fr) 36px; gap: var(--sp-2); }
+.allany { display: inline-flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.then { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.verdict { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+.caught { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+.caught td, .caught th { white-space: nowrap; } .caught td:nth-child(2) { white-space: normal; }
+.back { display: none; }
+@media (max-width: 900px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .two.edit > .left, .two:not(.edit) > .right { display: none; }
+  .back { display: inline-flex; align-self: flex-start; }
+  .right { padding-bottom: 96px; }
+  .cond { grid-template-columns: repeat(2, minmax(0, 1fr)) 44px; } .cond > :nth-child(3) { grid-column: 1 / 3; grid-row: 2; } .cond > :nth-child(4) { grid-column: 3; grid-row: 1; }
+  .moves .ui-btn { width: 44px; }
+}
+@media (max-width: 560px) { .then { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1160px;margin-inline:auto">
+  <div class="two" id="two" data-ui-when="default too-broad caught-by-earlier-rule new-rule rule-list">
+    <section class="left ui-stack">
+      <div class="ui-spread"><h1>Bank rules</h1><button class="ui-btn ui-btn--sm" data-new><i data-ui-icon="plus sm"></i>New rule</button></div>
+      <p class="ui-muted ui-small" style="margin:0">The first rule that fits a bank line is used.</p>
+      <ol class="rules" id="rules"></ol>
+    </section>
+    <form class="right ui-stack ui-stack--lg" id="f" novalidate>
+      <button class="ui-btn ui-btn--ghost ui-btn--sm back" type="button" id="back"><i data-ui-icon="arrow-left sm"></i>All rules</button>
+      <div class="ui-field"><label class="ui-label" for="nm">Rule name</label><input class="ui-input" id="nm" style="max-width:420px" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Give the rule a name</span></p></div>
+      <section class="part"><h2 class="allany">When <span class="ui-segment" role="group" aria-label="How many must fit" id="join"><button type="button" data-value="all" aria-pressed="true">all</button><button type="button" data-value="any" aria-pressed="false">any</button></span> of these fit</h2>
+        <div id="conds" class="ui-stack ui-stack--sm"></div><div><button class="ui-btn ui-btn--sm" type="button" id="more"><i data-ui-icon="plus sm"></i>Add a condition</button></div></section>
+      <section class="part"><h2>Then</h2><div class="then">
+        <div class="ui-field"><label class="ui-label" for="does">Do this</label><span class="ui-select"><select id="does"><option value="cat">Put it in a category</option><option value="match">Match it to an open invoice</option></select></span></div>
+        <div class="ui-field" id="catf"><label class="ui-label" for="cat">Category</label><span class="ui-select"><select id="cat"></select></span></div>
+      </div>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Post without asking me</span><span class="ui-small ui-muted" id="autoh"></span></span></label></section>
+      <section class="part caught" aria-live="polite"><p class="verdict" id="say"></p><div id="note"></div><div class="ui-tablewrap" id="tw"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr><th>Day</th><th>Bank text</th><th class="is-num">Amount</th></tr></thead><tbody id="tb"></tbody></table></div><div id="all"></div></section>
+      <div class="ui-row"><button class="ui-btn ui-btn--primary" id="save">Save rule</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="del">Delete</button></div>
+    </form>
+  </div>
+  <div data-ui-when="no-rules" hidden><div class="ui-empty"><i data-ui-art="money"></i><h3>No bank rules yet</h3><p>A rule sorts bank lines that look alike, such as every payment to Harbour Fuel.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-new>New rule</button></div></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const day = iso => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* The same categories and payments in every option about bank lines. */
+const CATS = [
+  ['Vehicles', [['Fuel', 'petrol diesel gas servo'], ['Parking and tolls', 'car park toll'], ['Vehicle repairs', 'mechanic tyres service']]],
+  ['Office', [['Software', 'apps subscription licence'], ['Stationery', 'paper pens toner'], ['Phone and internet', 'mobile broadband'], ['Electricity', 'power energy'], ['Rent', 'lease']]],
+  ['People', [['Meals and coffee', 'lunch dinner food cafe'], ['Travel', 'train taxi flight hotel'], ['Training', 'course']]],
+  ['Customer work', [['Materials', 'timber hardware supplies'], ['Subcontractors', 'contractor labour']]],
+  ['Money', [['Sales', 'income revenue'], ['Bank fees', 'charges'], ['Insurance', 'cover']]]
+];
+const ICON = { Fuel: 'gear', 'Parking and tolls': 'map-pin', 'Vehicle repairs': 'gear', Software: 'laptop', Stationery: 'edit', 'Phone and internet': 'phone', Electricity: 'bolt', Rent: 'building', 'Meals and coffee': 'heart', Travel: 'briefcase', Training: 'star', Materials: 'box', Subcontractors: 'users', Sales: 'trend-up', 'Bank fees': 'bank', Insurance: 'shield' };
+const SHOPS = [
+  ['Harbour Fuel', 'HARBOUR FUEL 0412 BRUNSWICK', 'Fuel', 12, 62, 38], ['Corner Espresso', 'SQ *CORNER ESPRESSO', 'Meals and coffee', 11, 9, 16],
+  ['Ironbark Hardware', 'IRONBARK HARDWARE 221', 'Materials', 7, 34, 210], ['Northline Rail', 'NORTHLINE RAIL TOPUP', 'Travel', 5, 40, 0],
+  ['Citypark', 'CITYPARK 88 LONSDALE', 'Parking and tolls', 6, 14, 18], ['Plainsail', 'PLAINSAIL* SUBSCRIPTION', 'Software', 3, 89, 0],
+  ['Kestrel Energy', 'KESTREL ENERGY DD', 'Electricity', 2, 214, 46], ['Account fee', 'ACCOUNT KEEPING FEE', 'Bank fees', 3, 10, 0],
+  ['Bellbird Primary School', 'TRANSFER BELLBIRD PRIMARY INV', 'Sales', 3, -1850, -900], ['MRQ Holdings', 'MRQ HOLDINGS 7731', '', 2, 128, 60]
+];
+/* 54 bank lines from October to December, newest first */
+const LINES = SHOPS.flatMap(([shop, raw, cat, n, base, more], s) => Array.from({ length: n }, (_, i) => {
+  const d = ui.date.addDays(ui.date.fromIso('2026-12-27'), -Math.floor((i + .15 + hash(shop + i) * .7) * 84 / n));
+  return { id: `${s}-${i}`, shop, raw, cat, iso: ui.date.iso(d), amount: more ? Math.round((base + hash(`${i}${shop}a`) * more) * 100) / 100 : base };
+})).sort((a, b) => b.iso.localeCompare(a.iso) || a.id.localeCompare(b.id));
+const cash = n => n < 0 ? `+${ui.money(-n)}` : ui.money(n);
+
+const FIELDS = { text: ['Bank text', ['contains', 'starts with', 'is exactly']], amount: ['Amount', ['is more than', 'is less than', 'is']], way: ['Money', ['goes']] };
+const base = () => [
+  { id: 1, name: 'Customers paying invoices', join: 'all', c: [['way', 'goes', 'in']], does: 'match', cat: 'Sales', auto: false },
+  { id: 2, name: 'Fuel', join: 'all', c: [['text', 'contains', 'harbour fuel'], ['amount', 'is less than', '150']], does: 'cat', cat: 'Fuel', auto: true },
+  { id: 3, name: 'Train and parking', join: 'any', c: [['text', 'contains', 'northline'], ['text', 'contains', 'citypark']], does: 'cat', cat: 'Travel', auto: true },
+  { id: 4, name: 'Monthly account fee', join: 'all', c: [['text', 'is exactly', 'account keeping fee'], ['amount', 'is less than', '15']], does: 'cat', cat: 'Bank fees', auto: true },
+  { id: 5, name: 'Software subscriptions', join: 'all', c: [['text', 'starts with', 'plainsail']], does: 'cat', cat: 'Software', auto: false }];
+let rules, cur, seq = 9, full = false;
+const amt = v => { const n = parseFloat(String(v).replace(/[^\d.]/g, '')); return isNaN(n) ? null : n; };
+const one = (l, [f, op, v]) => { v = String(v).trim().toLowerCase(); const t = l.raw.toLowerCase(), a = Math.abs(l.amount), n = amt(v);
+  if (f === 'way') return v === 'in' ? l.amount < 0 : l.amount > 0;
+  if (f === 'amount') return n !== null && (op === 'is more than' ? a > n : op === 'is less than' ? a < n : a === n);
+  return !!v && (op === 'contains' ? t.includes(v) : op === 'starts with' ? t.startsWith(v) : t === v); };
+const fits = (r, l) => r.c.length && r.c[r.join === 'all' ? 'every' : 'some'](c => one(l, c));
+const whole = r => r.c.every(([f, , v]) => f === 'way' || (f === 'amount' ? amt(v) !== null : String(v).trim()));
+
+function list() {
+  $('rules').innerHTML = rules.map((r, i) => `<li class="${cur && r.id === cur.id ? 'on' : ''}"><button class="pick" data-id="${r.id}" ${cur && r.id === cur.id ? 'aria-current="true"' : ''}><span class="no">${i + 1}</span><span class="ui-two"><span>${ui.escape(r.name)}</span><small>${r.does === 'match' ? 'Matches an invoice' : r.cat}, ${r.auto ? 'posts by itself' : 'asks first'}</small></span></button><span class="moves"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-mv="-1" data-id="${r.id}" ${i ? '' : 'disabled'} aria-label="Move ${ui.escape(r.name)} up"><i data-ui-icon="arrow-up sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-mv="1" data-id="${r.id}" ${i < rules.length - 1 ? '' : 'disabled'} aria-label="Move ${ui.escape(r.name)} down"><i data-ui-icon="arrow-down sm"></i></button></span></li>`).join('');
+}
+const valueBox = (c, i) => c[0] === 'way' ? `<span class="ui-select"><select data-i="${i}" data-p="2" aria-label="Direction"><option value="in" ${c[2] === 'in' ? 'selected' : ''}>in</option><option value="out" ${c[2] === 'out' ? 'selected' : ''}>out</option></select></span>` : c[0] === 'amount' ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" inputmode="decimal" data-i="${i}" data-p="2" aria-label="Amount" value="${ui.escape(c[2])}"></div>` : `<input class="ui-input" data-i="${i}" data-p="2" aria-label="Text" placeholder="harbour fuel" value="${ui.escape(c[2])}">`;
+function conds() {
+  $('conds').innerHTML = cur.c.map((c, i) => `<div class="cond" role="group" aria-label="Condition ${i + 1}"><span class="ui-select"><select data-i="${i}" data-p="0" aria-label="What to look at">${Object.entries(FIELDS).map(([k, f]) => `<option value="${k}" ${k === c[0] ? 'selected' : ''}>${f[0]}</option>`).join('')}</select></span><span class="ui-select"><select data-i="${i}" data-p="1" aria-label="How to compare">${FIELDS[c[0]][1].map(o => `<option ${o === c[1] ? 'selected' : ''}>${o}</option>`).join('')}</select></span>${valueBox(c, i)}${cur.c.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${i}" aria-label="Remove condition ${i + 1}"><i data-ui-icon="x sm"></i></button>` : '<span></span>'}</div>`).join('');
+}
+function preview() {
+  const at = rules.findIndex(r => r.id === cur.id), before = rules.slice(0, at < 0 ? rules.length : at), ok = whole(cur);
+  const hit = ok ? LINES.filter(l => fits(cur, l)) : [], taken = hit.filter(l => before.some(r => fits(r, l))), mine = hit.filter(l => !taken.includes(l));
+  $('autoh').textContent = cur.auto ? 'Lines are booked at once. You find them under Posted.' : 'Lines wait for you with the answer filled in.';
+  $('say').textContent = !ok ? 'Finish the conditions to see what fits' : `Fits ${mine.length} of the last ${LINES.length} bank lines`;
+  const first = taken.length && before.find(r => fits(r, taken[0]));
+  const shops = new Set(mine.map(l => l.shop)).size, broad = ok && mine.length > LINES.length * .4;
+  $('note').innerHTML = (taken.length ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${plural(taken.length, 'more line')} would fit, but rule ${rules.indexOf(first) + 1}, ${ui.escape(first.name)}, takes ${taken.length === 1 ? 'it' : 'them'} first.</p></div>${at > 0 ? `<button class="ui-btn ui-btn--sm" type="button" id="above">Move above it</button>` : ''}</div>` : '') +
+    (broad ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>This takes in ${plural(shops, 'different business', 'different businesses')}. Add a condition${cur.auto ? ', or let it ask first' : ''}.</p></div></div>` : '');
+  const show = full ? mine : mine.slice(0, 5);
+  $('tw').hidden = !mine.length;
+  $('tb').innerHTML = show.map(l => `<tr><td class="ui-num" data-m="meta">${day(l.iso)}</td><td data-m="title">${ui.escape(l.raw)}</td><td class="is-num" data-m="end">${cash(l.amount)}</td></tr>`).join('');
+  $('all').innerHTML = mine.length > 5 ? `<button class="ui-btn ui-btn--sm" type="button" id="fullb">${full ? 'Show fewer' : `Show all ${mine.length}`}</button>` : '';
+}
+function edit(r, focus) {
+  cur = structuredClone(r); full = false; $('two').classList.add('edit');
+  $('nm').value = cur.name; $('nm').removeAttribute('aria-invalid'); $('nm-e').hidden = true; $('cat').value = cur.cat; $('does').value = cur.does; $('auto').checked = cur.auto; $('catf').hidden = cur.does === 'match';
+  $('join').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === cur.join));
+  $('del').hidden = !rules.some(x => x.id === cur.id); list(); conds(); preview(); if (focus) $('nm').focus();
+}
+$('cat').innerHTML = CATS.map(([g, c]) => `<optgroup label="${g}">${c.map(([n]) => `<option>${n}</option>`).join('')}</optgroup>`).join('');
+$('conds').addEventListener('input', e => { const { i, p } = e.target.dataset; if (p === undefined) return; const c = cur.c[i]; c[p] = e.target.value; if (p === '0') { c[1] = FIELDS[c[0]][1][0]; c[2] = c[0] === 'way' ? 'out' : ''; conds(); $('conds').querySelector(`[data-i="${i}"][data-p="0"]`).focus(); } preview(); });
+$('join').addEventListener('ui:change', e => { cur.join = e.detail.value; preview(); });
+$('more').onclick = () => { cur.c.push(['text', 'contains', '']); conds(); preview(); $('conds').querySelector(`[data-i="${cur.c.length - 1}"][data-p="2"]`).focus(); };
+$('does').onchange = e => { cur.does = e.target.value; $('catf').hidden = cur.does === 'match'; };
+$('cat').onchange = e => { cur.cat = e.target.value; }; $('auto').onchange = e => { cur.auto = e.target.checked; preview(); }; $('nm').oninput = e => { cur.name = e.target.value; };
+$('back').onclick = () => { $('two').classList.remove('edit'); $('rules').querySelector('[aria-current] , .pick').focus(); };
+function move(id, by) { const i = rules.findIndex(r => r.id === id), j = i + by; if (!rules[j]) return; [rules[i], rules[j]] = [rules[j], rules[i]]; list(); preview(); const n = rules[j].name; ui.say(`${n} is now rule ${j + 1}`); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.new !== undefined) { if (ui.state === 'no-rules') { hold = true; ui.setState('new-rule'); hold = false; } return edit({ id: ++seq, name: '', join: 'all', c: [['text', 'contains', '']], does: 'cat', cat: 'Fuel', auto: false }, true); }
+  if (b.dataset.mv) { const id = +b.dataset.id, mv = b.dataset.mv; move(id, +mv); const n = $('rules').querySelector(`[data-id="${id}"][data-mv="${mv}"]`); (n.disabled ? $('rules').querySelector(`[data-id="${id}"][data-mv="${-mv}"]`) : n).focus(); return; }
+  if (b.classList.contains('pick')) { const o = rules.find(r => r.id === cur.id), mine = cur; if (JSON.stringify(o) !== JSON.stringify(mine) && +b.dataset.id !== cur.id) ui.toast(`Changes to ${mine.name || 'the new rule'} were not saved`, { action: 'Bring them back', onAction() { edit(mine); } }); edit(rules.find(r => r.id === +b.dataset.id)); if (matchMedia('(max-width: 900px)').matches) $('back').focus(); else $('rules').querySelector('[aria-current]').focus(); return; }
+  if (b.dataset.rm) { cur.c.splice(+b.dataset.rm, 1); conds(); preview(); return $('more').focus(); }
+  if (b.id === 'fullb') { full = !full; preview(); $('fullb').focus(); }
+  if (b.id === 'above') { const i = rules.findIndex(r => r.id === cur.id), to = rules.findIndex(r => LINES.some(l => fits(cur, l) && fits(r, l))); const [r] = rules.splice(i, 1); rules.splice(to, 0, r); list(); preview(); ui.toast(`Now rule ${to + 1}`, { action: 'Undo', onAction() { rules.splice(rules.indexOf(r), 1); rules.splice(i, 0, r); list(); preview(); } }); }
+  if (b.id === 'del') { const i = rules.findIndex(r => r.id === cur.id), [r] = rules.splice(i, 1); const next = rules[i] || rules[i - 1]; if (next) edit(next); else ui.setState('no-rules'); $('two').classList.toggle('edit', !matchMedia('(max-width: 900px)').matches); ui.toast(`${r.name} deleted. Lines it posted stay as they are.`, { action: 'Undo', onAction() { rules.splice(i, 0, r); if (ui.state === 'no-rules') { hold = true; ui.setState('default'); hold = false; } edit(r); } }); }
+});
+$('f').onsubmit = e => {
+  e.preventDefault();
+  if (!cur.name.trim()) { $('nm').setAttribute('aria-invalid', 'true'); $('nm-e').hidden = false; $('nm').focus(); return; }
+  if (!whole(cur)) { const i = cur.c.findIndex(([f, , v]) => f !== 'way' && (f === 'amount' ? amt(v) === null : !String(v).trim())); const x = $('conds').querySelector(`[data-i="${i}"][data-p="2"]`); x.setAttribute('aria-invalid', 'true'); x.focus(); return; }
+  const i = rules.findIndex(r => r.id === cur.id), was = [...rules]; if (i < 0) rules.push(structuredClone(cur)); else rules[i] = structuredClone(cur);
+  edit(cur); const n = LINES.filter(l => rules.find(r => fits(r, l))?.id === cur.id).length;
+  ui.toast(`Saved. New lines follow it from now on, ${n} old ones stay as they are.`, { action: 'Undo', onAction() { rules = was; edit(rules.find(r => r.id === cur.id) || rules[0]); } });
+};
+let hold = false;
+document.addEventListener('ui:state', () => {
+  if (hold) return; const s = ui.state; rules = s === 'no-rules' ? [] : base(); if (s === 'no-rules') return;
+  if (s === 'caught-by-earlier-rule') { rules.push({ id: 6, name: 'Big fuel bills', join: 'all', c: [['text', 'contains', 'fuel'], ['amount', 'is more than', '60']], does: 'cat', cat: 'Fuel', auto: false }); return edit(rules[5]); }
+  if (s === 'too-broad') { rules[4] = { ...rules[4], name: 'Small payments', c: [['amount', 'is less than', '120']] }; rules = [rules[4], ...rules.slice(0, 4)]; return edit(rules[0]); }
+  if (s === 'new-rule') return edit({ id: ++seq, name: '', join: 'all', c: [['text', 'contains', '']], does: 'cat', cat: 'Fuel', auto: false });
+  edit(rules[1]); if (s === 'rule-list') { rules.push(...Array.from({ length: 18 }, (_, i) => ({ id: 40 + i, name: CUST[i % 6] + (i > 5 ? ` ${Math.floor(i / 6) + 1}` : ''), join: 'all', c: [['text', 'contains', CUST[i % 6].toLowerCase()], ['amount', 'is less than', String(100 * (i + 1))]], does: 'cat', cat: 'Materials', auto: i % 2 === 0 }))); edit(rules[1]); $('two').classList.remove('edit'); }
+});
+const CUST = ['Ironbark Hardware', 'Kestrel Energy', 'Corner Espresso', 'Insurance, both vans and the warehouse building', 'Rent', 'Phone and internet'];
+</script>
+</body>
+</html>

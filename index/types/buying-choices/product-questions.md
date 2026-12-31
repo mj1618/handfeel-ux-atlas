@@ -84,3 +84,4 @@ The same list in one column. Topics wrap onto two rows. The question form is in 
 - [Product description and details](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/description-and-details.md) in Product pages: Five short points on top, then folded parts for size, materials, box, delivery and guarantee.
 - [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- Alternative to [Ask the seller with ready questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-offers/ask-seller-ready-questions.md) in Other sellers and brands: A chat with the item on top and questions to press instead of typing.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text shortcuts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  #msg { min-height: 340px; font-size: var(--fs-16); line-height: 1.6; padding: 14px 16px; resize: vertical; }
+  .hint { margin: 8px 0 0; min-height: 20px; }
+  .short { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .short li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .short code { font: 600 var(--fs-14)/20px var(--font-mono); } .short p { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .side { display: grid; gap: 12px; } #form { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } #form[hidden] { display: none; }
+  .ghost { position: absolute; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; top: 0; left: -9999px; }
+  #pop { width: min(380px, calc(100vw - 32px)); padding: 4px; } #pop .ui-option b { font-family: var(--font-mono); flex: none; min-width: 64px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 16px; } #msg { min-height: 220px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><div><label class="ui-label" for="msg" style="display:block;margin-bottom:8px">Email to Rosa Marchetti</label><textarea class="ui-textarea" id="msg" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pop" aria-autocomplete="list"></textarea><p class="hint ui-small ui-muted" id="hint" role="status"></p></div>
+  <section class="side"><div class="ui-heading"><h2>Your shortcuts</h2><button class="ui-btn ui-btn--sm" type="button" id="new"><i data-ui-icon="plus sm"></i>New</button></div>
+    <form id="form" novalidate hidden><div class="ui-field"><label class="ui-label" for="k">When I type</label><input class="ui-input ui-mono" id="k" placeholder=";thanks" autocomplete="off" autocapitalize="off" aria-describedby="ke"><p class="ui-error" id="ke" hidden></p></div><div class="ui-field"><label class="ui-label" for="v">Put this instead</label><textarea class="ui-textarea" id="v" rows="3"></textarea><p class="ui-help">{date} becomes today. {name} waits for you to fill it in.</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Save shortcut</button><button class="ui-btn" type="button" id="no">Cancel</button></div></form>
+    <ul class="short" id="list"></ul><div class="ui-empty" id="none" hidden><h3>No shortcuts yet</h3><p>Save a text you write often, and give it a few letters.</p></div></section></main>
+<div class="ui-listbox" id="pop" role="listbox" aria-label="Shortcuts" popover="manual"></div>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+
+/* ---- this option ---- */
+const START = [[';pay', 'You can pay by bank transfer. BSB 063 000, account 1055 7820, and please put the invoice number in the reference.'], [';late', 'Your invoice was due on {date} and we have not seen the payment yet. Could you tell me when to expect it?'], [';hours', 'We are open Monday to Friday, 7 am to 4 pm. The last pick-up is at 3:30 pm.'], [';sig', 'Kind regards,\nMalik Osei\nNorthside Supplies, 03 5550 0100'], [';addr', 'Northside Supplies, 18 Depot Road, Preston VIC 3072']];
+let S = [], hits = [], undo = null, editing = null; const msg = $('#msg'), pop = $('#pop'), hint = $('#hint');
+const HELP = 'Type ; and a few letters. Space puts the whole text in.';
+/* The code is the run of letters after a ; at the start of a word, up to the cursor. */
+const code = () => { const i = msg.selectionStart; return i === msg.selectionEnd ? (/(?:^|\s)(;[\w-]*)$/.exec(msg.value.slice(0, i)) || [])[1] : undefined; };
+function caret() { const g = document.createElement('div'), c = getComputedStyle(msg); g.className = 'ghost'; for (const p of ['font', 'lineHeight', 'padding', 'border', 'boxSizing', 'letterSpacing']) g.style[p] = c[p]; g.style.width = `${msg.offsetWidth}px`; g.textContent = msg.value.slice(0, msg.selectionStart); const s = document.createElement('span'); s.textContent = '.'; g.append(s); document.body.append(g); const r = msg.getBoundingClientRect(), at = { x: r.left + s.offsetLeft, y: r.top + s.offsetTop + s.offsetHeight + 6 - msg.scrollTop }; g.remove(); return at; }
+const nav = ui.listbox(msg, pop, { first: true, pick(o) { if (pop.matches(':popover-open')) put(o.dataset.k); } });
+function look() { const c = code(); hits = c ? S.filter(([k]) => k.startsWith(c.toLowerCase())) : []; if (!hits.length) return hide(); pop.innerHTML = hits.map(([k, v]) => `<div class="ui-option" role="option" data-k="${esc(k)}"><b>${ui.mark ? esc(k) : k}</b><span class="ui-option__text ui-truncate">${esc(v.replace(/\n/g, ' '))}</span></div>`).join(''); const at = caret(); ui.show(pop, msg, { at, manual: true }); msg.setAttribute('aria-expanded', 'true'); nav.refresh(); }
+function hide() { if (pop.matches(':popover-open')) pop.hidePopover(); msg.setAttribute('aria-expanded', 'false'); }
+/* Goes in as typed text, so the browser's own undo takes it out again. */
+function put(k) { const s = S.find((x) => x[0] === k), c = code(); if (!s || !c) return; const end = msg.selectionStart, from = end - c.length, text = s[1].replaceAll('{date}', ui.date.text(ui.date.today())); hide(); msg.focus(); msg.setSelectionRange(from, end); document.execCommand('insertText', false, text); const gap = text.indexOf('{name}'); if (gap >= 0) msg.setSelectionRange(from + gap, from + gap + 6); undo = { from, to: from + text.length, k }; hint.innerHTML = gap >= 0 ? 'Now type the name.' : `<b>${esc(k)}</b> filled in. Backspace brings the letters back.`; }
+msg.addEventListener('input', () => { undo = null; hint.textContent = HELP; look(); });
+msg.addEventListener('keydown', (e) => { if (e.isComposing) return; const open = pop.matches(':popover-open');
+  if (e.key === 'Backspace' && undo && msg.selectionStart === undo.to && msg.selectionEnd === undo.to) { e.preventDefault(); const u = undo; msg.setSelectionRange(u.from, u.to); document.execCommand('insertText', false, u.k); hide(); undo = null; hint.textContent = 'Back to the letters.'; return; }
+  if ((e.key === ' ' || e.key === 'Tab') && open) { const c = code(), exact = S.find(([k]) => k === c?.toLowerCase()); if (exact || e.key === 'Tab') { e.preventDefault(); put(e.key === 'Tab' ? (nav.active?.dataset.k || hits[0][0]) : exact[0]); } }
+  if (e.key === 'Escape' && open) { e.preventDefault(); hide(); } });
+msg.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== msg && ui.state !== 'default') hide(); })); pop.addEventListener('pointerdown', (e) => e.preventDefault()); msg.addEventListener('scroll', hide);
+function list() { $('#list').innerHTML = S.map(([k, v], i) => `<li><code>${esc(k)}</code><p>${esc(v)}</p><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ed="${i}" aria-label="Change ${esc(k)}">${icon('edit', 'sm')}</button></li>`).join(''); $('#none').hidden = S.length > 0; $('#list').hidden = !S.length; }
+function form(i) { editing = i; const s = S[i] || ['', '']; $('#form').hidden = false; $('#k').value = s[0]; $('#v').value = s[1]; bad(''); $('#k').focus(); }
+function bad(t) { $('#ke').hidden = !t; $('#ke').textContent = t; $('#k').setAttribute('aria-invalid', !!t); }
+const shut = () => { $('#form').hidden = true; $('#new').focus(); };
+$('#new').onclick = () => form(); $('#no').onclick = shut; $('#list').onclick = (e) => { const b = e.target.closest('[data-ed]'); if (b) form(+b.dataset.ed); };
+$('#form').onsubmit = (e) => { e.preventDefault(); let k = $('#k').value.trim().toLowerCase(); if (k && k[0] !== ';') k = `;${k}`; const v = $('#v').value.trim(), twin = S.find(([x], i) => x === k && i !== editing); if (k.length < 3) bad('Use at least two letters after the ;'); else if (/[^;\w-]/.test(k)) bad('Letters and numbers only, no spaces'); else if (twin) bad(`${k} is already “${twin[1].slice(0, 28)}…”. Choose other letters`); else if (!v) { bad(''); $('#v').focus(); return; } else { if (editing === undefined) S.unshift([k, v]); else S[editing] = [k, v]; list(); shut(); ui.toast(`${k} is ready to use`); return; } $('#k').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; S = s === 'no-shortcuts' ? [] : START.map((x) => [...x]); list(); hide(); $('#form').hidden = true; undo = null; hint.textContent = HELP; msg.value = 'Hi Rosa,\n\nthank you for your call this morning.\n'; const end = () => msg.setSelectionRange(msg.value.length, msg.value.length);
+  if (s === 'letters-already-used') { form(); $('#k').value = ';pay'; $('#v').value = 'Pay online with the link in your invoice.'; $('#form').requestSubmit(); }
+  if (s === 'filled-in') requestAnimationFrame(() => { msg.value += START[0][1]; end(); undo = { from: msg.value.length - START[0][1].length, to: msg.value.length, k: ';pay' }; hint.innerHTML = '<b>;pay</b> filled in. Backspace brings the letters back.'; });
+  if (s === 'default') requestAnimationFrame(() => { msg.value += ';'; msg.focus({ preventScroll: true }); end(); look(); }); });
+</script>
+</body>
+</html>

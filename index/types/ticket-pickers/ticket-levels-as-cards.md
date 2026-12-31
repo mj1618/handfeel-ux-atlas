@@ -77,3 +77,4 @@ Cards under each other, cheapest first, with less space inside. Total and button
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
 - [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
 - Alternative to [Area first, then seats](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/area-then-seats.md) in Seat, desk and room finders: Pick a part of the venue by price and view, then seats or a table in it.
+- Alternative to [Fare comparison columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/fare-comparison-columns.md) in Flight fares and baggage: Light, Standard and Flex side by side, with the same rows in each. Choose a column.

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print on item editor, free placing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 680px; margin-inline: auto; padding: 36px 24px 56px; display: grid; gap: 20px; }
+main > *, .g > *, .row > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .q:empty { display: none; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+
+main { max-width: 1080px; } .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .side { display: grid; gap: 22px; } .side > * { min-width: 0; }
+.stage { display: grid; place-items: center; padding: 20px; border-radius: var(--r-lg); background: oklch(.955 .006 85); } .stage > svg { display: block; width: min(100%, 460px); height: auto; } .price { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+.pickers { display: flex; flex-wrap: wrap; gap: 8px; } .pk { position: relative; display: grid; align-content: center; justify-items: center; min-width: 64px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line-field); border-radius: var(--r-md); cursor: pointer; } .pk input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pk:hover { background: var(--wash-1); } .pk:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .pk:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pk.ink { min-width: 44px; padding: 6px 12px 6px 10px; display: flex; gap: 8px; align-items: center; } .ink i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-field); }
+legend { margin-bottom: 8px; } .added { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .stage > svg { width: min(100%, 250px); } .stage { padding: 12px; } } @media (max-width: 640px) { .buy { width: 100%; } }
+/* This option */
+#stage { position: relative; padding: 8px; } #stage > svg { width: min(100%, 540px); touch-action: none; user-select: none; -webkit-user-select: none; } .area { fill: none; stroke: oklch(.5 .03 250); stroke-dasharray: 4 4; } .it { cursor: move; outline: none; } .sel { fill: none; stroke: oklch(.5 .15 250); stroke-width: 1.5; } .grip { fill: oklch(1 0 0); stroke: oklch(.5 .15 250); stroke-width: 1.5; cursor: nwse-resize; } .hit { fill: transparent; } .guide { stroke: oklch(.55 .2 350); stroke-width: 1; } .it:focus-visible .sel { stroke-width: 3; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .bar .end { margin-left: auto; display: flex; gap: 4px; } #panel { display: grid; gap: 16px; } .two { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } #left-col { display: grid; gap: 12px; } input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; } .file:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } #stage > svg { width: min(100%, 330px); } }
+</style>
+</head>
+<body>
+<main><div class="two">
+  <div id="left-col">
+    <div class="bar" role="group" aria-label="Add and undo"><button class="ui-btn" type="button" id="addt"><i data-ui-icon="plus"></i>Text</button><label class="ui-btn file"><i data-ui-icon="image"></i>Picture<input type="file" id="file" accept="image/*"></label><span class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" aria-label="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="redo" aria-label="Redo"><i data-ui-icon="redo"></i></button></span></div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div class="side">
+    <div class="t"><h1 class="big">Design your tote bag</h1><p class="price">$48</p></div>
+    <div id="panel"></div>
+    <div class="g" style="justify-items:start" id="buy"><button class="ui-btn ui-btn--primary ui-btn--lg buy" type="button" id="add">Add to cart</button><p class="q">Only what is inside the dashed line is printed.</p></div>
+    <div class="added" id="added" hidden></div>
+  </div>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, money = n => '$' + (n % 1 ? n.toFixed(2) : n);
+const INK = { black: ['Black', 'oklch(.24 .01 60)'], blue: ['Blue', 'oklch(.42 .11 255)'], red: ['Red', 'oklch(.5 .17 28)'], green: ['Green', 'oklch(.42 .08 155)'] };
+const FONT = { serif: ['Classic', '600 1px Georgia, "Times New Roman", serif'], sans: ['Plain', '700 1px "Helvetica Neue", Arial, sans-serif'], script: ['Handwritten', '500 1px "Snell Roundhand", "Segoe Script", "Comic Sans MS", cursive'], mono: ['Typewriter', '600 1px "Courier New", Courier, monospace'] };
+const fontCss = (k, size) => FONT[k][1].replace('1px', size + 'px');
+// The bag, drawn. The print area is 180 by 160 units, 26 by 23 cm on the real one.
+const bag = (art = '', o = {}) => `<svg viewBox="0 ${o.long ? -70 : 0} 400 ${o.long ? 530 : 460}" role="img" aria-label="${esc(o.label || 'Canvas tote bag')}"><g fill="none" stroke-linecap="round"><path d="M138 190C132 ${o.long ? '-90 268 -90' : '10 268 10'} 262 190" stroke="oklch(.74 .035 80)" stroke-width="17"/><path d="M130 200C124 ${o.long ? '-70 276 -70' : '34 276 34'} 270 200" stroke="oklch(.86 .035 83)" stroke-width="17"/></g><path d="M66 150H334L350 428Q351 442 336 442H64Q49 442 50 428Z" fill="oklch(.925 .03 85)" stroke="oklch(.76 .04 80)" stroke-width="1.5"/><path d="M65 168H335" stroke="oklch(.76 .04 80)" stroke-dasharray="5 4"/><g fill="oklch(.86 .035 83)"><path d="M121 150h17v54h-17zM262 150h17v54h-17z"/></g>${o.zip ? '<path d="M70 158H330" stroke="oklch(.45 .02 80)" stroke-width="6" stroke-dasharray="3 2"/><rect x="318" y="155" width="8" height="24" rx="3" fill="oklch(.6 .03 80)"/>' : ''}${art}${o.pocket ? '<g><path d="M126 330H274V424H126z" fill="oklch(.9 .035 83)" stroke="oklch(.7 .04 80)" stroke-dasharray="5 4"/><path d="M126 342H274" stroke="oklch(.7 .04 80)"/></g>' : ''}</svg>`;
+// Makes text as large as the space allows, never larger than max
+function fit(el, w, max) { el.style.fontSize = max + 'px'; const b = el.getComputedTextLength(); if (b > w) el.style.fontSize = max * w / b + 'px'; }
+// Letters, digits and simple signs can be printed; the rest is named in the message
+const cannot = s => [...new Set([...s].filter(c => !/[\p{Script=Latin}\d\s.,'’!?&+\-–:/()#]/u.test(c) && c !== '\u200d' && c !== '\ufe0f'))];
+function setError(input, box, text) { input.setAttribute('aria-invalid', !!text); box.hidden = !text; box.querySelector('span').textContent = text || ''; }
+const picks = (name, map, on, draw, cls = '') => Object.entries(map).map(([k, v]) => `<label class="pk ${cls}"><input type="radio" name="${name}" value="${k}"${k === on ? ' checked' : ''}>${draw(k, v)}</label>`).join('');
+const A = { x: 105, y: 212, w: 190, h: 190 }, FLOWER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 60 60"><g fill="oklch(.62 .15 35)">' + [0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="30" cy="15" rx="8" ry="13" transform="rotate(${a} 30 30)"/>`).join('') + '</g><circle cx="30" cy="30" r="7" fill="oklch(.82 .14 85)"/></svg>');
+// Every item: middle x and y, width, height. Text gets its height from its width.
+let items = [], sel = null, past = [], next = [], seq = 1, nudgeAt = 0, guides = '';
+$('stage').innerHTML = bag('<g id="art"></g>', { label: 'Tote bag with a print area' }).replace('role="img"', 'role="group"'); const svg = $('stage').firstElementChild, art = $('art'), cur = () => items.find(i => i.id === sel);
+const snap = () => JSON.stringify(items), remember = s => { past.push(s); if (past.length > 50) past.shift(); next = []; };
+const probe = document.createElement('canvas').getContext('2d'); function ratio(i) { if (i.kind === 'pic') return i.r; probe.font = fontCss(i.font, 100); return 100 * 1.1 / Math.max(20, probe.measureText(i.text || ' ').width); }
+function clamp(i) { i.w = Math.min(A.w, A.h / ratio(i), Math.max(24, i.w)); i.h = i.w * ratio(i); i.x = Math.min(A.x + A.w - i.w / 2, Math.max(A.x + i.w / 2, i.x)); i.y = Math.min(A.y + A.h - i.h / 2, Math.max(A.y + i.h / 2, i.y)); return i; }
+const dpi = i => Math.round(i.px / (i.w * .145 / 2.54)), small = i => i.kind === 'pic' && dpi(i) < 150, cm = i => `${(i.w * .145).toFixed(0)} cm wide`;
+function draw() {
+  const had = document.activeElement?.closest?.('.it')?.dataset.id;
+  art.innerHTML = `<rect class="area" x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}"/>` + items.map(i => { const x = i.x - i.w / 2, y = i.y - i.h / 2, on = i.id === sel; return `<g class="it" data-id="${i.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${i.kind === 'pic' ? 'Picture ' + esc(i.name) : 'Text ' + esc(i.text)}, ${cm(i)}. Arrow keys move it, plus and minus change the size.">${i.kind === 'pic' ? `<image href="${i.src}" x="${x}" y="${y}" width="${i.w}" height="${i.h}"/>` : `<text x="${i.x}" y="${i.y}" text-anchor="middle" dominant-baseline="central" textLength="${i.w}" lengthAdjust="spacingAndGlyphs" style='font:${fontCss(i.font, i.h / 1.1)};fill:${INK[i.ink][1]}'>${esc(i.text)}</text>`}<rect class="hit" x="${x}" y="${y}" width="${i.w}" height="${i.h}"/>${on ? `<rect class="sel" x="${x}" y="${y}" width="${i.w}" height="${i.h}"/><g class="gr"><circle class="grip" cx="${x + i.w}" cy="${y + i.h}" r="7"/><circle class="hit" cx="${x + i.w}" cy="${y + i.h}" r="20"/></g>` : ''}</g>`; }).join('') + guides;
+  if (had) art.querySelector(`[data-id="${had}"]`)?.focus(); $('undo').disabled = !past.length; $('redo').disabled = !next.length; facts();
+}
+function facts() { const i = cur(), n = $('note'); if (!i || !n) return; n.innerHTML = small(i) ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This picture will look blurry</p><p>Make it smaller, or use a larger file.</p></div></div>` : `<p class="q">${cm(i)}</p>`; }
+function panel() {
+  const i = cur(), p = $('panel'); if (!i) { p.innerHTML = `<p class="ui-muted">${items.length ? 'Press something on the bag to change it.' : 'Add text or a picture, then drag it where you want it.'}</p>`; return; }
+  p.innerHTML = (i.kind === 'txt' ? `<div class="ui-field"><label class="ui-label" for="txt">Text</label><input class="ui-input" id="txt" maxlength="24" autocomplete="off" value="${esc(i.text)}"></div><fieldset><legend class="ui-label">Letters</legend><div class="pickers">${picks('font', FONT, i.font, (k, v) => `<span style='font:${fontCss(k, 15)};line-height:22px'>${v[0]}</span>`)}</div></fieldset><fieldset><legend class="ui-label">Colour</legend><div class="pickers">${picks('ink', INK, i.ink, (k, v) => `<i style="background:${v[1]}"></i><span>${v[0]}</span>`, 'ink')}</div></fieldset>` : `<p class="ui-strong">${esc(i.name)}</p>`) + `<div id="note"></div><div class="acts"><button class="ui-btn ui-btn--icon" type="button" data-do="less" aria-label="Smaller"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" type="button" data-do="more" aria-label="Larger"><i data-ui-icon="plus"></i></button><button class="ui-btn" type="button" data-do="mid">Centre</button><button class="ui-btn ui-btn--ghost ui-btn--danger-quiet" type="button" data-do="del">Remove</button></div>`; facts();
+}
+function select(id) { if (sel !== id) { sel = id; panel(); } draw(); }
+function act(what) { const i = cur(); if (!i) return; remember(snap()); if (what === 'less') i.w /= 1.12; if (what === 'more') i.w *= 1.12; if (what === 'mid') i.x = A.x + A.w / 2; if (what === 'del') { items = items.filter(o => o !== i); sel = null; panel(); draw(); $('addt').focus(); return ui.say('Removed'); } clamp(i); draw(); }
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); });
+let typing = false; $('panel').addEventListener('input', e => { const i = cur(); if (e.target.id !== 'txt') return; if (!typing) { remember(snap()); typing = true; } const size = i.h; i.text = e.target.value; i.w = size / ratio(i); clamp(i); draw(); }); $('panel').addEventListener('focusout', () => typing = false);
+$('panel').addEventListener('change', e => { const i = cur(); if (!i || !['font', 'ink'].includes(e.target.name)) return; remember(snap()); const h = i.h; i[e.target.name] = e.target.value; if (e.target.name === 'font') i.w = h / ratio(i); clamp(i); draw(); });
+function step(from, to) { if (!from.length) return; to.push(snap()); items = JSON.parse(from.pop()); if (!cur()) sel = null; panel(); draw(); }
+$('undo').onclick = () => step(past, next); $('redo').onclick = () => step(next, past);
+document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); step(past, next); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); step(next, past); } });
+function put(i) { remember(snap()); i.id = 'i' + seq++; items.push(clamp(i)); sel = i.id; panel(); draw(); }
+$('addt').onclick = () => { put({ kind: 'txt', text: 'Your text', font: 'sans', ink: 'black', x: 200, y: items.length ? 370 : 300, w: 110 }); $('txt').focus(); $('txt').select(); };
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (!f.type.startsWith('image/')) return ui.toast('That is not a picture. Use a JPG or PNG file.', { kind: 'bad' }); const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => put({ kind: 'pic', name: f.name, src: rd.result, px: im.naturalWidth, r: im.naturalHeight / im.naturalWidth, x: 200, y: 290, w: 100 }); im.onerror = () => ui.toast('We could not open that picture. Try a JPG or PNG file.', { kind: 'bad' }); im.src = rd.result; }; rd.readAsDataURL(f); };
+const pt = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; }; let g = null;
+svg.addEventListener('pointerdown', e => { const el = e.target.closest('.it'); if (!el) return select(null); const id = el.dataset.id, size = !!e.target.closest('.gr'); select(id); art.querySelector(`[data-id="${id}"]`).focus({ preventScroll: true }); const i = cur(), p = pt(e); g = { size, dx: p[0] - i.x, dy: p[1] - i.y, x: i.x - i.w / 2, y: i.y - i.h / 2, was: snap(), moved: false }; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+svg.addEventListener('pointermove', e => { if (!g) return; const i = cur(), p = pt(e); g.moved = true; guides = ''; if (g.size) { i.w = Math.max(24, Math.min(p[0] - g.x, A.x + A.w - g.x, (A.y + A.h - g.y) / ratio(i))); i.h = i.w * ratio(i); i.x = g.x + i.w / 2; i.y = g.y + i.h / 2; } else { i.x = p[0] - g.dx; i.y = p[1] - g.dy; if (Math.abs(i.x - 200) < 5) { i.x = 200; guides = `<path class="guide" d="M200 ${A.y}v${A.h}"/>`; } } clamp(i); draw(); });
+['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { if (g?.moved && g.was !== snap()) remember(g.was); g = null; guides = ''; draw(); }));
+art.addEventListener('keydown', e => { const id = e.target.closest('.it')?.dataset.id; if (!id) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(id); } else if (d) { e.preventDefault(); if (sel !== id) select(id); const i = cur(), n = e.shiftKey ? 10 : 2; if (Date.now() - nudgeAt > 800) remember(snap()); nudgeAt = Date.now(); i.x += d[0] * n; i.y += d[1] * n; clamp(i); draw(); } else if (['+', '=', '-'].includes(e.key)) { select(id); act(e.key === '-' ? 'less' : 'more'); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); select(id); act('del'); } else if (e.key === 'Escape') select(null); });
+$('add').onclick = () => { const i = items.find(i => i.kind === 'txt' && (!i.text.trim() || cannot(i.text).length)); if (!items.length) { ui.say('Add text or a picture first'); $('panel').innerHTML = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>The bag is still empty. Add text or a picture first.</span></p>`; return $('addt').focus(); } if (i) { select(i.id); ui.toast(i.text.trim() ? `We cannot print ${cannot(i.text).join(' ')}` : 'One text is empty. Type something or remove it.', { kind: 'bad' }); return $('txt').focus(); } added(); };
+function added() { select(null); $('panel').hidden = $('buy').hidden = true; $('added').hidden = false; $('added').innerHTML = `<h2 class="h" tabindex="-1">Your bag is in the cart</h2><p class="q">${items.length} thing${items.length === 1 ? '' : 's'} printed, as you see it here. $48.00</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="cart">View cart</button><button class="ui-btn" type="button" id="edit">Change the design</button></div>`; $('added').querySelector('h2').focus(); ui.settle($('added')); $('cart').onclick = () => ui.toast('The cart opens here'); $('edit').onclick = () => { $('added').hidden = true; $('panel').hidden = $('buy').hidden = false; panel(); $('add').focus(); }; }
+if (ui.state !== 'empty') { items = [{ id: 'p', kind: 'pic', name: 'Flower.svg', src: FLOWER, px: 1200, r: 1, x: 200, y: 272, w: 104 }, { id: 't', kind: 'txt', text: 'Matilda', font: 'serif', ink: 'blue', x: 200, y: 362, w: 120 }].map(clamp); sel = 't'; }
+if (ui.state === 'blurry-picture') { Object.assign(items[0], { name: 'Holiday photo small.jpg', px: 240 }); sel = 'p'; } panel(); draw(); if (ui.state === 'added') added();
+</script>
+</body>
+</html>

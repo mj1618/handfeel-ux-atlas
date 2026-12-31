@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankey diagram</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+  /* this option */
+  .plot { height: 460px; touch-action: auto; } .plot.is-down { height: 520px; } .heads { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); margin-bottom: calc(-1 * var(--sp-2)); } .heads span:nth-child(2) { position: relative; } .plot.is-down ~ .heads, .heads[hidden] { display: none; }
+  .band { fill: color-mix(in oklab, var(--c1) 20%, var(--surface)); stroke: var(--surface); stroke-width: 1; } .has-path .band { fill: color-mix(in oklab, var(--text-muted) 13%, var(--surface)); } .band.is-on { fill: color-mix(in oklab, var(--c1) 38%, var(--surface)); } .part { fill: color-mix(in oklab, var(--c1) 72%, var(--surface)); pointer-events: none; }
+  .node { fill: var(--c1); cursor: pointer; } .has-path .node { fill: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); } .has-path .node-part, .has-path .node.is-chosen { fill: var(--c1); pointer-events: none; }
+  .lab { position: absolute; display: flex; gap: 6px; align-items: baseline; min-height: 28px; padding: 3px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; line-height: 20px; white-space: nowrap; cursor: pointer; translate: 0 -50%; } .lab b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .lab:hover { background: var(--wash-1); } .lab[aria-pressed="true"] { background: var(--wash-accent); }
+  .lab.is-first { translate: -100% -50%; } .is-down .lab { flex-direction: column; align-items: center; gap: 0; font-size: var(--fs-13); line-height: 18px; padding: 2px 4px; translate: -50% 0; } .is-down .lab.is-first { translate: -50% -100%; } .is-down .lab.is-mid { background: var(--surface); }
+  .said { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 32px; } .said p { flex: 1 1 260px; font-size: var(--fs-14); }
+  @media (max-width: 640px) { .plot.is-down { height: 500px; } .said { min-height: 64px; } .lab { min-height: 44px; justify-content: center; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1>Where orders come from and how they end</h1><p>1,140 orders in December 2026</p></div>
+    <span class="ui-segment" id="way" role="group" aria-label="Direction"><button type="button" data-value="right" aria-pressed="true">Left to right</button><button type="button" data-value="down" aria-pressed="false">Top down</button></span></header>
+  <div class="said"><p class="foot" id="foot" role="status"></p><button class="ui-btn ui-btn--sm" id="clear" type="button" hidden>Show all orders</button></div>
+  <div class="plot" id="plot"><svg aria-hidden="true"></svg><div id="labs" role="group" aria-label="Press a name to follow its orders"></div><div class="ui-chart__tip" hidden></div></div>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  function placeTip(tip, x, W, html, top = 4) { tip.hidden = false; tip.innerHTML = html; tip.style.top = `${top}px`; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+
+  /* this option */
+  const COLS = [['Search', 'Ads', 'Email', 'Social'], ['Bedding', 'Tableware', 'Lighting', 'Rugs'], ['Kept', 'Exchanged', 'Returned']], WORD = [(n) => `came from ${n}`, (n) => `were for ${n.toLowerCase()}`, (n) => `were ${n.toLowerCase()}`];
+  /* Orders by source and category; the ways they end follow. Every node, band and lit part is counted from these records. */
+  const COUNT = [[150, 140, 90, 40], [90, 60, 110, 50], [100, 80, 50, 30], [30, 50, 50, 20]], BACK = [.04, .04, .09, .13], SWAP = [.05, .04, .07, .03], FLOWS = COUNT.flatMap((row, s) => row.flatMap((n, c) => { const back = Math.round(n * BACK[c] * (s === 1 ? 2 : 1)), swap = Math.round(n * SWAP[c]); return [[s, c, 0, n - back - swap], [s, c, 1, swap], [s, c, 2, back]]; }));
+  const count = (...tests) => sum(FLOWS.filter((f) => tests.every(([k, v]) => f[k] === v)).map((f) => f[3])), ALL = count();
+  let way = ui.state === 'top-down' ? 'down' : null, chosen = ui.state === 'one-path' ? [2, 2] : null, nodes = [], bands = [];
+  const plot = $('#plot'), svg = $('svg', plot), tip = $('.ui-chart__tip'), labs = $('#labs'), same = (a, b) => a && a[0] === b[0] && a[1] === b[1], down = () => (way ?? (plot.clientWidth < 600 ? 'down' : 'right')) === 'down', num = (n) => n.toLocaleString('en-AU');
+  labs.innerHTML = COLS.map((c, k) => c.map((n, i) => `<button type="button" class="lab ${['is-first', 'is-mid', ''][k]}" data-k="${k}" data-i="${i}" aria-pressed="false">${n} <b>${num(count([k, i]))}</b></button>`).join('')).join('');
+  function draw() {
+    const W = plot.clientWidth; if (!W) return; const D = down(); plot.classList.toggle('is-down', D); plot.classList.toggle('has-path', !!chosen); const H = plot.clientHeight;
+    /* `along` runs from source to end, `across` holds the amounts. Top down only swaps the two. */
+    const along = D ? [48, H - 48] : [128, W - 138], size = D ? W : H, thick = 12, gaps = D ? [10, 10, clamp(W * .13, 46, 90)] : [16, 16, 40], one = Math.min(...COLS.map((c, k) => (size - gaps[k] * (c.length - 1) - (D ? 24 : 12)) / ALL)); nodes = []; bands = [];
+    COLS.forEach((c, k) => { let p = (size - ALL * one - gaps[k] * (c.length - 1)) / 2; c.forEach((name, i) => { const n = count([k, i]), h = n * one; nodes.push({ k, i, name, n, p, h, a: along[0] + (along[1] - along[0] - thick) * k / 2, out: p, in: p }); p += h + gaps[k]; }); });
+    const at = (k, i) => nodes.find((n) => n.k === k && n.i === i), pt = (a, p) => (D ? `${p.toFixed(1)} ${a.toFixed(1)}` : `${a.toFixed(1)} ${p.toFixed(1)}`), ribbon = (a0, p0, a1, p1, h) => { const m = (a0 + a1) / 2; return `M${pt(a0, p0)}C${pt(m, p0)} ${pt(m, p1)} ${pt(a1, p1)}L${pt(a1, p1 + h)}C${pt(m, p1 + h)} ${pt(m, p0 + h)} ${pt(a0, p0 + h)}z`; };
+    let s = '', lit = ''; for (const k of [0, 1]) COLS[k].forEach((_, i) => COLS[k + 1].forEach((_, j) => { const n = count([k, i], [k + 1, j]); if (!n) return; const from = at(k, i), to = at(k + 1, j), h = n * one, part = chosen ? count([k, i], [k + 1, j], chosen) : 0; bands.push({ from, to, n, part }); s += `<path class="band" data-b="${bands.length - 1}" d="${ribbon(from.a + thick, from.out, to.a, to.in, h)}"/>`; if (part) lit += `<path class="part" d="${ribbon(from.a + thick, from.out, to.a, to.in, part * one)}"/>`; from.out += h; to.in += h; }));
+    nodes.forEach((n) => { const part = chosen ? count([n.k, n.i], chosen) : 0, rect = (h, c) => `<rect class="${c}" data-k="${n.k}" data-i="${n.i}" rx="2" ${D ? `x="${n.p}" y="${n.a}" width="${h}" height="${thick}"` : `x="${n.a}" y="${n.p}" width="${thick}" height="${h}"`}/>`; lit += rect(n.h, 'node') + (part ? rect(part * one, 'node-part') : ''); });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s + lit;
+    $$('.lab', labs).forEach((b, x) => { const n = nodes[x], mid = n.p + n.h / 2, on = !!same(chosen, [n.k, n.i]), a = n.k === 0 ? n.a - (D ? 2 : 4) : n.a + thick + (D ? 2 : 4); b.style.left = `${D ? mid : a}px`; b.style.top = `${D ? a : mid}px`; b.setAttribute('aria-pressed', on); $('b', b).textContent = !chosen || on ? num(n.n) : n.k === chosen[0] ? '' : num(count([n.k, n.i], chosen)); });
+    /* Names never leave the picture, and names in one row never touch. */
+    if (D) COLS.forEach((_, k) => { const row = $$(`.lab[data-k="${k}"]`, labs); let left = 0; row.forEach((b) => { const w = b.offsetWidth / 2; let c = Math.max(parseFloat(b.style.left), left + w); b.style.left = `${c}px`; left = c + w; }); let right = W; [...row].reverse().forEach((b) => { const w = b.offsetWidth / 2, c = Math.min(parseFloat(b.style.left), right - w); b.style.left = `${c}px`; right = c - w; }); });
+    pick('way', D ? 'down' : 'right'); $('#clear').hidden = !chosen; $('#foot').innerHTML = say();
+  }
+  function say() {
+    if (!chosen) return 'Press a name to follow its orders from start to end.'; const [k, i] = chosen, n = count(chosen), other = k === 0 ? 2 : 0, best = COLS[other].map((name, j) => [name, count(chosen, [other, j]), j]), pct = (a, b) => `${Math.round(a / b * 100)}%`;
+    if (k === 0 || k === 1) return `<b>${num(n)} orders ${WORD[k](COLS[k][i])}.</b> ${num(count(chosen, [2, 2]))} of them came back (${pct(count(chosen, [2, 2]), n)}; all orders: ${pct(count([2, 2]), ALL)}).`;
+    const top = best.sort((a, b) => b[1] - a[1])[0]; return `<b>${num(n)} orders ${WORD[2](COLS[2][i])}.</b> ${pct(top[1], n)} of them came from ${top[0]}, which brings ${pct(count([0, top[2]]), ALL)} of all orders.`;
+  }
+  const choose = (k, i) => { chosen = same(chosen, [k, i]) ? null : [k, i]; tip.hidden = true; draw(); };
+  labs.addEventListener('click', (e) => { const b = e.target.closest('.lab'); if (b) choose(+b.dataset.k, +b.dataset.i); });
+  labs.addEventListener('keydown', (e) => { const b = e.target.closest('.lab'), k = +b.dataset.k, i = +b.dataset.i, D = down(), [dk, di] = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key] ?? [0, 0], [mk, mi] = D ? [di, dk] : [dk, di]; if (mk || mi) { e.preventDefault(); const k2 = clamp(k + mk, 0, 2); $(`.lab[data-k="${k2}"][data-i="${clamp(i + mi, 0, COLS[k2].length - 1)}"]`)?.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && chosen) { chosen = null; draw(); } });
+  svg.addEventListener('click', (e) => { const n = e.target.closest('.node'); if (n) choose(+n.dataset.k, +n.dataset.i); }); $('#clear').addEventListener('click', () => { const [k, i] = chosen; chosen = null; draw(); $(`.lab[data-k="${k}"][data-i="${i}"]`).focus(); });
+  plot.addEventListener('pointermove', (e) => { $$('.band.is-on').forEach((b) => b.classList.remove('is-on')); const el = e.target.closest?.('.band'); if (!el) { tip.hidden = true; return; } el.classList.add('is-on'); const b = bands[el.dataset.b], r = plot.getBoundingClientRect(), y = e.clientY - r.top; placeTip(tip, e.clientX - r.left, r.width, `<b>${b.from.name} to ${b.to.name.toLowerCase()}</b><div>Orders<b>${num(b.n)}</b></div>${chosen && b.part !== b.n ? `<div>${COLS[chosen[0]][chosen[1]]}<b>${num(b.part)}</b></div>` : ''}<p>${Math.round(b.n / b.from.n * 100)}% of ${b.from.name}</p>`, Math.max(4, y - 90)); });
+  plot.addEventListener('pointerleave', () => { tip.hidden = true; $$('.band.is-on').forEach((b) => b.classList.remove('is-on')); });
+  $('#way').addEventListener('ui:change', (e) => { way = e.detail.value; draw(); }); new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>

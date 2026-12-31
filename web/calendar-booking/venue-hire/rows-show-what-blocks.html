@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability rows that show what blocks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.big { font-size: 32px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lines { display: grid; gap: 8px; } .lines div { display: flex; justify-content: space-between; gap: 16px; } .lines dt { color: var(--text-muted); min-width: 0; } .lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; align-content: start; }
+.grid { display: grid; grid-template-columns: 172px minmax(0, 1fr); --u: calc(100% / var(--hours)); }
+.axis { grid-area: 1 / 2; position: relative; height: 28px; font-size: var(--fs-13); color: var(--text-muted); } .axis span { position: absolute; left: calc(var(--a) * 100%); transform: translateX(-50%); white-space: nowrap; } .axis span:first-child { transform: none; }
+.who { grid-column: 1; grid-row: calc(var(--i) + 2); display: grid; align-content: center; padding-right: 12px; border-top: 1px solid var(--line); min-width: 0; } .who small { color: var(--text-muted); font-size: var(--fs-13); }
+.lane { grid-column: 2; grid-row: calc(var(--i) + 2); position: relative; height: 68px; border-top: 1px solid var(--line); background-image: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px var(--u)); cursor: pointer; }
+.b { position: absolute; inset-block: 6px; left: calc(var(--a) * 100%); width: calc(var(--n) * 100%); border-radius: 6px; padding: 4px 8px; font-size: var(--fs-13); line-height: 18px; overflow: hidden; }
+.b.busy { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 46px repeat(var(--rows), minmax(0, 1fr)); }
+  .axis { grid-area: 2 / 1; height: auto; } .axis span, .axis span:first-child { left: 0; top: calc(var(--a) * 100%); transform: translateY(-50%); } .axis span:first-child { transform: none; }
+  .who { grid-row: 1; grid-column: calc(var(--i) + 2); border: 0; padding: 0 4px 6px; font-size: var(--fs-13); line-height: 18px; align-content: end; } .who small { display: none; }
+  .lane { grid-row: 2; grid-column: calc(var(--i) + 2); height: 510px; border: 0; border-left: 1px solid var(--line); background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--u)); }
+  .b { inset-inline: 3px; inset-block: auto; left: 3px; width: auto; top: calc(var(--a) * 100%); height: calc(var(--n) * 100%); padding: 3px 5px; }
+}
+.lane { height: 60px; } .band { position: absolute; z-index: 3; left: calc(var(--a) * 100%); width: calc(var(--n) * 100%); inset-block: 0; border: 2px solid var(--accent); border-radius: 8px; background: color-mix(in oklab, var(--accent) 10%, transparent); cursor: grab; touch-action: none; } .band:active { cursor: grabbing; } .band:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .band.bad { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 7%, transparent); }
+.cover { grid-column: 2; grid-row: 2 / span 3; position: relative; pointer-events: none; } .cover .band { pointer-events: auto; }
+.b.busy.hit { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); color: color-mix(in oklab, var(--bad) 70%, var(--text)); font-weight: 600; } .b.busy { cursor: pointer; }
+.who .ui-btn { justify-self: start; margin-left: -8px; }
+.verdict { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; min-height: 72px; } .verdict .big { font-size: 24px; line-height: 32px; } .verdict.bad .big { color: var(--bad); }
+.set { display: flex; flex-wrap: wrap; gap: 12px; } .set .ui-field { flex: 1 1 160px; max-width: 220px; }
+@media (max-width: 640px) { .grid { margin-inline: -4px; } .lane { height: 440px; } .cover { grid-row: 2; grid-column: 2 / span 3; } .band { left: 0; right: 0; width: auto; inset-block: auto; top: calc(var(--a) * 100%); height: calc(var(--n) * 100%); } .verdict { grid-template-columns: 1fr; min-height: 132px; align-content: start; } .verdict .ui-btn { width: 100%; } .set .ui-field { max-width: none; flex-basis: 100%; display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; } .set { gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <div class="ui-spread"><div><h1 class="ui-title">Presentation training</h1><p class="ui-muted">90 minutes on Thu 14 Jan</p></div></div>
+  <div class="set" id="set"></div>
+  <div class="verdict" id="verdict"><div aria-live="polite"><p class="big" id="v1"></p><p id="v2"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+  <div class="grid" id="grid" style="--hours:10;--rows:3"></div>
+  <p class="ui-small ui-muted">Drag the frame, or press a time. Arrow keys move it by half an hour.</p>
+</main>
+<script>
+// The same centre, rooms and prices in every option of this type
+const $ = (id) => document.getElementById(id);
+const ROOMS = { main: { name: 'Main Hall', fits: 180, day: 95, eve: 120 }, garden: { name: 'Garden Room', fits: 60, day: 55, eve: 70 }, meet: { name: 'Meeting Room 2', fits: 14, day: 32, eve: 40 } };
+const clock = (h) => { const m = Math.round(h * 60), H = Math.floor(m / 60) % 24, M = m % 60; return `${(H + 11) % 12 + 1}${M ? ':' + String(M).padStart(2, '0') : ''} ${H < 12 ? 'am' : 'pm'}`; };
+const span = (a, b) => `${clock(a)} to ${clock(b)}`;
+const hire = (r, a, b) => Math.max(0, Math.min(b, 18) - Math.min(a, 18)) * ROOMS[r].day + Math.max(0, b - Math.max(a, 18)) * ROOMS[r].eve;
+const cash = (n) => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const dayOf = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}`; };
+const times = (from, to, now) => { let s = ''; for (let h = from; h <= to; h += .5) s += `<option value="${h}"${h === now ? ' selected' : ''}>${clock(h)}</option>`; return s; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+// One need: a trainer, a room and a projector kit for 90 minutes. Busy hours per day, Mon 11 to Fri 15 Jan 2027
+const LEN = 1.5, DAYS = ['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15'];
+const THINGS = { ana: ['Ana Duarte', 'person'], tom: ['Tom Becker', 'person'], meet: ['Meeting Room 2', 'room'], garden: ['Garden Room', 'room'], kit1: ['Projector kit 1', 'gear'], kit2: ['Projector kit 2', 'gear'] };
+const BUSY = { ana: [[[8, 12]], [[8, 18]], [[13, 18]], [[8, 11], [15, 16]], [[12, 14]]], tom: [[[10, 15]], [[8, 18]], [[8, 18]], [[13, 18]], [[8, 18]]], garden: [[[9, 13]], [], [[8, 10]], [[8, 9.5], [16, 18]], [[8, 12]]], meet: [[[14, 18]], [[9, 11]], [[12, 14]], [[9, 13]], [[13, 16]]], kit1: [[[8, 13]], [], [[10, 12]], [[10, 12]], [[8, 18]]], kit2: [[[8, 18]], [], [[8, 18]], [[8, 18]], [[8, 11]]] };
+const clashOf = (k, d, a) => BUSY[k][d].find(([x, y]) => a < y && a + LEN > x);
+const kinds = (t) => Object.keys(THINGS).filter((k) => THINGS[k][1] === t);
+const START = 8, SPAN = 10, D = 3, frac = (h) => (h - START) / SPAN, KIND = { person: 'Trainer', room: 'Room', gear: 'Equipment' }, ROLE = Object.keys(KIND);
+const pick = { person: 'ana', room: 'meet', gear: 'kit1' }; let a = 11, booked = false;
+$('set').innerHTML = ROLE.map((t) => `<div class="ui-field"><label class="ui-label" for="p-${t}">${KIND[t]}</label><span class="ui-select"><select id="p-${t}">${kinds(t).map((k) => `<option value="${k}">${THINGS[k][0]}</option>`).join('')}</select></span></div>`).join('');
+const blocks = (at, p = pick) => ROLE.filter((t) => clashOf(p[t], D, at));
+function next(from) { const l = []; for (let h = START; h + LEN <= START + SPAN; h += .5) if (!blocks(h).length) l.push(h); return l.find((h) => h > from) ?? l.at(-1) ?? null; }
+// Who could stand in: only the ones that would make this time work or remove this block
+const standIn = (t) => kinds(t).find((k) => k !== pick[t] && !clashOf(k, D, a));
+function frame() { let h = '<div class="axis" aria-hidden="true">'; for (let t = START; t < START + SPAN; t += 2) h += `<span style="--a:${frac(t)}">${clock(t)}</span>`; h += '</div>';
+  ROLE.forEach((t, i) => { h += `<div class="who" style="--i:${i}" data-t="${t}"><b></b><small></small></div><div class="lane" style="--i:${i}" data-lane="${t}"></div>`; });
+  $('grid').innerHTML = h + `<div class="cover"><div class="band" id="band" tabindex="0" role="slider" aria-label="Time of the training" aria-valuemin="8" aria-valuemax="16.5" style="--n:${LEN / SPAN}"></div></div>`; }
+function draw() { const bad = blocks(a), n = next(a);
+  ROLE.forEach((t) => { const k = pick[t], who = document.querySelector(`[data-t="${t}"]`); $('p-' + t).value = k; who.querySelector('b').textContent = THINGS[k][0]; who.querySelector('small').textContent = bad.includes(t) ? 'Busy then' : 'Free';
+    document.querySelector(`[data-lane="${t}"]`).innerHTML = BUSY[k][D].map(([x, y]) => `<div class="b busy${bad.includes(t) && a < y && a + LEN > x ? ' hit' : ''}" style="--a:${frac(x)};--n:${(y - x) / SPAN}">Busy</div>`).join(''); });
+  const band = $('band'); band.style.setProperty('--a', frac(a)); band.classList.toggle('bad', !!bad.length); band.setAttribute('aria-valuenow', a); band.setAttribute('aria-valuetext', `${span(a, a + LEN)}, ${bad.length ? 'blocked by ' + bad.map((t) => THINGS[pick[t]][0]).join(' and ') : 'all free'}`);
+  $('verdict').classList.toggle('bad', !!bad.length); $('v1').textContent = booked ? `Booked for ${clock(a)}` : bad.length ? `${clock(a)} does not work` : `${span(a, a + LEN)} works`;
+  if (bad.length) { const s = bad.map((t) => [t, standIn(t)]); $('v2').innerHTML = s.map(([t, k]) => { const [x, y] = clashOf(pick[t], D, a); return `${THINGS[pick[t]][0]} is busy ${span(x, y)}.${k ? ` <button class="ui-link" style="min-height:24px" data-use="${k}" data-kind="${t}">Use ${THINGS[k][0]}</button>` : ''}`; }).join('<br>'); }
+  else $('v2').textContent = booked ? `${ROLE.map((t) => THINGS[pick[t]][0]).join(', ')}.` : 'All three are free.';
+  $('go').textContent = booked ? 'Cancel booking' : bad.length ? (n == null ? 'No time fits today' : `${n > a ? 'Next' : 'Last'} time that fits: ${clock(n)}`) : 'Book all three'; $('go').setAttribute('aria-disabled', String(bad.length > 0 && n == null)); $('go').classList.toggle('ui-btn--primary', !booked); }
+const set = (h) => { const v = Math.min(START + SPAN - LEN, Math.max(START, Math.round(h * 2) / 2)); if (v !== a || booked) { booked = false; a = v; draw(); } };
+const upright = () => matchMedia('(max-width: 640px)').matches, at = (e) => { const r = document.querySelector('.cover').getBoundingClientRect(); return START + (upright() ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width) * SPAN; };
+frame();
+$('band').addEventListener('pointerdown', (e) => { if (e.button) return; const from = at(e) - a; $('band').setPointerCapture(e.pointerId); $('band').onpointermove = (m) => set(at(m) - from); });
+['pointerup', 'pointercancel'].forEach((t) => $('band').addEventListener(t, () => { $('band').onpointermove = null; }));
+$('grid').addEventListener('click', (e) => { if (e.target.closest('.lane')) { set(at(e) - LEN / 2); $('band').focus({ preventScroll: true }); } });
+$('band').addEventListener('keydown', (e) => { const s = { ArrowLeft: -.5, ArrowUp: -.5, ArrowRight: .5, ArrowDown: .5 }[e.key]; if (s) { e.preventDefault(); set(a + s); } else if (e.key === 'Home') { e.preventDefault(); set(START); } else if (e.key === 'End') { e.preventDefault(); set(START + SPAN); } });
+$('go').onclick = () => { if ($('go').getAttribute('aria-disabled') === 'true') return; if (booked) booked = false; else if (blocks(a).length) a = next(a); else booked = true; draw(); ui.settle($('verdict')); };
+$('v2').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (b) { pick[b.dataset.kind] = b.dataset.use; draw(); $('go').focus(); } });
+ROLE.forEach((t) => $('p-' + t).addEventListener('change', (e) => { pick[t] = e.target.value; booked = false; draw(); }));
+if (ui.state === 'fits') a = 13; if (ui.state === 'booked') { a = 13; booked = true; } if (ui.state === 'never') { pick.gear = 'kit2'; }
+draw();
+</script>
+</body>
+</html>

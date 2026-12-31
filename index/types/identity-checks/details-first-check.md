@@ -81,3 +81,4 @@ One column. Number keys for the date. Buttons in full width.
 - [Share from a digital ID](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/digital-id-wallet.md): Your ID app sends only the facts asked for, after you agree with face or PIN.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- Alternative to [Seller registration in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/seller-registration-steps.md) in Becoming a seller: Five short steps, from business to papers, then a date for the answer.

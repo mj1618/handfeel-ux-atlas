@@ -82,3 +82,4 @@ Two narrow columns. The box is replaced by a New note button at the lower right 
 - [Notes list and editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/list-and-note.md): All notes in a list on the left, newest first; the one you choose opens beside it, ready to edit.
 - [Checklist in a note](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/checklist-in-a-note.md): Lines in a note get tick boxes. Ticked ones are crossed out and move down.
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- Alternative to [Sticky notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-snippets/sticky-notes.md) in Text snippets and quick notes: Coloured notes that lie on the desktop or board; drag them, fold them, throw them away.

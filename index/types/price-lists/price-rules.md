@@ -79,3 +79,4 @@ The price goes under the rule, switch and menu stay on the right. The dialog com
 - [Price check](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists/price-check.md): Pick customer, product, cases and date; see the price and why it is that one.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Discount form with summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/discount-form.md) in Discounts and gift cards: Fill in the rule on the left; one sentence on the right says what shoppers get.
+- Alternative to [Main settings with exceptions per region](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/main-settings-with-region-exceptions.md) in Becoming a seller: Regions follow the main settings; what you change for one is marked as its own.

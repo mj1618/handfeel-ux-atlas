@@ -90,6 +90,7 @@ On a person's own phone there is no list and no PIN: it opens on the personal sc
 - watch: At the door: "Clock in at the workshop?" with one press. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/confirmations-on-watch/)
 - voice: "Clock me in", with the voice or a code as proof.
 - Equivalent to [Employee self-service home](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
+- Equivalent to [Today's attendance list](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/todays-attendance-list.md) in Attendance and staff activity: Late people stand on top with a Call button; everybody who is in follows as a quiet list.
 
 ## Also consider
 

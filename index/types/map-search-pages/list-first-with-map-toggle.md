@@ -93,7 +93,7 @@ The switch becomes a dark round-ended button at the bottom centre: "Map", then "
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Map with bottom sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/map-with-bottom-sheet.md): The map fills the screen. Pull a sheet up from the bottom for the list.
 - Alternative to [Property search with cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/property-cards-and-search.md) in Property and rental listings: search and pages: Suburb, type, rent and bedrooms in a bar; every home is a card with picture, price and rooms.
-- Alternative to [Marketplace feed near you](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms/nearby-feed.md) in Selling something: The newest things within a few kilometres, with distance on each and no search needed.
+- Alternative to [Pick-up point list by distance](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/pickup-point-list.md) in Pick-up points and drop-off: Shops and lockers near your postcode, nearest first, with the one from last time on top.
 
 ## Tested by agents, not by people
 

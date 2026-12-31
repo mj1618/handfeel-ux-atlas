@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; height: 320px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .mark { font: var(--fw-medium) 13px var(--font-ui); fill: var(--text); } .cross { stroke: var(--text); shape-rendering: crispEdges; } .is-now { fill: var(--text); font-weight: 600; }
+  .ui-chart__tip { z-index: 3; max-width: calc(100% - 8px); } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } }
+
+  /* this option */
+  .grid { position: relative; --name: 190px; --end: 76px; } .row { display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--end); align-items: center; min-height: 38px; } .name { padding: 4px var(--sp-3) 4px 28px; overflow-wrap: anywhere; } .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); } .pct.is-low { color: var(--text); font-weight: var(--fw-strong); }
+  .top { text-align: right; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .top + .row:not(:has(.track)) { margin-top: -20px; } .group { margin-top: var(--sp-2); } .group .name { padding-left: 0; } .fold { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 4px 8px 4px 2px; min-height: 32px; border-radius: var(--r-sm); color: var(--text); font: inherit; font-weight: var(--fw-strong); cursor: pointer; text-align: left; } .fold:hover { background: var(--wash-1); } .fold svg { transition: rotate var(--dur-2) var(--ease-out); } .fold[aria-expanded="false"] svg { rotate: -90deg; }
+  .track { position: relative; height: 26px; border-radius: 4px; overflow: hidden; touch-action: pan-y; } .track:focus-visible { overflow: visible; outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg { position: absolute; top: 0; bottom: 0; min-width: 4px; padding: 0 8px; box-sizing: border-box; overflow: hidden; white-space: nowrap; font-size: var(--fs-12); line-height: 26px; box-shadow: inset 1px 0 var(--surface); } .seg.is-thin { padding: 0; } .seg.is-on { box-shadow: inset 0 0 0 2px var(--text); }
+  .ok { background: color-mix(in oklab, var(--good) 22%, var(--surface)); color: var(--text); } .slow { background: var(--warn); color: var(--surface); } .down { background: var(--bad); color: var(--surface); } .off { background: var(--surface-2); color: var(--text-muted); } .lost { background: repeating-linear-gradient(45deg, var(--surface) 0 4px, var(--line-field) 4px 5px); }
+  .lost span { background: var(--surface); padding: 0 4px; } .axis { position: relative; height: 24px; margin: 4px var(--end) 0 var(--name); color: var(--text-muted); font-size: var(--fs-12); } .axis span { position: absolute; translate: -50% 0; white-space: nowrap; } .axis .at { background: var(--strong); color: var(--on-strong); padding: 0 6px; border-radius: 4px; z-index: 1; }
+  .line { position: absolute; top: 0; bottom: 24px; width: 1px; background: var(--text); pointer-events: none; z-index: 1; } .line.is-now { background: var(--line-field); }
+  .ui-legend i { width: 14px; height: 14px; border-radius: 3px; box-shadow: none; } .ui-legend li::before { display: none; }
+  @media (max-width: 640px) { .grid { --name: 0px; --end: 0px; } .row { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: var(--sp-2); } .row .track { grid-area: 2 / 1 / 3 / 3; } .name { padding: 0; } .track { height: 30px; } .seg { line-height: 30px; } .fold { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="title"></h1><p id="sub"></p></div>
+    <span class="ui-segment" id="span" role="group" aria-label="Period"><button type="button" data-value="day" aria-pressed="true">24 hours</button><button type="button" data-value="week" aria-pressed="false">7 days</button></span></header>
+  <div class="grid" id="grid"></div>
+  <ul class="ui-legend" id="legend"></ul>
+</main>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n)), sum = (a) => a.reduce((t, v) => t + v, 0);
+  const whole = (n) => Math.abs(Math.round(n)).toLocaleString('en-AU'), dollars = (n) => `${Math.round(n) < 0 ? '−' : ''}$${whole(n)}`;
+  const pick = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+  const M3 = ui.date.MONTHS.map((m) => m.slice(0, 3)), D3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], TODAY = ui.date.today(), ago = (n) => ui.date.addDays(TODAY, -n);
+  const short = (d) => `${d.getDate()} ${M3[d.getMonth()]}`, long = (d) => `${D3[d.getDay()]} ${short(d)}`;
+  function placeTip(tip, x, W, html, top = 4) { tip.hidden = false; tip.innerHTML = html; tip.style.top = `${top}px`; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+
+  /* this option */
+  const GROUPS = [['Online store', ['Shop pages', 'Checkout', 'Stock sync']], ['City shop', ['Till 1', 'Till 2', 'Card terminal']], ['Warehouse', ['Label printer', 'Hand scanners']]], NAME = { ok: 'Working', slow: 'Slow', down: 'Down', off: 'Switched off', lost: 'Not known' }, RANK = ['off', 'ok', 'lost', 'slow', 'down'];
+  /* Hours since Tuesday 22 December 00:00. It is Monday 28 December, 2:40 pm. */
+  const START = ago(6), NOW = 6 * 24 + 14 + 40 / 60, OPEN = [0, 1, 2, 6].map((d) => [d * 24 + 8.5, d * 24 + 18]);
+  const EVENTS = { 'Shop pages': [['slow', 38.2, 39.1], ['slow', 153.2, 153.9]], Checkout: [['down', 62.4, 63.6], ['slow', 153.1, 153.4], ['down', 153.4, 154.25]], 'Stock sync': [['down', 98, 103.5], ['slow', 144, 146.6]], 'Till 1': [], 'Till 2': [['lost', 153, 155.5]], 'Card terminal': [['slow', 34, 36], ['down', 157.2, NOW]], 'Label printer': [['down', 60.5, 61.8]], 'Hand scanners': [['slow', 154, 155.25]] };
+  if (ui.state === 'all-working') for (const k in EVENTS) EVENTS[k] = [];
+  const shop = GROUPS[1][1], join = (list) => list.reduce((a, s) => { const l = a.at(-1); if (l && l[0] === s[0] && Math.abs(l[2] - s[1]) < 1e-6) l[2] = s[2]; else a.push([...s]); return a; }, []);
+  function states(name) { const cuts = new Set([0, NOW]), ev = EVENTS[name], night = shop.includes(name); ev.forEach(([, a, b]) => cuts.add(a).add(b)); if (night) OPEN.flat().forEach((t) => t < NOW && cuts.add(t)); const c = [...cuts].sort((a, b) => a - b); return join(c.slice(0, -1).map((a, i) => { const m = (a + c[i + 1]) / 2; return [ev.find(([, p, q]) => m > p && m < q)?.[0] ?? (night && !OPEN.some(([p, q]) => m > p && m < q) ? 'off' : 'ok'), a, c[i + 1]]; })); }
+  const SEGS = Object.fromEntries(GROUPS.flatMap(([, l]) => l).map((n) => [n, states(n)]));
+  /* A folded group shows the worst state of its members at each moment. */
+  const worst = (names) => { const c = [...new Set(names.flatMap((n) => SEGS[n].flatMap(([, a, b]) => [a, b])))].sort((a, b) => a - b); return join(c.slice(0, -1).map((a, i) => { const m = (a + c[i + 1]) / 2; return [RANK[Math.max(...names.map((n) => RANK.indexOf(SEGS[n].find(([, p, q]) => m >= p && m < q)[0])))], a, c[i + 1]]; })); };
+  let span = ui.state === 'seven-days' ? 'week' : 'day', shut = new Set(ui.state === 'groups-folded' ? GROUPS.map(([n]) => n) : []), rows = [], cur = 0;
+  const grid = $('#grid'), from = () => (span === 'day' ? NOW - 24 : 0), to = () => NOW, X = (t) => (t - from()) / (to() - from()) * 100;
+  const clock = (t) => { const m = Math.round((t % 24) * 60) % 1440, h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, day = (t) => long(ui.date.addDays(START, Math.floor(t / 24 + 1e-6))), when = (t) => (span === 'day' ? `${t < 144 ? 'Sun ' : ''}${clock(t)}` : `${day(t)}, ${clock(t)}`), took = (h) => { const m = Math.round(h * 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const text = (n, [s, a, b]) => `${NAME[s]}, ${b === NOW ? `since ${when(a)}` : `${when(a)} to ${when(b)}`}, ${took(b - a)}`;
+  function draw() {
+    const W = grid.clientWidth; if (!W) return; const phone = matchMedia('(max-width: 640px)').matches, wide = W - (phone ? 0 : 266); rows = [];
+    const row = (name, segs, group) => { const k = rows.length, view = segs.filter(([, a, b]) => b > from()).map(([s, a, b]) => [s, Math.max(a, from()), b]); rows.push({ name, view }); const due = sum(view.filter(([s]) => s !== 'off' && s !== 'lost').map(([, a, b]) => b - a)), ok = sum(view.filter(([s]) => s === 'ok' || s === 'slow').map(([, a, b]) => b - a)), pct = due ? ok / due * 100 : 0, w = (a, b) => (X(b) - X(a)) / 100 * wide;
+      return `<div class="row${group ? ' group' : ''}"><span class="name">${group ? `<button class="fold" type="button" aria-expanded="false" data-g="${esc(name)}">${ui.icon('chevron-down', 'sm')}${esc(name)}</button>` : esc(name)}</span><div class="track" data-k="${k}">${view.map(([s, a, b]) => `<div class="seg ${s}${w(a, b) < 20 ? ' is-thin' : ''}" style="left:${X(a)}%;width:${X(b) - X(a)}%">${w(a, b) > NAME[s].length * 7 + 18 ? `<span>${NAME[s]}</span>` : ''}</div>`).join('')}</div><span class="pct${pct < 95 ? ' is-low' : ''}">${pct === 100 ? '100' : Math.min(99.9, pct).toFixed(1)}%</span></div>`; };
+    const marks = span === 'day' ? (wide < 520 ? [-6, 0, 6, 12] : [-9, -6, -3, 0, 3, 6, 9, 12]).map((h) => [144 + h, h ? `${(h + 24) % 12 || 12} ${(h + 24) % 24 < 12 ? 'am' : 'pm'}` : 'Mon 28 Dec']) : [...Array(7)].map((_, d) => [Math.min(d * 24 + 12, NOW - 7), wide < 520 ? D3[ui.date.addDays(START, d).getDay()] : day(d * 24)]);
+    grid.innerHTML = `<div class="top">Time up</div>` + GROUPS.map(([g, l]) => (shut.has(g) ? row(g, worst(l), true) : `<div class="row group"><span class="name"><button class="fold" type="button" aria-expanded="true" data-g="${esc(g)}">${ui.icon('chevron-down', 'sm')}${esc(g)}</button></span></div>${l.map((n) => row(n, SEGS[n])).join('')}`)).join('') + `<div class="axis">${marks.map(([t, n]) => `<span style="left:${X(t)}%">${n}</span>`).join('')}<span class="at" hidden></span></div><div class="line" hidden></div><div class="ui-chart__tip" hidden></div>`;
+    cur = Math.min(cur, rows.length - 1); $$('.track', grid).forEach((el, k) => { el.setAttribute('role', 'slider'); el.tabIndex = k === cur ? 0 : -1; el.setAttribute('aria-label', rows[k].name); el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', rows[k].view.length); value(el, k, rows[k].view.length - 1); });
+    const bad = GROUPS.flatMap(([, l]) => l).filter((n) => SEGS[n].at(-1)[0] === 'down'); $('#title').textContent = bad.length ? `${bad.join(' and ')} ${bad.length > 1 ? 'are' : 'is'} down` : 'Everything is working'; $('#sub').textContent = bad.length ? `Since ${clock(SEGS[bad[0]].at(-1)[1])}, now 2:40 pm` : 'Monday 28 December, now 2:40 pm'; pick('span', span);
+    const used = RANK.filter((s) => rows.some((r) => r.view.some((v) => v[0] === s))); $('#legend').innerHTML = ['ok', 'slow', 'down', 'off', 'lost'].filter((s) => used.includes(s)).map((s) => `<li><i class="${s}"></i>${NAME[s]}</li>`).join('');
+  }
+  const value = (el, k, i) => { el.dataset.i = i; el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', text(rows[k].name, rows[k].view[i])); };
+  function show(k, i, t) {
+    $$('.seg.is-on', grid).forEach((s) => s.classList.remove('is-on')); const tip = $('.ui-chart__tip', grid), line = $('.line', grid), at = $('.at', grid); if (k === null) { tip.hidden = line.hidden = at.hidden = true; return; }
+    const el = $$('.track', grid)[k], seg = rows[k].view[i], r = el.getBoundingClientRect(), o = grid.getBoundingClientRect(), x = r.left - o.left + X(t ?? (seg[1] + seg[2]) / 2) / 100 * r.width; el.children[i].classList.add('is-on'); value(el, k, i);
+    line.hidden = t === undefined; line.style.left = `${x}px`; at.hidden = t === undefined; at.style.left = `${clamp(X(t ?? 0), 5, 95)}%`; at.textContent = when(t ?? 0);
+    placeTip(tip, x, o.width, `<b>${esc(rows[k].name)}: ${NAME[seg[0]].toLowerCase()}</b><p>${when(seg[1])} to ${seg[2] === NOW ? 'now' : when(seg[2])}</p><div>${seg[2] === NOW ? 'So far' : 'Lasted'}<b>${took(seg[2] - seg[1])}</b></div>`); const y = r.bottom - o.top + 6; tip.style.top = `${y + tip.offsetHeight > o.height + 40 ? r.top - o.top - tip.offsetHeight - 6 : y}px`;
+  }
+  /* A stretch of two minutes is hard to hit: within 6 px the nearest short one wins. */
+  function hit(el, px) { const k = +el.dataset.k, W = el.clientWidth, t = from() + px / W * (to() - from()), v = rows[k].view, near = 6 / W * (to() - from()); const small = v.findIndex(([, a, b]) => b - a < near * 2 && t > a - near && t < b + near); return [k, small >= 0 ? small : v.findIndex(([, a, b]) => t >= a && t < b), t]; }
+  const point = (e) => { const el = e.target.closest?.('.track'); if (!el) return show(null); const [k, i, t] = hit(el, clamp(e.clientX - el.getBoundingClientRect().left, 0, el.clientWidth - 1)); i < 0 ? show(null) : show(k, i, t); };
+  grid.addEventListener('pointermove', point); grid.addEventListener('pointerdown', point); grid.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(null); }); document.addEventListener('pointerdown', (e) => { if (!grid.contains(e.target)) show(null); });
+  grid.addEventListener('focusin', (e) => { const el = e.target.closest('.track'); if (el?.matches(':focus-visible')) show(+el.dataset.k, +el.dataset.i); }); grid.addEventListener('focusout', () => show(null));
+  grid.addEventListener('keydown', (e) => {
+    const el = e.target.closest('.track'); if (!el) return; const k = +el.dataset.k, i = +el.dataset.i, n = rows[k].view.length - 1, side = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: n }[e.key], up = { ArrowUp: k - 1, ArrowDown: k + 1 }[e.key];
+    if (side !== undefined) { e.preventDefault(); show(k, clamp(side, 0, n)); } else if (up !== undefined) { e.preventDefault(); const all = $$('.track', grid), next = all[clamp(up, 0, all.length - 1)], [, a, b] = rows[k].view[i], j = rows[+next.dataset.k].view.findIndex(([, p, q]) => (a + b) / 2 >= p && (a + b) / 2 < q); all.forEach((x) => { x.tabIndex = x === next ? 0 : -1; }); cur = +next.dataset.k; next.dataset.i = Math.max(0, j); next.focus(); show(cur, Math.max(0, j)); } else if (e.key === 'Escape') show(null);
+  });
+  grid.addEventListener('click', (e) => { const b = e.target.closest('.fold'); if (!b) return; const g = b.dataset.g; shut.has(g) ? shut.delete(g) : shut.add(g); draw(); $(`.fold[data-g="${g}"]`).focus(); });
+  $('#span').addEventListener('ui:change', (e) => { span = e.detail.value; draw(); }); let was = 0; new ResizeObserver(() => { if (grid.clientWidth !== was) { was = grid.clientWidth; draw(); } }).observe(grid);
+</script>
+</body>
+</html>

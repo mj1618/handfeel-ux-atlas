@@ -78,3 +78,4 @@ The figure, the choice and the limit stand in three rows. Only stretches of 6 da
 - [Goal, limit or average line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-legends-tooltips/goal-line.md) in Chart legends, tooltips and goal lines: A named line across the chart shows what reached the goal and what did not.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
 - [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/shaded-periods.md): Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
+- Alternative to [Normal range behind a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/normal-range-behind-a-line.md) in Chart tools and marks: A grey band shows what is usual for this weekday and hour, behind today’s line.

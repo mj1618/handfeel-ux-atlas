@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odometer mileage log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.line { display: grid; grid-template-columns: 150px 150px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: end; }
+#res { grid-column: 1 / -1; order: 1; }
+.res { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: baseline; min-height: 32px; margin: 0; }
+.res strong { font-size: var(--fs-24); line-height: var(--lh-24); font-variant-numeric: tabular-nums; }
+h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.head { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); justify-content: space-between; align-items: baseline; }
+.gap td { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+.gapbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+@media (max-width: 720px) { #res { order: 0; } .line { grid-template-columns: repeat(2, minmax(0, 1fr)); } .line .w, .line .b { grid-column: 1 / -1; } .line .b .ui-btn { width: 100%; } .gapbar .ui-row { width: 100%; } .gapbar .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:940px;margin-inline:auto">
+  <form class="ui-stack" id="f" novalidate>
+    <h1>White van, 1KP 4QT</h1>
+    <div class="line">
+      <div class="ui-field"><label class="ui-label" for="a">Start</label><input class="ui-input ui-input--num" id="a" inputmode="numeric" aria-describedby="res"></div>
+      <div class="ui-field"><label class="ui-label" for="b">End</label><input class="ui-input ui-input--num" id="b" inputmode="numeric" aria-describedby="res"></div>
+      <div class="ui-field w"><label class="ui-label" for="why">What for</label><input class="ui-input" id="why" placeholder="Visit Harbour Bakery"></div>
+      <div id="res" aria-live="polite"></div>
+      <div class="b"><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add trip</button></div>
+    </div>
+  </form>
+  <section class="ui-stack ui-stack--sm" id="book">
+    <div class="head"><h2 class="ui-heading" style="margin:0">December</h2><p class="ui-muted" id="tot" style="margin:0"></p></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Day</th><th>What for</th><th class="is-num">Start</th><th class="is-num">End</th><th class="is-num">Distance</th><th class="is-num">Claim</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const day = iso => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const RATE = .88;
+const km = n => `${n.toFixed(1)} km`;
+
+let log, seq = 9;
+const n0 = n => n.toLocaleString('en-AU');
+const last = () => log.length ? log[0].b : null;
+const read = id => { const t = $(id).value.replace(/[\s,.]/g, ''); return /^\d+$/.test(t) ? +t : null; };
+/* only the last digits typed? take the front from the start reading */
+function endOf(a) {
+  const t = $('b').value.replace(/[\s,.]/g, ''); if (!/^\d+$/.test(t)) return null;
+  if (a === null || t.length >= String(a).length || t.length < 2) return +t;
+  const m = 10 ** t.length; let v = Math.floor(a / m) * m + +t; if (v < a) v += m; return v;
+}
+function look() {
+  const a = read('a'), b = endOf(a), l = last(); let h = '', bad = '';
+  $('add').disabled = false;
+  if (a !== null && l !== null && a < l) bad = `The last trip ended at ${n0(l)}. The start cannot be lower.`;
+  else if (a !== null && b !== null && b < a) bad = `The end is ${n0(a - b)} km below the start. Check both readings.`;
+  if (bad) h = `<p class="ui-error" style="margin:0">${ui.icon('alert', 'sm')}<span>${bad}</span></p>`;
+  else if (a !== null && b !== null && b > a) h = `<p class="res"><strong>${n0(b - a)} km</strong><span>${ui.money((b - a) * RATE)}</span>${$('b').value.replace(/\D/g, '').length < String(b).length ? `<span class="ui-muted">Ends at ${n0(b)}</span>` : ''}${b - a > 600 ? '<span>That is far for one trip. Is the end right?</span>' : ''}</p>`;
+  else h = `<p class="res ui-muted">${a === null ? 'Read the odometer before you leave.' : 'Type the end reading. The last three digits are enough.'}</p>`;
+  $('res').innerHTML = h; $('add').textContent = a !== null && !$('b').value ? 'Save the start' : 'Add trip';
+  return { a, b, bad };
+}
+function draw() {
+  $('book').hidden = !log.length;
+  const work = log.filter(t => t.work).reduce((s, t) => s + t.b - t.a, 0), all = log.length ? log[0].b - log.at(-1).a : 0;
+  $('tot').innerHTML = `<b style="color:var(--text)">${n0(work)} km for work, ${ui.money(work * RATE)}</b>${all ? `, ${Math.round(work / all * 100)}% of all driving` : ''}`;
+  $('tb').innerHTML = log.map((t, i) => {
+    const before = log[i + 1], miss = before && t.a > before.b ? t.a - before.b : 0;
+    return `<tr><td data-m="meta" class="ui-num">${day(t.iso)}</td><td data-m="title">${ui.escape(t.why)}</td><td class="is-num">${n0(t.a)}</td><td class="is-num">${n0(t.b)}</td><td class="is-num" data-m="end">${n0(t.b - t.a)} km</td><td class="is-num" data-m="meta-end">${t.work ? ui.money((t.b - t.a) * RATE) : '<span class="ui-muted">Private</span>'}</td></tr>` +
+      (miss ? `<tr class="gap"><td colspan="6" data-m="title"><div class="gapbar"><span><b>${n0(miss)} km are missing</b> between ${n0(before.b)} and ${n0(t.a)}</span><span class="ui-row"><button class="ui-btn ui-btn--sm" data-gap="${i}" data-as="private">Private driving</button><button class="ui-btn ui-btn--sm" data-gap="${i}" data-as="work">Add a work trip</button></span></div></td></tr>` : '');
+  }).join('');
+}
+function next() { $('a').value = last() === null ? '' : n0(last()); $('b').value = ''; $('why').value = ''; look(); }
+$('f').addEventListener('input', look);
+$('b').addEventListener('change', () => { const b = endOf(read('a')); if (b !== null) ui.write($('b'), n0(b)); look(); });
+$('a').addEventListener('change', () => { const a = read('a'); if (a !== null) ui.write($('a'), n0(a)); look(); });
+let hole = null;
+$('f').onsubmit = e => {
+  e.preventDefault(); const { a, b, bad } = look();
+  if (bad) return $(/start cannot/.test(bad) ? 'a' : 'b').focus();
+  if (a === null) return $('a').focus();
+  if (b === null) { ui.toast(`Start saved: ${n0(a)}. Come back for the end.`); $('b').focus(); return; }
+  if (b === a) return $('b').focus();
+  if (!$('why').value.trim()) { $('res').insertAdjacentHTML('beforeend', `<p class="ui-error" style="margin:0">${ui.icon('alert', 'sm')}<span>Say what the trip was for</span></p>`); return $('why').focus(); }
+  const t = { id: ++seq, iso: '2026-12-28', a, b, why: $('why').value.trim(), work: true }; log.unshift(t); draw(); next(); $('b').focus();
+  ui.toast(`${n0(b - a)} km added, ${ui.money((b - a) * RATE)}`, { action: 'Undo', onAction() { log = log.filter(x => x !== t); draw(); next(); } });
+};
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-gap]'); if (!g) return;
+  const i = +g.dataset.gap, up = log[i], low = log[i + 1], work = g.dataset.as === 'work';
+  const t = { id: ++seq, iso: up.iso, a: low.b, b: up.a, why: work ? 'Work trip, add what for' : 'Private driving', work }; log.splice(i + 1, 0, t); draw();
+  ui.toast(`${n0(t.b - t.a)} km noted as ${work ? 'work' : 'private'}`, { action: 'Undo', onAction() { log = log.filter(x => x !== t); draw(); } }); $('b').focus({ preventScroll: true });
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  log = s === 'first-trip' ? [] : [
+    { iso: '2026-12-22', a: 48171, b: 48212, why: 'Visit Okafor and Daughters', work: true }, { iso: '2026-12-21', a: 48134, b: 48171, why: 'Visit Harbour Bakery', work: true },
+    { iso: '2026-12-19', a: 48046, b: 48134, why: 'Private driving', work: false }, { iso: '2026-12-16', a: 48018, b: 48046, why: 'Measured the front office, Fernside Dental', work: true },
+    { iso: '2026-12-10', a: 47962, b: 48018, why: 'Yearly order review, Bellbird Primary School', work: true }];
+  if (s === 'missing-distance') log.splice(2, 1);
+  next();
+  if (s !== 'first-trip') { $('b').value = s === 'end-too-low' ? '47,259' : s === 'start-saved' ? '' : '48,259'; $('why').value = s === 'start-saved' ? '' : 'Visit Bellbird Primary School'; }
+  look(); draw();
+});
+</script>
+</body>
+</html>

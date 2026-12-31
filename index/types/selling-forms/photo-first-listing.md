@@ -76,6 +76,7 @@ The camera opens at once. The photo takes the top of the screen, the questions a
 - phone: Its home: camera first, then the list.
 - tablet: Photos at the left, list at the right.
 - spatial: Look at the thing and say "sell this". The list floats beside it.
+- Equivalent to [First listing, then the account](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-onboarding/first-listing-then-account.md) in Becoming a seller: Write the listing first; email comes at Publish, bank and ID at the first sale.
 
 ## Also consider
 

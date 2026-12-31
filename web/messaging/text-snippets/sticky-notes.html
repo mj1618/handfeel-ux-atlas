@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  body { background: var(--surface-2); } .desk { position: relative; height: 100vh; min-height: 620px; overflow: hidden; } .top { position: absolute; left: 20px; top: 16px; z-index: 0; }
+  .st { position: absolute; display: flex; flex-direction: column; width: 248px; min-width: 180px; max-width: calc(100% - 8px); height: 208px; min-height: 120px; resize: both; overflow: hidden; border-radius: 6px; background: oklch(.93 .075 var(--h)); color: oklch(.25 .03 var(--h)); box-shadow: 0 0 0 1px oklch(.4 .05 var(--h) / .22), 0 4px 12px oklch(.2 0 0 / .14); } .st:focus-within { box-shadow: 0 0 0 2px oklch(.42 .08 var(--h)), 0 8px 22px oklch(.2 0 0 / .22); }
+  .st__h { display: flex; align-items: center; height: 36px; flex: none; padding-left: 4px; background: oklch(.87 .1 var(--h)); cursor: grab; touch-action: none; } .st__h:active { cursor: grabbing; } .st__g { flex: 1; min-width: 0; height: 100%; padding: 0 8px; border: 0; background: none; color: inherit; font: 600 var(--fs-13)/36px var(--font-ui); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: inherit; } .st__g:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 6px; }
+  .st__b { width: 32px; height: 36px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; } .st__b:hover { background: oklch(.82 .11 var(--h)); } .st__b:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; border-radius: 6px; }
+  .st textarea { flex: 1; min-height: 0; margin: 0; padding: 10px 12px; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; font-size: var(--fs-16); line-height: 1.5; } .st textarea::placeholder { color: inherit; opacity: 1; }
+  .st.is-shut { height: 36px !important; min-height: 36px; resize: none; } .st.is-shut textarea { display: none; }
+  .sw { width: 16px; height: 16px; flex: none; border-radius: 50%; background: oklch(.72 .13 var(--h)); box-shadow: inset 0 0 0 1px oklch(.4 .05 var(--h) / .4); } .none { position: absolute; inset: 0; display: grid; place-content: center; pointer-events: none; } .none[hidden] { display: none; }
+  @media (max-width: 640px) { .desk { height: auto; min-height: 100vh; padding: 72px 16px 24px; box-sizing: border-box; display: grid; gap: 12px; align-content: start; overflow: visible; } .st { position: static; width: 100% !important; max-width: none; height: 156px !important; resize: none; } .st__h, .st.is-shut { height: 44px !important; min-height: 44px; } .st__b { width: 44px; height: 44px; } .st__h { touch-action: auto; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="desk" id="desk" aria-label="Desktop with sticky notes"><h1 class="ui-sr">Sticky notes</h1><button class="ui-btn top" type="button" id="new"><i data-ui-icon="plus"></i>New note</button><div class="none" id="none" hidden><div class="ui-empty"><h3>No notes</h3><p>Double-click anywhere to stick one there.</p></div></div></main>
+<div class="ui-menu ui-menu--sheet" id="col" popover aria-label="Colour"></div>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+
+/* ---- this option ---- */
+const COL = { Yellow: 95, Pink: 355, Blue: 235, Green: 150 }, desk = $('#desk'), phone = matchMedia('(max-width: 640px)'); let S = [], id = 0, z = 1, target;
+$('#col').innerHTML = Object.entries(COL).map(([n, h]) => `<button class="ui-menu__item" role="menuitemradio" data-c="${n}"><span class="sw" style="--h:${h}"></span><span>${n}</span></button>`).join('');
+const title = (s) => s.text.trim().split('\n')[0] || 'New note';
+const el = (s) => $(`[data-st="${s.id}"]`), of = (e) => S.find((s) => s.id === +e.closest('[data-st]')?.dataset.st);
+function lay(s) { const e = el(s); e.style.cssText = `--h:${COL[s.c]};left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;z-index:${s.z}`; e.classList.toggle('is-shut', s.shut); $('.st__g', e).textContent = s.shut ? title(s) : ''; const f = $('[data-fold]', e); f.setAttribute('aria-expanded', !s.shut); f.innerHTML = icon(s.shut ? 'chevron-down' : 'chevron-up', 'sm'); }
+function add(s, focus) { s = { id: ++id, c: 'Yellow', w: 248, h: 208, x: 40, y: 80, text: '', shut: false, z: ++z, ...s }; S.push(s); desk.insertAdjacentHTML('beforeend', `<section class="st" data-st="${s.id}" aria-label="Sticky note"><div class="st__h"><button class="st__g" type="button" aria-label="Move this note with the arrow keys"></button><button class="st__b" type="button" data-ui-menu="col" data-ui-align="end" aria-label="Colour"><span class="sw"></span></button><button class="st__b" type="button" data-fold aria-label="Fold up"></button><button class="st__b" type="button" data-del aria-label="Delete">${icon('trash', 'sm')}</button></div><textarea aria-label="Note" placeholder="Write here"></textarea></section>`); $('textarea', el(s)).value = s.text; lay(s); $('#none').hidden = true; if (focus) $('textarea', el(s)).focus({ preventScroll: phone.matches ? false : true }); return s; }
+const front = (s) => { if (s.z !== z) { s.z = ++z; el(s).style.zIndex = s.z; } };
+/* A note never leaves the desk: its header always stays in reach. */
+const inside = (s) => { s.x = Math.max(4, Math.min(desk.clientWidth - s.w - 4, s.x)); s.y = Math.max(4, Math.min(desk.clientHeight - 40, s.y)); };
+const free = () => { let x = 40, y = 84; while (S.some((s) => Math.abs(s.x - x) < 16 && Math.abs(s.y - y) < 16)) { x += 28; y += 28; } return { x, y }; };
+$('#new').onclick = () => { const s = add(free(), true); inside(s); lay(s); };
+desk.ondblclick = (e) => { if (e.target !== desk || phone.matches) return; const r = desk.getBoundingClientRect(), s = add({ x: e.clientX - r.left - 60, y: e.clientY - r.top - 18 }, true); inside(s); lay(s); };
+desk.addEventListener('pointerdown', (e) => { const s = of(e.target); if (!s) return; front(s); const h = e.target.closest('.st__h'); if (!h || e.target.closest('.st__b') || e.button || phone.matches) return; const x0 = e.clientX - s.x, y0 = e.clientY - s.y; h.setPointerCapture(e.pointerId); h.onpointermove = (m) => { s.x = m.clientX - x0; s.y = m.clientY - y0; inside(s); lay(s); }; h.onpointerup = h.onpointercancel = () => { h.onpointermove = h.onpointerup = h.onpointercancel = null; }; });
+desk.addEventListener('focusin', (e) => { const s = of(e.target); if (s) front(s); });
+desk.addEventListener('dblclick', (e) => { if (e.target.closest('.st__g')) { const s = of(e.target); s.shut = !s.shut; lay(s); } });
+desk.addEventListener('keydown', (e) => { if (!e.target.closest('.st__g') || phone.matches) return; const d = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key], s = of(e.target); if (d) { e.preventDefault(); s.x += d[0]; s.y += d[1]; inside(s); lay(s); } });
+desk.addEventListener('input', (e) => { const s = of(e.target); if (s) { s.text = e.target.value; } });
+new MutationObserver((l) => l.forEach((m) => { const s = m.target.dataset?.st && S.find((x) => x.id === +m.target.dataset.st); if (s && !s.shut && !phone.matches) { s.w = m.target.offsetWidth; s.h = m.target.offsetHeight; } })).observe(desk, { attributes: true, attributeFilter: ['style'], subtree: true });
+desk.addEventListener('click', (e) => { const s = of(e.target); if (!s) return; if (e.target.closest('[data-ui-menu]')) { target = s; $$('#col [data-c]').forEach((b) => b.setAttribute('aria-checked', b.dataset.c === s.c)); } if (e.target.closest('[data-fold]')) { s.shut = !s.shut; lay(s); } if (e.target.closest('[data-del]')) { el(s).remove(); S = S.filter((x) => x !== s); $('#none').hidden = S.length > 0; $('#new').focus({ preventScroll: true }); if (s.text.trim()) ui.toast(`Deleted “${title(s).slice(0, 32)}”`, { action: 'Undo', onAction() { add(s); } }); } });
+$('#col').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { target.c = b.dataset.c; lay(target); ui.hide($('#col')); } };
+addEventListener('resize', () => S.forEach((s) => { inside(s); lay(s); }));
+document.addEventListener('ui:state', () => { const s = ui.state; $$('.st').forEach((e) => e.remove()); S = []; z = 1; $('#none').hidden = false; if (s === 'no-notes') return; const k = Math.max(0, (desk.clientWidth - 900) / 2);
+  [['Call Rosa back before noon\n03 5550 0142', 'Yellow', 0, 90], ['Stocktake on Thursday\nCount the paper cups first, they were wrong last time.', 'Pink', 300, 70], ['Door code for the side entrance is on the board in the kitchen', 'Blue', 610, 110], ['Before the holidays\nWater the plants\nTurn off the cool room light\nSet the phone to the message', 'Green', 150, 350], ['Ask Kenji for the new price list', 'Yellow', 470, 330]].forEach(([text, c, x, y], i) => { const n = add({ text, c, x: k + x, y, shut: s === 'folded' && i !== 1 }); inside(n); lay(n); }); });
+</script>
+</body>
+</html>

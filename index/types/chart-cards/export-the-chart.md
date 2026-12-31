@@ -80,3 +80,4 @@ A sheet from the bottom, preview on top, the two buttons side by side at the thu
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Chart card with title and menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/card-with-title-and-menu.md): Title and period at the top left, one menu at the top right, and the chart below.
 - Alternative to [Export with preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/export-with-preview.md) in Imports and exports: The finished picture or page on the left; file type, size and quality beside it.
+- Alternative to [Chart toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools/chart-toolbar.md) in Chart tools and marks: A row of small tools over the chart: zoom, back, table, save, full screen.

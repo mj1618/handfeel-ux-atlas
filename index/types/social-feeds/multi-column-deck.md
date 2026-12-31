@@ -78,6 +78,7 @@ One column at a time, as wide as the screen. A row of names with icons on top sc
 - [Three-column social layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
+- Alternative to [Feed picker with your own feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/feed-picker-menu.md) in Feed controls: The title is a menu of feeds. Make your own from a few words.
 
 ## Tested by agents, not by people
 

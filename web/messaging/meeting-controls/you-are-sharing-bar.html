@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You are sharing your screen bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { min-width: 0; background: var(--surface); }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .note { margin: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); text-wrap: pretty; }
+  h1, h2, h3 { margin: 0; }
+  .tile { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-width: 0; min-height: 120px; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); text-align: center; }
+  .tile b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.desk { position: relative; min-height: 100vh; overflow: hidden; background: color-mix(in oklab, var(--surface-2) 70%, var(--line)); padding: 108px 48px 40px; }
+  .win { max-width: 920px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .win__top { padding: 12px 20px; border-bottom: 1px solid var(--line); font-weight: var(--fw-medium); } .win__in { padding: 8px 20px 20px; }
+  .sbar { position: absolute; z-index: 3; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 16px); padding: 8px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); }
+  .sbar .ui-btn { --_bg: transparent; --_fg: var(--on-strong); --_line: color-mix(in oklab, var(--on-strong) 45%, transparent); } .sbar .ui-btn:hover { background: color-mix(in oklab, var(--on-strong) 14%, transparent); }
+  .sbar .ui-btn--danger { --_bg: var(--bad); --_fg: var(--surface); --_line: transparent; } .sbar .ui-btn--danger:hover { background: color-mix(in oklab, var(--bad) 86%, var(--text)); }
+  .grip { cursor: grab; touch-action: none; padding: 0; width: 28px; } .sbar .grip { --_line: transparent; }
+  .live { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 4px; min-width: 0; } .live b { font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); text-wrap: balance; } .live i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--on-strong); } .is-paused .live i { border-radius: 2px; background: linear-gradient(90deg, var(--on-strong) 0 35%, transparent 35% 65%, var(--on-strong) 65%); }
+  .frame { position: absolute; z-index: 2; inset: 0; border: 4px solid var(--bad); pointer-events: none; } .is-paused .frame { border-style: dashed; border-color: var(--text-muted); }
+  .over { position: absolute; z-index: 3; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100% - 24px); padding: 12px 12px 12px 18px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+  @media (max-width: 480px) { .win th:nth-child(3), .win td:nth-child(3) { display: none; } }
+  @media (max-width: 720px) { .desk { padding: 156px 16px 24px; } .sbar { top: 4px; left: 4px; right: 4px; width: auto; max-width: none; transform: none; flex-wrap: wrap; border-radius: 0; } .grip { display: none; } .live { flex: 1 0 100%; padding: 4px 6px; } .sbar .ui-btn:not(.ui-btn--icon) { flex: 1; } .over { left: 12px; right: 12px; width: auto; max-width: none; transform: none; } .over .ui-two { flex: 1 1 0; } }
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+  <h1 class="ui-sr">Your screen while you share it</h1>
+  <div class="frame" id="frame"></div>
+  <div class="sbar" id="bar" role="region" aria-label="You are sharing your screen">
+    <button class="ui-btn ui-btn--icon grip" id="grip" aria-label="Move the bar, with the arrow keys"><i data-ui-icon="grip"></i></button>
+    <div class="live" role="status"><i></i><b id="t"></b></div>
+    <button class="ui-btn ui-btn--icon ui-btn--lg" id="mic" aria-pressed="false" aria-label="Mute"><i data-ui-icon="mic"></i></button>
+    <button class="ui-btn ui-btn--lg" id="pause"></button><button class="ui-btn ui-btn--danger ui-btn--lg" id="stop">Stop sharing</button>
+  </div>
+  <div class="over" id="over" hidden><span class="ui-two ui-two--wrap" role="status"><b>You stopped sharing</b><small id="held"></small></span><button class="ui-btn" id="again">Share again</button></div>
+  <div class="win"><div class="win__top">Quarterly figures, Okafor and Daughters</div><div class="win__in"><div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Figures"><table class="ui-table"><thead><tr><th>Quarter to 31 December</th><th class="is-num">This year</th><th class="is-num">Last year</th></tr></thead><tbody><tr><td>Sales</td><td class="is-num">128,410.00</td><td class="is-num">117,960.00</td></tr><tr><td>Cost of goods</td><td class="is-num">61,204.50</td><td class="is-num">58,310.00</td></tr><tr><td>Wages</td><td class="is-num">31,880.00</td><td class="is-num">29,400.00</td></tr><tr><td>Rent and power</td><td class="is-num">11,940.00</td><td class="is-num">11,205.00</td></tr><tr><td>Card fees</td><td class="is-num">1,926.15</td><td class="is-num">1,770.40</td></tr><tr><td><b>Left over</b></td><td class="is-num"><b>21,459.35</b></td><td class="is-num"><b>17,274.60</b></td></tr></tbody></table></div></div></div>
+</main>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+  const ini = (s) => s.split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase();
+  const face = (name, n, size = '') => `<span class="ui-avatar ${size} ui-avatar--${n}" aria-hidden="true">${ini(name)}</span>`;
+  const mmss = (s) => `${Math.floor(Math.abs(s) / 60)}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
+  const quick = hf.preview, go = (fn) => document.addEventListener('ui:state', () => queueMicrotask(fn));
+let mode = 'live', x = null, idle = 0;
+  function draw() {
+    const on = mode !== 'off'; $('bar').hidden = $('frame').hidden = !on; $('over').hidden = on; $('desk').classList.toggle('is-paused', mode === 'paused');
+    $('t').textContent = { live: '6 people see your whole screen', paused: 'Paused: they see a still picture', idle: 'Still sharing? Nobody has spoken for 10 minutes', off: '' }[mode];
+    $('pause').textContent = { live: 'Pause', paused: 'Resume', idle: 'Keep sharing', off: '' }[mode]; $('mic').hidden = mode === 'idle';
+    $('held').textContent = 'Nobody sees your screen now. 2 messages came in while you shared.';
+    place(x);
+  }
+  function place(to) { const b = $('bar'); if (innerWidth <= 720 || to === null) { b.style.left = b.style.transform = ''; x = innerWidth <= 720 ? null : to; return; } const w = b.offsetWidth; x = Math.max(8, Math.min(innerWidth - w - 8, to)); b.style.left = x + 'px'; b.style.transform = 'none'; }
+  $('grip').onpointerdown = (e) => { const g = $('grip'), start = e.clientX - $('bar').getBoundingClientRect().left; g.setPointerCapture(e.pointerId); g.onpointermove = (m) => place(m.clientX - start); g.onpointerup = g.onpointercancel = () => { g.onpointermove = null; }; };
+  $('grip').onkeydown = (e) => { const d = { ArrowLeft: -40, ArrowRight: 40 }[e.key]; if (d) { e.preventDefault(); place($('bar').getBoundingClientRect().left + d); } };
+  $('mic').onclick = () => { const m = $('mic').getAttribute('aria-pressed') !== 'true'; $('mic').setAttribute('aria-pressed', m); $('mic').setAttribute('aria-label', m ? 'Muted. Turn microphone on' : 'Mute'); $('mic').innerHTML = m ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 5a2.5 2.5 0 0 1 5 0v4a2.5 2.5 0 0 1-.3 1.2M7.5 8v1a2.5 2.5 0 0 0 3 2.4M4.5 9a5.5 5.5 0 0 0 8.4 4.7M15.5 9a5.5 5.5 0 0 1-.7 2.7M10 14.5V17M3 3l14 14"/></svg>' : ui.icon('mic'); };
+  $('pause').onclick = () => { mode = mode === 'live' ? 'paused' : 'live'; draw(); };
+  $('stop').onclick = () => { mode = 'off'; draw(); ui.settle($('over')); $('again').focus(); };
+  $('again').onclick = () => { mode = 'live'; draw(); ui.settle($('bar')); $('stop').focus(); };
+  addEventListener('resize', () => place(x));
+  draw();
+  go(() => { mode = { paused: 'paused', 'still-sharing': 'idle', stopped: 'off' }[ui.state] || 'live'; draw(); });
+})();
+</script>
+</body>
+</html>

@@ -77,3 +77,4 @@ One card fills the screen, with the buttons at the bottom. In the picture on a p
 
 - [Incoming call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/incoming-call-card.md): A card in the corner says who calls and why: answer, decline or reply.
 - [Full-screen incoming call with slide to answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/full-screen-incoming-call.md): The caller fills the screen; slide the green knob to the right to answer.
+- Alternative to [Verified badge with who checked](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/verified-badge.md) in Feed controls: A tick right after the name. Press it to see who checked, when and how.

@@ -6,12 +6,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, shop-category-pages, buying-choices, campaign-pages
-- Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, promotion-sections, basket-extras, selling-forms, food-delivery
+- Parts: price-displays, product-option-pickers, promotion-sections, basket-extras, selling-forms, pickup-dropoff, product-personalisers, food-delivery
 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
-- Parts: bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, company-cards, chart-of-accounts, pay-runs, tax-returns
+- Parts: bills-expenses, bank-reconciliation, financial-reports, company-cards, chart-of-accounts, pay-runs, tax-returns, expense-logs
 
 ## CRM: contacts, deals, quotes
 
@@ -36,11 +36,11 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
-- Parts: bank-reconciliation, financial-reports, budgets-forecasts, company-cards, send-money, savings-goals, scheduled-payments, insurance-and-loans
+- Parts: bank-reconciliation, budgets-forecasts, company-cards, send-money, savings-goals, expense-logs, scheduled-payments, insurance-and-loans
 
 ## HR: staff, leave, rosters, pay
 
-- Screens: approvals, team-wiki-pages, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages
+- Screens: team-wiki-pages, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages, attendance
 - Parts: change-history, leave, pay-runs, hiring, performance-reviews, staff-news, quizzes, course-builders
 
 ## Analytics: reports, charts, metrics

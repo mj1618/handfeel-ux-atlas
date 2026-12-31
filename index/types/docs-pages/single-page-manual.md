@@ -89,6 +89,7 @@ The header has a second row that stays: a contents button and the find field ove
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
 - Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/two-column-api-reference.md): The explanation on the left, the matching request and response on the right.
 - Alternative to [Version list by change type](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/version-list-with-change-types.md) in Changelog and release pages: Every version has its number, with changes under Added, Changed, Removed and Fixed.
+- Alternative to [Endpoint list that opens in place](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/try-it-in-place.md) in API explorers: Every call is one line. Open it, press Try it out, and the table of values turns into fields.
 
 ## Tested by agents, not by people
 

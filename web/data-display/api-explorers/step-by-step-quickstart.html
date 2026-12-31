@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-step API quickstart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option ---- */
+body { background: var(--surface); }
+code, .mono { font-family: var(--font-mono); }
+.verb { flex: none; font: 600 12px/20px var(--font-mono); color: var(--text-muted); } .verb--write { color: var(--text); }
+.path { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+.ui-code code { font: inherit; padding: 0; background: none; } .ui-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
+.t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); } .t-k { color: var(--accent); }
+.ans__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 40px; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.ans__head b { color: var(--text); font-weight: var(--fw-strong); } .ans__head .ui-icon { flex: none; } .ans__head .is-good { color: var(--good); } .ans__head .is-bad { color: var(--bad); } .ans__state { display: inline-flex; align-items: center; gap: 6px; } .ans__end { margin-left: auto; }
+.ans__why { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; background: var(--surface); }
+.ui-segment { max-width: 100%; }
+@media (max-width: 640px) { .ui-code__head { min-height: 52px; } }
+/* ---- this option ---- */
+.page { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-12); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--sp-6); } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; }
+.steps { margin: 0; padding: 0; list-style: none; } .step { position: relative; padding: 0 0 var(--sp-6) 48px; } .step:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 36px; bottom: 4px; width: 2px; background: var(--line); } .mark { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line-press); border-radius: 50%; font-weight: var(--fw-strong); font-size: var(--fs-13); background: var(--surface); } .is-now > .mark { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .is-done > .mark { color: var(--good); }
+.step h2 { margin: 0; font-size: var(--fs-16); line-height: 32px; } .is-later h2 { color: var(--text-muted); font-weight: var(--fw-regular); } .step__do > * { margin: 0 0 var(--sp-3); } .step__do > .ui-field { max-width: 340px; margin-bottom: var(--sp-4); } .step__row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; } .step__row .ui-btn { margin-left: auto; }
+.got { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; font-size: var(--fs-14); } .id { padding: 1px 6px; border-radius: var(--r-sm); background: var(--wash-accent); font: 13px/20px var(--font-mono); } .ui-code pre { max-height: 360px; overflow: auto; } .shut { margin-top: var(--sp-2); } .oops { margin: 0 0 var(--sp-3); }
+.end > .ui-code { margin-top: var(--sp-3); }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .top h1 { font-size: 22px; } .step { padding-left: 0; } .step:not(:last-child)::before { display: none; } .mark { width: 28px; height: 28px; top: 2px; } .step h2 { padding-left: 40px; } .step__do { margin-top: 8px; } .got { padding-left: 40px; } .step__row .ui-btn { margin-left: 32px; } .step__do > .ui-btn { width: 100%; } .shut { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><h1>Send an invoice and get it paid</h1><span id="langs"></span></div>
+  <ol class="steps" id="steps"></ol>
+</main>
+<script>
+/* ---- the same in every option ---- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const NODE_CALL = 'fetch'; // only a word in the example code: nothing here goes to a network
+const BASE = 'https://api.harrow.example/v1';
+const SAYS = { 200: 'OK', 201: 'Created', 400: 'Not valid', 401: 'No valid key', 402: 'Payment failed', 404: 'Not found', 409: 'Already done', 429: 'Too many requests', 503: 'Not available' };
+/* The calls of an invented invoicing service, with the words that explain them. */
+const CALLS = [
+  { id: 'create-invoice', group: 'Invoices', method: 'POST', path: '/invoices', name: 'Create an invoice', text: 'Makes a draft invoice for a customer. Nothing is sent until you send it.', params: [
+    { name: 'customer', type: 'string', need: true, value: 'cus_2841', text: 'The id of the customer who pays.' },
+    { name: 'amount', type: 'number', need: true, value: '480', text: 'Before tax, in dollars.' },
+    { name: 'due_days', type: 'number', value: '30', text: 'Days until it is due. 14 when left out.' },
+    { name: 'note', type: 'string', value: '', eg: 'Website care, January', text: 'Printed under the total.' }] },
+  { id: 'list-invoices', group: 'Invoices', method: 'GET', path: '/invoices', name: 'List invoices', text: 'Gives your invoices, the newest first.', params: [
+    { name: 'status', type: 'string', value: 'open', of: ['', 'draft', 'open', 'paid'], text: 'Only invoices in this state.' },
+    { name: 'limit', type: 'number', value: '2', text: 'How many to give, 1 to 100.' }] },
+  { id: 'get-invoice', group: 'Invoices', method: 'GET', path: '/invoices/{id}', name: 'Get one invoice', text: 'Gives one invoice by its id.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The id of the invoice.' }] },
+  { id: 'pay-invoice', group: 'Invoices', method: 'POST', path: '/invoices/{id}/payments', name: 'Record a payment', text: 'Marks all or part of an invoice as paid.', params: [
+    { name: 'id', in: 'path', type: 'string', need: true, value: 'inv_2046', text: 'The invoice that is paid.' },
+    { name: 'amount', type: 'number', need: true, value: '528', text: 'What was paid, in dollars.' },
+    { name: 'method', type: 'string', value: 'bank_transfer', of: ['bank_transfer', 'card', 'cash'], text: 'How it was paid.' }] },
+  { id: 'list-customers', group: 'Customers', method: 'GET', path: '/customers', name: 'List customers', text: 'Gives your customers in order of name.', params: [
+    { name: 'limit', type: 'number', value: '3', text: 'How many to give, 1 to 100.' }] },
+  { id: 'create-customer', group: 'Customers', method: 'POST', path: '/customers', name: 'Create a customer', text: 'Adds somebody you can invoice.', params: [
+    { name: 'name', type: 'string', need: true, value: 'Marlow Street Dental', text: 'Company or person, as printed on invoices.' },
+    { name: 'email', type: 'string', need: true, value: 'accounts@marlow.example', text: 'Where invoices are sent.' }] }];
+const callOf = (id) => CALLS.find((c) => c.id === id);
+const invoice = (n, customer, amount, status, due) => ({ id: `inv_${n}`, status, customer, subtotal: amount, tax: Math.round(amount * 10) / 100, total: Math.round(amount * 110) / 100, due });
+let db; function fresh() { db = { next: 2048, nextCustomer: 3107,
+  customers: [{ id: 'cus_2841', name: 'Bellbird Primary School', email: 'office@bellbird.example' }, { id: 'cus_1926', name: 'Northgate Community Health Partnership', email: 'accounts@northgate.example' }, { id: 'cus_0417', name: 'Okafor and Daughters', email: 'hello@okafor.example' }],
+  invoices: [invoice(2047, 'cus_1926', 1950, 'open', '2027-01-21'), invoice(2046, 'cus_2841', 480, 'open', '2027-01-14'), invoice(2045, 'cus_0417', 220, 'paid', '2026-12-18'), invoice(2044, 'cus_2841', 480, 'draft', '2027-01-27')] }; } fresh();
+/** A call and what was filled in become one request. Empty values are left out. */
+function request(call, values = Object.fromEntries(call.params.map((p) => [p.name, p.value]))) {
+  const r = { method: call.method, path: call.path, query: {}, body: call.method === 'GET' ? null : {} };
+  for (const p of call.params) { const raw = String(values[p.name] ?? '').trim();
+    if (p.in === 'path') { r.path = r.path.replace(`{${p.name}}`, raw ? encodeURIComponent(raw) : `{${p.name}}`); continue; }
+    if (raw) (r.body ?? r.query)[p.name] = p.type === 'number' && !Number.isNaN(+raw) ? +raw : raw; }
+  return r;
+}
+const queryOf = (r) => { const q = new URLSearchParams(r.query ?? {}).toString(); return q ? `?${q}` : ''; };
+/** The practice service. It checks as a real one would and says which value is wrong. */
+function answerTo({ method, path, query = {}, body, key = true }) {
+  const no = (status, code, message, param) => ({ status, json: { error: { code, message, ...(param && { param }) } } });
+  if (!key) return no(401, 'key_missing', 'Send your key in the Authorization header.');
+  const find = (id) => db.invoices.find((i) => i.id === id), at = `${method} ${path}`; let m;
+  const some = (list) => { const n = query.limit === undefined ? 10 : +query.limit; return n >= 1 && n <= 100 ? { status: 200, json: { data: list.slice(0, n), more: list.length > n } } : no(400, 'out_of_range', 'limit must be a number from 1 to 100.', 'limit'); };
+  const amount = () => body?.amount === undefined ? no(400, 'missing', 'amount is needed.', 'amount') : typeof body.amount !== 'number' || body.amount <= 0 ? no(400, 'not_a_number', 'amount must be a number above 0, such as 480.', 'amount') : null;
+  if (at === 'GET /invoices') return some(db.invoices.filter((i) => !query.status || i.status === query.status));
+  if (at === 'GET /customers') return some(db.customers);
+  if (at === 'POST /customers') { if (!body?.name) return no(400, 'missing', 'name is needed.', 'name'); if (!/^\S+@\S+\.\S+$/.test(body.email ?? '')) return no(400, 'not_an_email', 'email must be an address, such as name@company.example.', 'email');
+    const c = { id: `cus_${db.nextCustomer++}`, name: body.name, email: body.email }; db.customers.push(c); return { status: 201, json: c }; }
+  if (at === 'POST /invoices') { if (!body?.customer) return no(400, 'missing', 'customer is needed.', 'customer'); if (!db.customers.some((c) => c.id === body.customer)) return no(404, 'no_customer', `There is no customer ${body.customer}. Try cus_2841.`, 'customer'); const bad = amount(); if (bad) return bad;
+    const days = body.due_days ?? 14; if (typeof days !== 'number' || days < 0 || days > 365) return no(400, 'out_of_range', 'due_days must be a number from 0 to 365.', 'due_days');
+    const i = { ...invoice(db.next++, body.customer, body.amount, body.status === 'open' || body.send ? 'open' : 'draft', ui.date.iso(ui.date.addDays(ui.date.today(), days))), ...(body.note && { note: body.note }), ...(body.reminders && { reminders: body.reminders }), ...(body.pay_by && { pay_by: body.pay_by }) }; db.invoices.unshift(i); return { status: 201, json: i }; }
+  if ((m = /^\/invoices\/([^/]+)(\/payments)?$/.exec(path))) { const i = find(decodeURIComponent(m[1])); if (!i) return no(404, 'no_invoice', m[1].includes('{') || m[1].includes('%7B') ? 'id is needed.' : `There is no invoice ${decodeURIComponent(m[1])}. Try inv_2046.`, 'id');
+    if (method === 'GET' && !m[2]) return { status: 200, json: i };
+    if (method === 'POST' && m[2]) { const bad = amount(); if (bad) return bad; if (i.status === 'paid') return no(409, 'already_paid', `${i.id} is already paid.`, 'id'); const left = Math.max(0, Math.round((i.total - (i.paid ?? 0) - body.amount) * 100) / 100); i.paid = i.total - left; if (!left) i.status = 'paid'; return { status: 201, json: { invoice: i.id, amount: body.amount, method: body.method ?? 'bank_transfer', left_to_pay: left, invoice_status: i.status } }; } }
+  return no(404, 'no_such_call', `${method} ${path} does not exist.`);
+}
+/** Sends it. Takes about as long as a real call, and fails as one does without a connection. */
+function send(r) { const ms = 180 + Math.round(Math.random() * 160); return new Promise((ok, fail) => setTimeout(() => ui.state === 'offline' ? fail(new Error('offline')) : ok({ ...answerTo(r), ms }), ms + 180)); }
+const pretty = (v) => JSON.stringify(v, null, 2);
+function codeFor(lang, r) {
+  const url = `${BASE}${r.path}${queryOf(r)}`, deep = (v, pad) => pretty(v).split('\n').join(`\n${pad}`);
+  if (lang === 'node') return `const answer = await ${NODE_CALL}("${url}", {\n  method: "${r.method}",\n  headers: {\n    Authorization: \`Bearer \${process.env.HARROW_KEY}\`,${r.body ? '\n    "Content-Type": "application/json",' : ''}\n  },${r.body ? `\n  body: JSON.stringify(${deep(r.body, '  ')}),` : ''}\n});\nconsole.log(await answer.json());`;
+  if (lang === 'python') return `import os, requests\n\nanswer = requests.${r.method.toLowerCase()}(\n    "${url}",\n    headers={"Authorization": f"Bearer {os.environ['HARROW_KEY']}"},${r.body ? `\n    json=${deep(r.body, '    ').replace(/: true/g, ': True').replace(/: false/g, ': False')},` : ''}\n)\nprint(answer.json())`;
+  return `curl ${r.method === 'GET' ? '' : `-X ${r.method} `}"${url}" \\\n  -H "Authorization: Bearer $HARROW_KEY"${r.body ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${deep(r.body, '  ').replace(/'/g, "'\\''")}'` : ''}`;
+}
+/** Quiet colours: texts, keywords. The words before a colon stay black. */
+function paint(code) { let out = '', at = 0; for (const m of code.matchAll(/("(?:[^"\\\n]|\\.)*")(?!\s*:)|\b(const|await|import|true|false|null|True|False)\b/g)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; } return out + ui.escape(code.slice(at)); }
+const LANGS = [['curl', 'cURL'], ['node', 'Node'], ['python', 'Python']]; let lang = 'curl';
+const langs = () => `<span class="ui-segment" role="group" aria-label="Language">${LANGS.map(([v, n]) => `<button type="button" data-value="${v}" aria-pressed="${v === lang}">${n}</button>`).join('')}</span>`;
+/** The field that fits a value. Its name in the page is the name of the value. */
+const fieldFor = (p, id) => p.of ? `<span class="ui-select"><select id="${id}" data-param="${p.name}">${p.of.map((o) => `<option value="${o}"${o === p.value ? ' selected' : ''}>${o || 'any'}</option>`).join('')}</select></span>` : `<input class="ui-input mono" id="${id}" data-param="${p.name}" value="${ui.escape(p.value)}"${p.eg ? ` placeholder="${p.eg}"` : ''}${p.type === 'number' ? ' inputmode="decimal"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+const valuesIn = (at) => Object.fromEntries($$('[data-param]', at).map((f) => [f.dataset.param, f.value]));
+/** What came back: state in words, time, the text. Errors name the value that caused them. */
+const answerHead = (a, end = '') => a.off ? `<span class="ans__state is-bad">${ui.icon('x-circle', 'sm')}<b>No answer</b></span>${end}` : `<span class="ans__state"><span class="${a.status < 300 ? 'is-good' : 'is-bad'}">${ui.icon(a.status < 300 ? 'check-circle' : 'x-circle', 'sm')}</span><b>${a.status} ${SAYS[a.status]}</b></span><span class="ui-num">${a.ms} ms</span>${end}`;
+const whyOff = 'The request did not reach the service. Check your connection, then send it again. Nothing was created.';
+/** Marks the field an error is about, and clears the others. */
+function markFields(at, a) { $$('[data-param]', at).forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); $(`#${f.id}-e`)?.remove(); }); const e = a?.json?.error, f = e?.param && $(`[data-param="${e.param}"]`, at); if (!f) return; f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${f.id}-e`); (f.closest('.ui-select') ?? f).insertAdjacentHTML('afterend', `<p class="ui-error" id="${f.id}-e">${ui.icon('alert', 'sm')}<span>${ui.escape(e.message)}</span></p>`); }
+const spoken = (a) => a.off ? 'No answer. Check your connection.' : `${a.status} ${SAYS[a.status]}${a.json.error ? `. ${a.json.error.message}` : ''}`;
+
+/* ---- this option ---- */
+const STEPS = [
+  { title: 'Create a customer', why: 'Everybody you invoice is a customer first.', run: 'Create the customer', done: (a) => `${ui.escape(a.name)} is <span class="id">${a.id}</span>`, make: (g) => ({ method: 'POST', path: '/customers', body: { name: g.name, email: 'accounts@marlow.example' } }) },
+  { title: 'Invoice them', why: 'The customer id from step 1 is already filled in.', run: 'Create the invoice', done: (a) => `<span class="id">${a.id}</span> for ${ui.money(a.total)} with tax`, make: (g) => ({ method: 'POST', path: '/invoices', body: { customer: g[0]?.id, amount: 480, send: true } }) },
+  { title: 'Record the payment', why: 'The invoice id from step 2 is already filled in.', run: 'Record the payment', done: () => 'Paid in full. Nothing left to pay', make: (g) => ({ method: 'POST', path: `/invoices/${g[1]?.id}/payments`, body: { amount: g[1]?.total, method: 'bank_transfer' } }) }];
+let got, at, shown, failed, mine = 0; $('#langs').innerHTML = langs();
+/** The ids that came from an earlier step stand out in the code. */
+const withIds = (html) => [got[0]?.id, got[1]?.id].filter(Boolean).reduce((h, id) => h.replaceAll(id, `<span class="id" style="padding-inline:2px">${id}</span>`), html);
+const req = (i) => ({ query: {}, ...STEPS[i].make(got) });
+const block = (i, id) => `<div class="ui-code"><div class="ui-code__head"><span class="path">POST ${req(i).path}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#${id}">Copy</button></div><pre id="${id}" tabindex="0" role="region" aria-label="Code of step ${i + 1}"><code>${withIds(paint(codeFor(lang, req(i))))}</code></pre></div>`;
+function whole() { const n = JSON.stringify(got.name);
+  if (lang === 'node') return `const harrow = (path, body) =>\n  ${NODE_CALL}("${BASE}" + path, {\n    method: "POST",\n    headers: {\n      Authorization: \`Bearer \${process.env.HARROW_KEY}\`,\n      "Content-Type": "application/json",\n    },\n    body: JSON.stringify(body),\n  }).then((answer) => answer.json());\n\nconst customer = await harrow("/customers", {\n  name: ${n},\n  email: "accounts@marlow.example",\n});\nconst invoice = await harrow("/invoices", {\n  customer: customer.id,\n  amount: 480,\n  send: true,\n});\nawait harrow(\`/invoices/\${invoice.id}/payments\`, {\n  amount: invoice.total,\n  method: "bank_transfer",\n});`;
+  if (lang === 'python') return `import os, requests\n\ndef harrow(path, body):\n    key = os.environ["HARROW_KEY"]\n    return requests.post("${BASE}" + path, json=body,\n                         headers={"Authorization": f"Bearer {key}"}).json()\n\ncustomer = harrow("/customers", {\n    "name": ${n},\n    "email": "accounts@marlow.example",\n})\ninvoice = harrow("/invoices", {\n    "customer": customer["id"],\n    "amount": 480,\n    "send": True,\n})\nharrow(f"/invoices/{invoice['id']}/payments", {\n    "amount": invoice["total"],\n    "method": "bank_transfer",\n})`;
+  return STEPS.map((_, i) => codeFor('curl', req(i))).join('\n\n'); }
+function draw() { $('#steps').innerHTML = STEPS.map((s, i) => i < at ? `<li class="step is-done"><span class="mark">${ui.icon('check', 'sm')}</span><div class="step__row"><h2>${s.title}<span class="ui-sr">, done</span></h2><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold" data-show="${i}" aria-expanded="${shown === i}">${shown === i ? 'Hide code' : 'Show code'}</button></div><p class="got">${s.done(got[i])}</p>${shown === i ? `<div class="shut">${block(i, `s${i}`)}</div>` : ''}</li>`
+  : i === at ? `<li class="step is-now" aria-current="step"><span class="mark" aria-hidden="true">${i + 1}</span><h2 tabindex="-1">${s.title}</h2><div class="step__do"><p class="ui-muted">${s.why}</p>${i ? '' : `<div class="ui-field"><label class="ui-label" for="nm">Company name</label><input class="ui-input" id="nm" value="${ui.escape(got.name)}" autocomplete="off"></div>`}<div id="code">${block(i, 'now')}</div>${failed ? `<p class="ui-error oops">${ui.icon('alert', 'sm')}<span>${failed}</span></p>` : ''}<button class="ui-btn ui-btn--primary" id="run">${ui.icon('play', 'sm')}${s.run}</button></div></li>`
+  : `<li class="step is-later"><span class="mark" aria-hidden="true">${i + 1}</span><h2>${s.title}</h2></li>`).join('') + (at === STEPS.length ? `<li class="step is-now end"><span class="mark">${ui.icon('check', 'sm')}</span><h2 tabindex="-1">It works. Take the code with you</h2><div class="step__do"><p class="ui-muted">All three steps in one piece. Put your own key in HARROW_KEY.</p><div class="ui-code"><div class="ui-code__head"><span>The whole thing</span></div><pre id="all" tabindex="0" role="region" aria-label="All the code"><code>${paint(whole())}</code></pre></div><div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn ui-btn--primary" data-ui-copy="#all">${ui.icon('copy', 'sm')}Copy all</button><button class="ui-btn ui-btn--ghost" id="again">Start again</button></div></div></li>` : ''); }
+function reset() { fresh(); got = { name: 'Marlow Street Dental' }; at = 0; shown = null; failed = ''; mine++; }
+function take(a) { if (a.json.error) { failed = ui.escape(a.json.error.message); return draw(); } failed = ''; got[at] = a.json; at++; draw(); }
+async function run() { const b = $('#run'), i = at, me = ++mine; if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); let a; try { a = await send(req(at)); } catch { if (me !== mine) return; failed = whyOff; draw(); ui.say(failed); return $('#run').focus(); } if (me !== mine) return; take(a); if (at > i) { const li = $('.is-now'); $('h2', li).focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); ui.settle(li); ui.say(`Step ${i + 1} worked. ${$('h2', li).textContent}`); } else ui.say(failed); }
+$('#steps').addEventListener('click', (e) => { if (e.target.closest('#run')) run(); const s = e.target.closest('[data-show]'); if (s) { const i = +s.dataset.show; shown = shown === i ? null : i; draw(); $(`[data-show="${i}"]`).focus(); } if (e.target.closest('#again')) { reset(); draw(); $('.is-now h2').focus(); } });
+$('#steps').addEventListener('input', (e) => { if (e.target.id === 'nm') { got.name = e.target.value; $('#code').innerHTML = block(at, 'now'); } });
+$('#steps').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'nm') run(); });
+$('#langs').addEventListener('ui:change', (e) => { lang = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { reset(); const n = { 'second-step': 1, finished: 3, offline: 1 }[ui.state] ?? 0; for (let i = 0; i < n; i++) take(answerTo(req(at))); if (ui.state === 'offline') failed = whyOff; if (ui.state === 'error') { got.name = ''; take(answerTo(req(0))); } draw(); });
+</script>
+</body>
+</html>

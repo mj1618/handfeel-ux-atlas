@@ -76,3 +76,4 @@ Picture, name, text and organisers, then the form without a box, one column.
 
 - [Group page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/group-page-with-tabs.md): The group’s name and Join on top; posts, events, members and rules each in a tab.
 - [Groups directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/groups-directory.md): Cards with the faces of members, size and activity. Press Join on the card.
+- Alternative to [Who can see and reply picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/feed-controls/post-audience-picker.md) in Feed controls: A button beside Post says who will see it. Press it to change that, and who may reply.

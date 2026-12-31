@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.who { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.who .ui-select { min-width: 220px; }
+.verdict { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 0; text-wrap: balance; }
+.verdict + p { margin: var(--sp-1) 0 0; }
+.months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin: 0; }
+.months button { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); padding: var(--sp-2) var(--sp-3); text-align: left; font: inherit; color: var(--text); cursor: pointer; min-width: 0; }
+.months button:hover { background: var(--wash-1); }
+.months button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.months b { display: block; font-weight: var(--fw-strong); }
+.months small { font-size: var(--fs-13); color: var(--text-muted); }
+.cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.cal > div { background: var(--surface-2); padding: var(--sp-1) var(--sp-2); font-size: var(--fs-12); color: var(--text-muted); }
+.day { border: 0; background: var(--surface); font: inherit; color: var(--text); text-align: left; padding: var(--sp-2); min-height: 74px; cursor: pointer; display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.day:hover:not(:disabled) { background: var(--wash-1); }
+.day:disabled { cursor: default; color: var(--text-muted); background: var(--bg); }
+.day:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.day[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.day .n { font-size: var(--fs-12); color: var(--text-muted); }
+.day .t { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.day.late { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); }
+.day.late .t, .day.sick .t, .day.leave .t, .day.none .t { color: var(--text); font-weight: var(--fw-strong); }
+.day.sick, .day.leave { background: var(--surface-2); }
+.day.none .t { color: var(--bad); }
+.day .s { display: none; }
+#one { min-height: 44px; margin: 0; }
+@media (max-width: 640px) {
+  .who .ui-select { flex: 1; min-width: 0; }
+  .day { min-height: 60px; padding: var(--sp-1) var(--sp-2); }
+  .day .t { font-size: var(--fs-12); }
+  .day .l { display: none; } .day .s { display: inline; }
+  .months button { padding: var(--sp-2); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:840px;margin-inline:auto">
+  <div class="who">
+    <button class="ui-btn ui-btn--icon" id="pb" aria-label="Person before"><i data-ui-icon="chevron-left"></i></button>
+    <span class="ui-select"><select id="who" aria-label="Person"></select></span>
+    <button class="ui-btn ui-btn--icon" id="pn" aria-label="Next person"><i data-ui-icon="chevron-right"></i></button>
+  </div>
+  <div data-ui-when="default on-time new-starter day-open" class="ui-stack ui-stack--lg">
+    <div aria-live="polite"><h1 class="verdict" id="say"></h1><p class="ui-muted" id="sub"></p></div>
+    <div class="months" role="group" aria-label="Month" id="months"></div>
+    <div><div class="cal" id="cal"></div></div>
+    <p id="one" aria-live="polite" class="ui-muted"></p>
+  </div>
+  <div data-ui-when="no-access" hidden><div class="ui-empty"><i data-ui-icon="lock"></i><h3>You can see the people in your own team</h3><p>Priya Nair is in Sales. Sofia Marchetti or the office can open her days for you.</p><div class="ui-empty__actions"><button class="ui-btn" id="own">Back to Warehouse</button></div></div></div>
+</main>
+<script>
+/* The same fifteen people in every option of this type. Made up, and the same on every load. */
+const PEOPLE = [
+  ['Aisha Rahman', 'Warehouse', 480, 960], ['Ben Kowalczyk', 'Warehouse', 480, 960], ['Chloe Tran', 'Warehouse', 720, 1200],
+  ["Daniel O'Rourke", 'Warehouse', 480, 960], ['Emeka Obi', 'Warehouse', 480, 960], ['Grace Lindqvist', 'Office', 540, 1020],
+  ['Hannah Weiss', 'Office', 540, 1020], ['Isabel Montgomery-Castellanos', 'Office', 540, 1020], ['Kofi Mensah', 'Office', 540, 1020],
+  ['Jonah Reid', 'Sales', 540, 1020], ['Lena Fischer', 'Sales', 540, 1020], ['Marcus Adeyemi', 'Sales', 540, 1020],
+  ['Priya Nair', 'Sales', 540, 1020], ['Sofia Marchetti', 'Sales', 540, 1020], ['Tom Whitfield', 'Sales', 540, 1020]
+].map(([name, team, from, to], i) => ({ i, name, first: name.split(' ')[0], team, from, to, phone: `0491 570 ${String(156 + i * 7).padStart(3, '0')}` }));
+const byName = first => PEOPLE.find(p => p.first === first);
+const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return ((Math.imul(h, 2246822519) ^ h >>> 13) >>> 0) / 4294967296; };
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const span = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${Math.floor(hash(p.name) * 6) + 1}" aria-hidden="true">${p.name.split(/[ -]/).map(w => w[0]).slice(0, 2).join('')}</span>`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const TODAY = '2026-12-28', NOW = 9 * 60 + 24;
+const LATE = { Ben: { '10-19': 14, '11-09': 22, '11-11': 9, '11-23': 31, '11-30': 18, '12-07': 26, '12-14': 41, '12-21': 33 }, Tom: { '11-05': 12, '12-02': 16 }, Kofi: { '12-15': 8 }, Isabel: { '12-09': 21 } };
+const AWAY = { Hannah: [['12-21', '12-31', 'leave']], Lena: [['12-14', '12-16', 'leave']], Jonah: [['12-23', '12-24', 'leave'], ['11-18', '11-18', 'sick']], Emeka: [['12-08', '12-09', 'sick'], ['12-28', '12-28', 'sick']], Grace: [['12-02', '12-02', 'sick']], Sofia: [['12-18', '12-18', 'sick']], Ben: [['11-12', '11-13', 'sick']], Aisha: [['11-02', '11-06', 'leave']] };
+const NONE = { Aisha: '12-10', Marcus: '12-17', Kofi: '12-03' };
+const KIND = { in: 'On time', late: 'Late', sick: 'Sick', leave: 'Leave', none: 'No record', hol: 'Public holiday', off: 'Weekend', next: 'Not yet' };
+/* one person, one day */
+function dayOf(p, iso) {
+  const md = iso.slice(5), wd = ui.date.fromIso(iso).getDay();
+  if (wd === 0 || wd === 6) return { kind: 'off' };
+  if (md === '12-25') return { kind: 'hol' };
+  const away = (AWAY[p.first] || []).find(a => md >= a[0] && md <= a[1]);
+  if (away) return { kind: away[2] };
+  if (iso > TODAY) return { kind: 'next' };
+  if (NONE[p.first] === md) return { kind: 'none' };
+  const late = (LATE[p.first] || {})[md] || 0, r = hash(p.name + iso);
+  return { kind: late ? 'late' : 'in', late, in: p.from + (late || 2 - Math.floor(r * 13)), out: iso === TODAY ? null : p.to + Math.floor(hash(iso + p.name) * 15) - 2 };
+}
+const dayText = iso => { const d = ui.date.fromIso(iso); return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]} ${d.getDate()} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]}`; };
+
+const $ = id => document.getElementById(id);
+const FULL = ['October', 'November', 'December'];
+let p = PEOPLE[1], m = 11, day = '', since = '';
+const iso = (m, d) => `2026-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const get = (p, i) => since && i < since ? { kind: 'before' } : i === TODAY && (p.first === 'Ben' || p.first === 'Tom') ? { kind: 'none', today: true } : i === TODAY && p.first === 'Chloe' ? { kind: 'next' } : dayOf(p, i);
+const month = (p, m) => Array.from({ length: new Date(2026, m + 1, 0).getDate() }, (_, i) => ({ iso: iso(m, i + 1), ...get(p, iso(m, i + 1)) }));
+
+function verdict() {
+  const all = [9, 10, 11].flatMap(m => month(p, m)).filter(x => x.iso <= TODAY && !x.today), late = all.filter(x => x.kind === 'late'), sick = all.filter(x => x.kind === 'sick').length, leave = all.filter(x => x.kind === 'leave').length, none = all.filter(x => x.kind === 'none');
+  const from = since ? `since starting on ${+since.slice(8)} December` : 'since October';
+  const wd = [0, 0, 0, 0, 0, 0, 0]; late.forEach(x => wd[ui.date.fromIso(x.iso).getDay()]++);
+  const top = wd.indexOf(Math.max(...wd));
+  $('say').textContent = !late.length ? `Never late ${from}` : late.length >= 4 && wd[top] / late.length >= .6 ? `Late ${late.length} times ${from}, ${wd[top]} of them on a Monday`.replace('Monday', dayText(iso(11, 6 + top)).split(' ')[0]) : `Late ${late.length === 1 ? 'once' : late.length === 2 ? 'twice' : late.length + ' times'} ${from}`;
+  const avg = late.length ? Math.round(late.reduce((s, x) => s + x.late, 0) / late.length) : 0;
+  $('sub').textContent = [avg && `${avg} minutes late on average`, sick && plural(sick, 'sick day'), leave && plural(leave, 'leave day'), !sick && !leave && 'no sick or leave days', none.length && `${plural(none.length, 'day')} without a record`].filter(Boolean).join(', ').replace(/^n/, 'N');
+}
+function draw() {
+  verdict();
+  $('who').value = p.i;
+  $('months').innerHTML = [9, 10, 11].map((k, i) => { const x = month(p, k), n = x.filter(d => d.kind === 'late').length, none = x.every(d => d.kind === 'before' || d.kind === 'off'); return `<button data-m="${k}" aria-pressed="${k === m}" ${none ? 'disabled' : ''}><b>${FULL[i]}</b><small>${none ? 'Not here yet' : n ? `Late ${n === 1 ? 'once' : n + ' times'}` : 'Never late'}</small></button>`; }).join('');
+  const x = month(p, m), first = (ui.date.fromIso(x[0].iso).getDay() + 6) % 7;
+  let html = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(d => `<div>${d}</div>`).join('') + (first < 5 ? '<div style="background:var(--bg)"></div>'.repeat(first) : ''), cells = first < 5 ? first : 0;
+  for (const d of x) {
+    if (d.kind === 'off') continue; cells++;
+    const long = d.today ? 'Not in yet' : { in: d.out ? `${short(d.in)} to ${short(d.out)}` : `In ${short(d.in || 0)}`, late: `${d.late} min late`, sick: 'Sick', leave: 'Leave', none: 'No record', hol: 'Public holiday', next: '', before: '' }[d.kind];
+    const tiny = d.today ? 'Not in' : { in: short(d.in || 0), late: `+${d.late} min`, sick: 'Sick', leave: 'Leave', none: 'None', hol: 'Holiday', next: '', before: '' }[d.kind];
+    const off = ['hol', 'next', 'before'].includes(d.kind);
+    html += `<button class="day ${d.today ? '' : d.kind}" data-day="${d.iso}" ${off ? 'disabled' : ''} aria-pressed="${d.iso === day}" aria-label="${dayText(d.iso)}: ${long || KIND[d.kind] || 'before starting'}"><span class="n">${+d.iso.slice(8)}</span><span class="t"><span class="l">${long}</span><span class="s">${tiny}</span></span></button>`;
+  }
+  while (cells++ % 5) html += '<div style="background:var(--bg)"></div>';
+  $('cal').innerHTML = html;
+  const o = x.find(d => d.iso === day);
+  $('one').innerHTML = !o ? 'Press a day to see its times.' : `<b style="color:var(--text)">${dayText(o.iso)}.</b> ` + (o.today ? `Due at ${clock(p.from)}, no clock-in yet.` : o.in ? `Due ${clock(p.from)}, in at ${clock(o.in)}${o.out ? `, out at ${clock(o.out)}` : ''}. ${o.out ? `${span(o.out - o.in)} at work.` : 'Still here.'}` : { sick: 'Sick, reported that morning.', leave: 'Leave, approved.', none: 'No clock-in, and no leave or sick day was entered.' }[o.kind]);
+}
+const short = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`;
+$('who').innerHTML = ['Warehouse', 'Office', 'Sales'].map(t => `<optgroup label="${t}">${PEOPLE.filter(x => x.team === t).map(x => `<option value="${x.i}">${ui.escape(x.name)}</option>`).join('')}</optgroup>`).join('');
+const go = (person) => { p = person; day = ''; since = ''; if (ui.state !== 'default') ui.setState('default', true); else draw(); };
+let keep = false;
+$('who').onchange = e => { keep = true; go(PEOPLE[+e.target.value]); keep = false; };
+$('pb').onclick = () => { keep = true; go(PEOPLE[(p.i + 14) % 15]); keep = false; };
+$('pn').onclick = () => { keep = true; go(PEOPLE[(p.i + 1) % 15]); keep = false; };
+$('own').onclick = () => ui.setState('default');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (b) { m = +b.dataset.m; day = ''; draw(); $('months').querySelector(`[data-m="${m}"]`).focus(); }
+  const d = e.target.closest('[data-day]'); if (d) { day = day === d.dataset.day ? '' : d.dataset.day; draw(); $('cal').querySelector(`[data-day="${d.dataset.day}"]`).focus({ preventScroll: true }); }
+});
+$('cal').addEventListener('keydown', e => {
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -5, ArrowDown: 5 }[e.key]; if (!step) return;
+  const all = [...$('cal').querySelectorAll('.day')]; let i = all.indexOf(e.target) + step; while (all[i] && all[i].disabled) i += Math.sign(step); if (all[i]) { e.preventDefault(); all[i].focus(); }
+});
+document.addEventListener('ui:state', () => {
+  if (!keep) { const s = ui.state; m = 11; since = s === 'new-starter' ? '2026-12-14' : ''; p = { 'on-time': byName('Priya'), 'new-starter': byName('Daniel'), 'no-access': byName('Priya') }[s] || PEOPLE[1]; day = s === 'day-open' ? '2026-12-21' : ''; }
+  draw();
+});
+</script>
+</body>
+</html>

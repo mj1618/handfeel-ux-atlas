@@ -139,7 +139,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | ID document scanner `id-document-scanner` | component | 38 | mapped |  | 0 of 0 | Photograph an identity document |
 | Example file for an import `import-sample-file` | element | 38 | mapped |  | 0 of 3 | Give a file with the right columns to fill in |
 | Faces scale `mood-scale` | component | 38 | built | `health-diaries` | 1 of 6 | Say how you feel with a face |
-| Accessibility issue report `accessibility-issue-report` | screen | 37 | mapped |  | 0 of 0 | Problem, place, fix |
+| Accessibility issue report `accessibility-issue-report` | screen | 37 | built | `reading-settings` | 2 of 2 | Problem, place, fix |
 | Continue on another device `device-handoff` | flow | 37 | reviewed | `identity-checks` `uploads` `signature-fields` | 3 of 8 | Carry on the same task on the phone or the computer |
 | Pair a device `device-pairing` | flow | 37 | built | `device-pairing` | 0 of 8 | Connect a new accessory or gadget by code, camera or nearness |
 | Join two accounts `account-linking` | flow | 36 | mapped |  | 0 of 3 | Bring two sign-ins of one person together, with nothing lost |

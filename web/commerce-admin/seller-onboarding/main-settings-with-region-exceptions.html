@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main settings with exceptions per region</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { max-width: 1040px; margin-inline: auto; padding: 40px 32px 72px; } main > *, .stack > *, .two > * { min-width: 0; }
+h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+@media (max-width: 640px) { .top { padding: 8px 16px; } main { padding: 24px 16px 56px; } h1 { font-size: 24px; line-height: 32px; } }
+/* This option */
+main { max-width: 1040px; padding-top: 32px; } .two { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px 56px; align-items: start; margin-top: 28px; }
+.regs { display: grid; gap: 2px; } .reg { display: flex; justify-content: space-between; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .reg:hover { background: var(--wash-1); } .reg[aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); } .reg small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); white-space: nowrap; } .regs .ui-divider { margin: 6px 0; }
+.set { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; min-height: 68px; padding: 12px 0; border-top: 1px solid var(--line); } .set > * { min-width: 0; } .set dt { color: var(--text-muted); } .set dd { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .set.is-same dd { font-weight: var(--fw-regular); color: var(--text-muted); } .set .ui-select { max-width: 320px; } dl { border-bottom: 1px solid var(--line); margin-top: 16px; }
+.see { margin-top: 24px; } .see b { font-weight: var(--fw-strong); } .pick { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .regs { display: none; } .pick { display: grid; } } @media (max-width: 640px) { .set { grid-template-columns: minmax(0, 1fr) auto; } .set dt { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main><h1>Selling in other regions</h1><p class="lead">Every region follows the main settings until you change something for it.</p>
+<div class="two"><nav class="regs" id="regs" aria-label="Regions"></nav><div class="ui-field pick"><label class="ui-label" for="pk">Region</label><span class="ui-select"><select id="pk"></select></span></div>
+<section aria-labelledby="rh"><h2 class="ui-title" id="rh" tabindex="-1"></h2><p class="q" id="rl" style="margin-top:4px"></p><dl id="sets"></dl><p class="see" id="see"></p></section></div></main>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const D = ui.date, today = D.today(), MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const day = (n) => { const d = D.addDays(today, n); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; };
+  /** Shows or clears the error under a field. True when the field is fine. */
+  const field = (input, message) => { const f = input.closest('.ui-field'); let e = $('.ui-error', f); if (message && !e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = input.id + '-e'; f.append(e); } if (e) { e.hidden = !message; e.innerHTML = message ? ui.icon('alert', 'sm') + '<span>' + ui.escape(message) + '</span>' : ''; } if (message) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', e.id); } else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); } return !message; };
+  const S = { cu: { t: 'Currency', o: { AUD: 'Australian dollar, AUD', NZD: 'New Zealand dollar, NZD', EUR: 'Euro, EUR', GBP: 'British pound, GBP', USD: 'US dollar, USD' } }, up: { t: 'Prices', o: { 0: 'As in my shop', 5: '5% higher', 8: '8% higher', 12: '12% higher', 15: '15% higher', '-5': '5% lower' } }, la: { t: 'Language', o: { en: 'English', de: 'German and English', fr: 'French and English', all: 'English, French and German' } }, du: { t: 'Import duties', o: { check: 'Buyer pays at checkout', door: 'Buyer pays on delivery', me: 'I pay them' } }, sh: { t: 'Delivery', o: { a: 'Standard post, 6 to 12 days', b: 'Express, 3 to 5 days', c: 'Buyer chooses either' } } };
+  const N = { nz: 'New Zealand', eu: 'European Union', uk: 'United Kingdom', us: 'United States', sg: 'Singapore' }, RATE = { AUD: 1, NZD: 1.09, GBP: .49, EUR: .57, USD: .66 }, SY = { AUD: '$', NZD: 'NZ$', GBP: '£', EUR: '€', USD: 'US$' };
+  let M, X, at, open = null; const val = (r, k) => r !== 'main' && k in X[r] ? X[r][k] : M[k], cnt = (r) => Object.keys(X[r]).length;
+  function nav() { const row = (id, n, s) => '<button class="reg" type="button" data-r="' + id + '"' + (at === id ? ' aria-current="true"' : '') + '><span>' + n + '</span><small>' + s + '</small></button>'; $('#regs').innerHTML = row('main', 'Main settings', '') + '<hr class="ui-divider">' + Object.keys(N).map((r) => row(r, N[r], cnt(r) ? cnt(r) + ' own' : 'Same')).join(''); $('#pk').innerHTML = '<option value="main">Main settings</option>' + Object.keys(N).map((r) => '<option value="' + r + '">' + N[r] + (cnt(r) ? ', ' + cnt(r) + ' own' : ', same as main') + '</option>').join(''); $('#pk').value = at; }
+  function draw() { nav(); const main = at === 'main', c = main ? 0 : cnt(at); $('#rh').textContent = main ? 'Main settings' : N[at]; $('#rl').textContent = main ? 'A change here reaches every region that has no own value.' : c ? c + (c === 1 ? ' setting is' : ' settings are') + ' different here. The rest follows the main settings.' : 'Everything follows the main settings.';
+    $('#sets').innerHTML = Object.keys(S).map((k) => { const own = !main && k in X[at], t = S[k].t, v = val(at, k), low = t.toLowerCase(); if (open === k) return '<div class="set"><dt><label for="sel">' + t + '</label></dt><dd><span class="ui-select"><select id="sel" data-k="' + k + '">' + Object.entries(S[k].o).map(([a, b]) => '<option value="' + a + '"' + (String(v) === a ? ' selected' : '') + '>' + b + (!main && String(M[k]) === a ? ' (main)' : '') + '</option>').join('') + '</select></span></dd><button class="ui-btn ui-btn--sm" type="button" data-ok="' + k + '" aria-label="Done with ' + low + '">Done</button></div>'; return '<div class="set' + (main || own ? '' : ' is-same') + '"><dt>' + t + '</dt><dd>' + S[k].o[v] + (main ? '' : own ? '' : ' <span class="ui-small">, same as main</span>').replace(' <span class="ui-small">, ', '<span class="ui-small">, ') + '</dd><span class="ui-row">' + (own ? '<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-un="' + k + '" aria-label="Use the main ' + low + ' again">Use main</button>' : '') + '<button class="ui-btn ui-btn--sm" type="button" data-ch="' + k + '" aria-label="Change ' + low + '">Change</button></span></div>'; }).join('');
+    const cu = val(at, 'cu'), u = +val(at, 'up'), p = 189 * RATE[cu] * (1 + u / 100); $('#see').innerHTML = 'Your linen duvet cover set, $189.00 at home, costs <b class="ui-num">' + SY[cu] + (cu === 'AUD' && !u ? '189.00' : (Math.ceil(p) - .05).toFixed(2)) + '</b> ' + (main ? 'in regions without own values.' : 'here.'); }
+  const go = (r, f) => { at = r; open = null; draw(); if (f) $('#regs [data-r="' + r + '"]').focus(); };
+  function set(k, v) { const snap = [structuredClone(M), structuredClone(X)], back = () => { [M, X] = snap; draw(); }; if (at === 'main') { if (String(M[k]) === v) return; M[k] = v; const own = Object.keys(N).filter((r) => k in X[r]), n = 5 - own.length; draw(); ui.toast(S[k].t + ' changed in ' + n + (n === 1 ? ' region' : ' regions') + (own.length ? '. ' + own.map((r) => N[r]).join(own.length > 2 ? ', ' : ' and ') + (own.length > 1 ? ' keep their own.' : ' keeps its own.') : '.'), { action: 'Undo', onAction: back, ms: 9000 }); } else { if (String(M[k]) === v) delete X[at][k]; else X[at][k] = v; draw(); ui.toast(k in X[at] ? N[at] + ' has its own ' + S[k].t.toLowerCase() + ' now' : N[at] + ' follows the main settings', { action: 'Undo', onAction: back }); } $('#sel')?.focus(); }
+  $('#regs').onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) go(b.dataset.r, true); }; $('#pk').onchange = (e) => { go(e.target.value); $('#pk').focus(); };
+  $('#sets').addEventListener('click', (e) => { const c = e.target.closest('[data-ch]'), u = e.target.closest('[data-un]'), o = e.target.closest('[data-ok]'); if (c) { open = c.dataset.ch; draw(); $('#sel').focus(); } if (o) { open = null; draw(); $('[data-ch="' + o.dataset.ok + '"]').focus(); } if (u) { const k = u.dataset.un; open = null; set(k, String(M[k])); $('[data-ch="' + k + '"]').focus(); ui.settle($('[data-ch="' + k + '"]')); } });
+  $('#sets').addEventListener('change', (e) => { if (e.target.id === 'sel') set(e.target.dataset.k, e.target.value); });
+  $('#sets').addEventListener('keydown', (e) => { if (e.target.id === 'sel' && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); const k = open; open = null; draw(); $('[data-ch="' + k + '"]').focus(); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; M = { cu: 'AUD', up: '0', la: 'en', du: 'check', sh: 'a' }; X = { nz: { cu: 'NZD' }, eu: { cu: 'EUR', up: '12', la: 'all' }, uk: { cu: 'GBP', up: '8' }, us: { cu: 'USD', up: '15', du: 'me' }, sg: {} }; at = s === 'main-settings' ? 'main' : s === 'all-the-same' ? 'sg' : 'eu'; open = s === 'changing' ? 'sh' : null; draw(); });
+})();
+</script>
+</body>
+</html>

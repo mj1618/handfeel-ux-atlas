@@ -86,6 +86,8 @@ Name and duration on one line, the bar under it over the full width. The details
 - [Job log with folding steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/step-log.md): The output of one run, folded into its steps. The step that failed is already open.
 - [Flame Graph with Zoom and Matched Share](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/flame-graph-zoom-search/component.json): See where a program spends its time as stacked bars, click to zoom into any frame, search to add up its share. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/desktop/flame-graph-zoom-search/)
 - [What failures have in common](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
+- Alternative to [Trace tree with step details](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/trace-tree.md) in AI run traces: All steps as a tree on the left. Choose one to read what went in, what came out and what it cost.
+- Alternative to [Trace waterfall for an AI run](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/trace-waterfall.md) in AI run traces: Each step is a bar on one time axis, so waiting and overlap are visible at once.
 
 ## Tested by agents, not by people
 

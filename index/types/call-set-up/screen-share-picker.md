@@ -83,3 +83,5 @@ Two pictures side by side, foot stuck to the bottom. The system of a phone offer
 
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
+- Alternative to [You are sharing bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/you-are-sharing-bar.md) in Waiting room, screen sharing and webinar controls: A dark bar over everything: 6 people see your whole screen, Pause, Stop sharing.
+- Alternative to [Coloured frame around the shared window](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls/frame-around-the-shared-window.md) in Waiting room, screen sharing and webinar controls: The window others see has a thick frame with a label and Stop. Nothing else is seen.

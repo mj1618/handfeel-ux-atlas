@@ -115,6 +115,7 @@ A line has the name, the total of the year, and one quiet line: "Monthly, $129.0
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - Alternative to [Payments by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/payments-by-person.md) in Banking: accounts, payments and cards: People on the left; all payments between you as a chat, with Pay and Ask at the bottom.
 - Alternative to [Standing orders and direct debits by type](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/by-type.md) in Scheduled payments and direct debits: Three groups: what you set up, what companies take, what your card pays. Each says what you can do.
+- Alternative to [Category review queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/category-review-queue.md) in Mileage and transaction rules: One business at a time: confirm the category once for all its payments, old and new.
 
 ## Tested by agents, not by people
 

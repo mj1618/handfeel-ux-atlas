@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick note in the corner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  .rec { max-width: 680px; padding: 32px 40px; display: grid; gap: 24px; } .rec h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .rec p { margin: 4px 0 0; }
+  .note { position: fixed; right: 24px; bottom: 24px; width: 380px; height: min(460px, calc(100vh - 48px)); display: flex; flex-direction: column; box-sizing: border-box; border-radius: 16px; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; transition: transform var(--dur-2) var(--ease-out); } .note[hidden], .fab[hidden] { display: none; }
+  .note__h { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0 16px; } .note__h h2 { flex: 1; font-size: var(--fs-14); }
+  .note textarea { flex: 1; min-height: 0; margin: 0; padding: 10px 16px; border: 0; outline: 0; resize: none; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 1.6; } .note textarea::placeholder { color: var(--text-muted); opacity: 1; } .note:focus-within { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .note__f { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 12px 16px; min-height: 32px; } .note__f .ui-token { min-width: 0; } #saved { white-space: nowrap; }
+  .old { flex: 1; min-height: 0; margin: 0; padding: 6px 8px; list-style: none; overflow: auto; } .old li { display: flex; align-items: center; } .old .go { flex: 1; min-width: 0; padding: 10px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .old .go:hover { background: var(--wash-1); }
+  .fab { position: fixed; right: 24px; bottom: 24px; }
+  .note [hidden] { display: none; }
+  @media (max-width: 1100px) { .rec { max-width: none; padding: 20px 16px 480px; } } @media (max-width: 640px) { .note { left: 0; right: 0; bottom: 0; width: 100%; height: 400px; border-radius: 16px 16px 0 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="rec" id="rec"></main>
+<button class="ui-btn ui-btn--primary ui-btn--xl fab" type="button" id="fab" data-ui-key="n" hidden><i data-ui-icon="edit"></i>Note</button>
+<section class="note" id="note" aria-label="Quick note" data-ui-foot><div class="note__h"><h2 id="t">Quick note</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="add" aria-label="New note"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="all" aria-label="All notes" aria-pressed="false"><i data-ui-icon="list"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <textarea id="txt" aria-label="Note" placeholder="Write it down. It saves itself."></textarea><ul class="old" id="old" hidden></ul><div class="note__f" id="foot"><span id="about"></span><span class="ui-small ui-muted" id="saved" role="status"></span></div></section>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+/* ---- the customer page that the notes are written over ---- */
+const record = () => `<header class="rec__h"><h1>Marchetti Catering</h1><p class="ui-muted">Rosa Marchetti, customer since 2019</p></header><dl class="ui-dl ui-dl--rows"><div><dt>Owes now</dt><dd class="ui-num"><b>$4,290.00</b></dd></div><div><dt>Oldest invoice</dt><dd>INV-2031, 28 days late</dd></div><div><dt>Phone</dt><dd class="ui-num">03 5550 0142</dd></div><div><dt>Delivery</dt><dd>Tuesdays before 7 am, side door</dd></div></dl><div class="ui-heading"><h2>Last orders</h2></div><ul class="ui-list ui-list--flush">${[['Order 4182', '22 Dec', 1240], ['Order 4131', '8 Dec', 860.5], ['Order 4090', '24 Nov', 2189.5]].map(([a, b, c]) => `<li class="ui-list__row"><span class="ui-two"><span>${a}</span><small>${b}</small></span><span class="ui-list__end ui-num">${money(c)}</span></li>`).join('')}</ul>`;
+
+/* ---- this option ---- */
+$('#rec').innerHTML = record(); $('#rec').insertAdjacentHTML('beforeend', '');
+let N = [], cur, timer, off = false; const HERE = 'Marchetti Catering', txt = $('#txt');
+const first = (n) => n.text.trim().split('\n')[0] || 'Empty note';
+/* Saving: half a second after the last key. Without a connection it stays on this computer and says so. */
+function saved(now) { clearTimeout(timer); const done = () => { $('#saved').textContent = !cur.text.trim() ? '' : off ? 'Saved on this computer' : 'Saved'; }; if (now) return done(); $('#saved').textContent = 'Saving'; timer = setTimeout(done, 500); }
+function about() { $('#about').innerHTML = cur.page ? `<span class="ui-token">${esc(cur.page)}<button type="button" id="cut" aria-label="Do not link to ${esc(cur.page)}">${icon('x', 'sm')}</button></span>` : `<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="tie">Link to ${HERE}</button>`; }
+function edit(n, focus = true) { cur = n; txt.hidden = $('#foot').hidden = false; $('#old').hidden = true; $('#all').setAttribute('aria-pressed', 'false'); $('#t').textContent = 'Quick note'; txt.value = n.text; about(); saved(true); if (focus) { txt.focus({ preventScroll: true }); txt.setSelectionRange(txt.value.length, txt.value.length); } }
+const fresh = () => ({ text: '', page: HERE, when: 'Now' });
+const keep = () => { N = N.filter((n) => n.text.trim() || n === cur); if (cur && cur.text.trim() && !N.includes(cur)) N.unshift(cur); };
+function list() { keep(); N = N.filter((n) => n.text.trim()); txt.hidden = $('#foot').hidden = true; $('#old').hidden = false; $('#all').setAttribute('aria-pressed', 'true'); $('#t').textContent = `${N.length} ${N.length === 1 ? 'note' : 'notes'}`; $('#old').innerHTML = N.map((n, i) => `<li><button class="go ui-two" type="button" data-i="${i}"><span>${esc(first(n))}</span><small>${n.when}${n.page ? `, ${esc(n.page)}` : ''}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${i}" aria-label="Delete ${esc(first(n))}">${icon('trash', 'sm')}</button></li>`).join('') || '<li class="ui-muted" style="padding:12px 8px">No notes yet.</li>'; }
+function open(v, focus = true) { $('#note').hidden = !v; $('#fab').hidden = v; if (v) edit(cur && cur.text.trim() ? cur : fresh(), focus); else { keep(); if (focus) $('#fab').focus({ preventScroll: true }); } }
+txt.oninput = () => { cur.text = txt.value; saved(); };
+$('#foot').onclick = (e) => { if (e.target.closest('#cut')) { cur.page = ''; about(); txt.focus(); } if (e.target.closest('#tie')) { cur.page = HERE; about(); txt.focus(); } };
+$('#fab').onclick = () => open(true); $('#x').onclick = () => open(false); $('#add').onclick = () => { keep(); edit(fresh()); };
+$('#all').onclick = () => { if ($('#old').hidden) list(); else edit(cur.text.trim() ? cur : N[0] || fresh()); };
+$('#old').onclick = (e) => { const g = e.target.closest('[data-i]'), d = e.target.closest('[data-del]'); if (g) edit(N[g.dataset.i]); if (d) { const i = +d.dataset.del, n = N[i]; N.splice(i, 1); if (cur === n) cur = fresh(); list(); ($$('[data-del]')[Math.min(i, N.length - 1)] || $('#add')).focus(); ui.toast('Note deleted', { action: 'Undo', onAction() { N.splice(i, 0, n); list(); } }); } };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#note').hidden) { e.preventDefault(); open(false); } });
+document.addEventListener('ui:state', () => { const s = ui.state; off = s === 'offline'; N = [{ text: 'Rosa wants the delivery at the side door from January. Tell the driver.', page: HERE, when: 'Today, 10:12 am' }, { text: 'Ask Kenji for the new price list', page: 'Tanaka Print', when: 'Yesterday' }, { text: 'Order more boxes, size M\nabout 200', page: '', when: '22 Dec' }, { text: 'The hotel changes its bank in February', page: CUST[3].name, when: '18 Dec' }]; cur = N[0]; $('#note').hidden = false; $('#fab').hidden = true; if (s === 'closed') open(false, false); else if (s === 'all-notes') list(); else edit(s === 'new-note' ? fresh() : N[0], false); });
+</script>
+</body>
+</html>

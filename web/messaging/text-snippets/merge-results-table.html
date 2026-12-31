@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail merge results table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  h1, h2, h3 { margin: 0; }
+  /* ---- this option ---- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 48px; display: grid; gap: 16px; } .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .bar p { margin: 4px 0 0; }
+  td .ui-input { min-width: 130px; } .open { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .open:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .mail { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); white-space: pre-wrap; line-height: 1.6; max-width: 64ch; } .ui-table td { overflow-wrap: anywhere; } .ui-table td.nw { white-space: nowrap; }
+  .skip td { color: var(--text-muted); } #prog[hidden] { display: none; }
+  #h { outline: 0; } .cards { display: none; } #seg { justify-self: start; }
+  @media (max-width: 760px) { .wrap { padding: 16px; } .bar .ui-btn--primary { width: 100%; } .bar > div { width: 100%; } #seg { width: 100%; } #seg button { flex: 1; } .big { display: none; } .cards { display: block; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .cards li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; } .cards .full { grid-column: 2 / -1; } .cards .open { min-height: 44px; } .cards .mail { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><div class="bar"><div><h1 class="ui-title" id="h" tabindex="-1"></h1><p class="ui-muted" id="sub" role="status"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="send"></button></div>
+  <progress class="ui-progress" id="prog" max="12" value="0" aria-label="Sending" hidden></progress>
+  <div class="ui-segment" id="seg" role="group" aria-label="Show"></div>
+  <div class="ui-tablewrap big"><table class="ui-table"><thead><tr><th class="is-check"><span class="ui-sr">Send</span></th><th>Customer</th><th>First name</th><th>Email</th><th class="is-num">Owes</th><th>Invoice</th><th id="sth">Email text</th></tr></thead><tbody id="rows"></tbody></table></div><ul class="cards" id="cards"></ul></main>
+<!-- handfeel:component:end -->
+<script>
+/* ---- Northside Supplies, a wholesaler. The same customers in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const CUST = [
+  ['Marchetti Catering', 'Rosa', 'rosa@marchetti.example', 4290, 'INV-2031', '30 Nov'], ['Okafor and Daughters', 'Chidi', 'chidi@okafor.example', 1860.5, 'INV-2037', '9 Dec'], ['Banksia Dental Group', '', 'office@banksia.example', 640, 'INV-2038', '11 Dec'],
+  ['The Royal Hotel and Conference Centre at Port Melbourne', 'Priyanka', 'priyanka@royal.example', 6415, 'INV-2042', '21 Dec'], ['Delacroix Interiors', 'Amélie', 'amelie@delacroix.example', 1145, 'INV-2033', '4 Dec'], ['Bellbird Primary School', 'Tom', 'office@bellbird.example', 932, 'INV-2040', '18 Dec'],
+  ['Harrow Street Bakery', 'Imogen', 'imogen@harrowstreet', 318.4, 'INV-2044', '22 Dec'], ['Lindqvist Boats', 'Astrid', 'astrid@lindqvist.example', 2075, 'INV-2039', '14 Dec'], ['Corner Yoga', 'Mei', 'mei@corneryoga.example', 210, 'INV-2045', '23 Dec'],
+  ['Osei Builders', 'Malik', 'malik@osei.example', 5480, 'INV-2035', '7 Dec'], ['Fernside Vets', 'Joanna', 'joanna@fernside.example', 765.25, 'INV-2041', '20 Dec'], ['Tanaka Print', 'Kenji', 'kenji@tanakaprint.example', 1290, 'INV-2036', '8 Dec'],
+].map(([name, first, email, owed, inv, due], i) => ({ i, name, first, email, owed, inv, due }));
+const goodMail = (m) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m);
+
+/* ---- this option ---- */
+let list, show = 'all', phase, opened = null, timers = []; const small = matchMedia('(max-width: 760px)');
+const wrong = (c) => !c.first ? 'first' : !goodMail(c.email) ? 'email' : '';
+const letter = (c) => `Hi ${c.first || '…'},\n\nyour invoice ${c.inv} for ${money(c.owed)} was due on ${c.due}. Could you pay it this week?\n\nMalik Osei\nNorthside Supplies`;
+const cell = (c, k, l) => wrong(c) === k || (c.st === 'back' && k === 'email') ? `<input class="ui-input ui-input--sm" data-fix="${c.i}" data-k="${k}" aria-label="${l} of ${esc(c.name)}" aria-invalid="true" value="${esc(c[k])}" placeholder="${l} is missing">` : esc(c[k]);
+const STAT = { wait: '<span class="ui-status">Waiting</span>', sent: '<span class="ui-status ui-status--done">Delivered</span>', back: '<span class="ui-badge ui-badge--bad">Came back</span>', off: '<span class="ui-muted">Not sent</span>' };
+const last = (c) => phase === 'check' ? (wrong(c) ? '<span class="ui-badge ui-badge--bad">Fix first</span>' : `<button class="ui-btn ui-btn--sm" type="button" data-read="${c.i}" aria-expanded="${opened === c.i}">${opened === c.i ? 'Close' : 'Read'}</button>`) : STAT[c.st];
+const tick = (c) => `<input class="ui-check" type="checkbox" data-on="${c.i}" aria-label="Send to ${esc(c.name)}" ${c.on ? 'checked' : ''} ${phase === 'check' ? '' : 'disabled'}>`;
+function draw() {
+  const bad = list.filter((c) => c.on && wrong(c)), ready = list.filter((c) => c.on && !wrong(c)), back = list.filter((c) => c.st === 'back'), need = phase === 'check' ? list.filter(wrong) : back;
+  if (show === 'fix' && !need.length) show = 'all'; const l = show === 'fix' ? need : list;
+  $('#h').textContent = phase === 'check' ? `Payment reminder to ${list.filter((c) => c.on).length} customers` : phase === 'send' ? 'Sending' : `${list.filter((c) => c.st === 'sent').length} delivered${back.length ? `, ${back.length} came back` : ''}`;
+  $('#sub').textContent = phase === 'check' ? (bad.length ? `${bad.length} ${bad.length > 1 ? 'have' : 'has'} a gap. Fill it in here, or untick the row.` : 'Every row is complete.') : phase === 'send' ? `${list.filter((c) => c.st === 'sent' || c.st === 'back').length} of ${list.filter((c) => c.on).length}` : back.length ? 'Correct the address and send it again.' : 'Replies come to your inbox.';
+  const b = $('#send'); b.hidden = phase === 'done' && !back.length; b.textContent = phase === 'check' ? `Send ${ready.length} emails` : phase === 'send' ? 'Stop' : `Send ${back.length} again`; b.classList.toggle('ui-btn--primary', phase !== 'send'); b.setAttribute('aria-disabled', phase === 'check' && !ready.length);
+  $('#prog').hidden = phase !== 'send'; $('#prog').max = list.filter((c) => c.on).length; $('#prog').value = list.filter((c) => c.on && c.st !== 'wait').length; $('#sth').textContent = phase === 'check' ? 'Email text' : 'Result';
+  $('#seg').hidden = phase === 'send'; $('#seg').innerHTML = [['all', `All ${list.length}`], ['fix', `${phase === 'check' ? 'To fix' : 'Came back'} ${need.length}`]].map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${show === v}">${t}</button>`).join('');
+  if (small.matches) { $('#rows').innerHTML = ''; $('#cards').innerHTML = l.map((c) => `<li class="${c.on ? '' : 'skip'}">${tick(c)}<span class="ui-two ui-two--wrap"><span>${esc(c.name)}</span><small>${esc(c.first || 'No first name')}, ${money(c.owed)}</small></span>${last(c)}${wrong(c) || c.st === 'back' ? `<div class="full">${cell(c, wrong(c) || 'email', wrong(c) === 'first' ? 'First name' : 'Email')}</div>` : ''}${opened === c.i ? `<div class="mail">${esc(letter(c))}</div>` : ''}</li>`).join(''); }
+  else { $('#cards').innerHTML = ''; $('#rows').innerHTML = l.map((c) => `<tr class="${c.on ? '' : 'skip'}"><td class="is-check">${tick(c)}</td><td>${esc(c.name)}</td><td>${cell(c, 'first', 'First name')}</td><td>${cell(c, 'email', 'Email')}</td><td class="is-num">${money(c.owed)}</td><td class="nw">${c.inv}</td><td class="nw">${last(c)}</td></tr>${opened === c.i ? `<tr><td></td><td colspan="6"><div class="mail">${esc(letter(c))}</div></td></tr>` : ''}`).join(''); }
+}
+const again = (sel) => $$(sel).find((e) => e.offsetParent)?.focus({ preventScroll: true });
+/* A cell is checked when the person leaves it. A good value closes the gap and the row is ready. */
+document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.on) { const c = list[t.dataset.on]; c.on = t.checked; draw(); again(`[data-on="${c.i}"]`); }
+  if (t.dataset.fix) { const c = list[t.dataset.fix], v = t.value.trim(); if (t.dataset.k === 'email' ? goodMail(v) && !(c.st === 'back' && v === c.email) : v) { c[t.dataset.k] = v; if (c.st === 'back') c.ok = true; const go = document.activeElement === t; if (phase === 'check') draw(); ui.say(`${c.name} is ready`); if (phase === 'done') { t.removeAttribute('aria-invalid'); $('#sub').textContent = 'Address corrected. Send it again.'; } if (go) again($('[data-fix]') ? '[data-fix]' : '#send'); } else ui.toast(t.dataset.k === 'email' ? 'That address cannot work yet. It needs a name, an @ and an ending.' : 'Write a first name, or untick the row.', { kind: 'warn' }); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset?.fix) { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); } });
+document.addEventListener('click', (e) => { const r = e.target.closest('[data-read]'); if (r) { const i = +r.dataset.read; opened = opened === i ? null : i; draw(); again(`[data-read="${i}"]`); } });
+$('#seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { show = b.dataset.value; draw(); again(`#seg [data-value="${show}"]`); } });
+const stop = () => { timers.forEach(clearTimeout); timers = []; };
+function send(l, first) { phase = 'send'; show = 'all'; opened = null; list.forEach((c) => { if (first) c.st = l.includes(c) ? 'wait' : 'off'; }); l.forEach((c) => { c.st = 'wait'; }); draw(); l.forEach((c, i) => timers.push(setTimeout(() => { c.st = c.i === 9 && !c.ok ? 'back' : 'sent'; if (i === l.length - 1) { phase = 'done'; draw(); $('#h').focus({ preventScroll: true }); ui.say($('#h').textContent); ui.settle($('.bar')); } else draw(); }, 350 * (i + 1)))); }
+$('#send').onclick = () => { if (phase === 'send') { stop(); const n = list.filter((c) => c.st === 'wait'); n.forEach((c) => { c.st = 'off'; }); phase = 'done'; draw(); ui.settle($('.bar')); return ui.toast(`Stopped. ${n.length} were not sent.`); } if (phase === 'done') return send(list.filter((c) => c.st === 'back')); const l = list.filter((c) => c.on && !wrong(c)); if (l.length) { send(l, true); ui.settle($('.bar')); } };
+small.addEventListener('change', () => draw());
+document.addEventListener('ui:state', () => { const s = ui.state; stop(); list = CUST.map((c) => ({ ...c, on: true, st: '' })); show = 'all'; opened = null; phase = 'check'; if (s === 'all-complete' || s === 'sending' || s === 'one-came-back') { list[2].first = 'Farah'; list[6].email += '.example'; } if (s === 'sending') { phase = 'send'; list.forEach((c, i) => { c.st = i < 5 ? 'sent' : 'wait'; }); } if (s === 'one-came-back') { phase = 'done'; list.forEach((c) => { c.st = c.i === 9 ? 'back' : 'sent'; }); } if (s === 'message-open') opened = 1; draw(); });
+</script>
+</body>
+</html>

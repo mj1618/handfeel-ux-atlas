@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total price switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page > * { min-width: 0; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+:not(pre) > code { background: none; padding: 0; }
+.ui-page { max-width: 920px; margin-inline: auto; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); padding: var(--sp-4); background: var(--bg); border-radius: var(--r-lg); }
+.bar .ui-choice { flex: 1 1 260px; align-items: center; } .bar .ui-choice__text b { font-weight: var(--fw-strong); }
+.bag { display: flex; align-items: center; gap: 10px; }
+.fl { border-top: 1px solid var(--line-press); }
+.fl li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 190px) auto; gap: 4px var(--sp-5); align-items: center; min-height: 76px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fl .t b { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .fl small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.fl .p { text-align: right; } .fl .p strong { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .fl li { grid-template-columns: minmax(0, 1fr) auto; } .fl .t { grid-column: 1; grid-row: 1; } .fl .a { grid-column: 1; grid-row: 2; } .fl .p { grid-column: 2; grid-row: 1 / span 2; } .fl li > .ui-btn { grid-column: 1 / -1; margin-top: 6px; } .bag { width: 100%; } .bag .ui-select { flex: 1; } }
+@media (prefers-reduced-motion: no-preference) { .fl li { transition: transform var(--dur-3) var(--ease-out); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Flights to Wellington</h1></div><p class="ui-pagehead__lead">From Melbourne, Fri 12 to Mon 15 February, 3 people</p></header>
+  <div class="bar"><label class="ui-choice"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="tot"><span class="ui-choice__text"><b>Total price</b><span class="ui-small ui-muted" id="ts"></span></span></label>
+    <div class="bag"><label class="ui-label" for="bag">Each of us brings</label><span class="ui-select"><select id="bag"><option value="0">a small bag</option><option value="c">a cabin bag</option><option value="h">a checked bag</option></select></span></div></div>
+  <div><p class="ui-small ui-muted" id="sort" aria-live="polite" style="padding-bottom:10px"></p><ul class="fl" id="fl"></ul></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape;
+// ---- One trip in every fare option: Melbourne to Wellington and back, three people ----
+const PEOPLE = [{ id: 'priya', n: 'Priya Raghunathan' }, { id: 'daniel', n: 'Daniel Raghunathan' }, { id: 'max', n: 'Maximiliana Raghunathan-Okonkwo', sub: 'Child, 9' }];
+const LEGS = [{ id: 'out', n: 'Melbourne to Wellington', s: 'To Wellington', d: 'Fri 12 Feb, 9:40 am' }, { id: 'back', n: 'Wellington to Melbourne', s: 'To Melbourne', d: 'Mon 15 Feb, 6:15 pm' }];
+const $$$ = n => '$' + Math.abs(n).toLocaleString('en-AU');
+// Prices for one person, there and back
+const FARE = { light: { n: 'Light', p: 318 }, standard: { n: 'Standard', p: 386 }, flex: { n: 'Flex', p: 524 } };
+// For one person, there and back: fare, taxes, booking fee, cabin bag, checked bag
+const F = [
+  { id: 'a', n: 'Tasman Budget', t: '6:05 am to 11:35 am', d: 'Direct, 3 h 30', fare: 189, tax: 74, fee: 19, c: 90, h: 118 },
+  { id: 'b', n: 'Southline', t: '9:40 am to 3:10 pm', d: 'Direct, 3 h 30', fare: 236, tax: 74, fee: 0, c: 50, h: 76 },
+  { id: 'c', n: 'Kereru Air', t: '12:15 pm to 5:50 pm', d: 'Direct, 3 h 35', fare: 268, tax: 74, fee: 0, c: 0, h: 0 },
+  { id: 'd', n: 'Southline', t: '7:20 am to 3:45 pm', d: '1 stop, Sydney, 6 h 25', fare: 214, tax: 96, fee: 0, c: 50, h: 76 },
+  { id: 'e', n: 'Meridian Pacific Airways', t: '5:30 pm to 11:05 pm', d: 'Direct, 3 h 35', fare: 341, tax: 74, fee: 0, c: 0, h: 0 }];
+let on = true, bag = 'h', pick = '';
+const bagP = f => bag === '0' ? 0 : bag === 'c' ? f.c : f.h, total = f => (f.fare + f.tax + f.fee + bagP(f)) * 3, shown = f => on ? total(f) : f.fare;
+function draw(move) {
+  const ul = $('#fl'), old = move ? new Map($$('li', ul).map(l => [l.dataset.id, l.getBoundingClientRect().top])) : null, l = [...F].sort((a, b) => shown(a) - shown(b));
+  $('#tot').checked = on; $('#ts').textContent = on ? 'For all 3, with taxes, fees and your bags' : 'Off: you see the fare for one person only';
+  $('#sort').textContent = `Cheapest first. ${l[0].n}, ${l[0].t.split(' to')[0]}, is the lowest ${on ? 'total' : 'fare'}`;
+  ul.innerHTML = l.map(f => `<li data-id="${f.id}"><span class="t"><b>${f.t}</b><small>${f.d}</small></span><span class="a">${f.n}<small>${bag === '0' ? 'Small bag included' : bagP(f) ? `${bag === 'c' ? 'Cabin' : 'Checked'} bags cost ${$$$(bagP(f) * 3)}` : `${bag === 'c' ? 'Cabin' : 'Checked'} bags included`}</small></span><span class="p"><strong>${$$$(shown(f))}</strong><small>${on ? `${$$$(total(f) / 3)} each` : `${$$$(total(f))} for all, with fees`}</small></span><button class="ui-btn" data-id="${f.id}" aria-label="Choose ${f.n}, ${f.t}, ${$$$(total(f))} in total">Choose</button></li>`).join('');
+  if (old && !matchMedia('(prefers-reduced-motion: reduce)').matches) for (const li of $$('li', ul)) { const dy = old.get(li.dataset.id) - li.getBoundingClientRect().top; if (dy) { li.style.transition = 'none'; li.style.transform = `translateY(${dy}px)`; li.getBoundingClientRect(); li.style.transition = ''; li.style.transform = ''; } }
+}
+$('#tot').onchange = e => { on = e.target.checked; draw(true); }; $('#bag').onchange = e => { bag = e.target.value; draw(true); };
+$('#fl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = F.find(x => x.id === b.dataset.id); ui.toast(`${f.n} at ${f.t.split(' to')[0]}. You will pay ${$$$(total(f))}`); });
+document.addEventListener('ui:state', () => { const s = ui.state; on = s !== 'fare-only'; bag = s === 'small-bags' ? '0' : 'h'; $('#bag').value = bag; draw(); });
+</script>
+</body>
+</html>

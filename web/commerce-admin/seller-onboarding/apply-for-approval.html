@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply to sell and wait for approval</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; min-height: 60px; padding: 8px 32px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+main { max-width: 1040px; margin-inline: auto; padding: 40px 32px 72px; } main > *, .stack > *, .two > * { min-width: 0; }
+h1 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h1[tabindex]:focus, h2[tabindex]:focus { outline: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; max-width: 62ch; }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.stack { display: grid; gap: 16px; } .tight { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+@media (max-width: 640px) { .top { padding: 8px 16px; } main { padding: 24px 16px 56px; } h1 { font-size: 24px; line-height: 32px; } }
+/* This option */
+main { max-width: 880px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px 72px; align-items: start; }
+.big { display: inline-flex; margin-bottom: 14px; } form { display: grid; gap: 24px; } .side { display: grid; gap: 12px; } .side .ui-dl { width: 100%; }
+.ask { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 36px; } } @media (max-width: 640px) { .foot .ui-btn { flex: 1 1 140px; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark"><i data-ui-icon="store sm"></i></span>Harbour Market</span><span class="q" id="who">Nadia Rahimi</span></header>
+<main>
+<div class="two" id="status"><div class="stack" style="gap:28px"><div id="head"></div><div id="act"></div><ol class="ui-timeline" id="tl"></ol></div>
+<aside class="side"><h2>What you sent</h2><dl class="ui-dl ui-dl--rows" id="what"></dl><div class="acts" id="own"><button class="ui-btn ui-btn--sm" id="edit">Change it</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" data-ui-dialog="wd">Withdraw</button></div></aside></div>
+<div id="apply" hidden style="max-width:560px"><h1 tabindex="-1">Apply to sell</h1><p class="lead">Three questions. We read every application and answer within 5 working days.</p>
+<form id="f" novalidate style="margin-top:28px"><div class="ui-field"><label class="ui-label" for="web">Where can we see your products now?</label><input class="ui-input" id="web" inputmode="url" placeholder="Website or social page"></div>
+<div class="ui-field"><label class="ui-label" for="kind">What do you sell?</label><textarea class="ui-textarea" id="kind" rows="3" maxlength="300" placeholder="Linen bedding, woven in Portugal, sewn in Melbourne"></textarea><p class="ui-help">We look for things that are not sold in large chains.</p></div>
+<div class="ui-field"><label class="ui-label" for="many">Orders a week you can send</label><span class="ui-select"><select id="many"><option>Up to 10</option><option selected>10 to 50</option><option>More than 50</option></select></span></div>
+<div class="acts foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="snd">Send application</button><button class="ui-btn ui-btn--lg" type="button" id="cancel" hidden>Keep it as it was</button></div></form></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="wd" aria-labelledby="wdt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wdt">Withdraw your application?</h2></div><div class="ui-dialog__body"><p>You lose your place in the queue. You can apply again at any time.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Withdraw</button></div></dialog>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const D = ui.date, today = D.today(), MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const day = (n) => { const d = D.addDays(today, n); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; };
+  /** Shows or clears the error under a field. True when the field is fine. */
+  const field = (input, message) => { const f = input.closest('.ui-field'); let e = $('.ui-error', f); if (message && !e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = input.id + '-e'; f.append(e); } if (e) { e.hidden = !message; e.innerHTML = message ? ui.icon('alert', 'sm') + '<span>' + ui.escape(message) + '</span>' : ''; } if (message) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', e.id); } else { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); } return !message; };
+  let s = 'default', sentOn = 0; const A = { web: 'rahimi.example', kind: 'Linen bedding and towels, sewn in Melbourne', many: '10 to 50' };
+  const V = {
+    default: { b: '<span class="ui-badge">In review</span>', h: () => 'You get an answer by ' + day(sentOn + 7), l: 'We write to nadia@rahimi.example. There is nothing you need to do.', a: '', t: () => [['is-done', 'Application sent', sentOn ? day(sentOn) : 'Today'], ['is-now', 'A person reads it', 'Usually on the third day'], ['is-next', 'Answer', 'By ' + day(sentOn + 7)], ['is-next', 'Open your shop', '']] },
+    question: { b: '<span class="ui-badge ui-badge--warn">Waiting for you</span>', h: () => 'We have one question', l: 'Your place in the queue is kept until ' + day(7) + '.', a: '<form class="ask" id="qf" novalidate><div class="ui-field"><label class="ui-label" for="ans">Who sews the bedding, you or a workshop?</label><p class="ui-help">Asked by Priya Raghunathan, seller team</p><textarea class="ui-textarea" id="ans" rows="3"></textarea></div><div><button class="ui-btn ui-btn--primary">Send answer</button></div></form>', t: () => [['is-done', 'Application sent', day(-4)], ['is-now', 'Waiting for your answer', 'Asked today'], ['is-next', 'Answer', '2 working days after yours']] },
+    approved: { b: '<span class="ui-badge ui-badge--good">Approved</span>', h: () => 'You can sell on Harbour Market', l: 'Open your shop within 60 days, then add your products.', a: '<button class="ui-btn ui-btn--primary ui-btn--lg" id="openit">Open my shop</button>', t: () => [['is-done', 'Application sent', day(-4)], ['is-done', 'Approved', 'Today'], ['is-now', 'Open your shop', 'Until 26 February']] },
+    declined: { b: '<span class="ui-badge">Not this time</span>', h: () => 'We cannot take your shop yet', l: 'Reason: we already have 40 shops with plain linen bedding.', a: '<div class="ask"><div class="tight"><h2>What would change our answer</h2><p>Your own patterns or colours. Show them on your page and apply again from 28 March.</p></div><div><button class="ui-btn" id="again">Remind me on 28 March</button></div></div>', t: () => [['is-done', 'Application sent', day(-4)], ['is-done', 'Read by two people', day(-1)], ['is-now', 'Answer: not yet', 'Today']] } };
+  function draw(focus) { const v = V[s]; $('#status').hidden = false; $('#apply').hidden = true; $('#head').innerHTML = '<span class="big">' + v.b + '</span><h1 tabindex="-1">' + v.h() + '</h1><p class="lead">' + v.l + '</p>'; $('#act').innerHTML = v.a; $('#act').hidden = !v.a; $('#tl').innerHTML = v.t().map((x) => '<li class="' + x[0] + '">' + (x[0] === 'is-now' ? '<b>' + x[1] + '</b>' : '<span>' + x[1] + '</span>') + (x[2] ? '<time>' + x[2] + '</time>' : '') + '</li>').join(''); $('#what').innerHTML = [['Page', A.web], ['Sells', A.kind], ['Orders a week', A.many]].map((r) => '<div style="display:block"><dt>' + r[0] + '</dt><dd style="text-align:left;overflow-wrap:anywhere">' + ui.escape(r[1]) + '</dd></div>').join(''); $('#own').hidden = s === 'approved' || s === 'declined'; if (focus) { $('#head h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#status')); } }
+  function form(change, focus) { $('#status').hidden = true; $('#apply').hidden = false; $('#apply h1').textContent = change ? 'Change your application' : 'Apply to sell'; $('#snd').textContent = change ? 'Save changes' : 'Send application'; $('#cancel').hidden = !change; for (const k in A) $('#' + k).value = change || k === 'many' ? A[k] : ''; if (focus) { $('#apply h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#f')); } }
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const ok = field($('#web'), /\S+\.\S+/.test($('#web').value.trim()) ? '' : 'Add an address we can open, such as yourshop.example') & field($('#kind'), $('#kind').value.trim().length > 9 ? '' : 'Tell us in one sentence'); if (!ok) return $('[aria-invalid]').focus(); const ch = !$('#cancel').hidden; for (const k in A) A[k] = $('#' + k).value.trim(); if (!ch) s = 'default'; draw(true); ui.toast(ch ? 'Changes saved. You keep your place.' : 'Application sent', { kind: 'good' }); });
+  document.addEventListener('input', (e) => { if (e.target.getAttribute?.('aria-invalid')) field(e.target, ''); });
+  $('#edit').onclick = () => form(true, true); $('#cancel').onclick = () => { draw(true); };
+  $('#wd').addEventListener('close', () => { if ($('#wd').returnValue === 'yes') { form(false, true); ui.toast('Application withdrawn'); } $('#wd').returnValue = ''; });
+  document.addEventListener('submit', (e) => { if (e.target.id !== 'qf') return; e.preventDefault(); if (field($('#ans'), $('#ans').value.trim() ? '' : 'Write a short answer')) { s = 'default'; sentOn = 0; draw(true); ui.toast('Answer sent', { kind: 'good' }); } else $('#ans').focus(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#openit')) ui.toast('This opens your new, empty shop'); if (e.target.closest('#again')) ui.toast('We will write to you on 28 March'); });
+  document.addEventListener('ui:state', () => { if (ui.state === 'apply') return form(false); s = ui.state; draw(); });
+})();
+</script>
+</body>
+</html>

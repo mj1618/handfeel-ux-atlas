@@ -85,6 +85,7 @@ The runs move into a button "Run 1284" with a sheet. Search takes a full row. Li
 - [Staged progress steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md) in Progress and long jobs: Named steps, one below the other: done, running now, still to come.
 - [Trace waterfall](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
 - Alternative to [Live log stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/live-log-stream.md): New lines arrive at the bottom while you watch. Scroll up and it pauses.
+- Alternative to [Running log with timer and summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/running-log.md) in AI run traces: Stages with a clock and the last log lines while it works. When it is done it folds into a result.
 - Alternative to [Pipeline graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/pipeline-graph.md) in Error pages and deployments: Steps from build to live as boxes joined by lines. The one that failed is red and open.
 
 ## Tested by agents, not by people

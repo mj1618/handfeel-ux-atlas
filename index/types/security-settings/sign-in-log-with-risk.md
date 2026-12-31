@@ -78,6 +78,7 @@ Rows become cards with name, time, place and the mark. A normal sign-in shows no
 - phone: A notification for what needs a look, with the reasons and Lock / It is fine.
 - tablet: List at the left, reasons at the right, no panel.
 - email: A weekly line per odd sign-in and what was decided.
+- Equivalent to [IP allow list in report-only mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/domain-settings/allow-list-report-only.md) in Domain and network settings: For a week nobody is blocked. You see who would be, and allow or block each one.
 
 ## Also consider
 
