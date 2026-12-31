@@ -202,16 +202,16 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
     await still.evaluate((el) => el.remove());
   }
   // Letters are wider on Linux, where GitHub checks: whatever just fits here overflows there.
-  const wider = async (width) => {
+  const wider = async (where) => {
     const wide = await page.evaluate(() => __hfAudit.wideText());
-    if (wide.x > 1) warn(`${width}px: overflows sideways by ${wide.x}px with slightly wider fonts${wide.widest ? ` (${wide.widest})` : ''}, so it fails on GitHub: let text wrap, no fixed widths, min-width: 0 on flex and grid children`);
+    if (wide.x > 1) warn(`${where}: overflows sideways by ${wide.x}px with slightly wider fonts${wide.widest ? ` (${wide.widest})` : ''}, so it fails on GitHub: let text wrap, no fixed widths, min-width: 0 on flex and grid children`);
   };
-  await wider(1280);
+  await wider('1280px');
   listen('1280px');
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(async () => { await __hfAudit.frames(4); await __hfAudit.settle(800); });
-    if (await structure(`${width}px`)) await wider(width);
+    if (await structure(`${width}px`)) await wider(`${width}px`);
     listen(`${width}px`);
   }
   if (states.length || opens) await page.setViewportSize({ width: 1280, height: 800 });
@@ -225,7 +225,7 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
     await load(s, 200);
     const now = await page.evaluate(() => __hfAudit.signature());
     if (now === start && (await page.screenshot()).equals(picture)) fail(`?state=${s} looks the same as the default`);
-    await structure(`?state=${s}`);
+    if (await structure(`?state=${s}`)) await wider(`?state=${s}`);
     await contrast(`?state=${s}`);
     listen(`?state=${s}`);
   }
