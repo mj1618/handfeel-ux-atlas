@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test run before the vote</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, h4, p, dl, dd, ul, ol, fieldset, figure { margin: 0; } [hidden] { display: none !important; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 28px; } .wrap > * { min-width: 0; } .step { display: grid; gap: 24px; } .big { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: 600; } .big + p { margin-top: 6px; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+.foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .end { color: var(--text-muted); font-size: var(--fs-13); }
+.ui-steps button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; } .ui-steps button:hover { text-decoration: underline; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .foot > .ui-btn--primary { flex: 1 1 auto; } }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: start; } .cols > * { min-width: 0; }
+.ballot { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 24px; } .ballot__h { display: flex; justify-content: space-between; gap: 12px; align-items: center; } .ballot legend { font-size: var(--fs-16); font-weight: 600; margin-bottom: 2px; } .ballot fieldset p { margin-bottom: 8px; }
+.team { list-style: none; padding: 0; display: grid; margin-top: 8px; } .team li { display: flex; justify-content: space-between; gap: 12px; min-height: 36px; align-items: center; border-bottom: 1px solid var(--line); } .team [aria-current] { font-weight: 600; }
+.res { width: 100%; } .res td, .res th { white-space: normal; } .off { color: var(--bad); font-weight: 600; } .checks { list-style: none; padding: 0; display: grid; gap: 10px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .checks .ui-icon { color: var(--good); }
+.zero { font-size: 64px; line-height: 72px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .ballot { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<div><p class="ui-small ui-muted" style="margin-bottom:16px">Committee election 2027. Test before it opens on 11 January.</p><ol class="ui-steps" id="steps"></ol></div>
+<section class="step" data-v="vote"><div><h1 class="big" tabindex="-1" id="vh">Vote as 5 test voters</h1><p class="ui-muted">Tick what you like. We keep a note of it and compare it with the count.</p></div>
+  <div class="cols"><form class="ballot" id="ballot"><div class="ballot__h"><b id="who"></b><span class="ui-badge ui-badge--warn">Test ballot</span></div><div id="qs" class="step"></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="cast">Cast test vote</button><button class="ui-btn ui-btn--lg" type="button" id="rest">Fill in the rest for me</button></div></form>
+  <div><h2 class="h2">Test voters</h2><ul class="team" id="team"></ul></div></div></section>
+<section class="step" data-v="compare" hidden><div><h1 class="big" tabindex="-1" id="ch"></h1><p id="cp"></p></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Voted and counted"><table class="ui-table ui-table--compact res"><thead><tr><th>Candidate</th><th class="is-num">You voted</th><th class="is-num">Counted</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <ul class="checks" id="also"></ul>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><button class="ui-btn ui-btn--lg" id="edit" data-ui-dialog="ed">Edit the ballot</button></div></section>
+<section class="step" data-v="changed" hidden><div><h1 class="big" tabindex="-1">The ballot changed. Test it again</h1><p id="cw"></p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="redo">Test again</button></div></section>
+<section class="step" data-v="empty" hidden><div><div class="zero" id="zn">0</div><h1 class="big" tabindex="-1" id="zh">The ballot box is empty</h1><p id="zp">The 5 test votes are deleted. Anybody can see this before the first real vote.</p></div><div class="foot" id="zf"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="sure">Let it open on 11 January</button><button class="ui-btn ui-btn--lg" data-ui-dialog="ed">Edit the ballot</button></div></section>
+<dialog class="ui-dialog" id="ed"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Edit the ballot</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="e1">Candidate</label><input class="ui-input" id="e1" autocomplete="off"></div><p>After a change the test has to be done again.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save</button></div></dialog>
+<dialog class="ui-dialog" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Open on 11 January at 9:00 am?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>248 people get their link then. Contests, candidates and voters cannot be changed after that.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Let it open</button></div></dialog>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, val = n => document.querySelector(`[name="${n}"]:checked`)?.value, ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true }), day = s => ui.date.text(ui.date.fromIso(s));
+const home = el => el.closest('.ui-field, fieldset'), clear = el => { const f = home(el); f?.querySelector(':scope > .ui-error')?.remove(); f?.querySelectorAll('[aria-invalid]').forEach(x => { x.removeAttribute('aria-invalid'); x.dataset.d ? x.setAttribute('aria-describedby', x.dataset.d) : x.removeAttribute('aria-describedby'); }); };
+function bad(el, text) { clear(el); const f = home(el), p = document.createElement('p'); p.className = 'ui-error'; p.id = (el.id || el.name) + '-bad'; p.innerHTML = ui.icon('alert', 'sm') + `<span>${esc(text)}</span>`; f.append(p); el.dataset.d ??= el.getAttribute('aria-describedby') || ''; if (el.type !== 'radio') el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id); el.focus(); return false; }
+document.addEventListener('input', e => { if (home(e.target)?.querySelector(':scope > .ui-error')) clear(e.target); });
+const WHO = ['Imogen Kerr', 'Harold Nguyen', 'Bea Lindqvist', 'Samuel Adeyemi', 'You']; let C, votes, rule, set, was;
+function draw() { $('qs').innerHTML = C.map((c, i) => `<fieldset><legend>${c.n}</legend><p class="ui-small ui-muted">Choose ${c.max > 1 ? 'up to ' + c.max : 'one'}</p><div class="ui-choices">${c.c.map((x, j) => `<label class="ui-choice"><input class="${c.max > 1 ? 'ui-check' : 'ui-radio'}" type="${c.max > 1 ? 'checkbox' : 'radio'}" name="q${i}" value="${j}"><span>${esc(x)}</span></label>`).join('')}</div></fieldset>`).join(''); team(); }
+function team() { const n = votes.length; $('who').textContent = `Ballot ${Math.min(n + 1, 5)} of 5`; $('team').innerHTML = WHO.map((w, i) => `<li${i === n ? ' aria-current="true"' : ''}><span>${w}</span><span class="ui-small ui-muted">${i < n ? 'Voted' : i === n ? 'Votes now' : ''}</span></li>`).join(''); $('rest').hidden = n > 3; }
+function show(v, focus = true) { document.querySelectorAll('[data-v]').forEach(s => s.hidden = s.dataset.v !== v); const k = { vote: 0, changed: 0, compare: 1, empty: 2 }[v]; $('steps').innerHTML = ['Vote', 'Compare', 'Empty the box'].map((t, i) => `<li class="${i < k || set ? 'is-done' : ''}"${i === k && !set ? ' aria-current="step"' : ''}><span>${t}</span></li>`).join(''); if (focus) { const s = document.querySelector(`[data-v=${v}]`); s.querySelector('h1').focus(); scrollTo(0, 0); ui.settle(s.querySelector('.foot')); } }
+$('qs').addEventListener('change', e => { const i = +e.target.name.slice(1), on = $('qs').querySelectorAll(`[name=q${i}]:checked`).length; if (on > C[i].max) { e.target.checked = false; bad(e.target, `You can choose up to ${C[i].max}. Take one away first`); e.target.removeAttribute('aria-invalid'); } });
+const picked = () => C.map((c, i) => [...$('qs').querySelectorAll(`[name=q${i}]:checked`)].map(x => +x.value));
+$('ballot').onsubmit = e => { e.preventDefault(); votes.push(picked()); if (votes.length === 5) return compare(true); draw(); ui.settle($('cast')); $('qs').querySelector('input').focus(); ui.say(`Vote cast. ${$('who').textContent}`); if (innerWidth < 860) scrollTo(0, 0); };
+const AUTO = [[[0], [0, 1, 4]], [[1], [1, 2, 3]], [[0], [0, 4]], [[0], [2, 3, 4]], [[1], [0, 1, 2]]]; $('rest').onclick = () => { while (votes.length < 5) votes.push(AUTO[votes.length]); compare(true); };
+function compare(focus) { let off = 0; $('tb').innerHTML = C.map((c, i) => `<tr class="ui-table__group"><td colspan="3"><b>${c.n}</b></td></tr>` + c.c.map((x, j) => { const a = votes.filter(v => v[i].includes(j)).length, b = votes.filter(v => (i ? v[i].slice(0, rule) : v[i]).includes(j)).length; if (a !== b) off++; return `<tr><td>${esc(x)}</td><td class="is-num">${a}</td><td class="is-num${a !== b ? ' off' : ''}">${b}</td></tr>`; }).join('')).join('');
+  $('ch').textContent = off ? 'The count is wrong' : 'Every vote was counted right'; $('cp').textContent = off ? `The ballot lets people choose 3 committee members, but only the first is counted. ${off} ${off > 1 ? 'candidates get' : 'candidate gets'} too few votes.` : '5 test votes went in, and the same 5 came out.'; $('go').textContent = off ? 'Count up to 3 choices' : 'Delete the test votes'; $('go').dataset.off = off || ''; $('edit').hidden = !!off;
+  $('also').innerHTML = off ? '' : ['A second vote with the same link was refused', 'All 5 test emails arrived', '2 of 3 key holders opened the count'].map(t => `<li>${ui.icon('check')}<span>${t}</span></li>`).join(''); show('compare', focus); }
+$('go').onclick = () => { if ($('go').dataset.off) { rule = 3; compare(true); } else { votes = []; show('empty'); } };
+$('ed').addEventListener('ui:open', () => { was = C[1].c[1]; $('e1').value = was; }); $('ed').addEventListener('close', () => { const v = $('e1').value.trim(); if ($('ed').returnValue !== 'save' || !v || v === was) return; C[1].c[1] = v; $('cw').textContent = `${was} is now ${v}. The old test no longer says anything about this ballot.`; setTimeout(() => show('changed')); });
+$('redo').onclick = () => { votes = []; draw(); show('vote'); };
+function opened() { set = true; $('zh').textContent = 'Tested, empty and set to open'; $('zp').textContent = 'Voting opens on 11 January at 9:00 am. 248 people get their link then.'; $('zf').hidden = true; show('empty', false); }
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'yes') { opened(); setTimeout(() => $('zh').focus()); } });
+document.addEventListener('ui:state', () => ready(() => { const s = ui.state; set = false; $('zf').hidden = false; $('zh').textContent = 'The ballot box is empty'; $('zp').textContent = 'The 5 test votes are deleted. Anybody can see this before the first real vote.'; rule = s === 'count-is-wrong' ? 1 : 3; votes = []; C = [{ n: 'Chair', max: 1, c: ['Dana Whitlock', 'Malik Osei'] }, { n: 'Committee members', max: 3, c: ['Ailsa McKinnon', 'Jun Takahashi', 'Rosa Bellweather', 'Tomas Okafor', 'Priya Raghunathan'] }]; draw();
+  if (/count/.test(s)) { votes = [...AUTO]; compare(false); } else if (s === 'ballot-changed') { C[1].c[1] = 'Junichi Takahashi'; draw(); $('cw').textContent = 'Jun Takahashi is now Junichi Takahashi. The old test no longer says anything about this ballot.'; show('changed', false); } else if (s === 'box-empty') show('empty', false); else if (s === 'set-to-open') opened(); else show('vote', false); }));
+</script>
+</body>
+</html>

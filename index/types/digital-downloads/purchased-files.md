@@ -73,3 +73,4 @@ Picture and name on one line, the download button below at full width. Menus and
 - [Downloads page by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/downloads-by-day.md): Every download on one page under Today, Yesterday and older dates, with a search.
 - [Files kept offline](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/offline-files.md): Switch on the files you want without internet, and see which ones are ready.
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- Alternative to [Game download manager](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers/game-download-manager.md) in Game launchers and overlays: The running download is large, with time left and speed. The others wait in an order you set.

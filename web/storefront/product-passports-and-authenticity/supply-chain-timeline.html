@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply chain timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1080px; margin-inline: auto; padding: 36px 32px 72px; } main > *, .stack > *, .two > *, .tight > * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p)[tabindex="-1"]:focus { outline: none; }
+.lead { color: var(--text-muted); text-wrap: pretty; max-width: 62ch; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stack { display: grid; gap: 16px; } .tight { display: grid; gap: 4px; } .acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); } .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+@media (max-width: 640px) { main { padding: 20px 16px 56px; } h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+.head { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: end; margin-bottom: 28px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px 56px; align-items: start; }
+.line { position: relative; } .line li { position: relative; padding-bottom: 6px; } .line li:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 34px; bottom: -14px; width: 2px; background: var(--text-muted); } .line li.gap::before, .line li.pre::before { background: none; border-left: 2px dashed var(--warn); }
+.stop { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 16px; align-items: start; width: 100%; padding: 12px; border: 0; border-radius: var(--r-lg); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .stop:hover { background: var(--wash-1); } .stop[aria-pressed="true"] { background: var(--wash-accent); } .stop:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dot { position: relative; z-index: 1; width: 14px; height: 14px; margin: 6px 0 0 3px; border: 3px solid var(--text); border-radius: 50%; background: var(--surface); } .gap .dot { border: 2px dashed var(--warn); } [aria-pressed="true"] .dot { background: var(--accent); border-color: var(--accent); } .gap [aria-pressed="true"] .dot { background: var(--warn); border-color: var(--warn); }
+.stop b { display: block; font-size: var(--fs-16); line-height: 24px; } .stop small { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text-muted); } .stop time { color: var(--text-muted); font-size: var(--fs-13); line-height: 24px; white-space: nowrap; }
+.detail { position: sticky; top: 32px; display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .detail .proof { display: flex; gap: 10px; align-items: flex-start; } .proof svg { flex: none; } .detail .ui-btn { justify-self: start; }
+.ui-paper { display: grid; gap: 14px; padding: 28px; border: 1px solid var(--line); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .detail { position: static; margin: 2px 0 10px 32px; padding: 16px; gap: 12px; } .line li:has(.detail)::before { bottom: -14px; } }
+@media (max-width: 640px) { .head .ui-segment { width: 100%; } .stop { padding: 10px 6px; gap: 0 12px; } .line li:not(:last-child)::before { left: 15px; } }
+</style>
+</head>
+<body>
+<main><header class="head"><div class="tight"><h1 id="t"></h1><p class="lead" id="sub"></p></div><span class="ui-segment" role="group" aria-label="Part of the bag" id="part"><button aria-pressed="true" data-value="leather">Leather</button><button aria-pressed="false" data-value="lining">Lining</button><button aria-pressed="false" data-value="brass">Brass</button></span></header>
+<div class="two"><ol class="line" id="line"></ol><section class="detail" id="detail" aria-live="polite"></section></div></main>
+<dialog class="ui-dialog" id="paper"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Certificate</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper" id="sheet"></article></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* where, what, who, when, story, proof: seen (checked by an outsider), told (Halden's word), none, old (paper has run out) */
+const END = [['Porto, Portugal', 'Cut and sewn', 'Halden workshop', 'Mar 2023', 'Finished on 14 March 2023 and given the number HB-23-004417.', 'seen', 'Workplace audit', 'Norte Audit Office', '2 Feb 2023', '1 Feb 2026'], ['Melbourne, Australia', 'Sold in the shop', 'Halden, Collins Street', 'May 2023', 'Came by ship with 400 others, 39 days at sea.', 'told']];
+const CHAIN = {
+  leather: { t: 'The leather came from Uruguay', s: [['Durazno, Uruguay', 'Cattle raised', 'Las Acacias farm', 'Aug 2022', 'The hide is left over from beef. The farm joins grazing land that was never forest.', 'seen', 'Forest-free grazing', 'Campo Verde Checks', '10 Mar 2022', '9 Mar 2025'], ['Montevideo, Uruguay', 'Hides salted and shipped', 'Puerto Sur Hides', 'Sep 2022', 'Sent to Portugal by ship, 21 days.', 'told'], ['Alcanena, Portugal', 'Tanned', 'Curtumes Ribeiro', 'Nov 2022', 'Tanned with bark from mimosa trees, without chrome. The water is cleaned and used again.', 'seen', 'Clean water in tanning', 'Tannery Watch', '5 Jun 2022', '4 Jun 2024'], ...END] },
+  lining: { t: 'We do not know who grew the cotton', s: [[null, 'Cotton grown', 'Grower not known', '2022', 'The spinning mill buys on the open market. Halden has asked it to name its growers by June 2027.', 'none'], ['Coimbatore, India', 'Cotton spun', 'Kaveri Spinning Mill', 'Oct 2022', 'Spun into yarn and sent to Portugal by ship.', 'told'], ['Guimarães, Portugal', 'Woven and dyed', 'Tecidos do Ave', 'Dec 2022', 'Woven as a heavy twill and dyed in small batches.', 'old', 'Safe dyes', 'Fabric Safe Office', '12 Jan 2021', '11 Jan 2022'], ...END] },
+  brass: { t: 'Half of the brass is old taps', s: [['Brescia, Italy', 'Scrap brass melted', 'Fonderia Valle', 'Oct 2022', 'Half comes from old taps and fittings, half is new metal.', 'told'], ['Lumezzane, Italy', 'Clasps and rings cast', 'Ottoni Bresciani', 'Dec 2022', 'Cast, polished and coated so that it does not go green.', 'seen', 'Recycled content', 'Metal Origin Checks', '3 May 2022', '2 May 2024'], ...END] } };
+const PROOF = { seen: ['check-circle', 'Checked by an outside office', ''], told: ['info', 'Halden says so. Nobody outside has checked it.', ''], none: ['alert', 'Not known', 'warn'], old: ['alert', 'The certificate had run out when this was made', 'warn'] };
+const narrow = matchMedia('(max-width: 860px)'); let part = ['gap', 'expired-paper'].includes(ui.state) ? 'lining' : 'leather', at = { gap: 0, 'expired-paper': 2, certificate: 0 }[ui.state] ?? 0;
+function detail() { const s = CHAIN[part].s[at], [ic, text, cls] = PROOF[s[5]]; $('detail').innerHTML = `<div class="tight"><h2>${s[1]}</h2><p class="ui-muted">${s[2]}</p></div><p>${s[4]}</p><p class="proof ${cls}">${ui.icon(ic)}<span>${text}</span></p>${s[6] ? `<button class="ui-btn" data-paper>See the certificate</button>` : ''}`; }
+function place() { const d = $('detail'), li = $('line').children[at]; if (narrow.matches) li.append(d); else document.querySelector('.two').append(d); }
+function draw() { const c = CHAIN[part], g = c.s.filter((s) => s[5] === 'none').length; $('t').textContent = c.t; $('sub').textContent = `Halden shoulder bag, ${part}: ${c.s.length} places from ${c.s[0][3]} to May 2023${g ? ', one of them not known' : ''}.`;
+  document.querySelector('.two').append($('detail')); $('line').innerHTML = c.s.map((s, i) => `<li class="${s[5] === 'none' ? 'gap' : ''}"><button class="stop" aria-pressed="${i === at}" data-i="${i}"><span class="dot"></span><span><b class="${s[0] ? '' : 'warn'}">${s[0] || 'Place not known'}</b><small>${s[1]}</small></span><time>${s[3]}</time></button></li>`).join(''); detail(); place(); }
+function pick(i) { at = i; $('line').querySelectorAll('.stop').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); detail(); place(); }
+function paper() { const s = CHAIN[part].s[at], old = s[5] === 'old'; $('sheet').innerHTML = `<h3 class="ui-title">${s[6]}</h3><p>${s[7]} has checked <b>${s[2]}</b>, ${s[0]}.</p><dl class="ui-dl ui-dl--rows"><div><dt>Valid from</dt><dd>${s[8]}</dd></div><div><dt>Valid until</dt><dd>${s[9]}</dd></div><div><dt>${s[1]}</dt><dd>${s[3]}${old ? ', after it ran out' : ''}</dd></div></dl>`; ui.open('paper'); }
+$('line').addEventListener('click', (e) => { const b = e.target.closest('.stop'); if (b) pick(+b.dataset.i); if (e.target.closest('[data-paper]')) paper(); });
+document.querySelector('.two').addEventListener('click', (e) => { if (e.target.closest('[data-paper]') && !narrow.matches) paper(); });
+$('line').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('.stop'); if (!d || !b) return; const n = $('line').querySelectorAll('.stop')[+b.dataset.i + d]; if (n) { e.preventDefault(); n.focus(); pick(+n.dataset.i); } });
+$('part').addEventListener('ui:change', (e) => { part = e.detail.value; at = 0; draw(); }); narrow.addEventListener('change', place);
+$('part').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === part)); draw(); if (ui.state === 'certificate') addEventListener('load', paper);
+</script>
+</body>
+</html>

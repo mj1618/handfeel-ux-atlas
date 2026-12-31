@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room finish schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.sw { flex: none; width: 20px; height: 20px; border-radius: var(--r-sm); border: 1px solid var(--line-field); background: var(--c, transparent); } .sw.none { background: none; border-style: dashed; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 40px; align-items: start; } .cols > * { min-width: 0; }
+.fs { width: 100%; border-collapse: collapse; table-layout: fixed; } .fs th { text-align: left; font-weight: var(--fw-medium); color: var(--text-muted); font-size: 13px; padding: 0 8px 8px; border-bottom: 1px solid var(--line-press); } .fs tbody th { color: var(--text); font-size: 14px; font-weight: var(--fw-strong); padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .fs thead th:first-child { width: 132px; padding-left: 0; } .fs td { padding: 4px 2px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.c { display: flex; width: 100%; gap: 8px; align-items: center; min-height: 40px; padding: 4px 6px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .c:hover { background: var(--wash-1); } .c > span:last-child { min-width: 0; overflow-wrap: anywhere; line-height: 18px; font-size: 13px; color: var(--text-muted); } .c b { color: var(--text); font-size: 14px; margin-right: 2px; } .c.un { border: 1px dashed var(--line-field); } .c.un > span:last-child { color: var(--text); font-weight: var(--fw-medium); } .c.hit { background: var(--wash-accent); } .c[aria-disabled=true] { cursor: default; } .c .was { display: block; color: var(--warn); }
+.key h2, .key .ui-help { margin-bottom: 8px; } .key li { display: flex; align-items: center; border-bottom: 1px solid var(--line); } .key .k { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 4px 6px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .key .k:hover { background: var(--wash-1); } .key .k[aria-pressed=true] { background: var(--wash-accent); } .key .k span:last-child { min-width: 0; line-height: 18px; } .key small { display: block; font-size: 13px; color: var(--text-muted); }
+.ui-menu .sw { width: 16px; height: 16px; }
+@media (max-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .fs, .fs tbody { display: block; } .fs thead { display: none; } .fs tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; padding: 12px 0; border-bottom: 1px solid var(--line-press); } .fs tbody th { grid-column: 1 / -1; padding: 0; border: 0; font-size: 16px; } .fs td { border: 0; padding: 0; min-width: 0; } .fs td::before { content: attr(data-l); display: block; font-size: 12px; color: var(--text-muted); padding-top: 4px; } .c { min-height: 44px; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1>Room finish schedule</h1><p id="sub"></p></div><div class="ui-row"><button class="ui-btn" id="edit" hidden>Change it</button><button class="ui-btn ui-btn--primary" id="issue">Issue to painters</button></div></header>
+  <div class="cols">
+    <table class="fs" id="tab"><thead><tr><th scope="col">Room</th><th scope="col">Walls</th><th scope="col">Ceiling</th><th scope="col">Trim</th><th scope="col">Floor</th></tr></thead><tbody></tbody></table>
+    <aside class="key"><h2 class="ui-heading">Finish key</h2><ul id="key"></ul></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pick" popover aria-label="Choose a finish"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Code or name" aria-label="Find a finish"></label><div role="menu" id="items" aria-label="Finishes"></div><p class="ui-menu__none" hidden>No finish by that name</p></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="one"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="onet"></h2></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="side">Which wall</label><span class="ui-select"><select id="side"></select></span></div><div class="ui-field is-half"><label class="ui-label" for="sf">Finish</label><span class="ui-select"><select id="sf"></select></span></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="ok">Add</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="ed"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edt"></h2></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="en">Name</label><input class="ui-input" id="en" autofocus></div><div class="ui-field"><label class="ui-label" for="es">Sheen or size</label><input class="ui-input" id="es"></div></div><p class="ui-help" id="eh"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="ok">Save</button></div></dialog>
+<script>
+/* ==== One house, the same in every option. Example data. ==== */
+const FIN = {
+  P1: { n: 'Warm white', s: 'Matt', c: 'oklch(.95 .018 85)', k: 'paint' }, P2: { n: 'Ceiling white', s: 'Flat', c: 'oklch(.985 .003 95)', k: 'paint' }, P3: { n: 'Soft sage', s: 'Low sheen', c: 'oklch(.77 .045 145)', k: 'paint' },
+  P4: { n: 'Door white', s: 'Satin', c: 'oklch(.965 .006 230)', k: 'paint' }, P5: { n: 'Harbour blue', s: 'Matt', c: 'oklch(.46 .065 245)', k: 'paint' },
+  T1: { n: 'White wall tile', s: 'Gloss, 100 × 200', c: 'oklch(.93 .008 200)', k: 'tile' }, T2: { n: 'Grey floor tile', s: 'Matt, 600 × 600', c: 'oklch(.66 .012 250)', k: 'floor' },
+  W1: { n: 'Oak boards', s: 'Oiled, 180 wide', c: 'oklch(.74 .075 72)', k: 'floor' }, C1: { n: 'Oatmeal carpet', s: 'Wool loop', c: 'oklch(.83 .032 80)', k: 'floor' },
+};
+const SURF = { walls: 'Walls', ceiling: 'Ceiling', trim: 'Trim', floor: 'Floor' }, FITS = { walls: ['paint', 'tile'], ceiling: ['paint'], trim: ['paint'], floor: ['floor'] }, SIDES = { N: 'North wall', E: 'East wall', S: 'South wall', W: 'West wall' };
+/* x y w h in metres on the plan; open: square metres of doors and windows in each wall; one: walls that differ from the rest */
+const ROOMS = [
+  { id: 'living', name: 'Living room', x: 0, y: 0, w: 5.4, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: { W: 'P5' }, open: { N: 5.6, S: 1.7 } },
+  { id: 'kitchen', name: 'Kitchen', x: 5.4, y: 0, w: 3.6, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: { N: 'T1' }, open: { N: 1.6, S: 1.7 } },
+  { id: 'laundry', name: 'Laundry', x: 9, y: 0, w: 3, h: 2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: '', one: {}, open: { N: 0.8, W: 1.7 } },
+  { id: 'bath', name: 'Bathroom', x: 9, y: 2, w: 3, h: 2.2, walls: 'T1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: {}, open: { E: 0.7, S: 1.7 } },
+  { id: 'hall', name: 'Hallway', x: 0, y: 4.2, w: 12, h: 1.4, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 5.1, S: 5.1, W: 2.1 } },
+  { id: 'main', name: 'Main bedroom', x: 0, y: 5.6, w: 4.4, h: 3.6, walls: 'P3', ceiling: 'P2', trim: 'P4', floor: 'C1', one: {}, open: { N: 1.7, S: 3.8 } },
+  { id: 'kids', name: 'Kids’ bedroom', x: 4.4, y: 5.6, w: 3.6, h: 3.6, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'C1', one: { E: 'P3' }, open: { N: 1.7, S: 2.1 } },
+  { id: 'study', name: 'Study', x: 8, y: 5.6, w: 4, h: 3.6, walls: '', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 1.7, S: 2.1 } },
+];
+const HIGH = 2.6, $ = (id) => document.getElementById(id), esc = ui.escape, room = (id) => ROOMS.find((r) => r.id === id);
+const sw = (c) => c ? `<span class="sw" style="--c:${FIN[c].c}"></span>` : '<span class="sw none"></span>', fits = (s) => Object.keys(FIN).filter((c) => FITS[s].includes(FIN[c].k));
+const len = (r, d) => d === 'N' || d === 'S' ? r.w : r.h, wall = (r, d) => len(r, d) * HIGH - (r.open[d] || 0), n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), mm = (n) => Number(n).toLocaleString('en-AU');
+const past = []; const keep = () => past.push(JSON.stringify(ROOMS)), back = () => { const p = past.pop(); if (!p) return false; JSON.parse(p).forEach((r, i) => { ROOMS[i] = r; }); return true; };
+const open2 = () => ROOMS.reduce((n, r) => n + Object.keys(SURF).filter((s) => !r[s]).length, 0);
+if (ui.state === 'nothing-chosen') ROOMS.forEach((r) => { Object.keys(SURF).forEach((s) => { r[s] = ''; }); r.one = {}; });
+let cur = null, hit = '', rev = 'B', issued = ui.state === 'issued', before = null;
+if (issued) { room('study').walls = 'P3'; room('laundry').floor = 'T2'; }
+const cell = (r, s, d) => { const c = d ? r.one[d] : r[s], o = before && before.find((x) => x.id === r.id), was = o ? d ? o.one[d] || '' : o[s] : c; return `<button class="c ${c ? '' : 'un'} ${hit && c === hit ? 'hit' : ''}" data-r="${r.id}" data-s="${s}" data-d="${d || ''}" ${issued ? 'aria-disabled="true"' : 'data-ui-menu="pick"'} aria-label="${r.name}, ${d ? SIDES[d].toLowerCase() : SURF[s].toLowerCase()}: ${c ? `${c} ${FIN[c].n}` : 'not chosen'}">${sw(c)}<span>${c ? `<b>${c}</b> ${d ? SIDES[d] : esc(FIN[c].n)}` : 'Choose'}${was !== c ? `<span class="was">was ${was || 'open'}</span>` : ''}</span></button>`; };
+function draw(focus) {
+  $('tab').tBodies[0].innerHTML = ROOMS.map((r) => `<tr><th scope="row">${r.name}</th>${Object.keys(SURF).map((s) => `<td data-l="${SURF[s]}">${cell(r, s)}${s === 'walls' ? Object.keys(r.one).map((d) => cell(r, s, d)).join('') : ''}</td>`).join('')}</tr>`).join('');
+  const uses = (c) => ROOMS.filter((r) => Object.keys(SURF).some((s) => r[s] === c) || Object.values(r.one).includes(c)).length;
+  $('key').innerHTML = Object.keys(FIN).map((c) => `<li><button class="k" data-k="${c}" aria-pressed="${hit === c}">${sw(c)}<span><b>${c}</b> ${esc(FIN[c].n)}<small>${esc(FIN[c].s)}, ${uses(c) ? `${uses(c)} ${uses(c) === 1 ? 'room' : 'rooms'}` : 'not used'}</small></span></button>${issued ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-e="${c}" aria-label="Edit ${c}">${ui.icon('edit', 'sm')}</button>`}</li>`).join('');
+  const n = open2(); $('sub').textContent = issued ? `14 Marram Street. Revision ${rev}, issued today and locked` : n ? `14 Marram Street. ${n} still to choose` : `14 Marram Street. All 8 rooms chosen, revision ${rev}`;
+  $('issue').hidden = issued; $('edit').hidden = !issued;
+  if (focus) document.querySelector(focus)?.focus();
+}
+const sel = (c) => `.c[data-r="${c.r}"][data-s="${c.s}"][data-d="${c.d}"]`;
+function fill(btn) { cur = { ...btn.dataset }; const r = room(cur.r), now = cur.d ? r.one[cur.d] : r[cur.s]; $('items').innerHTML = fits(cur.s).map((c) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${c === now}" data-c="${c}">${sw(c)}<span>${c} ${esc(FIN[c].n)}</span></button>`).join('') + '<div class="ui-menu__sep"></div>' + (cur.d ? '<button class="ui-menu__item" data-a="del"><span>Same as the other walls</span></button>' : `${cur.s === 'walls' ? '<button class="ui-menu__item" data-a="one"><span>One wall different</span></button>' : ''}${now ? `<button class="ui-menu__item" data-a="all"><span>Use ${now} in every room</span></button>` : ''}`); }
+const set = (fn, text) => { keep(); fn(); draw(sel(cur)); ui.toast(text, { action: 'Undo', onAction() { back(); draw(); } }); };
+$('tab').addEventListener('click', (e) => { const b = e.target.closest('.c'); if (b && issued) ui.toast('This revision is locked. Press Change it to start the next one'); }, true);
+$('tab').addEventListener('pointerdown', (e) => { const b = e.target.closest('.c'); if (b && !issued) fill(b); }, true);
+$('tab').addEventListener('keydown', (e) => { const b = e.target.closest('.c'); if (!b) return; const all = [...document.querySelectorAll('.c')], i = all.indexOf(b), col = all.filter((x) => x.dataset.s === b.dataset.s);
+  const to = { ArrowRight: all[i + 1], ArrowLeft: all[i - 1], ArrowDown: col[col.indexOf(b) + 1], ArrowUp: col[col.indexOf(b) - 1] }[e.key]; if (e.key.startsWith('Arrow')) { e.preventDefault(); e.stopPropagation(); to?.focus(); return; }
+  if (issued) return; if (e.key === 'Enter' || e.key === ' ') fill(b); else if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { fill(b); e.preventDefault(); b.click(); const q = document.querySelector('#pick input'); setTimeout(() => { q.focus(); q.value = e.key; q.dispatchEvent(new Event('input', { bubbles: true })); }, 30); } }, true);
+$('items').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const r = room(cur.r), c = b.dataset.c; ui.hide($('pick'));
+  if (c) { if ((cur.d ? r.one[cur.d] : r[cur.s]) !== c) set(() => { if (cur.d) r.one[cur.d] = c; else r[cur.s] = c; }, `${r.name}, ${cur.d ? SIDES[cur.d].toLowerCase() : SURF[cur.s].toLowerCase()}: ${c}`); }
+  else if (b.dataset.a === 'all') set(() => ROOMS.forEach((x) => { x[cur.s] = r[cur.s]; }), `${SURF[cur.s]} are ${r[cur.s]} in all 8 rooms`.replace(/^(Ceiling|Floor|Trim) are/, '$1 is'));
+  else if (b.dataset.a === 'del') { const d = cur.d; cur.d = ''; set(() => { delete r.one[d]; }, `${SIDES[d]} is like the others`); }
+  else { $('onet').textContent = `${r.name}: one wall different`; $('side').innerHTML = Object.keys(SIDES).filter((d) => !r.one[d]).map((d) => `<option value="${d}">${SIDES[d]}</option>`).join(''); $('sf').innerHTML = fits('walls').filter((x) => x !== r.walls).map((x) => `<option value="${x}">${x} ${esc(FIN[x].n)}</option>`).join(''); ui.open('one'); } });
+$('one').addEventListener('close', () => { if ($('one').returnValue === 'ok') { const r = room(cur.r), d = $('side').value; set(() => { r.one[d] = $('sf').value; }, `${r.name}, ${SIDES[d].toLowerCase()}: ${$('sf').value}`); } $('one').returnValue = ''; });
+let ek = ''; $('key').addEventListener('click', (e) => { const k = e.target.closest('[data-k]'), d = e.target.closest('[data-e]'); if (k) { hit = hit === k.dataset.k ? '' : k.dataset.k; draw(`[data-k="${k.dataset.k}"]`); } if (d) { ek = d.dataset.e; $('edt').textContent = `Edit ${ek}`; $('en').value = FIN[ek].n; $('es').value = FIN[ek].s; $('eh').textContent = `Changes everywhere ${ek} is used. The code stays.`; ui.open('ed'); } });
+$('ed').addEventListener('close', () => { if ($('ed').returnValue === 'ok' && $('en').value.trim()) { FIN[ek].n = $('en').value.trim(); FIN[ek].s = $('es').value.trim(); draw(`[data-e="${ek}"]`); ui.toast(`${ek} is now ${FIN[ek].n} in every room`); } $('ed').returnValue = ''; });
+$('issue').onclick = () => { const n = open2(); if (n) { document.querySelector('.c.un').focus(); return ui.toast(`${n} ${n === 1 ? 'finish is' : 'finishes are'} still open. The first is marked`, { kind: 'warn' }); } issued = true; before = null; draw('#edit'); ui.toast(`Revision ${rev} sent to 2 painters and the tiler`); };
+$('edit').onclick = () => { issued = false; rev = String.fromCharCode(rev.charCodeAt(0) + 1); before = JSON.parse(JSON.stringify(ROOMS)); draw('.c'); };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest and bag side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .v { min-height: 100dvh; display: flex; flex-direction: column; } .v-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 24px; min-height: 60px; border-bottom: 1px solid var(--line); } .v-head h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; } .v-head .end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.art { --h: var(--c1); display: block; width: 48px; height: 48px; flex: none; } .art .b { fill: var(--h); } .art .d { fill: color-mix(in oklab, var(--h) 60%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--h) 40%, var(--surface)); } .art .s { fill: none; stroke: var(--h); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--h) 60%, var(--text)); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.coin { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; } .coin .art { width: 1.25em; height: 1.25em; } .big { font-size: 20px; }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: 100%; min-width: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; } button.tile { cursor: pointer; } button.tile:hover { border-color: var(--text); } .tile .art { width: 68%; height: 68%; pointer-events: none; } .tile .n { position: absolute; right: 6px; bottom: 2px; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; } .tile.none { border-style: dashed; border-color: var(--line); background: none; } .tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); z-index: 1; }
+.ghost { position: fixed; z-index: 90; pointer-events: none; width: 72px; height: 72px; transform: translate(-50%, -50%); } .ghost .art { width: 100%; height: 100%; } .h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; } .face { display: block; }
+@media (max-width: 860px) { .v-head { padding: 8px 16px; min-height: 52px; } } @media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+.g { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; padding: 24px; max-width: 1240px; width: 100%; margin: 0 auto; } .side { min-width: 0; background: var(--surface-2); border-radius: var(--r-lg); padding: 14px 16px 16px; } .side header { display: flex; align-items: center; gap: 10px; min-height: 36px; margin-bottom: 10px; } .side header .ui-btn { margin-left: auto; } .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .tile { touch-action: none; } .tile.none { touch-action: auto; border-color: var(--line-press); } .tile.over { box-shadow: 0 0 0 4px var(--accent); } .tile.new { animation: new .5s; } @keyframes new { from { background: var(--wash-accent); border-color: var(--accent); } }
+.bar { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 24px; min-height: 80px; display: flex; align-items: center; justify-content: center; gap: 20px; } .bar .nm { font-size: 20px; line-height: 28px; font-weight: 600; min-width: 0; } .bar .ui-stepper { flex: none; width: 140px; } .bar p { margin: 0; }
+@media (min-width: 861px) { .grid { max-width: calc((100dvh - 280px) * 1.25); margin: 0 auto; } }
+@media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 10px 16px; } .side { padding: 6px 10px 10px; } .side header { margin-bottom: 6px; } .grid { gap: 5px; } .grid .tile { aspect-ratio: 1.1; } .bar { flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; padding: 10px 16px 14px; } .bar .nm { flex: 1; font-size: 16px; } .bar .go { width: 100%; } .bar .art { width: 40px; height: 40px; } }
+@media (min-width: 600px) and (max-width: 860px) { .g { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main class="v"><header class="v-head"><h1>Storage</h1></header>
+  <div class="g" id="g"><section class="side" data-s="chest" aria-label="Chest"><header><h2 class="h2">Chest</h2><span class="ui-muted ui-num" id="cn"></span><button class="ui-btn" id="sort">Sort</button></header><div class="grid" id="chest"></div></section><section class="side" data-s="bag" aria-label="Your bag"><header><h2 class="h2">Your bag</h2><span class="ui-muted ui-num" id="bn"></span><button class="ui-btn" id="match" data-ui-tip="Puts away everything the chest already has some of">Add to piles</button></header><div class="grid" id="bag"></div></section></div>
+  <div class="bar" id="bar" data-ui-foot></div>
+</main>
+<script>
+const ART = {
+  potion: '<path class="l" d="M26 14h12v10l11 18c5 9 0 14-7 14H22c-7 0-12-5-7-14l11-18z"/><path class="b" d="M19 36h26l4 6c5 9 0 14-7 14H22c-7 0-12-5-7-14z"/><path class="d" d="M24 7h16v8H24z"/>',
+  arrows: '<path class="t" d="M16 56V22M32 56V14M48 56V22"/><path class="b" d="M16 8l6 14H10zM32 2l6 14H26zM48 8l6 14H42z"/><path class="d" d="M12 48h8v8h-8zM28 48h8v8h-8zM44 48h8v8h-8z"/>',
+  sword: '<path class="l" d="M46 6h12v12L30 46l-12-12z"/><path class="b" d="M58 6v12L30 46l-6-6z"/><path class="d" d="M12 30l22 22-5 5L7 35zM14 44l6 6-9 9-6-6z"/>',
+  cloak: '<path class="b" d="M24 8h16l14 44c-14 7-30 7-44 0z"/><path class="d" d="M29 16h6l5 39H24z"/><circle class="l" cx="32" cy="14" r="5"/>',
+  ring: '<circle class="s" cx="32" cy="40" r="15"/><path class="d" d="M24 10h16l6 8-14 13-14-13z"/><path class="l" d="M27 13h10l3 5-8 8-8-8z"/>',
+  coin: '<circle class="b" cx="32" cy="32" r="26"/><circle class="t" cx="32" cy="32" r="18"/><path class="l" d="M27 22h10v20H27z"/>',
+  iron: '<path class="b" d="M16 24h32l10 22H6z"/><path class="l" d="M20 16h24l4 8H16z"/><path class="d" d="M6 46h52v6H6z"/>',
+  gem: '<path class="b" d="M18 10h28l12 16-26 30L6 26z"/><path class="l" d="M18 10h28l-7 16H25z"/><path class="d" d="M25 26h14l-7 30z"/>',
+  herb: '<path class="t" d="M32 58V24"/><path class="b" d="M32 34C16 34 10 24 10 12c14 0 22 8 22 22zM32 44c14 0 21-8 21-20-14 0-21 8-21 20z"/>',
+  leather: '<path class="b" d="M14 10l10 6h16l10-6 4 12-6 8 6 14-8 10-10-5h-8l-10 5-8-10 6-14-6-8z"/><path class="t" d="M26 26c4 4 8 4 12 0"/>',
+  torch: '<path class="d" d="M28 30h9l-2 30h-5z"/><path class="b" d="M32 2c4 8 13 12 13 21a12.500 12.500 0 0 1-25 0C20 16 26 14 32 2z"/><path class="l" d="M32 16c2 5 6 6 6 11a6 6 0 0 1-12 0c0-4 4-6 6-11z"/>',
+  honey: '<path class="l" d="M14 20h36v30c0 5-4 8-8 8H22c-4 0-8-3-8-8z"/><path class="b" d="M14 32c8-5 14 5 22 0 6-4 10-2 14 0v18c0 5-4 8-8 8H22c-4 0-8-3-8-8z"/><path class="d" d="M12 10h40v10H12z"/>',
+  string: '<path class="s" d="M14 20c8-14 32-10 30 4S14 34 16 44s26 12 34-2"/><circle class="d" cx="50" cy="40" r="4"/>',
+  bow: '<path class="s" d="M14 8C44 8 56 20 56 50"/><path class="t" d="M14 8 56 50M14 50 44 20M36 19h9v9"/><path class="d" d="M10 46h8v8l-6 2-4-4z"/>',
+  shield: '<path class="b" d="M10 12l22-6 22 6v20c0 14-10 22-22 28C20 54 10 46 10 32z"/><path class="l" d="M32 12v41c-9-5-16-11-16-21V17z"/><circle class="d" cx="32" cy="30" r="6"/>',
+  boot: '<path class="b" d="M20 8h18v26l14 7c4 2 6 5 6 9H20z"/><path class="d" d="M20 48h38v7H20z"/><path class="l" d="M20 8h18v7H20z"/>',
+  helm: '<path class="b" d="M10 40C10 20 18 10 32 10s22 10 22 30v12H10z"/><path class="d" d="M18 34h28v8H36v12h-8V42H18z"/><path class="l" d="M29 6h6v22h-6z"/>',
+  glove: '<path class="b" d="M20 44 11 32c3-5 7-4 9 0l2 3V15c2-4 6-4 7 0v12-16c2-4 6-4 7 0v16-13c2-4 6-4 7 0v15-7c2-4 6-3 6 1v14c0 5-2 7-4 10v3H20z"/><path class="d" d="M19 47h28v10H19z"/>'
+};
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, sum = (l) => l.reduce((a, b) => a + b, 0);
+/* id: name, picture, colour, usual price, piles? */
+const ITEM = Object.fromEntries([['potion', 'Healing potion', 'potion', '--c2', 12, 1], ['mint', 'Mint', 'herb', '--c3', 3, 1], ['arrows', 'Arrows', 'arrows', '--c5', 2, 1], ['iron', 'Iron bar', 'iron', '--text-muted', 14, 1], ['leather', 'Leather', 'leather', '--c4', 8, 1], ['torch', 'Torch', 'torch', '--c2', 4, 1], ['honey', 'Honey', 'honey', '--c4', 9, 1], ['string', 'String', 'string', '--c6', 2, 1], ['sword', 'Short sword', 'sword', '--text-muted', 60], ['longbow', 'Hunter’s longbow', 'bow', '--c1', 90], ['ash', 'Ash bow', 'bow', '--c4', 45], ['shield', 'Round shield', 'shield', '--c2', 50], ['cloak', 'Night cloak', 'cloak', '--c5', 75], ['boots', 'Deer boots', 'boot', '--c4', 40], ['helm', 'Iron helmet', 'helm', '--text-muted', 55], ['ring', 'Copper ring', 'ring', '--c2', 35], ['gem', 'Blue gem', 'gem', '--c1', 120], ['gloves', 'Climbing gloves', 'glove', '--c5', 30]].map(([id, n, a, c, p, pile]) => [id, { id, n, a, c, p, pile: !!pile }]));
+const pic = (a, c, cls = '') => `<svg class="art ${cls}" style="--h:var(${c})" viewBox="0 0 64 64" aria-hidden="true">${ART[a]}</svg>`, art = (id) => pic(ITEM[id].a, ITEM[id].c), coin = (n, cls = '') => `<span class="coin ${cls}">${pic('coin', '--c4')}<span>${n}<span class="ui-sr"> coins</span></span></span>`, nx = (id, n) => (n > 1 ? `${n} × ${ITEM[id].n}` : ITEM[id].n);
+const stepper = (id, max, v = 1, label = 'How many') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="1" max="${max}" value="${v}" aria-label="${label}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More">${ui.icon('plus', 'sm')}</button></div>`;
+/* drag with any pointer; a press without moving stays a press */
+function dragger(root, sel, { start, over, drop, pic }) {
+  let g = null, just = false;
+  root.addEventListener('pointerdown', (e) => { const el = e.target.closest(sel); if (!el || e.button || !start(el)) return; g = { el, x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.id) return; if (!g.on) { if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 6) return; g.on = true; g.im = document.createElement('div'); g.im.className = 'ghost'; g.im.innerHTML = pic(g.el); document.body.append(g.im); } g.im.style.left = e.clientX + 'px'; g.im.style.top = e.clientY + 'px'; over?.(document.elementFromPoint(e.clientX, e.clientY), g.el); });
+  const end = (e) => { if (!g || e.pointerId !== g.id) return; const o = g; g = null; if (!o.on) return; o.im.remove(); just = true; setTimeout(() => { just = false; }); over?.(null); drop(o.el, e.type === 'pointerup' ? document.elementFromPoint(e.clientX, e.clientY) : null); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  root.addEventListener('click', (e) => { if (just) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+/* arrow keys go to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel); if (!k || !from || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * k[0] + (b - y) * k[1], off = Math.abs((a - x) * k[1]) + Math.abs((b - y) * k[0]); return { el, on, s: on + off * 2 }; }).filter((n) => n.on > 6).sort((a, b) => a.s - b.s)[0]?.el.focus();
+  });
+}
+const N = 20, PILE = 20, S = ui.state, pad = (l) => [...l, ...Array(N - l.length).fill(null)], P = (s) => pad(s.split(' ').filter(Boolean).map((t) => { const [id, n] = t.split(':'); return id === '-' ? null : [id, +(n || 1)]; }));
+let X = { chest: P('iron:20 iron:7 leather:14 mint:18 - honey:4 sword shield - string:9 gem torch:12'), bag: P('potion:5 mint:6 arrows:20 arrows:8 iron:5 longbow boots leather:3 - ring torch:4') }, sel = ['bag', 1], amt = null, fresh = [];
+if (S === 'empty-chest') { X.chest = P(''); } if (S === 'chest-full') { X.chest = P('iron:20 iron:20 leather:14 mint:18 honey:4 sword shield string:9 gem torch:12 helm cloak gloves ash ring boots sword shield potion:20 arrows:20'); sel = ['bag', 5]; } if (S === 'nothing-chosen') sel = null; if (S === 'part-of-a-pile') { sel = ['chest', 0]; amt = 5; }
+const other = (s) => (s === 'bag' ? 'chest' : 'bag'), get = () => sel && X[sel[0]][sel[1]], NAME = { chest: 'chest', bag: 'bag' };
+/* fills piles of the same thing first, then free places from the front. Gives back what found no room */
+function add(side, id, n) { const l = X[side]; if (ITEM[id].pile) for (let i = 0; i < N && n; i++) if (l[i]?.[0] === id && l[i][1] < PILE) { const k = Math.min(n, PILE - l[i][1]); l[i][1] += k; n -= k; fresh.push(side + i); } while (n) { const i = l.indexOf(null); if (i < 0) break; const k = Math.min(n, ITEM[id].pile ? PILE : 1); l[i] = [id, k]; n -= k; fresh.push(side + i); } return n; }
+const keep = () => { const o = JSON.stringify(X); return () => { X = JSON.parse(o); sel = null; draw(); }; };
+function draw() {
+  const f = document.activeElement?.closest?.('.tile')?.dataset; for (const s of ['chest', 'bag']) { $('#' + s).innerHTML = X[s].map((t, i) => { const on = sel && sel[0] === s && sel[1] === i; return `<button class="tile ${t ? '' : 'none'} ${fresh.includes(s + i) ? 'new' : ''}" data-s="${s}" data-i="${i}" ${t ? `aria-pressed="${!!on}"` : ''} aria-label="${t ? nx(t[0], t[1]) : 'Free place'}">${t ? art(t[0]) + (ITEM[t[0]].pile ? `<span class="n">${t[1]}</span>` : '') : ''}</button>`; }).join(''); }
+  fresh = []; $('#cn').textContent = `${X.chest.filter(Boolean).length} of ${N}`; $('#bn').textContent = `${X.bag.filter(Boolean).length} of ${N}`; if (f?.i) $(`.tile[data-s="${f.s}"][data-i="${f.i}"]`).focus(); bar();
+}
+function bar() { const t = get(); if (!t) { sel = null; $('#bar').innerHTML = '<p>Press a thing to move it, or drag it across.</p>'; return; } const n = Math.min(amt ?? t[1], t[1]), to = other(sel[0]); $('#bar').innerHTML = `${art(t[0])}<span class="nm">${ITEM[t[0]].n}</span>${t[1] > 1 ? stepper('amt', t[1], n) : ''}<button class="ui-btn ui-btn--primary ui-btn--lg go" id="go"></button>`; word(); }
+function word() { const t = get(), n = +($('#amt')?.value || 1); $('#go').textContent = `${sel[0] === 'chest' ? 'Take' : 'Put away'}${t[1] > 1 ? (n === t[1] ? ` all ${n}` : ` ${n}`) : ''}`; }
+function move(side, i, n) { const t = X[side][i], to = other(side), back = keep(), left = add(to, t[0], n), done = n - left; if (!done) { ui.toast(`No room in the ${NAME[to]}`); return; } t[1] -= done; if (!t[1]) X[side][i] = null; sel = X[side][i] ? sel : null; amt = null; draw(); ui.toast(left ? `${done} moved. No room for ${left} more` : `${nx(t[0], done)} ${to === 'bag' ? 'in your bag' : 'put away'}`, { action: 'Undo', onAction: back }); }
+$('#g').addEventListener('click', (e) => { const b = e.target.closest('.tile'); if (!b) return; const s = b.dataset.s, i = +b.dataset.i; if (!X[s][i]) { sel = null; draw(); return; } if (e.detail === 2 && sel && sel[0] === s && sel[1] === i) { move(s, i, X[s][i][1]); return; } sel = [s, i]; amt = null; draw(); });
+$('#g').addEventListener('keydown', (e) => { const b = e.target.closest('.tile'); if (e.key === 'Enter' && b?.getAttribute('aria-pressed') === 'true') { e.preventDefault(); if (!e.repeat) move(b.dataset.s, +b.dataset.i, get()[1]); } }); arrows($('#g'), '.tile');
+$('#bar').addEventListener('input', () => word()); $('#bar').addEventListener('click', (e) => { if (e.target.id !== 'go') return; const [s, i] = sel, n = Math.max(1, Math.min(get()[1], +($('#amt')?.value || 1))); move(s, i, n); $(`.tile[data-s="${s}"][data-i="${i}"]`).focus(); ui.settle($('#bar')); });
+dragger($('#g'), '.tile:not(.none)', { start: () => true, pic: (el) => art(X[el.dataset.s][el.dataset.i][0]), over: (to) => { $$('.over').forEach((x) => x.classList.remove('over')); to?.closest('.tile')?.classList.add('over'); }, drop: (el, to) => { const s = el.dataset.s, i = +el.dataset.i, t = to?.closest('.tile'), side = to?.closest('.side')?.dataset.s; if (!side) return; if (!t) { if (side !== s) move(s, i, X[s][i][1]); return; } const s2 = t.dataset.s, j = +t.dataset.i; if (s === s2 && i === j) return; const a = X[s][i], b = X[s2][j], back = keep(); if (b && b[0] === a[0] && ITEM[a[0]].pile) { const k = Math.min(a[1], PILE - b[1]); b[1] += k; a[1] -= k; if (!a[1]) X[s][i] = null; } else { X[s2][j] = a; X[s][i] = b; } sel = null; fresh = [s2 + j]; draw(); if (s !== s2) ui.toast(`${nx(a[0], a[1] || 1)} ${s2 === 'bag' ? 'in your bag' : 'put away'}`, { action: 'Undo', onAction: back }); } });
+const ORDER = Object.keys(ITEM); $('#sort').addEventListener('click', () => { const back = keep(), t = {}; X.chest.forEach((c) => { if (c) t[c[0]] = (t[c[0]] || 0) + c[1]; }); X.chest = Array(N).fill(null); ORDER.filter((id) => t[id]).forEach((id) => add('chest', id, t[id])); fresh = []; sel = null; draw(); ui.toast('Chest sorted, piles joined', { action: 'Undo', onAction: back }); });
+$('#match').addEventListener('click', () => { const back = keep(), has = new Set(X.chest.filter(Boolean).map((c) => c[0])); let n = 0; X.bag.forEach((b, i) => { if (!b || !has.has(b[0]) || !ITEM[b[0]].pile) return; const left = add('chest', b[0], b[1]); n += b[1] - left; X.bag[i] = left ? [b[0], left] : null; }); sel = null; draw(); n ? ui.toast(`${many(n, 'thing')} added to piles in the chest`, { action: 'Undo', onAction: back }) : ui.toast('The chest has no piles that match your bag'); });
+draw();
+</script>
+</body>
+</html>

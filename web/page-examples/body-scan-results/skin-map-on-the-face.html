@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin scan marked on the face</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --lightest: light-dark(var(--surface), var(--text)); --darkest: light-dark(var(--text), var(--surface)); --skin: color-mix(in oklab, var(--c2) 24%, var(--lightest)); --skin-2: color-mix(in oklab, var(--c2) 40%, var(--lightest)); --hair: color-mix(in oklab, var(--c2) 22%, var(--darkest)); --wall: color-mix(in oklab, var(--c1) 12%, var(--lightest)); }
+body { background: var(--surface); }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > *, .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.off { color: var(--warn); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 980px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.photo { position: relative; background: var(--wall); border-radius: var(--r-lg); overflow: hidden; } .photo > svg { display: block; width: 100%; height: auto; }
+.f-hair { fill: var(--hair); } .f-skin { fill: var(--skin); } .f-skin2 { fill: var(--skin-2); } .f-dark { fill: var(--hair); } .f-eye { fill: var(--lightest); } .f-line, .f-lash, .f-nose, .f-mouth { fill: none; stroke: var(--hair); stroke-linecap: round; } .f-line { stroke-width: 7; } .f-lash { stroke-width: 4; } .f-nose, .f-mouth { stroke: color-mix(in oklab, var(--c2) 60%, var(--hair)); stroke-width: 3; opacity: .7; } .f-lip { fill: color-mix(in oklab, var(--c2) 55%, var(--skin)); }
+.s-red { fill: color-mix(in oklab, var(--c2) 60%, var(--skin)); filter: blur(7px); } .s-spot { fill: color-mix(in oklab, var(--c2) 45%, var(--hair)); opacity: .75; } .s-line { fill: none; stroke: color-mix(in oklab, var(--c2) 55%, var(--hair)); stroke-width: 1.8; stroke-linecap: round; opacity: .6; }
+.zone { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: light-dark(var(--accent), var(--surface)); stroke-width: 3; stroke-dasharray: 7 5; }
+.pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; border: 2px solid var(--surface); background: var(--text); color: var(--surface); font: 600 14px var(--font-ui); cursor: pointer; padding: 0; box-shadow: var(--shadow); } .pin::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; } .pin[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+.kinds button { width: 100%; display: flex; justify-content: space-between; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 0 var(--sp-3); border-radius: var(--r-md); } .kinds button:hover { background: var(--wash-1); } .kinds button[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+.spot { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--sp-4); align-items: center; border-top: 1px solid var(--line); padding-top: var(--sp-5); } .spot svg { width: 128px; height: 128px; border-radius: 50%; background: var(--wall); display: block; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: var(--sp-4); } .photo { max-width: 340px; width: 100%; margin: 0 auto; } .spot { grid-template-columns: 88px minmax(0, 1fr); } .spot svg { width: 88px; height: 88px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h"></h1><p class="p ui-muted" id="lead">Your photo from today, 7:20 am</p></div><label class="ui-choice" id="sw"><input class="ui-switch" type="checkbox" role="switch" checked id="marks"><span>Show marks</span></label></header>
+  <div class="cols">
+    <div class="photo" id="photo"><svg viewBox="0 0 400 460" role="img" aria-label="Your face" id="face"></svg><div id="pins"></div></div>
+    <div class="ui-stack ui-stack--lg"><div class="kinds" role="group" aria-label="What to show" id="kinds"></div><div class="spot" id="spot" aria-live="polite"></div></div>
+  </div>
+  <p class="quiet">The app marks what it sees. It cannot tell you if something is harmless: show moles and rashes to a doctor. Example data, not medical advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, minus = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d);
+// Claire Bennett, 42, 168 cm. Everything here is invented.
+// A face to put scan results on, 400 by 460.
+const FACE = `<g class="f-hair"><path d="M88 214C70 96 128 28 202 28s132 66 112 188c-2 40-2 70 12 100-60 20-190 20-250 0 14-32 16-62 12-102z"/></g>
+<path class="f-skin2" d="M164 330h72v52c40 14 84 22 104 78H60c20-56 64-64 104-78z"/><path class="f-skin" d="M174 392c-44 12-88 24-104 68h260c-16-44-60-56-104-68-14 14-38 14-52 0z"/>
+<ellipse class="f-skin2" cx="102" cy="222" rx="13" ry="25"/><ellipse class="f-skin2" cx="298" cy="222" rx="13" ry="25"/>
+<path class="f-skin" d="M108 184c0-70 38-104 92-104s92 34 92 104c0 82-34 166-92 166s-92-84-92-166z"/>
+<path class="f-hair" d="M102 200c-2-88 40-130 98-130s100 42 98 130c-14-38-30-62-58-78-34 22-96 24-114 22-12 14-20 32-24 56z"/>
+<g class="f-line"><path d="M136 188q20-14 44-4"/><path d="M220 184q24-10 44 4"/></g>
+<g><path class="f-eye" d="M138 212q20-17 42 1-21 13-42-1zM220 213q22-18 42-1-21 14-42 1z"/><circle class="f-dark" cx="159" cy="211" r="8"/><circle class="f-dark" cx="241" cy="211" r="8"/><path class="f-lash" d="M136 211q22-20 45 1M219 212q23-21 45-1"/></g>
+<path class="f-nose" d="M196 216c-2 24-14 38-12 46 4 9 27 9 32 0"/><path class="f-lip" d="M168 298q18-12 32-5 14-7 32 5-14 20-32 20t-32-20z"/><path class="f-mouth" d="M168 298q32 8 64 0"/>`;
+const SKIN = `<g class="s-red"><ellipse cx="147" cy="262" rx="20" ry="18"/><ellipse cx="253" cy="264" rx="21" ry="19"/><ellipse cx="200" cy="262" rx="13" ry="9"/></g><circle class="s-spot" cx="150" cy="292" r="3.4"/><circle class="s-spot" cx="141" cy="282" r="2.4"/><circle class="s-spot" cx="254" cy="308" r="3"/><path class="s-line" d="M121 206l-9-6M121 212l-11 0M122 218l-9 5M279 206l9-6M279 212l11 0M278 218l9 5M172 122q28-6 56 0"/>`;
+// each place: middle, half width and height, words
+const K = [
+  { id: 'red', n: 'Redness', p: [[147, 262, 31, 27, 'Left cheek', 'Redder than on 30 November.'], [253, 264, 32, 28, 'Right cheek', 'Redder than on 30 November.'], [200, 262, 21, 17, 'Tip of the nose', 'About the same. Cold air does this too.']] },
+  { id: 'spo', n: 'Dark spots', p: [[146, 287, 19, 17, 'Left cheek', 'Two small spots, the same as last time.'], [254, 308, 15, 14, 'Right side, near the mouth', 'New since 30 November. Take a photo again in four weeks.']] },
+  { id: 'lin', n: 'Fine lines', p: [[116, 212, 17, 20, 'Beside the left eye', 'Shows when you smile. The same as last time.'], [284, 212, 17, 20, 'Beside the right eye', 'Shows when you smile. The same as last time.'], [200, 121, 40, 13, 'Forehead', 'One line, the same as last time.']] },
+  { id: 'dry', n: 'Dry skin', p: [] }];
+let kind = S === 'dark-spots' ? 'spo' : S === 'nothing-found' ? 'dry' : 'red', on = S === 'dark-spots' ? 1 : 0, marks = S !== 'without-marks';
+$('#face').innerHTML = FACE + SKIN + '<g id="zones"></g>';
+$('#kinds').innerHTML = K.map((k) => `<button class="press" data-id="${k.id}"><span>${k.n}</span><span class="ui-muted">${k.p.length ? `${k.p.length} places` : 'None found'}</span></button>`).join('');
+function draw() {
+  const k = K.find((x) => x.id === kind), p = k.p[on];
+  $('#h').textContent = { red: 'Redness on both cheeks and the nose', spo: 'Dark spots in two places, one of them new', lin: 'A few fine lines, all as before', dry: 'No dry skin found' }[kind];
+  $$('#kinds button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === kind)); $('#marks').checked = marks;
+  $('#zones').innerHTML = marks ? k.p.map(([x, y, w, h]) => `<ellipse class="zone" cx="${x}" cy="${y}" rx="${w}" ry="${h}"/>`).join('') : '';
+  // the numbers stand outside the marked place, so they do not cover it
+  $('#pins').innerHTML = marks ? k.p.map(([x, y, w, h, n], i) => { const px = x + (x < 200 ? -1 : 1) * (w + 14), py = x === 200 ? y - h - 15 : y - h * .5; return `<button class="pin" style="left:${(x === 200 ? 200 : px) / 4}%;top:${py / 4.6}%" data-i="${i}" aria-pressed="${i === on}" aria-label="${i + 1}, ${n}">${i + 1}</button>`; }).join('') : '';
+  if (p) { const r = Math.max(p[2], p[3]) * 1.35; $('#spot').innerHTML = `<svg viewBox="${p[0] - r} ${p[1] - r} ${r * 2} ${r * 2}" role="img" aria-label="${p[4]}, enlarged">${FACE}${SKIN}</svg><div><h2 class="h2">${on + 1}. ${p[4]}</h2><p class="p">${p[5]}</p></div>`; } else $('#spot').innerHTML = '<div style="grid-column:1/-1"><h2 class="h2">Nothing to mark</h2><p class="p">The photo was sharp and evenly lit, so this counts.</p></div>';
+}
+$('#kinds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { kind = b.dataset.id; on = 0; marks = true; draw(); } });
+$('#pins').addEventListener('click', (e) => { const b = e.target.closest('.pin'); if (b) { on = +b.dataset.i; draw(); $$('.pin')[on].focus(); } });
+$('#marks').onchange = (e) => { marks = e.target.checked; draw(); };
+draw();
+</script>
+</body>
+</html>

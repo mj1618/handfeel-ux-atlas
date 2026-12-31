@@ -85,3 +85,4 @@ The chart on top. The row, its words and a wide “Row done” stand at the bott
 
 - [Pixel art editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pixel-by-pixel.md): Colour single squares from a small palette, see the real size beside it, and step through frames.
 - [Seamless pattern editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/tile-that-repeats.md) in Design editor tools: Draw on one tile while its copies change around it. What crosses an edge comes in at the other side.
+- Alternative to [Embroidery digitising](https://mj1618.github.io/handfeel-ux-atlas/index/types/laser-cnc-and-embroidery-jobs/embroidery-digitising.md) in Laser, CNC and embroidery jobs: Set stitch, direction and spacing per shape, see every stitch, and play the sewing.

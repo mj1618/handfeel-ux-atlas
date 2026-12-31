@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit one year of the replacement plan to its budget</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* ---- this option ---- */
+  html { scroll-padding: 150px 0 24px; } .headx { position: sticky; top: 0; z-index: 4; background: var(--surface); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line-press); } .headx h1 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { padding-top: var(--sp-4); } .headx .r { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 4px 16px; }
+  .meter { height: 16px; border-radius: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); position: relative; margin-top: 12px; overflow: hidden; display: flex; } .meter i { background: var(--text-muted); } .meter i.o { background: var(--bad); } .meter + .cap { position: relative; height: 20px; } .cap span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: start; }
+  .it { display: grid; grid-template-columns: minmax(0, 1fr) 96px 212px; gap: 4px 20px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); } .it h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .it .amt { text-align: right; font-weight: var(--fw-strong); line-height: 32px; } .it.is-later .amt, .it.is-later h2 { color: var(--text-muted); } .it .ui-segment { justify-self: end; } .must { text-align: right; line-height: 32px; }
+  .yrs { margin-top: var(--sp-6); } .yrs dl { margin-top: 8px; } .yrs dl > div { padding: 10px 0; border-top: 1px solid var(--line); } .yrs dt { display: flex; justify-content: space-between; gap: 8px; } .yrs dd { margin: 0; } .foot { padding-top: var(--sp-5); display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 8px; } } @media (max-width: 640px) { .it { grid-template-columns: minmax(0, 1fr) auto; } .it .ui-segment, .it .must { grid-column: 1 / -1; justify-self: start; margin-top: 4px; text-align: left; } .it .amt { line-height: 20px; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="headx"><div class="r"><h1>Equipment budget 2027</h1></div><p class="big" id="top" aria-live="polite"></p><div class="meter" id="m" aria-hidden="true"></div><div class="cap ui-small ui-muted"><span id="cap"></span></div></div>
+  <div class="two"><div><div id="rows"></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save"></button><p class="ui-small" id="cost" style="flex:1 1 240px"></p></div></div>
+  <section class="yrs" aria-label="The years after"><h2 class="h">The years after</h2><dl id="yrs"></dl></section></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example figures, not financial advice.</footer>
+<script>
+{
+  /* ---- shared by every option of this type: Fernhill Packaging, a carton maker with 62 people ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), num = (t) => Number(String(t).replace(/[^\d.-]/g, '')) || 0;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const YEARS = [2027, 2028, 2029, 2030, 2031], BUDGET = 300000;
+  /* n name, at place, b bought, l years it lasts, c a new one costs, s state (1 poor, 2 fair, 3 good), r repairs last year, y planned year */
+  const ITEMS = [
+    { id: 'gluer', n: 'Folder-gluer, line 2', at: 'Production hall', b: 2011, l: 15, c: 180000, s: 1, r: 21400, y: 2027 },
+    { id: 'roof', n: 'Warehouse roof, north side', at: 'Warehouse', b: 2001, l: 25, c: 96000, s: 1, r: 9200, y: 2027 },
+    { id: 'van1', n: 'Delivery van 1', at: 'Yard', b: 2019, l: 8, c: 62000, s: 2, r: 4300, y: 2027 },
+    { id: 'fork3', n: 'Forklift 3', at: 'Warehouse', b: 2016, l: 10, c: 48000, s: 2, r: 5900, y: 2027 },
+    { id: 'laptops', n: 'Office laptops, 24 of them', at: 'Office', b: 2023, l: 4, c: 40800, s: 2, r: 1900, y: 2027 },
+    { id: 'air', n: 'Air compressor', at: 'Production hall', b: 2017, l: 10, c: 31000, s: 3, r: 600, y: 2027 },
+    { id: 'printer', n: 'Flatbed printer', at: 'Print room', b: 2018, l: 10, c: 142000, s: 2, r: 8800, y: 2028 },
+    { id: 'van2', n: 'Delivery van 2', at: 'Yard', b: 2020, l: 8, c: 62000, s: 3, r: 1700, y: 2028 },
+    { id: 'wrap', n: 'Stretch wrapper', at: 'Warehouse', b: 2016, l: 12, c: 27500, s: 1, r: 6100, y: 2028 },
+    { id: 'heat', n: 'Heating and cooling, office', at: 'Office', b: 2014, l: 15, c: 88000, s: 2, r: 3900, y: 2029 },
+    { id: 'server', n: 'Server and network', at: 'Office', b: 2024, l: 5, c: 36000, s: 3, r: 0, y: 2029 },
+    { id: 'die', n: 'Die cutter', at: 'Production hall', b: 2015, l: 15, c: 215000, s: 2, r: 7300, y: 2030 },
+    { id: 'fork4', n: 'Forklift 4', at: 'Warehouse', b: 2021, l: 10, c: 48000, s: 3, r: 800, y: 2031 },
+    { id: 'fire', n: 'Fire alarm panel', at: 'Whole building', b: 2016, l: 15, c: 19500, s: 3, r: 300, y: 2031 }
+  ];
+  /* what is bought again after a few years counts again */
+  const times = (i) => YEARS.filter((y) => y >= i.y && (y - i.y) % i.l === 0), sum = (y, l = ITEMS) => l.reduce((t, i) => t + (times(i).includes(y) ? i.c : 0), 0);
+  /* who has to agree: everybody up to the first person whose limit is high enough */
+  const PATH = [{ to: 10000, who: 'Theo Brandt', job: 'Head of production' }, { to: 50000, who: 'Hana Kessler', job: 'Finance lead' }, { to: 250000, who: 'Ludmila Novak', job: 'Managing director' }, { to: Infinity, who: 'The board', job: 'Next meeting 18 February' }];
+  const people = (n) => PATH.slice(0, PATH.findIndex((p) => n <= p.to) + 1), limit = (p) => p.to === Infinity ? 'Any amount' : `Up to ${cash(p.to)}`;
+
+  /* ---- this option ---- */
+  /* w: what happens while it waits; e: extra repairs for each year of waiting */
+  const WAIT = { gluer: ['Cannot wait: the insurer wants the new guard by June.', 0], roof: ['Leaks in two places. Rain can reach the board stock.', 14000], van1: ['Due for brakes and tyres. Otherwise sound.', 5200], fork3: ['Battery holds half a shift. A rented one covers the rest.', 7800], laptops: ['Slower, and out of warranty.', 2400], air: ['Little to fear. It runs like new.', 700] };
+  const mine = ITEMS.filter((i) => i.y === 2027), max = 480000; let saved = false;
+  const PLAN = { default: {}, fits: { van1: 2028, fork3: 2029, laptops: 2029, air: 2029 }, saved: { van1: 2028, fork3: 2029, laptops: 2029, air: 2029 }, 'next-year-too-full': { van1: 2028, fork3: 2028, laptops: 2028, air: 2028 } }[ui.state] || {};
+  mine.forEach((i) => { i.y = PLAN[i.id] || i.y; });
+  by('rows').innerHTML = mine.map((i) => `<div class="it" id="r-${i.id}"><div><h2>${esc(i.n)}</h2><p class="ui-small ui-muted">${WAIT[i.id][0]}${WAIT[i.id][1] ? ` About ${cash(WAIT[i.id][1])} more in repairs a year.` : ''}</p></div><span class="amt ui-num">${cash(i.c)}</span>${i.id === 'gluer' ? '<span class="must"><b>Must be 2027</b></span>' : `<span class="ui-segment" role="group" aria-label="Year for ${esc(i.n)}" data-id="${i.id}">${[2027, 2028, 2029].map((y) => `<button type="button" aria-pressed="${y === i.y}" data-value="${y}">${y}</button>`).join('')}</span>`}</div>`).join('');
+  const draw = () => {
+    const s = sum(2027), over = s - BUDGET, late = mine.filter((i) => i.y > 2027), extra = late.reduce((t, i) => t + WAIT[i.id][1] * (i.y - 2027), 0);
+    by('top').textContent = over > 0 ? `${cash(over)} over` : `Fits, ${cash(-over)} left`; by('top').classList.toggle('bad', over > 0);
+    by('m').innerHTML = `<i style="width:${Math.min(s, BUDGET) / max * 100}%"></i>${over > 0 ? `<i class="o" style="width:${over / max * 100}%"></i>` : ''}`; by('cap').textContent = `Budget ${cash(BUDGET)}`; by('cap').style.left = BUDGET / max * 100 + '%';
+    mine.forEach((i) => by('r-' + i.id).classList.toggle('is-later', i.y > 2027));
+    by('yrs').innerHTML = YEARS.slice(1).map((y) => { const d = BUDGET - sum(y), add = late.filter((i) => i.y === y).reduce((t, i) => t + i.c, 0); return `<div><dt><b>${y}</b><span class="ui-num">${cash(sum(y))}</span></dt><dd class="ui-small ${d < 0 ? 'bad' : 'ui-muted'}">${d < 0 ? `${cash(-d)} over` : `${cash(d)} left`}${add ? `, ${cash(add)} moved here` : ''}</dd></div>`; }).join('');
+    const full = YEARS.slice(1).find((y) => sum(y) > BUDGET);
+    by('cost').textContent = saved ? 'Saved on 28 December. Change a year to open it again.' : late.length ? `${late.length} of ${mine.length} wait. That costs about ${cash(extra)} in extra repairs.${full ? ` ${full} is now over.` : ''}` : 'Choose what can wait until 2028 or 2029.';
+    by('save').textContent = saved ? 'Saved' : over > 0 ? 'Save, still over' : 'Save this plan'; by('save').className = `ui-btn ui-btn--lg ${saved ? 'ui-btn--done' : over > 0 ? '' : 'ui-btn--primary'}`; saved ? by('save').setAttribute('aria-disabled', 'true') : by('save').removeAttribute('aria-disabled');
+  };
+  by('rows').addEventListener('ui:change', (e) => { mine.find((i) => i.id === e.target.closest('[data-id]').dataset.id).y = +e.detail.value; saved = false; draw(); });
+  by('save').addEventListener('click', () => { if (saved) return; saved = true; draw(); ui.toast('Plan for 2027 saved', { action: 'Undo', onAction() { saved = false; draw(); } }); });
+  saved = ui.state === 'saved'; draw();
+}
+</script>
+</body>
+</html>

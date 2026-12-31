@@ -75,3 +75,4 @@ The panel goes over the full width at the top, the games to choose from stand at
 
 - [Party lobby: figures in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/party-figures.md) in Game lobbies and matchmaking: Friends stand side by side as figures. The leader picks the game and finds a match.
 - [Invite friends to your game](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/invite-friends.md): Free places on top, Invite beside each friend, and the answer comes in the same row.
+- Alternative to [In-game overlay with windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers/in-game-overlay-windows.md) in Game launchers and overlays: One key lays chat, web and notes over the game. Pinned windows stay while you play.

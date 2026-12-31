@@ -83,3 +83,4 @@ Ring and headline share the top, the friends stand below, both buttons are at th
 
 - [Respawn screen with a choice of place](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/back-in-after-a-fall.md): Says who got you, counts down, and lets you choose on a map where you come back.
 - [Instant retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/instant-retry.md): You fail, the score stays for a moment, and the same press starts again at once.
+- Alternative to [Low health warning](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/low-health-warning.md) in Hits, damage and news during a game: The edge of the screen turns red, and the way to heal becomes the largest button.

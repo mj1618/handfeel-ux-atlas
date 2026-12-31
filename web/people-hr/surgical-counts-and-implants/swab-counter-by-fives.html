@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swab counter with pockets of five</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --paper: light-dark(var(--surface), var(--text)); --ink: light-dark(var(--text), var(--surface)); }
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.bad { color: var(--bad); font-weight: var(--fw-medium); } .ok { color: var(--good); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 860px; }
+.big { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .big .n { font-size: 56px; line-height: 60px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big .n small { font-size: var(--fs-24); font-weight: var(--fw-regular); color: var(--text-muted); } .big h1:focus { outline: 0; } .big h1 { margin: 0; }
+.strips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-8); } .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .strip p { grid-column: 1 / -1; margin: 0; font-size: var(--fs-13); color: var(--text-muted); display: flex; gap: 4px; align-items: center; min-height: 20px; } .strip.is-full p { color: var(--good); }
+.pk { aspect-ratio: 3 / 4; border: 1.5px dashed var(--line-field); border-radius: 6px 6px 14px 14px; background: none; padding: 12%; cursor: pointer; display: grid; place-items: center; color: var(--text-muted); font: 600 var(--fs-13) var(--font-ui); min-width: 0; } .pk:hover { background: var(--wash-1); } .pk.is-in { border-style: solid; background: color-mix(in oklab, var(--accent) 10%, var(--surface)); } .pk svg { width: 100%; max-width: 44px; height: auto; display: block; } .pk path { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.4; stroke-linejoin: round; } .pk .x { stroke: var(--accent); fill: none; stroke-width: 2; }
+.nums .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } .nums .pk { aspect-ratio: 1; border-radius: var(--r-md); font-size: var(--fs-20); padding: 0; } .nums .pk.is-in { background: var(--strong); color: var(--on-strong); }
+.tools { display: grid; } .tools li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; border-top: 1px solid var(--line); min-height: 56px; } .tools li:last-child { border-bottom: 1px solid var(--line); } .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; } .dot { width: 40px; height: 40px; border-radius: 50%; border: 1.5px dashed var(--line-field); background: none; cursor: pointer; display: grid; place-items: center; color: transparent; padding: 0; } .dot.is-in { border-style: solid; background: var(--strong); color: var(--on-strong); }
+.end { display: grid; gap: var(--sp-5); } .foot { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: space-between; align-items: center; }
+@media (max-width: 640px) { .strips { grid-template-columns: 1fr; gap: var(--sp-3); } .strip p { order: 9; } .swabs .strips { gap: var(--sp-3); } .swabs .pk { aspect-ratio: 1; padding: 6%; } .swabs .pk svg { max-width: 34px; } .big { display: grid; } .big .acts .ui-btn { flex: 1 1 40%; min-height: 52px; } .foot .ui-btn { width: 100%; } .dots { gap: 4px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <ol class="ui-steps" id="steps"></ol>
+  <section id="view"></section>
+  <p class="quiet">Closing count, Margaret Doyle, new left knee. Example data.</p>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+// Theatre 4, Northgate Hospital, invented: Margaret Doyle, 71, new left knee. Scrub nurse Ines Moreau, circulating nurse Daniel Okafor, surgeon Ruth Adeyemi.
+const SWAB = '<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M4 6q6-3 12 0t12 0v28q-6 3-12 0t-12 0z"/><path class="x" d="M8 13q4-2 8 0t8 0"/></svg>';
+const T = [{ id: 'swabs', n: 'Swabs', one: 'swab', all: 20, got: 14 }, { id: 'nums', n: 'Needles', one: 'needle', all: 9, got: 0, set: new Set() }, { id: 'tools', n: 'Instruments', one: 'instrument', all: 0, got: 0, l: [['Bone clamps', 4], ['Retractors', 4], ['Scissors', 3], ['Forceps', 5], ['Cutting guides, all parts', 3]] }];
+T[2].l = T[2].l.map(([n, k]) => ({ n, k, in: 0 })); T[2].all = T[2].l.reduce((s, x) => s + x.k, 0);
+let at = 0, heard = [false, false], fin = false; const V = $('#view');
+const need = (n) => { for (let i = 1; i <= n; i++) T[1].set.add(i); T[1].got = n; };
+if (S === 'just-started') T[0].got = 0; if (['all-swabs-back', 'needles', 'instruments', 'say-it-aloud', 'finished'].includes(S)) T[0].got = 20;
+if (S === 'needles') { at = 1; need(5); } if (['instruments', 'say-it-aloud', 'finished'].includes(S)) { need(9); at = 2; T[2].l.forEach((x, i) => { x.in = S === 'instruments' ? (i < 2 ? x.k : 0) : x.k; }); }
+if (S === 'say-it-aloud' || S === 'finished') at = 3; if (S === 'finished') { fin = true; heard = [true, true]; }
+const got = (t) => t.set ? t.set.size : t.l ? t.l.reduce((s, x) => s + x.in, 0) : t.got;
+function steps() { $('#steps').innerHTML = [...T.map((t) => t.n), 'Say it aloud'].map((n, i) => `<li${i < at || fin ? ' class="is-done"' : ''}${i === at && !fin ? ' aria-current="step"' : ''}>${n}</li>`).join(''); }
+function open(focus) {
+  steps(); const t = T[at];
+  if (!t) return last(focus);
+  V.className = `end ${t.id}`;
+  V.innerHTML = `<div class="big"><h1 tabindex="-1"><span class="n"></span></h1><div class="acts">${t.id === 'swabs' ? '<button class="ui-btn" id="less">Take one out</button><button class="ui-btn ui-btn--lg ui-btn--primary" id="more">One swab back</button>' : ''}</div></div><p class="p" id="say" aria-live="polite" style="margin-top:calc(-1*var(--sp-3))"></p>${t.l ? `<ul class="list tools">${t.l.map((x, i) => `<li><span>${x.n} <span class="ui-muted">${x.k}</span></span><span class="dots">${Array.from({ length: x.k }, (_, k) => `<button class="dot" data-r="${i}" data-k="${k}" aria-label="${x.n}, ${k + 1} of ${x.k}">${ui.icon('check', 'sm')}</button>`).join('')}</span></li>`).join('')}</ul>` : `<div class="strips">${Array.from({ length: Math.ceil(t.all / 5) }, (_, s) => `<div class="strip" data-s="${s}">${Array.from({ length: Math.min(5, t.all - s * 5) }, (_, k) => `<button class="pk" data-p="${s * 5 + k + 1}"></button>`).join('')}<p></p></div>`).join('')}</div>`}
+  <div class="foot"><button class="ui-btn ui-btn--ghost" id="lost">I cannot find the rest</button><button class="ui-btn" id="next"></button></div>`;
+  paint(); if (focus) $('h1', V).focus();
+}
+function paint() {
+  const t = T[at], g = got(t), full = g === t.all; $('.n', V).innerHTML = `${g} <small>of ${t.all} ${t.one}s back</small>`;
+  $('#say').textContent = full ? `All ${t.n.toLowerCase()} are here.` : t.id === 'swabs' ? `${many(t.all - g, 'swab')} still out. Drop each one in its own pocket, opened out.` : t.id === 'nums' ? `${many(t.all - g, 'needle')} still out. Press the number on the needle pad.` : `${many(t.all - g, 'instrument')} still out. Press one mark for each you see, screws and loose parts too.`;
+  $$('.pk', V).forEach((b) => { const n = +b.dataset.p, on = t.set ? t.set.has(n) : n <= g; if (b.classList.contains('is-in') !== on || !b.innerHTML) { b.classList.toggle('is-in', on); b.innerHTML = t.set ? n : on ? SWAB : n; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `${t.set ? 'Needle' : 'Pocket'} ${n}`); } });
+  $$('.strip', V).forEach((s) => { const c = $$('.pk', s), f = c.every((x) => x.classList.contains('is-in')); s.classList.toggle('is-full', f); const h = f ? `${ui.icon('check', 'sm')}${c.length}, complete` : ''; if ($('p', s).innerHTML !== h) $('p', s).innerHTML = h; });
+  $$('.dot', V).forEach((b) => { const on = +b.dataset.k < t.l[b.dataset.r].in; b.classList.toggle('is-in', on); b.setAttribute('aria-pressed', on); });
+  const x = $('#next'); x.textContent = `Next: ${(T[at + 1]?.n ?? 'say it aloud').toLowerCase()}`; x.disabled = !full; x.classList.toggle('ui-btn--primary', full); $('#lost').hidden = full; if ($('#more')) { $('#more').disabled = full; $('#more').classList.toggle('ui-btn--primary', !full); $('#less').disabled = !g; }
+}
+function last(focus) {
+  V.className = 'end'; V.innerHTML = fin ? `<div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><h1 class="h1" tabindex="-1">The count is right</h1><p>20 swabs, 9 needles and ${T[2].all} instruments, 11:26 am. The wound can be closed.</p></div></div><p class="p ui-muted">Counted by Ines Moreau and Daniel Okafor. Heard by Ruth Adeyemi.</p>` : `<div><h1 class="h1" tabindex="-1">“All swabs, needles and instruments are accounted for”</h1><p class="p ui-muted">Ines Moreau says it aloud. The surgeon answers.</p></div><fieldset class="ui-choices"><legend class="ui-sr">Confirm</legend><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-h="0"${heard[0] ? ' checked' : ''}><span>Said by Ines Moreau, scrub nurse</span></label><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-h="1"${heard[1] ? ' checked' : ''}><span>Answered by Ruth Adeyemi, surgeon</span></label></fieldset><div class="foot"><button class="ui-btn ui-btn--ghost" id="redo">Count from the start</button><button class="ui-btn ui-btn--primary" id="ok"${heard.every(Boolean) ? '' : ' disabled'}>Sign the count</button></div>`;
+  if (focus) $('h1', V).focus();
+}
+function flip(n) { const t = T[at]; if (t.set) t.set[t.set.has(n) ? 'delete' : 'add'](n); else { const was = t.got; t.got = n > was ? was + 1 : n === was ? was - 1 : was; if (n < was) return; } paint(); }
+V.addEventListener('click', (e) => { const b = e.target.closest('button'), t = T[at]; if (!b) return;
+  if (b.dataset.p) flip(+b.dataset.p); else if (b.dataset.k) { const x = t.l[b.dataset.r]; x.in += +b.dataset.k < x.in ? -1 : 1; paint(); }
+  else if (b.id === 'more') { t.got++; paint(); if (t.got === t.all) { ui.settle($('.foot')); $('#next').focus(); } } else if (b.id === 'less') { t.got--; paint(); }
+  else if (b.id === 'next') { at++; open(true); ui.settle(V); } else if (b.id === 'redo') { at = 0; heard = [false, false]; T[0].got = 0; T[1].set.clear(); T[2].l.forEach((x) => { x.in = 0; }); open(true); }
+  else if (b.id === 'lost') { const n = t.all - got(t); ui.toast(`Surgeon told: ${many(n, t.one)} missing. Closing stops.`, { kind: 'bad' }); } else if (b.id === 'ok') { fin = true; steps(); last(true); } });
+V.addEventListener('change', (e) => { if (e.target.dataset.h) { heard[e.target.dataset.h] = e.target.checked; $('#ok').disabled = !heard.every(Boolean); } });
+open();
+</script>
+</body>
+</html>

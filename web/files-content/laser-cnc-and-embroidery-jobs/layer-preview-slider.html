@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer preview slider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.view{display:grid;grid-template-columns:minmax(0,1fr) 92px}
+.view canvas{cursor:grab}.view canvas:active{cursor:grabbing}
+.lay{position:relative;margin:20px 0;cursor:pointer;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
+.lay__bar{position:absolute;left:14px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--line-field)}
+.lay__fill{position:absolute;left:0;right:0;bottom:0;border-radius:2px;background:var(--primary)}
+.lay__knob{position:absolute;left:4px;height:24px;margin-top:-12px;width:80px;display:flex;align-items:center;gap:8px;font-weight:600;font-variant-numeric:tabular-nums}
+.lay__knob::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 2px var(--surface-2)}
+.lay:focus-visible .lay__knob::before{outline:2px solid var(--accent);outline-offset:4px}
+.mark{position:absolute;left:9px;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:2px solid var(--surface-2);padding:0;background:var(--strong);cursor:pointer}
+.mark::after{content:"";position:absolute;inset:-12px}
+.mark--bad{background:var(--bad);border-radius:3px}
+.under{padding:0 20px 14px}
+.kinds{list-style:none;margin:0;padding:0}
+.kinds label{display:grid;grid-template-columns:20px 14px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:36px;cursor:pointer}
+.kinds i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.now{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}.now b{font-size:var(--fs-24);line-height:var(--lh-24);font-variant-numeric:tabular-nums}
+.here{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 24px}
+.stops{list-style:none;padding:0;margin:0 0 20px}.stops li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);min-height:44px}.stops li span{flex:1}
+.ui-alert{margin-bottom:20px}
+@media(max-width:860px){.stage{margin:0 -16px;border-radius:0}}
+@media(max-width:640px){.view{grid-template-columns:minmax(0,1fr) 84px}.kinds label{min-height:44px}.under{padding:0 16px 10px}}
+#see{padding:3px 2px;margin:-3px -2px}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Espresso cup, 3D print</h1>
+<span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="side">Model</button><button aria-pressed="false" data-value="top">From above</button></span></div>
+<div class="grid">
+<section class="stage" aria-label="Preview of the print"><div class="view"><canvas id="cv" tabindex="0" role="img" aria-label="The cup as printed up to the chosen layer. Left and right arrow turn it."></canvas>
+<div class="lay" id="lay" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Layer" aria-valuemin="1" aria-valuemax="240"><div class="lay__bar"><div class="lay__fill" id="fill"></div></div><div id="marks"></div><div class="lay__knob" id="knob"><span></span></div></div></div>
+<div class="under slide"><label for="mv">Moves in this layer<output id="mvo"></output></label><input class="rng" type="range" id="mv" min="0" max="100" value="100"></div></section>
+<aside>
+<p class="now"><b id="lno"></b><span class="ui-muted" id="lof"></span></p><p class="ui-muted" style="margin:0" id="lh"></p>
+<div class="here"><button class="ui-btn" id="colour">Change colour here</button><button class="ui-btn" id="pause">Pause here</button></div>
+<div id="stops"></div>
+<div id="warn" aria-live="polite"></div>
+<div class="ui-heading"><h2>Kinds of line</h2><span class="ui-muted ui-small" id="tot"></span></div>
+<ul class="kinds" id="kinds"></ul>
+</aside></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+const N=240,LH=.3,FLOOR=16,R=33,WALL=4.200,HC=36,HR=20,HT=4.500,HX=R+3; /* cup of 72 mm; the handle is a ring standing on its edge */
+const KIND={outer:['Outer wall','--c1',82],inner:['Inner wall','--c2',58],fill:['Filling','--c3',41],support:['Supports','--c4',0]};
+let layer=N,moves=100,turn=-.62,view='side',sup=false,off=new Set,stops=[],col={};
+const FIRST=Math.ceil((HC-HR-HT)/LH)+1; /* the first layer in which the handle hangs in the air */
+const rAt=z=>R-5*Math.pow(1-Math.min(1,z/40),2);
+/* every path of a layer: kind and points in millimetres */
+function paths(n){const z=n*LH,r=rAt(z),out=[],ring=(rr,k)=>{const p=[];for(let i=0;i<=56;i++){const a=i/56*TAU;p.push([Math.cos(a)*rr,Math.sin(a)*rr])}out.push([k,p])};
+ if(n<=FLOOR){const p=[],d=1.400;for(let y=-r+2,s=1;y<r-1;y+=d,s=-s){const x=Math.sqrt(Math.max(0,(r-1.500)**2-y*y));p.push([-x*s,y],[x*s,y])}const q=n%2?.785:-.785;out.push(['fill',p.map(([x,y])=>[x*Math.cos(q)-y*Math.sin(q),x*Math.sin(q)+y*Math.cos(q)])])}
+ else{ring(r-WALL,'inner');const p=[];for(let i=0;i<=120;i++){const a=i/120*TAU,q=i%2?r-.8:r-WALL+.8;p.push([Math.cos(a)*q,Math.sin(a)*q])}out.push(['fill',p])}
+ ring(r,'outer');
+ const dz=z-HC,a=(HR+HT)**2-dz*dz;if(a>0){const xo=Math.sqrt(a),b=(HR-HT)**2-dz*dz,xi=b>0?Math.sqrt(b):0,w=3.500;
+  const x0=Math.max(r-HX,xi),x1=xo;if(x1>x0){const e=[[HX+x0,-w],[HX+x1-1,-w],[HX+x1,-w+1],[HX+x1,w-1],[HX+x1-1,w],[HX+x0,w],[HX+x0,-w]];out.push(['outer',e]);const f=[];for(let x=HX+x0+.8,s=1;x<HX+x1-.6;x+=1.600,s=-s)f.push([x,-w*.7*s],[x,w*.7*s]);if(f.length)out.push(['fill',f])}}
+ if(sup&&n<FIRST+34){const u=n<FIRST?0:Math.sqrt(Math.max(0,(HR+HT)**2-(z-HC)**2));const f=[];for(let x=HX-7,s=1;x<=HX+18;x+=2.500,s=-s){if(u&&Math.abs(x-HX)<u+1)continue;f.push([x,-4*s],[x,4*s])}if(f.length>1)out.push(['support',f])}
+ return out}
+const LAY=[];const build=()=>{LAY.length=0;for(let n=1;n<=N;n++)LAY[n]=paths(n)};build();
+const colours=()=>{for(const k in KIND)col[k]=tone(KIND[k][1]);col.bg=tone('--surface');col.text=tone('--text');col.stop=tone('--warn')};colours();
+const swap=n=>stops.filter(s=>s.k==='colour'&&s.n<=n).length;
+const cv=$('#cv'),B=board(cv,(c,w,h)=>{
+ if(view==='top'){const s=Math.min(w/104,h/84);c.translate(w/2-s*9,h/2);c.scale(s,s);c.lineCap=c.lineJoin='round';
+  if(layer>1)for(const[k,p]of LAY[layer-1])if(k!=='fill'){c.strokeStyle=css(mix(col.bg,col.text,.16));c.lineWidth=.9;line(c,p,([x,y])=>[x,y])}
+  let left=LAY[layer].filter(p=>!off.has(p[0])).reduce((a,p)=>a+p[1].length-1,0)*moves/100;
+  for(const[k,p]of LAY[layer]){if(off.has(k))continue;c.strokeStyle=css(col[k]);c.lineWidth=.75;left=line(c,p,q=>q,left);if(left<=0)break}return}
+ const s=Math.min(w/112,h/108),ct=Math.cos(turn),st=Math.sin(turn),E=.5,CE=.866,cx=w/2-s*13*ct,by=h*.5+s*31;
+ const P=z=>([x,y])=>[cx+(x*ct-y*st)*s,by+(x*st+y*ct)*E*s-z*CE*s];
+ /* print bed */
+ c.fillStyle=css(mix(col.bg,col.text,.07));c.beginPath();[[-46,-46],[66,-46],[66,46],[-46,46]].map(P(0)).forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.fill();
+ c.lineCap='butt';const lw=Math.max(1.100,LH*CE*s*1.500);
+ for(let n=1;n<=layer;n++){const top=n===layer,near=n>layer-2,f=P(n*LH),t=swap(n)%2;let left=1e9;if(top)left=LAY[n].filter(p=>!off.has(p[0])).reduce((a,p)=>a+p[1].length-1,0)*moves/100;
+  for(const[k,p]of LAY[n]){if(off.has(k))continue;if(k==='fill'&&!near)continue;
+   const base=t&&k==='outer'?mix(col[k],col.text,.55):col[k];
+   if(top||k==='fill'){c.lineWidth=k==='fill'?s*.7:lw*1.300;c.strokeStyle=css(top?base:mix(base,col.bg,.35));left=line(c,p,f,left);if(left<=0)break;continue}
+   c.lineWidth=lw;/* light comes from the left: shade in 4 steps */
+   if(p.length===57){for(let i=0;i<56;i+=2){const a=(i+1)/56*TAU+turn,l=.5+.5*Math.cos(a-2.300)*(k==='inner'?-1:1);c.strokeStyle=css(mix(base,l>.5?[255,255,255]:[0,0,0],Math.abs(l-.5)*(l>.5?.7:.6)));line(c,p.slice(i,i+3),f)}}
+   else{c.strokeStyle=css(mix(base,[0,0,0],n%2?.06:.12));line(c,p,f)}}}
+ },w=>w<560?.95:.8);
+function line(c,p,f,left=1e9){c.beginPath();c.moveTo(...f(p[0]));for(let i=1;i<p.length;i++){if(left<=0)break;let q=p[i];if(left<1)q=[p[i-1][0]+(q[0]-p[i-1][0])*left,p[i-1][1]+(q[1]-p[i-1][1])*left];c.lineTo(...f(q));left--}c.stroke();return left}
+const at=n=>(1-(n-1)/(N-1))*100+'%';
+const hm=m=>`${Math.floor(m/60)} h ${String(Math.round(m%60)).padStart(2,'0')} min`;
+function show(say){const el=$('#lay');$('#knob').style.top=at(layer);$('#knob span').textContent=layer;$('#fill').style.height=(layer-1)/(N-1)*100+'%';el.setAttribute('aria-valuenow',layer);el.setAttribute('aria-valuetext',`Layer ${layer} of ${N}, ${(layer*LH).toFixed(1)} millimetres`);
+ $('#lno').textContent='Layer '+layer;$('#lof').textContent='of '+N;$('#lh').textContent=`${(layer*LH).toFixed(1)} mm high, reached after ${hm(layer/N*(sup?205:181))}`;$('#mvo').textContent=moves+'%';$('#mv').value=moves;
+ const has=k=>stops.some(s=>s.n===layer&&s.k===k);$('#colour').disabled=layer<2||has('colour');$('#pause').disabled=layer<2||has('pause');B.again()}
+function side(){$('#kinds').innerHTML=Object.entries(KIND).filter(([k])=>k!=='support'||sup).map(([k,[n,c,m]])=>`<li><label><input class="ui-check" type="checkbox" data-k="${k}" ${off.has(k)?'':'checked'}><i style="--c:var(${c})"></i><span>${n}</span><span class="ui-muted ui-num">${k==='support'?24:m} min</span></label></li>`).join('');$('#tot').textContent=hm(sup?205:181)+' in all';
+ $('#marks').innerHTML=(sup?'':`<button class="mark mark--bad" tabindex="-1" data-go="${FIRST}" style="top:${at(FIRST)}" aria-label="Problem at layer ${FIRST}"></button>`)+stops.map(s=>`<button class="mark" tabindex="-1" data-go="${s.n}" style="top:${at(s.n)}" aria-label="${s.k==='colour'?'Colour change':'Pause'} at layer ${s.n}"></button>`).join('');
+ $('#warn').innerHTML=sup?`<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Handle is held up</p><p>24 min more to print.</p></div><button class="ui-btn ui-btn--sm" id="fix">Undo</button></div>`:`<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Handle starts in mid-air</p><p><button class="ui-link" id="see">Layer ${FIRST}</button> has nothing below it.</p></div><button class="ui-btn ui-btn--sm" id="fix">Add supports</button></div>`;
+ $('#stops').innerHTML=stops.length?`<ul class="stops">${stops.map((s,i)=>`<li><span>${s.k==='colour'?'Colour change':'Pause'} at <button class="ui-link" data-go="${s.n}">layer ${s.n}</button></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${i}" aria-label="Remove from layer ${s.n}"><i data-ui-icon="x sm"></i></button></li>`).join('')}</ul>`:''}
+const go=n=>{layer=clamp(Math.round(n),1,N);moves=100;show()};
+const L=$('#lay');const from=e=>{const r=L.getBoundingClientRect();go(1+(1-clamp((e.clientY-r.top)/r.height,0,1))*(N-1))};
+L.addEventListener('pointerdown',e=>{const m=e.target.closest('.mark');if(m){go(+m.dataset.go);return}L.setPointerCapture(e.pointerId);from(e)});L.addEventListener('pointermove',e=>{if(L.hasPointerCapture(e.pointerId))from(e)});
+L.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(d)go(layer+d);else if(e.key==='Home')go(1);else if(e.key==='End')go(N);else return;e.preventDefault()});
+L.addEventListener('wheel',e=>{e.preventDefault();go(layer-Math.sign(e.deltaY)*(e.shiftKey?10:1))},{passive:false});
+$('#mv').addEventListener('input',e=>{moves=+e.target.value;show()});
+$('#view').addEventListener('ui:change',e=>{view=e.detail.value;B.again()});
+let dx=null;cv.addEventListener('pointerdown',e=>{dx=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(dx===null||view==='top')return;turn-=(e.clientX-dx)*.01;dx=e.clientX;B.again()});cv.addEventListener('pointerup',()=>dx=null);cv.addEventListener('pointercancel',()=>dx=null);
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:.2,ArrowRight:-.2}[e.key];if(d){e.preventDefault();turn+=d;B.again()}});
+$('#kinds').addEventListener('change',e=>{const k=e.target.dataset.k;e.target.checked?off.delete(k):off.add(k);B.again()});
+$('#warn').addEventListener('click',e=>{if(e.target.id==='see')go(FIRST);if(e.target.id==='fix'){sup=!sup;build();side();show();$('#fix').focus()}});
+const add=k=>{stops.push({n:layer,k});stops.sort((a,b)=>a.n-b.n);side();show();ui.say(`${k==='colour'?'Colour change':'Pause'} at layer ${layer}`)};$('#colour').onclick=()=>add('colour');$('#pause').onclick=()=>add('pause');
+$('#stops').addEventListener('click',e=>{const g=e.target.dataset.go,d=e.target.closest('[data-del]');if(g)go(+g);if(d){stops.splice(+d.dataset.del,1);side();show();($('#colour').disabled?L:$('#colour')).focus()}});
+hf.on('theme',()=>{colours();B.again()});
+document.addEventListener('ui:state',()=>{const s=ui.state;sup=s==='with-supports';stops=s==='colour-change'?[{n:150,k:'colour'}]:[];off.clear();view=s==='from-above'?'top':'side';turn=-.62;build();side();
+ layer=s==='whole-print'||s==='colour-change'?N:s==='starts-in-mid-air'?FIRST:s==='with-supports'?FIRST+8:128;moves=100;$$('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===view));show()});
+</script>
+</body>
+</html>

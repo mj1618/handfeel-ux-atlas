@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to replace first, by age and condition</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* ---- this option ---- */
+  .wrap { max-width: 1200px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; margin-top: var(--sp-5); align-items: start; }
+  .mx { display: grid; grid-template-columns: 56px repeat(3, minmax(0, 1fr)); gap: 6px; } .mx .ch { font-size: var(--fs-13); color: var(--text-muted); padding: 0 4px 4px; } .mx .rh { font-size: var(--fs-13); color: var(--text-muted); padding-top: 12px; }
+  .bx { min-height: 132px; border-radius: var(--r-md); background: var(--surface-2); padding: 8px; display: flex; flex-direction: column; gap: 6px; } .bx.is-now { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); } .bx.is-soon { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+  .bx .ui-btn { justify-content: space-between; text-align: left; white-space: normal; height: auto; min-height: 32px; padding-block: 5px; font-weight: 400; gap: 8px; } .bx .ui-btn[aria-pressed=true] { box-shadow: 0 0 0 2px var(--primary); font-weight: 600; } .bx .cl { display: none; }
+  .pn { display: grid; gap: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); } .pn .ui-segment { display: flex; } .pn .ui-segment button { flex: 1; } .pn h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two > .pn { display: none; } .mx { grid-template-columns: minmax(0, 1fr); gap: 12px; } .mx .ch, .mx .rh { display: none; } .bx { min-height: 0; } .bx.is-none { display: none; } .bx .cl { display: block; font-size: var(--fs-13); font-weight: 600; } .bx .ui-btn { min-height: 44px; } dialog .pn { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 id="h"></h1>
+  <div class="two"><div class="mx" id="mx"></div><section class="pn" id="pn" aria-label="Chosen thing"></section></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example figures, not financial advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-label="Chosen thing"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><div class="pn" id="pd"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: Fernhill Packaging, a carton maker with 62 people ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), num = (t) => Number(String(t).replace(/[^\d.-]/g, '')) || 0;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const YEARS = [2027, 2028, 2029, 2030, 2031], BUDGET = 300000;
+  /* n name, at place, b bought, l years it lasts, c a new one costs, s state (1 poor, 2 fair, 3 good), r repairs last year, y planned year */
+  const ITEMS = [
+    { id: 'gluer', n: 'Folder-gluer, line 2', at: 'Production hall', b: 2011, l: 15, c: 180000, s: 1, r: 21400, y: 2027 },
+    { id: 'roof', n: 'Warehouse roof, north side', at: 'Warehouse', b: 2001, l: 25, c: 96000, s: 1, r: 9200, y: 2027 },
+    { id: 'van1', n: 'Delivery van 1', at: 'Yard', b: 2019, l: 8, c: 62000, s: 2, r: 4300, y: 2027 },
+    { id: 'fork3', n: 'Forklift 3', at: 'Warehouse', b: 2016, l: 10, c: 48000, s: 2, r: 5900, y: 2027 },
+    { id: 'laptops', n: 'Office laptops, 24 of them', at: 'Office', b: 2023, l: 4, c: 40800, s: 2, r: 1900, y: 2027 },
+    { id: 'air', n: 'Air compressor', at: 'Production hall', b: 2017, l: 10, c: 31000, s: 3, r: 600, y: 2027 },
+    { id: 'printer', n: 'Flatbed printer', at: 'Print room', b: 2018, l: 10, c: 142000, s: 2, r: 8800, y: 2028 },
+    { id: 'van2', n: 'Delivery van 2', at: 'Yard', b: 2020, l: 8, c: 62000, s: 3, r: 1700, y: 2028 },
+    { id: 'wrap', n: 'Stretch wrapper', at: 'Warehouse', b: 2016, l: 12, c: 27500, s: 1, r: 6100, y: 2028 },
+    { id: 'heat', n: 'Heating and cooling, office', at: 'Office', b: 2014, l: 15, c: 88000, s: 2, r: 3900, y: 2029 },
+    { id: 'server', n: 'Server and network', at: 'Office', b: 2024, l: 5, c: 36000, s: 3, r: 0, y: 2029 },
+    { id: 'die', n: 'Die cutter', at: 'Production hall', b: 2015, l: 15, c: 215000, s: 2, r: 7300, y: 2030 },
+    { id: 'fork4', n: 'Forklift 4', at: 'Warehouse', b: 2021, l: 10, c: 48000, s: 3, r: 800, y: 2031 },
+    { id: 'fire', n: 'Fire alarm panel', at: 'Whole building', b: 2016, l: 15, c: 19500, s: 3, r: 300, y: 2031 }
+  ];
+  /* what is bought again after a few years counts again */
+  const times = (i) => YEARS.filter((y) => y >= i.y && (y - i.y) % i.l === 0), sum = (y, l = ITEMS) => l.reduce((t, i) => t + (times(i).includes(y) ? i.c : 0), 0);
+  /* who has to agree: everybody up to the first person whose limit is high enough */
+  const PATH = [{ to: 10000, who: 'Theo Brandt', job: 'Head of production' }, { to: 50000, who: 'Hana Kessler', job: 'Finance lead' }, { to: 250000, who: 'Ludmila Novak', job: 'Managing director' }, { to: Infinity, who: 'The board', job: 'Next meeting 18 February' }];
+  const people = (n) => PATH.slice(0, PATH.findIndex((p) => n <= p.to) + 1), limit = (p) => p.to === Infinity ? 'Any amount' : `Up to ${cash(p.to)}`;
+
+  /* ---- this option ---- */
+  const STATE = { 1: 'Poor', 2: 'Fair', 3: 'Good' }, left = (i) => i.b + i.l - 2027, small = matchMedia('(max-width: 860px)');
+  /* the year by age, moved by what somebody saw: poor is now, good at the end of its age gets two more years */
+  const due = (i) => Math.max(2027, i.b + i.l), advice = (i) => i.s === 1 ? 2027 : i.s === 3 && left(i) <= 0 ? 2029 : due(i);
+  const COL = [['Due by age', (i) => left(i) <= 0], ['1 or 2 years left', (i) => left(i) > 0 && left(i) < 3], ['3 years or more', (i) => left(i) > 2]];
+  let on = 'gluer', moved = null;
+  if (ui.state === 'could-wait') on = 'air'; if (ui.state === 'bring-forward') on = 'wrap'; if (ui.state === 'all-good') ITEMS.forEach((i) => { i.s = 3; if (left(i) <= 0) i.b += 6; i.y = Math.max(2027, i.b + i.l); });
+  const panel = (i) => { const a = advice(i), age = 2026 - i.b, l = left(i);
+    return `<div><h2>${esc(i.n)}</h2><p class="ui-small ui-muted">${i.at}. A new one costs ${cash(i.c)}</p></div>
+      <div><p class="ui-small t" style="margin-bottom:6px">State, seen on 12 November</p><span class="ui-segment" role="group" aria-label="State">${[1, 2, 3].map((s) => `<button type="button" aria-pressed="${s === i.s}" data-value="${s}">${STATE[s]}</button>`).join('')}</span></div>
+      <dl class="ui-dl"><dt>Age</dt><dd>${age} of ${i.l} years</dd><dt>Repairs last year</dt><dd>${cash(i.r)}, ${Math.round(i.r / i.c * 100)}% of a new one</dd><dt>In the plan for</dt><dd><b>${i.y}</b></dd></dl>
+      <div>${a === i.y ? `<p><b>${i.y} is right.</b> ${i.s === 1 ? 'It is in a poor state.' : i.s === 3 && l <= 0 ? 'Old, but still in a good state.' : l <= 0 ? 'It has reached its age.' : 'Nothing speaks against its age.'}</p>` : `<p><b>${a < i.y ? `Bring it forward to ${a}.` : `It can wait until ${a}.`}</b> ${a < i.y ? 'It is worse than its age.' : 'It is better than its age.'}</p><button class="ui-btn ui-btn--primary ui-btn--block" type="button" data-go="${a}" style="margin-top:12px">Move to ${a}</button>`}</div>`; };
+  const draw = (box = null) => {
+    const first = ITEMS.filter((i) => i.s === 1 && left(i) <= 0).length; by('h').textContent = first ? `${first} ${first === 1 ? 'thing is' : 'things are'} old and in a poor state` : 'Nothing has to be replaced now';
+    by('mx').innerHTML = `<span></span>${COL.map(([t]) => `<span class="ch">${t}</span>`).join('')}` + [1, 2, 3].map((s) => `<span class="rh">${STATE[s]}</span>${COL.map(([t, f], c) => { const l = ITEMS.filter((i) => i.s === s && f(i)).sort((a, b) => b.c - a.c); return `<div class="bx ${!l.length ? 'is-none' : s === 1 && !c ? 'is-now' : s === 1 || (s === 2 && !c) ? 'is-soon' : ''}" role="group" aria-label="${STATE[s]}, ${t.toLowerCase()}"><span class="cl">${STATE[s]}, ${t.toLowerCase()}</span>${l.map((i) => `<button class="ui-btn ui-btn--sm" type="button" data-id="${i.id}" aria-pressed="${i.id === on}"><span>${esc(i.n)}</span>${advice(i) !== i.y ? ui.icon(advice(i) < i.y ? 'arrow-left' : 'arrow-right', 'sm') + `<span class="ui-sr">${advice(i) < i.y ? 'bring forward' : 'can wait'}</span>` : ''}</button>`).join('')}</div>`; }).join('')}`).join('');
+    const i = ITEMS.find((x) => x.id === on); for (const p of box ? [box] : [by('pn'), by('pd')]) p.innerHTML = panel(i); if (box) (box === by('pn') ? by('pd') : by('pn')).innerHTML = panel(i); ui.enhance(document.body);
+  };
+  by('mx').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; on = b.dataset.id; draw(); const nb = by('mx').querySelector(`[data-id=${on}]`); nb.focus({ preventScroll: true }); if (small.matches) ui.open('dlg', nb); });
+  for (const p of [by('pn'), by('pd')]) {
+    p.addEventListener('ui:change', (e) => { const i = ITEMS.find((x) => x.id === on); i.s = +e.detail.value; draw(); p.querySelector('[aria-pressed=true]').focus(); ui.say(`${i.n}: ${STATE[i.s]}, ${advice(i)}`); });
+    p.addEventListener('click', (e) => { const y = e.target.closest('[data-go]')?.dataset.go; if (!y) return; const i = ITEMS.find((x) => x.id === on), from = i.y; i.y = +y; if (by('dlg').open) ui.close('dlg'); draw(); focusOn(small.matches ? by('mx').querySelector(`[data-id=${on}]`) : p.querySelector('h2')); ui.toast(`${i.n} moved to ${y}`, { action: 'Undo', onAction() { i.y = from; draw(); } }); });
+  }
+  draw();
+}
+</script>
+</body>
+</html>

@@ -78,6 +78,7 @@ Same rows: a short wave of about 2 seconds, then the number. Blood pressure and 
 - tablet: The same screen on a tablet clipped to the bed.
 - watch: Only the alarm: bed, reading, value. See [Watch notification](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-notification/component.json): An alert on the wrist: who and what for two seconds, then the details with buttons to answer. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/watch-notification/)
 - tv: A wall screen in the operating room. See [Trend chart on a TV](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/component.json): See from across the room how far ahead or behind the year is, with two climbing lines and one sentence. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tv/trend-charts-on-tv/)
+- Equivalent to [ECG recording with countdown and result](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/ecg-recording.md) in Body scan results: Hold still for 30 seconds while the trace runs, then one plain result and a PDF for the doctor.
 
 ## Also consider
 

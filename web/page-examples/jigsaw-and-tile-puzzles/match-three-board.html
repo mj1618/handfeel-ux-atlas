@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match three board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.gm { max-width: 1240px; margin: 0 auto; padding: 16px 24px 24px; } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .top h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.015em; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .st { margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; } .st b { font-size: 20px; font-weight: 600; }
+.wrap { position: relative; } .won { position: absolute; z-index: 9999; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 12px; width: max-content; max-width: 92%; padding: 24px 32px; text-align: center; font-size: 16px; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); } .won[hidden] { display: none; } .won b { font-size: 24px; line-height: 32px; font-weight: 600; } .won p { margin: 0; }
+@media (max-width: 640px) { .gm { padding: 12px 16px 16px; } .top h1 { font-size: 20px; line-height: 28px; } .gm { min-height: 100dvh; display: flex; flex-direction: column; } .gm > .wrap, .gm > .play { width: 100%; margin-block: auto; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+.gm { max-width: 940px; } .play { display: grid; grid-template-columns: minmax(0, min(640px, calc(100dvh - 100px))) 200px; gap: 40px; justify-content: center; margin-top: 16px; } .gm .top { width: 100%; max-width: calc(min(640px, 100dvh - 100px) + 240px); margin: 0 auto; }
+.bo { position: relative; aspect-ratio: 1; border-radius: var(--r-lg); outline: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; background: repeating-conic-gradient(var(--surface-2) 0 25%, color-mix(in oklab, var(--text) 9%, var(--surface-2)) 0 50%) 0 0 / calc(200% / 7) calc(200% / 7); cursor: pointer; }
+.t { position: absolute; left: 0; top: 0; width: calc(100% / 7); aspect-ratio: 1; padding: 1.6%; transition: transform .2s var(--ease-out); } .t svg { display: block; width: 100%; height: 100%; transition: transform .16s, opacity .16s; } .t.pop svg { transform: scale(1.3); opacity: 0; } .t.line::after { content: ""; position: absolute; left: 14%; right: 14%; top: 46%; height: 8%; background: var(--surface); box-shadow: 0 -5px 0 -2px var(--text), 0 5px 0 -2px var(--text); } .t.line.down::after { rotate: 90deg; }
+.t.hint svg { animation: hint .5s 4 alternate; } @keyframes hint { to { transform: scale(1.18); } } .cur { position: absolute; left: 0; top: 0; width: calc(100% / 7); aspect-ratio: 1; border: 4px solid var(--accent); border-radius: var(--r-md); pointer-events: none; } .cur.held { background: var(--wash-accent); border-color: var(--text); }
+.info { display: flex; flex-direction: column; gap: 20px; } .mv b { display: block; font-size: 72px; line-height: 72px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .mv { font-size: 16px; } .mv.low b { color: var(--bad); } .goal { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; } .goal li { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; } .goal svg { width: 40px; height: 40px; flex: none; } .goal .ui-icon { width: 28px; height: 28px; color: var(--good); } .info .ui-btn { align-self: start; }
+@media (max-width: 860px) { .play { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 560px; margin-inline: auto; } .info { order: -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; } .mv { text-align: center; } .mv b { font-size: 40px; line-height: 40px; } .goal { display: flex; gap: 20px; } .goal svg { width: 32px; height: 32px; } .goal li { gap: 8px; font-size: 20px; } .info .ui-btn { align-self: center; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Match three</h1><p class="st ui-muted">Level 12</p></header>
+  <div class="play"><div class="wrap"><div class="bo" id="bo" role="application" tabindex="0"><div class="cur" id="cur" hidden></div></div><div class="won" id="won" hidden><b></b><p></p><button class="ui-btn ui-btn--primary" id="again"></button></div></div>
+  <aside class="info" aria-label="Goal"><div class="mv" id="mv"></div><ul class="goal" id="goal"></ul><button class="ui-btn" id="hint"><i data-ui-icon="bulb"></i>Hint</button></aside></div>
+</main>
+<script>
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, wait = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.min(ms, 30) : ms));
+/* the same board every time the page opens; after that, chance */
+let seed = 7; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, any = (n) => Math.floor(rnd() * n), shuffle = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = any(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+/* six kinds, each with its own outline as well as its own colour */
+const GEM = [['heart', 'M32 55C14 42 6 32 6 21 6 12 13 7 20 7c5 0 9 3 12 7 3-4 7-7 12-7 7 0 14 5 14 14 0 11-8 21-26 34z'], ['drop', 'M32 5c12 16 20 25 20 35a20 20 0 0 1-40 0C12 30 20 21 32 5z'], ['leaf', 'M10 54C4 26 22 8 56 8c2 32-14 50-38 44l-4 6z'], ['star', 'M32 5l8 17 19 2-14 13 4 19-17-9-17 9 4-19L5 24l19-2z'], ['moon', 'M42 6a27 27 0 1 0 16 34C40 46 28 26 42 6z'], ['diamond', 'M32 5 58 32 32 59 6 32z']].map(([n, d], i) => ({ n, d, c: `var(--c${[2, 1, 3, 4, 6, 5][i]})` }));
+const PLURAL = { leaf: 'leaves' }, gems = (k, n) => (n === 1 ? GEM[k].n : PLURAL[GEM[k].n] || GEM[k].n + 's');
+const gem = (k) => `<svg viewBox="0 0 64 64" aria-hidden="true" style="color:${GEM[k].c}"><path d="${GEM[k].d}" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const N = 7, bo = $('#bo'), at = (x, y) => (x >= 0 && y >= 0 && x < N && y < N ? G[y * N + x] : null); let G, moves, goals, busy = false, sel = null, cx = 3, cy = 3, over = false, id = 0;
+const make = (k, x, y, line) => { const t = { k, id: id++, line }; t.el = document.createElement('div'); t.el.className = `t${line ? ` line ${line}` : ''}`; t.el.innerHTML = gem(k); move(t, x, y); bo.append(t.el); return t; };
+const move = (t, x, y) => { t.el.style.transform = `translate(${x * 100}%, ${y * 100}%)`; };
+/* all rows and columns of three or more of a kind */
+function runs() {
+  const out = []; for (const down of [false, true]) for (let a = 0; a < N; a++) for (let b = 0; b < N;) { const g = (n) => (down ? at(a, n) : at(n, a)), k = g(b)?.k; let e = b + 1; while (e < N && k !== undefined && g(e)?.k === k) e++; if (e - b > 2) out.push({ down, cells: Array.from({ length: e - b }, (_, n) => (down ? (b + n) * N + a : a * N + b + n)) }); b = e; }
+  return out;
+}
+const swapG = (i, j) => { [G[i], G[j]] = [G[j], G[i]]; };
+const possible = () => { const l = []; for (let i = 0; i < N * N; i++) for (const j of [i % N < N - 1 ? i + 1 : -1, i + N < N * N ? i + N : -1]) if (j >= 0) { swapG(i, j); const r = runs(); if (r.length) l.push([i, j, Math.max(...r.map((x) => x.cells.length))]); swapG(i, j); } return l.sort((a, b) => b[2] - a[2]); };
+function fill() { $$('.t', bo).forEach((e) => e.remove()); do { G = Array.from({ length: N * N }, () => ({ k: any(6) })); } while (runs().length || !possible().length); G = G.map((t, i) => make(t.k, i % N, Math.floor(i / N))); }
+function draw() {
+  $('#mv').innerHTML = `<b>${moves}</b>${moves === 1 ? 'move' : 'moves'} left`; $('#mv').classList.toggle('low', moves < 4);
+  $('#goal').innerHTML = goals.map((g) => `<li aria-label="${g.n ? `${g.n} ${gems(g.k, g.n)} to go` : `${gems(g.k, 2)} done`}">${gem(g.k)}${g.n || ui.icon('check')}</li>`).join('');
+  const c = $('#cur'), s = sel !== null ? [sel % N, Math.floor(sel / N)] : [cx, cy]; c.hidden = sel === null && !bo.matches(':focus-visible'); c.classList.toggle('held', sel !== null); c.style.transform = `translate(${s[0] * 100}%, ${s[1] * 100}%)`; const t = at(cx, cy); bo.setAttribute('aria-label', `Board. Row ${cy + 1}, column ${cx + 1}: ${t ? GEM[t.k].n : ''}${t?.line ? `, clears a ${t.line === 'down' ? 'column' : 'row'}` : ''}. ${sel === null ? 'Enter picks it, then an arrow key swaps it.' : 'Picked. Press an arrow key to swap.'}`);
+}
+async function swap(i, j) {
+  if (busy || over) return; busy = true; sel = null; quiet(); const xy = (n) => [n % N, Math.floor(n / N)]; swapG(i, j); move(G[i], ...xy(i)); move(G[j], ...xy(j)); draw(); await wait(200);
+  if (!runs().length) { swapG(i, j); move(G[i], ...xy(i)); move(G[j], ...xy(j)); ui.say('No match, swapped back'); await wait(200); busy = false; return; }
+  moves--; await settle([i, j]); if (!possible().length) { ui.toast('No swap left, so the board was mixed'); fill(); } busy = false; finish(); draw();
+}
+/* clear, let the rest fall, fill from the top, until nothing matches any more */
+async function settle(from = []) {
+  for (let r = runs(); r.length; r = runs()) {
+    const gone = new Set(r.flatMap((x) => x.cells)), born = []; r.filter((x) => x.cells.length > 3).forEach((x) => { const i = x.cells.find((c) => from.includes(c)) ?? x.cells[1]; born.push([i, G[i].k, x.down ? 'down' : 'across']); });
+    for (const i of gone) if (G[i]?.line) for (let n = 0; n < N; n++) gone.add(G[i].line === 'down' ? n * N + (i % N) : Math.floor(i / N) * N + n);
+    const n = {}; gone.forEach((i) => { const t = G[i]; n[t.k] = (n[t.k] || 0) + 1; t.el.classList.add('pop'); }); goals.forEach((g) => { g.n = Math.max(0, g.n - (n[g.k] || 0)); }); ui.say(Object.entries(n).map(([k, c]) => `${c} ${gems(k, c)}`).join(', ') + ' cleared'); draw(); await wait(170);
+    gone.forEach((i) => { G[i].el.remove(); G[i] = null; }); born.forEach(([i, k, l]) => { if (!G[i]) G[i] = make(k, i % N, Math.floor(i / N), l); });
+    for (let x = 0; x < N; x++) { const col = []; for (let y = N - 1; y >= 0; y--) if (G[y * N + x]) col.push(G[y * N + x]); let up = 0; for (let y = N - 1; y >= 0; y--) { let t = col[N - 1 - y]; if (!t) { up++; t = make(any(6), x, -up); void t.el.offsetWidth; } G[y * N + x] = t; move(t, x, y); } }
+    from = []; await wait(230);
+  }
+}
+function finish() { const ok = goals.every((g) => !g.n); if (!ok && moves > 0) return; over = true; const w = $('#won'); w.hidden = false; $('b', w).textContent = ok ? 'Level 12 done' : 'Out of moves'; $('p', w).textContent = ok ? `${many(moves, 'move')} left over` : `Still to clear: ${goals.filter((g) => g.n).map((g) => `${g.n} ${gems(g.k, g.n)}`).join(' and ')}`; $('#again').textContent = ok ? 'Play again' : 'Try again'; ui.settle(w); $('#again').focus({ preventScroll: true }); }
+/* a swap shows itself after eight quiet seconds, or on Hint */
+let timer; function hint() { const p = !busy && !over && possible()[0]; if (!p) return; p.slice(0, 2).forEach((i) => G[i].el.classList.add('hint')); ui.say(`Swap row ${Math.floor(p[0] / N) + 1}, column ${(p[0] % N) + 1} with the one ${p[1] - p[0] === 1 ? 'to its right' : 'below'}`); }
+function quiet() { $$('.hint', bo).forEach((e) => e.classList.remove('hint')); clearTimeout(timer); timer = setTimeout(hint, 8000); }
+let d = null; const cell = (e) => { const r = bo.getBoundingClientRect(), x = Math.floor((e.clientX - r.x) / r.width * N), y = Math.floor((e.clientY - r.y) / r.height * N); return x >= 0 && y >= 0 && x < N && y < N ? y * N + x : null; }, near = (i, j) => Math.abs((i % N) - (j % N)) + Math.abs(Math.floor(i / N) - Math.floor(j / N)) === 1;
+bo.addEventListener('pointerdown', (e) => { if (e.button || busy || over) return; const i = cell(e); if (i === null) return; quiet(); d = { i, x: e.clientX, y: e.clientY }; bo.setPointerCapture(e.pointerId); });
+bo.addEventListener('pointermove', (e) => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y, far = bo.clientWidth / N * 0.4; if (Math.max(Math.abs(dx), Math.abs(dy)) < far) return; const s = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)], x = (d.i % N) + s[0], y = Math.floor(d.i / N) + s[1], i = d.i; d = null; if (at(x, y)) swap(i, y * N + x); });
+bo.addEventListener('pointerup', () => { if (!d) return; const i = d.i; d = null; cx = i % N; cy = Math.floor(i / N); if (sel !== null && near(sel, i)) swap(sel, i); else { sel = sel === i ? null : i; draw(); } }); bo.addEventListener('pointercancel', () => { d = null; });
+bo.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (busy || over) { if (k) e.preventDefault(); return; }
+  if (k) { e.preventDefault(); const x = cx + k[0], y = cy + k[1]; if (!at(x, y)) return; if (sel !== null) swap(sel, y * N + x); cx = x; cy = y; if (!busy) draw(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = sel === null ? cy * N + cx : null; draw(); } else if (e.key === 'Escape' && sel !== null) { sel = null; draw(); } });
+bo.addEventListener('focus', () => draw()); bo.addEventListener('blur', () => draw()); $('#hint').addEventListener('click', () => { quiet(); hint(); });
+function start(m = 18, g = [[1, 14], [0, 10]]) { over = false; sel = null; moves = m; goals = g.map(([k, n]) => ({ k, n })); $('#won').hidden = true; fill(); draw(); quiet(); }
+$('#again').addEventListener('click', () => { start(); bo.focus({ preventScroll: true }); });
+const S = ui.state; start(...(S === 'last-move' ? [1, [[1, 5], [0, 0]]] : S === 'out-of-moves' ? [0, [[1, 3], [0, 0]]] : S === 'level-done' ? [4, [[1, 0], [0, 0]]] : [])); if (S === 'line-clearer') { const p = possible()[0], i = p[0]; [[2, 4, 'across'], [4, 2, 'down']].forEach(([x, y, l]) => { const t = G[y * N + x]; t.line = l; t.el.classList.add('line', l); }); } if (S === 'out-of-moves' || S === 'level-done') finish();
+</script>
+</body>
+</html>

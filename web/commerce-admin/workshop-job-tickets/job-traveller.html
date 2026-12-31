@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job traveller</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.fact { display: flex; flex-wrap: wrap; gap: 12px 32px; } .fact div { min-width: 0; } .fact dt { font-size: 13px; color: var(--text-muted); } .fact dd { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.ui-paper { max-width: 980px; width: 100%; margin-inline: auto; padding: 32px; display: grid; gap: 24px; box-sizing: border-box; } .ui-paper > * { min-width: 0; } .wrap { max-width: 1044px; }
+.top { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: start; } .top h1 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .top p { color: var(--text-muted); margin-top: 2px; } .bc { display: block; width: 190px; height: 44px; } .top .bn { font-size: 13px; text-align: center; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.tr { border-top: 2px solid var(--text); } .st { display: grid; grid-template-columns: 32px 108px minmax(0, 1fr) 72px 72px 156px; gap: 4px 16px; align-items: center; min-height: 52px; padding: 8px 4px; border-bottom: 1px solid var(--line-press); } .st > * { min-width: 0; } .st .no, .st .hd { color: var(--text-muted); } .st.h { min-height: 0; font-size: 13px; color: var(--text-muted); } .st b { font-weight: var(--fw-strong); } .st .ui-num { text-align: right; } .st .by { font-size: 13px; line-height: 18px; display: flex; justify-content: space-between; align-items: center; gap: 4px; } .st .by small { display: block; font-size: 13px; color: var(--text-muted); }
+.st.now { background: var(--wash-accent); padding: 16px 12px; margin-inline: -8px; border-radius: var(--r-md); border: 1px solid var(--accent); } .st.now .what { font-size: var(--fs-16); font-weight: var(--fw-medium); grid-column: 3 / -1; } .st.now b { font-size: var(--fs-16); } .sign { grid-column: 3 / -1; display: grid; grid-template-columns: 112px 112px minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 12px; } .sign > .ui-help, .sign > .ui-alert { grid-column: 1 / -1; } .st .hold { grid-column: 4 / -1; color: var(--text-muted); font-size: 13px; }
+.blank { height: 32px; border: 1px solid var(--text); border-radius: 2px; } .paper .st.now { background: none; border: 0; border-bottom: 1px solid var(--line-press); border-radius: 0; margin: 0; padding: 8px 4px; }
+@media (max-width: 760px) { .ui-paper { padding: 20px 16px; } .bc { width: 150px; height: 36px; } .st { grid-template-columns: 28px minmax(0, 1fr) 64px 64px; padding: 12px 0; } .st.h { display: none; } .st .what { grid-column: 2 / -1; } .st .g::before { content: "Good "; } .st .b::before { content: "Spoiled "; } .st .g, .st .b { text-align: left; font-size: 13px; grid-column: auto; } .st .g { grid-column: 2; } .st .b { grid-column: 3 / -1; } .st .by { grid-column: 2 / -1; } .st .hold { grid-column: 2 / -1; } .st > b { grid-column: 2 / -1; } .st.now { padding: 14px 12px; } .st.now .what, .sign { grid-column: 1 / -1; } .sign { grid-template-columns: 1fr 1fr; } .sign .who, .sign .ui-btn { grid-column: 1 / -1; } .paper .st .g::before, .paper .st .b::before { display: block; } }
+@media print { .st.now { background: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-spread ui-noprint"><span class="ui-segment" role="group" aria-label="Show as" id="as"><button aria-pressed="true" data-value="screen">On screen</button><button aria-pressed="false" data-value="paper">On paper</button></span><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button></div>
+  <article class="ui-paper"><div class="top"><div><h1 id="t"></h1><p id="who"></p></div><div id="bc"></div></div>
+    <dl class="fact"><div><dt>Copies</dt><dd class="ui-num" id="cp"></dd></div><div><dt>Due</dt><dd id="du"></dd></div><div><dt>Now at</dt><dd id="at"></dd></div></dl>
+    <div class="tr" id="rows"></div></article>
+</main>
+<script>
+/* ==== One print job, the same in every option. Example data. ==== */
+const JOB = { no: '2046', name: 'Winter catalogue', who: 'Bellbird Homewares', copies: 2000, due: 'Wed 30 Dec, 12 noon' }, TEAM = ['Dana Whitlock', 'Tomás Ferreira', 'Priya Nair', 'Malik Osei', 'Hannah Boateng'];
+/* start: copies the station begins with; from: the steps whose output it takes. Counts are copies, whatever a sheet holds */
+const STEPS = [
+  { n: 10, st: 'Plates', what: '12 plates: 8 for the inside, 4 for the cover', set: 12, unit: 'plates', from: [] },
+  { n: 20, st: 'Press 1', what: 'Print the inside, 4 colours on both sides, 115 gsm silk', set: 2170, from: [] },
+  { n: 30, st: 'Press 2', what: 'Print the cover, 4 colours on both sides, 250 gsm silk', set: 2160, from: [] },
+  { n: 40, st: 'Laminating', what: 'Matt film on the outside of the cover', from: [30] },
+  { n: 50, st: 'Folding', what: 'Fold the inside to 16 pages A4, three folds', from: [20] },
+  { n: 60, st: 'Stitching', what: 'Cover round the inside, 2 wire stitches, trim to 210 × 297 mm', from: [50, 40] },
+  { n: 70, st: 'Packing', what: 'Boxes of 100, a label on each box', from: [60] },
+];
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (n) => Number(n).toLocaleString('en-AU'), int = (t) => { const s = String(t).replace(/[,\s]/g, ''); return /^\d+$/.test(s) ? Number(s) : NaN; };
+/* Code 39: a scanner can read it */
+const C39 = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', '-': 'nwnnnnwnw', '*': 'nwnnwnwnn' };
+const bars = (t, h = 40) => { let x = 0, d = ''; for (const c of `*${t}*`) { [...C39[c]].forEach((k, i) => { const w = k === 'w' ? 3 : 1; if (i % 2 === 0) d += `M${x} 0h${w}v${h}h-${w}z`; x += w; }); x += 1; } return `<svg class="bc" viewBox="0 0 ${x - 1} ${h}" preserveAspectRatio="none" role="img" aria-label="Barcode ${t}"><path d="${d}" fill="currentColor"/></svg>`; };
+let paper = ui.state === 'on-paper'; const DONE = { 10: [12, 0, 0, 'Mon 9:05 am'], 20: [2148, 22, 1, 'Mon 11:40 am'], 30: [2140, 20, 1, 'Mon 12:50 pm'], 40: [2128, 12, 2, 'Mon 2:35 pm'] }, log = {};
+Object.entries(DONE).forEach(([n, [g, b, w, at]]) => { log[n] = { g, b, by: TEAM[w], at }; }); if (ui.state === 'new-job') Object.keys(log).forEach((k) => delete log[k]);
+if (ui.state === 'too-few') { log[50] = { g: 1985, b: 163, by: TEAM[3], at: 'Mon 4:10 pm', why: 'Sheets slipped in the folder' }; } if (ui.state === 'all-signed') { log[50] = { g: 2139, b: 9, by: TEAM[3], at: 'Mon 4:10 pm' }; log[60] = { g: 2094, b: 34, by: TEAM[2], at: 'Tue 10:20 am' }; log[70] = { g: 2094, b: 0, by: TEAM[4], at: 'Tue 1:15 pm' }; }
+const step = (n) => STEPS.find((s) => s.n === n), comes = (s) => s.set || Math.min(...s.from.map((f) => log[f] ? log[f].g : Infinity)), ready = (s) => s.from.every((f) => log[f]), cur = () => STEPS.find((s) => !log[s.n]);
+function draw(focus) { const c = cur(), last = STEPS.filter((s) => log[s.n]).pop(); document.querySelector('.ui-paper').classList.toggle('paper', paper);
+  $('t').textContent = `${JOB.no} ${JOB.name}`; $('who').textContent = JOB.who; $('cp').textContent = num(JOB.copies); $('du').textContent = JOB.due; $('at').textContent = c ? c.st : 'Finished'; $('bc').innerHTML = `${bars(JOB.no)}<p class="bn">${JOB.no}</p>`;
+  $('rows').innerHTML = `<div class="st h" aria-hidden="true"><span>No.</span><span>Station</span><span>What to do</span><span class="ui-num">Good</span><span class="ui-num">Spoiled</span><span>Signed</span></div>` + STEPS.map((s) => { const l = log[s.n], now = s === c, head = `<span class="no ui-num">${s.n}</span><b>${s.st}</b><span class="what">${s.what}</span>`;
+    if (l) return `<div class="st">${head}<span class="ui-num g">${num(l.g)}</span><span class="ui-num b" ${s.unit ? 'style="visibility:hidden"' : ''}>${l.b}</span><span class="by"><span>${l.by}<small>${l.at}${l.why ? `. ${esc(l.why)}` : ''}</small></span>${s === last && !paper ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-a="undo" data-ui-tip="Take the signature back">${ui.icon('undo', 'sm')}</button>` : ''}</span></div>`;
+    if (paper) return `<div class="st">${head}<span class="g"><span class="blank" style="display:block"></span></span><span class="b"><span class="blank" style="display:block"></span></span><span class="blank"></span></div>`;
+    if (now) return `<form class="st now" novalidate>${head}<div class="sign"><div class="ui-field"><label class="ui-label" for="g">Good</label><input class="ui-input ui-input--num" id="g" inputmode="numeric" autocomplete="off" value="${num(comes(s))}"></div><div class="ui-field"><label class="ui-label" for="b">Spoiled</label><input class="ui-input ui-input--num" id="b" inputmode="numeric" autocomplete="off" value="0"></div><div class="ui-field who"><label class="ui-label" for="by">Who</label><span class="ui-select"><select id="by">${TEAM.map((p, i) => `<option ${i === 3 ? 'selected' : ''}>${p}</option>`).join('')}</select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="ok">Sign ${s.st.toLowerCase()}</button><p class="ui-help" id="h">${num(comes(s))} ${s.unit || 'copies'} ${s.from.length ? 'came in' : 'are planned'}</p><div class="ui-field" id="wf" hidden style="grid-column:1/-1"><label class="ui-label" for="wy">What happened?</label><input class="ui-input" id="wy" placeholder="Shown to every station after you"></div></div></form>`;
+    return `<div class="st">${head}<span class="hold">${ready(s) ? 'Can start' : `After ${s.from.filter((f) => !log[f]).map((f) => step(f).st.toLowerCase()).join(' and ')}`}</span></div>`; }).join(''); if (focus) $('g')?.focus(); }
+const look = () => { const s = cur(), inn = comes(s), g = int($('g').value), b = int($('b').value), min = s.unit ? inn : JOB.copies, h = $('h'); let t = `${num(inn)} ${s.unit || 'copies'} ${s.from.length ? 'came in' : 'are planned'}`, k = 'ui-help', stop = false; if (Number.isNaN(g) || Number.isNaN(b)) { t = 'Write whole numbers'; k = 'ui-error'; stop = true; } else if (g + b > inn) { t = `${num(g + b)} is more than the ${num(inn)} that came in`; k = 'ui-error'; stop = true; } else if (g + b < inn) { t = `${num(inn - g - b)} not counted yet. Good and spoiled make ${num(inn)}`; k = 'ui-error'; stop = true; } const few = !stop && g < min; if (few) { t = `${num(min - g)} short of the ${num(min)} ordered. You can sign, and Dana is told`; k = 'ui-error'; } if (h.textContent !== t) h.textContent = t; h.className = k; $('wf').hidden = !few; return { stop, few, g, b }; };
+$('rows').addEventListener('input', (e) => { if (e.target.id === 'b') { const s = cur(), b = int(e.target.value || 0); if (!Number.isNaN(b) && b <= comes(s)) $('g').value = num(comes(s) - b); } if (e.target.id === 'g' || e.target.id === 'b') look(); });
+$('rows').addEventListener('submit', (e) => { e.preventDefault(); const s = cur(), l = look(); if (l.stop) { $('g').focus(); return $('g').select(); } if (l.few && !$('wy').value.trim()) { $('wy').setAttribute('aria-invalid', 'true'); $('h').textContent = `Say what happened to the ${num(s.unit ? comes(s) - l.g : JOB.copies - l.g)} that are missing`; return $('wy').focus(); } log[s.n] = { g: l.g, b: l.b, by: $('by').value, at: 'Mon 4:10 pm', why: l.few ? $('wy').value.trim() : '' }; draw(); const n = cur(); ui.toast(n ? `Signed. Take it to ${n.st.toLowerCase()}` : 'Signed. The job is finished'); if (n) { document.querySelector('.st.now').scrollIntoView({ block: 'nearest' }); ui.settle(document.querySelector('.st.now')); } });
+$('rows').addEventListener('click', (e) => { if (e.target.closest('[data-a=undo]')) { const l = STEPS.filter((s) => log[s.n]).pop(); delete log[l.n]; draw(true); ui.say(`${l.st} is open again`); } });
+document.querySelectorAll('#as button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'paper') === paper)); $('as').addEventListener('ui:change', (e) => { paper = e.detail.value === 'paper'; draw(); }); $('print').onclick = () => { paper = true; draw(); document.querySelectorAll('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'paper')); print(); };
+draw();
+</script>
+</body>
+</html>

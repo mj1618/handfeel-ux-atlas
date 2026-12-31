@@ -49,6 +49,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
 - extension-and-add-on-panels (Extensions and add-ons inside another app; content script UI): side-panels, plugin-managers, connected-app-access, integrations
 - game-gear-and-crafting (equipment screen; paper doll): skill-trees-and-game-shops, virtual-tabletops, comparisons
+- trading-and-loot-in-games (container contents; storage transfer): skill-trees-and-game-shops, game-status-displays, playing-with-friends
 
 ## Settings
 
@@ -189,6 +190,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - giving-a-talk (Practise, give and hand out a talk; rehearse timings): printed-documents, video-recording
 - licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
 - code-sharing (Share code with others; gist): code-blocks, code-editors, share-dialogs
+- video-effects-and-green-screen (chroma key; green screen and background change): clip-speed-and-transitions, video-titles-and-captions, presets-and-copied-settings, automatic-video-cuts, export-presets
 
 ## Forms
 
@@ -228,6 +230,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
 - member-perks (Perks for paying members; swag bag): loyalty-cards, plan-pickers, ways-to-give
 - sports-predictions-and-bets (sportsbook; betting site): sports-fixtures, score-keeping, stacked-lists
+- product-passports-and-authenticity (Product passports and proof that it is real; digital product passport): parcel-tracking, repair-bookings, ingredients-and-nutrition, official-ratings, timelines, status-trackers, second-hand-shop-stock
 
 ## CRM and support
 

@@ -76,3 +76,4 @@ Sets are a row at the top. Cards stand in two columns with the picture at the le
 
 - [Equipment as a list of slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/equipment-slot-list.md): Pick a place on the left, and everything that fits it is listed with its difference.
 - [Hero select by role](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/character-select-by-role.md) in Game setup and controls: Figures stand under Front, Attack and Support, and the headline says what your team still needs.
+- Alternative to [Card deck builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-decks-and-fantasy-teams/card-deck-builder.md) in Card decks and fantasy teams: Press your cards to add them; the deck beside them counts and shows its cost curve.

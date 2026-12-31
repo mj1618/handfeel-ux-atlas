@@ -72,3 +72,4 @@ Each order is a block: name and Start, parts, then "Finished by" and due date. T
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Job route with parts that join](https://mj1618.github.io/handfeel-ux-atlas/index/types/workshop-job-tickets/parts-that-join.md) in Workshop job tickets: Each part has its own row of stations, and the rows meet where they are put together.

@@ -77,3 +77,4 @@ Yours first, the side of the friend below it. In a real app on a phone, a Share 
 - [Join with a room code](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/join-with-code.md) in Game lobbies and matchmaking: The big screen shows a short code. Players type it on their phone and appear.
 - [Invite friends to your game](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/invite-friends.md): Free places on top, Invite beside each friend, and the answer comes in the same row.
 - [Host game setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/host-game.md): Map on the left, name, players, who can join and rules on the right, then a code to share.
+- Alternative to [Game server status card](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers/game-server-status-card.md) in Game launchers and overlays: Says if the server is up and how many are playing, with the address to copy.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare repairing, leasing and buying</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* ---- this option ---- */
+  .use { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: var(--sp-5); } .use label { font-weight: var(--fw-medium); } .use input { flex: 1 1 200px; max-width: 420px; } .use output { font-size: var(--fs-20); font-weight: var(--fw-strong); min-width: 84px; }
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: var(--sp-5); } .ways .ui-choice { align-items: start; } .ways .ui-choice__text { width: 100%; } .ways .big { display: block; } .ways .ui-badge { justify-self: start; margin-top: 8px; } .ways .ph { min-height: 30px; display: block; }
+  .ch { margin-top: var(--sp-6); } .ch svg { width: 100%; height: auto; display: block; overflow: visible; } .ch text { font-size: 12px; fill: var(--text-muted); } .ch .nm { font-weight: 600; } .gl { stroke: var(--line); } .at { stroke: var(--text); stroke-dasharray: 3 3; } .ch path { fill: none; stroke-width: 2.5; }
+  .w0 { stroke: var(--c1); } .w1 { stroke: var(--c2); } .w2 { stroke: var(--c3); } .key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 8px; } .k0 { background: var(--c1); } .k1 { background: var(--c2); } .k2 { background: var(--c3); }
+  .fig { margin-top: var(--sp-6); } .fig summary { cursor: pointer; padding: 6px 0; font-weight: var(--fw-medium); } .fig .ui-fields { margin-top: 16px; } .go { margin-top: var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  @media (max-width: 640px) { .ways { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ways .ph { min-height: 0; margin-top: 4px; } .ways .ui-badge { margin-top: 0; } .ways .big { font-size: 24px; line-height: 32px; } .use input { flex-basis: 100%; max-width: none; order: 3; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 id="h" aria-live="polite"></h1><p class="ui-muted" style="margin-top:4px">Folder-gluer for line 2, all costs added up</p>
+  <div class="use"><label for="yrs">We will use it for</label><input class="ui-range" type="range" id="yrs" min="1" max="15" value="5"><output id="yo"></output></div>
+  <div class="ways" role="radiogroup" aria-label="Ways to go on" id="ways"></div>
+  <figure class="ch" id="ch" style="margin-inline:0"></figure>
+  <details class="fig" id="fig"><summary>Change the figures behind this</summary><div class="ui-fields" id="ff"></div></details>
+  <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button><span class="ui-small ui-muted" id="gn"></span></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example figures, not financial advice.</footer>
+<script>
+{
+  /* ---- shared by every option of this type: Fernhill Packaging, a carton maker with 62 people ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), num = (t) => Number(String(t).replace(/[^\d.-]/g, '')) || 0;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const YEARS = [2027, 2028, 2029, 2030, 2031], BUDGET = 300000;
+  /* n name, at place, b bought, l years it lasts, c a new one costs, s state (1 poor, 2 fair, 3 good), r repairs last year, y planned year */
+  const ITEMS = [
+    { id: 'gluer', n: 'Folder-gluer, line 2', at: 'Production hall', b: 2011, l: 15, c: 180000, s: 1, r: 21400, y: 2027 },
+    { id: 'roof', n: 'Warehouse roof, north side', at: 'Warehouse', b: 2001, l: 25, c: 96000, s: 1, r: 9200, y: 2027 },
+    { id: 'van1', n: 'Delivery van 1', at: 'Yard', b: 2019, l: 8, c: 62000, s: 2, r: 4300, y: 2027 },
+    { id: 'fork3', n: 'Forklift 3', at: 'Warehouse', b: 2016, l: 10, c: 48000, s: 2, r: 5900, y: 2027 },
+    { id: 'laptops', n: 'Office laptops, 24 of them', at: 'Office', b: 2023, l: 4, c: 40800, s: 2, r: 1900, y: 2027 },
+    { id: 'air', n: 'Air compressor', at: 'Production hall', b: 2017, l: 10, c: 31000, s: 3, r: 600, y: 2027 },
+    { id: 'printer', n: 'Flatbed printer', at: 'Print room', b: 2018, l: 10, c: 142000, s: 2, r: 8800, y: 2028 },
+    { id: 'van2', n: 'Delivery van 2', at: 'Yard', b: 2020, l: 8, c: 62000, s: 3, r: 1700, y: 2028 },
+    { id: 'wrap', n: 'Stretch wrapper', at: 'Warehouse', b: 2016, l: 12, c: 27500, s: 1, r: 6100, y: 2028 },
+    { id: 'heat', n: 'Heating and cooling, office', at: 'Office', b: 2014, l: 15, c: 88000, s: 2, r: 3900, y: 2029 },
+    { id: 'server', n: 'Server and network', at: 'Office', b: 2024, l: 5, c: 36000, s: 3, r: 0, y: 2029 },
+    { id: 'die', n: 'Die cutter', at: 'Production hall', b: 2015, l: 15, c: 215000, s: 2, r: 7300, y: 2030 },
+    { id: 'fork4', n: 'Forklift 4', at: 'Warehouse', b: 2021, l: 10, c: 48000, s: 3, r: 800, y: 2031 },
+    { id: 'fire', n: 'Fire alarm panel', at: 'Whole building', b: 2016, l: 15, c: 19500, s: 3, r: 300, y: 2031 }
+  ];
+  /* what is bought again after a few years counts again */
+  const times = (i) => YEARS.filter((y) => y >= i.y && (y - i.y) % i.l === 0), sum = (y, l = ITEMS) => l.reduce((t, i) => t + (times(i).includes(y) ? i.c : 0), 0);
+  /* who has to agree: everybody up to the first person whose limit is high enough */
+  const PATH = [{ to: 10000, who: 'Theo Brandt', job: 'Head of production' }, { to: 50000, who: 'Hana Kessler', job: 'Finance lead' }, { to: 250000, who: 'Ludmila Novak', job: 'Managing director' }, { to: Infinity, who: 'The board', job: 'Next meeting 18 February' }];
+  const people = (n) => PATH.slice(0, PATH.findIndex((p) => n <= p.to) + 1), limit = (p) => p.to === Infinity ? 'Any amount' : `Up to ${cash(p.to)}`;
+
+  /* ---- this option ---- */
+  const F = { rep: 21400, grow: 15, lost: 32600, rent: 4600, price: 180000, keep: 9000 };
+  const NAME = ['Keep repairing', 'Lease', 'Buy'], DO = ['Keep the old one', 'Request the lease', 'Request to buy'];
+  let y = { 'three-years': 3, 'one-year': 1 }[ui.state] || 5, pick = null, done = ui.state === 'chosen';
+  const cost = (w, n) => w === 0 ? Array.from({ length: n }, (_, k) => F.lost + F.rep * (1 + F.grow / 100) ** k).reduce((a, b) => a + b, 0) : w === 1 ? F.rent * 12 * n : F.price + F.keep * n;
+  const best = (n) => [0, 1, 2].reduce((b, w) => cost(w, n) < cost(b, n) ? w : b, 0);
+  const text = (w) => [`Repairs ${cash(F.rep)} this year, up ${F.grow}% a year. Waste and weekend work ${cash(F.lost)} a year.`, `${cash(F.rent)} a month, service included. You give it back at the end.`, `${cash(F.price)} at once, then ${cash(F.keep)} a year. It is yours and lasts about 15 years.`][w];
+  by('ways').innerHTML = NAME.map((n, w) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="${w}"><span class="ui-choice__text"><b><span class="key k${w}"></span>${n}</b><span class="big" id="t${w}"></span><span class="ui-small ui-muted" id="x${w}"></span><span class="ph" id="b${w}"></span></span></label>`).join('');
+  const chart = () => {
+    const W = small.matches ? 360 : 1000, H = small.matches ? 220 : 240, R = small.matches ? 8 : 110, top = Math.max(400000, cost(2, 15), Math.min(700000, cost(1, 15))), X = (n) => 44 + n / 15 * (W - 44 - R), Y = (v) => H - 24 - Math.min(v, top) / top * (H - 40);
+    const path = (w) => { let d = `M${X(0)} ${Y(w === 2 ? F.price : 0)}`; for (let n = 1; n <= 15; n++) { if (cost(w, n) > top) { const a = cost(w, n - 1), f = (top - a) / (cost(w, n) - a); d += `L${X(n - 1 + f)} ${Y(top)}`; break; } d += `L${X(n)} ${Y(cost(w, n))}`; } return d; };
+    const end = (w) => { const n = [...Array(16).keys()].filter((k) => k === 0 || cost(w, k) <= top).pop(); return n === 15 ? `<text class="nm" x="${X(15) + 8}" y="${Y(cost(w, 15)) + 4}">${NAME[w]}</text>` : `<text class="nm" x="${X(n) - 10}" y="${Y(top) + 12}" text-anchor="end">${NAME[w]}</text>`; };
+    const st = top > 5e5 ? 200000 : 100000, grid = []; for (let v = 0; v <= top; v += st) grid.push(`<line class="gl" x1="44" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="0" y="${Y(v) + 4}">${v ? `$${v / 1000}k` : '$0'}</text>`);
+    by('ch').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Costs added up over 15 years. ${turn()}">${grid.join('')}${[0, 5, 10, 15].map((n) => `<text x="${X(n)}" y="${H - 4}" text-anchor="${n === 15 && small.matches ? 'end' : 'middle'}">${n ? 'Year ' + n : 'Now'}</text>`).join('')}<line class="at" x1="${X(y)}" x2="${X(y)}" y1="10" y2="${H - 24}"/>${[0, 1, 2].map((w) => `<path class="w${w}" d="${path(w)}"/>`).join('')}${small.matches ? '' : [0, 1, 2].map(end).join('')}</svg>`;
+  };
+  const turn = () => { let s = '', b = best(1), from = 1; for (let n = 2; n <= 16; n++) if (n === 16 || best(n) !== b) { s += `${['Repairing', 'Leasing', 'Buying'][b]} is cheapest ${from === 1 ? n === 16 ? 'however long you use it' : n === 2 ? 'for one year' : `up to ${n - 1} years` : n === 16 ? `from ${from} years on` : n - 1 === from ? `for ${from} years` : `for ${from} to ${n - 1} years`}. `; if (n < 16) { b = best(n); from = n; } } return s.trim(); };
+  const small = matchMedia('(max-width: 640px)');
+  const draw = () => {
+    const b = best(y), w = pick ?? b; by('yrs').value = y; by('yrs').setAttribute('aria-valuetext', `${y} ${y === 1 ? 'year' : 'years'}`); by('yo').textContent = `${y} ${y === 1 ? 'year' : 'years'}`;
+    by('h').textContent = `${['Repairing', 'Leasing', 'Buying'][b]} costs least over ${y} ${y === 1 ? 'year' : 'years'}`;
+    [0, 1, 2].forEach((k) => { by('t' + k).textContent = cash(cost(k, y)); by('x' + k).textContent = text(k); by('b' + k).innerHTML = k === b ? '<span class="ui-badge ui-badge--good">Costs least</span>' : `<span class="ui-small ui-muted">${cash(cost(k, y) - cost(b, y))} more</span>`; by('ways').children[k].querySelector('input').checked = k === w; by('ways').children[k].querySelector('input').disabled = done; });
+    by('go').textContent = done ? 'Change it' : DO[w]; by('go').className = `ui-btn ui-btn--lg ${done ? '' : 'ui-btn--primary'}`; by('gn').textContent = done ? `“${NAME[w]}” is in the request, with these figures.` : turn(); by('yrs').disabled = done; chart();
+  };
+  by('ff').innerHTML = [['rep', 'Repairs this year', '$'], ['grow', 'Repairs grow each year by', '', '%'], ['lost', 'Waste and weekend work a year', '$'], ['rent', 'Lease a month', '$'], ['price', 'Price, fitted', '$'], ['keep', 'Upkeep of the new one a year', '$']].map(([k, l, a, z]) => `<div class="ui-field is-third"><label class="ui-label" for="f-${k}">${l}</label><div class="ui-control">${a ? `<span class="ui-control__affix">${a}</span>` : ''}<input class="ui-input ui-input--num" id="f-${k}" data-k="${k}" inputmode="numeric" value="${F[k].toLocaleString('en-AU')}">${z ? `<span class="ui-control__affix">${z}</span>` : ''}</div></div>`).join('');
+  by('ff').addEventListener('input', (e) => { const n = num(e.target.value); if (e.target.value.trim() && n >= 0) { F[e.target.dataset.k] = n; done = false; draw(); } });
+  by('ff').addEventListener('change', (e) => { const t = F[e.target.dataset.k].toLocaleString('en-AU'); if (e.target.value !== t) ui.write(e.target, t); });
+  by('yrs').addEventListener('input', (e) => { y = +e.target.value; draw(); });
+  by('ways').addEventListener('change', (e) => { pick = +e.target.value; draw(); });
+  by('go').addEventListener('click', () => { done = !done; if (done) pick ??= best(y); draw(); by('go').focus(); if (done) ui.toast(`${NAME[pick]}: put in the request`); });
+  small.addEventListener('change', draw); if (ui.state === 'figures-open') by('fig').open = true; draw();
+}
+</script>
+</body>
+</html>

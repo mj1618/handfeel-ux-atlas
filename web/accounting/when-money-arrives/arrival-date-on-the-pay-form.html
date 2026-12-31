@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrival date on the pay form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 48px 24px 32px; } main { max-width: 600px; margin: 0 auto; }
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+  .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+  .try { max-width: 600px; margin: 40px auto 0; padding-top: 16px; border-top: 1px solid var(--line); } .try .ui-label { color: var(--text-muted); font-weight: var(--fw-regular); }
+  @media (max-width: 639px) { body { padding: 20px 16px 24px; } .try { margin-top: 28px; } }
+  #when { font-size: var(--fs-32); line-height: var(--lh-32); }
+  form { display: grid; gap: 24px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .arrive { padding: 20px 0; border-block: 1px solid var(--line); display: grid; gap: 4px; } .arrive p + p { color: var(--text-muted); } .arrive .late { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; color: var(--warn); } .arrive .late[hidden] { display: none; } .late .ui-icon { flex: none; margin-top: 2px; }
+  .arrive.is-new { animation: new 1.6s var(--ease-out); } @keyframes new { from { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); } }
+  .sent { display: grid; gap: 12px; justify-items: start; } .sent > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+  @media (max-width: 419px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <form id="form" novalidate>
+    <div><h1>Pay Northline Timber</h1><p class="ui-muted">Invoice 3318, due today</p></div>
+    <div class="two">
+      <div class="ui-field"><label class="ui-label" for="sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" value="2,480.00"></div></div>
+      <div class="ui-field"><label class="ui-label" for="on">Pay on</label><div class="ui-control" data-ui-date id="box"><input class="ui-input" id="on" data-value="2026-12-11" data-min="2026-12-11"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    </div>
+    <div class="arrive" id="arrive" role="status"><p class="big" id="when"></p><p id="why"></p><p class="late" id="late" hidden><i data-ui-icon="alert sm"></i><span id="latet"></span></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay"></button>
+  </form>
+  <section class="sent" id="sent" hidden><i data-ui-icon="check-circle"></i><h1 id="done" tabindex="-1"></h1><p id="donewhen"></p><button class="ui-btn" id="cancel" type="button">Cancel this payment</button></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example times, not a promise from a bank.</footer>
+<div class="try ui-field"><label class="ui-label" for="clock">Try another time of day <output class="ui-num" id="ct"></output></label><input class="ui-range" type="range" id="clock" min="480" max="1380" step="5"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, TODAY = D.today();
+/* the bank's calendar: no payments at weekends and on public holidays */
+const OFF = { '2026-12-25': 'Christmas Day', '2026-12-28': 'a public holiday', '2027-01-01': 'New Year’s Day' };
+const banksOpen = d => d.getDay() % 6 !== 0 && !OFF[D.iso(d)], same = (a, b) => D.iso(a) === D.iso(b);
+/* n business days after d; a closed day counts from the next open one */
+const work = (d, n) => { while (n > 0 || !banksOpen(d)) { d = D.addDays(d, 1); if (banksOpen(d)) n--; } return d; };
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], YEAR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => WEEK[d.getDay()] + ' ' + d.getDate() + ' ' + YEAR[d.getMonth()], at = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(Math.floor(m) % 60).padStart(2, '0') + (m % 1440 < 720 ? ' am' : ' pm');
+const amount = s => { const v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? Math.round(v * 100) / 100 : 0; };
+/* writes only what changed, so nothing moves under the pointer and screen readers hear it once */
+const put = (s, text) => { const e = typeof s === 'string' ? $(s) : s; if (e.textContent !== text) e.textContent = text; };
+const CUT = 16 * 60, DUE = TODAY;
+const S = ui.state; let now = { 'after-cut-off': 16 * 60 + 25, 'just-passed': 15 * 60 + 55 }[S] || 14 * 60 + 40, on = TODAY, passed = false, sent = false, last = '';
+/* the only rule: before the cut-off on an open day it arrives that day, otherwise on the next open day */
+function arrival() { const isToday = same(on, TODAY), late = isToday && now >= CUT; return { late, isToday, d: !banksOpen(on) || late ? work(on, 1) : on }; }
+function closed(a, b) { const out = []; for (let d = a; D.iso(d) < D.iso(b); d = D.addDays(d, 1)) if (!banksOpen(d)) out.push(d); const names = out.filter(d => OFF[D.iso(d)]).map(d => `${day(d)} is ${OFF[D.iso(d)]}`); return names.length ? names.join(', ') + '.' : out.length ? 'Banks are closed at the weekend.' : ''; }
+function draw() {
+  const a = arrival(), sum = amount($('#sum').value), then = work(on, 1), title = 'Arrives ' + (same(a.d, TODAY) ? 'today' : day(a.d));
+  put('#when', title);
+  put('#why', a.late ? `${passed ? 'The 4:00 pm cut-off has just passed.' : 'It is after 4:00 pm, the cut-off for today.'} ${closed(TODAY, a.d)}` : !banksOpen(on) ? closed(on, a.d) : a.isToday ? `If you pay by 4:00 pm. After that, ${day(then)}.` : 'We send it that morning.');
+  const late = D.iso(a.d) > D.iso(DUE); $('#late').hidden = !late; if (late) put('#latet', `After the due date, ${day(DUE)}`);
+  put('#pay', sum ? 'Pay ' + ui.money(sum) : 'Pay'); put('#ct', at(now)); $('#clock').value = now;
+  if (last && last !== title) { const e = $('#arrive'); e.classList.remove('is-new'); void e.offsetWidth; e.classList.add('is-new'); } last = title;
+}
+$('#sum').addEventListener('input', draw); $('#sum').addEventListener('change', e => { const v = amount(e.target.value); if (v) ui.write(e.target, ui.money(v, '')); draw(); });
+$('#box').addEventListener('ui:change', e => { if (e.detail.value) { on = D.fromIso(e.detail.value); draw(); } });
+$('#clock').addEventListener('input', e => { const was = now; now = +e.target.value; passed = was < CUT && now >= CUT || passed && now >= CUT; if (was < CUT && now >= CUT) ui.settle($('#pay')); draw(); if (sent) finish(); });
+function finish() { const a = arrival(); $('#form').hidden = sent; $('#sent').hidden = !sent; if (!sent) return; put('#cancel', 'Cancel this payment'); $('#cancel').hidden = same(a.d, TODAY) && now >= CUT; }
+$('#form').addEventListener('submit', e => { e.preventDefault(); const sum = amount($('#sum').value); if (!sum) { $('#sum').focus(); return ui.toast('Type an amount first', { kind: 'bad' }); } if ($('#on').getAttribute('aria-invalid') === 'true') return $('#on').focus(); pay(sum); $('#done').focus(); });
+function pay(sum) { const a = arrival(); sent = true; put('#done', `${ui.money(sum)} ${same(on, TODAY) ? 'paid' : 'will be paid'} to Northline Timber`); const until = a.late || !same(on, TODAY) ? `You can cancel until ${day(a.late ? a.d : on)}, 8:00 am.` : 'You can cancel until 4:00 pm.'; put('#donewhen', `Arrives ${same(a.d, TODAY) ? 'today by 6:00 pm' : day(a.d)}. ${until}`); finish(); }
+$('#cancel').onclick = () => { sent = false; finish(); ui.toast('Payment cancelled. Nothing was sent.'); $('#sum').focus(); };
+if (S === 'holiday') on = D.fromIso('2026-12-25'); if (S === 'just-passed') { now = CUT; passed = true; }
+draw(); if (S === 'paid') pay(2480);
+addEventListener('load', () => { if (S === 'holiday') $('#box').uiSet('2026-12-25'); });
+</script>
+</body>
+</html>

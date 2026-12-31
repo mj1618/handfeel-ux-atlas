@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook, a wall of notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 40px; line-height: 46px; letter-spacing: -.026em; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 64px; } .pic { display: block; width: 100%; height: 100%; } .shot { border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); }
+  .lead { font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); } .body { font-size: var(--fs-16); line-height: 26px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 24px 48px; } h1 { font-size: 30px; line-height: 36px; } }
+  .cols { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; } .sign { position: sticky; top: 32px; } .sign h1 { font-size: 32px; line-height: 38px; margin-bottom: 20px; }
+  .sign form { display: grid; gap: 16px; } .sign textarea { min-height: 128px; resize: vertical; } .lab { display: flex; justify-content: space-between; gap: 8px; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 16px; grid-auto-rows: 4px; } .note { padding: 18px; border-radius: var(--r-lg); background: var(--surface-2); align-self: start; }
+  .note p { font-size: var(--fs-16); line-height: 25px; overflow-wrap: anywhere; white-space: pre-line; } .note footer { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 8px; } .note b { overflow-wrap: anywhere; }
+  .note.mine { background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); } .note .act { display: flex; gap: 4px; margin: 8px 0 -8px -10px; } .note .st { margin-top: 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .more { display: grid; place-items: center; margin-top: 24px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .sign { position: static; } .sign h1 { font-size: 28px; line-height: 34px; margin-bottom: 14px; } .sign textarea { min-height: 96px; } .wall { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="cols">
+  <section class="sign" aria-labelledby="h"><h1 id="h">Leave Amara and Daniel a note</h1>
+    <form id="f" novalidate>
+      <div class="ui-field"><div class="lab"><label class="ui-label" for="msg">Your message</label><span class="ui-small ui-muted ui-num" id="left"></span></div><textarea class="ui-textarea" id="msg" maxlength="280"></textarea><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words first</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="nm">Your name</label><input class="ui-input" id="nm" autocomplete="name" maxlength="60"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Add your name, so they know who it is from</span></p></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="priv"><span>Only Amara and Daniel may read it</span></label>
+      <div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your note was not sent</p><p>You seem to be offline. Your words are still here.</p></div></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Sign the guestbook</button>
+    </form></section>
+  <section aria-label="Notes from guests"><ul class="wall" id="wall"></ul><div class="more" id="more"><button class="ui-btn">Show older notes</button></div>
+    <div class="ui-empty" id="none" hidden><h3>No notes yet</h3><p>Yours will be the first one they read.</p></div></section>
+</div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const NOTES = [
+  ['Aunty Efe', '27 Dec', 'I have waited for this since you were six and married your teddy bear. This one is a better choice. All my love to you both.'],
+  ['Marcus and Li', '26 Dec', 'Save us a dance. And the recipe.'],
+  ['Mr Petrov, tram driver', '23 Dec', 'Twenty years on route 86 and nobody ever invited me to a wedding because of it. I will be on time.'],
+  ['Room 12, Year 4', '18 Dec', 'Dear Miss Osei, congratulations! Will you still be called Miss Osei? Some of us want to know if there is cake. Love from all 26 of us.'],
+  ['Granddad Kwame', '17 Dec', 'Be kind first and right second. It has worked for 51 years.'],
+  ['Hannah', '14 Dec', 'Amara, you rang me from that tram stop. I said “be careful”. I have never been so happy to be ignored.'],
+  ['Tobias Lindqvist-Fernandez and family', '12 Dec', 'We cannot be there, but we will raise a glass at the same minute, which is five in the morning here.'],
+  ['Priya', '11 Dec', 'So happy for you two!'],
+  ['Dan from the workshop', '9 Dec', 'He has hummed the first dance over every piano since May. Please marry him soon.'],
+  ['Margaret', '6 Dec', 'Welcome to the family, Amara. You were in it already.'],
+  ['Joel', '5 Dec', 'Wishing you a long life, a short speech and good weather.'],
+  ['The Alder Street neighbours', '2 Dec', 'We carried box forty-one. You owe us a drink, and we wish you every happiness.']];
+const ST = () => ui.state, msg = $('#msg'), nm = $('#nm');
+let notes = [], shown = 9, editing = null, broken = false, seq = 0;
+const count = () => { const n = 280 - msg.value.length; $('#left').textContent = n <= 60 ? `${n} left` : ''; };
+/* each card takes as many 4 px rows as it is high, so the reading order stays newest first */
+const lay = () => $$('.note').forEach((n) => { n.parentElement.style.gridRowEnd = `span ${Math.ceil((n.offsetHeight + 16) / 4)}`; });
+const draw = () => {
+  const list = notes.slice(0, shown);
+  $('#wall').innerHTML = list.map((n) => `<li><article class="note ${n.mine ? 'mine' : ''}" data-id="${n.id}"><p>${esc(n.text)}</p><footer><b>${esc(n.name)}</b><span class="ui-muted">${n.when}</span></footer>${n.mine ? `<p class="st">${n.priv ? 'Only Amara, Daniel and you can see this.' : n.wait ? 'Only you see this until Amara and Daniel have read it.' : 'Everybody with the link can see this.'}</p><div class="act"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="edit">Edit</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="del">Delete</button></div>` : ''}</article></li>`).join('');
+  $('#more').hidden = notes.length <= shown; $('#none').hidden = notes.length > 0; lay();
+};
+const bad = (f, on) => { f.toggleAttribute('aria-invalid', false); if (on) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${f.id}-e`); } else f.removeAttribute('aria-describedby'); $(`#${f.id}-e`).hidden = !on; };
+msg.addEventListener('input', () => { count(); if (msg.value.trim()) bad(msg, false); }); nm.addEventListener('input', () => { if (nm.value.trim()) bad(nm, false); });
+$('#f').addEventListener('submit', (e) => {
+  e.preventDefault(); const go = $('#go'); if (go.getAttribute('aria-busy')) return;
+  bad(msg, !msg.value.trim()); bad(nm, !nm.value.trim());
+  if (!msg.value.trim()) return msg.focus(); if (!nm.value.trim()) return nm.focus();
+  $('#fail').hidden = true; go.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    go.removeAttribute('aria-busy');
+    if (broken) { broken = false; $('#fail').hidden = false; go.textContent = 'Try again'; return; }
+    const n = { id: editing || `me${++seq}`, text: msg.value.trim(), name: nm.value.trim(), when: 'Today', mine: true, priv: $('#priv').checked, wait: ST() === 'waiting' };
+    if (editing) notes = notes.map((x) => x.id === editing ? n : x); else { notes.unshift(n); shown++; }
+    const was = editing; editing = null; msg.value = ''; $('#priv').checked = false; go.textContent = 'Sign the guestbook'; count(); draw();
+    const card = $(`[data-id="${n.id}"]`); card.tabIndex = -1; card.focus({ preventScroll: true }); card.scrollIntoView({ block: 'nearest' });
+    ui.toast(was ? 'Your note is changed' : n.wait ? 'Sent to Amara and Daniel' : 'Thank you, your note is on the wall', { kind: 'good' });
+  }, 500);
+});
+$('#wall').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const id = b.closest('.note').dataset.id, i = notes.findIndex((n) => n.id === id), n = notes[i];
+  if (b.dataset.do === 'edit') { editing = id; ui.write(msg, n.text); ui.write(nm, n.name); $('#priv').checked = n.priv; $('#go').textContent = 'Save the change'; count(); msg.focus(); msg.scrollIntoView({ block: 'center' }); return; }
+  notes.splice(i, 1); if (editing === id) { editing = null; $('#go').textContent = 'Sign the guestbook'; } draw(); msg.focus({ preventScroll: true });
+  ui.toast('Your note is deleted', { action: 'Undo', ms: 10000, onAction() { notes.splice(i, 0, n); draw(); } });
+});
+$('#more button').onclick = () => { const from = shown; shown += 9; draw(); const c = $$('.note')[from]; if (c) { c.tabIndex = -1; c.focus({ preventScroll: true }); } };
+new ResizeObserver(lay).observe($('#wall')); document.fonts?.ready.then(lay);
+document.addEventListener('ui:state', () => {
+  const s = ST(); notes = s === 'empty' ? [] : NOTES.map(([name, when, text], i) => ({ id: `n${i}`, name, when, text })); shown = 9; editing = null; broken = s === 'not-sent'; $('#fail').hidden = !broken; $('#go').textContent = broken ? 'Try again' : 'Sign the guestbook';
+  msg.value = nm.value = ''; if (s === 'signed' || s === 'waiting') { notes.unshift({ id: 'me0', text: 'I was at stop 86 that day and saw it all. You two are the reason I still take the tram.', name: 'Ines Carvalho', when: 'Today', mine: true, wait: s === 'waiting' }); shown++; }
+  if (broken) { broken = false; msg.value = 'I was at stop 86 that day and saw it all.'; nm.value = 'Ines Carvalho'; }
+  count(); draw();
+});
+</script>
+</body>
+</html>

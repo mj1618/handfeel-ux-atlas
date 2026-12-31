@@ -87,6 +87,7 @@ The sentence, the people and the warning come first. The queue shows the first t
 - [Board with backlog panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
 - Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.
 - Alternative to [Picking and packing today](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/warehouse-day.md) in Stock dashboards: Each van with its time and what is packed, then the orders to pick, pack and load.
+- Alternative to [Cut-off countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/when-money-arrives/cut-off-countdown.md) in Payment cut-off times and available money: Payments waiting for approval, the most urgent on top, with the time left until its cut-off.
 
 ## Tested by agents, not by people
 

@@ -65,6 +65,7 @@ Full width with 12 px at each side, below the camera cut-out. The goal line stan
 - watch: The strip becomes a ring around the face.
 - spatial: A thin band at the height of the horizon, only while the head turns.
 - car: One word in the instrument panel: "NE".
+- Equivalent to [Compass strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/compass-strip.md) in Compass, light and noise meters: A flat band of degrees over the view, with a pin for each place in that direction.
 
 ## Also consider
 

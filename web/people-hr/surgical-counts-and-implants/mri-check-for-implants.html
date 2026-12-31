@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI safety check for implants</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --paper: light-dark(var(--surface), var(--text)); --ink: light-dark(var(--text), var(--surface)); }
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.bad { color: var(--bad); font-weight: var(--fw-medium); } .ok { color: var(--good); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 940px; }
+.grid { width: 100%; border-collapse: collapse; table-layout: fixed; } .grid th, .grid td { text-align: left; font-weight: 400; padding: var(--sp-3); border-top: 1px solid var(--line); vertical-align: middle; } .grid thead th { border: 0; font-weight: var(--fw-strong); vertical-align: bottom; } .grid tbody tr > :first-child, .grid tfoot tr > :first-child { padding-left: 0; } .grid thead th:first-child { width: 42%; padding-left: 0; } .grid .ui-two { white-space: normal; }
+.cell { display: flex; gap: var(--sp-2); align-items: flex-start; } .cell .ui-icon { flex: none; } .cell.is-ok .ui-icon { color: var(--good); } .cell.is-no { color: var(--bad); font-weight: var(--fw-medium); } .cell.is-q { color: var(--warn); font-weight: var(--fw-medium); }
+.grid tfoot th, .grid tfoot td { border-top: 2px solid var(--text); font-weight: var(--fw-strong); padding-block: var(--sp-4); background: none; } .grid tfoot small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.cand { display: grid; gap: var(--sp-2); }
+@media (max-width: 640px) { .grid thead th:first-child { width: 36%; } .grid th, .grid td { padding: var(--sp-3) 6px; } .cell { display: grid; gap: 2px; } #ok { width: 100%; } .head .acts { width: 100%; } .grid { font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="p" id="lead"></p></div><div class="acts" id="acts"></div></header>
+  <table class="grid" id="t"><thead><tr><th>Implants of Margaret Doyle</th><th>1.5 tesla<br><span class="quiet">Room 1</span></th><th>3 tesla<br><span class="quiet">Room 2</span></th></tr></thead><tbody id="rows"></tbody><tfoot id="sum"></tfoot></table>
+  <div class="ui-empty" id="none" hidden><h3>Ask her once more</h3><p>Pacemaker, clips, stents, pumps, metal splinters in the eye, plasters with medicine.</p></div>
+  <p class="quiet">MRI of the spine, 2 March, 9:40 am. Limits are invented: use those of the maker. Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="find" aria-labelledby="find-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="find-h">Which hip is it?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-stack"><p class="p">Papers found for Margaret Doyle. Open the note and compare before you choose.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Papers"><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="yes"><span class="ui-choice__text"><span>Operation note, St Brannoc, 11 June 2014</span><span class="ui-small ui-muted">Sticker: Tarsen Hip stem, lot T40817, right side</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="no"><span class="ui-choice__text"><span>None of these</span><span class="ui-small ui-muted">It stays unknown, and the scan has to wait</span></span></label></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="use" disabled>Use this</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+// Theatre 4, Northgate Hospital, invented: Margaret Doyle, 71, new left knee. Scrub nurse Ines Moreau, circulating nurse Daniel Okafor, surgeon Ruth Adeyemi.
+// a and b: what the maker allows at 1.5 and 3 tesla. ok, no, or null for not known
+const KNEE = { n: 'Knee joint, left', d: 'Orvane Knee, 2026, lot 7K2291', a: ['ok', '60 minutes'], b: ['ok', '15 minutes'] }, LENS = { n: 'Lens, right eye', d: 'Clearon 21, 2023, no metal', a: ['ok', 'No limit'], b: ['ok', 'No limit'] }, HIP = { n: 'Hip joint, right', d: 'Make not known, 2014', a: null, b: null }, FOUND = { n: 'Hip joint, right', d: 'Tarsen Hip, 2014, lot T40817', a: ['ok', '30 minutes'], b: ['no', 'Not allowed'] }, PACE = { n: 'Pacemaker', d: 'Vellum P2, 2009, lot 0931', a: ['no', 'Not allowed'], b: ['no', 'Not allowed'] };
+let L = S === 'no-implants' ? [] : S === 'not-allowed' ? [PACE, KNEE, LENS] : S === 'allowed' || S === 'recorded' ? [FOUND, KNEE, LENS] : [HIP, KNEE, LENS], rec = S === 'recorded';
+const all = (k) => L.some((x) => !x[k]) ? 'q' : L.some((x) => x[k][0] === 'no') ? 'no' : 'ok', least = (k) => { const m = L.map((x) => parseInt(x[k][1], 10)).filter(Boolean); return m.length ? `At most ${Math.min(...m)} minutes` : 'No limit'; };
+const cell = (k, t) => `<span class="cell is-${k}">${ui.icon({ ok: 'check', no: 'x', q: 'help' }[k])}<span>${t}</span></span>`;
+function draw() {
+  const a = all('a'), b = all('b'), un = L.filter((x) => !x.a).length;
+  $('#h').textContent = !L.length ? 'No implants on record' : a === 'q' ? 'Do not scan yet: one implant is not known' : a === 'ok' ? 'Yes, in the 1.5 tesla scanner' : 'No MRI with this pacemaker';
+  $('#lead').textContent = !L.length ? 'That does not mean there are none.' : un ? 'As long as nobody knows which hip this is, treat it as unsafe.' : a === 'ok' ? `${least('a')} in the scanner. The hip sets the limit.` : 'Ask the doctor for a CT or an ultrasound instead.';
+  $('#t').hidden = !L.length; $('#none').hidden = !!L.length;
+  $('#rows').innerHTML = L.map((x) => `<tr><th scope="row"><span class="ui-two ui-two--wrap"><span>${x.n}</span><small>${x.d}</small></span></th>${['a', 'b'].map((k) => `<td>${x[k] ? cell(x[k][0], x[k][1]) : cell('q', 'Not known')}</td>`).join('')}</tr>`).join('');
+  $('#sum').innerHTML = `<tr><th scope="row">All together</th>${[['a', a], ['b', b]].map(([k, v]) => `<td>${cell(v, v === 'ok' ? `Yes<small>${least(k)}</small>` : v === 'no' ? 'No' : 'Not yet')}</td>`).join('')}</tr>`;
+  $('#acts').innerHTML = un ? '<button class="ui-btn ui-btn--primary" data-ui-dialog="find">Find out which hip</button>' : rec ? `<span class="ui-badge ui-badge--good">Checked by Tomas Lind, today</span>` : `<button class="ui-btn ui-btn--primary" id="ok">${!L.length ? 'She confirms: none' : a === 'ok' ? 'Book Room 1' : 'Cancel the MRI'}</button>`;
+}
+$('#find').addEventListener('change', () => { $('#use').disabled = false; });
+$('#use').onclick = () => { const v = $('input[name=m]:checked')?.value; ui.close('find', v); };
+$('#find').addEventListener('close', () => { const v = $('#find').returnValue; if (v === 'yes') { L[0] = FOUND; draw(); $('#h').focus(); } else if (v === 'no') ui.toast('Dr Adeyemi is asked for the old notes. The scan waits.', { kind: 'warn' }); });
+document.addEventListener('click', (e) => { if (!e.target.closest('#ok')) return; const t = $('#ok').textContent; rec = true; draw(); $('#h').focus(); ui.toast(t.startsWith('Book') ? 'Room 1 booked, with the 30 minute limit' : t.startsWith('Cancel') ? 'MRI cancelled. Dr Adeyemi has been told' : 'Written down: no implants', { kind: 'good' }); });
+draw(); if (S === 'finding-out') addEventListener('load', () => ui.open('find'));
+</script>
+</body>
+</html>

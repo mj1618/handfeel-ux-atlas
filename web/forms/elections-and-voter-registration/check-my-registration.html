@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check my voter registration</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, h4, p, dl, dd, ul, ol, fieldset, figure { margin: 0; } [hidden] { display: none !important; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+.wrap { max-width: 624px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 28px; } .wrap > * { min-width: 0; } .step { display: grid; gap: 24px; } .big { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: 600; } .big + p { margin-top: 6px; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+.foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .end { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .foot > .ui-btn--primary { flex: 1 1 auto; } }
+.dob { display: flex; gap: 12px; } .dob label { display: grid; gap: 4px; font-size: var(--fs-13); color: var(--text-muted); } .dob .ui-input { width: 72px; } .dob label:last-child .ui-input { width: 96px; }
+.ans { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; } .ans i, .ans > span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .ans.no > span { background: var(--surface-2); color: var(--text); }
+.why { display: grid; gap: 16px; padding: 0; list-style: none; }
+@media (max-width: 480px) { .ans { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<form class="step" id="ask" novalidate><div><h1 class="big" tabindex="-1">Are you registered to vote?</h1><p class="ui-muted">Type three things and see it now. No account needed.</p></div>
+  <div class="ui-field"><label class="ui-label" for="fam">Family name</label><input class="ui-input" id="fam" autocomplete="family-name"></div>
+  <fieldset><legend>Date of birth</legend><div class="dob"><label>Day<input class="ui-input" id="dd" inputmode="numeric" maxlength="2" autocomplete="bday-day"></label><label>Month<input class="ui-input" id="dm" inputmode="numeric" maxlength="2" autocomplete="bday-month"></label><label>Year<input class="ui-input" id="dy" inputmode="numeric" maxlength="4" autocomplete="bday-year"></label></div></fieldset>
+  <div class="ui-field"><label class="ui-label" for="pc">Postcode where you registered</label><input class="ui-input" id="pc" inputmode="numeric" maxlength="4" autocomplete="postal-code" style="max-width:120px"></div>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="look">Check</button></div></form>
+<section class="step" id="yes" hidden><div class="ans"><span><i data-ui-icon="check"></i></span><div><h1 class="big" tabindex="-1" id="yh">You are registered to vote</h1><p class="ui-muted" id="yp">Nothing to do before the council election on 20 March 2027.</p></div></div>
+  <dl class="ui-dl ui-dl--rows" id="rows"></dl></section>
+<form class="step" id="move" hidden novalidate><div><h1 class="big" tabindex="-1">Where do you live now?</h1><p class="ui-muted">Only the address changes. Do it by 19 February to vote at the new place.</p></div>
+  <div class="ui-field"><label class="ui-label" for="npc">New postcode</label><input class="ui-input" id="npc" inputmode="numeric" maxlength="4" style="max-width:120px"></div><div class="ui-field"><label class="ui-label" for="nad">Street, number and suburb</label><input class="ui-input" id="nad" autocomplete="street-address"></div>
+  <div class="ui-field"><label class="ui-label" for="nid">Last 4 digits of your ID number</label><input class="ui-input" id="nid" inputmode="numeric" maxlength="4" style="max-width:120px" autocomplete="off" aria-describedby="nid-h"><p class="ui-help" id="nid-h">So that nobody else can move your vote.</p></div>
+  <div class="foot"><button class="ui-btn ui-btn--lg" type="button" id="stay">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg">Change my address</button></div></form>
+<section class="step" id="no" hidden><div class="ans no"><span><i data-ui-icon="search"></i></span><div><h1 class="big" tabindex="-1">We cannot find you</h1><p class="ui-muted" id="np"></p></div></div>
+  <ul class="why"><li><b>You moved?</b> Try the postcode of your last address.</li><li><b>Your name changed?</b> Try the old one.</li><li><b>Registered this week?</b> It takes up to 10 days to show.</li></ul>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="again">Try again</button><button class="ui-btn ui-btn--lg" type="button" id="reg">Register now</button></div></section>
+<p class="end">Eastvale and its rules are invented. <span id="hint">Raghunathan, 4 11 1991, 3121 is on the list.</span></p>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, val = n => document.querySelector(`[name="${n}"]:checked`)?.value, ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true }), day = s => ui.date.text(ui.date.fromIso(s));
+const home = el => el.closest('.ui-field, fieldset'), clear = el => { const f = home(el); f?.querySelector(':scope > .ui-error')?.remove(); f?.querySelectorAll('[aria-invalid]').forEach(x => { x.removeAttribute('aria-invalid'); x.dataset.d ? x.setAttribute('aria-describedby', x.dataset.d) : x.removeAttribute('aria-describedby'); }); };
+function bad(el, text) { clear(el); const f = home(el), p = document.createElement('p'); p.className = 'ui-error'; p.id = (el.id || el.name) + '-bad'; p.innerHTML = ui.icon('alert', 'sm') + `<span>${esc(text)}</span>`; f.append(p); el.dataset.d ??= el.getAttribute('aria-describedby') || ''; if (el.type !== 'radio') el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id); el.focus(); return false; }
+document.addEventListener('input', e => { if (home(e.target)?.querySelector(':scope > .ui-error')) clear(e.target); });
+const views = ['ask', 'yes', 'move', 'no']; let moved = null;
+function show(v, focus = true) { views.forEach(x => $(x).hidden = x !== v); $('hint').hidden = v !== 'ask'; if (focus) { $(v).querySelector(v === 'ask' ? 'input' : 'h1').focus(); scrollTo(0, 0); ui.settle($(v).querySelector('.foot') || $('rows')); } }
+function rows() { $('yh').textContent = moved ? 'Your new address is sent' : 'You are registered to vote'; $('yp').textContent = moved ? 'We check it and write to you by 8 January. Until then the old place counts.' : 'Nothing to do before the council election on 20 March 2027.';
+  $('rows').innerHTML = [['Address', moved ? `${esc(moved)}<br><span class="ui-small ui-muted">Now: Mercer Street, Eastvale 3121</span>` : 'Mercer Street, Eastvale 3121', moved ? 'undo' : 'move', moved ? 'Undo' : 'I moved'], ['You vote at', 'Eastvale Library, 2 Station Road<br><span class="ui-small ui-muted">8 am to 6 pm</span>'], ['Party list', 'None']].map(([a, b, id, t]) => `<div><dt>${a}</dt><dd>${b}</dd>${id ? `<button class="ui-btn ui-btn--sm" type="button" data-do="${id}">${t}</button>` : ''}</div>`).join(''); }
+$('ask').onsubmit = e => { e.preventDefault(); if (!$('fam').value.trim()) return bad($('fam'), 'Write your family name'); const [d, m, y] = ['dd', 'dm', 'dy'].map(i => +$(i).value), b = new Date(y, m - 1, d); if (!d || !m || y < 1900 || b.getDate() !== d || b.getMonth() !== m - 1) return bad($(!d ? 'dd' : !m || m > 12 ? 'dm' : y < 1900 ? 'dy' : 'dd'), 'Write a real date, such as 4 11 1991'); if (!/^\d{4}$/.test($('pc').value)) return bad($('pc'), 'A postcode has 4 digits');
+  $('look').setAttribute('aria-busy', 'true'); setTimeout(() => { $('look').removeAttribute('aria-busy'); if ($('fam').value.trim().toLowerCase() === 'raghunathan' && d === 4 && m === 11 && y === 1991 && $('pc').value === '3121') { rows(); show('yes'); } else miss(true); }, 500); };
+function miss(f) { $('np').textContent = `Nobody with this name, date of birth and postcode ${$('pc').value} is on the list.`; show('no', f); }
+$('rows').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.dataset.do === 'undo') { moved = null; rows(); $('rows').querySelector('button').focus(); ui.toast('The change of address is taken back'); } else show('move'); };
+$('stay').onclick = () => show('yes'); $('again').onclick = () => { show('ask'); $('pc').focus(); $('pc').select(); }; $('reg').onclick = () => ui.toast('This opens the registration form, with what you typed filled in');
+$('move').onsubmit = e => { e.preventDefault(); if (!/^\d{4}$/.test($('npc').value)) return bad($('npc'), 'A postcode has 4 digits'); if (!$('nad').value.trim()) return bad($('nad'), 'Write your new address'); if (!/^\d{4}$/.test($('nid').value)) return bad($('nid'), 'Write the last 4 digits of your ID number'); moved = `${$('nad').value.trim()} ${$('npc').value}`; rows(); show('yes'); };
+document.addEventListener('ui:state', () => ready(() => { const s = ui.state; moved = s === 'address-sent' ? '27 Quay Lane, Eastvale North 3124' : null; $('fam').value = 'Raghunathan'; $('dd').value = 4; $('dm').value = 11; $('dy').value = 1991; $('pc').value = s === 'not-found' ? 3124 : 3121; rows(); if (s === 'not-found') miss(false); else show({ registered: 'yes', 'address-sent': 'yes', moved: 'move' }[s] || 'ask', false); }));
+</script>
+</body>
+</html>

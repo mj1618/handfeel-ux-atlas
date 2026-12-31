@@ -82,3 +82,5 @@ Names and values take 150 px, the rest is the timeline. Rows are 48 px high. Goo
 - [Graph editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/graph-editor.md): A value is drawn as a line over time. Pull points and handles; steeper means faster.
 - [Timeline with animation bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/start-and-length-bars.md): Each animation is a bar on a time line. Drag it to start later, pull its end to last longer.
 - [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md): Place, line up and write things on a canvas.
+- Alternative to [Cel timeline with layers](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/cel-timeline-with-layers.md) in Hand-drawn animation: One row for each layer. Numbered blocks are drawings, and the line behind shows how long each is held.
+- Alternative to [Dope sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/dope-sheet.md) in Hand-drawn animation: Every key is a dot in the row of its part. Drag a box around some and move or stretch them in time.

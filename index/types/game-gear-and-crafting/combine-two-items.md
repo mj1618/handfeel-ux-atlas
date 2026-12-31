@@ -76,3 +76,4 @@ The sum sticks to the top with 84 px tiles. Things stand in four columns. Two ta
 
 - [Crafting grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/crafting-grid.md): Lay materials into three by three squares. The right pattern makes a thing.
 - [Memory card game](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/memory-cards.md) in Puzzles and mini games: Cards lie face down. Turn two at a time and find the pairs in as few turns as you can.
+- Alternative to [Merge board with orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/jigsaw-and-tile-puzzles/merge-board.md) in Jigsaw and tile puzzles: Drag a thing onto its twin and it becomes the next better one. Orders say what is wanted.

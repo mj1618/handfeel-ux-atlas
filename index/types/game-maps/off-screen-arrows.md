@@ -74,3 +74,4 @@ The same. The narrow screen shows less, so more signs stand at the sides. Tap th
 
 - [Waypoint marker in the world](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/waypoint-marker.md): A sign floats over the goal with the distance. Turn away and it waits at the side of the screen.
 - [Corner minimap](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/corner-minimap.md): A small round map in the corner turns with you and draws the way to the goal.
+- Alternative to [Arrow to a place](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/arrow-to-a-place.md) in Compass, light and noise meters: One large arrow: turn until it points up, then walk. It says how far it still is.

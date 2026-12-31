@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lease critical dates: what to decide, by when, across all leases</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .grid { display: grid; } .hd, .it { display: grid; grid-template-columns: 128px minmax(0, 1fr) 420px; gap: var(--sp-5); align-items: center; } .hd { padding: 0 var(--sp-2) var(--sp-2); border-bottom: 1px solid var(--text); font-size: var(--fs-13); color: var(--text-muted); }
+  .it { width: 100%; min-height: 76px; padding: var(--sp-3) var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .it:hover { background: var(--wash-1); }
+  .it .d b { display: block; font-size: var(--fs-16); line-height: 22px; font-variant-numeric: tabular-nums; } .it .d span { font-size: var(--fs-13); color: var(--text-muted); } .it .w b { font-weight: var(--fw-strong); } .it .w span { display: block; font-size: var(--fs-13); color: var(--text-muted); } .is-soon .d span { color: var(--warn); } .is-late .d span, .is-late .d b { color: var(--bad); }
+  .months, .bar { position: relative; height: 20px; } .months span { position: absolute; top: 0; white-space: nowrap; } .bar { height: 32px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; } .bar i { position: absolute; top: 10px; height: 12px; border-radius: 6px; background: var(--text-muted); } .bar .open { background: var(--accent); } .bar u { position: absolute; top: 4px; width: 2px; height: 24px; background: var(--text); } .bar em { position: absolute; top: -26px; bottom: -26px; border-left: 1px dashed var(--line-field); } .it { overflow: hidden; } .key em { height: 16px; border-left: 1px dashed var(--line-field); }
+  .is-done .w b, .is-done .d b { font-weight: 400; color: var(--text-muted); } .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; gap: 8px; align-items: center; } .key i { width: 20px; height: 10px; border-radius: 5px; background: var(--accent); } .key u { width: 2px; height: 16px; background: var(--text); }
+  .ask { display: grid; gap: var(--sp-5); } .lead { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  @media (max-width: 860px) { .hd, .key, .it .bar { display: none; } .grid { border-top: 1px solid var(--text); } .it { grid-template-columns: 92px minmax(0, 1fr); gap: var(--sp-3); padding-inline: 0; align-items: start; } .it .d b { font-size: var(--fs-14); white-space: nowrap; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <section class="grid" id="list" aria-label="Dates"></section>
+  <p class="key"><span><em></em>Today</span><span><i></i>You can act</span><span><u></u>Last day</span></p>
+  <section class="ui-stack ui-stack--sm" id="done" hidden><h2 class="h2">Settled</h2><div class="grid" id="dl"></div></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example lease, not legal advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" data-ui-strict aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="f" novalidate><div class="ui-dialog__body ask" id="db"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* id, last day, first day, place, what, if nobody acts, yes, no, kind */
+const DATES = [
+  ['a', '2027-01-31', '2026-12-01', 'Foundry Road showroom', 'Leave early, or stay to June 2028', 'You stay and pay $8,767 a month until 30 June 2028', 'Leave on 30 June 2027', 'Stay to 30 June 2028'],
+  ['b', '2027-02-26', '2026-11-26', 'Harrow Street shop', 'Renew for 3 years', 'The lease ends on 26 August 2027 and you must move out', 'Renew for 3 years', 'Let it end'],
+  ['c', '2027-04-15', '2027-04-01', 'Dockside warehouse', 'Object to the new market rent', 'The landlord’s figure of $14,200 a month stands', 'Object to the rent', 'Accept the rent'],
+  ['d', '2027-07-01', '2027-06-01', 'Foundry Road showroom', 'Send the insurance certificate', 'You are in breach of clause 12.1', 'Certificate sent', ''],
+  ['e', '2027-12-31', '2027-10-01', 'Foundry Road showroom', 'Renew for 5 years', 'The lease ends on 30 June 2028', 'Renew for 5 years', 'Let it end'],
+  ['f', '2028-03-31', '2028-01-01', 'Brunswick studio', 'Renew for 2 years', 'It goes on month by month, at 10% more', 'Renew for 2 years', 'Let it run month by month']];
+let settled = {}, cur = null, late = false;
+const A = D.fromIso('2026-11-01'), SPAN = D.fromIso('2028-05-01') - A, x = s => Math.max(0, Math.min(100, (D.fromIso(s) - A) / SPAN * 100)), now = x(D.iso(TODAY));
+const lastDay = r => late && r[0] === 'b' ? '2026-12-22' : r[1], left = n => n < 0 ? `${plural(-n, 'day')} ago` : n < 60 ? `${plural(n, 'day')} left` : `${Math.round(n / 30.4)} months left`;
+function row(r) {
+  const s = settled[r[0]], l = lastDay(r), n = daysTo(l), cls = s ? 'is-done' : n < 0 ? 'is-late' : n <= 60 ? 'is-soon' : '';
+  return `<button class="it ${cls}" type="button" data-id="${r[0]}"><span class="d"><b>${day(l)}</b><span>${s ? 'Settled' : left(n)}</span></span><span class="w"><b>${s ? E(s.what) : r[4]}</b><span>${r[3]}</span><span>${s ? E(s.how) : (n < 0 ? 'Missed: ' : 'If you do nothing: ') + r[5].replace(/^./, c => r[5].startsWith('The ') || r[5].startsWith('You ') || r[5].startsWith('It ') ? c.toLowerCase() : c)}</span></span><span class="bar" aria-hidden="true"><em style="left:${now}%"></em><i class="${s ? '' : 'open'}" style="left:${x(r[2])}%;width:${Math.max(1.5, x(l) - x(r[2]))}%"></i><u style="left:${x(l)}%"></u></span></button>`;
+}
+function draw() {
+  const open = DATES.filter(r => !settled[r[0]]).sort((p, q) => lastDay(p) < lastDay(q) ? -1 : 1), soon = open.filter(r => daysTo(lastDay(r)) <= 60), miss = open.filter(r => daysTo(lastDay(r)) < 0);
+  $('#h').textContent = miss.length ? `${plural(miss.length, 'date')} missed, ${soon.length - miss.length} more to decide by February` : soon.length ? `Decide ${plural(soon.length, 'thing')} by ${day(lastDay(soon.at(-1)), false)}` : open.length ? `Nothing to decide until ${day(lastDay(open[0]))}` : 'Every date is settled';
+  $('#lead').textContent = `${plural(open.length, 'date')} in 4 leases, soonest first`;
+  const marks = ['2027-01-01', '2027-04-01', '2027-07-01', '2027-10-01', '2028-01-01', '2028-04-01'];
+  $('#list').innerHTML = open.length ? `<div class="hd"><span>Last day</span><span>What to decide</span><span class="months">${marks.slice(0, 5).map(m => `<span style="left:${x(m)}%">${D.MONTHS[+m.slice(5, 7) - 1].slice(0, 3)}${m.slice(5, 7) === '01' ? ' ' + m.slice(0, 4) : ''}</span>`).join('')}</span></div>${open.map(row).join('')}` : `<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing left to decide</h3><p>New dates turn up here when you add a lease.</p></div>`;
+  const d = DATES.filter(r => settled[r[0]]); $('#done').hidden = !d.length; $('#dl').innerHTML = d.map(row).join('');
+}
+function openIt(id, by) {
+  cur = DATES.find(r => r[0] === id); const s = settled[id], n = daysTo(lastDay(cur)); $('#dt').textContent = `${cur[3]}: ${cur[4].replace(/^./, c => c.toLowerCase())}`;
+  $('#db').innerHTML = `<div><p class="lead">${n < 0 ? `The last day was ${day(lastDay(cur))}` : `Last day ${day(lastDay(cur))}`}</p><p class="ui-muted">${n < 0 ? 'Ring the landlord today. Many accept a late notice when they want to keep you.' : `${left(n)}. ${daysTo(cur[2]) > 0 ? `Notice counts only from ${day(cur[2])} on.` : 'Notice counts from now on.'}`}</p></div>
+  ${cur[7] ? `<fieldset class="ui-choices" id="ch"><legend>What do you want?</legend>${[cur[6], cur[7]].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${i}"><span>${t}</span></label>`).join('')}</fieldset>` : ''}<p class="ui-error" id="we" hidden>${I('alert', 'sm')}<span>Choose one of the two</span></p>
+  <div class="ui-fields" id="how" ${cur[7] ? 'hidden' : ''}><div class="ui-field is-half"><label class="ui-label" for="on">Notice sent on</label><div class="ui-control" data-ui-date><input class="ui-input" id="on" data-value="${D.iso(TODAY)}" data-max="${D.iso(TODAY)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half"><label class="ui-label" for="by">Sent by</label><span class="ui-select"><select id="by"><option value="">Choose</option><option>Registered post</option><option>Courier</option><option>Email</option><option>By hand</option></select></span></div><p class="ui-error" id="he" hidden>${I('alert', 'sm')}<span>Say how you sent it. This lease does not accept email</span></p></div>`;
+  $('#ok').textContent = cur[7] ? 'Save decision' : 'Mark as sent'; ui.open('dlg', by);
+}
+document.addEventListener('click', e => { const b = e.target.closest('.it'); if (!b) return; const id = b.dataset.id; if (settled[id]) { const was = settled[id]; delete settled[id]; draw(); $(`[data-id="${id}"]`).focus(); ui.toast('Open again', { action: 'Undo', onAction() { settled[id] = was; draw(); } }); } else openIt(id, b); });
+$('#db').addEventListener('change', e => { if (e.target.name === 'w') { $('#how').hidden = e.target.value !== '0'; $('#we').hidden = true; $('#ok').textContent = e.target.value === '0' ? 'Notice is sent' : 'Save decision'; } if (e.target.id === 'by') $('#he').hidden = !(e.target.value === 'Email'); });
+$('#f').addEventListener('submit', e => { e.preventDefault(); const w = $('[name=w]:checked'), act = !cur[7] || w?.value === '0'; if (cur[7] && !w) { $('#we').hidden = false; $('[name=w]').focus(); return; } const by = $('#by').value, box = $('#on').closest('[data-ui-date]');
+  if (act && (!by || by === 'Email')) { $('#he').hidden = false; $('#by').focus(); return; } if (act && !box.uiValue) { $('#on').focus(); return; }
+  const id = cur[0]; settled[id] = { what: act ? cur[6] : cur[7], how: act ? `Notice sent on ${day(box.uiValue)} by ${by.toLowerCase()}` : `Decided on ${D.text(TODAY)}. No notice needed` }; ui.close('dlg'); draw(); $('#h').focus({ preventScroll: true }); ui.toast(`${cur[3]}: ${settled[id].what.replace(/^./, c => c.toLowerCase())}`, { action: 'Undo', onAction() { delete settled[id]; draw(); } }); });
+function start() { const s = ui.state; late = s === 'date-missed'; settled = {}; const put = (...k) => k.forEach(i => { const r = DATES.find(q => q[0] === i); settled[i] = { what: r[6], how: 'Notice sent on 14 Dec 2026 by registered post' }; }); if (s === 'nothing-soon') put('a', 'b'); if (s === 'all-settled') put('a', 'b', 'c', 'd', 'e', 'f'); if (s !== 'one-open' && $('#dlg').open) ui.close('dlg'); draw(); if (s === 'one-open' && !$('#dlg').open) openIt('a'); }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

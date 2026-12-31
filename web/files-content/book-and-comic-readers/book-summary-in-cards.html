@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book summary in cards, to read or to hear</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  .app { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; min-height: 56px; background: var(--surface); } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); min-width: 0; } .bar .end { margin-left: auto; display: flex; align-items: center; gap: 4px; flex: none; }
+  .foot { display: flex; align-items: center; gap: 16px; padding: 10px 16px; min-height: 60px; } .foot .ui-range { flex: 1; min-width: 0; } .pop { display: grid; gap: 16px; } .pop .ui-label { margin-bottom: 6px; display: block; }
+  .app { grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface-2); } .bar, .foot { background: none; width: min(640px, 100%); margin-inline: auto; box-sizing: border-box; } .bar { padding-inline: 0; } .foot { padding-inline: 0; gap: 8px; } .segs { flex-basis: 100%; }
+  .prog { display: flex; gap: 4px; width: min(640px, 100%); margin-inline: auto; } .prog button { flex: 1; height: 24px; padding: 10px 0; background: none; border: 0; cursor: pointer; } .prog span { display: block; height: 4px; border-radius: 2px; background: var(--line-press); } .prog .on span { background: var(--accent); } .prog button:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
+  .mid { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-bottom: 4px; } .card { width: min(640px, 100%); margin-inline: auto; box-sizing: border-box; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); overflow: auto; padding: 36px 40px; display: flex; flex-direction: column; min-height: 0; touch-action: pan-y; } .card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .card.r { animation: inr .24s var(--ease-out); } .card.l { animation: inl .24s var(--ease-out); } @keyframes inr { from { transform: translateX(28px); opacity: .4; } } @keyframes inl { from { transform: translateX(-28px); opacity: .4; } } @media (prefers-reduced-motion: reduce) { .card.r, .card.l { animation: none; } }
+  .no { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-weight: var(--fw-medium); min-height: 36px; margin-bottom: 8px; } .card h2 { font: var(--fw-strong) 32px/38px var(--font-display); letter-spacing: -.022em; margin-bottom: 18px; } .card .t { font-size: 19px; line-height: 31px; } .card .s { border-radius: 4px; padding-block: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .card .s.now { background: var(--wash-accent); } .why { margin-top: 20px; } .why summary { cursor: pointer; font-weight: var(--fw-medium); min-height: 32px; align-content: center; } .why p { color: var(--text-muted); line-height: 24px; font-size: var(--fs-16); padding-top: 4px; }
+  .start { flex-direction: row; gap: 36px; align-items: center; } .start .cov { width: 210px; flex: none; border-radius: 6px; overflow: clip; box-shadow: var(--shadow); } .start .cov svg { display: block; width: 100%; } .start h2 { margin-bottom: 4px; } .start p { font-size: var(--fs-16); line-height: 25px; } .start .by { color: var(--text-muted); margin-bottom: 14px; }
+  .sumup { display: grid; } .sumup li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); } .sumup li > button:nth-child(2) { font: inherit; font-size: var(--fs-16); line-height: 24px; color: inherit; text-align: left; background: none; border: 0; padding: 12px 0; cursor: pointer; } .sumup li > button:nth-child(2):hover { text-decoration: underline; } .sumup .ui-num { color: var(--text-muted); }
+  .foot .mid2 { flex: 1; display: flex; justify-content: center; gap: 8px; align-items: center; min-width: 0; } .foot .ui-btn--lg { min-width: 104px; } .save[aria-pressed="true"] svg { fill: currentColor; }
+  @media (max-width: 700px) { .app { padding-inline: 12px; } .card { padding: 20px; } .card h2 { font-size: 26px; line-height: 32px; margin-bottom: 14px; } .card .t { font-size: 18px; line-height: 29px; } .start { flex-direction: column; gap: 20px; justify-content: center; align-items: flex-start; } .start .cov { width: 150px; } .foot .ui-btn--lg { min-width: 0; } }
+  @media (min-width: 701px) { .app { grid-template-rows: auto minmax(0, 460px) auto; align-content: center; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><h1 class="ui-truncate">The Quiet Week</h1><div class="end"><span class="ui-segment" role="group" aria-label="Read or listen" id="mode"><button data-value="read" aria-pressed="true">Read</button><button data-value="listen" aria-pressed="false">Listen</button></span></div></header>
+  <main class="mid"><div class="prog" id="prog" role="group" aria-label="Cards"></div><article class="card" id="card" tabindex="0"></article></main>
+  <footer class="foot"><button class="ui-btn ui-btn--lg" id="prev">Back</button><div class="mid2" id="player" hidden><button class="ui-btn ui-btn--ghost ui-btn--icon" id="play" aria-label="Pause"></button><button class="ui-btn ui-btn--ghost" id="rate" aria-label="Speed">1×</button><span class="ui-small ui-muted" id="mute" hidden>No voice on this device</span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="next" style="margin-left:auto">Next</button></footer>
+</div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* drawing, made for this demo */
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${m}/>`;
+const P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`;
+const O = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+const L = (d, s, w = 3, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const at = (x, y, s, b, turn = 0, flip = 1) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${s * flip} ${s})">${b}</g>`;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+let gid = 0;
+const fade = (a, b) => { const id = `g${++gid}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+const INK = '#2b2430';
+function head(p, mood = 'smile') {
+  const h = p.hair, k = p.skin, s = p.style;
+  const back = { afro: C(0, -26, 66, h) + C(-46, -6, 34, h) + C(46, -6, 34, h) + C(-34, -60, 34, h) + C(34, -60, 34, h), bun: C(0, -74, 24, h) + O(0, -14, 52, 54, h), bob: P('M-56 30Q-66-66 0-68Q66-66 56 30Q30 44 0 40Q-30 44-56 30Z', h), crop: '', cap: O(0, -10, 50, 46, h) }[s] || '';
+  const front = {
+    afro: P('M-46-8Q-46-50 0-50Q46-50 46-8Q34-34 0-34Q-34-34-46-8Z', h), bun: P('M-46-4Q-50-62 0-62Q50-62 46-4Q38-34 4-42Q-30-36-46-4Z', h), bob: P('M-46 0Q-52-62 0-62Q52-62 46 0Q42-26 26-34Q-14-22-46 0Z', h),
+    crop: P('M-47 0Q-56-40-34-58Q-6-76 26-62Q56-50 47 0Q42-22 34-30Q6-24-22-36Q-40-26-47 0Z', h), cap: P('M-48-14Q-48-66 0-66Q48-66 48-14Z', p.cap || '#2f5f73') + P('M-50-16Q0-30 50-16Q66-10 74-4Q30-14-50-10Z', '#244a5b') }[s] || '';
+  const beard = p.beard ? P('M-45 2Q-44 58 0 58Q44 58 45 2Q38 18 26 17Q0 11-26 17Q-38 18-45 2Z', h) : '';
+  const brow = { shock: [-34, -34], tired: [-18, -22], sad: [-26, -20] }[mood] || [-24, -24];
+  const eyes = mood === 'big' || mood === 'tired' ? L('M-23-2q7-7 14 0M9-2q7-7 14 0', INK, 3.4) : mood === 'shock' ? C(-16, -4, 7.500, '#fff') + C(16, -4, 7.500, '#fff') + C(-16, -4, 4, INK) + C(16, -4, 4, INK) : O(-16, -3, 4, 5, INK) + O(16, -3, 4, 5, INK);
+  const mouth = { smile: L('M-13 25Q0 37 13 25', INK, 3.4), big: P('M-17 21Q0 26 17 21Q14 43 0 43Q-14 43-17 21Z', '#7d2636') + P('M-14 23Q0 27 14 23L12 28Q0 31-12 28Z', '#fff'), flat: L('M-10 29L10 28', INK, 3.4), tired: O(0, 30, 7, 9, '#7d2636'), shock: O(0, 31, 8, 10, '#7d2636'), sad: L('M-11 32Q0 23 11 32', INK, 3.4) }[mood];
+  return back + C(-45, 4, 9, k) + C(45, 4, 9, k) + P('M-45-12Q-46-54 0-54Q46-54 45-12Q46 54 0 56Q-46 54-45-12Z', k) + O(-26, 16, 9, 6, p.blush || '#e07a6a', 'opacity=".28"') + O(26, 16, 9, 6, p.blush || '#e07a6a', 'opacity=".28"') + beard + L(`M-24 ${brow[0]}q8-6 15-1M9 ${brow[1]}q8-5 15 1`, h === '#e9e4dc' ? '#b9b0a4' : h, 3.4) + eyes + L('M-2 4Q-7 14 2 14', p.shade, 3) + mouth + front + (p.glasses ? L('M-29-3a13 13 0 1 0 26 0a13 13 0 1 0-26 0M3-3a13 13 0 1 0 26 0a13 13 0 1 0-26 0M-3-5q3-3 6 0', p.glasses, 2.600) : '') + (p.rings ? C(-46, 17, 4, '#e2b04a') + C(46, 17, 4, '#e2b04a') : '');
+}
+const torso = (p, h = 170) => R(-15, 40, 30, 34, p.shade, 8) + P(`M-84 ${h}Q-88 74-24 64Q0 82 24 64Q88 74 84 ${h}Z`, p.top) + (p.apron ? P(`M-44 ${h}L-38 102H38L44 ${h}Z`, p.apron) + L('M-36 104Q-30 78-20 68M36 104Q30 78 20 68', p.apron, 6) : '');
+const bust = (x, y, s, p, mood, h, flip = 1) => at(x, y, s, (p.style === 'bob' || p.style === 'afro' ? '' : '') + torso(p, h) + head(p, mood), 0, flip);
+/* whole figure, feet at 0,0, about 200 high */
+function fig(x, y, s, p, o = {}) {
+  const legs = o.kneel ? L('M-10-62L-14-6L-44-4M12-62L34-40L34-2', p.legs, 17) : o.sit ? L('M-8-70L30-66L32-4M8-66L44-62L46-4', p.legs, 16) : p.dress ? L('M-9-40V-4M9-40V-4', p.skin, 9) + P('M-9 0h-9v-6h12ZM9 0h9v-6h-12Z', '#5b3b34') : L('M-10-80V-4M10-80V-4', p.legs, 17);
+  const by = o.kneel || o.sit ? 20 : 0;
+  const body = p.dress && !o.sit ? P('M-22-140Q0-150 22-140L40-34Q0-26-40-34Z', p.top) : P('M-25-136Q0-148 25-136L22-70Q0-64-22-70Z', p.top);
+  const arms = o.arm === 'out' ? L('M18-128L50-104L66-112', p.top, 12) + C(68, -113, 6, p.skin) : o.arm === 'up' ? L('M20-128L42-156L40-184', p.top, 12) + C(40, -188, 6, p.skin) : L('M20-128Q38-104 26-82', p.top, 12) + C(25, -80, 6, p.skin);
+  return at(x, y, s, at(0, 0, 1, legs) + at(0, by, 1, body + L('M-20-128Q-38-104-26-82', p.top, 12) + C(-25, -80, 6, p.skin) + arms + at(0, -172, .52, head(p, o.mood)) + (o.over || '')), 0, o.flip || 1);
+}
+const IDEAS = [
+  { h: 'Plan three things, not thirteen', t: ['A list of thirteen tasks is a wish.', 'Pick three results for the week and write them where the team can see them.', 'Everything else waits, or somebody says out loud which of the three it replaces.'], why: 'Vallance followed 40 small teams for a year. Those with three goals finished about as many tasks as the others, but the ones that mattered. Chapter 2.' },
+  { h: 'Give every meeting one question', t: ['If a meeting has a topic, people talk.', 'If it has a question, they answer it and leave.', 'Write the question in the invitation, and end the meeting when it is answered, even after nine minutes.'], why: 'Her example is a design studio that cut its Monday meeting from an hour to a quarter of an hour without losing a decision. Chapter 3.' },
+  { h: 'Keep one morning without messages', t: ['Hard work needs a stretch of two hours or more.', 'Choose one morning in which nobody expects an answer.', 'Tell customers about it too, because most of them will envy you.'], why: 'The author tried shorter stretches first. People spent the first half hour remembering where they were. Chapter 5.' },
+  { h: 'Finish on Thursday', t: ['Set every deadline for Thursday.', 'Friday then catches what went wrong, and something always goes wrong.', 'If nothing did, Friday is the best day of the week.'], why: 'This is the most copied idea of the book, and the one she had herself after a bad year as a project manager. Chapter 6.' },
+  { h: 'Say no with a date', t: ['A bare no closes a door.', '“Not this week, but on the 14th” keeps it open and is still a no for today.', 'Put the date in the calendar while the other person watches.'], why: 'A date shows that you took the request seriously. People came back less often to ask again. Chapter 8.' },
+  { h: 'Look back for ten minutes', t: ['Before the weekend, ask two questions.', 'What was easier than we thought, and what was harder?', 'Write down one line for each. After ten weeks you will plan better than any tool.'], why: 'Teams guessed the length of a task wrong by half at the start of her study, and by a fifth after ten weeks. Chapter 9.' }];
+const LAST = IDEAS.length + 1; let i = 0, listen = false, playing = false, si = 0, rate = 1, saved = new Set(), token = 0, open = false;
+const book = () => { const [d, f] = fade('#2f5f73', '#1f4252'); return `<svg viewBox="0 0 300 420" aria-hidden="true">${d}${R(0, 0, 300, 420, f)}${C(150, 268, 74, '#ffd77a')}${P('M0 300Q70 262 150 290T300 280V420H0Z', '#8fae7c')}${P('M0 344Q100 306 190 336T300 330V420H0Z', '#5f8a5e')}<text x="28" y="74" font-family="system-ui, sans-serif" font-weight="800" font-size="42" letter-spacing="-1.500" fill="#fff"><tspan x="28">The Quiet</tspan><tspan x="28" dy="46">Week</tspan></text><text x="28" y="152" font-family="system-ui, sans-serif" font-weight="600" font-size="17" fill="#fff">Ingrid Vallance</text></svg>`; };
+const saveBtn = (n) => `<button class="ui-btn ui-btn--ghost ui-btn--icon save" data-save="${n}" aria-pressed="${saved.has(n)}" aria-label="Keep “${IDEAS[n].h}”"><i data-ui-icon="bookmark"></i></button>`;
+const lines = () => i === 0 ? ['The Quiet Week, by Ingrid Vallance.', 'How a small team gets its week back.'] : i === LAST ? ['That was The Quiet Week.'] : [`${IDEAS[i - 1].h}.`, ...IDEAS[i - 1].t];
+const draw = (dir) => {
+  const c = $('#card'), d = IDEAS[i - 1]; c.className = 'card'; if (dir) { c.offsetWidth; c.classList.add(dir > 0 ? 'r' : 'l'); } c.classList.toggle('start', i === 0);
+  c.innerHTML = i === 0 ? `<div class="cov">${book()}</div><div><h2>The Quiet Week</h2><p class="by">Ingrid Vallance</p><p>How a small team gets its week back.</p><p class="ui-muted" style="margin-top:10px">6 ideas, about 3 minutes</p></div>`
+    : i === LAST ? `<h2>The six ideas in one look</h2><ol class="sumup">${IDEAS.map((x, n) => `<li><span class="ui-num">${n + 1}</span><button data-to="${n + 1}">${x.h}</button>${saveBtn(n)}</li>`).join('')}</ol><p class="ui-small ui-muted" style="margin-top:14px">The book and its author are invented for this example.</p>`
+    : `<div class="no"><span>Idea ${i} of ${IDEAS.length}</span>${saveBtn(i - 1)}</div><h2><span class="s" data-s="0">${d.h}</span></h2><p class="t">${d.t.map((s, n) => `<span class="s" data-s="${n + 1}">${s}</span>`).join(' ')}</p><details class="why" ${open ? 'open' : ''}><summary>Why she says so</summary><p>${d.why}</p></details>`;
+  c.scrollTop = 0; c.setAttribute('aria-label', i === 0 ? 'Start' : i === LAST ? 'All ideas' : `Idea ${i} of ${IDEAS.length}`);
+  $('#prog').innerHTML = Array.from({ length: LAST + 1 }, (_, n) => `<button class="${n <= i ? 'on' : ''}" data-to="${n}" tabindex="-1" aria-label="${n === 0 ? 'Start' : n === LAST ? 'All ideas' : `Idea ${n}`}" ${n === i ? 'aria-current="step"' : ''}><span></span></button>`).join('');
+  $('#prev').style.visibility = i ? '' : 'hidden'; $('#next').textContent = i === 0 ? 'Start' : i === LAST ? 'Start again' : i === LAST - 1 ? 'All six' : 'Next';
+  $('#player').hidden = !listen; $('#play').innerHTML = ui.icon(playing ? 'pause' : 'play'); $('#play').setAttribute('aria-label', playing ? 'Pause' : 'Go on'); if (listen) now();
+};
+const now = () => $$('.s').forEach((s) => s.classList.toggle('now', listen && +s.dataset.s === si));
+const go = (n, dir) => { const was = i; i = n > LAST ? 0 : Math.max(0, n); if (i === was) return; si = 0; hush(); draw(dir ?? (i > was ? 1 : -1)); ui.say($('#card').getAttribute('aria-label')); if (playing) speak(); };
+/* listening: sentence by sentence, marked while it is read; the next card comes by itself. Without a voice the marks still move */
+const synth = window.speechSynthesis, hush = () => { token++; try { synth?.cancel(); } catch {} };
+const speak = () => {
+  const my = ++token, ls = lines(); if (!playing) return; if (si >= ls.length) { if (i === LAST) { playing = false; draw(); return; } i++; si = 0; draw(1); return speak(); }
+  now(); const text = ls[si], next = () => { if (my !== token) return; si++; setTimeout(() => my === token && speak(), 260); }, silent = () => setTimeout(next, text.split(' ').length * 330 / rate + 300), voices = synth?.getVoices?.() || [];
+  if (!voices.length) { $('#mute').hidden = false; return silent(); }
+  $('#mute').hidden = true; const u = new SpeechSynthesisUtterance(text); u.lang = 'en-AU'; u.rate = rate; let on = false; u.onstart = () => { on = true; }; u.onend = next; u.onerror = () => { if (my === token) silent(); }; synth.speak(u); setTimeout(() => { if (!on && my === token) { try { synth.cancel(); } catch {} $('#mute').hidden = false; if (my === token) silent(); u.onend = u.onerror = null; } }, 1500);
+};
+const setListen = (on) => { listen = on; playing = on; si = 0; hush(); $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'listen') === on)); if (on && i === LAST) i = 0; draw(); if (on) speak(); };
+$('#mode').addEventListener('ui:change', (e) => setListen(e.detail.value === 'listen'));
+$('#play').onclick = () => { playing = !playing; hush(); draw(); if (playing) speak(); }; $('#rate').onclick = () => { rate = { 1: 1.25, 1.25: 1.5, 1.5: 1 }[rate]; $('#rate').textContent = `${rate}×`; $('#rate').setAttribute('aria-label', `Speed ${rate}`); if (playing) { hush(); speak(); } };
+$('#prev').onclick = () => { go(i - 1); if (!i) $('#next').focus({ preventScroll: true }); }; $('#next').onclick = () => go(i + 1);
+const press = (e) => { const s = e.target.closest('[data-save]'), t = e.target.closest('[data-to]'); if (s) { const n = +s.dataset.save, on = !saved.has(n); on ? saved.add(n) : saved.delete(n); s.setAttribute('aria-pressed', on); ui.toast(on ? 'Kept in your ideas' : 'Taken out of your ideas'); } if (t) { go(+t.dataset.to); $('#card').focus({ preventScroll: true }); } };
+$('#card').addEventListener('click', press); $('#prog').addEventListener('click', press); $('#card').addEventListener('toggle', (e) => { open = e.target.open; }, true);
+let down = null; $('#card').addEventListener('pointerdown', (e) => { down = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY }; }); $('#card').addEventListener('pointerup', (e) => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && !(dx < 0 && i === LAST)) go(i + (dx < 0 ? 1 : -1)); }); $('#card').addEventListener('pointercancel', () => { down = null; });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('.ui-segment')) return; if (e.key === 'ArrowRight' && i < LAST) go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === ' ' && listen && !e.target.closest('button, summary')) $('#play').click(); else return; e.preventDefault(); });
+addEventListener('pagehide', hush);
+document.addEventListener('ui:state', () => { const s = ui.state; hush(); listen = playing = false; open = false; saved = new Set(s === 'all-ideas' ? [0, 3] : []); si = 0; i = { start: 0, 'all-ideas': LAST, 'why-open': 4 }[s] ?? 1; open = s === 'why-open'; if (s === 'listening') { listen = true; si = 1; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'listen')); } draw(); });
+</script>
+</body>
+</html>

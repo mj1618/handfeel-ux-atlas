@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangman</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ol, ul) { margin: 0; padding: 0; } .gm :is(ol, ul) { list-style: none; } [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+  .gm { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); } .say { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .muted { color: var(--text-muted); }
+  @media (max-width: 760px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-5); } .say { font-size: var(--fs-20); line-height: 26px; } }
+/* this option */
+  .gm { max-width: 960px; } .play { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: center; } .fig svg { display: block; width: 100%; max-height: 300px; } .fig path, .fig circle, .fig ellipse { fill: none; stroke: var(--text); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .fig .base { stroke: var(--line-field); } .fig .p { visibility: hidden; } .fig .p.on { visibility: visible; } .fig .p.new { stroke: var(--bad); }
+  .fig .bal .p { visibility: visible; } .fig .bal .p.on { visibility: hidden; } .fig .bal ellipse { fill: color-mix(in oklab, var(--accent) 22%, var(--surface)); stroke: var(--accent); }
+  .clue { font-size: var(--fs-16); line-height: 24px; } .word { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: var(--sp-5) 0 !important; } .word span { display: inline-flex; gap: 6px; } .word b { display: grid; place-content: center; width: clamp(24px, 4.300vw, 44px); height: 56px; border-bottom: 4px solid var(--text); font-size: clamp(26px, 4vw, 40px); line-height: 1; font-weight: var(--fw-strong); } .word b.miss { color: var(--bad); } .word b.new { animation: up .25s var(--ease-out); } @keyframes up { from { transform: translateY(8px); } } @media (prefers-reduced-motion: reduce) { .word b.new { animation: none; } }
+  .left { font-size: var(--fs-16); line-height: 24px; min-height: 24px; } .left b { font-variant-numeric: tabular-nums; } .abc { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 8px; } .abc button { height: 52px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: 20px; font-weight: var(--fw-strong); cursor: pointer; padding: 0; touch-action: manipulation; } .abc button:hover:not([aria-disabled=true]) { background: var(--wash-1); } .abc button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .abc .hit { background: color-mix(in oklab, var(--good) 18%, var(--surface)); border-color: var(--good); cursor: default; } .abc .out { color: var(--text-muted); background: var(--surface-2); border-color: transparent; text-decoration: line-through; font-weight: var(--fw-regular); cursor: default; }
+  .do { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; min-height: 44px; } .do form { display: flex; gap: var(--sp-2); flex: 1 1 280px; max-width: 420px; } .do form .ui-input { flex: 1; min-width: 0; } .do .is-end { margin-left: auto; }
+  @media (max-width: 760px) { .play { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .fig { width: 180px; justify-self: center; } .fig svg { max-height: 190px; } .word { margin: var(--sp-3) 0 !important; gap: 6px 14px; } .word span { gap: 4px; } .word b { height: 42px; width: clamp(22px, 7vw, 34px); } .abc { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .abc button { height: 46px; } .do .is-end { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="gm"><h1 class="ui-sr">Hangman</h1>
+  <div class="play"><div class="fig" id="fig"></div>
+    <div><p class="clue" id="clue"></p><p class="word" id="word" role="img"></p><p class="left" id="left" role="status"></p></div>
+    <div class="abc" id="abc" role="group" aria-label="Letters"></div><div class="do" id="do"></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const WORDS = [['LIGHTHOUSE', 'By the sea'], ['SUITCASE', 'On a journey'], ['BOARDING PASS', 'At the airport'], ['CAMPFIRE', 'Under the stars'], ['RHYTHM', 'In music']], MAX = 6;
+const FIG = '<svg viewBox="0 0 220 240" aria-hidden="true"><path class="base" d="M20 228h120M50 228V20h100v26M50 60l40-40"/><circle class="p" cx="150" cy="66" r="20"/><path class="p" d="M150 86v66"/><path class="p" d="M150 104l-30 26"/><path class="p" d="M150 104l30 26"/><path class="p" d="M150 152l-26 44"/><path class="p" d="M150 152l26 44"/></svg>';
+const BAL = `<svg class="bal" viewBox="0 0 220 240" aria-hidden="true"><path class="base" d="M20 232h180"/><circle cx="110" cy="160" r="13"/><path d="M110 173v32M110 205l-12 24M110 205l12 24M110 182l14-22M110 182l-16 14"/>${[[60, 62], [160, 62], [84, 34], [136, 34], [98, 78], [126, 80]].map(([x, y]) => `<g class="p"><path style="stroke-width:2" d="M${x} ${y + 24}L124 160"/><ellipse cx="${x}" cy="${y}" rx="19" ry="24"/></g>`).join('')}</svg>`;
+let n = 0, word = '', used = [], wrong = 0, fresh = '', over = '', whole = false, kind = 'man', said = '';
+const letters = () => [...new Set(word.replace(/[^A-Z]/g, ''))], many = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+function start(i) { n = i % WORDS.length; word = WORDS[n][0]; used = []; wrong = 0; fresh = over = said = ''; whole = false; draw(); }
+$('#abc').innerHTML = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l, i) => `<button data-l="${l}" tabindex="${i ? -1 : 0}">${l}</button>`).join('');
+function draw() { $('#clue').innerHTML = `<b>${WORDS[n][1]}</b> <span class="muted">${word.includes(' ') ? word.split(' ').map((w) => w.length).join(' and ') : word.length} letters</span>`;
+  $('#word').innerHTML = word.split(' ').map((w) => `<span>${[...w].map((l) => { const ok = used.includes(l) || over === 'won'; return `<b class="${ok ? (l === fresh ? 'new' : '') : over ? 'miss' : ''}">${ok || over ? l : ''}</b>`; }).join('')}</span>`).join(''); $('#word').setAttribute('aria-label', [...word].map((l) => (l === ' ' ? ', ' : used.includes(l) || over ? l : 'blank')).join(' '));
+  if ($('#fig').dataset.k !== kind) { $('#fig').dataset.k = kind; $('#fig').innerHTML = kind === 'man' ? FIG : BAL; } $$('.p', $('#fig')).forEach((p, i) => { p.classList.toggle('on', i < wrong); p.classList.toggle('new', i === wrong - 1 && !!fresh && !word.includes(fresh)); });
+  $('#left').innerHTML = over === 'won' ? `<b>You got it</b> with ${wrong ? many(wrong, 'mistake') : 'no mistake'}.` : over ? `<b>Out of guesses.</b> The word was ${word.toLowerCase()}.` : `${said ? said + ' ' : ''}<b>${many(MAX - wrong, 'wrong guess').replace('guesss', 'guesses')}</b> left`;
+  $$('#abc button').forEach((b) => { const l = b.dataset.l, u = used.includes(l), h = u && word.includes(l); b.className = u ? (h ? 'hit' : 'out') : ''; b.setAttribute('aria-disabled', u || !!over); b.setAttribute('aria-label', l + (u ? (h ? ', in the word' : ', not in the word') : '')); });
+  const h = over ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="next">Next word</button>' : whole ? '<form id="wf"><input class="ui-input" id="guess" aria-label="The whole word" placeholder="The whole word" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="ui-btn ui-btn--primary ui-btn--lg">Guess</button></form><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="no">Cancel</button>' : `<button class="ui-btn ui-btn--lg" data-do="whole">Guess the whole word</button><button class="ui-btn ui-btn--ghost ui-btn--lg is-end" data-do="kind">${kind === 'man' ? 'Use balloons instead' : 'Use the hangman'}</button>`; if ($('#do').dataset.h !== h) $('#do').innerHTML = $('#do').dataset.h = h; }
+function end() { if (wrong >= MAX) over = 'lost'; else if (letters().every((l) => used.includes(l))) over = 'won'; if (over) { whole = false; } draw(); if (over) { ui.settle($('#do')); $('[data-do=next]').focus({ preventScroll: true }); } }
+function guess(l) { if (over) return; if (used.includes(l)) { said = `You tried ${l} already.`; return draw(); } used.push(l); fresh = l; const k = word.split(l).length - 1; if (!k) wrong++; said = k ? `${l} is in it${k > 1 ? ` ${k} times` : ''}.` : `No ${l}.`; end(); }
+$('#abc').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; $$('#abc button').forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); guess(b.dataset.l); };
+$('#do').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'next') { start(n + 1); $('#abc button').focus({ preventScroll: true }); } if (d === 'whole') { whole = true; draw(); $('#guess').focus(); } if (d === 'no') { whole = false; draw(); $('[data-do=whole]').focus(); } if (d === 'kind') { kind = kind === 'man' ? 'bal' : 'man'; draw(); $('[data-do=kind]').focus(); } };
+$('#do').addEventListener('submit', (e) => { e.preventDefault(); const g = $('#guess').value.toUpperCase().replace(/[^A-Z]/g, ''); if (!g) return $('#guess').focus(); fresh = ''; whole = false; if (g === word.replace(' ', '')) { over = 'won'; draw(); ui.settle($('#do')); $('[data-do=next]').focus(); return; } wrong++; said = `Not ${g.toLowerCase()}.`; end(); if (!over) $('[data-do=whole]').focus(); });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input')) return; if (/^[a-z]$/i.test(e.key)) { e.preventDefault(); return guess(e.key.toUpperCase()); } const b = $$('#abc button'), i = b.indexOf(document.activeElement), w = innerWidth <= 760 ? 7 : 13, d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -w, ArrowDown: w }[e.key]; if (d && i >= 0 && b[i + d]) { e.preventDefault(); b[i].tabIndex = -1; b[i + d].tabIndex = 0; b[i + d].focus(); } if (e.key === 'Escape' && whole) $('[data-do=no]')?.click(); });
+$('#do').addEventListener('keydown', (e) => { if (e.key === 'Escape' && whole) $('[data-do=no]').click(); });
+document.addEventListener('ui:state', () => { const s = ui.state; kind = s === 'balloons' ? 'bal' : 'man'; start(s === 'two-words' ? 2 : 0); const u = { default: 'EATSHN', balloons: 'EATSHN', 'two-words': 'EAS', won: 'EATSHILGOU', lost: 'EATSNRCMPD' }[s] || ''; for (const l of u) { used.push(l); if (!word.includes(l)) wrong++; } fresh = u.at(-1) || ''; said = !u || s === 'two-words' ? '' : `No ${fresh}.`; if (wrong >= MAX) over = 'lost'; else if (u && letters().every((l) => used.includes(l))) over = 'won'; draw(); });
+</script>
+</body>
+</html>

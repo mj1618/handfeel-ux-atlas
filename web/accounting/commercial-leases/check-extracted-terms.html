@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lease abstraction from a PDF: check what was read, beside the page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .up { max-width: 560px; margin-inline: auto; width: 100%; display: grid; gap: var(--sp-5); padding-top: var(--sp-6); } .up h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; }
+  .work { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .q { display: grid; gap: var(--sp-5); align-content: start; } .q h1 { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--text-muted); } .q .val { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .page { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; } .page header { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .page .txt { display: grid; gap: var(--sp-4); padding: var(--sp-6) var(--sp-8) var(--sp-8); font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.75; color: var(--text-muted); } .page mark { background: color-mix(in oklab, var(--accent) 18%, var(--surface)); color: var(--text); padding: 2px 0; font-weight: 400; text-decoration: none; box-shadow: none; } .page .smudge { filter: blur(1.6px); } .pages { display: grid; gap: var(--sp-4); } .page h2 { font: inherit; font-weight: 700; color: var(--text); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .two { display: grid; gap: var(--sp-2); } .prog { display: grid; gap: var(--sp-2); } .prog p { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); }
+  .six { list-style: none; padding: var(--sp-4) 0 0; border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); color: var(--text-muted); } .six li { display: flex; gap: var(--sp-2); align-items: center; min-height: 24px; } .six [aria-current] { color: var(--text); font-weight: var(--fw-strong); } .six .ui-icon, .six i { flex: none; width: 16px; } .six b { font-weight: 400; color: var(--warn); font-size: var(--fs-13); }
+  .end { max-width: 720px; margin-inline: auto; width: 100%; display: grid; gap: var(--sp-6); } .ui-dl--rows > div { align-items: baseline; }
+  @media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .work .q { order: -1; } .six { display: none; } .page .txt { padding: var(--sp-4); } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <section class="up" id="up"><h1>Read a lease for me</h1><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop the signed lease here</b><span>PDF, with every amendment, up to 200 pages</span><input type="file" multiple accept="application/pdf" aria-label="Choose the lease"></label><p class="ui-muted">You check dates and money before anything is saved.</p><button class="ui-btn" id="sample" style="justify-self:start">Use the sample lease</button></section>
+  <section class="up" id="read" hidden aria-live="polite"><h1>Reading 64 pages</h1><progress class="ui-progress" id="bar" max="64" value="0" aria-label="Pages read"></progress><p class="ui-muted" id="rp">Page 1 of 64</p></section>
+  <section class="work" id="work" hidden><div class="pages" id="pages" role="region" aria-label="The lease"></div><div class="q" id="q"></div></section>
+  <section class="end" id="end" hidden></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example lease, not legal advice.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* id, question, value, kind: sure | blur | clash | none, pages: [file, page, before, passage, after] */
+const ITEMS = [
+  ['end', 'The lease ends on', '30 June 2028', 'sure', [['Lease.pdf', 6, '2. TERM', '2.1 The Term is five (5) years, commencing on 1 July 2023 and expiring at midnight on 30 June 2028.', '2.2 The Tenant must vacate the Premises on or before the Expiry Date unless a further term has been granted under clause 4.']]],
+  ['opt', 'Last day to ask for 5 more years', '31 December 2027', 'sure', [['Lease.pdf', 8, '4. FURTHER TERM', '4.1 The Tenant may renew this Lease for one further term of five (5) years by written notice given not earlier than nine (9) months and not later than six (6) months before the Expiry Date.', '4.2 The Landlord is not bound to grant the further term if any Rent is unpaid on the day the notice is given.']], 'Worked out: 6 months before 30 June 2028'],
+  ['rent', 'Rent at the start, a year', '$96,000 plus GST', 'sure', [['Lease.pdf', 11, '5. RENT', '5.1 From the Commencement Date the Tenant must pay Rent of $96,000 per annum plus GST by equal monthly instalments in advance on the first day of each month.', '5.2 If a payment is more than seven days late the Tenant must pay interest at the Default Rate.']]],
+  ['bond', 'Bank guarantee', '$24,000', 'blur', [['Lease.pdf', 41, '19. SECURITY', '19.1 The Tenant must maintain in favour of the Landlord an unconditional bank guarantee in the sum of $24,000 until three (3) months after the Expiry Date.', '19.2 The Landlord may call on the guarantee if the Tenant is in default.']], 'The scan is blurred here. It could also be $21,000'],
+  ['cars', 'Car spaces', '', 'clash', [['Lease.pdf', 7, '3. THE PREMISES', '3.5 The Tenant has the exclusive use of four (4) car spaces marked 21 to 24.', ''], ['Amendment 1.pdf', 2, 'Signed 14 October 2024', 'Clause 3.5 is replaced: “The Tenant has the exclusive use of six (6) car spaces marked 21 to 26.”', '']], 'Two papers say different things', ['6 spaces', 'Amendment 1, October 2024'], ['4 spaces', 'Lease, July 2023']],
+  ['air', 'Who pays for new air conditioning', '', 'none', [['Lease.pdf', 21, '9. REPAIRS', '9.4 The Tenant must at its cost cause the air conditioning exclusively serving the Premises to be serviced by a qualified contractor at intervals not exceeding six (6) months.', '']], 'Not found. Clause 9.4 comes closest']];
+const REST = [['Landlord', 'Foundry Road Holdings Pty Ltd', 3], ['Tenant', 'Pellrowe Furniture Pty Ltd', 3], ['Address', 'Unit 4, 118 Foundry Road', 3], ['Floor area', '640 m²', 4], ['Used as', 'Furniture showroom and storage', 18], ['Rent changes', 'Each 1 July, by the consumer price index', 13], ['Shared costs', '18%', 16], ['Liability cover', '$20 million', 27], ['Subletting', 'With written consent', 33], ['When leaving', 'Remove fittings, repaint', 45]];
+let at = 0, ans = {}, timer;
+const view = id => ['up', 'read', 'work', 'end'].forEach(v => $('#' + v).hidden = v !== id);
+function draw(focus) {
+  if (at >= ITEMS.length) return finish(focus); view('work'); const [id, ask, v, kind, pages, why, a, b] = ITEMS[at];
+  $('#pages').innerHTML = pages.map(p => `<article class="page"><header><span>${p[0]}</span><span>Page ${p[1]}${p[0] === 'Lease.pdf' ? ' of 64' : ' of 3'}</span></header><div class="txt"><h2>${p[2]}</h2><p>${kind === 'none' ? E(p[3]) : `<mark>${kind === 'blur' ? E(p[3]).replace('$24,000', '<span class="smudge">$24,000</span>') : E(p[3])}</mark>`}</p>${p[4] ? `<p>${E(p[4])}</p>` : ''}</div></article>`).join('');
+  $('#q').innerHTML = `<div class="prog"><p><span>Check ${at + 1} of ${ITEMS.length}</span>${at ? '<button class="ui-link" type="button" data-do="back">Back</button>' : ''}</p><progress class="ui-progress" max="${ITEMS.length}" value="${at}" aria-label="Checked"></progress></div><div><h1 id="ask" tabindex="-1">${ask}</h1>${kind === 'clash' ? '<p class="val">Which one applies?</p>' : `<p class="val">${ans[id]?.v ?? (v || 'The lease does not say')}</p>`}${why ? `<p class="${kind === 'sure' ? 'ui-muted' : ''}" style="margin-top:4px">${why}</p>` : ''}</div>
+  <div class="acts" id="acts">${kind === 'clash' ? [a, b].map((o, i) => `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" type="button" data-pick="${o[0]}" style="height:auto;padding-block:8px"><span class="ui-two" style="text-align:left"><span>${o[0]}</span><small style="color:inherit">${o[1]}</small></span></button>`).join('') : `<button class="ui-btn ui-btn--primary" type="button" data-do="yes">${kind === 'none' ? 'Right, not in the lease' : 'That is right'}</button>`}<button class="ui-btn" type="button" data-do="fix">${kind === 'none' ? 'I found it' : 'Change it'}</button></div>
+  <form id="fx" class="two" hidden novalidate><label class="ui-label" for="fv">${ask}</label><input class="ui-input" id="fv" value="${E(ans[id]?.v ?? v)}" autocomplete="off" aria-describedby="fe"><p class="ui-error" id="fe" hidden>${I('alert', 'sm')}<span>Write what the lease says</span></p><div class="ui-row"><button class="ui-btn ui-btn--primary">Save and go on</button><button class="ui-btn" type="button" data-do="nofix">Cancel</button></div></form>
+  <ol class="six" aria-label="All checks">${ITEMS.map((x, i) => `<li${i === at ? ' aria-current="step"' : ''}>${i < at ? I('check', 'sm') : '<i></i>'}<span>${x[1]}</span>${i > at && x[3] !== 'sure' ? `<b>${{ blur: 'hard to read', clash: 'papers disagree', none: 'not found' }[x[3]]}</b>` : ''}</li>`).join('')}</ol>`;
+  if (focus) { $('#ask').focus(); ui.settle($('#acts')); if (innerWidth < 861) scrollTo(0, 0); }
+}
+function set(v, how) { ans[ITEMS[at][0]] = { v, how }; at++; draw(true); }
+function finish(focus) {
+  view('end'); const rows = ITEMS.map(i => { const x = ans[i[0]] ?? { v: i[2] || 'The lease does not say', how: 'Checked' }; return `<div><dt>${i[1]}</dt><dd>${E(x.v)}<br><span class="ui-small ui-muted">${x.how}, page ${i[4].at(-1)[1]}</span></dd></div>`; }).join('');
+  $('#end').innerHTML = `<div class="ui-stack ui-stack--sm"><h1 id="eh" tabindex="-1" style="font-size:24px;line-height:32px">You checked all ${ITEMS.length}</h1><p class="ui-muted">Look over the ${REST.length} plain facts below, then save.</p></div><section><h2 class="h2">Checked by you</h2><dl class="ui-dl ui-dl--rows">${rows}</dl></section><section><h2 class="h2">Read by the computer, not checked</h2><dl class="ui-dl ui-dl--rows">${REST.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}<br><span class="ui-small ui-muted">Page ${r[2]}</span></dd></div>`).join('')}</dl></section><div class="acts" id="ea"><button class="ui-btn ui-btn--primary" type="button" id="save">Save the summary</button><button class="ui-btn" type="button" id="again">Back to the checks</button></div>`;
+  if (focus) { $('#eh').focus(); scrollTo(0, 0); ui.settle($('#ea')); }
+}
+function read() { view('read'); let n = 0; clearInterval(timer); timer = setInterval(() => { n = Math.min(64, n + 4); $('#bar').value = n; $('#rp').textContent = `Page ${n} of 64`; if (n === 64) { clearInterval(timer); at = 0; draw(true); } }, 120); }
+$('#sample').onclick = read; $('#up').addEventListener('ui:files', read);
+document.addEventListener('click', e => { const p = e.target.closest('[data-pick]'), d = e.target.closest('[data-do]')?.dataset.do; if (p) return set(p.dataset.pick, 'Chosen by you'); if (d === 'yes') set(ans[ITEMS[at][0]]?.v ?? (ITEMS[at][2] || 'The lease does not say'), 'Checked'); if (d === 'back') { at--; draw(true); } if (d === 'fix') { $('#fx').hidden = false; $('#acts').hidden = true; $('#fv').focus(); $('#fv').select(); } if (d === 'nofix') { $('#fx').hidden = true; $('#acts').hidden = false; $('[data-do=fix]').focus(); }
+  if (e.target.id === 'again') { at = 0; draw(true); } if (e.target.id === 'save') { const b = e.target; b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${I('check')}Saved`; b.setAttribute('aria-disabled', 'true'); b.disabled = false; ui.toast('Summary saved. 4 dates are in the calendar', { kind: 'good' }); } });
+document.addEventListener('submit', e => { e.preventDefault(); const v = $('#fv').value.trim(); if (!v) { $('#fe').hidden = false; $('#fv').setAttribute('aria-invalid', 'true'); $('#fv').focus(); return; } set(v, 'Changed by you'); });
+function start() { clearInterval(timer); ans = {}; const s = ui.state; at = { default: 0, 'hard-to-read': 3, 'papers-disagree': 4, 'not-found': 5, 'all-checked': 9 }[s] ?? 0; if (s === 'upload') view('up'); else if (s === 'reading') { view('read'); $('#bar').value = 28; $('#rp').textContent = 'Page 28 of 64'; } else { if (s === 'all-checked') ans = { cars: { v: '6 spaces', how: 'Chosen by you' } }; draw(); } }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

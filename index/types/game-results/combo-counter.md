@@ -81,3 +81,4 @@ The counter stands on the left below the score with its bar over the full width.
 
 - [Score display](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/score-display.md): One large number that runs up as you collect, with your best score under it.
 - [Streak counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/streak-counter.md) in Badges, ranks and streaks: Days in a row as one big number, the last seven days as dots, and today's button.
+- Alternative to [Damage numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/damage-numbers.md) in Hits, damage and news during a game: The amount jumps off the target at each hit, or adds up to one number above it.

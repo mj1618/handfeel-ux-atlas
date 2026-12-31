@@ -73,3 +73,4 @@ Drag anywhere to turn, with buttons for Walk and Shoot at the bottom. Help the a
 
 - [Lock-on and target frame](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/lock-on-target.md): One press holds a target: brackets around it, its name and life on top, and every hit goes there.
 - [Drag from the button to aim](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/drag-to-aim.md) in Touch controls and ability buttons: Hold an ability and drag: its path appears on the ground. Let go to fire, or drop it on the X.
+- Alternative to [Hit marker](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/hit-marker.md) in Hits, damage and news during a game: A small cross flashes at the aim the moment a shot lands. Its shape says what kind of hit.

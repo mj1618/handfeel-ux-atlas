@@ -77,3 +77,4 @@ Hold a finger on the sheet. The ring is 312 px wide, with 66 px for each brush a
 - [Brush library](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/brush-library.md): A grid of brushes, each shown as a painted stroke. Search by name or narrow it by tag.
 - [Resize the brush on the canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/resize-on-canvas.md): Hold Alt and drag: sideways for size, up for hardness. Or press the bracket keys.
 - [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Pop-up palette at the brush](https://mj1618.github.io/handfeel-ux-atlas/index/types/painting-colours/pop-up-palette.md) in Mixing and choosing colours while painting: Right-click the painting: your last ten colours and a colour ring open at the pen.

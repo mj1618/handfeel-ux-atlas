@@ -78,3 +78,4 @@ Both videos stay side by side, edge to edge, with the bar and the buttons below.
 - [Key positions in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching/key-positions.md): Five still pictures from each video, what changed in each, and one thing to work on.
 - [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md): Play sound or film, with controls, captions and a way back to where you stopped.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- Alternative to [Progress photos with measurements](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/progress-photos-and-measurements.md) in Body scan results: Then and now side by side, or one over the other with a slider, next to what changed.

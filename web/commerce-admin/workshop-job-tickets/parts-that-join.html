@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job route with parts that join</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.fact { display: flex; flex-wrap: wrap; gap: 12px 32px; } .fact div { min-width: 0; } .fact dt { font-size: 13px; color: var(--text-muted); } .fact dd { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.rt { display: grid; grid-template-columns: calc(55% + 40px) 40px minmax(0, 1fr); align-items: stretch; } .rt > * { min-width: 0; } .lanes { display: grid; gap: 20px; } .lane { display: grid; grid-template-columns: 84px minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; } .lane h2 { font-size: var(--fs-16); } .lane h2 small { display: block; font-size: 13px; font-weight: var(--fw-regular); color: var(--text-muted); } .ar { height: 2px; background: var(--line-field); }
+.jn { position: relative; } .jn::before { content: ""; position: absolute; left: 0; width: 50%; top: var(--e); bottom: var(--e); border: 2px solid var(--line-field); border-left: 0; box-sizing: border-box; } .jn::after { content: ""; position: absolute; left: 50%; right: 0; top: calc(50% - 1px); height: 2px; background: var(--line-field); } .aft { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; }
+.nd { display: grid; gap: 2px; width: 100%; min-height: 104px; align-content: center; text-align: left; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font: inherit; cursor: pointer; } .nd:hover { background: var(--wash-1); } .nd b { font-size: var(--fs-16); } .nd .v { font-variant-numeric: tabular-nums; } .nd small { font-size: 13px; line-height: 18px; color: var(--text-muted); } .nd.now { border: 2px solid var(--accent); background: var(--wash-accent); } .nd.short .v { color: var(--bad); font-weight: var(--fw-medium); } .nd[aria-pressed=true] { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent); } .nd.wait { border-style: dashed; } .nd .v .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+.pn { border-top: 1px solid var(--line-press); padding-top: 20px; } .pn h2 { font-size: var(--fs-20); line-height: 28px; } .pn .p { color: var(--text-muted); margin-bottom: 16px; } .sg { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .sg .ui-input { width: 120px; } .sg + .ui-error, .sg + .ui-help { margin-top: 8px; }
+@media (max-width: 760px) { .rt { grid-template-columns: minmax(0, 1fr); } .lanes { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; } .lane { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; } .lane h2 { padding-bottom: 8px; justify-self: start; } .ar { width: 2px; height: 20px; } .nd { padding: 12px; min-height: 116px; align-content: start; } .aft { grid-template-columns: minmax(0, 1fr); justify-items: center; } .aft > div { width: 100%; } .aft .nd { min-height: 84px; } .jn { height: 40px; } .jn::before { left: var(--q); right: var(--q); width: auto; top: 0; bottom: 50%; border: 2px solid var(--line-field); border-top: 0; } .jn::after { left: calc(50% - 1px); right: auto; width: 2px; top: 50%; height: 50%; } .sg .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div></header>
+  <div class="rt" id="rt"></div>
+  <section class="pn" id="pn" aria-live="polite"></section>
+</main>
+<script>
+/* ==== One print job, the same in every option. Example data. ==== */
+const JOB = { no: '2046', name: 'Winter catalogue', who: 'Bellbird Homewares', copies: 2000, due: 'Wed 30 Dec, 12 noon' }, TEAM = ['Dana Whitlock', 'Tomás Ferreira', 'Priya Nair', 'Malik Osei', 'Hannah Boateng'];
+/* start: copies the station begins with; from: the steps whose output it takes. Counts are copies, whatever a sheet holds */
+const STEPS = [
+  { n: 10, st: 'Plates', what: '12 plates: 8 for the inside, 4 for the cover', set: 12, unit: 'plates', from: [] },
+  { n: 20, st: 'Press 1', what: 'Print the inside, 4 colours on both sides, 115 gsm silk', set: 2170, from: [] },
+  { n: 30, st: 'Press 2', what: 'Print the cover, 4 colours on both sides, 250 gsm silk', set: 2160, from: [] },
+  { n: 40, st: 'Laminating', what: 'Matt film on the outside of the cover', from: [30] },
+  { n: 50, st: 'Folding', what: 'Fold the inside to 16 pages A4, three folds', from: [20] },
+  { n: 60, st: 'Stitching', what: 'Cover round the inside, 2 wire stitches, trim to 210 × 297 mm', from: [50, 40] },
+  { n: 70, st: 'Packing', what: 'Boxes of 100, a label on each box', from: [60] },
+];
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (n) => Number(n).toLocaleString('en-AU'), int = (t) => { const s = String(t).replace(/[,\s]/g, ''); return /^\d+$/.test(s) ? Number(s) : NaN; };
+/* Code 39: a scanner can read it */
+const C39 = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', '-': 'nwnnnnwnw', '*': 'nwnnwnwnn' };
+const bars = (t, h = 40) => { let x = 0, d = ''; for (const c of `*${t}*`) { [...C39[c]].forEach((k, i) => { const w = k === 'w' ? 3 : 1; if (i % 2 === 0) d += `M${x} 0h${w}v${h}h-${w}z`; x += w; }); x += 1; } return `<svg class="bc" viewBox="0 0 ${x - 1} ${h}" preserveAspectRatio="none" role="img" aria-label="Barcode ${t}"><path d="${d}" fill="currentColor"/></svg>`; };
+/* got: good copies signed at that step; eta: when it should be through */
+const L = [{ id: 'in', name: 'Inside', sub: '16 pages', s: [{ id: 'a1', st: 'Press 1', got: 2148, set: 2170 }, { id: 'a2', st: 'Folding', got: 2139, eta: '4:10 pm' }] }, { id: 'co', name: 'Cover', sub: '4 pages', s: [{ id: 'b1', st: 'Press 2', got: 2140, set: 2160 }, { id: 'b2', st: 'Laminating', got: 0, eta: '2:30 pm' }] }], AFT = [{ id: 'j', st: 'Stitching', got: 0, eta: '10:30 am tomorrow' }, { id: 'p', st: 'Packing', got: 0, eta: '1 pm tomorrow' }]; let sel = 'b2', NEED = JOB.copies;
+if (ui.state !== 'default') { L[1].s[1].got = ui.state === 'one-part-short' ? 1940 : 2128; sel = 'j'; } if (ui.state === 'finished') { AFT[0].got = 2094; AFT[1].got = 2094; sel = 'p'; }
+const all = () => [...L.flatMap((l) => l.s), ...AFT], node = (id) => all().find((x) => x.id === id), lane = (id) => L.find((l) => l.s.some((x) => x.id === id)), base = () => L.filter((l) => !l.re), end = (l) => l.s[1].got, sum = (l) => end(l) + L.filter((r) => r.re === l.id).reduce((n, r) => n + end(r), 0), late = () => L.filter((l) => !end(l)), joined = () => Math.min(...base().map(sum)), before = (x) => { if (x.id === 'j') return late().length ? 0 : joined(); if (x.id === 'p') return AFT[0].got; const l = lane(x.id), i = l.s.indexOf(x); return i ? l.s[0].got : x.set; };
+const nm = (l) => l.name.toLowerCase(), low = () => base().filter((l) => !late().length && sum(l) < NEED);
+function card(x) { const b = before(x), wait = !x.got && !b, sh = x.id === 'j' && !x.got && low().length; const v = x.got ? `${ui.icon('check', 'sm')}${num(x.got)} good` : wait ? x.id === 'j' ? `Waits for the ${late().map(nm).join(' and the ')}` : 'Not yet' : sh ? `${NEED - joined()} ${nm(low()[0])}s short` : `${num(b)} here`; return `<button class="nd ${x.got ? '' : wait ? 'wait' : 'now'} ${sh ? 'short' : ''}" data-id="${x.id}" aria-pressed="${sel === x.id}"><b>${x.st}</b><span class="v">${v}</span>${x.got || (wait && x.id === 'p') ? '' : `<small>${wait ? 'about' : 'Ready about'} ${wait ? late()[0].s[1].eta : x.eta}</small>`}</button>`; }
+function draw(f) { const lt = late(), j = AFT[0], done = AFT[1].got; $('t').textContent = done ? 'Finished and packed' : j.got ? 'At packing' : lt.length ? `Stitching waits for the ${lt.map(nm).join(' and the ')}` : low().length ? `${NEED - joined()} ${nm(low()[0])}s are missing` : 'Both parts are here: stitch now'; $('sub').textContent = `${JOB.no} ${JOB.name}, ${num(NEED)} copies, due ${JOB.due}`;
+  const n = L.length; $('rt').style.setProperty('--n', n); $('rt').style.setProperty('--e', `calc(${50 / n}% - ${n === 2 ? 5 : 7}px)`); $('rt').style.setProperty('--q', `${50 / n}%`); $('rt').innerHTML = `<div class="lanes">${L.map((l) => `<div class="lane"><h2>${l.name}<small>${l.sub}</small></h2>${card(l.s[0])}<span class="ar"></span>${card(l.s[1])}</div>`).join('')}</div><div class="jn"></div><div class="aft"><div>${card(AFT[0])}</div><span class="ar"></span><div>${card(AFT[1])}</div></div>`;
+  const x = node(sel), b = before(x), sh = x.id === 'j' && !x.got && low().length, l = lane(x.id); const who = l ? `${l.name}, ` : ''; $('pn').innerHTML = x.got ? `<h2>${who}${x.st.toLowerCase()} is signed</h2><p class="p">${num(x.got)} good${b && b > x.got ? `, ${num(b - x.got)} spoiled` : ''}</p>${canUndo(x) ? '<button class="ui-btn" data-a="undo">Take the signature back</button>' : ''}` : !b ? `<h2>${who}${x.st.toLowerCase()} cannot start</h2><p class="p">${x.id === 'j' ? base().map((q) => end(q) ? `${q.name}: ${num(sum(q))} are here` : `${q.name}: at ${q.s.find((y) => !y.got).st.toLowerCase()}, about ${q.s[1].eta}`).join('. ') : `First ${x.id === 'p' ? 'stitching' : l.s[0].st.toLowerCase()} has to sign`}.</p>` : `<h2>${sh ? `Only ${num(joined())} can be stitched` : `Sign ${who.toLowerCase()}${x.st.toLowerCase()}`}</h2><p class="p">${x.id === 'j' ? base().map((q) => `${q.name}: ${num(sum(q))}`).join('. ') : `${num(b)} came in`}. ${num(NEED)} are ordered.</p>${sh ? `<div class="sg"><button class="ui-btn ui-btn--primary" data-a="re">Print ${Math.ceil((NEED - joined()) * 1.3 / 10) * 10} more ${nm(low()[0])}s</button><button class="ui-btn" data-a="less">Stitch ${num(joined())} and tell the customer</button></div>` : `<form class="sg" id="sf" novalidate><div class="ui-field"><label class="ui-label" for="g">Good</label><input class="ui-input ui-input--num" id="g" inputmode="numeric" autocomplete="off" value="${num(b)}"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Sign ${x.st.toLowerCase()}</button></form><p class="ui-help" id="h">Write how many are good. The rest counts as spoiled.</p>`}`; if (f) document.querySelector(f)?.focus(); }
+const canUndo = (x) => { const l = lane(x.id); return x.id === 'p' || (x.id === 'j' ? !AFT[1].got : l && !AFT[0].got && (l.s.indexOf(x) === 1 || !l.s[1].got)); };
+$('rt').addEventListener('click', (e) => { const b = e.target.closest('.nd'); if (b) { sel = b.dataset.id; draw(`[data-id="${sel}"]`); $('pn').scrollIntoView({ block: 'nearest' }); } });
+const follow = () => { const n = all().find((x) => !x.got && before(x)); if (n) sel = n.id; };
+$('pn').addEventListener('submit', (e) => { e.preventDefault(); const x = node(sel), g = int($('g').value), b = before(x), bad = Number.isNaN(g) || !g ? 'Write a whole number' : g > b ? `Only ${num(b)} came in` : ''; if (bad) { $('h').className = 'ui-error'; $('h').textContent = bad; $('g').setAttribute('aria-invalid', 'true'); return $('g').focus(); } x.got = g; follow(); draw(`[data-id="${sel}"]`); ui.settle($('pn')); ui.toast(`${x.st} signed: ${num(g)} good`); });
+$('pn').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'undo') { node(sel).got = 0; return draw('#g'); } const l = low()[0]; if (a === 're') { const n = Math.ceil((NEED - joined()) * 1.3 / 10) * 10, k = L.filter((x) => x.re).length, press = l.s[0].st; L.push({ id: `r${k}`, re: l.id, name: 'Reprint', sub: `${n} ${nm(l)}s`, s: [{ id: `r${k}1`, st: press, got: 0, set: n, eta: '3:15 pm' }, { id: `r${k}2`, st: l.s[1].st, got: 0, eta: '4 pm' }] }); sel = `r${k}1`; draw(`[data-id="${sel}"]`); ui.toast(`A reprint of ${n} ${nm(l)}s is at ${press.toLowerCase()}`); } if (a === 'less') { const was = NEED, now = joined(); NEED = now; draw('#g'); ui.toast(`The job is now ${num(now)} copies. The office tells the customer`, { action: 'Undo', onAction() { NEED = was; draw(); } }); } });
+draw();
+</script>
+</body>
+</html>

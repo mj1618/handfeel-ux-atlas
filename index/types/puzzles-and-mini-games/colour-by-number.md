@@ -81,3 +81,4 @@ Picture over the full width, under it the pots in two rows of four, then Show me
 ## Also consider
 
 - [Memory card game](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/memory-cards.md): Cards lie face down. Turn two at a time and find the pairs in as few turns as you can.
+- Alternative to [Jigsaw puzzle on a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/jigsaw-and-tile-puzzles/jigsaw-board.md) in Jigsaw and tile puzzles: Pieces lie loose around the board. Drag them, press to turn them, and they click together.

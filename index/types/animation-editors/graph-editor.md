@@ -76,3 +76,4 @@ Design on top, graph 300 px high, then the fields. Fine for a correction.
 
 - [Bezier curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/bezier-curve-editor.md): Pull two handles to shape how a movement starts and ends, and copy the four numbers.
 - [Keyframe timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/keyframe-timeline.md): Diamonds in rows mark a value at a moment. The movement between them is filled in.
+- Alternative to [Dope sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/dope-sheet.md) in Hand-drawn animation: Every key is a dot in the row of its part. Drag a box around some and move or stretch them in time.

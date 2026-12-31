@@ -73,6 +73,6 @@ The round field from above: where the arm is, where it stops, and when it gets t
 
 ## Often used with it
 
-[Home upkeep and plant care](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md)
+[Home upkeep and plant care](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md), [Compass, light and noise meters](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=garden-watering-and-plant-health. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-watering-and-plant-health.json

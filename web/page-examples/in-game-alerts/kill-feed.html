@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill feed: who knocked out whom, line by line</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture of the game. All colours come from the tokens. */
+.gw { --v: oklch(from var(--c6) .68 .16 h); --ink: oklch(from var(--text) .22 .02 h); --paper: oklch(from var(--surface) .985 .004 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface));
+  --land: color-mix(in oklab, var(--v) 58%, var(--surface)); --h1: color-mix(in oklab, var(--v) 30%, var(--sky)); --h2: color-mix(in oklab, var(--v) 46%, var(--sky)); --road: color-mix(in oklab, oklch(from var(--c4) .84 .14 h) 26%, var(--surface)); --leaf: color-mix(in oklab, var(--v) 82%, var(--text)); --stone: color-mix(in oklab, var(--text) 45%, var(--sky)); --wall: color-mix(in oklab, var(--surface) 82%, var(--sky));
+  --roof: oklch(from var(--c2) .58 .15 h); --gold: oklch(from var(--c4) .84 .15 h); --red: oklch(from var(--bad) .62 .2 h); --life: oklch(from var(--c6) .78 .19 h); --wood: oklch(from var(--c2) .52 .08 h); --steel: oklch(from var(--surface) .86 .02 h); --blue: oklch(from var(--accent) .68 .14 h); --foe: oklch(from var(--c5) .56 .15 h); --foe2: oklch(from var(--c3) .56 .13 h); --foe3: oklch(from var(--c2) .55 .15 h); }
+.pg { display: grid; grid-template-rows: minmax(420px, 1fr) auto; min-height: 100dvh; } .pg :is(h1, h2, p, ul, ol) { margin: 0; } .pg :is(ul, ol) { padding: 0; list-style: none; }
+.scr { position: relative; isolation: isolate; overflow: hidden; background: var(--sky); color: var(--ink); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.wl { position: absolute; inset: 0; z-index: -1; } .hills { position: absolute; inset: 0 0 auto; width: 100%; height: 50%; } .grd { position: absolute; inset: 49.8% 0 0; background: var(--land); } .grd::before { content: ""; position: absolute; left: 8%; right: 8%; top: 22%; bottom: -30%; border-radius: 50%; background: var(--road); }
+.fig { position: absolute; --u: calc(var(--d) * var(--k) * 1px); left: calc(var(--x) * 100% - 50 * var(--u)); top: calc(var(--y) * 100% - 100 * var(--u)); width: calc(100 * var(--u)); height: calc(104 * var(--u)); padding: 0; border: 0; background: none; color: inherit; font: inherit; } .fig > svg { display: block; width: 100%; height: 100%; overflow: visible; } button.fig { cursor: pointer; } button.fig { outline: 0; } button.fig:focus-visible > svg { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 12px; box-shadow: 0 0 0 4px var(--paper); }
+.fig .bd { transform-box: fill-box; transform-origin: 50% 100%; } .is-hit .bd { animation: hit .3s; } @keyframes hit { 30% { transform: scale(1.18, .78); } 65% { transform: scale(.94, 1.08); } } .is-out .bd { transform: scale(1.3, 0); transition: transform .3s; }
+.flt { position: absolute; z-index: 5; transform: translate(-50%, -100%); padding: 0 10px; border-radius: 99px; background: var(--ink); color: var(--paper); font: 700 var(--fs-16)/1.6 var(--font-ui); white-space: nowrap; pointer-events: none; animation: flt 1.1s var(--ease-out) forwards; } @keyframes flt { 70% { opacity: 1; } 100% { transform: translate(-50%, -100%) translateY(-40px); opacity: 0; } }
+.hud { background: var(--ink); color: var(--paper); } .hud .ui-muted, .dim { color: color-mix(in oklab, var(--paper) 78%, var(--ink)); }
+.scr kbd, .key { display: inline-grid; place-items: center; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 6px; background: var(--paper); color: var(--ink); font: 700 var(--fs-13)/1 var(--font-ui); }
+.gb { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--ink); color: var(--paper); font: 600 var(--fs-16)/1.2 var(--font-ui); cursor: pointer; touch-action: manipulation; } .gb:active { transform: scale(.96); } .scr :is(button, [tabindex]):focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; box-shadow: 0 0 0 7px var(--ink); } .gb > svg { width: 24px; height: 24px; }
+.sm { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: 84px; box-sizing: border-box; padding: 16px; background: var(--surface); text-align: center; } .sm ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; } .sm li { display: grid; justify-items: center; align-content: start; gap: 8px; width: 92px; font-size: var(--fs-14); line-height: 1.35; }
+@media (max-width: 639px) { .sm ul { gap: 14px 8px; } .sm li { width: 104px; } .gb kbd { display: none; } .gb { padding: 0 18px; } .sm .ui-segment { flex-wrap: wrap; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .is-hit .bd { animation: none; } .flt { animation-timing-function: steps(1); } }
+.scr [hidden] { display: none; }
+/* ---- this option ---- */
+.acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.feed { position: absolute; right: 24px; top: 24px; z-index: 4; display: grid; justify-items: end; gap: 6px; max-width: calc(100% - 28px); } .feed li { display: flex; align-items: center; gap: 10px; min-height: 40px; box-sizing: border-box; max-width: 100%; padding: 4px 14px; border-radius: 10px; background: color-mix(in oklab, var(--ink) 88%, transparent); color: var(--paper); font: 600 20px/1.2 var(--font-ui); animation: in .16s var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateX(24px); } } .feed li.is-old { opacity: 0; transition: opacity .4s; }
+.feed .it { flex: none; width: 26px; height: 26px; } .feed .n { display: flex; align-items: center; gap: 7px; min-width: 0; } .feed .n span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .feed .n::before { content: ""; flex: none; width: 11px; height: 11px; background: var(--t); } .t1 { --t: oklch(from var(--blue) .82 .1 h); color: var(--t); } .t1::before { border-radius: 50%; } .t2 { --t: oklch(from var(--gold) .84 .13 h); color: var(--t); } .t2::before { transform: rotate(45deg) scale(.86); } .feed .plus { color: var(--paper); font-weight: 500; }
+.feed li.is-me { background: var(--paper); color: var(--ink); min-height: 56px; font-size: 25px; box-shadow: 0 0 0 3px var(--ink); } .feed .is-me .t1 { --t: oklch(from var(--blue) .45 .13 h); } .feed .is-me .t2 { --t: oklch(from var(--gold) .47 .1 h); } .feed .is-me .plus { color: var(--ink); } .feed .is-me .it { width: 36px; height: 36px; }
+@media (max-width: 639px) { .feed { right: 14px; top: 14px; gap: 4px; } .feed li { gap: 7px; min-height: 34px; padding: 3px 10px; font-size: 15px; } .feed li.is-me { font-size: 16px; min-height: 40px; } .feed .it, .feed .is-me .it { width: 22px; height: 22px; } } @media (prefers-reduced-motion: reduce) { .feed li { animation: none; } }
+</style>
+</head>
+<body>
+<main class="pg gw"><h1 class="ui-sr">Kill feed</h1><section class="scr " id="scr" aria-label="The game"><ol class="feed" id="feed" aria-label="Kill feed"></ol></section>
+<section class="sm"><div class="acts"><button type="button" class="ui-btn" id="me">You knock out somebody</button><button type="button" class="ui-btn" id="out">Somebody gets you</button><button type="button" class="ui-btn" id="many">Five at once</button></div></section></main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), scr = $('.scr');
+/* ---- the place: hills, a field and figures that get larger the nearer they stand. x and y are shares of the picture ---- */
+const world = document.createElement('div'); world.className = 'wl'; scr.prepend(world);
+world.innerHTML = '<svg class="hills" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="930" cy="120" r="46" style="fill:var(--gold)"/><g style="fill:color-mix(in oklab,var(--surface) 70%,var(--sky))"><path d="M180 130a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/><path d="M690 190a18 18 0 0 1 6-34 27 27 0 0 1 50-9 22 22 0 0 1 34 18 13 13 0 0 1 3 25z"/></g><path style="fill:var(--h1)" d="M0 260q150-80 330-20t380-30 490 10v160H0z"/><path style="fill:var(--h2)" d="M0 330q200-60 420-14t420-20 360 10v74H0z"/></svg><div class="grd"></div>';
+const BODY = {
+  pip: '<ellipse rx="34" ry="6" style="fill:color-mix(in oklab,var(--ink) 25%,transparent)"/><g class="bd"><path d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z" style="fill:var(--c,var(--accent))"/><path d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z" style="fill:var(--leaf)"/><g style="fill:var(--paper)"><circle cx="2" cy="-44" r="5"/><circle cx="20" cy="-44" r="5"/></g><path d="M5-29q6 6 12 0" style="fill:none;stroke:var(--paper);stroke-width:3;stroke-linecap:round"/></g>',
+  slime: '<ellipse rx="40" ry="6" style="fill:color-mix(in oklab,var(--ink) 25%,transparent)"/><g class="bd"><path d="M-42-4c-4-34 12-62 42-62s46 28 42 62q-10 6-21 1-10 5-21 0-11 5-21 0-11 5-21-1z" style="fill:var(--c,var(--foe))"/><path d="M-24-44l15 7M24-44l-15 7" style="stroke:var(--ink);stroke-width:5;stroke-linecap:round"/><g style="fill:var(--paper)"><circle cx="-13" cy="-29" r="7"/><circle cx="13" cy="-29" r="7"/></g><g style="fill:var(--ink)"><circle cx="-12" cy="-28" r="3.5"/><circle cx="12" cy="-28" r="3.5"/></g><path d="M-9-13q9 6 18 0" style="fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round"/></g>',
+  crown: '<path d="M-22-60v-26l12 11L0-92l10 17 12-11v26z" style="fill:var(--gold);stroke:var(--ink);stroke-width:3;stroke-linejoin:round"/>',
+  tree: '<path d="M-6 2v-40h12v40z" style="fill:var(--stone)"/><circle cy="-62" r="38" style="fill:var(--leaf)"/>', pine: '<path d="M-5 2v-20h10v20z" style="fill:var(--stone)"/><path d="M-34-14L0-100l34 86z" style="fill:var(--leaf)"/>',
+  mill: '<path d="M-28 2l9-74h38l9 74z" style="fill:var(--wall)"/><path d="M-21-72a21 21 0 0 1 42 0z" style="fill:var(--roof)"/><path d="M-7 2v-20h14V2z" style="fill:var(--ink)"/><path transform="translate(0 -74) rotate(24)" d="M-3-52h15v42H-3zM3 52h-15V10H3zM52-3v15H10V-3zM-52 3v-15h42V3z" style="fill:var(--stone)"/>',
+  board: '<path d="M-24 2l6-60h6l-6 60zM24 2l-6-60h-6l6 60z" style="fill:var(--wood)"/><circle cy="-54" r="40" style="fill:var(--paper);stroke:var(--ink);stroke-width:4"/><circle cy="-54" r="26" style="fill:var(--roof)"/><circle cy="-54" r="11" style="fill:var(--paper)"/>',
+};
+const deep = (y) => .4 + (y - .5) * 2.1;
+function put(el, x, y) { el.X = x; el.Y = y; el.style.setProperty('--x', x); el.style.setProperty('--y', y); el.style.setProperty('--d', (deep(y) * (el.big || 1)).toFixed(3)); el.style.zIndex = Math.round(y * 1000); }
+/* a figure; give it a label and it can be pressed */
+function fig(kind, x, y, { c = '', label = '', big = 1, extra = '' } = {}) { const el = document.createElement(label ? 'button' : 'div'); el.className = 'fig'; if (label) { el.type = 'button'; el.setAttribute('aria-label', label); } el.big = big; if (c) el.style.setProperty('--c', `var(--${c})`); el.innerHTML = `<svg viewBox="-50 -100 100 104" aria-hidden="true">${BODY[kind] || ''}${extra}</svg>`; put(el, x, y); world.append(el); return el; }
+const woods = () => [[.04, .56, 'pine'], [.11, .53, 'tree'], [.22, .515, 'pine'], [.8, .52, 'pine'], [.9, .55, 'tree'], [.97, .6, 'pine']].forEach(([x, y, k]) => fig(k, x, y, { big: 1.5 }));
+new ResizeObserver(() => scr.style.setProperty('--k', clamp(Math.min(scr.clientWidth / 900, scr.clientHeight / 520), .7, 1.35).toFixed(3))).observe(scr); scr.style.setProperty('--k', 1);
+const hitFx = (el) => { el.classList.remove('is-hit'); void el.offsetWidth; el.classList.add('is-hit'); };
+/* short words that rise over a figure */
+function say(el, text, up = 70) { const f = document.createElement('span'); f.className = 'flt'; f.textContent = text; f.style.left = `${el.X * 100}%`; f.style.top = `calc(${el.Y * 100}% - ${up}px * ${deep(el.Y) * el.big} * var(--k))`; world.append(f); f.style.zIndex = 2000; setTimeout(() => f.remove(), 1100); }
+/* one clock for everything; it rests while the demo is paused */
+let onTick = () => {}, was = 0; (function loop(now) { const t = Math.min(.05, (now - was) / 1000 || 0); was = now; if (!hf.paused) onTick(t, now / 1000); requestAnimationFrame(loop); })(0);
+const typing = (e) => e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, select, textarea, dialog'), onButton = (e) => e.target.closest('button') && (e.key === ' ' || e.key === 'Enter');
+/* ---- things in colour, on a 24 grid ---- */
+const p = (d, c, more = '') => `<path d="${d}" style="fill:var(--${c})" ${more}/>`, ic = (s) => `<svg class="it" viewBox="0 0 24 24" aria-hidden="true">${s}</svg>`;
+const IT = { sword: ic(p('M22 2v4L11 17l-4-4L18 2z', 'steel') + p('M5 11l8 8-2 2-3-2-4 4-3-3 4-4-2-3z', 'gold')),
+  bow: ic('<path d="M6 2c14 2 16 14 16 16M6 2L22 18" style="fill:none;stroke:var(--steel);stroke-width:1.2"/><path d="M5 2c12 0 17 6 17 17" style="fill:none;stroke:var(--wood);stroke-width:3.4;stroke-linecap:round"/><path d="M3 21L17 7" style="stroke:var(--gold);stroke-width:2"/>' + p('M20 4l-1 6-5-5z', 'steel')),
+  axe: ic(p('M13 7l3 3L5 22l-3-3z', 'wood') + p('M10 6c2-4 6-5 9-3l3 3c0 4-2 8-6 9l-1-4-4-3z', 'steel')),
+  potion: ic(p('M9 1h6v7l6 9c1 3-1 6-4 6H7c-3 0-5-3-4-6l6-9z', 'steel') + p('M6.5 14h11l2 3.5c.7 2-.5 4-2.5 4H7c-2 0-3.2-2-2.5-4z', 'red') + p('M8 0h8v3H8z', 'wood')) };
+/* ---- this option ---- */
+woods(); const NAMES = [['You', 1], ['Mia', 1], ['Sam', 1], ['Jonas', 2], ['Priya', 2], ['TheOneAndOnlyWindmillNoor', 2]], POS = [[.5, .93], [.2, .62], [.38, .56], [.62, .58], [.8, .64], [.7, .74]];
+const P = Object.fromEntries(NAMES.map(([n, t], i) => [n, Object.assign(fig('pip', ...POS[i], { big: n === 'You' ? 1.5 : 1.35, c: t === 1 ? 'blue' : 'roof' }), { n, t, x0: POS[i][0], i })])), feed = $('#feed'), WAYS = ['sword', 'bow', 'axe', 'potion'], WORD = { sword: 'with a sword', bow: 'with a bow', axe: 'with an axe', potion: 'with a potion', fall: '' };
+const FALL = ic('<path d="M12 2v13M6 10l6 6 6-6" style="fill:none;stroke:currentColor;stroke-width:3"/><path d="M3 21h18" style="stroke:currentColor;stroke-width:3"/>'); const who = (p) => `<b class="n t${p.t}"><span>${p.n}</span></b>`, most = () => (innerWidth < 640 ? 4 : 6);
+/* newest at the bottom; what is about you is larger, light and stays 10 s instead of 6 */
+function line(a, way, b, helper, held) { const me = [a, b, helper].some((p) => p?.n === 'You'), li = document.createElement('li'); li.className = me ? 'is-me' : ''; li.left = me ? 10 : 6; li.innerHTML = a ? who(a) + (helper ? '<span class="plus">+</span>' + who(helper) : '') + IT[way] + who(b) : who(b) + '<span class="plus">fell</span>' + FALL;
+  feed.append(li); while (feed.children.length > most()) (feed.querySelector('li:not(.is-me)') || feed.firstChild).remove(); if (me && !held) ui.say(a ? `${a.n} knocked out ${b.n} ${WORD[way]}` : 'You fell'); }
+function event(a, b, helper) { const way = WAYS[Math.random() * 4 | 0]; if (b.gone) return; if (a) hitFx(a); b.gone = true; b.classList.add('is-out'); setTimeout(() => { b.gone = false; b.classList.remove('is-out'); }, 1800); line(a, way, b, helper); }
+const pick = (t) => { const l = Object.values(P).filter((p) => p.t === t && !p.gone && p.n !== 'You'); return l[Math.random() * l.length | 0]; };
+$('#me').onclick = () => { const b = pick(2); if (b) event(P.You, b); }; $('#out').onclick = () => { const a = pick(2); if (a) event(a, P.You); }; $('#many').onclick = () => { event(P.Mia, P.Jonas); event(P.Priya, P.Sam); event(P.You, P.TheOneAndOnlyWindmillNoor, P.Sam); event(null, P.Mia); event(P.Jonas, P.You); };
+let next = 3, quiet = false; onTick = (t, now) => { if (hf.preview) return; for (const li of [...feed.children]) if ((li.left -= t) < 0) li.remove(); else li.classList.toggle('is-old', li.left < .4); if (!still.matches) Object.values(P).forEach((p) => { if (p.n !== 'You') p.style.setProperty('--x', p.x0 + Math.sin(now * .5 + p.i * 2) * .035); }); if (!quiet && (next -= t) < 0) { next = 2.2 + Math.random() * 2; const s = Math.random() < .5 ? 1 : 2, a = pick(s), b = pick(3 - s); if (b) event(Math.random() < .12 ? null : a, b); } };
+document.addEventListener('ui:state', () => { feed.replaceChildren(); const s = ui.state, o = P.TheOneAndOnlyWindmillNoor; quiet = s === 'quiet'; if (quiet) return; if (s === 'knocked-out') { line(P.Mia, 'axe', P.Priya, null, 1); line(P.Jonas, 'bow', P.You, null, 1); return; }
+  if (s === 'crowded') { line(P.Mia, 'axe', P.Jonas, null, 1); line(P.Priya, 'bow', P.Mia, null, 1); line(P.You, 'potion', P.Priya, P.Sam, 1); line(null, '', P.Sam, null, 1); line(o, 'sword', P.Mia, null, 1); line(P.Jonas, 'axe', P.Sam, null, 1); return; } line(P.Priya, 'bow', P.Mia, null, 1); line(P.Sam, 'axe', o, null, 1); line(P.You, 'sword', P.Jonas, null, 1); });
+</script>
+</body>
+</html>

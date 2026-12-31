@@ -82,3 +82,4 @@ The facts come first and the periods open below them. Each period is a block wit
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - Alternative to [Table as it was on a chosen day](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/whole-table-on-a-chosen-day.md): Pick a day or slide back: the list shows the rows and values of then, or marks what changed since.
+- Alternative to [Old name stays findable](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-of-name-or-owner/old-name-stays-findable.md) in Change of legal name or vehicle owner: Search the old name and get the person under the new one. Names have dates, and the old one can be hidden.

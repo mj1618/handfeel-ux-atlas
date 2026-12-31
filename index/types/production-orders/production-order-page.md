@@ -83,3 +83,4 @@ One column. The main button fills the width under the progress; recording is a b
 - [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
 - [Step-by-step work order](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/shop-floor-work-order.md): One step fills the screen: picture, three lines, and a large button for each piece done.
 - Alternative to [Temperature and time steps (ramp and hold)](https://mj1618.github.io/handfeel-ux-atlas/index/types/production-orders/temperature-and-time-steps.md): Set each step in a table or drag it on the curve; both always show the same program.
+- Alternative to [Job traveller](https://mj1618.github.io/handfeel-ux-atlas/index/types/workshop-job-tickets/job-traveller.md) in Workshop job tickets: One sheet goes with the job: every step in order, with good, spoiled and who signed.

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop-up palette at the brush</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.sv{position:relative;height:150px;border-radius:var(--r-md);cursor:crosshair;touch-action:none;background:linear-gradient(to top,rgb(0 0 0),transparent),linear-gradient(to right,rgb(255 255 255),transparent),var(--hue)}
+.sv:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sv i{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid rgb(255 255 255);box-shadow:0 0 0 1px rgb(0 0 0 / .6);pointer-events:none}
+.hue.rng::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(to right,rgb(255 0 0),rgb(255 255 0),rgb(0 255 0),rgb(0 255 255),rgb(0 0 255),rgb(255 0 255),rgb(255 0 0))}
+.hue.rng::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(to right,rgb(255 0 0),rgb(255 255 0),rgb(0 255 0),rgb(0 255 255),rgb(0 0 255),rgb(255 0 255),rgb(255 0 0))}
+.hue.rng::-webkit-slider-thumb{margin-top:-3px;background:var(--hue);border:3px solid rgb(255 255 255);box-shadow:0 0 0 1px rgb(0 0 0 / .6)}
+.hue.rng::-moz-range-thumb{background:var(--hue);border:3px solid rgb(255 255 255);box-shadow:0 0 0 1px rgb(0 0 0 / .6)}
+.page{max-width:max(360px,min(1240px,calc((100vh - 116px)*1.500 + 48px)))}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:12px}.bar #hint{flex:1;min-width:0}.bar .ui-btn--ghost{margin-left:auto}
+.cur{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px color-mix(in oklab,var(--text) 30%,transparent)}
+.pic{border-radius:var(--r-lg);cursor:crosshair;height:auto;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.wrap{position:relative}
+.pop{position:absolute;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:var(--surface-float);box-shadow:var(--shadow);animation:in .14s var(--ease-out)}
+@keyframes in{from{transform:scale(.85);opacity:0}}
+.rc{position:absolute;width:38px;height:38px;margin:-19px;border-radius:50%;border:0;padding:0;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--text) 25%,transparent);cursor:pointer}
+.rc::after{content:"";position:absolute;inset:-3px}.rc:hover{transform:scale(1.150)}.rc[aria-pressed=true]{box-shadow:0 0 0 2px var(--surface-float),0 0 0 4px var(--accent)}
+.rc:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.ringh{position:absolute;inset:52px;border-radius:50%;cursor:pointer;touch-action:none;background:conic-gradient(rgb(255 0 0),rgb(255 255 0),rgb(0 255 0),rgb(0 255 255),rgb(0 0 255),rgb(255 0 255),rgb(255 0 0));-webkit-mask:radial-gradient(circle,transparent 79px,rgb(0 0 0) 80px);mask:radial-gradient(circle,transparent 79px,rgb(0 0 0) 80px)}
+.ringk{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid rgb(255 255 255);box-shadow:0 0 0 1px rgb(0 0 0 / .6);pointer-events:none}
+.pop .sv{position:absolute;left:97px;top:97px;width:106px;height:106px;border-radius:4px}
+.hs{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.hs:focus-visible~.ringk{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:640px){.pic{border-radius:0;width:calc(100% + 32px);max-width:none;margin:0 -16px}.key{display:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<main class="page"><h1 class="ui-sr">Painting with a pop-up palette</h1>
+<div class="bar"><button class="ui-btn" id="open" data-ui-key="c"><i class="cur" id="cur"></i>Colours <kbd class="ui-kbd key">C</kbd></button><span class="ui-muted" id="hint"></span><button class="ui-btn ui-btn--ghost" id="undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i>Undo</button></div>
+<div class="wrap" id="wrap"><canvas class="pic" id="cv" width="900" height="600" tabindex="0" role="img" aria-label="Painting of a lake in the evening. Arrow keys move the brush, Space puts it down, C opens the colours."></canvas></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+/* colour sums */
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>255*clamp(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055,0,1);
+const toHsv=([r,g,b])=>{r/=255;g/=255;b/=255;const m=Math.max(r,g,b),d=m-Math.min(r,g,b),h=!d?0:m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4;return[h*60,m?d/m:0,m]};
+const toRgb=([h,s,v])=>[5,3,1].map(n=>{const k=(n+h/60)%6;return 255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))});
+const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* the picture: evening at a lake, 900 by 600, painted with short strokes. f changes every colour on its way */
+const INK={sky:[92,140,186],haze:[236,196,156],sun:[250,208,96],hill:[116,130,164],trees:[52,92,80],lake:[104,152,176],field:[200,164,66],house:[182,64,48]};
+const HILL='M0 300C120 250 210 215 330 262S560 330 640 270S830 210 900 250V360H0Z',TREE='M0 330C90 300 180 322 260 330S420 346 520 334S760 300 900 326V372H0Z',LAKE='M0 356H900V470C700 440 420 500 0 452Z',FIELD='M0 446C300 500 640 436 900 462V600H0Z';
+function scene(c,f=q=>q,bands){seed=7;const W=900,H=600,dab=(col,n,box,len,wid,j=14)=>{for(let i=0;i<n;i++){const x=box[0]+rnd()*box[2],y=box[1]+rnd()*box[3],k=(rnd()-.5)*2*j;c.strokeStyle=css(f(col).map(v=>v+k));c.lineWidth=wid*(.6+rnd()*.7);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+len/2,y+(rnd()-.5)*wid,x+len*(.7+rnd()*.6),y+(rnd()-.5)*wid*.6);c.stroke()}};
+ c.lineCap='round';const into=(d,fn)=>{c.save();c.clip(new Path2D(d));fn();c.restore()};
+ if(bands){const N=5;for(let i=0;i<N;i++){c.fillStyle=css(f(mix(INK.sky,INK.haze,i/(N-1))));c.fillRect(0,i*66,W,68)}}
+ else{for(let i=0;i<8;i++){const q=mix(INK.sky,INK.haze,i/7);c.fillStyle=css(f(q));c.fillRect(0,i*42,W,44)}for(let i=0;i<8;i++)dab(mix(INK.sky,INK.haze,i/7),70,[-60,i*42-12,W,60],110,20,9)}
+ c.fillStyle=css(f(INK.sun));c.beginPath();c.arc(640,196,46,0,TAU);c.fill();if(!bands)into('M594 196a46 46 0 1 0 92 0a46 46 0 1 0-92 0',()=>dab(INK.sun,30,[590,150,80,92],30,9,14));
+ into(HILL,()=>{c.fillStyle=css(f(INK.hill));c.fillRect(0,200,W,200);dab(INK.hill,240,[-30,205,W,150],56,13,14)});
+ into(LAKE,()=>{c.fillStyle=css(f(INK.lake));c.fillRect(0,340,W,200);dab(INK.lake,240,[-60,350,W,130],96,8,18);dab(mix(INK.sun,INK.lake,.25),34,[590,372,80,80],44,6,12)});
+ into(TREE,()=>{c.fillStyle=css(f(INK.trees));c.fillRect(0,290,W,90);dab(INK.trees,260,[-10,300,W,66],16,13,16)});
+ into(FIELD,()=>{c.fillStyle=css(f(INK.field));c.fillRect(0,430,W,180);dab(INK.field,420,[-30,440,W,160],48,12,20);dab(mix(INK.field,INK.trees,.45),70,[-30,510,W,90],40,9,14)});
+ c.fillStyle=css(f(INK.house));c.fillRect(196,398,86,62);c.fillStyle=css(f(mix(INK.house,[20,16,24],.55)));c.beginPath();c.moveTo(184,402);c.lineTo(206,364);c.lineTo(272,364);c.lineTo(294,402);c.fill();c.fillStyle=css(f(INK.haze));c.fillRect(214,418,18,18);c.fillRect(246,418,18,42)}
+/* a brush of 13 hairs, so that a stroke looks painted */
+const HAIR=Array.from({length:13},(_,i)=>{const a=i*2.399,r=Math.sqrt((i+.3)/13)*.62;return[Math.cos(a)*r,Math.sin(a)*r,(i*7%13-6)*2.200]});
+function stroke(c,x0,y0,x1,y1,d,col){c.lineCap='round';for(const[x,y,j]of HAIR){c.strokeStyle=css(col.map(v=>v+j));c.lineWidth=d*.42;c.beginPath();c.moveTo(x0+x*d/2,y0+y*d/2);c.lineTo(x1+x*d/2+.01,y1+y*d/2);c.stroke()}}
+/* drawing with mouse, finger, pen, or keys: arrows move, Space puts the brush down and lifts it */
+function surface(cv,o){let p=null,key=null;const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ cv.addEventListener('pointerdown',e=>{if(e.button||o.no?.(e))return;p=at(e);cv.setPointerCapture(e.pointerId);o.down?.(...p,e);o.move(...p,...p)});
+ cv.addEventListener('pointermove',e=>{o.hover?.(...at(e));if(!p)return;const q=at(e);o.move(...p,...q);p=q});
+ const end=()=>{if(p){p=null;o.up?.()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',()=>{if(!p)o.hover?.(null)});
+ cv.addEventListener('blur',()=>{if(key?.on)o.up?.();key=null;o.hover?.(null)});
+ cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d&&e.key!==' '||e.ctrlKey||e.metaKey)return;e.preventDefault();key||={x:cv.width/2,y:cv.height/2,on:false};
+  if(d){const s=cv.width/(e.shiftKey?150:45),x=clamp(key.x+d[0]*s,0,cv.width),y=clamp(key.y+d[1]*s,0,cv.height);if(key.on)o.move(key.x,key.y,x,y);key.x=x;key.y=y}else if(key.on){key.on=false;o.up?.();ui.say('Brush up')}else{key.on=true;o.down?.(key.x,key.y,e);o.move(key.x,key.y,key.x,key.y);ui.say('Brush down')}o.hover?.(key.x,key.y)});
+ return{drop(){p=null}}}
+/* steps back */
+function history(cv,btn){const c=cv.getContext('2d'),S=[];const show=()=>{if(btn)btn.disabled=!S.length};show();return{keep(){const k=document.createElement('canvas');k.width=cv.width;k.height=cv.height;k.getContext('2d').drawImage(cv,0,0);S.push(k);if(S.length>12)S.shift();show()},back(){const k=S.pop();if(k){c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(k,0,0)}show()},clear(){S.length=0;show()}}}
+/* square for strength and lightness, bar for the hue. onset(rgb, finished) */
+function field(sv,bar,onset){let c=[0,0,0];const show=()=>{const h=css(toRgb([c[0],1,1]));sv.style.setProperty('--hue',h);bar.style.setProperty('--hue',h);$('i',sv).style.cssText=`left:${c[1]*100}%;top:${(1-c[2])*100}%`;bar.value=c[0];sv.setAttribute('aria-valuenow',Math.round(c[2]*100));sv.setAttribute('aria-valuetext',`${Math.round(c[1]*100)}% strong, ${Math.round(c[2]*100)}% light`)};
+ const go=(e,end)=>{const r=sv.getBoundingClientRect();c[1]=clamp((e.clientX-r.left)/r.width,0,1);c[2]=1-clamp((e.clientY-r.top)/r.height,0,1);show();onset(toRgb(c),end)};
+ sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);go(e)});sv.addEventListener('pointermove',e=>{if(sv.hasPointerCapture(e.pointerId))go(e)});sv.addEventListener('pointerup',e=>{if(sv.hasPointerCapture(e.pointerId))go(e,true)});
+ sv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();const s=e.shiftKey?.1:.02;c[1]=clamp(c[1]+d[0]*s,0,1);c[2]=clamp(c[2]+d[1]*s,0,1);show();onset(toRgb(c),true)});
+ bar.addEventListener('input',()=>{c[0]=+bar.value;show();onset(toRgb(c))});bar.addEventListener('change',()=>onset(toRgb(c),true));
+ return{set(rgb){const n=toHsv(rgb);if(n[1]<.01||n[2]<.01)n[0]=c[0];c=n;show()}}}
+const cv=$('#cv'),c=cv.getContext('2d'),H=history(cv,$('#undo')),wrap=$('#wrap');
+let col=INK.house,recent=[],pop=null,F=null,pen=[450,300],hold=0,start=null,used=false,byKeys=false;
+const same=(a,b)=>hex(a)===hex(b);
+const touch=matchMedia('(pointer: coarse)');
+function cur(){$('#cur').style.setProperty('--c',css(col));$('#hint').textContent=pop?'Press a colour, or paint on':touch.matches?'Or hold your finger on the painting':'Or right-click the painting'}
+const spot=(i,r)=>{const a=(i/10-.25)*TAU;return`left:${150+Math.cos(a)*r}px;top:${150+Math.sin(a)*r}px`};
+function show(x,y){if(pop)hide();const r=cv.getBoundingClientRect(),w=wrap.getBoundingClientRect(),k=r.width/cv.width;const top=clamp(y*k,innerWidth<640?120:140,Math.max(150,r.height-140));
+ pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Colours');pop.style.left=`clamp(150px,${((x*k+r.left-w.left)/w.width*100).toFixed(2)}%,calc(100% - 150px))`;pop.style.top=top+'px';
+ pop.innerHTML=recent.map((q,i)=>`<button class="rc" data-i="${i}" aria-pressed="${same(q,col)}" aria-label="Used ${i?i+1+' colours ago':'last'}, ${hex(q)}" style="${spot(i,123)};--c:${css(q)}"></button>`).join('')+'<div class="ringh"></div><input class="hs" type="range" min="0" max="360" aria-label="Hue"><i class="ringk"></i><div class="sv" role="slider" tabindex="0" aria-label="Strength and lightness" aria-valuemin="0" aria-valuemax="100"><i></i></div>';
+ wrap.append(pop);const bar=$('.hs',pop),ring=$('.ringh',pop),knob=()=>{const a=(bar.value/360-.25)*TAU;$('.ringk',pop).style.cssText=`left:${150+Math.cos(a)*89}px;top:${150+Math.sin(a)*89}px;background:hsl(${bar.value} 100% 50%)`};
+ F=field($('.sv',pop),bar,rgb=>{col=rgb;used=false;$$('.rc',pop).forEach(b=>b.setAttribute('aria-pressed','false'));knob();cur()});F.set(col);knob();
+ const turn=e=>{const b=ring.getBoundingClientRect(),a=Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2);bar.value=((a/TAU+.25)*360+360)%360;bar.dispatchEvent(new Event('input'))};
+ ring.addEventListener('pointerdown',e=>{ring.setPointerCapture(e.pointerId);turn(e)});ring.addEventListener('pointermove',e=>{if(ring.hasPointerCapture(e.pointerId))turn(e)});
+ pop.addEventListener('click',e=>{const i=e.target.dataset.i;if(i){col=recent[i];hide();ui.say(`Colour ${hex(col)}`)}});
+ pop.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'&&!e.target.dataset.i){e.preventDefault();e.stopPropagation();hide()}const i=e.target.dataset.i,d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(i&&d){e.preventDefault();$$('.rc',pop)[(+i+d+recent.length)%recent.length].focus()}});
+ cur()}
+function hide(){const f=pop?.contains(document.activeElement);pop?.remove();pop=null;cur();if(f)cv.focus({preventScroll:true})}
+const openAt=(x,y,focus)=>{show(x,y);ui.settle(pop,250);if(focus)($('.rc[aria-pressed=true]',pop)||$('.rc',pop)).focus({preventScroll:true})};
+$('#open').onclick=()=>{if(pop){hide();return}openAt(...pen,true)};
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(touch.matches)return;const r=cv.getBoundingClientRect();pen=[(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*900/r.width];openAt(...pen)});
+const S=surface(cv,{down(x,y,e){if(pop)hide();H.keep();start=[x,y];pen=[x,y];byKeys=e.type==='keydown';clearTimeout(hold);if(e.pointerType==='touch'||e.pointerType==='pen')hold=setTimeout(()=>{S.drop();H.back();openAt(...start)},450)},
+ move(a,b,x,y){if(Math.hypot(x-start[0],y-start[1])>14)clearTimeout(hold);stroke(c,a,b,x,y,34,col);pen=[x,y]},
+ up(){clearTimeout(hold);recent=[col,...recent.filter(q=>!same(q,col))].slice(0,10)},hover(x,y){if(x!==null)pen=[x,y]}});
+$('#undo').onclick=()=>H.back();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop)hide()});
+document.addEventListener('ui:state',()=>{const s=ui.state;hide();H.clear();scene(c);col=INK.house;recent=['house','field','lake','sun','trees','hill','sky','haze'].map(k=>INK[k]);recent.push([238,232,220],[70,40,44]);if(s==='first-colours')recent=recent.slice(0,2);
+ if(s==='closed')cur();else requestAnimationFrame(()=>show(s==='at-the-edge'?890:560,s==='at-the-edge'?20:310))});
+</script>
+</body>
+</html>

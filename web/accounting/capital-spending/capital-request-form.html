@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request for a large purchase</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* ---- this option ---- */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; margin-top: var(--sp-6); align-items: start; }
+  .two form { display: grid; gap: var(--sp-8); } .grp { display: grid; gap: var(--sp-5); border: 0; margin: 0; padding: 0; min-width: 0; } .grp > .h { margin-bottom: -8px; }
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) 132px 36px; gap: 8px; margin-bottom: 8px; } .tot { display: flex; justify-content: space-between; padding: 10px 56px 0 12px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
+  .side { position: sticky; top: 24px; display: grid; gap: var(--sp-6); } .side svg { width: 100%; height: auto; display: block; margin-top: 12px; overflow: visible; } .side svg text { font-size: 12px; fill: var(--text-muted); }
+  .ax { stroke: var(--line-press); } .up { stroke: var(--primary); stroke-width: 2.5; fill: none; } .pt { fill: var(--primary); }
+  .who { list-style: none; margin: 8px 0 0; padding: 0; } .who li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .who li.is-off { color: var(--text-muted); }
+  .bar { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } .side { position: static; } #send { display: none; } html:has(.bar:not([hidden])) { --bar-bottom: 84px; } .bar:not([hidden]) { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 24px -16px -48px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .ln { grid-template-columns: minmax(0, 1fr) 108px 40px; } .tot { padding-right: 60px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="edit"><h1>Request a large purchase</h1>
+    <div class="two"><form id="f" novalidate>
+      <div class="grp">
+        <div class="ui-field"><label class="ui-label" for="what">What do you want to buy?</label><input class="ui-input" id="what" aria-describedby="what-e"><p class="ui-error" id="what-e" hidden>Say what it is, such as “Folder-gluer for line 2”.</p></div>
+        <div class="ui-field"><label class="ui-label" for="why">Why now, and what happens if we wait?</label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden>One or two sentences are enough.</p></div></div>
+      <div class="grp"><h2 class="h">What it costs once</h2><div><div id="cost"></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-more="cost"><i data-ui-icon="plus sm"></i>Add a cost</button><p class="ui-error" id="cost-e" hidden>Add the price. A quote or a good guess will do.</p></div><p class="tot"><span>In all</span><span class="ui-num" id="ct"></span></p></div>
+      <div class="grp"><h2 class="h">What it brings in or saves each year</h2><div><div id="gain"></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-more="gain"><i data-ui-icon="plus sm"></i>Add a saving</button></div>
+        <div class="ln"><label for="keep" class="ui-label" style="align-self:center">Less: running costs of the new one</label><input class="ui-input ui-input--num" id="keep" inputmode="numeric"></div><p class="tot"><span>Better off each year</span><span class="ui-num" id="gt"></span></p></div>
+    </form>
+    <aside class="side"><section aria-live="polite"><p class="ui-small ui-muted" id="pl"></p><p class="big" id="pay"></p><p class="ui-small" id="pd"></p><div id="chart"></div></section>
+      <section><h2 class="h">Who has to say yes</h2><ul class="who" id="who"></ul></section>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit" form="f" id="send">Send request</button></aside></div>
+    <div class="bar" id="bar" data-ui-foot><span><b id="bp"></b><br><span class="ui-small ui-muted" id="bc"></span></span><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" form="f">Send request</button></div></div>
+  <section id="sent" hidden style="max-width:560px"></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example figures, not financial advice.</footer>
+<script>
+{
+  /* ---- shared by every option of this type: Fernhill Packaging, a carton maker with 62 people ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), num = (t) => Number(String(t).replace(/[^\d.-]/g, '')) || 0;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const YEARS = [2027, 2028, 2029, 2030, 2031], BUDGET = 300000;
+  /* n name, at place, b bought, l years it lasts, c a new one costs, s state (1 poor, 2 fair, 3 good), r repairs last year, y planned year */
+  const ITEMS = [
+    { id: 'gluer', n: 'Folder-gluer, line 2', at: 'Production hall', b: 2011, l: 15, c: 180000, s: 1, r: 21400, y: 2027 },
+    { id: 'roof', n: 'Warehouse roof, north side', at: 'Warehouse', b: 2001, l: 25, c: 96000, s: 1, r: 9200, y: 2027 },
+    { id: 'van1', n: 'Delivery van 1', at: 'Yard', b: 2019, l: 8, c: 62000, s: 2, r: 4300, y: 2027 },
+    { id: 'fork3', n: 'Forklift 3', at: 'Warehouse', b: 2016, l: 10, c: 48000, s: 2, r: 5900, y: 2027 },
+    { id: 'laptops', n: 'Office laptops, 24 of them', at: 'Office', b: 2023, l: 4, c: 40800, s: 2, r: 1900, y: 2027 },
+    { id: 'air', n: 'Air compressor', at: 'Production hall', b: 2017, l: 10, c: 31000, s: 3, r: 600, y: 2027 },
+    { id: 'printer', n: 'Flatbed printer', at: 'Print room', b: 2018, l: 10, c: 142000, s: 2, r: 8800, y: 2028 },
+    { id: 'van2', n: 'Delivery van 2', at: 'Yard', b: 2020, l: 8, c: 62000, s: 3, r: 1700, y: 2028 },
+    { id: 'wrap', n: 'Stretch wrapper', at: 'Warehouse', b: 2016, l: 12, c: 27500, s: 1, r: 6100, y: 2028 },
+    { id: 'heat', n: 'Heating and cooling, office', at: 'Office', b: 2014, l: 15, c: 88000, s: 2, r: 3900, y: 2029 },
+    { id: 'server', n: 'Server and network', at: 'Office', b: 2024, l: 5, c: 36000, s: 3, r: 0, y: 2029 },
+    { id: 'die', n: 'Die cutter', at: 'Production hall', b: 2015, l: 15, c: 215000, s: 2, r: 7300, y: 2030 },
+    { id: 'fork4', n: 'Forklift 4', at: 'Warehouse', b: 2021, l: 10, c: 48000, s: 3, r: 800, y: 2031 },
+    { id: 'fire', n: 'Fire alarm panel', at: 'Whole building', b: 2016, l: 15, c: 19500, s: 3, r: 300, y: 2031 }
+  ];
+  /* what is bought again after a few years counts again */
+  const times = (i) => YEARS.filter((y) => y >= i.y && (y - i.y) % i.l === 0), sum = (y, l = ITEMS) => l.reduce((t, i) => t + (times(i).includes(y) ? i.c : 0), 0);
+  /* who has to agree: everybody up to the first person whose limit is high enough */
+  const PATH = [{ to: 10000, who: 'Theo Brandt', job: 'Head of production' }, { to: 50000, who: 'Hana Kessler', job: 'Finance lead' }, { to: 250000, who: 'Ludmila Novak', job: 'Managing director' }, { to: Infinity, who: 'The board', job: 'Next meeting 18 February' }];
+  const people = (n) => PATH.slice(0, PATH.findIndex((p) => n <= p.to) + 1), limit = (p) => p.to === Infinity ? 'Any amount' : `Up to ${cash(p.to)}`;
+
+  /* ---- this option ---- */
+  const LIFE = 15, FULL = { what: 'Folder-gluer for line 2', why: 'The old one is 15 years old and stood still for 31 days this year. The insurer wants a new safety guard by June, which is no longer made.', cost: [['Machine, as quoted', 168000], ['Delivery and installation', 12500], ['Training for four people', 5500], ['Old machine sold', -6000]], gain: [['Fewer repairs', 17400], ['Less wasted board', 14600], ['No weekend shifts', 18000]], keep: 5000 };
+  const V = { default: FULL, blank: { what: '', why: '', cost: [['', '']], gain: [['', '']], keep: '' }, 'does-not-pay-back': { what: 'Sprinklers for the warehouse', why: 'The insurer asks for them from July.', cost: [['Sprinklers, fitted', 74000]], gain: [['Lower insurance', 2200]], keep: 2600 }, 'needs-the-board': { ...FULL, what: 'Two folder-gluers, lines 2 and 3', cost: [['Two machines, as quoted', 336000], ['Delivery and installation', 21000]], gain: [['Fewer repairs', 31000], ['Less wasted board', 29000], ['No weekend shifts', 24000]] } }[ui.state] || FULL;
+  const line = (k, [t, n]) => `<div class="ln"><input class="ui-input" value="${esc(t)}" aria-label="${k === 'cost' ? 'What the cost is for' : 'Where the saving comes from'}"><input class="ui-input ui-input--num" inputmode="numeric" value="${n === '' ? '' : n.toLocaleString('en-AU').replace('-', '−')}" aria-label="Amount in dollars"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" type="button" data-del aria-label="Remove this line"><i data-ui-icon="x sm"></i></button></div>`;
+  const val = (t) => num(t.replace('−', '-')), total = (k) => all(`#${k} .ui-input--num`).reduce((t, i) => t + val(i.value), 0);
+  const set = (id, t) => { if (by(id).textContent !== t) by(id).textContent = t; };
+  const curve = (c, g) => {
+    const W = 340, H = 132, top = Math.max(g * LIFE - c, c * .15), y = (v) => 14 + (top - v) / (top + c) * (H - 34), x = (n) => n / LIFE * W, p = c / g;
+    return `<svg viewBox="0 0 ${W} ${H + 8}" role="img" aria-label="Money out and back: down ${cash(c)} at the start, even after ${p.toFixed(1)} years, ahead ${cash(g * LIFE - c)} after ${LIFE} years"><line class="ax" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/><path class="up" d="M0 ${y(-c)}L${W} ${y(g * LIFE - c)}"/><circle class="pt" cx="${x(p)}" cy="${y(0)}" r="5"/><text x="${Math.min(x(p) + 10, W - 60)}" y="${y(0) + 18}">Year ${p.toFixed(1)}</text><text x="8" y="${H + 2}">−${cash(c)}</text><text x="${W}" y="${y(g * LIFE - c) - 8 < 10 ? 10 : y(g * LIFE - c) - 8}" text-anchor="end">+${cash(g * LIFE - c)} by year ${LIFE}</text></svg>`;
+  };
+  const work = () => {
+    const c = total('cost'), g = total('gain') - val(by('keep').value), p = c / g, ok = c > 0 && g > 0 && p <= LIFE;
+    set('ct', cash(c)); set('gt', cash(g)); set('pl', ok ? 'Pays for itself in' : c <= 0 ? 'Payback' : 'By money alone');
+    set('pay', c <= 0 ? 'Add a price' : ok ? `${p.toFixed(1)} years` : 'Does not pay back'); set('pd', c <= 0 ? 'It is worked out while you type.' : ok ? `${cash(c)} once, then ${cash(g)} better off each year.` : 'That can still be right, for safety or because a rule asks for it. Say so in the reason.');
+    by('chart').innerHTML = ok ? curve(c, g) : ''; set('bp', ok ? `${p.toFixed(1)} years` : cash(c)); set('bc', ok ? `to earn back ${cash(c)}` : 'does not pay back');
+    const need = c > 0 ? people(c) : []; by('who').innerHTML = PATH.map((q) => { const on = need.includes(q); return `<li class="${on ? '' : 'is-off'}"><span class="ui-two"><span>${on ? `<b>${q.who}</b>` : q.who}</span><small>${q.job}</small></span><span class="ui-small">${on ? limit(q) : 'Not needed'}</span></li>`; }).join('');
+    return { c, g, p, ok, need };
+  };
+  by('what').value = V.what; by('why').value = V.why; by('keep').value = V.keep === '' ? '' : V.keep.toLocaleString('en-AU'); for (const k of ['cost', 'gain']) by(k).innerHTML = V[k].map((l) => line(k, l)).join('');
+  const f = by('f'); f.addEventListener('input', (e) => { work(); if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); by(e.target.id + '-e').hidden = true; } if (e.target.closest('#cost')) by('cost-e').hidden = true; });
+  f.addEventListener('change', (e) => { const t = e.target; if (t.matches('.ui-input--num') && t.value.trim()) { const s = val(t.value).toLocaleString('en-AU').replace('-', '−'); if (s !== t.value) ui.write(t, s); } });
+  f.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-more]')?.dataset.more, del = e.target.closest('[data-del]');
+    if (more) { by(more).insertAdjacentHTML('beforeend', line(more, ['', ''])); ui.enhance(by(more)); by(more).lastElementChild.querySelector('input').focus(); }
+    if (del) { const row = del.closest('.ln'), box = row.parentElement, next = row.nextElementSibling; row.remove(); work(); ui.toast('Line removed', { action: 'Undo', onAction() { box.insertBefore(row, next); work(); } }); focusOn((next || box.lastElementChild || f)?.querySelector('input, button')); }
+  });
+  const send = () => {
+    const w = work(), bad = [['what', !by('what').value.trim()], ['why', !by('why').value.trim()]].filter(([, b]) => b).map(([id]) => id);
+    for (const id of ['what', 'why']) { const b = bad.includes(id); by(id + '-e').hidden = !b; b ? by(id).setAttribute('aria-invalid', 'true') : by(id).removeAttribute('aria-invalid'); }
+    by('cost-e').hidden = w.c > 0; if (bad.length || w.c <= 0) return (bad.length ? by(bad[0]) : f.querySelector('#cost .ui-input--num')).focus();
+    by('edit').hidden = true; by('sent').hidden = false;
+    by('sent').innerHTML = `<h1 tabindex="-1">Sent to ${w.need[0].who}</h1><p style="margin-top:8px">${esc(by('what').value)}, ${cash(w.c)}${w.ok ? `, earned back in ${w.p.toFixed(1)} years` : ''}.</p><ol class="ui-timeline" style="margin:24px 0">${`<li class="is-done"><span>You asked</span><time>28 December</time></li>`}${w.need.map((p, i) => `<li class="${i ? 'is-next' : 'is-now'}">${i ? `<span>${p.who}</span>` : `<b>${p.who}</b>`}<time>${i ? p.job : 'Usually answers within 2 days'}</time></li>`).join('')}<li class="is-next"><span>You can order</span></li><li class="is-next"><span>Looked at again</span><time>A year after it runs</time></li></ol><button class="ui-btn" type="button" id="back">Take it back and change it</button>`;
+    focusOn(by('sent').querySelector('h1')); scrollTo(0, 0); ui.settle(by('sent'));
+  };
+  f.addEventListener('submit', (e) => { e.preventDefault(); send(); });
+  by('sent').addEventListener('click', (e) => { if (e.target.id === 'back') { by('sent').hidden = true; by('edit').hidden = false; by('what').focus(); } });
+  work(); if (ui.state === 'sent') send(); if (ui.state === 'missing') { by('what').value = by('why').value = ''; send(); }
+}
+</script>
+</body>
+</html>

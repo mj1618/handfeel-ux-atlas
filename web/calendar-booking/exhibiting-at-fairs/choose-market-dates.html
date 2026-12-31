@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose market dates: one application for a whole season</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-12); align-items: start; } .ms { display: grid; gap: var(--sp-6); } .mo { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-4); align-items: start; } .mo h2 { font-size: var(--fs-16); line-height: 24px; padding-top: var(--sp-3); } .ds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+  .d { display: grid; align-content: center; justify-items: center; min-height: 68px; padding: var(--sp-2) 2px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .d b { font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; } .d span { font-size: 12px; line-height: 16px; color: var(--text-muted); text-align: center; } .d:hover { border-color: var(--text); } .d[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .d[aria-pressed="true"] span { color: inherit; } .d.few span { color: var(--warn); } .d.few[aria-pressed="true"] span { color: inherit; } .d.shut { border-color: transparent; background: var(--surface-2); cursor: default; }
+  .sum { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); } .sum h2 { font-size: var(--fs-24); line-height: 32px; } .quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ans { display: grid; gap: var(--sp-8); max-width: 680px; } .ans h1 { font-size: var(--fs-24); line-height: 32px; } .ans .ds { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } .tag { padding: var(--sp-2); text-align: center; border-radius: var(--r-md); background: var(--surface-2); font-variant-numeric: tabular-nums; }
+  .foot { display: none; }
+  @media (max-width: 860px) { .foot:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); position: sticky; bottom: 0; margin: 0 -16px; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .sum { position: static; } }
+  @media (max-width: 640px) { .mo { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .mo h2 { padding: 0; } .ds { gap: 6px; } .d span { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="app">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Which Sundays do you want?</h1></div><p class="ui-pagehead__lead">Riverside Market, February to June 2027, 8 am to 1 pm. Coffee stalls: 3 a day.</p></header>
+  <div class="cols"><div class="ms"><div class="quick"><button class="ui-btn ui-btn--sm" id="all">All free Sundays</button><button class="ui-btn ui-btn--sm" id="alt">Every second one</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="none" hidden>Clear</button></div><div class="ms" id="ms"></div></div>
+  <aside class="sum" aria-label="Your application"><h2 id="n" aria-live="polite"></h2><div class="ui-field"><label class="ui-label" for="sz">Stall</label><span class="ui-select"><select id="sz"><option value="65">3 by 3 m, $65 a day</option><option value="110">6 by 3 m, $110 a day</option></select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="pw"><span>Power, $10 a day</span></label><dl class="ui-totals" id="tot"></dl><button class="ui-btn ui-btn--primary ui-btn--block" id="go"></button><p class="ui-small ui-muted">You pay for a day only once it is confirmed.</p></aside></div>
+  <div class="foot" id="foot" data-ui-foot hidden><b id="fn"></b><button class="ui-btn" id="down">See the cost</button></div>
+</main>
+<main class="ui-page" id="res" hidden><div class="ans" id="an"></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const FREE = { '2027-02-07': 1, '2027-02-14': 0, '2027-02-21': 2, '2027-02-28': 2, '2027-03-07': 1, '2027-03-14': 3, '2027-03-21': 2, '2027-03-28': -1, '2027-04-04': 2, '2027-04-11': 2, '2027-04-18': 3, '2027-04-25': -1, '2027-05-02': 3, '2027-05-09': 0, '2027-05-16': 1, '2027-05-23': 3, '2027-05-30': 3, '2027-06-06': 3, '2027-06-13': 2, '2027-06-20': 3, '2027-06-27': 3 };
+const WHY = { '2027-03-28': 'Easter, no market', '2027-04-25': 'Anzac Day, no market' }, KEYS = Object.keys(FREE); let on = new Set(), sent = null, seen = false;
+const say = k => { const f = FREE[k]; return f < 0 ? 'No market' : f === 0 ? 'Waiting list' : f === 1 ? '1 left' : `${f} left`; };
+function cal() { const by = {}; KEYS.forEach(k => (by[k.slice(0, 7)] ??= []).push(k)); $('#ms').innerHTML = Object.entries(by).map(([m, ks]) => `<section class="mo"><h2>${D.MONTHS[+m.slice(5) - 1]}</h2><div class="ds">${ks.map(k => FREE[k] < 0 ? `<div class="d shut" title="${WHY[k]}"><b class="ui-muted">${+k.slice(8)}</b><span>${WHY[k].split(',')[0]}</span></div>` : `<button class="d${FREE[k] === 1 ? ' few' : ''}" type="button" data-k="${k}" aria-pressed="false" aria-label="Sunday ${day(k)}, ${say(k)}"><b>${+k.slice(8)}</b><span>${say(k)}</span></button>`).join('')}</div></section>`).join(''); }
+function draw() {
+  $$('.d[data-k]').forEach(b => b.setAttribute('aria-pressed', on.has(b.dataset.k))); const n = on.size, w = [...on].filter(k => FREE[k] === 0).length, sure = n - w, a = +$('#sz').value, p = $('#pw').checked ? 10 : 0;
+  $('#n').textContent = n ? plural(n, 'Sunday') : 'No Sunday yet'; $('#none').hidden = !n; $('#go').textContent = n ? `Apply for ${plural(n, 'Sunday')}` : 'Apply';
+  $('#foot').hidden = !n || seen; $('#fn').textContent = plural(n, 'Sunday');
+  $('#tot').innerHTML = `${sure ? `<dt>${plural(sure, 'day')} at ${ui.money(a + p).slice(0, -3)}</dt><dd>${ui.money(sure * (a + p), '')}</dd>` : ''}${w ? `<dt>${plural(w, 'day')} on the waiting list</dt><dd>0.00</dd>` : ''}<div class="ui-totals__sum"><dt>If all are confirmed</dt><dd>${ui.money(sure * (a + p), '')}</dd></div>`;
+}
+$('#ms').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; on.has(k) ? on.delete(k) : on.add(k); draw(); });
+$('#ms').addEventListener('keydown', e => { const bs = $$('.d[data-k]'), i = bs.indexOf(e.target), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (i < 0 || !d) return; e.preventDefault(); bs[i + d]?.focus(); });
+$('#all').onclick = () => { on = new Set(KEYS.filter(k => FREE[k] > 0)); draw(); }; $('#alt').onclick = () => { on = new Set(KEYS.filter(k => FREE[k] > 0).filter((k, i) => i % 2 === 0)); draw(); }; $('#none').onclick = () => { const was = new Set(on); on.clear(); draw(); $('#all').focus(); ui.toast('Cleared', { action: 'Undo', onAction() { on = was; draw(); } }); };
+$('#down').onclick = () => { $('.sum').scrollIntoView({ block: 'end' }); $('#sz').focus({ preventScroll: true }); }; new IntersectionObserver(([x]) => { seen = x.isIntersecting; $('#foot').hidden = !on.size || seen; }, { threshold: .4 }).observe($('.sum'));
+$('#sz').onchange = draw; $('#pw').onchange = draw;
+$('#go').onclick = () => { if (!on.size) { ui.toast('Press at least one Sunday first', { kind: 'warn' }); $('.d[data-k]').focus(); return; } sent = 'wait'; result(true); };
+const tags = ks => `<div class="ds">${ks.map(k => `<span class="tag">${day(k, false)}</span>`).join('')}</div>`;
+function result(focus) {
+  $('#app').hidden = true; $('#res').hidden = false; const ks = KEYS.filter(k => on.has(k)), wl = ks.filter(k => FREE[k] === 0), ok = ks.filter(k => FREE[k] > 0), a = +$('#sz').value + ($('#pw').checked ? 10 : 0), one = ok.slice(0, 4), later = ok.slice(4);
+  $('#an').innerHTML = sent === 'yes' ? `<div class="ui-stack"><h1 id="rh" tabindex="-1">${plural(ok.length, 'Sunday')} confirmed</h1><p>Pay for the first ${one.length} by 15 January, then month by month.</p><button class="ui-btn ui-btn--primary" id="pay" style="justify-self:start">Pay ${ui.money(one.length * a)}</button></div><section class="ui-stack ui-stack--sm"><h2 class="h2">To pay now</h2>${tags(one)}</section>${later.length ? `<section class="ui-stack ui-stack--sm"><h2 class="h2">Confirmed, to pay later</h2>${tags(later)}</section>` : ''}${wl.length ? `<section class="ui-stack ui-stack--sm"><h2 class="h2">Waiting list</h2>${tags(wl)}<p class="ui-small ui-muted">We text you when a place comes free. You then have a day to say yes.</p></section>` : ''}` : `<div class="ui-stack"><h1 id="rh" tabindex="-1">You applied for ${plural(ks.length, 'Sunday')}</h1><p>The market answers within 3 days, for each Sunday on its own.</p><button class="ui-btn" id="back" style="justify-self:start">Change the dates</button></div>${tags(ks)}`;
+  if (focus) { $('#rh').focus(); scrollTo(0, 0); ui.settle($('#an')); }
+}
+$('#an').addEventListener('click', e => { if (e.target.id === 'back') { $('#res').hidden = true; $('#app').hidden = false; $('#go').focus(); } if (e.target.id === 'pay') { e.target.className = 'ui-btn ui-btn--done'; e.target.innerHTML = `${I('check')}Paid`; e.target.setAttribute('aria-disabled', 'true'); e.target.id = 'paid'; } });
+function start() { const s = ui.state; sent = null; on = new Set(s === 'chosen' || s === 'applied' || s === 'answered' ? ['2027-02-07', '2027-02-21', '2027-03-07', '2027-03-21', '2027-04-04', '2027-04-18', '2027-05-09'] : []); $('#res').hidden = true; $('#app').hidden = false; cal(); draw(); if (s === 'applied') { sent = 'wait'; result(); } if (s === 'answered') { sent = 'yes'; result(); } }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge board with orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.gm { max-width: 1240px; margin: 0 auto; padding: 16px 24px 24px; } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .top h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.015em; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .st { margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; } .st b { font-size: 20px; font-weight: 600; }
+.wrap { position: relative; } .won { position: absolute; z-index: 9999; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 12px; width: max-content; max-width: 92%; padding: 24px 32px; text-align: center; font-size: 16px; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); } .won[hidden] { display: none; } .won b { font-size: 24px; line-height: 32px; font-weight: 600; } .won p { margin: 0; }
+@media (max-width: 640px) { .gm { padding: 12px 16px 16px; } .top h1 { font-size: 20px; line-height: 28px; } .gm { min-height: 100dvh; display: flex; flex-direction: column; } .gm > .wrap, .gm > .play { width: 100%; margin-block: auto; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+.gm { max-width: 1040px; } .art { --h: var(--c1); display: block; width: 100%; height: 100%; } .art .b { fill: var(--h); } .art .d { fill: color-mix(in oklab, var(--h) 60%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--h) 40%, var(--surface)); } .art .s { fill: none; stroke: var(--h); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--h) 60%, var(--text)); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.play { display: grid; grid-template-columns: minmax(0, min(600px, calc(100dvh - 190px))) 300px; gap: 16px 32px; justify-content: center; margin-top: 16px; } .gm .top { width: 100%; max-width: calc(min(600px, 100dvh - 190px) + 332px); margin: 0 auto; } .play h2 { margin: 0 0 8px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.bo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 6px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--text) 14%, var(--surface)); user-select: none; -webkit-user-select: none; } .c { position: relative; aspect-ratio: 1; min-width: 0; padding: 8%; border: 0; border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; outline: 0; } .c.has { cursor: grab; touch-action: none; } .c .lv { position: absolute; right: 6px; bottom: 2px; font-size: 13px; font-weight: 600; } .c .art { pointer-events: none; }
+.c.sel { box-shadow: inset 0 0 0 3px var(--text); } .c.twin { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .c.over { box-shadow: inset 0 0 0 4px var(--accent); } .c:focus-visible { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--accent); z-index: 2; } .c.held { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--text); } .c.pop .art { animation: pop .3s var(--ease-spring); } @keyframes pop { from { transform: scale(.4); } } .c.away .art, .c.away .lv { visibility: hidden; } .c .want { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--surface); } .want svg { width: 14px; height: 14px; } .c.src { background: var(--strong); color: var(--on-strong); cursor: pointer; display: grid; place-items: center; } .src .ui-icon { width: 46%; height: 46%; }
+.orders { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; } .orders li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 88px; } .need { display: flex; gap: 8px; } .need span { position: relative; width: 56px; height: 56px; } .need .want { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--surface); } .pay { font-size: 16px; font-weight: 600; } .orders li.ok { border-color: var(--accent); background: var(--wash-accent); }
+.info { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; min-height: 64px; } .info .art { width: 56px; height: 56px; } .info b { font-size: 16px; } .info p { margin: 0; } .ghost { position: fixed; z-index: 99; left: 0; top: 0; translate: -50% -50%; pointer-events: none; }
+@media (max-width: 860px) { .c { padding: 5% 14% 14% 5%; } .c.src { padding: 0; } .c .lv { right: 4px; bottom: 0; } .c .want { left: 2px; top: 2px; width: 16px; height: 16px; } .play { display: flex; flex-direction: column; gap: 12px; margin: 12px auto 0; max-width: 560px; } .play h2 { display: none; } .ord { order: -1; } .orders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .orders li { padding: 8px 10px; grid-template-columns: minmax(0, 1fr); gap: 6px; min-height: 0; align-content: start; } .need span { width: 40px; height: 40px; } .orders .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Merge board</h1><p class="st" id="st"></p></header>
+  <div class="play"><div class="bo" id="bo" role="group" aria-label="Board, 6 by 6"></div><section class="ord"><h2>Orders</h2><ul class="orders" id="orders"></ul></section><div class="info" id="info" aria-live="polite"></div></div>
+</main>
+<script>
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, wait = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.min(ms, 30) : ms));
+/* the same board every time the page opens; after that, chance */
+let seed = 7; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, any = (n) => Math.floor(rnd() * n), shuffle = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = any(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+const ART = {
+  stick: '<path class="s" d="M14 52 50 12"/><path class="t" d="M32 32l-9-7M40 23l8 3"/>',
+  wood: '<path class="b" d="M8 38 40 12l14 14-32 26z"/><ellipse class="l" cx="15" cy="45" rx="9" ry="9"/><circle class="t" cx="15" cy="45" r="4"/><path class="t" d="M28 34l14-11"/>',
+  plank: '<path class="b" d="M8 26 44 10l12 7-36 17z"/><path class="d" d="M8 26l12 8v7L8 33zM20 34l36-17v7L20 41z"/><path class="b" d="M8 42l12 8 36-17v7L20 57 8 49z"/>',
+  box: '<path class="b" d="M8 24h48v30H8z"/><path class="d" d="M8 24c0-10 6-14 12-14h24c6 0 12 4 12 14zM29 28h6v10h-6z"/>',
+  bed: '<path class="d" d="M4 40h56v8H4zM6 48h5v10H6zM53 48h5v10h-5z"/><path class="b" d="M4 30h56v12H4z"/><path class="l" d="M6 22h18v10H6z"/>',
+  house: '<path class="b" d="M12 30h40v28H12z"/><path class="d" d="M32 6 60 32H4zM27 40h10v18H27z"/>',
+  stone: '<path class="b" d="M10 44 16 24l16-10 18 8 6 20-12 12H20z"/><path class="l" d="M16 24l16-10 6 14-14 8z"/><path class="d" d="M38 28l12-6 6 20-12 12z"/>',
+  brick: '<path class="b" d="M6 16h52v32H6z"/><path class="t" style="stroke:var(--surface)" d="M6 32h52M24 16v16M42 32v16M42 16v0M16 32v16"/>',
+  pot: '<path class="b" d="M8 22h48v20c0 9-6 14-14 14H22c-8 0-14-5-14-14z"/><path class="d" d="M4 16h56v8H4z"/>',
+  mill: '<path class="b" d="M24 26h16l6 32H18z"/><path class="t" style="stroke-width:5" d="M32 26 12 8M32 26 52 8M32 26 14 44M32 26l18 18"/><circle class="d" cx="32" cy="26" r="4"/>'
+};
+/* two lines of things. Two of the same make the next one */
+const LINE = { wood: ['--c2', [['stick', 'Stick'], ['wood', 'Log'], ['plank', 'Plank'], ['box', 'Crate'], ['bed', 'Bed'], ['house', 'House']]], stone: ['--c1', [['stone', 'Stone'], ['brick', 'Brick'], ['pot', 'Pot'], ['mill', 'Mill']]] };
+const name = (t) => LINE[t.f][1][t.l][1], last = (t) => t.l === LINE[t.f][1].length - 1, art = (t) => `<svg class="art" style="--h:var(${LINE[t.f][0]})" viewBox="0 0 64 64" aria-hidden="true">${ART[LINE[t.f][1][t.l][0]]}</svg>`, same = (a, b) => a && b && a.f === b.f && a.l === b.l, T = (s) => ({ f: s[0] === 'w' ? 'wood' : 'stone', l: +s[1] - 1 });
+const N = 6, SRC = 14, bo = $('#bo'); let B, orders, coins, sel = null, held = null, cur = SRC, pop = null; const POOL = ['w4', 's2 w3', 's3', 'w5', 's4', 'w4 s3', 's2 s3'];
+const free = (from) => B.map((t, i) => (t || i === SRC ? null : i)).filter((i) => i !== null).sort((a, b) => dist(a, from) - dist(b, from))[0], dist = (a, b) => Math.hypot((a % N) - (b % N), Math.floor(a / N) - Math.floor(b / N));
+const ready = (o) => { const used = []; return o.need.every((n) => { const i = B.findIndex((t, k) => same(t, n) && !used.includes(k)); used.push(i); return i >= 0; }) && used; };
+bo.innerHTML = Array.from({ length: N * N }, (_, i) => `<button type="button" class="c" data-i="${i}"></button>`).join('');
+function draw() {
+  const wanted = new Set(orders.flatMap((o) => o.need.map((n) => B.findIndex((t) => same(t, n))))), s = sel !== null ? B[sel] : null;
+  $$('.c', bo).forEach((e, i) => { const t = B[i], src = i === SRC; e.className = `c${src ? ' src' : t ? ' has' : ''}${i === sel ? ' sel' : s && same(s, t) && !last(t) ? ' twin' : ''}${i === held ? ' held' : ''}${pop === i ? ' pop' : ''}`; e.tabIndex = i === cur ? 0 : -1; const h = src ? ui.icon('plus') : t ? `${art(t)}<span class="lv">${t.l + 1}</span>${wanted.has(i) ? `<span class="want">${ui.icon('check')}</span>` : ''}` : ''; if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } e.setAttribute('aria-label', src ? 'New part' : `Row ${Math.floor(i / N) + 1}, column ${(i % N) + 1}: ${t ? `${name(t)}, level ${t.l + 1}${wanted.has(i) ? ', wanted' : ''}` : 'empty'}`); });
+  pop = null; $('#st').innerHTML = `<b>${coins}</b> coins`;
+  $('#orders').innerHTML = orders.map((o, k) => { const r = ready(o); return `<li class="${r ? 'ok' : ''}"><div class="need">${o.need.map((n) => `<span role="img" aria-label="${name(n)}${B.some((t) => same(t, n)) ? ', you have it' : ''}">${art(n)}${B.some((t) => same(t, n)) ? `<i class="want">${ui.icon('check')}</i>` : ''}</span>`).join('')}</div>${r ? `<button class="ui-btn ui-btn--primary" data-give="${k}">Hand over, +${o.pay}</button>` : `<span class="pay">${o.pay} coins</span>`}</li>`; }).join('');
+  const full = free(0) === undefined; $('#info').innerHTML = s ? `${art(s)}<div><b>${name(s)}</b><p>${last(s) ? 'The last of its line' : `Two make a ${name({ ...s, l: s.l + 1 }).toLowerCase()}`}</p></div><button class="ui-btn" id="sell">Sell for ${worth(s)}</button>` : full ? `<svg class="ui-icon" style="margin:auto"></svg><div><b>The board is full</b><p>Merge two of the same, or press one to sell it.</p></div>` : `<p style="grid-column:1/-1">Drag a thing onto its twin. Press <b>+</b> for a new part.</p>`; if (full && !s) $('#info svg').outerHTML = ui.icon('info');
+}
+const worth = (t) => 2 ** t.l;
+function part() { const i = free(SRC); if (i === undefined) { sel = null; draw(); ui.toast('The board is full. Merge or sell something first'); return; } B[i] = { f: rnd() < 0.62 ? 'wood' : 'stone', l: rnd() < 0.85 ? 0 : 1 }; pop = i; sel = null; draw(); ui.say(`${name(B[i])}, row ${Math.floor(i / N) + 1}, column ${(i % N) + 1}`); }
+function put(a, b) { if (a === b || b === SRC || b === null) { draw(); return; } const x = B[a], y = B[b]; if (same(x, y) && !last(x)) { B[b] = { f: x.f, l: x.l + 1 }; B[a] = null; pop = b; sel = b; ui.say(`${name(B[b])} made`); } else { B[b] = x; B[a] = y; sel = b; if (y) ui.say(last(x) && same(x, y) ? 'Nothing comes after this one' : 'Changed places'); } cur = b; draw(); }
+const back = () => { const o = [[...B], [...orders], coins, sel]; return () => { [B, orders, coins, sel] = o; draw(); }; };
+let d = null, just = false; const cellOf = (x, y) => { const e = document.elementFromPoint(x, y)?.closest('.c'); return e ? +e.dataset.i : null; }, hot = (i) => $$('.c', bo).forEach((e, k) => e.classList.toggle('over', k === i && k !== SRC));
+bo.addEventListener('pointerdown', (e) => { const c = e.target.closest('.c.has'); if (!c || e.button || d) return; d = { i: +c.dataset.i, x: e.clientX, y: e.clientY, id: e.pointerId }; });
+addEventListener('pointermove', (e) => { if (!d || d.id !== e.pointerId) return; if (!d.g) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return; sel = d.i; held = null; draw(); d.g = document.createElement('div'); d.g.className = 'ghost'; const w = bo.clientWidth / N; d.g.style.width = d.g.style.height = w + 'px'; d.g.innerHTML = art(B[d.i]); document.body.append(d.g); $(`[data-i="${d.i}"]`, bo).classList.add('away'); } d.g.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; const c = cellOf(e.clientX, e.clientY); hot(c === d.i ? null : c); });
+const end = (e) => { if (!d || d.id !== e.pointerId) return; const o = d; d = null; if (!o.g) return; o.g.remove(); just = true; setTimeout(() => { just = false; }); put(o.i, e.type === 'pointerup' ? cellOf(e.clientX, e.clientY) : null); }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
+bo.addEventListener('click', (e) => { const c = e.target.closest('.c'); if (!c || just) return; const i = +c.dataset.i; cur = i; if (i === SRC) { part(); return; } if (sel !== null && sel !== i && (same(B[sel], B[i]) || !B[i])) { put(sel, i); return; } sel = sel === i || !B[i] ? null : i; draw(); });
+bo.addEventListener('keydown', (e) => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key], i = +e.target.dataset.i; if (k) { e.preventDefault(); const n = i + k; if (n < 0 || n >= N * N || (Math.abs(k) === 1 && Math.floor(n / N) !== Math.floor(i / N))) return; cur = n; $$('.c', bo).forEach((c, j) => { c.tabIndex = j === n ? 0 : -1; }); $(`[data-i="${n}"]`, bo).focus(); } if (e.key === 'Escape' && sel !== null) { sel = null; draw(); } });
+$('#info').addEventListener('click', (e) => { if (e.target.id !== 'sell') return; const u = back(), t = B[sel], n = worth(t); cur = sel; coins += n; B[sel] = null; sel = null; draw(); $(`[data-i="${cur}"]`, bo).focus(); ui.toast(`${name(t)} sold for ${many(n, 'coin')}`, { action: 'Undo', onAction: u }); });
+$('#orders').addEventListener('click', (e) => { const b = e.target.closest('[data-give]'); if (!b) return; const u = back(), o = orders[b.dataset.give], r = ready(o); r.forEach((i) => { B[i] = null; }); coins += o.pay; orders = orders.filter((x) => x !== o); orders.push(mk(POOL[any(POOL.length)])); sel = null; draw(); ui.settle($('#orders')); $(`[data-i="${cur}"]`, bo).focus(); ui.toast(`Handed over for ${o.pay} coins`, { action: 'Undo', onAction: u }); });
+const mk = (s) => { const need = s.split(' ').map(T); return { need, pay: need.reduce((a, t) => a + 5 * 2 ** t.l, 0) }; };
+const S = ui.state, fill = (o) => { B = Array(N * N).fill(null); Object.entries(o).forEach(([i, t]) => { B[i] = T(t); }); }; coins = 85; orders = ['w5', 's3 w3'].map(mk);
+fill(S === 'just-begun' ? { 8: 'w1', 13: 'w1', 20: 's1' } : { 1: 's1', 2: 'w4', 6: 'w1', 8: 'w3', 9: 'w4', 13: 'w2', 15: 's1', 16: 's2', 19: 'w1', 20: 's2', 21: 'w3', 26: 'w2', 28: 's1' }); if (S === 'order-ready') B[22] = T('w5'); if (S === 'thing-chosen' || S === 'default') sel = 2; if (S === 'thing-chosen') sel = 16;
+if (S === 'board-full') { const l = ['w1', 's1', 'w2', 's2', 'w3', 's3', 'w4', 's4', 'w5']; B = B.map((t, i) => (i === SRC ? null : t || T(l[(i * 4 + Math.floor(i / 6)) % 9]))); } draw();
+</script>
+</body>
+</html>

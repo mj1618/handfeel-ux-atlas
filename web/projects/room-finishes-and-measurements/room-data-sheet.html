@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room data sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.sw { flex: none; width: 20px; height: 20px; border-radius: var(--r-sm); border: 1px solid var(--line-field); background: var(--c, transparent); } .sw.none { background: none; border-style: dashed; }
+.cols { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 40px; align-items: start; } .cols > * { min-width: 0; } .main { display: grid; gap: 24px; } .main > * { min-width: 0; }
+.rooms .ui-list__row { min-height: 40px; } .goto { display: none; }
+.box { display: grid; gap: 6px; } .walls { display: flex; gap: 2px; } .p { position: relative; display: grid; place-items: center; min-width: 58px; border: 1px solid var(--line-field); background: var(--c, transparent); font: inherit; padding: 4px; cursor: pointer; } .p.un { border-style: dashed; } .p > span { background: var(--surface); color: var(--text); border-radius: var(--r-sm); padding: 2px 6px; font-size: 13px; line-height: 18px; max-width: 100%; } .p[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 1; } .walls .p { height: 150px; } .cap .p { height: 52px; width: 100%; } .p[disabled] { cursor: default; }
+.rows { border-top: 1px solid var(--line-press); } .rw { display: grid; grid-template-columns: 104px minmax(0, 1fr) 132px 72px; gap: 16px; align-items: center; min-height: 52px; padding: 6px 8px; border-bottom: 1px solid var(--line); } .rw.on { background: var(--wash-accent); } .rw.hd { min-height: 0; color: var(--text-muted); font-size: 13px; } .rw .f { display: flex; gap: 10px; align-items: center; min-width: 0; } .rw .ui-select { flex: 1; min-width: 0; } .rw .ui-stepper { width: 124px; } .rw .ui-num { text-align: right; } .rw > b { font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .rooms { display: none; } .goto { display: block; } }
+@media (max-width: 640px) { .walls .p { height: 104px; min-width: 52px; padding: 2px; } .p > span { padding: 2px 4px; font-size: 12px; } .cap .p { height: 44px; } .rw { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 4px; } .rw.hd { display: none; } .rw .f { grid-column: 1 / -1; order: 1; } .rw .ui-stepper { order: 2; } .rw .ui-stepper + .ui-num, .rw .nc + .ui-num { order: 0; } .rw .nc { display: none; } .rw .ui-stepper::before { content: "Coats"; align-self: center; padding: 0 4px 0 12px; font-size: 13px; color: var(--text-muted); } .rw .ui-stepper { width: 190px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="ui-row ui-row--wrap" id="acts"><button class="ui-btn" id="copy" data-ui-menu="from">Copy from a room<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" onclick="print()"><i data-ui-icon="printer"></i>Print for the door</button></div></header>
+  <div class="ui-alert ui-alert--good" id="ok" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">Signed by Imogen Kerr on 22 December</p><p>Changing a finish asks her to sign again.</p></div><button class="ui-btn ui-btn--sm" id="unlock">Change it</button></div>
+  <div class="cols">
+    <nav class="rooms" aria-label="Rooms"><ul class="ui-list" id="rooms"></ul></nav>
+    <div class="main"><div class="ui-field goto"><label class="ui-label" for="rs">Room</label><span class="ui-select"><select id="rs"></select></span></div>
+      <div class="box" id="box" role="group" aria-label="The room unfolded"></div><div class="rows" id="rows"></div></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="from" popover></div>
+<script>
+/* ==== One house, the same in every option. Example data. ==== */
+const FIN = {
+  P1: { n: 'Warm white', s: 'Matt', c: 'oklch(.95 .018 85)', k: 'paint' }, P2: { n: 'Ceiling white', s: 'Flat', c: 'oklch(.985 .003 95)', k: 'paint' }, P3: { n: 'Soft sage', s: 'Low sheen', c: 'oklch(.77 .045 145)', k: 'paint' },
+  P4: { n: 'Door white', s: 'Satin', c: 'oklch(.965 .006 230)', k: 'paint' }, P5: { n: 'Harbour blue', s: 'Matt', c: 'oklch(.46 .065 245)', k: 'paint' },
+  T1: { n: 'White wall tile', s: 'Gloss, 100 × 200', c: 'oklch(.93 .008 200)', k: 'tile' }, T2: { n: 'Grey floor tile', s: 'Matt, 600 × 600', c: 'oklch(.66 .012 250)', k: 'floor' },
+  W1: { n: 'Oak boards', s: 'Oiled, 180 wide', c: 'oklch(.74 .075 72)', k: 'floor' }, C1: { n: 'Oatmeal carpet', s: 'Wool loop', c: 'oklch(.83 .032 80)', k: 'floor' },
+};
+const SURF = { walls: 'Walls', ceiling: 'Ceiling', trim: 'Trim', floor: 'Floor' }, FITS = { walls: ['paint', 'tile'], ceiling: ['paint'], trim: ['paint'], floor: ['floor'] }, SIDES = { N: 'North wall', E: 'East wall', S: 'South wall', W: 'West wall' };
+/* x y w h in metres on the plan; open: square metres of doors and windows in each wall; one: walls that differ from the rest */
+const ROOMS = [
+  { id: 'living', name: 'Living room', x: 0, y: 0, w: 5.4, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: { W: 'P5' }, open: { N: 5.6, S: 1.7 } },
+  { id: 'kitchen', name: 'Kitchen', x: 5.4, y: 0, w: 3.6, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: { N: 'T1' }, open: { N: 1.6, S: 1.7 } },
+  { id: 'laundry', name: 'Laundry', x: 9, y: 0, w: 3, h: 2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: '', one: {}, open: { N: 0.8, W: 1.7 } },
+  { id: 'bath', name: 'Bathroom', x: 9, y: 2, w: 3, h: 2.2, walls: 'T1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: {}, open: { E: 0.7, S: 1.7 } },
+  { id: 'hall', name: 'Hallway', x: 0, y: 4.2, w: 12, h: 1.4, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 5.1, S: 5.1, W: 2.1 } },
+  { id: 'main', name: 'Main bedroom', x: 0, y: 5.6, w: 4.4, h: 3.6, walls: 'P3', ceiling: 'P2', trim: 'P4', floor: 'C1', one: {}, open: { N: 1.7, S: 3.8 } },
+  { id: 'kids', name: 'Kids’ bedroom', x: 4.4, y: 5.6, w: 3.6, h: 3.6, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'C1', one: { E: 'P3' }, open: { N: 1.7, S: 2.1 } },
+  { id: 'study', name: 'Study', x: 8, y: 5.6, w: 4, h: 3.6, walls: '', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 1.7, S: 2.1 } },
+];
+const HIGH = 2.6, $ = (id) => document.getElementById(id), esc = ui.escape, room = (id) => ROOMS.find((r) => r.id === id);
+const sw = (c) => c ? `<span class="sw" style="--c:${FIN[c].c}"></span>` : '<span class="sw none"></span>', fits = (s) => Object.keys(FIN).filter((c) => FITS[s].includes(FIN[c].k));
+const len = (r, d) => d === 'N' || d === 'S' ? r.w : r.h, wall = (r, d) => len(r, d) * HIGH - (r.open[d] || 0), n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), mm = (n) => Number(n).toLocaleString('en-AU');
+const past = []; const keep = () => past.push(JSON.stringify(ROOMS)), back = () => { const p = past.pop(); if (!p) return false; JSON.parse(p).forEach((r, i) => { ROOMS[i] = r; }); return true; };
+const open2 = () => ROOMS.reduce((n, r) => n + Object.keys(SURF).filter((s) => !r[s]).length, 0);
+if (ui.state === 'nothing-chosen') ROOMS.forEach((r) => { Object.keys(SURF).forEach((s) => { r[s] = ''; }); r.one = {}; });
+let at = 'living', on = '', lock = ui.state === 'signed', signed = lock; const COATS = {};
+const PARTS = [['ceiling', 'Ceiling'], ...Object.entries(SIDES), ['trim', 'Trim'], ['floor', 'Floor']], isWall = (p) => p in SIDES, got = (r, p) => isWall(p) ? r.one[p] || r.walls : r[p], need = (r) => PARTS.filter(([p]) => !got(r, p)).length;
+const area = (r, p) => isWall(p) ? wall(r, p) : p === 'trim' ? 2 * (r.w + r.h) : r.w * r.h;
+const pane = (r, p, name) => { const c = got(r, p); return `<button class="p ${c ? '' : 'un'}" data-p="${p}" aria-pressed="${on === p}" style="${isWall(p) ? `flex:${len(r, p)} 1 0;` : ''}${c ? `--c:${FIN[c].c}` : ''}" ${lock ? 'disabled' : ''} aria-label="${name}: ${c ? `${c} ${FIN[c].n}` : 'not chosen'}"><span>${name.replace(' wall', '')} <b>${c || '?'}</b></span></button>`; };
+function draw() { lock = signed && at === 'living'; const r = room(at), n = need(r); $('t').textContent = r.name; $('sub').textContent = `${n1(r.w)} × ${n1(r.h)} m, ${n1(HIGH)} m high. ${n ? `${n} of 7 finishes still to choose` : 'All finishes chosen'}`; $('ok').hidden = !lock; $('copy').hidden = lock;
+  $('rooms').innerHTML = ROOMS.map((x) => `<li><button class="ui-list__row" data-g="${x.id}" ${x.id === at ? 'aria-current="true"' : ''}><span class="ui-list__main">${x.name}</span>${need(x) ? `<span class="ui-list__end ui-small">${need(x)} open</span>` : ''}</button></li>`).join('');
+  $('rs').innerHTML = ROOMS.map((x) => `<option value="${x.id}" ${x.id === at ? 'selected' : ''}>${x.name}${need(x) ? `, ${need(x)} open` : ''}</option>`).join('');
+  $('from').innerHTML = `<div class="ui-menu__label">Take all finishes from</div>` + ROOMS.filter((x) => x.id !== at).map((x) => `<button class="ui-menu__item" data-f="${x.id}"><span>${x.name}</span></button>`).join('');
+  box(); $('rows').innerHTML = '<div class="rw hd"><span>Surface</span><span>Finish</span><span>Coats</span><span class="ui-num">Size</span></div>' + PARTS.map(([p, name]) => { const c = got(r, p), k = at + p, paint = c && FIN[c].k === 'paint'; return `<div class="rw ${on === p ? 'on' : ''}" data-row="${p}"><b>${name}</b><span class="f">${sw(c)}<span class="ui-select"><select data-sel="${p}" aria-label="${name} finish" ${lock ? 'disabled' : ''}><option value="">Not chosen</option>${fits(isWall(p) ? 'walls' : p).map((x) => `<option value="${x}" ${x === c ? 'selected' : ''}>${x} ${FIN[x].n}, ${FIN[x].s.toLowerCase()}</option>`).join('')}</select></span></span>${paint ? `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One coat fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="1" max="4" value="${COATS[k] || (c === 'P5' ? 3 : 2)}" data-k="${k}" aria-label="Coats, ${name.toLowerCase()}" ${lock ? 'disabled' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One coat more">${ui.icon('plus', 'sm')}</button></div>` : '<span class="nc ui-small ui-muted">None</span>'}<span class="ui-num">${n1(area(r, p))} ${p === 'trim' ? 'm' : 'm²'}</span></div>`; }).join(''); }
+function box() { const r = room(at); $('box').innerHTML = `<div class="cap">${pane(r, 'ceiling', 'Ceiling')}</div><div class="walls">${Object.entries(SIDES).map(([d, n]) => pane(r, d, n)).join('')}</div><div class="cap">${pane(r, 'floor', 'Floor')}</div>`; }
+function mark(p) { on = p; box(); document.querySelectorAll('.rw').forEach((x) => x.classList.toggle('on', x.dataset.row === p)); }
+function go(id) { at = id; on = ''; draw(); }
+$('rooms').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) { go(b.dataset.g); document.querySelector(`[data-g="${at}"]`).focus(); } }); $('rs').onchange = () => go($('rs').value);
+$('box').addEventListener('click', (e) => { const b = e.target.closest('.p'); if (!b) return; mark(b.dataset.p); const s = document.querySelector(`[data-sel="${on}"]`); s.focus(); s.scrollIntoView({ block: 'nearest' }); try { s.showPicker(); } catch { /* the list stays closed: the select has the focus */ } });
+$('rows').addEventListener('focusin', (e) => { const w = e.target.closest('[data-row]'); if (w && w.dataset.row !== on) mark(w.dataset.row); });
+$('rows').addEventListener('change', (e) => { const s = e.target; if (s.dataset.k) { COATS[s.dataset.k] = Number(s.value); return; } const p = s.dataset.sel, r = room(at); if (!p) return; keep(); if (isWall(p)) { const all = Object.keys(SIDES).map((d) => got(r, d)); const i = Object.keys(SIDES).indexOf(p); all[i] = s.value; const main = r.walls || s.value; r.walls = main; r.one = {}; Object.keys(SIDES).forEach((d, j) => { if (all[j] && all[j] !== main) r.one[d] = all[j]; }); } else r[p] = s.value; draw(); mark(p); document.querySelector(`[data-sel="${p}"]`).focus(); });
+$('from').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; ui.hide($('from')); keep(); const f = room(b.dataset.f), r = room(at); Object.keys(SURF).forEach((s) => { r[s] = f[s]; }); r.one = {}; draw(); ui.toast(`${r.name} now has the finishes of ${f.name}. Walls that differ there were left out`, { action: 'Undo', onAction() { back(); draw(); } }); });
+$('unlock').onclick = () => { signed = false; draw(); $('copy').focus(); };
+if (ui.state === 'not-finished') at = 'study'; draw();
+</script>
+</body>
+</html>

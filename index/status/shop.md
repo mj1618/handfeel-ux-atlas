@@ -475,19 +475,19 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Ethical product rating `ethical-rating` | component | 19 | built | `ingredients-and-nutrition` | 1 of 3 | How a brand or product treats people and nature |
 | Travel with a baby request `travel-with-baby-request` | component | 19 | built | `traveller-details` | 1 of 2 | Adds a baby to a booking: on a lap or own seat, cot, pram and meals |
 | Wine or drinks list `wine-list` | page | 19 | built | `drinks-menus` | 4 of 4 | Long list by region, grape and price |
-| Authenticity check status `authenticity-check` | component | 18 | mapped |  | 0 of 2 | Shows steps of proof that a costly item is real |
+| Authenticity check status `authenticity-check` | component | 18 | built | `product-passports-and-authenticity` | 3 of 3 | Shows steps of proof that a costly item is real |
 | Stand booking on a floor plan `booth-sales` | flow | 18 | mapped |  | 1 of 3 | Exhibitors choose and pay for a place in a hall |
 | Weekly box planner `box-scheme` | screen | 18 | mapped |  | 0 of 2 | What goes in each box from this week's harvest |
 | Order a car and follow it to handover `car-order-to-handover` | flow | 18 | mapped |  | 0 of 3 | The weeks between order and keys: build, finance, insurance, news, handover date and walk-round |
 | Pay in cash with a voucher `cash-voucher-payment` | flow | 18 | mapped |  | 0 of 2 | Order online, pay at a counter with a code |
-| Consignment account `consignment` | screen | 18 | mapped |  | 0 of 2 | Goods you sell for others and what you owe them |
+| Consignment account `consignment` | screen | 18 | built | `second-hand-shop-stock` | 2 of 2 | Goods you sell for others and what you owe them |
 | Everything ready at the same time `cook-together-timeline` | screen | 18 | mapped |  | 0 of 3 | Counts back from the time to eat, so several dishes or a long dough finish together |
-| Trade-in at the counter `counter-buyback` | flow | 18 | mapped |  | 0 of 2 | Take in used goods against a price |
+| Trade-in at the counter `counter-buyback` | flow | 18 | built | `second-hand-shop-stock` | 2 of 2 | Take in used goods against a price |
 | Shop floor map `in-store-map` | component | 18 | mapped |  | 0 of 3 | Where in the shop a thing is |
-| One-of-a-kind item record `jewellery-stock-record` | screen | 18 | mapped |  | 0 of 2 | Stones, weight, papers and price of a single piece |
+| One-of-a-kind item record `jewellery-stock-record` | screen | 18 | built | `second-hand-shop-stock` | 2 of 2 | Stones, weight, papers and price of a single piece |
 | Parametric part search `parametric-part-search` | page | 18 | mapped |  | 0 of 3 | Narrow thousands of parts by many measured values, picked in lists side by side |
 | Price match request `price-match` | flow | 18 | mapped |  | 0 of 2 | Ask a shop to meet a lower price elsewhere |
-| Digital product passport `product-passport` | page | 18 | mapped |  | 0 of 3 | Where a thing came from, what is in it and how to repair or resell it |
+| Digital product passport `product-passport` | page | 18 | built | `product-passports-and-authenticity` | 3 of 3 | Where a thing came from, what is in it and how to repair or resell it |
 | Supplier shop inside a buying system `punchout` | flow | 18 | built | `purchase-requests` | 1 of 3 | Shop at a supplier, then bring the cart back for approval |
 | Scan a receipt for points `receipt-scan-points` | flow | 18 | mapped |  | 0 of 2 | Photograph a paper receipt to get points or cash back |
 | Business or private seller notice `seller-trader-status` | component | 18 | mapped |  | 0 of 3 | Says if a seller is a firm or a private person, who they are and which rights follow |

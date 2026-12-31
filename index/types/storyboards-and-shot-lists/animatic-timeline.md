@@ -75,3 +75,4 @@ Picture across the full width, Play under it. The strip scrolls sideways and sho
 
 - [Storyboard grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/storyboard-grid.md): Numbered pictures in rows, scene by scene, each with its text, sound and seconds.
 - [Timeline with video and caption tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/timeline-with-tracks.md) in Video editors: Clips and captions are blocks on a time line. Drag, split or delete them.
+- Alternative to [Frame-by-frame timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/frame-by-frame-timeline.md) in Hand-drawn animation: Drawings in a row, each as wide as it stays on screen. Pull its edge to hold it longer.

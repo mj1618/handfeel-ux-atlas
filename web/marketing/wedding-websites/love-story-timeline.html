@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our story, a timeline with photos</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); } h1 { font-size: 40px; line-height: 46px; letter-spacing: -.026em; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 40px 64px; } .pic { display: block; width: 100%; height: 100%; } .shot { border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); }
+  .lead { font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); } .body { font-size: var(--fs-16); line-height: 26px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 24px 48px; } h1 { font-size: 30px; line-height: 36px; } }
+  .top { text-align: center; margin-bottom: 36px; } .top .lead { margin-top: 6px; }
+  .line { position: relative; } .line::before { content: ''; position: absolute; left: 50%; top: 8px; bottom: 0; width: 2px; margin-left: -1px; background: var(--line); }
+  .m { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center; margin-bottom: 40px; } .m:last-child { margin-bottom: 0; }
+  .m .dot { grid-column: 2; grid-row: 1; justify-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--accent); } .m.next .dot { background: var(--surface); }
+  .m .shot { grid-column: 1; grid-row: 1; } .m .say { grid-column: 3; grid-row: 1; } .m:nth-child(even) .shot { grid-column: 3; } .m:nth-child(even) .say { grid-column: 1; text-align: right; }
+  button.shot { display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 3 / 2; cursor: zoom-in; } button.shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .say time, .say .when { font-weight: var(--fw-strong); color: var(--text-muted); } .say h2 { font-size: 24px; line-height: 30px; letter-spacing: -.015em; margin: 4px 0 8px; } .m .say .ui-btn { margin-top: 12px; }
+  .plain .line::before { left: 7px; } .plain .m { grid-template-columns: 16px minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 32px; } .plain .m .dot { grid-column: 1; margin-top: 4px; } .plain .m .say, .plain .m:nth-child(even) .say { grid-column: 2; text-align: left; max-width: 60ch; } .plain .line { max-width: 640px; margin-inline: auto; }
+  #big { width: min(960px, calc(100vw - 32px)); max-width: none; } #big .shot { aspect-ratio: 3 / 2; max-height: calc(100dvh - 240px); width: 100%; } #big .cap { margin-top: 14px; } #big .ui-dialog__foot { justify-content: space-between; align-items: center; }
+  @media (max-width: 700px) {
+    .top { text-align: left; margin-bottom: 24px; } .line::before { left: 7px; }
+    .m { grid-template-columns: 16px minmax(0, 1fr); gap: 12px 16px; align-items: start; margin-bottom: 36px; } .m .dot { grid-column: 1; margin-top: 3px; } .m .say, .m:nth-child(even) .say { grid-column: 2; grid-row: 1; text-align: left; } .m .shot, .m:nth-child(even) .shot { grid-column: 2; grid-row: 2; }
+    #big .shot { aspect-ratio: 3 / 2; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+  <header class="top"><h1>Our story</h1><p class="lead">From one umbrella in 2019 to Saturday 13 March 2027.</p></header>
+  <ol class="line" id="line"></ol>
+</main>
+<dialog class="ui-dialog" id="big" aria-labelledby="big-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="big-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="shot" id="big-p"></div><p class="cap" id="big-c"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="prev"><i data-ui-icon="chevron-left sm"></i>Earlier</button><span class="ui-muted ui-num" id="nth" aria-live="polite"></span><button class="ui-btn" id="next">Later<i data-ui-icon="chevron-right sm"></i></button></div>
+</dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* drawing, made for this demo */
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${m}/>`;
+const P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`;
+const O = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+const L = (d, s, w = 3, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const at = (x, y, s, b, turn = 0, flip = 1) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${s * flip} ${s})">${b}</g>`;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+let gid = 0;
+const fade = (a, b) => { const id = `g${++gid}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+const INK = '#2b2430';
+function head(p, mood = 'smile') {
+  const h = p.hair, k = p.skin, s = p.style;
+  const back = { afro: C(0, -26, 66, h) + C(-46, -6, 34, h) + C(46, -6, 34, h) + C(-34, -60, 34, h) + C(34, -60, 34, h), bun: C(0, -74, 24, h) + O(0, -14, 52, 54, h), bob: P('M-56 30Q-66-66 0-68Q66-66 56 30Q30 44 0 40Q-30 44-56 30Z', h), crop: '', cap: O(0, -10, 50, 46, h) }[s] || '';
+  const front = {
+    afro: P('M-46-8Q-46-50 0-50Q46-50 46-8Q34-34 0-34Q-34-34-46-8Z', h), bun: P('M-46-4Q-50-62 0-62Q50-62 46-4Q38-34 4-42Q-30-36-46-4Z', h), bob: P('M-46 0Q-52-62 0-62Q52-62 46 0Q42-26 26-34Q-14-22-46 0Z', h),
+    crop: P('M-47 0Q-56-40-34-58Q-6-76 26-62Q56-50 47 0Q42-22 34-30Q6-24-22-36Q-40-26-47 0Z', h), cap: P('M-48-14Q-48-66 0-66Q48-66 48-14Z', p.cap || '#2f5f73') + P('M-50-16Q0-30 50-16Q66-10 74-4Q30-14-50-10Z', '#244a5b') }[s] || '';
+  const beard = p.beard ? P('M-45 2Q-44 58 0 58Q44 58 45 2Q38 18 26 17Q0 11-26 17Q-38 18-45 2Z', h) : '';
+  const brow = { shock: [-34, -34], tired: [-18, -22], sad: [-26, -20] }[mood] || [-24, -24];
+  const eyes = mood === 'big' || mood === 'tired' ? L('M-23-2q7-7 14 0M9-2q7-7 14 0', INK, 3.4) : mood === 'shock' ? C(-16, -4, 7.500, '#fff') + C(16, -4, 7.500, '#fff') + C(-16, -4, 4, INK) + C(16, -4, 4, INK) : O(-16, -3, 4, 5, INK) + O(16, -3, 4, 5, INK);
+  const mouth = { smile: L('M-13 25Q0 37 13 25', INK, 3.4), big: P('M-17 21Q0 26 17 21Q14 43 0 43Q-14 43-17 21Z', '#7d2636') + P('M-14 23Q0 27 14 23L12 28Q0 31-12 28Z', '#fff'), flat: L('M-10 29L10 28', INK, 3.4), tired: O(0, 30, 7, 9, '#7d2636'), shock: O(0, 31, 8, 10, '#7d2636'), sad: L('M-11 32Q0 23 11 32', INK, 3.4) }[mood];
+  return back + C(-45, 4, 9, k) + C(45, 4, 9, k) + P('M-45-12Q-46-54 0-54Q46-54 45-12Q46 54 0 56Q-46 54-45-12Z', k) + O(-26, 16, 9, 6, p.blush || '#e07a6a', 'opacity=".28"') + O(26, 16, 9, 6, p.blush || '#e07a6a', 'opacity=".28"') + beard + L(`M-24 ${brow[0]}q8-6 15-1M9 ${brow[1]}q8-5 15 1`, h === '#e9e4dc' ? '#b9b0a4' : h, 3.4) + eyes + L('M-2 4Q-7 14 2 14', p.shade, 3) + mouth + front + (p.glasses ? L('M-29-3a13 13 0 1 0 26 0a13 13 0 1 0-26 0M3-3a13 13 0 1 0 26 0a13 13 0 1 0-26 0M-3-5q3-3 6 0', p.glasses, 2.600) : '') + (p.rings ? C(-46, 17, 4, '#e2b04a') + C(46, 17, 4, '#e2b04a') : '');
+}
+const torso = (p, h = 170) => R(-15, 40, 30, 34, p.shade, 8) + P(`M-84 ${h}Q-88 74-24 64Q0 82 24 64Q88 74 84 ${h}Z`, p.top) + (p.apron ? P(`M-44 ${h}L-38 102H38L44 ${h}Z`, p.apron) + L('M-36 104Q-30 78-20 68M36 104Q30 78 20 68', p.apron, 6) : '');
+const bust = (x, y, s, p, mood, h, flip = 1) => at(x, y, s, (p.style === 'bob' || p.style === 'afro' ? '' : '') + torso(p, h) + head(p, mood), 0, flip);
+/* whole figure, feet at 0,0, about 200 high */
+function fig(x, y, s, p, o = {}) {
+  const legs = o.kneel ? L('M-10-62L-14-6L-44-4M12-62L34-40L34-2', p.legs, 17) : o.sit ? L('M-8-70L30-66L32-4M8-66L44-62L46-4', p.legs, 16) : p.dress ? L('M-9-40V-4M9-40V-4', p.skin, 9) + P('M-9 0h-9v-6h12ZM9 0h9v-6h-12Z', '#5b3b34') : L('M-10-80V-4M10-80V-4', p.legs, 17);
+  const by = o.kneel || o.sit ? 20 : 0;
+  const body = p.dress && !o.sit ? P('M-22-140Q0-150 22-140L40-34Q0-26-40-34Z', p.top) : P('M-25-136Q0-148 25-136L22-70Q0-64-22-70Z', p.top);
+  const arms = o.arm === 'out' ? L('M18-128L50-104L66-112', p.top, 12) + C(68, -113, 6, p.skin) : o.arm === 'up' ? L('M20-128L42-156L40-184', p.top, 12) + C(40, -188, 6, p.skin) : L('M20-128Q38-104 26-82', p.top, 12) + C(25, -80, 6, p.skin);
+  return at(x, y, s, at(0, 0, 1, legs) + at(0, by, 1, body + L('M-20-128Q-38-104-26-82', p.top, 12) + C(-25, -80, 6, p.skin) + arms + at(0, -172, .52, head(p, o.mood)) + (o.over || '')), 0, o.flip || 1);
+}
+const AMARA = { skin: '#8d5a3f', shade: '#74462f', hair: '#2a1c1a', style: 'afro', top: '#e0a23c', legs: '#8d5a3f', dress: true, rings: true, blush: '#c4573f' };
+const DANIEL = { skin: '#eec3a2', shade: '#d49d79', hair: '#9a5b34', style: 'crop', beard: true, top: '#2f5266', legs: '#3b3a48', glasses: '#3a2f33' };
+const pic = (w, h, body, name) => `<svg class="pic" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" ${name ? `role="img" aria-label="${name}"` : 'aria-hidden="true"'}>${body}</svg>`;
+const leaf = (x, y, s, c, t = 0) => at(x, y, s, L('M0 0Q6-40 0-84', c, 3) + many(4, (i) => P(`M0-${14 + i * 18}q${20 - i * 2}-16 ${26 - i * 3}-2q-12 10-${26 - i * 3} 2`, c) + P(`M0-${20 + i * 18}q-${20 - i * 2}-16-${26 - i * 3}-2q12 10 ${26 - i * 3} 2`, c)) + P('M0-84q-9-14 0-28q9 14 0 28', c), t);
+function portrait(who) {
+  const a = who === 'amara', [d, bg] = fade(a ? '#dfe6d6' : '#f0ddcf', a ? '#bccbb0' : '#e2bda5');
+  return pic(480, 520, d + R(0, 0, 480, 520, bg) + C(a ? 356 : 118, 140, 88, '#fff', 'opacity=".35"') + leaf(a ? 52 : 430, 520, 2.600, a ? '#8aa27a' : '#c98f70', a ? 8 : -8) + leaf(a ? 428 : 48, 540, 1.900, a ? '#9db28d' : '#d3a184', a ? -12 : 12) + bust(240, 262, 1.720, a ? AMARA : DANIEL, a ? 'big' : 'smile', 180), a ? 'Amara, laughing' : 'Daniel, smiling');
+}
+const both = () => { const [d, bg] = fade('#e9e2d2', '#cfd3bb'); return pic(1100, 520, d + R(0, 0, 1100, 520, bg) + C(800, 130, 84, '#fff', 'opacity=".4"') + leaf(90, 540, 3, '#93a985', 8) + leaf(230, 550, 2, '#a7b998', -6) + leaf(1010, 540, 3, '#93a985', -8) + leaf(880, 550, 2, '#a7b998', 6) + bust(655, 262, 1.720, DANIEL, 'smile', 180) + bust(455, 286, 1.660, AMARA, 'big', 180), 'Amara and Daniel together'); };
+const hills = (y, a, b) => P(`M0 ${y}Q150 ${y - 60} 320 ${y - 10}T600 ${y - 30}V400H0Z`, a) + P(`M0 ${y + 50}Q200 ${y + 5} 380 ${y + 40}T600 ${y + 30}V400H0Z`, b);
+const tree = (x, y, s, c) => at(x, y, s, R(-5, -50, 10, 52, '#6d5038') + C(0, -92, 42, c) + C(-26, -68, 27, c) + C(28, -70, 29, c));
+const bulbs = (x1, x2, y, n = 11) => L(`M${x1} ${y}Q${(x1 + x2) / 2} ${y + 50} ${x2} ${y}`, '#5b4a3f', 2) + many(n, (i) => { const t = (i + .5) / n, x = x1 + (x2 - x1) * t, b = y + 100 * t * (1 - t) + 7; return C(x, b, 11, '#ffd98e', 'opacity=".4"') + C(x, b, 4.500, '#fff3cf'); });
+const SCENES = {
+  tram() { const [d, s] = fade('#7f95a6', '#c3cdd0'); return pic(600, 400, d + R(0, 0, 600, 400, s) + many(5, (i) => R(20 + i * 122, 90 - (i % 3) * 28, 96, 240, ['#6d8293', '#778c9b', '#64798a'][i % 3]) + many(6, (j) => R(36 + i * 122 + (j % 2) * 38, 112 - (i % 3) * 28 + Math.floor(j / 2) * 48, 22, 28, (i + j) % 3 ? '#8ba0ad' : '#f3d58c', 2))) + R(0, 318, 600, 82, '#57636d') + R(0, 318, 600, 10, '#8c979e') + L('M0 366H600M0 384H600', '#3f4a53', 4) + R(388, 128, 8, 192, '#3f4a53') + R(552, 128, 8, 192, '#3f4a53') + R(370, 112, 208, 18, '#33616b', 4) + R(398, 132, 152, 150, '#dfeaec', 0, 'opacity=".35"') + R(404, 276, 140, 10, '#8a6a4a', 3) + R(78, 150, 7, 170, '#3f4a53') + C(81, 146, 28, '#c4573f') + `<text x="81" y="156" text-anchor="middle" font-family="system-ui,sans-serif" font-size="27" font-weight="700" fill="#fff">86</text>` + fig(236, 330, 1, DANIEL, { mood: 'smile' }) + fig(312, 330, .960, AMARA, { mood: 'big' }) + L('M274 262V106', '#3a2f33', 5) + P('M158 122Q174 26 274 24Q374 26 390 122Q362 106 332 122Q304 106 274 122Q244 106 216 122Q186 106 158 122Z', '#c4573f') + P('M216 122Q230 40 274 24Q318 40 332 122Q304 106 274 122Q244 106 216 122Z', '#d97059') + L(many(46, (i) => `M${(i * 137) % 600} ${(i * 71) % 330}l-7 22`), '#e8f0f2', 2, 'opacity=".6"'), 'The two of them under a red umbrella at a tram stop in the rain'); },
+  noodles() { const [d, s] = fade('#5a2f38', '#8a4a43'); const lamp = (x) => L(`M${x} 0V66`, '#2b2430', 3) + P(`M${x - 38} 104Q${x - 34} 64 ${x} 64Q${x + 34} 64 ${x + 38} 104Z`, '#e2a64a') + O(x, 106, 38, 7, '#fff0c2') + P(`M${x - 38} 108L${x - 110} 330H${x + 110}L${x + 38} 108Z`, '#ffd98e', 'opacity=".13"'); const bowl = (x) => O(x, 292, 44, 9, '#f6e3b4') + L(`M${x - 30} 288q10-10 20 0t20 0t20 0`, '#e2a64a', 4) + P(`M${x - 48} 292H${x + 48}Q${x + 38} 336 ${x} 336Q${x - 38} 336 ${x - 48} 292Z`, '#f7f1e6') + L(`M${x - 10} 268q-8-14 0-26q8-12 0-24M${x + 14} 268q-8-14 0-26`, '#fff', 3, 'opacity=".5"') + L(`M${x + 20} 290L${x + 62} 236M${x + 26} 292L${x + 70} 244`, '#d9a066', 4); return pic(600, 400, d + R(0, 0, 600, 400, s) + R(36, 60, 130, 150, '#432229', 6) + many(3, (i) => R(52, 80 + i * 40, 98, 8, '#c98f6b', 4)) + R(434, 60, 130, 150, '#432229', 6) + many(3, (i) => R(450, 80 + i * 40, 70 + i * 10, 8, '#c98f6b', 4)) + lamp(300) + bust(168, 208, .960, AMARA, 'big', 200) + bust(432, 208, .960, DANIEL, 'big', 200) + R(0, 330, 600, 70, '#6d4327') + R(0, 326, 600, 12, '#8a5a38') + bowl(228) + bowl(372), 'Two bowls of noodles, and both of them laughing'); },
+  keys() { const [d, s] = fade('#f4e6d2', '#ecd5bb'), box = (x, y, w, h) => R(x, y, w, h, '#c99a63', 3) + R(x, y, w, 12, '#b58550', 3) + R(x + w / 2 - 9, y, 18, h, '#e0bd8c'); return pic(600, 400, d + R(0, 0, 600, 400, s) + R(0, 322, 600, 78, '#b98d62') + L('M0 350H600M0 376H600', '#a67b52', 2) + R(208, 50, 184, 160, '#fff', 4) + R(218, 60, 78, 140, '#a9cfe0') + R(304, 60, 78, 140, '#a9cfe0') + C(350, 100, 20, '#fff1c4') + P('M218 180q40-30 78-6v26h-78ZM304 176q40-20 78 0v24h-78Z', '#8fae7c') + box(24, 236, 120, 96) + box(44, 168, 86, 68) + box(470, 226, 108, 106) + at(520, 226, .900, leaf(0, 0, 1.100, '#6f9460') + leaf(-10, 0, .800, '#83a672', -24) + leaf(10, 0, .800, '#83a672', 24)) + fig(262, 344, 1.120, AMARA, { mood: 'big', arm: 'up' }) + at(307, 122, 1, C(0, 0, 9, 'none', 'stroke="#d29a2e" stroke-width="5"') + L('M0 9V34M0 24H9M0 33H8', '#d29a2e', 5)) + fig(372, 344, 1.120, DANIEL, { mood: 'smile' }), 'In an empty flat between boxes, Amara holding up the key'); },
+  camp() { const [d, s] = fade('#20304a', '#6b6d8c'); return pic(600, 400, d + R(0, 0, 600, 400, s) + many(34, (i) => C((i * 163) % 600, (i * 47) % 190, i % 5 ? 1.500 : 2.600, '#fff', 'opacity=".85"')) + C(490, 78, 28, '#fbe9c0') + C(502, 70, 25, '#2b3c58') + P('M0 280L120 120L200 220L300 90L430 250L510 170L600 260V400H0Z', '#3b4763') + P('M300 90L262 141L288 134L304 152L322 132L346 146Z', '#dfe3ea') + P('M120 120L92 158L114 152L130 164L146 152Z', '#dfe3ea') + P('M0 316Q160 280 330 306T600 296V400H0Z', '#2f4238') + P('M52 344L140 212L236 344Z', '#e08a4a') + P('M140 212L122 344H164Z', '#7d3f22') + P('M140 212L236 344H214Z', '#c26f35') + at(420, 352, 1, O(0, 4, 90, 14, '#ffb84d', 'opacity=".22"') + L('M-26 2L26-8M-26-8L26 2', '#5a3a28', 9) + P('M-18-6Q-24-34-4-58Q0-40 12-50Q26-28 16-6Z', '#f08a35') + P('M-8-6Q-10-24 2-36Q12-22 8-6Z', '#ffd77a')) + fig(322, 366, .960, AMARA, { mood: 'smile', sit: true }) + fig(514, 366, .960, DANIEL, { mood: 'big', sit: true, flip: -1 }), 'Beside a tent and a camp fire in the mountains, under stars'); },
+  jetty() { const [d, s] = fade('#f0a37e', '#fbe0b4'); const [e, w] = fade('#e9a98a', '#6f8fa3'); return pic(600, 400, d + e + R(0, 0, 600, 240, s) + C(300, 196, 46, '#fff1c4') + P('M0 220Q90 160 190 206T390 196T600 176V244H0Z', '#8a6d86') + R(0, 236, 600, 164, w) + L('M240 256H362M256 272H340M272 288H326', '#fff1c4', 4, 'opacity=".8"') + P('M170 400L236 306H470L560 400Z', '#7a553c') + L('M190 376H538M208 350H512M224 326H490', '#5f402c', 3) + R(236, 300, 234, 8, '#94694b') + fig(294, 350, 1.120, DANIEL, { kneel: true, mood: 'smile', arm: 'out' }) + at(372, 226, 1, C(0, 6, 8, 'none', 'stroke="#d29a2e" stroke-width="3.500"') + P('M-6-6L0-12L6-6L0 0Z', '#fff')) + fig(430, 350, 1.120, AMARA, { mood: 'shock', flip: -1 }), 'Daniel on one knee on a jetty at sunset'); },
+  day() { const [d, s] = fade('#a9cfe0', '#f8ecd8'), rose = (x, y, r, c) => C(x, y, r, c) + L(`M${x - r * .4} ${y}q${r * .4}-${r * .5} ${r * .8} 0`, '#fff', 1.500, 'opacity=".7"'); return pic(600, 400, d + R(0, 0, 600, 400, s) + hills(230, '#a9c49a', '#86a873') + R(196, 128, 208, 118, '#f4ede0') + P('M180 132L300 66L420 132Z', '#7a6a72') + many(4, (i) => R(214 + i * 48 + (i > 1 ? 4 : 0), 152, 24, 34, '#8fb0bd', 2)) + R(286, 196, 28, 50, '#54707c', 3) + tree(96, 270, 1.200, '#6f9a5e') + tree(516, 270, 1.300, '#7aa468') + bulbs(110, 500, 150, 13) + P('M260 260L200 400H400L340 260Z', '#ead9b8') + L('M206 344V216Q206 164 300 164Q394 164 394 216V344', '#fffaf0', 9) + many(15, (i) => { const a = Math.PI * (1 + i / 14); return rose(300 + 94 * Math.cos(a), 222 + 58 * Math.sin(a), 9 + (i % 3) * 2, ['#d9808a', '#f3d9c2', '#e2a64a'][i % 3]); }) + many(8, (i) => R(i < 4 ? 40 + i * 38 : 412 + (i - 4) * 38, 322, 24, 44, '#fffaf0', 3) + R(i < 4 ? 40 + i * 38 : 412 + (i - 4) * 38, 346, 24, 6, '#cbbfae')), 'A garden with chairs, an arch of flowers and a white house'); }
+};
+const WEDDING = { date: '2027-03-13', long: 'Saturday 13 March 2027', place: 'Fernleigh House' };
+const MOMENTS = [
+  { id: 'tram', when: '12 June 2019', year: '2019', title: 'One umbrella at stop 86', text: 'It poured, the tram was late, and Daniel had the only umbrella. By the time it came we had missed two on purpose.' },
+  { id: 'noodles', when: '21 June 2019', year: '2019', title: 'Noodles until they put the chairs up', text: 'Our first dinner started at six. At eleven the owner turned the lights off and told us to go and get married.' },
+  { id: 'keys', when: 'March 2021', year: '2021', title: 'The flat on Alder Street', text: 'Fourth floor, no lift, forty-one boxes. We ate on the floor for a month and liked it.' },
+  { id: 'camp', when: 'October 2023', year: '2023', title: 'Five days without a signal', text: 'We walked 62 kilometres, forgot the tent pegs and still agreed on where to go next.' },
+  { id: 'jetty', when: '4 April 2026', year: '2026', title: 'The question on the jetty', text: 'Daniel had practised a speech. He got as far as “Amara, I” and she said yes.' },
+  { id: 'day', when: 'Saturday 13 March 2027', year: '2027', title: 'We get married, and you are there', text: 'In the garden at Fernleigh House, at three in the afternoon.', next: true }];
+const D = ui.date, left = Math.round((D.fromIso(WEDDING.date) - D.today()) / 864e5);
+let now = 0;
+const draw = () => {
+  const plain = ui.state === 'without-photos';
+  $('#page').classList.toggle('plain', plain);
+  $('#line').innerHTML = MOMENTS.map((m, i) => `<li class="m ${m.next ? 'next' : ''}"><span class="dot" aria-hidden="true"></span><div class="say"><p class="when">${m.when}${m.next ? `, in ${left} days` : ''}</p><h2>${m.title}</h2><p class="body">${m.text}</p></div>${plain ? '' : `<button class="shot" data-i="${i}" aria-label="Enlarge the photo: ${m.title}">${SCENES[m.id]()}</button>`}</li>`).join('');
+};
+const show = (i) => {
+  now = i; const m = MOMENTS[i];
+  $('#big-t').textContent = m.title; $('#big-p').innerHTML = SCENES[m.id](); $('#big-c').textContent = `${m.when}. ${m.text}`; $('#nth').textContent = `${i + 1} of ${MOMENTS.length}`;
+  const f = document.activeElement; $('#prev').disabled = i === 0; $('#next').disabled = i === MOMENTS.length - 1;
+  if (f === $('#prev') && i === 0) $('#next').focus(); if (f === $('#next') && i === MOMENTS.length - 1) $('#prev').focus();
+};
+$('#line').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { show(+b.dataset.i); ui.open('big', b); } });
+$('#prev').onclick = () => show(now - 1); $('#next').onclick = () => show(now + 1);
+$('#big').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' && now) show(now - 1); if (e.key === 'ArrowRight' && now < MOMENTS.length - 1) show(now + 1); });
+/* closing puts the focus on the moment that was shown last */
+$('#big').addEventListener('close', () => setTimeout(() => { const b = $(`[data-i="${now}"]`); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); } }, 0));
+document.addEventListener('ui:state', () => { draw(); if (ui.state === 'photo-open') queueMicrotask(() => { show(4); ui.open('big'); }); });
+</script>
+</body>
+</html>

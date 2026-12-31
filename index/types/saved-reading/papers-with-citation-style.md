@@ -76,3 +76,4 @@ Folders as a row of buttons, then the papers. The reference list and the facts a
 
 - [Reading list with tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/reading-list-with-tags.md): Subjects on the left, saved articles on the right. An article can stand under several.
 - [Duplicate and mixed-up records](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-records.md): Say when two records are the same, and take apart a record that wrongly holds two people or matters.
+- Alternative to [Add by DOI, ISBN or number](https://mj1618.github.io/handfeel-ux-atlas/index/types/references-and-full-text/add-by-number.md) in References and full text finder: Paste one number, check the details that come back, and add the reference.

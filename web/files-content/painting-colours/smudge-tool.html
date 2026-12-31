@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smudge and blend tools</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.page{max-width:max(360px,min(1240px,calc((100vh - 160px)*1.500 + 48px)))}
+.bar{display:flex;gap:12px 24px;align-items:end;margin-bottom:12px;flex-wrap:wrap}.bar .slide{width:180px}.bar .ui-btn--ghost{margin-left:auto}
+.pic{border-radius:var(--r-lg);cursor:none;height:auto}
+.wrap{position:relative;overflow:hidden;border-radius:var(--r-lg)}
+.tip{position:absolute;border-radius:50%;border:1.500px solid rgb(255 255 255);box-shadow:0 0 0 1px rgb(20 20 24),inset 0 0 0 1px rgb(20 20 24);pointer-events:none;transform:translate(-50%,-50%)}
+.say{margin:10px 0 0;color:var(--text-muted)}
+.sw{appearance:none;-webkit-appearance:none;width:32px;height:32px;border-radius:50%;border:0;padding:0;background:var(--c);box-shadow:0 0 0 1px color-mix(in oklab,var(--text) 30%,transparent);cursor:pointer}
+.sw[aria-checked=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}.sw:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.cols{display:flex;gap:12px;height:32px}
+@media(max-width:640px){.wrap{margin:0 -16px;border-radius:0}.bar{gap:4px 16px}.bar .slide{width:auto;flex:1 1 130px}.bar .ui-segment{flex:1 0 100%;display:flex}.bar .ui-segment button{flex:1}.pic{border-radius:0}.cols{flex:1 0 100%;height:44px;align-items:center;gap:16px}}
+</style>
+</head>
+<body>
+<main class="page"><h1 class="ui-sr">Smudge the painting</h1>
+<div class="bar"><span class="ui-segment" role="group" aria-label="Tool" id="tool"><button aria-pressed="false" data-value="brush">Brush</button><button aria-pressed="true" data-value="smudge">Smudge</button><button aria-pressed="false" data-value="blend">Blend</button></span>
+<div class="cols" id="cols" role="radiogroup" aria-label="Colour" hidden></div>
+<div class="slide" id="stw"><label for="st">Strength<output id="sto"></output></label><input class="rng" type="range" id="st" min="5" max="100" step="5" value="75"></div>
+<div class="slide"><label for="sz">Size<output id="szo"></output></label><input class="rng" type="range" id="sz" min="10" max="160" step="2" value="84"></div>
+<button class="ui-btn ui-btn--ghost" id="undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i>Undo</button></div>
+<div class="wrap" id="wrap"><canvas class="pic" id="cv" width="900" height="600" tabindex="0" role="img" aria-label="Painting of a lake. Arrow keys move the tool, Space puts it down."></canvas><span class="tip" id="tip" hidden></span></div>
+<p class="say" id="say"></p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+/* colour sums */
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>255*clamp(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055,0,1);
+const toHsv=([r,g,b])=>{r/=255;g/=255;b/=255;const m=Math.max(r,g,b),d=m-Math.min(r,g,b),h=!d?0:m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4;return[h*60,m?d/m:0,m]};
+const toRgb=([h,s,v])=>[5,3,1].map(n=>{const k=(n+h/60)%6;return 255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))});
+const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* the picture: evening at a lake, 900 by 600, painted with short strokes. f changes every colour on its way */
+const INK={sky:[92,140,186],haze:[236,196,156],sun:[250,208,96],hill:[116,130,164],trees:[52,92,80],lake:[104,152,176],field:[200,164,66],house:[182,64,48]};
+const HILL='M0 300C120 250 210 215 330 262S560 330 640 270S830 210 900 250V360H0Z',TREE='M0 330C90 300 180 322 260 330S420 346 520 334S760 300 900 326V372H0Z',LAKE='M0 356H900V470C700 440 420 500 0 452Z',FIELD='M0 446C300 500 640 436 900 462V600H0Z';
+function scene(c,f=q=>q,bands){seed=7;const W=900,H=600,dab=(col,n,box,len,wid,j=14)=>{for(let i=0;i<n;i++){const x=box[0]+rnd()*box[2],y=box[1]+rnd()*box[3],k=(rnd()-.5)*2*j;c.strokeStyle=css(f(col).map(v=>v+k));c.lineWidth=wid*(.6+rnd()*.7);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+len/2,y+(rnd()-.5)*wid,x+len*(.7+rnd()*.6),y+(rnd()-.5)*wid*.6);c.stroke()}};
+ c.lineCap='round';const into=(d,fn)=>{c.save();c.clip(new Path2D(d));fn();c.restore()};
+ if(bands){const N=5;for(let i=0;i<N;i++){c.fillStyle=css(f(mix(INK.sky,INK.haze,i/(N-1))));c.fillRect(0,i*66,W,68)}}
+ else{for(let i=0;i<8;i++){const q=mix(INK.sky,INK.haze,i/7);c.fillStyle=css(f(q));c.fillRect(0,i*42,W,44)}for(let i=0;i<8;i++)dab(mix(INK.sky,INK.haze,i/7),70,[-60,i*42-12,W,60],110,20,9)}
+ c.fillStyle=css(f(INK.sun));c.beginPath();c.arc(640,196,46,0,TAU);c.fill();if(!bands)into('M594 196a46 46 0 1 0 92 0a46 46 0 1 0-92 0',()=>dab(INK.sun,30,[590,150,80,92],30,9,14));
+ into(HILL,()=>{c.fillStyle=css(f(INK.hill));c.fillRect(0,200,W,200);dab(INK.hill,240,[-30,205,W,150],56,13,14)});
+ into(LAKE,()=>{c.fillStyle=css(f(INK.lake));c.fillRect(0,340,W,200);dab(INK.lake,240,[-60,350,W,130],96,8,18);dab(mix(INK.sun,INK.lake,.25),34,[590,372,80,80],44,6,12)});
+ into(TREE,()=>{c.fillStyle=css(f(INK.trees));c.fillRect(0,290,W,90);dab(INK.trees,260,[-10,300,W,66],16,13,16)});
+ into(FIELD,()=>{c.fillStyle=css(f(INK.field));c.fillRect(0,430,W,180);dab(INK.field,420,[-30,440,W,160],48,12,20);dab(mix(INK.field,INK.trees,.45),70,[-30,510,W,90],40,9,14)});
+ c.fillStyle=css(f(INK.house));c.fillRect(196,398,86,62);c.fillStyle=css(f(mix(INK.house,[20,16,24],.55)));c.beginPath();c.moveTo(184,402);c.lineTo(206,364);c.lineTo(272,364);c.lineTo(294,402);c.fill();c.fillStyle=css(f(INK.haze));c.fillRect(214,418,18,18);c.fillRect(246,418,18,42)}
+/* a brush of 13 hairs, so that a stroke looks painted */
+const HAIR=Array.from({length:13},(_,i)=>{const a=i*2.399,r=Math.sqrt((i+.3)/13)*.62;return[Math.cos(a)*r,Math.sin(a)*r,(i*7%13-6)*2.200]});
+function stroke(c,x0,y0,x1,y1,d,col){c.lineCap='round';for(const[x,y,j]of HAIR){c.strokeStyle=css(col.map(v=>v+j));c.lineWidth=d*.42;c.beginPath();c.moveTo(x0+x*d/2,y0+y*d/2);c.lineTo(x1+x*d/2+.01,y1+y*d/2);c.stroke()}}
+/* drawing with mouse, finger, pen, or keys: arrows move, Space puts the brush down and lifts it */
+function surface(cv,o){let p=null,key=null;const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ cv.addEventListener('pointerdown',e=>{if(e.button||o.no?.(e))return;p=at(e);cv.setPointerCapture(e.pointerId);o.down?.(...p,e);o.move(...p,...p)});
+ cv.addEventListener('pointermove',e=>{o.hover?.(...at(e));if(!p)return;const q=at(e);o.move(...p,...q);p=q});
+ const end=()=>{if(p){p=null;o.up?.()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',()=>{if(!p)o.hover?.(null)});
+ cv.addEventListener('blur',()=>{if(key?.on)o.up?.();key=null;o.hover?.(null)});
+ cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d&&e.key!==' '||e.ctrlKey||e.metaKey)return;e.preventDefault();key||={x:cv.width/2,y:cv.height/2,on:false};
+  if(d){const s=cv.width/(e.shiftKey?150:45),x=clamp(key.x+d[0]*s,0,cv.width),y=clamp(key.y+d[1]*s,0,cv.height);if(key.on)o.move(key.x,key.y,x,y);key.x=x;key.y=y}else if(key.on){key.on=false;o.up?.();ui.say('Brush up')}else{key.on=true;o.down?.(key.x,key.y,e);o.move(key.x,key.y,key.x,key.y);ui.say('Brush down')}o.hover?.(key.x,key.y)});
+ return{drop(){p=null}}}
+/* steps back */
+function history(cv,btn){const c=cv.getContext('2d'),S=[];const show=()=>{if(btn)btn.disabled=!S.length};show();return{keep(){const k=document.createElement('canvas');k.width=cv.width;k.height=cv.height;k.getContext('2d').drawImage(cv,0,0);S.push(k);if(S.length>12)S.shift();show()},back(){const k=S.pop();if(k){c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(k,0,0)}show()},clear(){S.length=0;show()}}}
+const cv=$('#cv'),c=cv.getContext('2d',{willReadFrequently:true}),H=history(cv,$('#undo'));
+let tool='smudge',str=75,size=84,col=INK.sun,rest=0;
+const SAY={brush:'Puts on new paint.',smudge:'Drags the paint along, like a finger.',blend:'Softens the edge where two colours meet. Nothing is dragged along.'};
+/* what sticks to the finger: a round piece of the painting, kept as exact numbers so that colours do not get dirty */
+let held=null,mask=null;
+function shape(){const n=size;mask=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x+.5-n/2,y+.5-n/2)/(n/2);mask[y*n+x]=d>=1?0:d<.35?1:.5+.5*Math.cos((d-.35)/.65*Math.PI)}}
+/* reads the square under the tool; beyond the edge of the canvas the last row goes on */
+function under(X,Y){const n=size,x0=Math.round(X-n/2),y0=Math.round(Y-n/2),a=Math.max(0,x0),b=Math.max(0,y0),w=Math.min(900,x0+n)-a,h=Math.min(600,y0+n)-b;if(w<1||h<1)return null;return{x0,y0,a,b,w,h,im:c.getImageData(a,b,w,h)}}
+function lift(u){const n=size,o=new Float32Array(n*n*3);for(let y=0;y<n;y++){const v=clamp(y+u.y0-u.b,0,u.h-1);for(let x=0;x<n;x++){const i=(v*u.w+clamp(x+u.x0-u.a,0,u.w-1))*4,j=(y*n+x)*3;o[j]=u.im.data[i];o[j+1]=u.im.data[i+1];o[j+2]=u.im.data[i+2]}}return o}
+function lay(u,from,k){const n=size,d=u.im.data;for(let y=0;y<u.h;y++)for(let x=0;x<u.w;x++){const X=x+u.a-u.x0,Y=y+u.b-u.y0,m=mask[Y*n+X]*k;if(!m)continue;const i=(y*u.w+x)*4,j=(Y*n+X)*3;for(let q=0;q<3;q++)d[i+q]=d[i+q]+(from[j+q]-d[i+q])*m}c.putImageData(u.im,u.a,u.b)}
+function smear(a,b,x,y){const n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/Math.max(2,size*.06)));for(let i=1;i<=n;i++){const u=under(a+(x-a)*i/n,b+(y-b)*i/n);if(!u)continue;held||=lift(u);const now=lift(u),k=str/100*.94;lay(u,held,k);for(let j=0;j<now.length;j++)held[j]=now[j]+(held[j]-now[j])*k}}
+const soft=(s,n,r)=>{for(const[p,q]of[[3,n*3],[n*3,3]]){const o=new Float32Array(s.length);for(let l=0;l<n;l++)for(let t=0;t<3;t++){const at=i=>s[l*q+clamp(i,0,n-1)*p+t];let m=0;for(let i=-r;i<=r;i++)m+=at(i);for(let i=0;i<n;i++){o[l*q+i*p+t]=m/(2*r+1);m+=at(i+r+1)-at(i-r)}}s=o}return s};
+function soften(a,b,x,y){const d=Math.hypot(x-a,y-b)+rest,step=size*.18;if(d<step&&(a!==x||b!==y)){rest=d;return}rest=0;const n=Math.max(1,Math.round(d/step));for(let i=1;i<=n;i++){const u=under(a+(x-a)*i/n,b+(y-b)*i/n);if(u)lay(u,soft(lift(u),size,Math.max(2,Math.round(size/7))),str/100*.7)}}
+const use=(a,b,x,y)=>tool==='brush'?stroke(c,a,b,x,y,size*.8,col):tool==='smudge'?smear(a,b,x,y):soften(a,b,x,y);
+const down=()=>{rest=0;held=null;shape()};
+surface(cv,{down(x,y){H.keep();down(x,y)},move:use,hover(x,y){const t=$('#tip');t.hidden=x===null;if(x===null)return;const k=cv.clientWidth/900;t.style.cssText=`left:${x*k}px;top:${y*k}px;width:${size*k}px;height:${size*k}px`}});
+function show(){$('#sto').textContent=str+'%';$('#szo').textContent=size+' px';$('#st').value=str;$('#sz').value=size;$('#stw').hidden=tool==='brush';$('#cols').hidden=tool!=='brush';$('#say').textContent=SAY[tool];
+ $('#cols').innerHTML=['sun','house','lake','trees','haze'].map(k=>`<button class="sw" role="radio" data-c="${k}" aria-checked="${col===INK[k]}" tabindex="${col===INK[k]?0:-1}" style="--c:${css(INK[k])}" aria-label="${{sun:'Yellow',house:'Red',lake:'Blue',trees:'Green',haze:'Cream'}[k]}"></button>`).join('')}
+$('#tool').addEventListener('ui:change',e=>{tool=e.detail.value;show()});
+$('#st').addEventListener('input',e=>{str=+e.target.value;$('#sto').textContent=str+'%'});$('#sz').addEventListener('input',e=>{size=+e.target.value;$('#szo').textContent=size+' px'});
+const pick=k=>{col=INK[k];show();$(`[data-c=${k}]`).focus()};$('#cols').onclick=e=>{const k=e.target.dataset.c;if(k)pick(k)};
+$('#cols').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key],l=$$('#cols button').map(b=>b.dataset.c);if(d){e.preventDefault();pick(l[(l.indexOf(e.target.dataset.c)+d+5)%5])}});
+cv.addEventListener('keydown',e=>{const d={'[':-10,']':10}[e.key];if(d){size=clamp(size+d,10,160);show()}});
+$('#undo').onclick=()=>H.back();
+document.addEventListener('ui:state',()=>{const s=ui.state;H.clear();scene(c,q=>q,true);col=INK.sun;size=84;str=75;tool=s==='blended'?'blend':'smudge';
+ if(s==='default'){size=90;const run=p=>{down();for(let i=1;i<p.length;i++)smear(...p[i-1],...p[i])};for(let k=0;k<2;k++)for(let x=-10;x<400;x+=40){run([[x,14],[x+22,110],[x+4,204]]);run([[x+22,208],[x,110],[x+18,10]])}size=84}
+ if(s==='blended'){size=110;str=90;down();for(let k=0;k<3;k++)for(let b=66;b<=264;b+=66)for(let x=-20;x<900;x+=60)soften(x,b,x+60,b);size=110}
+ if(s==='brush')tool='brush';$$('#tool button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===tool));show()});
+</script>
+</body>
+</html>

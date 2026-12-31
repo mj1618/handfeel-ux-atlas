@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light meter by camera: is there enough light here?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.m { box-sizing: border-box; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; }
+.m > * { min-width: 0; }
+.m p, .m h2 { margin: 0; }
+.deg { font-size: clamp(64px, 9vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.deg small { font-size: .42em; font-weight: 500; letter-spacing: -.02em; margin-left: .3em; }
+.say { font-size: var(--fs-20); line-height: var(--lh-20); }
+.side { display: grid; gap: 20px; justify-items: start; }
+.hint { font-size: var(--fs-13); color: var(--text-muted); }
+.turn { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; }
+.turn:active { cursor: grabbing; }
+.turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 759px) { .m { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 28px; gap: 20px; align-content: start; } .side { gap: 14px; } }
+.room { display: block; width: 100%; height: 100%; }
+.r-wall { fill: oklch(from var(--c4) .9 .02 h); } .r-floor { fill: oklch(from var(--c4) .66 .055 h); } .r-skirt { fill: oklch(from var(--c4) .96 .01 h); }
+.r-sky { fill: oklch(from var(--c1) .93 .04 h); } .r-hill { fill: oklch(from var(--c6) .78 .09 h); } .r-hill2 { fill: oklch(from var(--c6) .66 .1 h); } .r-frame { fill: none; stroke: oklch(from var(--c1) .98 .004 h); stroke-width: 14; }
+.r-cur { fill: oklch(from var(--c1) .8 .03 h); } .r-wood { fill: oklch(from var(--c2) .55 .07 h); } .r-wood2 { fill: oklch(from var(--c2) .44 .06 h); } .r-dark { fill: oklch(from var(--c1) .32 .02 h); } .r-scr { fill: oklch(from var(--c1) .75 .06 h); } .r-seat { fill: oklch(from var(--c3) .5 .08 h); }
+.r-leaf { fill: oklch(from var(--c6) .5 .11 h); } .r-leaf2 { fill: oklch(from var(--c6) .42 .1 h); } .r-pot { fill: oklch(from var(--c2) .62 .1 h); } .r-b1 { fill: oklch(from var(--c2) .6 .11 h); } .r-b2 { fill: oklch(from var(--c1) .55 .08 h); } .r-b3 { fill: oklch(from var(--c4) .72 .1 h); } .r-shade { fill: oklch(from var(--c4) .93 .09 h); }
+.r-beam { fill: oklch(from var(--c4) .97 .05 h / .4); }
+.cam { position: relative; aspect-ratio: 1 / 1; max-height: calc(100vh - 64px); width: 100%; border-radius: 16px; overflow: hidden; background: var(--strong); }
+.cam svg { pointer-events: none; } .aim { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; translate: -50% -50%; border-radius: 50%; border: 3px solid var(--surface); outline: 1px solid color-mix(in oklab, var(--text) 50%, transparent); pointer-events: none; }
+.cam .hint { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0 auto; width: fit-content; padding: 5px 12px; border-radius: 8px; background: var(--surface); text-align: center; }
+.for { width: 100%; max-width: 420px; } .verdict { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; display: flex; gap: 10px; align-items: center; } .verdict .ui-icon { width: 30px; height: 30px; flex: none; }
+.verdict.is-good .ui-icon { color: var(--good); } .verdict.is-bad .ui-icon { color: var(--warn); }
+.scale { width: 100%; max-width: 420px; position: relative; padding: 16px 0 24px; } .scale__t { height: 12px; border-radius: 6px; background: var(--surface-2); position: relative; overflow: hidden; } .scale__t i { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--good) 55%, var(--surface)); }
+.scale u { position: absolute; top: 6px; width: 4px; height: 32px; border-radius: 2px; translate: -50% 0; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .scale span { position: absolute; bottom: 0; translate: -50% 0; font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scale span:first-of-type { translate: 0; } .scale span:last-of-type { translate: -100% 0; }
+.kept { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 420px; } .kept li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .kept b { font-weight: 600; }
+.deg { font-size: clamp(56px, 7vw, 88px); } .cam .none { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; background: var(--surface-2); } .cam .none[hidden] { display: none; }
+@media (max-width: 759px) { .cam { aspect-ratio: 4 / 3; border-radius: 12px; } .side { gap: 10px; } .side .for { order: -1; } }
+</style>
+</head>
+<body>
+<main class="m">
+  <h1 class="ui-sr">Light meter</h1>
+  <div class="cam"><div class="turn" id="cam" style="height:100%"><svg class="room" id="room" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="aim"></span></div>
+    <p class="hint" id="hint">Drag to carry the phone through the room, or ← →</p>
+    <div class="none" id="none" hidden><p class="say"><b>The meter needs the camera.</b><br>No picture is taken or kept.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="allow">Allow camera</button></div></div>
+  <div class="side">
+    <div class="ui-field for"><label class="ui-label" for="what">Enough light for</label><span class="ui-select"><select id="what"><option value="desk">Desk work</option><option value="low">Snake plant or peace lily</option><option value="mid">Rubber plant or African violet</option><option value="high">Jade plant or hibiscus</option></select></span></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="deg"><span id="num">0</span><small>lux</small></p>
+    <div class="scale" aria-hidden="true"><div class="scale__t"><i id="zone"></i></div><u id="mark"></u><span style="left:0">10</span><span style="left:25%">100</span><span style="left:50%">1,000</span><span style="left:75%">10,000</span><span style="left:100%">100,000</span></div>
+    <button class="ui-btn ui-btn--lg" id="keep">Keep this spot</button>
+    <ul class="kept" id="kept" aria-label="Spots you kept"></ul>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape;
+const norm = (d) => ((d % 360) + 360) % 360, off = (a, b) => { const d = norm(a - b); return d > 180 ? d - 360 : d; };
+const WORDS = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], SHORT = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const point = (d) => Math.round(norm(d) / 45) % 8, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Turning the phone: drag, or the arrow keys. A real phone gives this number by its sensor. The picture follows a little later, like a real needle. */
+function turner(el, draw, opt = {}) {
+  let at = 0, to = 0, raf = 0;
+  const sign = opt.sign || -1, paint = () => { draw(norm(at), norm(to)); el.setAttribute('aria-valuenow', Math.round(norm(to)) % 360); el.setAttribute('aria-valuetext', `${Math.round(norm(to)) % 360} degrees, ${WORDS[point(to)].toLowerCase()}`); };
+  const tick = () => { const d = to - at; if (Math.abs(d) < .05) { at = to; raf = 0; paint(); return; } at += d * .22; paint(); raf = requestAnimationFrame(tick); };
+  const go = (v, now) => { to = v; if (now || still) { at = to; paint(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-label': opt.label || 'Direction the phone points' }).forEach(([k, v]) => el.setAttribute(k, v));
+  let last = null;
+  const angle = (e) => { const r = el.getBoundingClientRect(); return opt.flat ? e.clientX / opt.flat() : Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; last = angle(e); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', (e) => { if (last === null) return; const a = angle(e), d = opt.flat ? a - last : off(a, last); last = a; go(to + sign * d); });
+  ['pointerup', 'pointercancel'].forEach((n) => el.addEventListener(n, () => { last = null; }));
+  el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (e.shiftKey ? 15 : 3); if (n) { e.preventDefault(); go(to + n); } else if (e.key === 'Home') { e.preventDefault(); go(to + off(0, to)); } });
+  return { set: (v) => go(v, true), turnTo: (v) => go(to + off(v, to)), get value() { return norm(to); } };
+}
+/* One office room, 1600 by 700: a window at the left, a desk, a shelf in the dark, a lamp at the right. data-ev is how bright each part is. */
+const books = (y) => { let s = '', x = 1016, i = 0; while (x < 1212) { const w = 13 + (i * 7) % 14, h = 58 + (i * 11) % 22; s += `<rect class="r-b${(i * 5 + y) % 3 + 1}" x="${x}" y="${y - h}" width="${w}" height="${h}"/>`; x += w + 3; i++; if (i % 7 === 0) x += 26; } return s; };
+const leaves = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" data-ev="9" data-n="Plant"><path class="r-leaf2" d="M0 0C-20-80-90-110-130-100-110-40-60-10 0 0zM0 0C20-90 90-120 130-104 112-44 60-8 0 0z"/><path class="r-leaf" d="M0 0C-50-90-60-170-20-210 30-160 30-80 0 0zM0 0C10-90 50-160 90-176 90-100 50-40 0 0zM0 0C-20-60-70-150-100-170-104-90-60-30 0 0z"/><path class="r-pot" d="M-46-6h92l-12 86h-68z"/></g>`;
+const ROOM = `<defs><linearGradient id="dim"><stop offset="0" stop-opacity="0"/><stop offset=".22" stop-opacity=".02"/><stop offset=".42" stop-opacity=".2"/><stop offset=".72" stop-opacity=".56"/><stop offset=".87" stop-opacity=".2"/><stop offset="1" stop-opacity=".46"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="var(--c4)" stop-opacity=".45"/><stop offset="1" stop-color="var(--c4)" stop-opacity="0"/></radialGradient></defs>
+<rect class="r-wall" width="1600" height="540" data-ev="8" data-n="Wall"/><rect class="r-floor" y="540" width="1600" height="160" data-ev="7" data-n="Floor"/><rect class="r-skirt" y="526" width="1600" height="16" data-ev="7" data-n="Wall"/>
+<g data-ev="14" data-n="Window"><rect class="r-sky" x="120" y="80" width="340" height="330"/><path class="r-hill" d="M120 340q90-70 180-24t160-26v120H120z"/><path class="r-hill2" d="M120 376q120-50 210-10t130-6v50H120z"/><path class="r-frame" d="M120 80h340v330H120zM290 80v330M120 230h340"/></g>
+<g data-ev="11" data-n="Curtain"><path class="r-cur" d="M70 60h62q14 200-6 470H64zM448 60h66l8 470h-66q-20-270-8-470z"/></g>
+<path class="r-beam" d="M150 540h300l130 160H190z" data-ev="12" data-n="Sun on the floor"/>
+<g data-ev="8" data-n="Picture"><rect class="r-dark" x="690" y="120" width="190" height="130" rx="3"/><rect class="r-scr" x="702" y="132" width="166" height="106"/><path class="r-b3" d="M702 238l60-60 44 40 26-22 36 42z"/></g>
+<g data-ev="8.5" data-n="Desk"><path class="r-wood2" d="M590 424h16v190h-16zM916 424h16v190h-16z"/><rect class="r-wood" x="570" y="404" width="380" height="22" rx="4"/></g>
+<g data-ev="6" data-n="Chair"><rect class="r-seat" x="790" y="360" width="112" height="128" rx="18"/><rect class="r-dark" x="838" y="484" width="14" height="90"/><path class="r-seat" d="M780 488h132v22H780z"/><path class="r-dark" d="M790 574h110v12H790z"/></g>
+<g data-ev="10" data-n="Screen"><path class="r-dark" d="M632 284h176v112H632z"/><path class="r-scr" d="M640 292h160v94H640z"/><path class="r-dark" d="M612 396h216v9H612z"/></g>
+<rect class="r-b1" x="566" y="374" width="0" height="0"/><g data-ev="8.5" data-n="Mug"><rect class="r-b1" x="582" y="372" width="26" height="32" rx="4"/></g>
+${leaves(520, 560, .82)}
+<g data-ev="4.5" data-n="Shelf"><rect class="r-wood2" x="1000" y="150" width="228" height="430"/><path class="r-wood" d="M1000 150h228v12h-228zM1000 254h228v12h-228zM1000 358h228v12h-228zM1000 462h228v12h-228zM1000 568h228v12h-228zM1000 150h12v430h-12zM1216 150h12v430h-12z"/>${books(254)}${books(358)}${books(462)}</g>
+<rect width="1600" height="700" fill="url(#dim)" pointer-events="none"/><circle cx="1400" cy="230" r="230" fill="url(#glow)" pointer-events="none"/>
+<g data-ev="12" data-n="Lamp"><path class="r-dark" d="M1395 250h10v330h-10zM1350 578h100v12h-100z"/><path class="r-shade" d="M1360 160h80l34 96h-148z"/></g>`;
+/* Least and most light for each use, in lux. */
+const NEED = { desk: [500, 5000, 'desk work'], low: [270, 1080, 'a snake plant'], mid: [1080, 5400, 'a rubber plant'], high: [5400, 10800, 'a jade plant'] };
+const SPOT = [[150, 'By the window'], [470, 'In front of the window'], [620, 'Beside the window'], [960, 'At the desk'], [1300, 'By the shelf'], [1601, 'Under the lamp']];
+let x = 700, kept = [], lux = 0, night = 0; const cam = $('#cam');
+$('#room').innerHTML = `<g id="move">${ROOM}<rect id="night" width="1600" height="700" fill="var(--strong)" opacity="0"/></g>`;
+const at = (p) => (night ? 3 : 1) && Math.max(3, ((9200 / (1 + ((p - 290) / 105) ** 2)) + 520 / (1 + ((p - 1400) / 85) ** 2)) * (night ? .012 : 1));
+const nice = (n) => { const s = n >= 1000 ? 50 : n >= 100 ? 10 : 1; return Math.round(n / s) * s; }, left = (n) => `${Math.min(100, Math.max(0, (Math.log10(n) - 1) * 25)).toFixed(1)}%`, fmt = (n) => n.toLocaleString('en-AU');
+const judge = (n) => { const [a, b, w] = NEED[$('#what').value]; return n < 10 ? ['bad', 'Too dark to measure'] : n < a ? ['bad', n < a / 3 ? `Much too dark for ${w}` : `Not enough for ${w}`] : n > b ? ['bad', `Too bright for ${w}`] : ['good', `Enough for ${w}`]; };
+let word = '';
+function draw() {
+  $('#move').setAttribute('transform', `translate(${350 - x} 0)`); lux = nice(at(x)); $('#num').textContent = lux < 10 ? 'Under 10' : fmt(lux); const [a, b] = NEED[$('#what').value], [kind, s] = judge(lux);
+  if (s !== word) { word = s; $('#verdict').className = `verdict is-${kind}`; $('#verdict').innerHTML = `${ic(kind === 'good' ? 'check-circle' : 'alert')}<span>${s}</span>`; clearTimeout(draw.t); draw.t = setTimeout(() => ui.say(`${lux} lux. ${s}`), 700); }
+  $('#mark').style.left = left(lux); $('#zone').style.left = left(a); $('#zone').style.right = `calc(100% - ${left(b)})`;
+  cam.setAttribute('aria-valuenow', lux); cam.setAttribute('aria-valuetext', `${lux} lux, ${SPOT.find((q) => x < q[0])[1].toLowerCase()}`);
+}
+function list() { const fit = (n) => judge(n)[0] === 'good', best = kept.filter((k) => fit(k.n)).sort((a, b) => b.n - a.n)[0]; $('#kept').innerHTML = [...kept].sort((a, b) => b.n - a.n).map((k) => `<li><span>${k === best ? `<b>${k.name}</b>` : k.name}<br><small class="ui-muted">${k === best ? 'Best of these' : judge(k.n)[1]}</small></span><span class="ui-num">${fmt(k.n)} lux</span></li>`).join(''); }
+Object.entries({ role: 'slider', tabindex: 0, 'aria-label': 'Where the phone is in the room', 'aria-valuemin': 0, 'aria-valuemax': 100000 }).forEach(([k, v]) => cam.setAttribute(k, v));
+const go = (v) => { x = Math.min(1450, Math.max(150, v)); draw(); }; let last = null; cam.style.touchAction = 'pan-y';
+cam.onpointerdown = (e) => { last = e.clientX; cam.setPointerCapture(e.pointerId); }; cam.onpointermove = (e) => { if (last === null) return; go(x - (e.clientX - last) * 700 / Math.max(cam.clientWidth, cam.clientHeight)); last = e.clientX; }; cam.onpointerup = cam.onpointercancel = () => { last = null; };
+cam.onkeydown = (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(x + d * (e.shiftKey ? 150 : 30)); } };
+$('#what').onchange = () => { draw(); list(); };
+$('#keep').onclick = () => { const name = SPOT.find((q) => x < q[0])[1], old = kept.find((k) => k.name === name); if (old) old.n = lux; else kept.push({ name, n: lux }); list(); ui.toast(old ? `${name}: changed to ${fmt(lux)} lux` : `${name} kept`); };
+$('#allow').onclick = () => { ui.setState('default'); cam.focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state, no = s === 'no-camera'; night = s === 'too-dark'; $('#night').setAttribute('opacity', night ? .82 : 0); $('#what').value = s === 'plant' || s === 'spots-kept' ? 'mid' : 'desk'; kept = s === 'spots-kept' ? [{ name: 'In front of the window', n: 4300 }, { name: 'Beside the window', n: 1150 }, { name: 'At the desk', n: 550 }] : []; x = s === 'plant' ? 720 : night ? 1100 : 690; word = ''; $('#none').hidden = !no; $('#hint').hidden = cam.inert = no; $$('.verdict, .deg, .scale, #keep, .for').forEach((e) => { e.hidden = no; e.style.display = no ? 'none' : ''; }); draw(); list(); });
+</script>
+</body>
+</html>

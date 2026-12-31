@@ -74,3 +74,4 @@ Curve on top at just under half the height, then the track and the fields.
 - [Easing presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/easing-presets.md): Eight curves side by side, each with a dot that runs at the same time. Press the one that feels right.
 - [Graph editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/graph-editor.md): A value is drawn as a line over time. Pull points and handles; steeper means faster.
 - [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md) in Fields for design values: Pull points on a line and watch light, colour or speed change with it.
+- Alternative to [Timing chart for in-betweens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/timing-chart.md) in Hand-drawn animation: Two finished drawings and a line with marks between them. Slide a mark, and the guide to trace moves.

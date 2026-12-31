@@ -646,10 +646,10 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Screenshot beside the text to translate `screenshot-for-a-translated-text` | component | 19 | built | `app-and-website-translation` | 1 of 2 | Shows where a text stands on the real screen, so the translator gets it right |
 | Animated face mask `animated-face-mask` (for show) | element | 18 | mapped |  | 0 of 0 | Your face is replaced by a moving character |
 | Parts of a book `book-parts` | layout | 18 | mapped |  | 0 of 4 | Cover, opening pages, chapters and index in order |
-| Summary in cards `book-summary` | screen | 18 | mapped |  | 0 of 1 | The gist of a book in minutes |
+| Summary in cards `book-summary` | screen | 18 | built | `book-and-comic-readers` | 1 of 1 | The gist of a book in minutes |
 | Comments flying over the video `bullet-comments` | component | 18 | mapped |  | 0 of 2 | Reactions of others pass over the picture at that moment |
 | Classroom tools on a screen `classroom-tools` | component | 18 | mapped, brief ready |  | 0 of 4 | Timer, noise meter, name picker and groups |
-| Comic reader `comic-reader` | screen | 18 | mapped |  | 0 of 4 | Read panel by panel or in one strip |
+| Comic reader `comic-reader` | screen | 18 | built | `book-and-comic-readers` | 4 of 5 | Read panel by panel or in one strip |
 | Applies to these places note `content-notice-region` | element | 18 | mapped |  | 0 of 0 | Say for which region a text holds |
 | Copies of my work found `copies-found-alert` | screen | 18 | mapped |  | 0 of 3 | Shows where a likely copy of a picture or text turned up, beside the original, and what to do |
 | Study notes layout `cornell-notes` | layout | 18 | mapped |  | 0 of 0 | Cues at the side, notes, summary below |
@@ -668,7 +668,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Nudge a person `poke` | element | 18 | mapped |  | 0 of 0 | Get attention without words |
 | Private note on a friend `private-note-on-a-friend` | element | 18 | built | `saved-items-pages` | 1 of 2 | Write down who somebody in my friend list is; the friend never sees it |
 | Random item button `random-article` | element | 18 | built | `single-job-buttons` | 1 of 1 | Open something by chance |
-| Scripture reader `scripture-reader` | screen | 18 | mapped |  | 0 of 3 | Read by book, chapter and verse |
+| Scripture reader `scripture-reader` | screen | 18 | built | `book-and-comic-readers` | 4 of 4 | Read by book, chapter and verse |
 | Starter pack of people `starter-pack-of-people` | page | 18 | mapped |  | 0 of 2 | A shared list of people and feeds a newcomer can follow in one press |
 | Verse and poem text `verse-and-poem-text` | component | 18 | mapped |  | 0 of 0 | Keeps line breaks as written |
 | Working-out pad `working-out-pad` | component | 18 | mapped |  | 0 of 2 | Show how you got the answer |

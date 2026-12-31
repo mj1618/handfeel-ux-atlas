@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment replacement plan by year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* ---- this option ---- */
+  .wrap { max-width: 1200px; } .lead { margin-top: 4px; }
+  .plan { margin-top: var(--sp-5); display: grid; grid-template-columns: minmax(220px, 1.5fr) repeat(5, minmax(132px, 1fr)); }
+  .plan > div { padding: 8px 10px; border-bottom: 1px solid var(--line); min-height: 53px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .plan .yh { justify-content: flex-start; gap: 2px; padding: 0 10px 14px; border-bottom-color: var(--line-press); } .yh b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .tube { height: 8px; border-radius: 4px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; margin: 6px 0 4px; } .tube i { display: block; height: 100%; background: var(--text-muted); } .tube.is-over i { background: var(--bad); }
+  .plan .nm { padding-left: 0; } .cell { border-left: 1px solid var(--line); } .cell.is-to { background: var(--wash-accent); }
+  .chip { cursor: grab; touch-action: none; width: 100%; } .chip.is-drag { position: relative; z-index: 3; cursor: grabbing; box-shadow: var(--shadow); } .was { border: 1px dashed var(--line-press); border-radius: var(--r-md); min-height: 32px; display: grid; place-items: center; }
+  .phone { display: none; }
+  @media (max-width: 860px) { .plan, .dr { display: none; } .phone { display: block; margin-top: var(--sp-5); } .phone .tube { height: 12px; border-radius: 6px; } .phone li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 0; border-top: 1px solid var(--line); } .phone ul { list-style: none; padding: 0; margin: 20px 0 0; } .phone li > div:last-child { grid-column: 1 / -1; } .phone .ui-tabs { margin-bottom: 20px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>What needs replacing, and when</h1><p class="lead ui-muted">Budget $300,000 a year. <span class="dr">Drag an amount to another year, or press it.</span></p>
+  <div class="plan" id="plan"></div>
+  <div class="phone"><div class="ui-tabs" role="tablist" aria-label="Year" id="tabs"></div><div id="one"></div></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example figures, not financial advice.</footer>
+<div class="ui-menu ui-menu--sheet" id="to" popover></div>
+<script>
+{
+  /* ---- shared by every option of this type: Fernhill Packaging, a carton maker with 62 people ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), num = (t) => Number(String(t).replace(/[^\d.-]/g, '')) || 0;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const YEARS = [2027, 2028, 2029, 2030, 2031], BUDGET = 300000;
+  /* n name, at place, b bought, l years it lasts, c a new one costs, s state (1 poor, 2 fair, 3 good), r repairs last year, y planned year */
+  const ITEMS = [
+    { id: 'gluer', n: 'Folder-gluer, line 2', at: 'Production hall', b: 2011, l: 15, c: 180000, s: 1, r: 21400, y: 2027 },
+    { id: 'roof', n: 'Warehouse roof, north side', at: 'Warehouse', b: 2001, l: 25, c: 96000, s: 1, r: 9200, y: 2027 },
+    { id: 'van1', n: 'Delivery van 1', at: 'Yard', b: 2019, l: 8, c: 62000, s: 2, r: 4300, y: 2027 },
+    { id: 'fork3', n: 'Forklift 3', at: 'Warehouse', b: 2016, l: 10, c: 48000, s: 2, r: 5900, y: 2027 },
+    { id: 'laptops', n: 'Office laptops, 24 of them', at: 'Office', b: 2023, l: 4, c: 40800, s: 2, r: 1900, y: 2027 },
+    { id: 'air', n: 'Air compressor', at: 'Production hall', b: 2017, l: 10, c: 31000, s: 3, r: 600, y: 2027 },
+    { id: 'printer', n: 'Flatbed printer', at: 'Print room', b: 2018, l: 10, c: 142000, s: 2, r: 8800, y: 2028 },
+    { id: 'van2', n: 'Delivery van 2', at: 'Yard', b: 2020, l: 8, c: 62000, s: 3, r: 1700, y: 2028 },
+    { id: 'wrap', n: 'Stretch wrapper', at: 'Warehouse', b: 2016, l: 12, c: 27500, s: 1, r: 6100, y: 2028 },
+    { id: 'heat', n: 'Heating and cooling, office', at: 'Office', b: 2014, l: 15, c: 88000, s: 2, r: 3900, y: 2029 },
+    { id: 'server', n: 'Server and network', at: 'Office', b: 2024, l: 5, c: 36000, s: 3, r: 0, y: 2029 },
+    { id: 'die', n: 'Die cutter', at: 'Production hall', b: 2015, l: 15, c: 215000, s: 2, r: 7300, y: 2030 },
+    { id: 'fork4', n: 'Forklift 4', at: 'Warehouse', b: 2021, l: 10, c: 48000, s: 3, r: 800, y: 2031 },
+    { id: 'fire', n: 'Fire alarm panel', at: 'Whole building', b: 2016, l: 15, c: 19500, s: 3, r: 300, y: 2031 }
+  ];
+  /* what is bought again after a few years counts again */
+  const times = (i) => YEARS.filter((y) => y >= i.y && (y - i.y) % i.l === 0), sum = (y, l = ITEMS) => l.reduce((t, i) => t + (times(i).includes(y) ? i.c : 0), 0);
+  /* who has to agree: everybody up to the first person whose limit is high enough */
+  const PATH = [{ to: 10000, who: 'Theo Brandt', job: 'Head of production' }, { to: 50000, who: 'Hana Kessler', job: 'Finance lead' }, { to: 250000, who: 'Ludmila Novak', job: 'Managing director' }, { to: Infinity, who: 'The board', job: 'Next meeting 18 February' }];
+  const people = (n) => PATH.slice(0, PATH.findIndex((p) => n <= p.to) + 1), limit = (p) => p.to === Infinity ? 'Any amount' : `Up to ${cash(p.to)}`;
+
+  /* ---- this option ---- */
+  const HOME = new Map(ITEMS.map((i) => [i.id, i.y])); let list = ITEMS, yr = 2027, menuFor = null;
+  if (ui.state === 'empty') list = [];
+  if (ui.state === 'moved') { ITEMS.find((i) => i.id === 'van1').y = 2028; ITEMS.find((i) => i.id === 'air').y = 2029; }
+  if (ui.state === 'in-budget') { const p = { van1: 2028, air: 2029, laptops: 2029, fork3: 2029 }; ITEMS.forEach((i) => { i.y = p[i.id] || i.y; }); }
+  const tube = (y) => { const s = sum(y, list); return `<div class="tube${s > BUDGET ? ' is-over' : ''}" aria-hidden="true"><i style="width:${Math.min(100, s / BUDGET * 100)}%"></i></div>`; };
+  const note = (y) => { const d = BUDGET - sum(y, list); return d < 0 ? `<span class="ui-small bad">${cash(-d)} over</span>` : `<span class="ui-small ui-muted">${cash(d)} left</span>`; };
+  const chip = (i) => `<button class="ui-btn chip" type="button" data-id="${i.id}" aria-haspopup="menu" aria-label="${esc(i.n)}, ${cash(i.c)} in ${i.y}. Left and right arrow move it">${cash(i.c)}</button>`;
+  const draw = () => {
+    if (!list.length) { by('plan').style.display = 'none'; by('one').innerHTML = ''; by('tabs').hidden = true; if (!by('none')) by('plan').insertAdjacentHTML('afterend', '<div class="ui-empty" id="none"><i data-ui-art="calendar"></i><h3>No equipment in the plan yet</h3><p>Take it over from the asset register. Each thing lands in the year it reaches its age.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="fill">Take over 14 assets</button></div></div>'); return ui.enhance(document.body); }
+    by('plan').style.display = ''; by('tabs').hidden = false; by('none')?.remove();
+    by('plan').innerHTML = `<div class="yh nm" style="justify-content:flex-end"><span class="ui-small ui-muted">14 things, sorted by year</span></div>${YEARS.map((y) => `<div class="yh"><span class="ui-small">${y}</span><b>${cash(sum(y, list))}</b>${tube(y)}${note(y)}</div>`).join('')}`
+      + list.map((i) => `<div class="nm"><span class="ui-two"><span>${esc(i.n)}</span><small>Bought ${i.b}, lasts ${i.l} years</small></span></div>${YEARS.map((y) => `<div class="cell" data-y="${y}" data-r="${i.id}">${i.y === y ? chip(i) : times(i).includes(y) ? `<span class="ui-small ui-muted" style="text-align:center">Again, ${cash(i.c)}</span>` : HOME.get(i.id) === y ? '<span class="was ui-small ui-muted">Was here</span>' : ''}</div>`).join('')}`).join('');
+    if (!by('tabs').children.length) { by('tabs').innerHTML = YEARS.map((y) => `<button class="ui-tab" role="tab" data-value="${y}" aria-controls="one" aria-selected="${y === yr}">${y}</button>`).join(''); ui.enhance(by('tabs')); }
+    const mine = list.filter((i) => times(i).includes(yr)), s = sum(yr, list);
+    by('one').innerHTML = `<p class="big">${cash(s)}</p>${tube(yr)}${note(yr)}<ul>${mine.map((i) => `<li><span class="ui-two ui-two--wrap"><span class="t">${esc(i.n)}</span><small>Bought ${i.b}, lasts ${i.l} years${HOME.get(i.id) !== i.y ? `. Moved from ${HOME.get(i.id)}` : ''}</small></span><b class="ui-num">${cash(i.c)}</b><div class="ui-row">${i.y !== yr ? '<span class="ui-small ui-muted">Due again</span>' : `${yr < 2031 ? `<button class="ui-btn" type="button" data-next="${i.id}">Move to ${yr + 1}</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-id="${i.id}" aria-haspopup="menu" aria-label="Another year for ${esc(i.n)}">Another year</button>`}</div></li>`).join('') || '<li>Nothing is due in this year.</li>'}</ul>`;
+    ui.enhance(document.body);
+  };
+  const move = (id, y, refocus = true) => {
+    const i = ITEMS.find((x) => x.id === id), from = i.y; if (!YEARS.includes(y) || y === from) return; i.y = y; draw();
+    if (refocus) focusOn(all(`[data-id=${id}]`).find((b) => b.offsetParent) || by('one').querySelector('button') || by('tabs').querySelector('[aria-selected=true]'));
+    ui.toast(`${i.n} moved to ${y}`, { action: 'Undo', onAction() { i.y = from; draw(); } }); ui.say(`${y} is now ${cash(sum(y))}, ${from} is ${cash(sum(from))}`);
+  };
+  const menu = (b) => { menuFor = b.dataset.id; const i = ITEMS.find((x) => x.id === menuFor);
+    by('to').innerHTML = `<div class="ui-menu__label">${esc(i.n)}</div>${YEARS.map((y) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${y === i.y}" data-y="${y}"><i data-ui-icon="check"></i><span>${y}</span><span class="ui-menu__end">${y === i.y ? 'Now' : `${cash(Math.abs(BUDGET - sum(y) - i.c))} ${sum(y) + i.c > BUDGET ? 'over' : 'left'}`}</span></button>`).join('')}`; ui.enhance(by('to')); ui.show(by('to'), b); (by('to').querySelector('[aria-checked=true]'))?.focus(); };
+  by('to').addEventListener('click', (e) => { const y = e.target.closest('[data-y]')?.dataset.y; if (y) { ui.hide(by('to')); move(menuFor, +y); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'), n = e.target.closest('[data-next]'); if (n) return move(n.dataset.next, yr + 1); if (b && !dragged) menu(b); if (e.target.closest('#fill')) { list = ITEMS; draw(); focusOn(by('plan').querySelector('button')); } });
+  by('tabs').addEventListener('ui:change', (e) => { yr = +e.detail.value; draw(); });
+  by('plan').addEventListener('keydown', (e) => { const b = e.target.closest('.chip'), d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (b && d) { e.preventDefault(); move(b.dataset.id, ITEMS.find((i) => i.id === b.dataset.id).y + d); } });
+  /* drag along the row */
+  let dragged = false;
+  by('plan').addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.chip'); dragged = false; if (!b || e.button) return; const x0 = e.clientX, row = all(`[data-r=${b.dataset.id}]`); let hit = null;
+    const mv = (m) => { const dx = m.clientX - x0; if (!dragged && Math.abs(dx) < 5) return; if (!dragged) { dragged = true; b.setPointerCapture(e.pointerId); b.classList.add('is-drag'); } b.style.transform = `translateX(${dx}px)`; hit = row.find((c) => { const r = c.getBoundingClientRect(); return m.clientX >= r.left && m.clientX < r.right; }); row.forEach((c) => c.classList.toggle('is-to', c === hit)); };
+    const up = (m) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); b.classList.remove('is-drag'); b.style.transform = ''; row.forEach((c) => c.classList.remove('is-to')); if (dragged && hit && m.type === 'pointerup') move(b.dataset.id, +hit.dataset.y); setTimeout(() => { dragged = false; }, 50); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  draw();
+}
+</script>
+</body>
+</html>

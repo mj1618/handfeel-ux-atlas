@@ -99,6 +99,7 @@ One column at a time under four tabs with counts: New, Owner, Booked, Done. A fi
 - [Property list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
 - Alternative to [Corrective action from a failed check](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 - Alternative to [Send a job to a trade](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/send-a-job-to-a-trade.md) in Working with suppliers: One repair, with photos and a price limit, goes to one approved trade. They say yes or no.
+- Alternative to [Landlord and tenant responsibilities](https://mj1618.github.io/handfeel-ux-atlas/index/types/commercial-leases/who-repairs-what.md) in Commercial leases: Look up what is broken: who repairs it, who pays, and who buys a new one.
 
 ## Tested by agents, not by people
 

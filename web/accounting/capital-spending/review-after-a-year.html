@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One year later: was the purchase worth it?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* ---- this option ---- */
+  .wrap--n { max-width: 860px; } .top2 { padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line-press); } .top2 .big { margin-top: 4px; }
+  .rw { display: grid; grid-template-columns: minmax(0, 1fr) 260px 100px; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; } .rw h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .rw .d { text-align: right; line-height: 40px; } .rw .why { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; } .rw .why label { flex: none; } .rw .why input { flex: 1; min-width: 0; }
+  .bars { display: grid; gap: 4px; } .bars span { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 8px; align-items: center; font-size: var(--fs-13); line-height: 18px; text-align: right; font-variant-numeric: tabular-nums; } .bars i { height: 10px; border-radius: 3px; background: var(--line-press); } .bars .re i { background: var(--text); } .bars .re { font-weight: 600; }
+  .key { display: flex; gap: 20px; margin: 16px 0 0; } .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--line-press); } .key .r { background: var(--text); }
+  .end { display: grid; gap: var(--sp-5); margin-top: var(--sp-8); max-width: 560px; } .end .ui-choices { border: 0; }
+  @media (max-width: 640px) { .rw { grid-template-columns: minmax(0, 1fr) auto; } .rw .bars { grid-column: 1 / -1; order: 3; } .rw .d { line-height: 20px; } .rw .why { order: 4; display: grid; gap: 4px; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--n">
+  <header class="top2"><p class="ui-small ui-muted">Label printer, running since January 2026</p><h1 id="h" aria-live="polite"></h1><p id="s" style="margin-top:4px"></p></header>
+  <div id="body"></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example figures, not financial advice.</footer>
+<script>
+{
+  /* ---- shared by every option of this type: Fernhill Packaging, a carton maker with 62 people ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), num = (t) => Number(String(t).replace(/[^\d.-]/g, '')) || 0;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const YEARS = [2027, 2028, 2029, 2030, 2031], BUDGET = 300000;
+  /* n name, at place, b bought, l years it lasts, c a new one costs, s state (1 poor, 2 fair, 3 good), r repairs last year, y planned year */
+  const ITEMS = [
+    { id: 'gluer', n: 'Folder-gluer, line 2', at: 'Production hall', b: 2011, l: 15, c: 180000, s: 1, r: 21400, y: 2027 },
+    { id: 'roof', n: 'Warehouse roof, north side', at: 'Warehouse', b: 2001, l: 25, c: 96000, s: 1, r: 9200, y: 2027 },
+    { id: 'van1', n: 'Delivery van 1', at: 'Yard', b: 2019, l: 8, c: 62000, s: 2, r: 4300, y: 2027 },
+    { id: 'fork3', n: 'Forklift 3', at: 'Warehouse', b: 2016, l: 10, c: 48000, s: 2, r: 5900, y: 2027 },
+    { id: 'laptops', n: 'Office laptops, 24 of them', at: 'Office', b: 2023, l: 4, c: 40800, s: 2, r: 1900, y: 2027 },
+    { id: 'air', n: 'Air compressor', at: 'Production hall', b: 2017, l: 10, c: 31000, s: 3, r: 600, y: 2027 },
+    { id: 'printer', n: 'Flatbed printer', at: 'Print room', b: 2018, l: 10, c: 142000, s: 2, r: 8800, y: 2028 },
+    { id: 'van2', n: 'Delivery van 2', at: 'Yard', b: 2020, l: 8, c: 62000, s: 3, r: 1700, y: 2028 },
+    { id: 'wrap', n: 'Stretch wrapper', at: 'Warehouse', b: 2016, l: 12, c: 27500, s: 1, r: 6100, y: 2028 },
+    { id: 'heat', n: 'Heating and cooling, office', at: 'Office', b: 2014, l: 15, c: 88000, s: 2, r: 3900, y: 2029 },
+    { id: 'server', n: 'Server and network', at: 'Office', b: 2024, l: 5, c: 36000, s: 3, r: 0, y: 2029 },
+    { id: 'die', n: 'Die cutter', at: 'Production hall', b: 2015, l: 15, c: 215000, s: 2, r: 7300, y: 2030 },
+    { id: 'fork4', n: 'Forklift 4', at: 'Warehouse', b: 2021, l: 10, c: 48000, s: 3, r: 800, y: 2031 },
+    { id: 'fire', n: 'Fire alarm panel', at: 'Whole building', b: 2016, l: 15, c: 19500, s: 3, r: 300, y: 2031 }
+  ];
+  /* what is bought again after a few years counts again */
+  const times = (i) => YEARS.filter((y) => y >= i.y && (y - i.y) % i.l === 0), sum = (y, l = ITEMS) => l.reduce((t, i) => t + (times(i).includes(y) ? i.c : 0), 0);
+  /* who has to agree: everybody up to the first person whose limit is high enough */
+  const PATH = [{ to: 10000, who: 'Theo Brandt', job: 'Head of production' }, { to: 50000, who: 'Hana Kessler', job: 'Finance lead' }, { to: 250000, who: 'Ludmila Novak', job: 'Managing director' }, { to: Infinity, who: 'The board', job: 'Next meeting 18 February' }];
+  const people = (n) => PATH.slice(0, PATH.findIndex((p) => n <= p.to) + 1), limit = (p) => p.to === Infinity ? 'Any amount' : `Up to ${cash(p.to)}`;
+
+  /* ---- this option ---- */
+  const GOOD = ui.state === 'better-than-promised', EARLY = ui.state === 'too-early';
+  const L = [{ k: 'cost', n: 'What it cost', p: 84000, r: GOOD ? 83200 : 91300, once: 1, bad: 1, from: '4 bills', why: 'The floor had to be made stronger first.' }, { k: 'out', n: 'Printing no longer bought outside', p: 22000, r: GOOD ? 26800 : EARLY ? 6100 : 17900, from: 'Bills of the outside printer', why: '' }, { k: 'fast', n: 'Faster change of labels', p: 9000, r: GOOD ? 9400 : EARLY ? 2900 : 8400, from: 'Hours written down by the team', why: '' }, { k: 'keep', n: 'Upkeep and ink', p: 3000, r: GOOD ? 2900 : EARLY ? 1500 : 6700, bad: 1, from: '9 bills', why: '' }];
+  let closed = null; const off = (l) => (l.r - l.p) / l.p, worse = (l) => l.bad ? off(l) > 0 : off(l) < 0, ask = (l) => Math.abs(off(l)) > .1 && worse(l);
+  const back = (f) => f('cost') / (f('out') + f('fast') - f('keep')), get = (w) => (k) => L.find((l) => l.k === k)[w], P = back(get('p')), Q = back(get('r'));
+  by('h').textContent = EARLY ? 'Too early to say' : Q > P * 1.05 ? `Pays for itself in ${Q.toFixed(1)} years, not ${P.toFixed(1)}` : `Pays for itself in ${Q.toFixed(1)} years, promised were ${P.toFixed(1)}`;
+  by('s').textContent = EARLY ? 'Only 4 months of figures are in. The review opens on 12 January 2027.' : `${cash(get('r')('out') + get('r')('fast') - get('r')('keep'))} better off in the first year. Promised were ${cash(get('p')('out') + get('p')('fast') - get('p')('keep'))}.`;
+  const top = Math.max(...L.filter((l) => !l.once).flatMap((l) => [l.p, l.r]));
+  const row = (l) => { const m = l.once ? Math.max(l.p, l.r) : top, pc = Math.round(off(l) * 100); return `<div class="rw"><div><h3>${l.n}</h3><p class="ui-small ui-muted">${l.once ? 'Once' : EARLY ? 'So far' : 'A year'}. From ${l.from.replace(/^[A-Z]/, (c) => c.toLowerCase())}</p></div><div class="bars"><span><i style="width:${l.p / m * 100}%"></i>${cash(l.p)}</span><span class="re"><i style="width:${l.r / m * 100}%"></i>${cash(l.r)}</span></div><b class="d ${!EARLY && ask(l) ? 'bad' : ''}">${EARLY && !l.once ? '' : pc ? `${Math.abs(pc)}% ${pc > 0 ? 'more' : 'less'}` : 'As promised'}</b>${ask(l) && !EARLY ? closed ? l.why ? `<p class="why ui-small">${esc(l.why)}</p>` : '' : `<div class="why"><label class="ui-small" for="w-${l.k}">Why?</label><input class="ui-input" id="w-${l.k}" data-k="${l.k}" value="${esc(l.why)}" placeholder="One sentence"></div>` : ''}</div>`; };
+  const YES = { yes: 'Yes, the same way', but: 'Yes, but differently', no: 'No' };
+  const draw = () => {
+    by('body').innerHTML = `<div class="key ui-small"><span><i></i>Promised</span><span><i class="r"></i>${EARLY ? 'So far' : 'Real'}</span></div>${L.map(row).join('')}` + (EARLY ? '<div class="end"><button class="ui-btn" type="button" id="rem" style="justify-self:start">Remind me on 12 January</button></div>' : closed ? `<div class="end" tabindex="-1" id="cl"><div><h2 class="h">Would we do it again? ${YES[closed.v]}</h2>${closed.t ? `<p style="margin-top:4px">“${esc(closed.t)}”</p>` : ''}<p class="ui-small ui-muted" style="margin-top:8px">Closed by Hana Kessler on 28 December. It is shown to whoever asks for a printer next.</p></div><button class="ui-btn" type="button" id="again" style="justify-self:start">Open it again</button></div>`
+      : `<form class="end" id="f" novalidate><fieldset class="ui-choices" id="v"><legend>Would we do it again?</legend>${Object.entries(YES).map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="${k}"><span>${t}</span></label>`).join('')}<p class="ui-error" id="v-e" hidden>Choose one.</p></fieldset><div class="ui-field"><label class="ui-label" for="t">What should the next request do better? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="t" rows="2" placeholder="Ask for the price of ink per 1,000 labels"></textarea></div><div><p class="ui-error" id="m-e" role="alert" hidden style="margin-bottom:8px"></p><button class="ui-btn ui-btn--primary ui-btn--lg">Close the review</button></div></form>`);
+    ui.enhance(by('body'));
+  };
+  by('body').addEventListener('input', (e) => { const l = L.find((x) => x.k === e.target.dataset.k); if (l) { l.why = e.target.value; by('m-e').hidden = true; e.target.removeAttribute('aria-invalid'); } if (e.target.name === 'v') by('v-e').hidden = true; });
+  by('body').addEventListener('submit', (e) => {
+    e.preventDefault(); const v = by('f').querySelector(':checked')?.value, miss = L.filter((l) => ask(l) && !l.why.trim());
+    miss.forEach((l) => by('w-' + l.k).setAttribute('aria-invalid', 'true')); by('v-e').hidden = !!v;
+    if (miss.length) { by('w-' + miss[0].k).focus(); by('m-e').hidden = false; by('m-e').textContent = miss.length === 1 ? 'One “Why?” is still empty.' : `${miss.length} “Why?” are still empty.`; return; } if (!v) return by('f').querySelector('input').focus();
+    closed = { v, t: by('t').value.trim() }; draw(); focusOn(by('cl')); by('cl').scrollIntoView({ block: 'nearest' }); ui.settle(by('cl'));
+  });
+  by('body').addEventListener('click', (e) => { if (e.target.id === 'again') { const c = closed; closed = null; draw(); by('f').querySelector(`[value=${c.v}]`).checked = true; by('t').value = c.t; by('f').querySelector(':checked').focus(); } if (e.target.id === 'rem') { e.target.textContent = 'You are reminded on 12 January'; e.target.classList.add('ui-btn--done'); e.target.setAttribute('aria-disabled', 'true'); } });
+  if (ui.state === 'closed') { L[1].why = 'Two customers left who had ordered most of the labels.'; L[3].why = 'The ink is dearer than the quote said.'; closed = { v: 'but', t: 'Ask for the price of ink per 1,000 labels, and test the floor before the order.' }; }
+  draw();
+}
+</script>
+</body>
+</html>

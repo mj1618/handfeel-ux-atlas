@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search results with one button to the best copy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  /* ---- this option ---- */
+  .hits { list-style: none; margin: var(--sp-6) 0 0; padding: 0; }
+  .hits > li { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 8px 32px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+  .hits h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .hits .go { display: grid; gap: 4px; text-align: center; }
+  .read { display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 100vh; } .read[hidden] { display: none; }
+  .desk { grid-column: 1; grid-row: 1; background: var(--surface-2); padding: var(--sp-8); min-width: 0; } .desk .ui-paper { max-width: 640px; margin: 0 auto; padding: 48px; min-height: 720px; }
+  .desk h2 { font-size: 22px; line-height: 30px; font-weight: var(--fw-strong); margin: 12px 0; overflow-wrap: anywhere; } .desk .ui-paper p + p { margin-top: 12px; } .cols { columns: 2; column-gap: 28px; font-size: 13px; line-height: 20px; margin-top: 24px; } .man .cols { columns: 1; font-size: 15px; line-height: 30px; }
+  .side { grid-column: 2; grid-row: 1; padding: var(--sp-6); display: grid; gap: var(--sp-6); align-content: start; border-left: 1px solid var(--line); }
+  .side .ui-btn { justify-content: flex-start; } .side summary { cursor: pointer; padding: 6px 0; } .others { display: grid; gap: 8px; margin-top: 12px; }
+  @media (max-width: 860px) { .read { grid-template-columns: minmax(0, 1fr); } .side, .desk { grid-column: 1; grid-row: auto; } .side { border: 0; border-bottom: 1px solid var(--line); padding: var(--sp-4); gap: var(--sp-3); } .desk { padding: var(--sp-4); } .desk .ui-paper { padding: 24px 20px; } .cols { columns: 1; } }
+  @media (max-width: 640px) { .hits > li { grid-template-columns: minmax(0, 1fr); gap: 12px; } .hits .go { text-align: left; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="find" style="max-width:920px">
+  <h1 class="ui-sr">Search the library</h1>
+  <form id="q"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input ui-input--xl" id="s" type="search" value="office work" aria-label="Search articles"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></form>
+  <ul class="hits" id="hits"></ul>
+</main>
+<main class="read" id="read" hidden>
+  <aside class="side" id="side" aria-label="This copy"></aside>
+  <div class="desk"><article class="ui-paper" id="paper" tabindex="-1"></article></div>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type: invented papers and books, and the reading of numbers ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const R = [
+    { id: 'breaks', kind: 'Article', title: 'Short breaks and errors in office work: a field study in three companies', by: 'Okonkwo, A., Lindqvist, R., Tran, H.', short: 'Okonkwo and others', year: 2024, inn: 'Journal of Workplace Studies', at: '18(2), 112–129', doi: '10.5555/jws.2024.0182', pmid: '99000142' },
+    { id: 'slides', kind: 'Article', title: 'Meetings without slides: what changes when teams read first', by: 'Haddad, S., Whitlock, D.', short: 'Haddad and Whitlock', year: 2023, inn: 'Meeting Science Quarterly', at: '9(4), 301–318', doi: '10.5555/msq.2023.0904' },
+    { id: 'quiet', kind: 'Book', title: 'The Quiet Office: Rooms People Can Think In', by: 'Delacroix-Oyelaran, M.', short: 'Delacroix-Oyelaran', year: 2021, inn: 'Northlight Press', at: '2nd edition, 264 pages', isbn: '9795500001428' },
+    { id: 'home', kind: 'Article', title: 'Working from home two days a week: effects on staying, pay and promotion', by: 'Bergström, E., Adeyemi, T., Kaur, J., Novak, L.', short: 'Bergström and others', year: 2025, inn: 'Labour and Place', at: '12(1), 1–34', doi: '10.5555/lap.2025.0012' },
+    { id: 'calendars', kind: 'Preprint', title: 'Do shared calendars save time? Evidence from 4,200 teams', by: 'Moreau, C., Petrov, I.', short: 'Moreau and Petrov', year: 2026, inn: 'arXiv', at: 'Not yet reviewed', arxiv: '2611.99142' },
+    { id: 'noise', kind: 'Article', title: 'Noise in open-plan offices and the cost of being interrupted', by: 'Fitzsimmons, B., Rao, S.', short: 'Fitzsimmons and Rao', year: 2019, inn: 'Applied Office Acoustics', at: '7(11), 540–561', doi: '10.5555/aoa.2019.0711' },
+    { id: 'chairs', kind: 'Article', title: 'Standing desks after the first year: who still stands, who has stopped, and what 1,140 people in public offices say about the reasons', by: 'Papadopoulou, K., van den Heuvel, M.', short: 'Papadopoulou and van den Heuvel', year: 2022, inn: 'Ergonomics in Daily Practice', at: '31(3), 88–104', doi: '10.5555/edp.2022.3103' },
+    { id: 'email', kind: 'Article', title: 'Answering email in two blocks a day', by: 'Tanaka, Y.', short: 'Tanaka', year: 2008, inn: 'Office Methods', at: '44(6), 12–19', doi: '10.5555/om.2008.4406' },
+    { id: 'lunch', kind: 'Book', title: 'Lunch at Work: What Happens When a Team Eats Together', by: 'Marchetti, P., Osei, M.', short: 'Marchetti and Osei', year: 2020, inn: 'Paperbark Books', at: '1st edition, 188 pages', isbn: '9795500003774' }
+  ];
+  const rec = (id) => R.find((r) => r.id === id);
+  const main = (r) => r.doi ? ['DOI', r.doi] : r.isbn ? ['ISBN', dashed(r.isbn)] : r.arxiv ? ['arXiv', r.arxiv] : ['PubMed', r.pmid];
+  const dashed = (s) => s.length === 13 ? `${s.slice(0, 3)}-${s[3]}-${s.slice(4, 8)}-${s.slice(8, 12)}-${s[12]}` : s;
+  /* the last digit of an ISBN proves the others */
+  const isbnOk = (s) => s.length === 13 ? [...s].reduce((t, d, i) => t + d * (i % 2 ? 3 : 1), 0) % 10 === 0
+    : [...s].reduce((t, d, i) => t + (/x/i.test(d) ? 10 : +d) * (10 - i), 0) % 11 === 0;
+  /* every number in a text, in order, once */
+  const numbers = (text) => {
+    const out = [], re = /(10\.\d{4,9}\/[^\s"<>,;]+)|(97[89](?:[- ]?\d){10})(?!\d)|pmid:?\s*(\d{4,9})|\b(\d{4}\.\d{5})(?:v\d+)?\b|\b(\d(?:[- ]?\d){8}[- ]?[\dXx])\b|\b(\d{8})\b/gi;
+    for (const m of text.matchAll(re)) {
+      const isbn = m[2] || m[5], n = m[1] ? { kind: 'DOI', id: m[1].replace(/[.)\]]+$/, '').toLowerCase() }
+        : isbn ? { kind: 'ISBN', id: isbn.replace(/[- ]/g, ''), bad: !isbnOk(isbn.replace(/[- ]/g, '')) }
+        : m[4] ? { kind: 'arXiv', id: m[4] } : { kind: 'PubMed', id: m[3] || m[6] };
+      if (m[5] && n.bad) continue; /* ten digits that prove nothing: a phone number */
+      if (!out.some((o) => o.id === n.id)) out.push(n);
+    }
+    return out;
+  };
+  const find = (n) => R.find((r) => [r.doi, r.isbn, r.pmid, r.arxiv].includes(n.id));
+
+  /* ---- this option ---- */
+  /* the best copy first: the published PDF, a web page, the free manuscript, then a scan */
+  const KIND = { pdf: ['Read PDF', 'Published PDF', 'Meridian Journals'], page: ['Read online', 'Web page of the publisher', 'Northlight Online'], man: ['Read manuscript', 'Accepted manuscript, free', 'Harwood University archive'], scan: ['Request scan', '1 to 3 working days', ''] };
+  const HAS = { breaks: ['pdf', 'page', 'man', 'scan'], slides: ['man', 'scan'], home: ['page', 'man', 'scan'], email: ['scan'], noise: ['pdf', 'scan'], chairs: ['pdf', 'page', 'scan'] };
+  const asked = new Set(ui.state === 'requested' ? ['email'] : []); let open = null, last = null;
+  const btn = (r) => { const k = HAS[r.id][0], K = KIND[k]; return k === 'scan' && asked.has(r.id) ? `<button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Requested</button><span class="ui-small ui-muted">By email, 31 December</span>`
+    : `<button class="ui-btn ${k === 'scan' ? '' : 'ui-btn--soft'}" data-go="${r.id}" aria-label="${K[0]}: ${esc(r.title)}">${k === 'scan' ? '' : ui.icon('file', 'sm')}${K[0]}</button><span class="ui-small ui-muted">${k === 'scan' ? K[1] : K[1].replace(' of the publisher', '')}</span>`; };
+  const hits = () => {
+    const q = by('s').value.trim(), l = Object.keys(HAS).map(rec).filter((r) => q === 'office work' || ui.matches(`${r.title} ${r.by} ${r.inn} ${r.year}`, q));
+    by('hits').innerHTML = l.length ? l.map((r) => `<li><div><h2>${esc(r.title)}</h2><p class="ui-small ui-muted">${esc(r.short)}, ${r.year}. ${esc(r.inn)}</p></div><div class="go">${btn(r)}</div></li>`).join('') : `<li><p>Nothing found for “${esc(q)}”. Try fewer words.</p></li>`;
+    ui.enhance(by('hits'));
+  };
+  const ask = (id, then) => { asked.add(id); then(); ui.toast('Scan requested. It comes by email.', { action: 'Undo', onAction() { asked.delete(id); then(); } }); };
+  const show = (id, k) => {
+    open = [id, k]; const r = rec(id), K = KIND[k], rest = HAS[id].filter((x) => x !== k);
+    by('find').hidden = true; by('read').hidden = false;
+    by('side').innerHTML = `<button class="ui-btn ui-btn--ghost" type="button" data-back style="justify-self:start;margin-left:-12px"><i data-ui-icon="arrow-left"></i>Results</button>
+      <div><p class="t">${K[1]}</p><p class="ui-small ui-muted">From ${K[2]}${k === 'man' ? '. Same findings as the published article. Page numbers differ, so cite the published one.' : ''}</p></div>
+      <details ${matchMedia('(max-width: 860px)').matches ? '' : 'open'}><summary class="ui-small t">Wrong article, or not loading?</summary><div class="others">${rest.map((x) => x === 'scan' && asked.has(id) ? '<button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Scan requested</button>' : `<button class="ui-btn" type="button" data-k="${x}">${KIND[x][0]}${x === 'scan' ? '' : ' instead'}</button>`).join('')}</div></details>`;
+    by('paper').className = `ui-paper ${k === 'man' ? 'man' : ''}`;
+    by('paper').innerHTML = `<p class="ui-small">${k === 'man' ? `Accepted manuscript, ${r.year}. Published in ${esc(r.inn)}` : `${esc(r.inn)}, ${r.year}, ${esc(r.at)}`}</p><h2>${esc(r.title)}</h2><p>${esc(r.by)}</p>
+      <div class="cols"><p><b>Summary.</b> We followed people in three offices for twelve weeks and wrote down what they did in each hour of the working day. This page stands for the article that opens here.</p><p><b>1. Why this matters.</b> Most advice about office work rests on what people remember. We looked at what they did instead, on ordinary days, with nobody standing beside them.</p><p><b>2. What we did.</b> Each team kept its usual hours. Half of them changed one habit after week four. The others changed nothing until week nine.</p><p><b>3. What we saw.</b> The change was largest in the hour before lunch, and it stayed when the study was over.</p></div>`;
+    ui.enhance(by('side')); scrollTo(0, 0);
+  };
+  by('hits').addEventListener('click', (e) => { const id = e.target.closest('[data-go]')?.dataset.go; if (!id) return; last = id; if (HAS[id][0] === 'scan') return ask(id, hits); show(id, HAS[id][0]); focusOn(by('paper')); ui.settle(by('side')); });
+  by('side').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-k]')?.dataset.k, [id, now] = open;
+    if (k === 'scan') ask(id, () => { hits(); if (!by('read').hidden) { show(id, now); focusOn(by('side')); } }); else if (k) { show(id, k); focusOn(by('paper')); ui.say(KIND[k][1]); ui.settle(by('side')); }
+    if (e.target.closest('[data-back]')) back();
+  });
+  const back = () => { by('read').hidden = true; by('find').hidden = false; hits(); by('hits').querySelector(`[data-go=${last}]`)?.focus(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !by('read').hidden) back(); });
+  by('q').addEventListener('submit', (e) => e.preventDefault()); by('s').addEventListener('input', hits);
+  hits();
+  if (ui.state === 'reading') { last = 'breaks'; show('breaks', 'pdf'); }
+  if (ui.state === 'manuscript') { last = 'slides'; show('slides', 'man'); }
+  if (ui.state === 'nothing-found') { by('s').value = 'penguins'; hits(); }
+}
+</script>
+</body>
+</html>

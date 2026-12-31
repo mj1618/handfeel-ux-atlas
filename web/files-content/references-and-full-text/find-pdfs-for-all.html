@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the PDFs for all references</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  /* ---- this option ---- */
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .prog { margin-top: var(--sp-6); display: grid; gap: 8px; } .prog[hidden] { display: none; }
+  .ui-figs { margin: var(--sp-6) 0 var(--sp-2); } td .ui-status, td .ui-btn { white-space: nowrap; } .ui-table .ui-two { max-width: 620px; }
+  .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; } .next[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1 id="h" tabindex="-1">References for Hybrid work review</h1><button class="ui-btn" id="run" type="button"></button></div>
+  <div class="prog" id="prog" hidden><p id="pt" class="num"></p><progress class="ui-progress" id="pb" max="8" value="0" aria-label="Looking for PDFs"></progress></div>
+  <div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div>
+  <div class="next" id="next" hidden></div>
+  <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow"><thead><tr><th>Reference</th><th>Full text</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type: invented papers and books, and the reading of numbers ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const R = [
+    { id: 'breaks', kind: 'Article', title: 'Short breaks and errors in office work: a field study in three companies', by: 'Okonkwo, A., Lindqvist, R., Tran, H.', short: 'Okonkwo and others', year: 2024, inn: 'Journal of Workplace Studies', at: '18(2), 112–129', doi: '10.5555/jws.2024.0182', pmid: '99000142' },
+    { id: 'slides', kind: 'Article', title: 'Meetings without slides: what changes when teams read first', by: 'Haddad, S., Whitlock, D.', short: 'Haddad and Whitlock', year: 2023, inn: 'Meeting Science Quarterly', at: '9(4), 301–318', doi: '10.5555/msq.2023.0904' },
+    { id: 'quiet', kind: 'Book', title: 'The Quiet Office: Rooms People Can Think In', by: 'Delacroix-Oyelaran, M.', short: 'Delacroix-Oyelaran', year: 2021, inn: 'Northlight Press', at: '2nd edition, 264 pages', isbn: '9795500001428' },
+    { id: 'home', kind: 'Article', title: 'Working from home two days a week: effects on staying, pay and promotion', by: 'Bergström, E., Adeyemi, T., Kaur, J., Novak, L.', short: 'Bergström and others', year: 2025, inn: 'Labour and Place', at: '12(1), 1–34', doi: '10.5555/lap.2025.0012' },
+    { id: 'calendars', kind: 'Preprint', title: 'Do shared calendars save time? Evidence from 4,200 teams', by: 'Moreau, C., Petrov, I.', short: 'Moreau and Petrov', year: 2026, inn: 'arXiv', at: 'Not yet reviewed', arxiv: '2611.99142' },
+    { id: 'noise', kind: 'Article', title: 'Noise in open-plan offices and the cost of being interrupted', by: 'Fitzsimmons, B., Rao, S.', short: 'Fitzsimmons and Rao', year: 2019, inn: 'Applied Office Acoustics', at: '7(11), 540–561', doi: '10.5555/aoa.2019.0711' },
+    { id: 'chairs', kind: 'Article', title: 'Standing desks after the first year: who still stands, who has stopped, and what 1,140 people in public offices say about the reasons', by: 'Papadopoulou, K., van den Heuvel, M.', short: 'Papadopoulou and van den Heuvel', year: 2022, inn: 'Ergonomics in Daily Practice', at: '31(3), 88–104', doi: '10.5555/edp.2022.3103' },
+    { id: 'email', kind: 'Article', title: 'Answering email in two blocks a day', by: 'Tanaka, Y.', short: 'Tanaka', year: 2008, inn: 'Office Methods', at: '44(6), 12–19', doi: '10.5555/om.2008.4406' },
+    { id: 'lunch', kind: 'Book', title: 'Lunch at Work: What Happens When a Team Eats Together', by: 'Marchetti, P., Osei, M.', short: 'Marchetti and Osei', year: 2020, inn: 'Paperbark Books', at: '1st edition, 188 pages', isbn: '9795500003774' }
+  ];
+  const rec = (id) => R.find((r) => r.id === id);
+  const main = (r) => r.doi ? ['DOI', r.doi] : r.isbn ? ['ISBN', dashed(r.isbn)] : r.arxiv ? ['arXiv', r.arxiv] : ['PubMed', r.pmid];
+  const dashed = (s) => s.length === 13 ? `${s.slice(0, 3)}-${s[3]}-${s.slice(4, 8)}-${s.slice(8, 12)}-${s[12]}` : s;
+  /* the last digit of an ISBN proves the others */
+  const isbnOk = (s) => s.length === 13 ? [...s].reduce((t, d, i) => t + d * (i % 2 ? 3 : 1), 0) % 10 === 0
+    : [...s].reduce((t, d, i) => t + (/x/i.test(d) ? 10 : +d) * (10 - i), 0) % 11 === 0;
+  /* every number in a text, in order, once */
+  const numbers = (text) => {
+    const out = [], re = /(10\.\d{4,9}\/[^\s"<>,;]+)|(97[89](?:[- ]?\d){10})(?!\d)|pmid:?\s*(\d{4,9})|\b(\d{4}\.\d{5})(?:v\d+)?\b|\b(\d(?:[- ]?\d){8}[- ]?[\dXx])\b|\b(\d{8})\b/gi;
+    for (const m of text.matchAll(re)) {
+      const isbn = m[2] || m[5], n = m[1] ? { kind: 'DOI', id: m[1].replace(/[.)\]]+$/, '').toLowerCase() }
+        : isbn ? { kind: 'ISBN', id: isbn.replace(/[- ]/g, ''), bad: !isbnOk(isbn.replace(/[- ]/g, '')) }
+        : m[4] ? { kind: 'arXiv', id: m[4] } : { kind: 'PubMed', id: m[3] || m[6] };
+      if (m[5] && n.bad) continue; /* ten digits that prove nothing: a phone number */
+      if (!out.some((o) => o.id === n.id)) out.push(n);
+    }
+    return out;
+  };
+  const find = (n) => R.find((r) => [r.doi, r.isbn, r.pmid, r.arxiv].includes(n.id));
+
+  /* ---- this option ---- */
+  const ENDS = { breaks: 'pdf', slides: 'man', quiet: 'none', home: 'pdf', calendars: 'pdf', noise: 'pdf', chairs: 'link', email: 'none' };
+  const LOOK = { pdf: ['PDF attached', 'Open'], man: ['Manuscript attached', 'Open'], link: ['Link only', 'Open link'], none: ['Not found', 'Request scan'], asked: ['Requested', 'Cancel'], todo: ['No PDF yet', ''], now: ['Looking', ''] };
+  const l = Object.keys(ENDS).map((id) => ({ ...rec(id), st: 'todo' })); let show = 'all', on = false, stop = false;
+  const GROUP = { got: ['pdf', 'man'], link: ['link'], none: ['none', 'asked'] }, count = (g) => l.filter((r) => GROUP[g].includes(r.st)).length;
+  const table = () => {
+    const rows = l.filter((r) => show === 'all' || GROUP[show].includes(r.st));
+    by('tb').innerHTML = rows.map((r) => { const [t, b] = LOOK[r.st]; return `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(r.title)}</span><small>${esc(r.short)}, ${r.year}</small></span></td>
+      <td data-m="status">${r.st === 'none' ? '<span class="ui-badge ui-badge--warn">Not found</span>' : r.st === 'now' ? '<span class="ui-row"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Looking</span>' : `<span class="ui-status ${GROUP.got.includes(r.st) ? 'ui-status--done' : r.st === 'todo' ? '' : 'ui-status--part'}">${t}</span>`}</td>
+      <td class="is-num" data-m="end">${b ? `<button class="ui-btn ui-btn--sm" type="button" data-id="${r.id}" aria-label="${b}: ${esc(r.title)}">${b}</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="3" data-m="title">Nothing here</td></tr>';
+    ui.enhance(by('tb'));
+  };
+  const figs = () => { const d = [['all', l.length, 'References'], ['got', count('got'), 'PDF attached'], ['link', count('link'), 'Link only'], ['none', count('none'), 'Not found']];
+    if (!by('figs').children.length) { by('figs').innerHTML = d.map(([v, n, t]) => `<button class="ui-fig" role="tab" data-value="${v}" aria-controls="tab" aria-selected="${v === show}"><b>${n}</b><span>${t}</span></button>`).join(''); ui.enhance(by('figs')); }
+    else d.forEach(([v, n], i) => { by('figs').children[i].firstElementChild.textContent = n; }); };
+  const draw = () => {
+    const todo = l.filter((r) => r.st === 'todo').length, miss = l.filter((r) => r.st === 'none').length, asked = l.filter((r) => r.st === 'asked').length;
+    figs(); table(); by('run').className = `ui-btn ${todo && !on ? 'ui-btn--primary' : ''}`; by('run').hidden = !on && !todo; by('run').textContent = on ? 'Stop' : `Find PDFs for ${todo}`;
+    by('next').hidden = on || !!todo || !(miss || asked); by('next').innerHTML = miss ? `<p><b>${plural(miss, 'reference')} could not be found.</b> The library can send scans, free, in 1 to 3 working days.</p><button class="ui-btn ui-btn--primary" type="button" id="all">Request ${plural(miss, 'scan')}</button>` : `<p><b>${plural(asked, 'scan')} requested.</b> They are attached here when they arrive, by 31 December.</p>`;
+  };
+  const go = async (ms = 550) => {
+    on = true; stop = false; by('prog').hidden = false; draw();
+    for (const r of l.filter((x) => x.st === 'todo')) {
+      if (stop) break; r.st = 'now'; const n = l.filter((x) => !['todo', 'now'].includes(x.st)).length; by('pb').value = n; by('pt').textContent = `Looking in the library, at the publisher and in free archives. ${n} of ${l.length} done`; table(); await wait(ms); r.st = ENDS[r.id]; figs();
+    }
+    on = false; by('prog').hidden = true; draw(); focusOn(by('h')); if (!stop) ui.say(`${count('got')} PDFs attached, ${count('none')} not found`);
+  };
+  by('run').addEventListener('click', () => { if (on) { stop = true; by('run').disabled = true; setTimeout(() => { by('run').disabled = false; }, 700); } else go(); });
+  const ask = (rows) => { rows.forEach((r) => { r.st = 'asked'; }); draw(); focusOn(by('next')); ui.toast(`${plural(rows.length, 'scan')} requested`, { action: 'Undo', onAction() { rows.forEach((r) => { r.st = 'none'; }); draw(); } }); };
+  by('next').addEventListener('click', (e) => { if (e.target.id === 'all') ask(l.filter((r) => r.st === 'none')); });
+  by('tb').addEventListener('click', (e) => { const r = l.find((x) => x.id === e.target.closest('[data-id]')?.dataset.id); if (!r) return; if (r.st === 'none') ask([r]); else if (r.st === 'asked') { r.st = 'none'; draw(); by('tb').querySelector(`[data-id=${r.id}]`).focus(); ui.toast('Request cancelled'); } else ui.toast(r.st === 'link' ? 'The publisher’s page opens in a new tab' : 'The PDF opens in a new tab'); });
+  by('figs').addEventListener('ui:change', (e) => { show = e.detail.value; table(); });
+  if (['default', 'requested'].includes(ui.state)) l.forEach((r) => { r.st = ENDS[r.id]; });
+  if (ui.state === 'requested') l.forEach((r) => { if (r.st === 'none') r.st = 'asked'; });
+  if (ui.state === 'stopped') l.slice(0, 3).forEach((r) => { r.st = ENDS[r.id]; });
+  draw(); if (ui.state === 'looking') { l.slice(0, 2).forEach((r) => { r.st = ENDS[r.id]; }); go(9e6); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a large purchase, with the path by amount</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  /* ---- this option ---- */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; } .main { display: grid; gap: var(--sp-6); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 16px 0; border-block: 1px solid var(--line); } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { margin: 2px 0 0; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  #note:empty, #done:empty { display: none; } .act { display: flex; flex-wrap: wrap; gap: 8px; } .more { display: grid; gap: 12px; max-width: 460px; } .more[hidden] { display: none; }
+  .path { list-style: none; margin: 12px 0 0; padding: 0; } .path li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 12px 0; border-top: 1px solid var(--line); } .path li.is-off { color: var(--text-muted); } .path .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-field); margin: 4px; } .path .is-you .dot { border-color: var(--primary); background: var(--primary); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } } @media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; } .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .facts div:last-child { border: 0; } .facts dd { font-size: var(--fs-14); text-align: right; } .act .ui-btn { flex: 1 1 40%; } .act .ui-btn--primary { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="two"><div class="main">
+    <header><p class="ui-small ui-muted">Milan Petrović asks for</p><h1>Folder-gluer for line 2</h1><p class="big" id="amt" style="margin-top:8px"></p></header>
+    <div id="note"></div>
+    <dl class="facts"><div><dt>Earned back in</dt><dd>4.0 years</dd></div><div><dt>Left of the 2027 budget</dt><dd class="ui-num" id="left"></dd></div><div><dt>Cheapest of</dt><dd>3 quotes</dd></div></dl>
+    <p>The old one is 15 years old and stood still for 31 days this year. The insurer wants a new safety guard by June, which is no longer made.</p>
+    <div id="do"><div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="yes"></button><button class="ui-btn ui-btn--lg" type="button" data-open="less">Approve less</button><button class="ui-btn ui-btn--lg" type="button" data-open="ask">Ask a question</button><button class="ui-btn ui-btn--lg" type="button" data-open="no">Say no</button></div>
+      <form class="more" id="more" hidden style="margin-top:20px" novalidate></form></div>
+    <div id="done" tabindex="-1"></div>
+  </div>
+  <aside><h2 class="h">Who has to say yes to <span class="ui-num" id="pa"></span></h2><ol class="path" id="path" aria-live="polite"></ol></aside></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example figures, not financial advice.</footer>
+<script>
+{
+  /* ---- shared by every option of this type: Fernhill Packaging, a carton maker with 62 people ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-AU'), num = (t) => Number(String(t).replace(/[^\d.-]/g, '')) || 0;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const YEARS = [2027, 2028, 2029, 2030, 2031], BUDGET = 300000;
+  /* n name, at place, b bought, l years it lasts, c a new one costs, s state (1 poor, 2 fair, 3 good), r repairs last year, y planned year */
+  const ITEMS = [
+    { id: 'gluer', n: 'Folder-gluer, line 2', at: 'Production hall', b: 2011, l: 15, c: 180000, s: 1, r: 21400, y: 2027 },
+    { id: 'roof', n: 'Warehouse roof, north side', at: 'Warehouse', b: 2001, l: 25, c: 96000, s: 1, r: 9200, y: 2027 },
+    { id: 'van1', n: 'Delivery van 1', at: 'Yard', b: 2019, l: 8, c: 62000, s: 2, r: 4300, y: 2027 },
+    { id: 'fork3', n: 'Forklift 3', at: 'Warehouse', b: 2016, l: 10, c: 48000, s: 2, r: 5900, y: 2027 },
+    { id: 'laptops', n: 'Office laptops, 24 of them', at: 'Office', b: 2023, l: 4, c: 40800, s: 2, r: 1900, y: 2027 },
+    { id: 'air', n: 'Air compressor', at: 'Production hall', b: 2017, l: 10, c: 31000, s: 3, r: 600, y: 2027 },
+    { id: 'printer', n: 'Flatbed printer', at: 'Print room', b: 2018, l: 10, c: 142000, s: 2, r: 8800, y: 2028 },
+    { id: 'van2', n: 'Delivery van 2', at: 'Yard', b: 2020, l: 8, c: 62000, s: 3, r: 1700, y: 2028 },
+    { id: 'wrap', n: 'Stretch wrapper', at: 'Warehouse', b: 2016, l: 12, c: 27500, s: 1, r: 6100, y: 2028 },
+    { id: 'heat', n: 'Heating and cooling, office', at: 'Office', b: 2014, l: 15, c: 88000, s: 2, r: 3900, y: 2029 },
+    { id: 'server', n: 'Server and network', at: 'Office', b: 2024, l: 5, c: 36000, s: 3, r: 0, y: 2029 },
+    { id: 'die', n: 'Die cutter', at: 'Production hall', b: 2015, l: 15, c: 215000, s: 2, r: 7300, y: 2030 },
+    { id: 'fork4', n: 'Forklift 4', at: 'Warehouse', b: 2021, l: 10, c: 48000, s: 3, r: 800, y: 2031 },
+    { id: 'fire', n: 'Fire alarm panel', at: 'Whole building', b: 2016, l: 15, c: 19500, s: 3, r: 300, y: 2031 }
+  ];
+  /* what is bought again after a few years counts again */
+  const times = (i) => YEARS.filter((y) => y >= i.y && (y - i.y) % i.l === 0), sum = (y, l = ITEMS) => l.reduce((t, i) => t + (times(i).includes(y) ? i.c : 0), 0);
+  /* who has to agree: everybody up to the first person whose limit is high enough */
+  const PATH = [{ to: 10000, who: 'Theo Brandt', job: 'Head of production' }, { to: 50000, who: 'Hana Kessler', job: 'Finance lead' }, { to: 250000, who: 'Ludmila Novak', job: 'Managing director' }, { to: Infinity, who: 'The board', job: 'Next meeting 18 February' }];
+  const people = (n) => PATH.slice(0, PATH.findIndex((p) => n <= p.to) + 1), limit = (p) => p.to === Infinity ? 'Any amount' : `Up to ${cash(p.to)}`;
+
+  /* ---- this option ---- */
+  const FULL = 180000, OTHER = 78000; let amt = FULL, state = 'open', both = ui.state === 'two-requests', mode = null, text = '';
+  const counted = () => amt + (both ? OTHER : 0);
+  const draw = () => {
+    const need = people(counted()), last = need.length === 2, open = state === 'open', show = (id, t) => { if (by(id).textContent !== t) by(id).textContent = t; };
+    show('amt', cash(FULL)); show('pa', cash(counted())); show('left', cash(BUDGET - (state === 'no' ? 0 : amt))); show('yes', `Approve ${cash(amt)}`); by('do').hidden = !open;
+    by('path').innerHTML = PATH.map((p, i) => {
+      const on = need.includes(p), you = i === 1, yes = i === 0 || (you && state === 'yes');
+      const t = !on ? `Not needed. ${p.to === Infinity ? `Over ${cash(PATH[2].to)} only` : `Over ${cash(PATH[i - 1].to)} only`}` : i === 0 ? 'Said yes on 21 December' : you ? { open: last ? 'Your yes is the last one' : 'Your turn', yes: 'Said yes just now', ask: 'Asked a question just now', no: 'Said no just now' }[state] : state === 'yes' && i === 2 ? 'Has it now' : state === 'no' ? 'Not asked' : 'After you';
+      return `<li class="${on ? '' : 'is-off'} ${you && open ? 'is-you' : ''}"${you && open ? ' aria-current="step"' : ''}>${on && yes ? '<i data-ui-icon="check"></i>' : on && you && state === 'no' ? '<i data-ui-icon="x"></i>' : '<span class="dot"></span>'}<span><b class="ui-row" style="justify-content:space-between"><span>${you ? 'You' : p.who}</span><span class="ui-small" style="font-weight:400">${limit(p)}</span></b><span class="ui-small">${on ? p.job.replace(/Next.*/, 'Meets on 18 February') + '. ' : ''}${t}</span></span></li>`;
+    }).join('');
+    by('note').innerHTML = both && open ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Second request for line 2 this month</p><p>A conveyor for ${cash(OTHER)} was asked for on 9 December. Together ${cash(FULL + OTHER)}, so the board decides too.</p></div></div>` : '';
+    by('done').innerHTML = open ? '' : `<h2 class="h">${{ yes: last ? 'Approved. Milan can order now.' : `Approved. It is with ${need[2].who} now.`, ask: 'Your question is with Milan.', no: 'You said no. Milan has been told why.' }[state]}</h2>${text ? `<p style="margin-top:4px">“${esc(text)}”</p>` : ''}<button class="ui-btn" type="button" id="undo" style="margin-top:12px">${state === 'ask' ? 'Take the question back' : 'Change my answer'}</button>`;
+    ui.enhance(document.querySelector('main'));
+  };
+  const FORM = { less: ['How much do you approve?', '', 'Approve this amount'], ask: ['Your question to Milan', 'Can we keep the old one as a spare?', 'Send question'], no: ['Why not? Milan sees this.', 'Not this year: the roof comes first.', 'Say no'] };
+  const openForm = (m) => {
+    mode = m; const [l, ph, b] = FORM[m]; amt = FULL; by('more').hidden = false;
+    by('more').innerHTML = `<div class="ui-field"><label class="ui-label" for="in">${l}</label>${m === 'less' ? '<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="in" inputmode="numeric" value="150,000" aria-describedby="in-e"></div>' : `<textarea class="ui-textarea" id="in" rows="2" placeholder="${ph}" aria-describedby="in-e"></textarea>`}<p class="ui-error" id="in-e" hidden></p></div><div class="ui-row"><button class="ui-btn ${m === 'no' ? 'ui-btn--danger' : ''}">${b}</button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button></div>`;
+    by('yes').hidden = true; if (m === 'less') amt = 150000; draw(); by('in').focus();
+  };
+  const closeForm = () => { by('more').hidden = true; by('yes').hidden = false; amt = FULL; draw(); };
+  const finish = (s) => { state = s; by('more').hidden = true; by('yes').hidden = false; draw(); focusOn(by('done')); ui.settle(by('done')); };
+  by('do').addEventListener('click', (e) => { const m = e.target.closest('[data-open]')?.dataset.open; if (m) openForm(m); if (e.target.id === 'yes') { text = ''; finish('yes'); } if (e.target.id === 'cancel') { const b = by('do').querySelector(`[data-open=${mode}]`); closeForm(); b.focus(); } });
+  by('more').addEventListener('input', () => { by('in-e').hidden = true; by('in').removeAttribute('aria-invalid'); if (mode === 'less') { const n = num(by('in').value); if (n > 0 && n <= FULL) { amt = n; draw(); } } });
+  by('more').addEventListener('submit', (e) => {
+    e.preventDefault(); const v = by('in').value.trim(), n = num(v), bad = mode === 'less' ? (n <= 0 ? 'Type an amount.' : n > FULL ? `Milan asked for ${cash(FULL)}. You cannot approve more.` : '') : v ? '' : 'Write one sentence, so Milan knows what to do.';
+    if (bad) { by('in-e').textContent = bad; by('in-e').hidden = false; by('in').setAttribute('aria-invalid', 'true'); return by('in').focus(); }
+    text = mode === 'less' ? `${cash(n)} instead of ${cash(FULL)}` : v; finish(mode === 'less' ? 'yes' : mode);
+  });
+  by('done').addEventListener('click', (e) => { if (e.target.id === 'undo') { state = 'open'; text = ''; amt = FULL; draw(); by('yes').focus(); } });
+  draw(); if (ui.state === 'smaller-amount') { openForm('less'); by('in').value = '48,000'; amt = 48000; draw(); } if (ui.state === 'approved') finish('yes'); if (ui.state === 'asked') { text = 'Can we keep the old one as a spare?'; finish('ask'); }
+}
+</script>
+</body>
+</html>

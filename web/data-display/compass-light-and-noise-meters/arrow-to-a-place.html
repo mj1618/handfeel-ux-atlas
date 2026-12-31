@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrow to a place: turn until it points up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.m { box-sizing: border-box; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; }
+.m > * { min-width: 0; }
+.m p, .m h2 { margin: 0; }
+.deg { font-size: clamp(64px, 9vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.deg small { font-size: .42em; font-weight: 500; letter-spacing: -.02em; margin-left: .3em; }
+.say { font-size: var(--fs-20); line-height: var(--lh-20); }
+.side { display: grid; gap: 20px; justify-items: start; }
+.hint { font-size: var(--fs-13); color: var(--text-muted); }
+.turn { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; }
+.turn:active { cursor: grabbing; }
+.turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 759px) { .m { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 28px; gap: 20px; align-content: start; } .side { gap: 14px; } }
+.m { grid-template-columns: minmax(0, 1fr); max-width: none; justify-items: center; align-content: center; text-align: center; gap: 20px; transition: background-color var(--dur-2); }
+.m.is-on { background: color-mix(in oklab, var(--good) 16%, var(--surface)); }
+.arrow { width: min(74vw, 400px); aspect-ratio: 1; border-radius: 50%; } .arrow svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.a { fill: var(--accent); } .is-on .a { fill: var(--good); } .fan { fill: color-mix(in oklab, var(--accent) 22%, transparent); }
+.top { fill: var(--text-muted); } .is-on .top { fill: var(--good); }
+.m h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.far { font-size: var(--fs-20); line-height: var(--lh-20); color: var(--text-muted); font-variant-numeric: tabular-nums; margin-top: 4px !important; } .far b { color: var(--text); font-weight: 600; }
+.tick { fill: none; stroke: var(--on-accent); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.ui-row { justify-content: center; }
+</style>
+</head>
+<body>
+<main class="m" id="main">
+  <h1 class="ui-sr">Way to the car park</h1>
+  <div class="arrow turn" id="arrow"><svg viewBox="-110 -118 220 228" aria-hidden="true"><path class="top" d="M-8-117h16l-8 13z"/><g id="turn"><path class="fan" id="fan" hidden/><path class="a" id="shape" d="M0-92L62 66 0 36-62 66z"/></g><g id="here" hidden><circle r="84" fill="var(--good)"/><path class="tick" d="M-34 4l22 24L36-26"/></g></svg></div>
+  <div><h2 id="say" aria-live="polite">Turn right</h2><p class="far"><b id="dist">250 m</b> <span id="to">to Car park B</span></p></div>
+  <div class="ui-row"><button class="ui-btn ui-btn--lg" id="walk">Walk 20 m</button></div>
+  <p class="hint">Drag the arrow to turn the phone, or press ← →. Walk with the button or ↑</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape;
+const norm = (d) => ((d % 360) + 360) % 360, off = (a, b) => { const d = norm(a - b); return d > 180 ? d - 360 : d; };
+const WORDS = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], SHORT = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const point = (d) => Math.round(norm(d) / 45) % 8, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Turning the phone: drag, or the arrow keys. A real phone gives this number by its sensor. The picture follows a little later, like a real needle. */
+function turner(el, draw, opt = {}) {
+  let at = 0, to = 0, raf = 0;
+  const sign = opt.sign || -1, paint = () => { draw(norm(at), norm(to)); el.setAttribute('aria-valuenow', Math.round(norm(to)) % 360); el.setAttribute('aria-valuetext', `${Math.round(norm(to)) % 360} degrees, ${WORDS[point(to)].toLowerCase()}`); };
+  const tick = () => { const d = to - at; if (Math.abs(d) < .05) { at = to; raf = 0; paint(); return; } at += d * .22; paint(); raf = requestAnimationFrame(tick); };
+  const go = (v, now) => { to = v; if (now || still) { at = to; paint(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-label': opt.label || 'Direction the phone points' }).forEach(([k, v]) => el.setAttribute(k, v));
+  let last = null;
+  const angle = (e) => { const r = el.getBoundingClientRect(); return opt.flat ? e.clientX / opt.flat() : Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; last = angle(e); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', (e) => { if (last === null) return; const a = angle(e), d = opt.flat ? a - last : off(a, last); last = a; go(to + sign * d); });
+  ['pointerup', 'pointercancel'].forEach((n) => el.addEventListener(n, () => { last = null; }));
+  el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (e.shiftKey ? 15 : 3); if (n) { e.preventDefault(); go(to + n); } else if (e.key === 'Home') { e.preventDefault(); go(to + off(0, to)); } });
+  return { set: (v) => go(v, true), turnTo: (v) => go(to + off(v, to)), get value() { return norm(to); } };
+}
+/* The place lies at x, y metres from you: x to the east, y to the north. */
+let x = 0, y = 0, weak = false, wasOn = false;
+const FAN = 40, bearing = () => norm(Math.atan2(x, y) * 180 / Math.PI), dist = () => Math.hypot(x, y);
+const fanPath = () => { const p = (d) => [Math.sin(d * Math.PI / 180) * 104, -Math.cos(d * Math.PI / 180) * 104].map((n) => n.toFixed(1)); return `M0 0L${p(-FAN)}A104 104 0 0 1 ${p(FAN)}z`; };
+$('#fan').setAttribute('d', fanPath());
+const set = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+const t = turner($('#arrow'), (h) => {
+  const m = dist(), d = off(bearing(), h), a = Math.abs(d), here = m <= 12, on = here || a <= (wasOn ? 12 : 7) && !weak; wasOn = on && !here;
+  $('#turn').setAttribute('transform', `rotate(${d})`); $('#turn').toggleAttribute('hidden', here); $('#here').toggleAttribute('hidden', !here); $('#main').classList.toggle('is-on', on);
+  $('#fan').toggleAttribute('hidden', !weak);
+  set($('#say'), here ? 'You are there' : weak ? 'Somewhere this way' : on ? 'Straight ahead' : a > 150 ? 'Turn around' : `${a < 35 ? 'A little to the ' : 'Turn '}${d < 0 ? 'left' : 'right'}`);
+  set($('#dist'), here ? 'Car park B' : weak ? `About ${Math.round(m / 50) * 50} m` : `${m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m / (m > 100 ? 10 : 5)) * (m > 100 ? 10 : 5) + ' m'}`);
+  set($('#to'), here ? 'is within 12 m' : weak ? 'to Car park B. Weak position signal' : 'to Car park B'); $('#walk').hidden = here;
+}, { label: 'Direction the phone points' });
+const walk = () => { if (dist() <= 12) return; const h = t.value * Math.PI / 180, step = Math.min(20, Math.max(6, dist() - 8)); x -= Math.sin(h) * step; y -= Math.cos(h) * step; if (dist() < 60) weak = false; t.set(t.value); if (dist() <= 12) navigator.vibrate?.(80); };
+$('#walk').onclick = walk; $('#arrow').addEventListener('keydown', (e) => { if (e.key === 'ArrowUp') { e.preventDefault(); walk(); } });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; weak = s === 'weak-signal'; wasOn = false; const m = s === 'arrived' ? 8 : 250, b = 118 * Math.PI / 180; x = Math.sin(b) * m; y = Math.cos(b) * m; t.set({ 'straight-ahead': 118, behind: 300, arrived: 118, 'weak-signal': 80 }[s] ?? 62);
+});
+</script>
+</body>
+</html>

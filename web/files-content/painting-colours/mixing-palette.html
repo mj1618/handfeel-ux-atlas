@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixing palette</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.grid{grid-template-columns:minmax(0,1fr) 340px}
+.pad{border-radius:var(--r-lg);cursor:crosshair;height:auto;background:rgb(247 245 240);box-shadow:inset 0 0 0 1px var(--line)}
+.paints{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pb{border:0;background:none;padding:6px 2px;font:inherit;font-size:var(--fs-13);color:inherit;cursor:pointer;display:grid;justify-items:center;gap:6px;border-radius:var(--r-md);min-width:0}
+.pb i{width:44px;height:44px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px color-mix(in oklab,var(--text) 25%,transparent)}
+.pb:hover{background:var(--wash-1)}.pb[aria-pressed=true]{background:var(--wash-accent)}.pb[aria-pressed=true] i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.under{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}.under .ui-btn--ghost{margin-left:auto}
+.now{display:flex;gap:16px;align-items:center;margin-bottom:20px}.now i{width:88px;height:88px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 1px color-mix(in oklab,var(--text) 25%,transparent)}
+.now b{font-size:var(--fs-16);display:block;margin-bottom:8px}
+.kept{display:flex;gap:10px;flex-wrap:wrap;min-height:44px;margin:0 0 24px}.kept button{width:40px;height:40px;border-radius:50%;border:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px color-mix(in oklab,var(--text) 25%,transparent);padding:0;position:relative}.kept button::after{content:"";position:absolute;inset:-4px}
+.pic{border-radius:var(--r-md);cursor:crosshair;height:auto}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.pad{width:calc(100% + 32px);max-width:none;margin:0 -16px;border-radius:0}.now i{width:64px;height:64px}}
+@media(min-width:641px) and (max-width:860px){.pad{width:100%;margin:0}}
+@media(max-width:640px){.paints{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.pb i{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<main class="page"><h1 class="ui-sr">Mix paint on the palette</h1><div class="grid">
+<section aria-label="Palette"><div class="paints" id="paints" role="group" aria-label="Paints"></div>
+<canvas class="pad" id="pad" width="864" height="560" tabindex="0" role="img" aria-label="Mixing palette. Arrow keys move the brush, Space puts it down."></canvas>
+<div class="under"><span class="ui-segment" role="group" aria-label="On the palette" id="mode"><button aria-pressed="true" data-value="mix">Mix</button><button aria-pressed="false" data-value="pick">Pick</button></span><button class="ui-btn" id="undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn ui-btn--ghost" id="wipe">Clean palette</button></div></section>
+<aside><div class="now"><i id="dot"></i><div><b>On your brush</b><button class="ui-btn" id="keep"><i data-ui-icon="plus"></i>Keep this colour</button></div></div>
+<div class="ui-heading"><h2>Kept</h2></div><div class="kept" id="kept"></div>
+<div class="ui-heading"><h2>Painting</h2></div><canvas class="pic" id="cv" width="900" height="600" tabindex="0" role="img" aria-label="Painting of a lake. Paint on it with the mixed colour."></canvas></aside>
+</div></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+/* colour sums */
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,gam=v=>255*clamp(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055,0,1);
+const toHsv=([r,g,b])=>{r/=255;g/=255;b/=255;const m=Math.max(r,g,b),d=m-Math.min(r,g,b),h=!d?0:m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4;return[h*60,m?d/m:0,m]};
+const toRgb=([h,s,v])=>[5,3,1].map(n=>{const k=(n+h/60)%6;return 255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))});
+const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* the picture: evening at a lake, 900 by 600, painted with short strokes. f changes every colour on its way */
+const INK={sky:[92,140,186],haze:[236,196,156],sun:[250,208,96],hill:[116,130,164],trees:[52,92,80],lake:[104,152,176],field:[200,164,66],house:[182,64,48]};
+const HILL='M0 300C120 250 210 215 330 262S560 330 640 270S830 210 900 250V360H0Z',TREE='M0 330C90 300 180 322 260 330S420 346 520 334S760 300 900 326V372H0Z',LAKE='M0 356H900V470C700 440 420 500 0 452Z',FIELD='M0 446C300 500 640 436 900 462V600H0Z';
+function scene(c,f=q=>q,bands){seed=7;const W=900,H=600,dab=(col,n,box,len,wid,j=14)=>{for(let i=0;i<n;i++){const x=box[0]+rnd()*box[2],y=box[1]+rnd()*box[3],k=(rnd()-.5)*2*j;c.strokeStyle=css(f(col).map(v=>v+k));c.lineWidth=wid*(.6+rnd()*.7);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+len/2,y+(rnd()-.5)*wid,x+len*(.7+rnd()*.6),y+(rnd()-.5)*wid*.6);c.stroke()}};
+ c.lineCap='round';const into=(d,fn)=>{c.save();c.clip(new Path2D(d));fn();c.restore()};
+ if(bands){const N=5;for(let i=0;i<N;i++){c.fillStyle=css(f(mix(INK.sky,INK.haze,i/(N-1))));c.fillRect(0,i*66,W,68)}}
+ else{for(let i=0;i<8;i++){const q=mix(INK.sky,INK.haze,i/7);c.fillStyle=css(f(q));c.fillRect(0,i*42,W,44)}for(let i=0;i<8;i++)dab(mix(INK.sky,INK.haze,i/7),70,[-60,i*42-12,W,60],110,20,9)}
+ c.fillStyle=css(f(INK.sun));c.beginPath();c.arc(640,196,46,0,TAU);c.fill();if(!bands)into('M594 196a46 46 0 1 0 92 0a46 46 0 1 0-92 0',()=>dab(INK.sun,30,[590,150,80,92],30,9,14));
+ into(HILL,()=>{c.fillStyle=css(f(INK.hill));c.fillRect(0,200,W,200);dab(INK.hill,240,[-30,205,W,150],56,13,14)});
+ into(LAKE,()=>{c.fillStyle=css(f(INK.lake));c.fillRect(0,340,W,200);dab(INK.lake,240,[-60,350,W,130],96,8,18);dab(mix(INK.sun,INK.lake,.25),34,[590,372,80,80],44,6,12)});
+ into(TREE,()=>{c.fillStyle=css(f(INK.trees));c.fillRect(0,290,W,90);dab(INK.trees,260,[-10,300,W,66],16,13,16)});
+ into(FIELD,()=>{c.fillStyle=css(f(INK.field));c.fillRect(0,430,W,180);dab(INK.field,420,[-30,440,W,160],48,12,20);dab(mix(INK.field,INK.trees,.45),70,[-30,510,W,90],40,9,14)});
+ c.fillStyle=css(f(INK.house));c.fillRect(196,398,86,62);c.fillStyle=css(f(mix(INK.house,[20,16,24],.55)));c.beginPath();c.moveTo(184,402);c.lineTo(206,364);c.lineTo(272,364);c.lineTo(294,402);c.fill();c.fillStyle=css(f(INK.haze));c.fillRect(214,418,18,18);c.fillRect(246,418,18,42)}
+/* a brush of 13 hairs, so that a stroke looks painted */
+const HAIR=Array.from({length:13},(_,i)=>{const a=i*2.399,r=Math.sqrt((i+.3)/13)*.62;return[Math.cos(a)*r,Math.sin(a)*r,(i*7%13-6)*2.200]});
+function stroke(c,x0,y0,x1,y1,d,col){c.lineCap='round';for(const[x,y,j]of HAIR){c.strokeStyle=css(col.map(v=>v+j));c.lineWidth=d*.42;c.beginPath();c.moveTo(x0+x*d/2,y0+y*d/2);c.lineTo(x1+x*d/2+.01,y1+y*d/2);c.stroke()}}
+/* drawing with mouse, finger, pen, or keys: arrows move, Space puts the brush down and lifts it */
+function surface(cv,o){let p=null,key=null;const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ cv.addEventListener('pointerdown',e=>{if(e.button||o.no?.(e))return;p=at(e);cv.setPointerCapture(e.pointerId);o.down?.(...p,e);o.move(...p,...p)});
+ cv.addEventListener('pointermove',e=>{o.hover?.(...at(e));if(!p)return;const q=at(e);o.move(...p,...q);p=q});
+ const end=()=>{if(p){p=null;o.up?.()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',()=>{if(!p)o.hover?.(null)});
+ cv.addEventListener('blur',()=>{if(key?.on)o.up?.();key=null;o.hover?.(null)});
+ cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d&&e.key!==' '||e.ctrlKey||e.metaKey)return;e.preventDefault();key||={x:cv.width/2,y:cv.height/2,on:false};
+  if(d){const s=cv.width/(e.shiftKey?150:45),x=clamp(key.x+d[0]*s,0,cv.width),y=clamp(key.y+d[1]*s,0,cv.height);if(key.on)o.move(key.x,key.y,x,y);key.x=x;key.y=y}else if(key.on){key.on=false;o.up?.();ui.say('Brush up')}else{key.on=true;o.down?.(key.x,key.y,e);o.move(key.x,key.y,key.x,key.y);ui.say('Brush down')}o.hover?.(key.x,key.y)});
+ return{drop(){p=null}}}
+/* steps back */
+function history(cv,btn){const c=cv.getContext('2d'),S=[];const show=()=>{if(btn)btn.disabled=!S.length};show();return{keep(){const k=document.createElement('canvas');k.width=cv.width;k.height=cv.height;k.getContext('2d').drawImage(cv,0,0);S.push(k);if(S.length>12)S.shift();show()},back(){const k=S.pop();if(k){c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(k,0,0)}show()},clear(){S.length=0;show()}}}
+/* Paint, not light: every colour is kept as how much it soaks up against how much it throws back (Kubelka and Munk), so yellow and blue give green */
+const ks=c=>c.map(v=>{const r=clamp(lin(v),.0035,.985);return(1-r)**2/(2*r)}),un=k=>k.map(v=>gam(1+v-Math.sqrt(v*v+2*v)));
+const PAINT={white:['White',[250,248,240]],yellow:['Yellow',[250,206,32]],red:['Red',[208,48,36]],magenta:['Magenta',[172,28,96]],blue:['Deep blue',[34,50,146]],cyan:['Sky blue',[8,104,168]],brown:['Brown',[118,66,38]],black:['Black',[34,32,36]]};
+const GW=288,GH=Math.round(288*560/864),K=[0,1,2].map(()=>new Float32Array(GW*GH)),A=new Float32Array(GW*GH),pad=$('#pad'),pc=pad.getContext('2d'),small=document.createElement('canvas');small.width=GW;small.height=GH;const img=new ImageData(GW,GH);
+const cv=$('#cv'),c=cv.getContext('2d'),PH=history(cv);
+/* the brush: 9 tufts, each holds its own mix, so that strokes are streaky and mix as they pass */
+const TUFT=Array.from({length:9},(_,i)=>{const a=i*2.399,r=Math.sqrt((i+.2)/9)*8.500;return[Math.cos(a)*r,Math.sin(a)*r]}),TR=5;
+let brush=[],load=0,mode='mix',paint='',kept=[],due=0,past=[];
+const fillB=(rgb,l=1)=>{const k=ks(rgb);brush=TUFT.map(()=>[...k]);load=l};
+const inHand=()=>un([0,1,2].map(i=>brush.reduce((a,b)=>a+b[i],0)/brush.length));
+function dab(X,Y){TUFT.forEach(([dx,dy],t)=>{const x0=X+dx,y0=Y+dy,b=brush[t];let s=0,m=[0,0,0],n=0;
+ for(let y=Math.max(0,Math.ceil(y0-TR));y<=Math.min(GH-1,y0+TR);y++)for(let x=Math.max(0,Math.ceil(x0-TR));x<=Math.min(GW-1,x0+TR);x++){const q=1-((x-x0)**2+(y-y0)**2)/TR/TR;if(q<=0)continue;const i=y*GW+x,a=A[i];n+=q;s+=a*q;for(let j=0;j<3;j++)m[j]+=K[j][i]*a*q;const d=load*.2*q,w=a+d;if(w>.001)for(let j=0;j<3;j++){const v=(K[j][i]*a+b[j]*d)/w;K[j][i]=v+(b[j]-v)*.12*q}A[i]=Math.min(1,a+d*(1-a))}
+ if(s>.01){const p=s/n*.13;for(let j=0;j<3;j++)b[j]+=(m[j]/s-b[j])*p}});load=clamp(load-.0025,.12,1)}
+function line(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/2));for(let i=1;i<=n;i++)dab(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n)}
+function paintPad(){due=0;const d=img.data,bg=[247,245,240];for(let i=0;i<A.length;i++){const a=A[i],q=i*4;if(a<.01){d[q]=bg[0];d[q+1]=bg[1];d[q+2]=bg[2];d[q+3]=255;continue}const u=un([K[0][i],K[1][i],K[2][i]]),e=clamp((a-.22)/.24,0,1),l=((A[i-1]??a)-a+(A[i-GW]??a)-a)*-60+Math.sin(i%GW*.9+Math.floor(i/GW)*.7)*1.500;for(let j=0;j<3;j++)d[q+j]=bg[j]+(u[j]+l-bg[j])*e;d[q+3]=255}
+ small.getContext('2d').putImageData(img,0,0);pc.imageSmoothingQuality='high';pc.drawImage(small,0,0,pad.width,pad.height);if(hv){pc.strokeStyle='rgb(255 255 255)';pc.lineWidth=4;ring();pc.strokeStyle='rgb(30 30 34)';pc.lineWidth=1.500;ring()}}
+let hv=null;const ring=()=>{pc.beginPath();pc.arc(...hv,mode==='mix'?38:12,0,TAU);pc.stroke()},again=()=>{due||=requestAnimationFrame(paintPad)};
+const S=864/GW;const shot=()=>{past.push([K.map(k=>k.slice()),A.slice(),brush.map(b=>[...b]),load,paint]);if(past.length>12)past.shift();$('#undo').disabled=false};
+function hand(){$('#dot').style.setProperty('--c',css(inHand()));$$('.pb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===paint));const h=hex(inHand());$('#keep').disabled=kept.some(k=>hex(k)===h)}
+surface(pad,{down(x,y){if(mode==='pick')return;shot()},move(a,b,x,y){hv=[x,y];if(mode==='pick'){const i=Math.floor(y/S)*GW+Math.floor(x/S);if(A[i]>.05){fillB(un([K[0][i],K[1][i],K[2][i]]));paint='';hand()}again();return}line(a/S,b/S,x/S,y/S);if(paint&&hex(inHand())!==hex(PAINT[paint][1]))paint='';hand();again()},hover(x,y){hv=x===null?null:[x,y];again()}});
+surface(cv,{down(){PH.keep()},move(a,b,x,y){stroke(c,a,b,x,y,38,inHand())}});
+$('#paints').innerHTML=Object.entries(PAINT).map(([k,[n,q]])=>`<button class="pb" data-p="${k}" aria-pressed="false" style="--c:${css(q)}"><i></i><span>${n}</span></button>`).join('');
+$('#paints').onclick=e=>{const k=e.target.closest('.pb')?.dataset.p;if(!k)return;paint=k;fillB(PAINT[k][1]);if(mode==='pick'){mode='mix';tabs()}hand()};
+const tabs=()=>$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===mode));
+$('#mode').addEventListener('ui:change',e=>mode=e.detail.value);
+function shelf(){$('#kept').innerHTML=kept.length?kept.map((k,i)=>`<button data-i="${i}" style="--c:${css(k)}" aria-label="Kept colour ${hex(k)}"></button>`).join(''):'<span class="ui-muted">Mixes you keep stand here.</span>'}
+$('#keep').onclick=()=>{kept.unshift(inHand());kept.length=Math.min(12,kept.length);shelf();hand();$('#kept button').focus();ui.say('Kept')};
+$('#kept').onclick=e=>{const i=e.target.dataset.i;if(i){paint='';fillB(kept[i]);hand()}};
+$('#undo').onclick=()=>{const p=past.pop();if(!p)return;p[0].forEach((k,i)=>K[i].set(k));A.set(p[1]);[, ,brush,load,paint]=p;$('#undo').disabled=!past.length;hand();again()};
+$('#wipe').onclick=()=>{shot();A.fill(0);again();ui.toast('Palette cleaned',{action:'Undo',onAction:()=>$('#undo').click()})};
+function start(full){A.fill(0);K.forEach(k=>k.fill(0));const blob=(p,x,y)=>{fillB(PAINT[p][1]);for(let i=0;i<14;i++)dab(x+Math.cos(i*1.300)*4,y+Math.sin(i*1.300)*4)};
+ if(!full){fillB(PAINT.yellow[1]);paint='yellow';return}
+ blob('yellow',52,44);blob('cyan',146,40);blob('white',236,46);blob('red',48,140);blob('blue',236,142);
+ const go=(p,pts)=>{if(p)fillB(PAINT[p][1]);for(let i=1;i<pts.length;i++)line(...pts[i-1],...pts[i])};
+ go('yellow',[[46,48],[38,78],[52,104],[70,84],[60,66],[76,100],[56,96]]);go('red',[[52,136],[58,122],[72,106]]);load=.2;go('',[[72,106],[52,92],[74,82],[50,78],[70,96],[58,70],[46,88]]);go('white',[[226,56],[206,72],[222,96],[232,126],[212,108],[196,88],[218,84]]);
+ go('yellow',[[62,42],[100,46],[134,44],[108,58],[88,54],[122,66],[146,50],[116,74],[98,68],[128,84],[142,66],[112,60],[126,74]]);paint=''}
+document.addEventListener('ui:state',()=>{const s=ui.state;past=[];$('#undo').disabled=true;mode=s==='pick'?'pick':'mix';tabs();scene(c);start(s!=='clean-palette');kept=s==='clean-palette'?[]:[[108,146,64],[206,122,60],[150,170,206],[88,104,72]].map(q=>q);shelf();hand();again()});
+</script>
+</body>
+</html>

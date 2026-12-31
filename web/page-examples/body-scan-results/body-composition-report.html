@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body composition report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --lightest: light-dark(var(--surface), var(--text)); --darkest: light-dark(var(--text), var(--surface)); --skin: color-mix(in oklab, var(--c2) 24%, var(--lightest)); --skin-2: color-mix(in oklab, var(--c2) 40%, var(--lightest)); --hair: color-mix(in oklab, var(--c2) 22%, var(--darkest)); --wall: color-mix(in oklab, var(--c1) 12%, var(--lightest)); }
+body { background: var(--surface); }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > *, .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.off { color: var(--warn); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.meas { display: grid; grid-template-columns: minmax(0, 190px) 104px minmax(0, 1fr) 92px 20px; gap: var(--sp-2) var(--sp-6); align-items: center; width: 100%; padding: var(--sp-4) var(--sp-2); border-radius: var(--r-md); min-height: 84px; }
+.rows > li { border-top: 1px solid var(--line); } .rows > li:last-child { border-bottom: 1px solid var(--line); }
+.meas:hover { background: var(--wash-1); }
+.meas .name { font-weight: var(--fw-strong); display: grid; } .meas .name small { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+.val { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); white-space: nowrap; font-variant-numeric: tabular-nums; } .val small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.bar { position: relative; height: 40px; min-width: 0; font-size: var(--fs-12); color: var(--text-muted); }
+.bar::before, .bar i { content: ''; position: absolute; top: 8px; height: 10px; border-radius: 5px; } .bar::before { left: 0; right: 0; background: var(--surface-2); }
+.bar i { background: color-mix(in oklab, var(--good) 45%, var(--surface)); border-radius: 0; }
+.bar b { position: absolute; top: 3px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--text); border: 4px solid var(--surface); box-shadow: 0 0 0 1px var(--line-field); } .is-off .bar b { background: var(--warn); }
+.bar span { position: absolute; top: 23px; transform: translateX(-50%); } .fold { transition: transform var(--dur-2); } [aria-expanded=true] .fold { transform: rotate(180deg); }
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); padding: 0 var(--sp-2) var(--sp-5); max-width: 720px; } .more h3 { margin: 0 0 2px; font-size: var(--fs-13); font-weight: var(--fw-strong); }
+.scale { display: grid; gap: var(--sp-4); justify-items: center; text-align: center; padding: var(--sp-12) 0; } .scale .big { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .scale progress { width: min(100%, 320px); }
+@media (max-width: 640px) { .meas { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: var(--sp-3) 0; } .meas .bar { grid-column: 1 / -1; order: 3; margin-top: 6px; } .meas .word { grid-column: 1; order: 1; display: none; } .meas .fold { display: none; } .val { text-align: right; } .is-off .word { display: block; order: 2; grid-column: 1 / -1; } .more { grid-template-columns: 1fr; gap: var(--sp-3); padding-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="scale" id="scale" hidden><div class="big" id="kg">0.0 kg</div><h1 class="h1" id="hold" tabindex="-1">Stand still and hold the handle</h1><progress class="ui-progress ui-progress--thick" id="pr" max="100" value="0" aria-label="Measuring"></progress><p class="quiet">Bare feet, arms straight and away from your body</p><button class="ui-btn" id="stop">Stop</button></section>
+  <div class="wrap" id="report" style="padding:0;width:100%">
+    <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></div><div class="acts"><button class="ui-btn" id="again">Measure again</button></div></header>
+    <div class="ui-alert ui-alert--warn" id="who" hidden><i data-ui-icon="user"></i><div class="ui-alert__body"><p class="ui-alert__title">Was this you?</p><p>83.1 kg is 13.7 kg more than yesterday.</p></div><div class="acts"><button class="ui-btn ui-btn--sm" id="me">It was me</button><button class="ui-btn ui-btn--sm" id="notme">Somebody else</button></div></div>
+    <ul class="list rows" id="rows"></ul>
+    <p class="quiet">Example data, not medical advice.</p>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, minus = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d);
+// Claire Bennett, 42, 168 cm. Everything here is invented.
+const M = [
+  { id: 'fat', name: 'Body fat', sub: '21.7 kg', v: 31.2, u: '%', lo: 18, hi: 28, min: 8, max: 42, was: 32, what: 'The share of your weight that is fat. Some fat is needed: below the range is not better.', moves: 'It changes over weeks. Compare the same time of day, before breakfast.' },
+  { id: 'muscle', name: 'Muscle', sub: 'Muscles you can train', v: 25.4, u: 'kg', lo: 22.4, hi: 27.4, min: 17, max: 33, was: 25.1, what: 'The range is 90 to 110 % of what people of your height and sex have on average.', moves: 'Strength training, and enough protein.' },
+  { id: 'water', name: 'Body water', sub: '34.8 kg', v: 50.2, u: '%', lo: 45, hi: 60, min: 35, max: 70, was: 49.8, what: 'Water in and around your cells. Muscle holds more of it than fat does.', moves: 'A salty meal, sport or a hot day can move it overnight.' },
+  { id: 'belly', name: 'Fat around the organs', sub: 'Visceral fat, a level from 1 to 20', v: 8, u: '', d: 0, lo: 1, hi: 9, min: 1, max: 20, was: 8, what: 'Fat deep in the belly. A level under 10 is what the maker of the scale suggests.', moves: 'It usually goes down first when you lose fat.' },
+  { id: 'bmi', name: 'BMI', sub: '69.4 kg at 168 cm', v: 24.6, u: '', lo: 18.5, hi: 24.9, min: 14, max: 35, was: 24.8, what: 'Only weight and height. It cannot tell muscle from fat, so read the lines above first.', moves: 'Your weight.' }];
+let first = S === 'first-time', open = '', weightOnly = false;
+const at = (m, x) => Math.max(2, Math.min(98, (x - m.min) / (m.max - m.min) * 100)), dig = (m) => m.d ?? 1;
+function draw() {
+  $('#rows').innerHTML = M.filter((m) => !weightOnly || m.id === 'bmi').map((m) => { const w = m.v < m.lo ? 'Low' : m.v > m.hi ? 'High' : 'In range', ch = m.v - m.was, floor = m.lo <= m.min;
+    return `<li class="${w === 'In range' ? '' : 'is-off'}"><button class="press meas" id="m-${m.id}" aria-expanded="false" aria-controls="x-${m.id}"><span class="name">${m.name}<small>${m.sub}</small></span><span class="val">${m.v.toFixed(dig(m))}${m.u ? ` <small>${m.u}</small>` : ''}</span><span class="bar" aria-hidden="true"><i style="left:${floor ? 0 : at(m, m.lo)}%;right:${100 - at(m, m.hi)}%"></i><b style="left:${at(m, m.v)}%"></b>${floor ? '' : `<span style="left:${at(m, m.lo)}%">${m.lo}</span>`}<span style="left:${at(m, m.hi)}%">${m.hi}</span></span><span class="word ${w === 'In range' ? 'ui-muted' : 'off'}">${w}<span class="ui-sr">, range ${m.lo} to ${m.hi}</span></span><i class="fold" data-ui-icon="chevron-down sm"></i></button>
+      <div class="more" id="x-${m.id}" hidden><div><h3>What it is</h3><p class="p">${m.what}</p></div><div><h3>${first ? 'What moves it' : Math.abs(ch) < .05 ? 'Same as last week' : `${minus(ch, dig(m))}${m.u === 'kg' ? ' kg' : m.u ? ' points' : ''} since last week`}</h3><p class="p">${m.moves}</p></div></div></li>`; }).join('');
+  const off = M.filter((m) => m.v > m.hi || m.v < m.lo);
+  $('#h').textContent = weightOnly ? 'Only your weight was measured' : off.length ? 'Body fat is a little high. The rest is in range.' : 'Everything is in range';
+  $('#lead').textContent = weightOnly ? '69.4 kg. For the rest, stand with bare feet and hold the handle until it beeps.' : first ? '69.4 kg, today at 7:12 am. Your first measurement: from next time you see what changed.' : '69.4 kg, today at 7:12 am. 0.6 kg less than last week.';
+  $('#again').classList.toggle('ui-btn--primary', weightOnly);
+}
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('.meas'); if (!b) return; const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+let timer;
+function measure(from = 0) {
+  let p = from; $('#report').hidden = true; $('#scale').hidden = false;
+  const show = () => { $('#pr').value = p; $('#kg').textContent = `${(p < 20 ? 69.4 * p / 20 : 69.4 + (p < 45 ? Math.sin(p) * .3 : 0)).toFixed(1)} kg`; const t = p < 25 ? 'Stand still and hold the handle' : p < 90 ? 'Now measuring fat, muscle and water' : 'Done, you can step off'; if ($('#hold').textContent !== t) { $('#hold').textContent = t; ui.say(t); } };
+  show(); clearInterval(timer); if (hf.preview || (S === 'measuring' && from)) { if (hf.preview) return; }
+  timer = setInterval(() => { p += 2; show(); if (p >= 104) finish(); }, 90);
+}
+function finish() { clearInterval(timer); weightOnly = false; $('#scale').hidden = true; $('#report').hidden = false; $('#who').hidden = true; draw(); ui.settle($('#report')); $('#h').focus(); }
+$('#again').onclick = () => { measure(); $('#hold').focus(); };
+$('#stop').onclick = () => { clearInterval(timer); $('#scale').hidden = true; $('#report').hidden = false; $('#again').focus(); ui.toast('Stopped. Your last measurement is still here'); };
+$('#me').onclick = () => { $('#who').hidden = true; ui.toast('Kept as yours', { kind: 'good' }); $('#h').focus(); };
+$('#notme').onclick = () => { $('#who').hidden = true; ui.toast('Taken out of your history', { kind: 'good' }); $('#h').focus(); };
+if (S === 'in-range') { M[0].v = 26.4; M[0].sub = '18.3 kg'; }
+if (S === 'weight-only') weightOnly = true;
+if (S === 'somebody-else') $('#who').hidden = false;
+draw(); if (S === 'measuring') measure(48);
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop PDFs and get their details</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  body { background: var(--surface); }
+  p, h1, h2, h3, dl { margin: 0; }
+  [tabindex="-1"]:focus { outline: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  .wrap--n { max-width: 760px; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .t { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .ico-good { color: var(--good); flex: none; } .ico-bad { color: var(--bad); flex: none; } .ico-warn { color: var(--warn); flex: none; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 22px; line-height: 28px; } }
+  /* ---- this option ---- */
+  .ui-drop { margin-top: var(--sp-6); }
+  .sec { margin-top: var(--sp-8); } .sec > .h { margin-bottom: 8px; }
+  .f { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+  .pg { width: 40px; height: 54px; border: 1px solid var(--line-press); border-radius: 3px; padding: 7px 6px; display: grid; gap: 4px; align-content: start; background: var(--surface); }
+  .pg i { height: 3px; background: var(--line-press); border-radius: 1px; } .pg i:first-child { height: 5px; background: var(--text-muted); } .pg i:nth-child(2) { width: 60%; margin-bottom: 4px; }
+  .pg.is-scan { background: var(--surface-2); transform: rotate(-2deg); }
+  .f .ui-choices { margin-top: 12px; } .f__act { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; } .f__act .ui-input { flex: 1 1 220px; min-width: 0; max-width: 340px; }
+  .f progress { margin-top: 8px; max-width: 280px; }
+  @media (max-width: 640px) { .f { grid-template-columns: 44px minmax(0, 1fr); } .f > .ui-btn { grid-column: 2; justify-self: start; margin-left: -12px; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--n">
+  <h1>Add references from PDFs</h1>
+  <label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop PDFs here</b><span id="dt"></span><input type="file" multiple accept="application/pdf,.pdf" aria-label="Choose PDFs"></label>
+  <div id="out"></div>
+</main>
+<script>
+{
+  /* ---- shared by every option of this type: invented papers and books, and the reading of numbers ---- */
+  const by = (id) => document.getElementById(id), esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+  const focusOn = (el) => { if (el) { if (!el.matches('a, button, input, select, textarea')) el.tabIndex = -1; el.focus({ preventScroll: true }); } };
+  const R = [
+    { id: 'breaks', kind: 'Article', title: 'Short breaks and errors in office work: a field study in three companies', by: 'Okonkwo, A., Lindqvist, R., Tran, H.', short: 'Okonkwo and others', year: 2024, inn: 'Journal of Workplace Studies', at: '18(2), 112–129', doi: '10.5555/jws.2024.0182', pmid: '99000142' },
+    { id: 'slides', kind: 'Article', title: 'Meetings without slides: what changes when teams read first', by: 'Haddad, S., Whitlock, D.', short: 'Haddad and Whitlock', year: 2023, inn: 'Meeting Science Quarterly', at: '9(4), 301–318', doi: '10.5555/msq.2023.0904' },
+    { id: 'quiet', kind: 'Book', title: 'The Quiet Office: Rooms People Can Think In', by: 'Delacroix-Oyelaran, M.', short: 'Delacroix-Oyelaran', year: 2021, inn: 'Northlight Press', at: '2nd edition, 264 pages', isbn: '9795500001428' },
+    { id: 'home', kind: 'Article', title: 'Working from home two days a week: effects on staying, pay and promotion', by: 'Bergström, E., Adeyemi, T., Kaur, J., Novak, L.', short: 'Bergström and others', year: 2025, inn: 'Labour and Place', at: '12(1), 1–34', doi: '10.5555/lap.2025.0012' },
+    { id: 'calendars', kind: 'Preprint', title: 'Do shared calendars save time? Evidence from 4,200 teams', by: 'Moreau, C., Petrov, I.', short: 'Moreau and Petrov', year: 2026, inn: 'arXiv', at: 'Not yet reviewed', arxiv: '2611.99142' },
+    { id: 'noise', kind: 'Article', title: 'Noise in open-plan offices and the cost of being interrupted', by: 'Fitzsimmons, B., Rao, S.', short: 'Fitzsimmons and Rao', year: 2019, inn: 'Applied Office Acoustics', at: '7(11), 540–561', doi: '10.5555/aoa.2019.0711' },
+    { id: 'chairs', kind: 'Article', title: 'Standing desks after the first year: who still stands, who has stopped, and what 1,140 people in public offices say about the reasons', by: 'Papadopoulou, K., van den Heuvel, M.', short: 'Papadopoulou and van den Heuvel', year: 2022, inn: 'Ergonomics in Daily Practice', at: '31(3), 88–104', doi: '10.5555/edp.2022.3103' },
+    { id: 'email', kind: 'Article', title: 'Answering email in two blocks a day', by: 'Tanaka, Y.', short: 'Tanaka', year: 2008, inn: 'Office Methods', at: '44(6), 12–19', doi: '10.5555/om.2008.4406' },
+    { id: 'lunch', kind: 'Book', title: 'Lunch at Work: What Happens When a Team Eats Together', by: 'Marchetti, P., Osei, M.', short: 'Marchetti and Osei', year: 2020, inn: 'Paperbark Books', at: '1st edition, 188 pages', isbn: '9795500003774' }
+  ];
+  const rec = (id) => R.find((r) => r.id === id);
+  const main = (r) => r.doi ? ['DOI', r.doi] : r.isbn ? ['ISBN', dashed(r.isbn)] : r.arxiv ? ['arXiv', r.arxiv] : ['PubMed', r.pmid];
+  const dashed = (s) => s.length === 13 ? `${s.slice(0, 3)}-${s[3]}-${s.slice(4, 8)}-${s.slice(8, 12)}-${s[12]}` : s;
+  /* the last digit of an ISBN proves the others */
+  const isbnOk = (s) => s.length === 13 ? [...s].reduce((t, d, i) => t + d * (i % 2 ? 3 : 1), 0) % 10 === 0
+    : [...s].reduce((t, d, i) => t + (/x/i.test(d) ? 10 : +d) * (10 - i), 0) % 11 === 0;
+  /* every number in a text, in order, once */
+  const numbers = (text) => {
+    const out = [], re = /(10\.\d{4,9}\/[^\s"<>,;]+)|(97[89](?:[- ]?\d){10})(?!\d)|pmid:?\s*(\d{4,9})|\b(\d{4}\.\d{5})(?:v\d+)?\b|\b(\d(?:[- ]?\d){8}[- ]?[\dXx])\b|\b(\d{8})\b/gi;
+    for (const m of text.matchAll(re)) {
+      const isbn = m[2] || m[5], n = m[1] ? { kind: 'DOI', id: m[1].replace(/[.)\]]+$/, '').toLowerCase() }
+        : isbn ? { kind: 'ISBN', id: isbn.replace(/[- ]/g, ''), bad: !isbnOk(isbn.replace(/[- ]/g, '')) }
+        : m[4] ? { kind: 'arXiv', id: m[4] } : { kind: 'PubMed', id: m[3] || m[6] };
+      if (m[5] && n.bad) continue; /* ten digits that prove nothing: a phone number */
+      if (!out.some((o) => o.id === n.id)) out.push(n);
+    }
+    return out;
+  };
+  const find = (n) => R.find((r) => [r.doi, r.isbn, r.pmid, r.arxiv].includes(n.id));
+
+  /* ---- this option ---- */
+  const page = (scan) => `<span class="pg${scan ? ' is-scan' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+  let files = [
+    { name: 'jws-18-2-main (3).pdf', st: 'done', r: 'breaks', how: 'DOI on page 1' },
+    { name: 'download.pdf', st: 'pick', cand: ['slides', 'email'], seen: 'Two DOIs are on page 1.' },
+    { name: 'LAP_2025_final_final.pdf', st: 'done', r: 'home', how: 'DOI on page 1' },
+    { name: 'Scan 14 Dec 2026 10.22.pdf', st: 'none', scan: true, why: 'This is a scan, so there is no text to read.' },
+    { name: '2611.99142v2.pdf', st: 'done', r: 'calendars', how: 'arXiv number in the file name' }
+  ];
+  const S = ui.state;
+  if (S === 'empty') files = [];
+  if (S === 'reading') files = files.map((f, i) => i < 2 ? { name: f.name, st: 'done', r: ['breaks', 'slides'][i], how: 'DOI on page 1' } : { ...f, st: 'read', v: [0, 0, 70, 30, 0][i] });
+  if (S === 'all-done') files = files.map((f, i) => ({ name: f.name, scan: f.scan, st: 'done', r: ['breaks', 'slides', 'home', 'noise', 'calendars'][i], how: i === 3 ? 'DOI typed by you' : 'DOI on page 1' }));
+  const row = (f) => {
+    const i = files.indexOf(f), r = f.r && rec(f.r);
+    if (f.st === 'read') return `<div class="f">${page()}<div><p class="t">${esc(f.name)}</p><progress class="ui-progress" max="100" value="${f.v}" aria-label="Reading ${esc(f.name)}"></progress></div></div>`;
+    if (f.st === 'done') return `<div class="f">${page(f.scan)}<div><p class="t">${esc(r.title)}</p><p class="ui-small ui-muted">${esc(r.short)}, ${r.year}. ${esc(r.inn)}</p><p class="ui-small ui-muted num">${esc(f.name)}. ${f.how}</p></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-wrong="${i}" aria-label="Wrong article for ${esc(f.name)}">Wrong article</button></div>`;
+    if (f.st === 'pick') return `<div class="f">${page()}<form data-i="${i}"><p class="t">${esc(f.name)}</p><p class="ui-small">${f.seen} Which one is this file?</p>
+      <div class="ui-choices" role="radiogroup" aria-label="Which article is ${esc(f.name)}">${f.cand.map((c, n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="p${i}" value="${c}" ${n ? '' : 'checked'}><span class="ui-choice__text"><span>${esc(rec(c).title)}</span><span class="ui-small ui-muted">${n ? 'Named in the list of sources, bottom of page 1' : 'Printed under the title'}</span></span></label>`).join('')}</div>
+      <div class="f__act"><button class="ui-btn">Use this one</button><button class="ui-btn ui-btn--ghost" type="button" data-wrong="${i}">Neither</button></div></form></div>`;
+    return `<div class="f">${page(f.scan)}<form data-i="${i}"><p class="t">${esc(f.name)}</p><p class="ui-small">${f.why} Type the DOI from the first page.</p>
+      <div class="f__act"><input class="ui-input" aria-label="DOI, ISBN or other number for ${esc(f.name)}" placeholder="10.5555/aoa.2019.0711" spellcheck="false"><button class="ui-btn ui-btn--lg">Find</button></div><p class="ui-error" hidden></p></form></div>`;
+  };
+  const draw = () => {
+    const part = (st, title) => { const l = files.filter((f) => st.includes(f.st)); return l.length ? `<section class="sec"><h2 class="h">${title(l.length)}</h2>${l.map(row).join('')}</section>` : ''; };
+    by('out').innerHTML = part(['pick', 'none'], (n) => `${plural(n, 'file')} ${n === 1 ? 'needs' : 'need'} you`) + part(['read'], (n) => `Reading ${plural(n, 'file')}`) + part(['done'], (n) => `${plural(n, 'reference')} added`);
+    by('drop').classList.toggle('ui-drop--sm', files.length > 0); by('dt').textContent = files.length ? 'or choose files' : 'or choose files. Title, authors and journal are filled in for you.'; ui.enhance(by('out'));
+  };
+  const settle = (f) => { draw(); const need = by('out').querySelector('form input:checked, form input'); focusOn(need || by('out').querySelector('.h')); ui.say(`Added: ${rec(f.r).title}`); };
+  by('out').addEventListener('submit', (e) => {
+    e.preventDefault(); const f = files[e.target.dataset.i], radio = e.target.querySelector(':checked');
+    if (radio) { Object.assign(f, { st: 'done', r: radio.value, how: 'Chosen by you' }); return settle(f); }
+    const n = numbers(e.target.querySelector('input').value)[0], r = n && !n.bad && find(n), er = e.target.querySelector('.ui-error');
+    if (!r) { er.hidden = false; er.textContent = !n ? 'No number in this. A DOI starts with 10.' : n.bad ? 'One digit is wrong.' : 'Nothing is registered under this number.'; return; }
+    Object.assign(f, { st: 'done', r: r.id, how: `${n.kind} typed by you` }); settle(f);
+  });
+  by('out').addEventListener('click', (e) => { const b = e.target.closest('[data-wrong]'); if (!b) return; const f = files[b.dataset.wrong]; Object.assign(f, { st: 'none', r: null, why: 'Its details were taken off.' }); draw(); by('out').querySelector(`form[data-i="${b.dataset.wrong}"] input`).focus(); });
+  /* real files: the text is searched for a number, the name as well */
+  by('drop').addEventListener('ui:files', async (e) => {
+    const all = [...e.detail.files].map((file) => ({ file, name: file.name, st: 'read', v: 20 })); files.unshift(...all); draw();
+    for (const f of all) {
+      const n = [...numbers(f.name), ...numbers(f.file.size < 2e7 ? (await f.file.text()).slice(0, 4e5) : '')].find((x) => !x.bad && find(x)); await wait(500);
+      Object.assign(f, n ? { st: 'done', r: find(n).id, how: `${n.kind} read from the file` } : { st: 'none', why: 'No number was found in it.' }); draw();
+    }
+  });
+  draw();
+}
+</script>
+</body>
+</html>

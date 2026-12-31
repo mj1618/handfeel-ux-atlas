@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imposition sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.fact { display: flex; flex-wrap: wrap; gap: 12px 32px; } .fact div { min-width: 0; } .fact dt { font-size: 13px; color: var(--text-muted); } .fact dd { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.tl { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; } .tl .ui-field { min-width: 0; } .tl .ui-select { min-width: 270px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .two.solo { grid-template-columns: minmax(0, 620px); } .two > * { min-width: 0; } .side h2 { font-size: var(--fs-16); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 12px; } .side h2 span { font-weight: var(--fw-regular); font-size: 13px; color: var(--text-muted); }
+.sh { position: relative; border: 1px solid var(--line-field); padding: 3.5% 3.5% 6%; background: var(--surface-2); } .gr { position: absolute; inset: auto 0 2px; text-align: center; font-size: 12px; line-height: 16px; color: var(--text-muted); } .pp { display: grid; background: var(--surface); }
+.pg { position: relative; aspect-ratio: 210 / 297; border: 0; border-left: 1.5px dashed var(--line-field); border-top: 1.5px dashed var(--line-field); background: var(--surface); color: var(--text); font: 600 24px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; min-width: 0; display: grid; place-items: center; } .pg::after { content: ""; position: absolute; left: 14%; right: 14%; top: 10%; height: 5%; background: var(--surface-2); } .pg.up { rotate: 180deg; border-left: 0; border-top: 0; border-right: 1.5px dashed var(--line-field); border-bottom: 1.5px dashed var(--line-field); } .pg:hover { background: var(--wash-1); } .pg.me { background: var(--primary); color: var(--on-primary); z-index: 1; } .pg.back { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .pg.cut { border-left: 3px solid var(--text); } .pg.up.cut { border-left: 0; border-right: 3px solid var(--text); } .pg.cuth { border-top: 3px solid var(--text); } .two.slim { max-width: 800px; } .two.solo.slim { grid-template-columns: minmax(0, 340px); } .pg:focus-visible { z-index: 2; }
+.say { min-height: 24px; } .foot { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-press); padding-top: 20px; }
+@media (max-width: 760px) { .two { gap: 20px; grid-template-columns: minmax(0, 1fr); } .tl { gap: 12px; } .tl > * { width: 100%; } .tl .ui-select { min-width: 0; } .pg { font-size: 20px; } .foot .ui-btn { width: 100%; } .tl .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1>Imposition sheet</h1><p id="sub"></p></div></header>
+  <div class="tl"><div class="ui-field"><span class="ui-label" id="pl">Part</span><span class="ui-segment" role="group" aria-labelledby="pl" id="part"><button aria-pressed="true" data-value="in">Inside, 16 pages</button><button aria-pressed="false" data-value="co">Cover, 4 pages</button></span></div><div class="ui-field" id="wf"><label class="ui-label" for="way">Sheet and how it is turned</label><span class="ui-select"><select id="way"></select></span></div><div class="ui-field" id="nf"><span class="ui-label" id="nl">Sheet</span><span class="ui-segment" role="group" aria-labelledby="nl" id="nth"><button aria-pressed="true" data-value="0">1 of 2</button><button aria-pressed="false" data-value="1">2 of 2</button></span></div></div>
+  <div class="two" id="two"></div>
+  <p class="say" id="say" role="status"></p>
+  <div class="foot"><dl class="fact" id="sum"></dl><button class="ui-btn ui-btn--primary" id="ok">Approve for plates</button></div>
+</main>
+<script>
+/* ==== One print job, the same in every option. Example data. ==== */
+const JOB = { no: '2046', name: 'Winter catalogue', who: 'Bellbird Homewares', copies: 2000, due: 'Wed 30 Dec, 12 noon' }, TEAM = ['Dana Whitlock', 'Tomás Ferreira', 'Priya Nair', 'Malik Osei', 'Hannah Boateng'];
+/* start: copies the station begins with; from: the steps whose output it takes. Counts are copies, whatever a sheet holds */
+const STEPS = [
+  { n: 10, st: 'Plates', what: '12 plates: 8 for the inside, 4 for the cover', set: 12, unit: 'plates', from: [] },
+  { n: 20, st: 'Press 1', what: 'Print the inside, 4 colours on both sides, 115 gsm silk', set: 2170, from: [] },
+  { n: 30, st: 'Press 2', what: 'Print the cover, 4 colours on both sides, 250 gsm silk', set: 2160, from: [] },
+  { n: 40, st: 'Laminating', what: 'Matt film on the outside of the cover', from: [30] },
+  { n: 50, st: 'Folding', what: 'Fold the inside to 16 pages A4, three folds', from: [20] },
+  { n: 60, st: 'Stitching', what: 'Cover round the inside, 2 wire stitches, trim to 210 × 297 mm', from: [50, 40] },
+  { n: 70, st: 'Packing', what: 'Boxes of 100, a label on each box', from: [60] },
+];
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (n) => Number(n).toLocaleString('en-AU'), int = (t) => { const s = String(t).replace(/[,\s]/g, ''); return /^\d+$/.test(s) ? Number(s) : NaN; };
+/* Code 39: a scanner can read it */
+const C39 = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', '-': 'nwnnnnwnw', '*': 'nwnnwnwnn' };
+const bars = (t, h = 40) => { let x = 0, d = ''; for (const c of `*${t}*`) { [...C39[c]].forEach((k, i) => { const w = k === 'w' ? 3 : 1; if (i % 2 === 0) d += `M${x} 0h${w}v${h}h-${w}z`; x += w; }); x += 1; } return `<svg class="bc" viewBox="0 0 ${x - 1} ${h}" preserveAspectRatio="none" role="img" aria-label="Barcode ${t}"><path d="${d}" fill="currentColor"/></svg>`; };
+/* rows of page numbers as they lie on the sheet; the first row stands on its head. The back is seen after turning the sheet over left to right */
+const F16 = [[5, 12, 9, 8], [4, 13, 16, 1]], B16 = [[7, 10, 11, 6], [2, 15, 14, 3]], F8 = [[5, 4], [8, 1]], B8 = [[3, 6], [2, 7]], OUTER = [1, 2, 3, 4, 13, 14, 15, 16], INNER = [5, 6, 7, 8, 9, 10, 11, 12], on = (g, m) => g.map((r) => r.map((p) => m[p - 1])), join = (a, b) => a.map((r, i) => [...r, ...b[i]]);
+const WAYS = { in: [
+  { t: '640 × 900 mm, front and back', size: '640 × 900 mm', sheets: [[F16, B16]], per: 1, plates: 8, note: 'One fold section, no cutting' },
+  { t: '450 × 640 mm, front and back', size: '450 × 640 mm', sheets: [[on(F8, OUTER), on(B8, OUTER)], [on(F8, INNER), on(B8, INNER)]], per: 1, plates: 16, note: 'Two sections, one inside the other' },
+  { t: '640 × 900 mm, work and turn', size: '640 × 900 mm', turn: true, sheets: [[join(on(F8, OUTER), on(B8, OUTER))], [join(on(F8, INNER), on(B8, INNER))]], per: 2, plates: 8, note: 'Same plates on both sides. Cut in half: two copies' }],
+co: [{ t: '450 × 640 mm, work and tumble', size: '450 × 640 mm', tumble: true, sheets: [[[[3, 2], [4, 1]]]], per: 2, plates: 4, note: 'Same plates on both sides. Cut in half: two covers' }] };
+let part = 'in', way = 0, nth = 0, pick = 0, okd = ui.state === 'approved'; if (ui.state === 'page-chosen') pick = 5; if (ui.state === 'work-and-turn') way = 2; if (ui.state === 'cover') part = 'co';
+const last = () => part === 'in' ? 16 : 4, W = () => WAYS[part][way], back = (p) => p % 2 ? p + 1 : p - 1, beside = (p) => p === 1 || p === last() ? 0 : p % 2 ? p - 1 : p + 1, over = (n) => Math.ceil(n * 1.075 / 10 - 1e-6) * 10;
+function side(g, name, k) { const cols = g[0].length, w = W(); return `<section class="side"><h2>${name}<span>${w.size}</span></h2><div class="sh"><div class="pp" style="grid-template-columns:repeat(${cols}, 1fr)" role="group" aria-label="${name}">${g.map((r, y) => r.map((p, x) => { const up = g.length > 1 && y === 0; return `<button class="pg ${up ? 'up' : ''} ${p === pick ? 'me' : p === (pick && back(pick)) ? 'back' : ''} ${w.turn && x === cols / 2 ? 'cut' : ''} ${w.tumble && y ? 'cuth' : ''}" data-p="${p}" aria-pressed="${p === pick}" aria-label="Page ${p}${up ? ', upside down' : ''}">${p}</button>`; }).join('')).join('')}</div><span class="gr">${w.tumble ? 'Gripper edge, changes ends when turned' : 'Gripper edge'}</span></div></section>`; }
+function draw(f) { const w = W(), s = w.sheets[nth], each = over(JOB.copies / w.per); $('sub').textContent = `${JOB.no} ${JOB.name}, ${num(JOB.copies)} copies A4`; $('way').innerHTML = WAYS[part].map((x, i) => `<option value="${i}" ${i === way ? 'selected' : ''}>${x.t}</option>`).join(''); $('nf').hidden = w.sheets.length < 2;
+  document.querySelectorAll('#part button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === part)); document.querySelectorAll('#nth button').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.value) === nth)); $('two').className = `two ${s.length < 2 ? 'solo' : ''} ${s[0][0].length < 3 ? 'slim' : ''}`; $('two').innerHTML = s.length > 1 ? side(s[0], 'Front') + side(s[1], 'Back') : side(s[0], 'Both sides');
+  $('say').textContent = pick ? `Page ${pick} is printed on the back of page ${back(pick)}. ${beside(pick) ? `Open, it lies beside page ${beside(pick)}.` : pick === 1 ? 'It is the first page.' : 'It is the last page.'}` : 'Press a page to see what is on its back and beside it.';
+  $('sum').innerHTML = `<div><dt>Sheets to print</dt><dd>${num(each * w.sheets.length)}</dd></div><div><dt>Copies from a sheet</dt><dd>${w.sheets.length > 1 ? w.per === 2 ? '1' : '½' : w.per}</dd></div><div><dt>Plates</dt><dd>${w.plates}</dd></div><div><dt>Good to know</dt><dd style="font-weight:400">${w.note}</dd></div>`; $('ok').textContent = okd ? 'Approved, open again' : 'Approve for plates'; $('ok').className = `ui-btn ${okd ? '' : 'ui-btn--primary'}`; $('way').disabled = okd; if (f) document.querySelector(f)?.focus(); }
+$('two').addEventListener('click', (e) => { const b = e.target.closest('.pg'); if (b) { const p = Number(b.dataset.p); pick = pick === p ? 0 : p; draw(`.pg[data-p="${p}"]`); } });
+$('two').addEventListener('keydown', (e) => { const b = e.target.closest('.pg'); if (!b || !e.key.startsWith('Arrow')) return; e.preventDefault(); const g = [...b.parentElement.children], c = W().sheets[nth][0][0].length, i = g.indexOf(b) + { ArrowRight: 1, ArrowLeft: -1, ArrowDown: c, ArrowUp: -c }[e.key]; g[i]?.focus(); });
+$('part').addEventListener('ui:change', (e) => { part = e.detail.value; way = nth = pick = 0; draw(); }); $('nth').addEventListener('ui:change', (e) => { nth = Number(e.detail.value); pick = 0; draw(); }); $('way').onchange = () => { way = Number($('way').value); nth = pick = 0; draw(); };
+$('ok').onclick = () => { okd = !okd; draw(); $('ok').focus(); ui.toast(okd ? `The plate room can make ${W().plates} plates` : 'Open again. The plate room waits'); };
+draw();
+</script>
+</body>
+</html>

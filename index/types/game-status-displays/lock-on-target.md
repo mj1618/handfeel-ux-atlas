@@ -77,3 +77,4 @@ The frame takes the width at the top, four buttons stand at the bottom. A tap on
 
 - [Crosshair](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/crosshair.md): A mark in the middle shows where the shot goes: dot, cross, opening cross or throwing line.
 - [Overhead health bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/overhead-health-bar.md): Name, level and life float over each figure: always, when hurt, or when you aim at it.
+- Alternative to [Damage direction indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/damage-direction-indicator.md) in Hits, damage and news during a game: A red arc around the middle points to whoever hit you, and turns with you.

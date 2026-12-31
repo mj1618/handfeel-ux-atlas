@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material test grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.stage{padding:20px}
+.plate{background:rgb(230 204 164);border-radius:4px;padding:16px 20px 12px 12px;display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:12px;align-items:center;color:rgb(70 42 22);font-variant-numeric:tabular-nums;font-size:var(--fs-14);max-width:620px;margin:0 auto}
+.plate b{font-weight:600;text-align:center}.plate .r{text-align:right;white-space:nowrap}
+.sq{aspect-ratio:1;border:0;padding:0;border-radius:2px;cursor:pointer;background:none;position:relative;min-width:0;width:100%;display:grid;place-items:center;color:inherit}
+.sq svg{width:100%;height:100%;display:block;overflow:visible}
+.sq:hover{box-shadow:0 0 0 2px rgb(110 70 38)}
+.sq[aria-checked=true]{box-shadow:0 0 0 3px rgb(230 204 164),0 0 0 6px rgb(0 92 130)}
+.sq:focus-visible{outline:3px solid rgb(0 92 130);outline-offset:7px}
+.sq[aria-checked=true]::after{content:"";position:absolute;right:-12px;top:-12px;width:26px;height:26px;border-radius:50%;background:rgb(0 92 130) var(--tick) center/16px no-repeat;border:2px solid rgb(230 204 164)}
+.axis{display:flex;justify-content:space-between;max-width:620px;margin:0 auto 8px;color:var(--text-muted);font-size:var(--fs-13)}
+.pick{display:flex;gap:16px;align-items:center;margin:0 0 20px}.pick svg{width:112px;height:112px;flex:none;background:rgb(230 204 164);border-radius:var(--r-md)}
+.pick p{margin:0}.pick .big{font-size:var(--fs-24);line-height:var(--lh-24);font-weight:600;font-variant-numeric:tabular-nums}
+.saved{list-style:none;margin:0;padding:0}.saved li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+aside .ui-field{margin-bottom:20px}.do{margin-bottom:28px;display:grid;gap:8px}
+@media(max-width:860px){.stage{margin:0 -16px;border-radius:0;padding:14px 16px}}
+@media(max-width:640px){.plate{gap:8px;padding:12px 14px 8px 8px;font-size:var(--fs-13)}.pick svg{width:88px;height:88px}.plate .r span{display:none}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1 id="h"></h1>
+<span class="ui-segment" role="group" aria-label="Test for" id="mode"><button aria-pressed="true" data-value="engrave">Engrave</button><button aria-pressed="false" data-value="cut">Cut</button></span></div>
+<div class="grid">
+<section class="stage" aria-label="Test grid"><div class="axis"><span>Slower burns darker</span><span>More power burns darker</span></div><div class="plate" id="plate" role="radiogroup" aria-label="Burnt squares"></div></section>
+<aside>
+<div id="side"></div>
+<div class="ui-heading"><h2>Saved for this laser</h2></div><ul class="saved" id="saved"></ul>
+</aside></div>
+<p class="note">Example settings, not for a real machine.</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+const G={engrave:{s:[100,150,200,250,300],p:[10,20,30,40,50]},cut:{s:[4,8,12,16,20],p:[40,50,60,70,80]}};
+let mode='engrave',pick=null,phase='burnt',prog=25,timer=0,saved=[];
+const cup='<path d="M-21 -8H15V3A15 15 0 0 1 0 18H-6A15 15 0 0 1-21 3Z"/><path d="M15 -4h3.500a6 6 0 0 1 0 12h-5" fill="none" stroke="currentColor" stroke-width="3.500"/><path d="M-25 22H19V24A3 3 0 0 1 16 27H-22A3 3 0 0 1-25 24Z"/>';
+/* how dark: 0 nothing, 1 charred */
+const heat=(s,p)=>mode==='engrave'?clamp(p/s*2.6-.06,0,1.15):p/s/6.200;
+const burn=h=>{const a=[230,204,164],b=[128,78,42],c=[40,24,18];return css(h<.55?mix(a,b,h/.55):mix(b,c,clamp((h-.55)/.5,0,1)))};
+function square(s,p,i){const h=heat(s,p),blank=phase==='plan'||phase==='burning'&&i>=prog;
+ if(blank)return'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="rgb(150 110 70)" stroke-dasharray="3 3"/></svg>';
+ if(mode==='engrave')return`<svg viewBox="0 0 40 40" aria-hidden="true">${h>.95?`<rect x="-3" y="-3" width="46" height="46" rx="5" fill="rgb(120 74 40)" opacity="${(h-.9)*1.600}"/>`:''}<rect width="40" height="40" fill="${burn(h)}"/></svg>`;
+ return`<svg viewBox="0 0 40 40" aria-hidden="true">${h>1.700?`<circle cx="20" cy="20" r="21" fill="rgb(96 56 30)" opacity="${clamp((h-1.500)*.4,0,.7)}"/>`:''}<circle cx="20" cy="20" r="16" fill="${h>=1?'rgb(28 22 20)':'none'}" stroke="${burn(clamp(h*.8,.2,1))}" stroke-width="${h>=1?1:1.600}"/></svg>`}
+const words=(s,p)=>{const h=heat(s,p);return mode==='engrave'?h<.12?'hardly to be seen':h<.35?'light brown':h<.62?'brown':h<.95?'dark brown':'charred':h<1?'not through':h>1.700?'through, with burnt edges':'through, clean'};
+const unit=s=>`${s} mm/s`;
+function plate(){const g=G[mode],off=phase!=='burnt';let k=0;const cur=pick??0;
+ $('#plate').innerHTML=g.s.map((s,r)=>`<b class="r">${s}<span> mm/s</span></b>`+g.p.map((p,c)=>{const i=r*5+c;return`<button class="sq" role="radio" data-i="${i}" aria-checked="${pick===i&&!off}" tabindex="${i===cur?0:-1}" ${off?'disabled':''} aria-label="${p}% at ${unit(s)}, ${off?'not burnt yet':words(s,p)}">${square(s,p,i)}</button>`}).join('')).join('')+`<span></span>`+g.p.map(p=>`<b>${p}%</b>`).join('')}
+const val=i=>[G[mode].s[Math.floor(i/5)],G[mode].p[i%5]];
+function side(){$('#h').textContent='Test on birch plywood, 3 mm';
+ if(phase==='plan')$('#side').innerHTML=`<div class="do"><p style="margin:0 0 8px">Put a piece of at least 80 by 80 mm in the laser. It burns 25 ${mode==='cut'?'circles':'squares'}, each with another setting.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="burn">Burn the test, 3 min</button></div>`;
+ else if(phase==='burning')$('#side').innerHTML=`<div class="do"><p style="margin:0" id="bt">Burning ${prog} of 25</p><progress class="ui-progress" id="bp" max="25" value="${prog}" aria-label="Squares burnt"></progress><button class="ui-btn" id="stop">Stop</button></div>`;
+ else if(pick===null)$('#side').innerHTML=`<div class="do"><p style="margin:0;font-weight:600;font-size:var(--fs-16)">${mode==='cut'?'Which circle fell out with a clean edge?':'Which square looks best on your piece?'}</p><p class="ui-muted" style="margin:0">Press the same one here.</p><button class="ui-btn" id="again" style="justify-self:start">Burn again</button></div>`;
+ else{const[s,p]=val(pick),h=heat(s,p),bad=mode==='cut'&&h<1,isS=saved.some(x=>x.m===mode&&x.s===s&&x.p===p);
+  $('#side').innerHTML=`<div class="pick"><svg viewBox="-34 -44 66 80" role="img" aria-label="The cup with this setting" style="color:${mode==='cut'?'rgb(98 60 34)':burn(h)}" fill="currentColor">${mode==='cut'?`<circle cx="-1" cy="-4" r="28" fill="${bad?'none':'rgb(244 226 194)'}" stroke="${burn(clamp(h*.8,.2,1))}" stroke-width="${bad?.8:clamp(h*1.400,1,4)}"/><g transform="translate(0 -6) scale(.6)">${cup}</g>`:`<g transform="translate(0 -8)">${cup}<path d="M-9 -14c-3-3 3-5 0-9s2-5 1-7M-1 -14c-3-3 3-5 0-9s2-5 1-7M7 -14c-3-3 3-5 0-9s2-5 1-7" fill="none" stroke="currentColor" stroke-width="1.500"/></g>`}</svg><div><p class="big">${p}%</p><p class="big">${unit(s)}</p><p class="ui-muted">${words(s,p)[0].toUpperCase()+words(s,p).slice(1)}</p></div></div>
+<div class="do">${bad?'<p class="ui-error" style="margin:0"><i data-ui-icon="alert sm"></i><span>This one did not go through. Choose a circle that fell out.</span></p>':''}<button class="ui-btn ${isS?'ui-btn--done':'ui-btn--primary'} ui-btn--lg" id="save" ${bad?'disabled':''} ${isS?'aria-disabled="true"':''}>${isS?'<i data-ui-icon="check"></i>Saved':`Use to ${mode} birch plywood`}</button><button class="ui-btn ui-btn--ghost" id="again">Burn again</button></div>`}
+ $('#saved').innerHTML=saved.map(x=>`<li><span>${x.n}<br><span class="ui-muted ui-small">${x.m==='cut'?'Cut':'Engrave'}</span></span><span class="ui-num">${x.p}%, ${unit(x.s)}</span></li>`).join('')}
+const all=()=>{plate();side()};
+const choose=(i,f)=>{pick=i;const old=$('.sq[aria-checked=true]'),n=$(`.sq[data-i="${i}"]`);$$('.sq').forEach(b=>b.tabIndex=-1);old?.setAttribute('aria-checked','false');n.setAttribute('aria-checked','true');n.tabIndex=0;if(f)n.focus();side()};
+$('#plate').addEventListener('click',e=>{const b=e.target.closest('.sq');if(b)choose(+b.dataset.i)});
+$('#plate').addEventListener('keydown',e=>{const b=e.target.closest('.sq'),d={ArrowRight:1,ArrowLeft:-1,ArrowDown:5,ArrowUp:-5}[e.key];if(!b||!d)return;e.preventDefault();const i=+b.dataset.i+d;if(i<0||i>24||Math.abs(d)===1&&Math.floor(i/5)!==Math.floor((i-d)/5))return;choose(i,true)});
+function burnIt(){phase='burning';prog=0;pick=null;all();$('#stop').focus();clearInterval(timer);timer=setInterval(()=>{prog++;const b=$(`.sq[data-i="${prog-1}"]`),[s,p]=val(prog-1);b.innerHTML=square(s,p,prog-1);if(prog>=25){clearInterval(timer);phase='burnt';all();$('.sq').focus({focusVisible:false});ui.say('Test finished. Press the square that looks best.')}else{$('#bt').textContent=`Burning ${prog} of 25`;$('#bp').value=prog}},140)}
+$('#side').addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='burn')burnIt();if(id==='again'){phase='plan';pick=null;all();$('#burn').focus()}if(id==='stop'){clearInterval(timer);phase='plan';all();$('#burn').focus()}
+ if(id==='save'&&!e.target.closest('[aria-disabled]')){const[s,p]=val(pick),old=[...saved];saved=[{n:'Birch plywood, 3 mm',m:mode,s,p},...saved.filter(x=>!(x.m===mode&&x.n.startsWith('Birch')))];side();$('#save').focus();ui.toast('Saved. New jobs on birch plywood start with it.',{action:'Undo',onAction(){saved=old;side()}})}});
+$('#mode').addEventListener('ui:change',e=>{clearInterval(timer);mode=e.detail.value;pick=null;phase='burnt';prog=25;all()});
+document.addEventListener('ui:state',()=>{const s=ui.state;clearInterval(timer);mode=s==='cut-test'||s==='not-through'?'cut':'engrave';phase=s==='before-the-test'?'plan':s==='burning'?'burning':'burnt';prog=s==='burning'?11:25;pick=s==='default'?13:s==='cut-test'?6:s==='not-through'?12:null;
+ saved=[{n:'Leather, 2 mm',m:'engrave',s:300,p:18},{n:'Clear acrylic, 3 mm',m:'cut',s:8,p:70}];$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===mode));all()});
+document.documentElement.style.setProperty('--tick',`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 8.500l3 3 6-7"/></svg>')}")`);
+</script>
+</body>
+</html>

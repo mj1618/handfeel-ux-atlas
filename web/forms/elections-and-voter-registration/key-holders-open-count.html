@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key holders open the count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, h4, p, dl, dd, ul, ol, fieldset, figure { margin: 0; } [hidden] { display: none !important; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 28px; } .wrap > * { min-width: 0; } .step { display: grid; gap: 24px; } .big { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: 600; } .big + p { margin-top: 6px; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+.foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .end { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 24px; } .foot > .ui-btn--primary { flex: 1 1 auto; } }
+.keys { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .keys li { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 2px; justify-items: start; } .keys li > span:first-child { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; background: var(--surface-2); color: var(--text-muted); } .keys .in { border-color: var(--good); } .keys .in > span:first-child { background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); } .keys small { font-size: var(--fs-13); color: var(--text-muted); }
+.put { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; } .put .ui-btn { margin-top: 28px; }
+.con + .con { margin-top: 28px; } .row { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 4px 12px; padding: 8px 0; } .row b { text-align: right; font-variant-numeric: tabular-nums; } .row .t { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .row .t i { display: block; height: 100%; background: var(--text-muted); } .row.won { font-weight: 600; } .row.won .t i { background: var(--primary); }
+@media (max-width: 640px) { .keys { grid-template-columns: minmax(0, 1fr); gap: 8px; } .keys li { grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; padding: 12px; } .keys li > span:first-child { grid-row: 1 / 3; margin: 0; } }
+@media (max-width: 460px) { .put { grid-template-columns: minmax(0, 1fr); } .put .ui-btn { margin: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><p class="ui-small ui-muted">Committee election 2027. Closed today at 5:00 pm.</p><h1 class="big" id="h" tabindex="-1"></h1><p id="p" role="status"></p></header>
+<section id="keysec"><ul class="keys" id="keys" aria-label="Key holders"></ul></section>
+<form id="f" novalidate class="put"><div class="ui-field"><label class="ui-label" for="k">Your key, Harold</label><input class="ui-input ui-mono" id="k" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKLM" aria-describedby="kh"><p class="ui-help" id="kh">On the sheet you printed in December. It never leaves this computer.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="put">Put in my key</button></form>
+<div class="foot" id="lostf"><button class="ui-btn ui-btn--link" type="button" id="lost">I lost my key</button></div>
+<div class="foot" id="cf" hidden><button class="ui-btn ui-btn--primary ui-btn--lg" id="count">Count the votes</button></div>
+<section id="res" hidden></section>
+<p class="end" id="hint">To try it, use the key TIDE-LAMP-ROOF.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, val = n => document.querySelector(`[name="${n}"]:checked`)?.value, ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true }), day = s => ui.date.text(ui.date.fromIso(s));
+const home = el => el.closest('.ui-field, fieldset'), clear = el => { const f = home(el); f?.querySelector(':scope > .ui-error')?.remove(); f?.querySelectorAll('[aria-invalid]').forEach(x => { x.removeAttribute('aria-invalid'); x.dataset.d ? x.setAttribute('aria-describedby', x.dataset.d) : x.removeAttribute('aria-describedby'); }); };
+function bad(el, text) { clear(el); const f = home(el), p = document.createElement('p'); p.className = 'ui-error'; p.id = (el.id || el.name) + '-bad'; p.innerHTML = ui.icon('alert', 'sm') + `<span>${esc(text)}</span>`; f.append(p); el.dataset.d ??= el.getAttribute('aria-describedby') || ''; if (el.type !== 'radio') el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', p.id); el.focus(); return false; }
+document.addEventListener('input', e => { if (home(e.target)?.querySelector(':scope > .ui-error')) clear(e.target); });
+const H = ['Imogen Kerr', 'Harold Nguyen', 'Bea Lindqvist'], R = [['Chair', 1, [['Dana Whitlock', 118], ['Malik Osei', 87], ['None of them', 6]]], ['Committee members', 3, [['Priya Raghunathan', 142], ['Ailsa McKinnon', 131], ['Rosa Bellweather', 96], ['Jun Takahashi', 95], ['Tomas Okafor', 71], ['None of them', 3]]]]; let st, phase;
+function draw(focus) { const n = st.filter(x => x === 'in').length, lost = st.filter(x => x === 'lost').length, dead = lost > 1; if (n > 1 && phase === 'keys') phase = 'open';
+  $('keys').innerHTML = H.map((h, i) => `<li class="${st[i] === 'in' ? 'in' : ''}"><span>${ui.icon(st[i] === 'in' ? 'check' : st[i] === 'lost' ? 'x' : 'key')}</span><b>${h}${i === 1 ? ' (you)' : ''}</b><small>${st[i] === 'in' ? `Key in, ${['5:04 pm', '5:12 pm', '5:20 pm'][i]}` : st[i] === 'lost' ? 'Key lost' : phase === 'keys' ? 'Not yet' : 'Not needed'}</small></li>`).join('');
+  $('h').textContent = phase === 'done' ? 'Dana Whitlock is the new chair' : dead ? 'This vote cannot be counted' : phase === 'open' ? 'Both keys are in' : `${2 - n} more ${2 - n > 1 ? 'keys' : 'key'} to count the votes`; $('p').textContent = phase === 'done' ? '211 of 248 people voted. 211 ballots were counted.' : dead ? 'Two of three keys are lost, and two are needed. The votes stay sealed for ever. You have to vote again.' : phase === 'open' ? 'The 211 votes can be counted now. Nobody has seen them yet.' : lost ? 'Any 2 of 3 people can open the count. One key is lost, so both others are needed.' : 'Any 2 of 3 people can open the count. Nobody can do it alone.';
+  $('f').hidden = $('lostf').hidden = phase !== 'keys' || dead || st[1] !== ''; $('cf').hidden = phase !== 'open'; $('res').hidden = phase !== 'done'; $('hint').hidden = $('f').hidden; $('keysec').hidden = phase === 'done'; if (focus) { $('h').focus(); scrollTo(0, 0); } }
+$('k').addEventListener('input', () => { if (/^[a-z]{12}$/i.test($('k').value)) ui.write($('k'), $('k').value.toUpperCase().match(/.{4}/g).join('-')); });
+$('f').onsubmit = e => { e.preventDefault(); const v = $('k').value.toUpperCase().replace(/[^A-Z]/g, ''); if (v.length !== 12) return bad($('k'), `A key has 12 letters. This has ${v.length}`); $('put').setAttribute('aria-busy', 'true'); setTimeout(() => { $('put').removeAttribute('aria-busy'); if (v !== 'TIDELAMPROOF') return bad($('k'), 'This key does not fit this vote. Look for the sheet that says Committee election 2027'); st[1] = 'in'; draw(true); ui.settle($('cf')); }, 500); };
+$('lost').onclick = () => { st[1] = 'lost'; draw(true); ui.toast('Your key is marked as lost', { action: 'Undo', ms: 10000, onAction() { st[1] = ''; phase = 'keys'; draw(); $('k').focus(); } }); };
+function result() { $('res').innerHTML = R.map(c => `<div class="con"><h2 class="h2">${c[0]}</h2><p class="ui-small ui-muted">${c[1] > 1 ? `${c[1]} places. The first ${c[1]} are elected` : '1 place'}</p>${c[2].map((x, i) => `<div class="row${i < c[1] ? ' won' : ''}"><span>${x[0]}${i < c[1] ? ' <span class="ui-badge">Elected</span>' : ''}</span><b>${x[1]}</b><span class="t"><i style="width:${x[1] / 211 * 100}%"></i></span></div>`).join('')}</div>`).join('') + `<p class="ui-small ui-muted" style="margin-top:20px">Opened with the keys of ${H.filter((h, i) => st[i] === 'in').join(' and ')}.</p>`; phase = 'done'; }
+$('count').onclick = () => { $('count').setAttribute('aria-busy', 'true'); setTimeout(() => { $('count').removeAttribute('aria-busy'); result(); draw(true); }, 900); };
+document.addEventListener('ui:state', () => ready(() => { const s = ui.state; phase = 'keys'; st = ['in', '', '']; $('k').value = ''; clear($('k')); if (s === 'no-keys-yet') st = ['', '', '']; if (s === 'one-key-lost') st = ['in', 'lost', '']; if (s === 'cannot-be-counted') st = ['lost', 'lost', '']; if (s === 'both-keys-in' || s === 'result') st[1] = 'in'; if (s === 'result') result(); if (s === 'wrong-key') { $('k').value = 'TIDE-LAMP-RAFT'; setTimeout(() => bad($('k'), 'This key does not fit this vote. Look for the sheet that says Committee election 2027')); } draw(); }));
+</script>
+</body>
+</html>

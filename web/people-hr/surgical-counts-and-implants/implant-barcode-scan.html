@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implant scan and record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --paper: light-dark(var(--surface), var(--text)); --ink: light-dark(var(--text), var(--surface)); }
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.bad { color: var(--bad); font-weight: var(--fw-medium); } .ok { color: var(--good); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1040px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.verdict { border-radius: var(--r-lg); padding: var(--sp-6); display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); background: var(--surface-2); min-height: 176px; align-content: center; } .verdict .ui-icon.lead { width: 40px; height: 40px; } .verdict h1 { font-size: 28px; line-height: 36px; } .verdict.is-ok { background: color-mix(in oklab, var(--good) 14%, var(--surface)); } .verdict.is-ok .lead { color: var(--good); } .verdict.is-bad { background: var(--bad); color: var(--surface); }
+.boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .box { border: 1px solid var(--line-press); border-radius: var(--r-md); padding: var(--sp-3); display: grid; gap: 6px; align-content: start; } .box:hover { background: var(--wash-1); } .box .bars { width: 100%; height: 26px; fill: var(--text); } .box small { color: var(--text-muted); font-size: var(--fs-12); } .box span { font-size: var(--fs-13); line-height: 18px; }
+.used li { border-top: 1px solid var(--line); padding: var(--sp-3) 0; display: grid; gap: var(--sp-2); } .used li:last-child { border-bottom: 1px solid var(--line); } .used .ui-two { white-space: normal; } .used .ui-segment { justify-self: start; }
+@media (max-width: 820px) { .cols { grid-template-columns: 1fr; gap: var(--sp-6); } .cols > .ui-stack--lg { display: contents; } .trolley { order: 3; } .verdict { padding: var(--sp-4); min-height: 148px; grid-template-columns: 36px minmax(0, 1fr); } .verdict .ui-icon.lead { width: 32px; height: 32px; } .verdict h1 { font-size: 24px; line-height: 31px; } #save { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="cols"><div class="ui-stack ui-stack--lg">
+    <section class="verdict" id="v" aria-live="assertive"></section>
+    <form id="f"><div class="ui-field"><label class="ui-label" for="code">Scan the box, or type its number</label><div class="ui-control ui-control--xl"><i data-ui-icon="barcode"></i><input class="ui-input" id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="FC-5L"></div><p class="ui-error" id="err" hidden></p></div></form>
+    <section class="trolley"><h2 class="h2">Boxes on the trolley</h2><p class="quiet" style="padding-bottom:var(--sp-3)">Press one to scan it in this demo</p><div class="boxes" id="boxes"></div></section></div>
+    <section class="ui-stack"><div><h2 class="h2">Margaret Doyle, 71</h2><p class="p ui-muted">New left knee, Ruth Adeyemi, 28 December 2026</p></div><div id="used"></div><div><button class="ui-btn ui-btn--primary" id="save">Save implants</button></div></section></div>
+  <p class="quiet">Example data. The bar codes are drawings.</p>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+// Theatre 4, Northgate Hospital, invented: Margaret Doyle, 71, new left knee. Scrub nurse Ines Moreau, circulating nurse Daniel Okafor, surgeon Ruth Adeyemi.
+// A square code and a bar code, drawn from the text: they only look right, no reader can read them.
+const seed = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 99991; return () => (h = (h * 137 + 41) % 99991) / 99991; };
+const square = (s, n = 18) => { const r = seed(s); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (x === 0 || y === n - 1 || (y === 0 && x % 2 === 0) || (x === n - 1 && y % 2) || (x && y && x < n - 1 && y < n - 1 && r() > .5)) d += `M${x} ${y}h1v1h-1z`; return `<svg class="code" viewBox="-1 -1 ${n + 2} ${n + 2}" aria-hidden="true"><path d="${d}"/></svg>`; };
+const bars = (s, n = 46) => { const r = seed(s); let x = 0, d = ''; for (let i = 0; i < n; i++) { const w = 1 + Math.floor(r() * 3); if (i % 2 === 0) d += `M${x} 0h${w}v24h-${w}z`; x += w; } return `<svg class="bars" viewBox="0 0 ${x} 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; };
+const B = [
+  { c: 'FC-5L', n: 'Thigh part', d: 'Left, size 5', lot: '7K2291', exp: 'May 2029' }, { c: 'TB-4', n: 'Shin plate', d: 'Size 4, left or right', lot: '7K1804', exp: 'Jan 2030' },
+  { c: 'IN-5R', n: 'Plastic insert', d: 'Right, size 5, 10 mm', lot: '6P5530', exp: 'Aug 2028', h: 'Wrong side', p: 'This insert is for a right knee. The operation is on the left knee.' }, { c: 'IN-5L-O', n: 'Plastic insert', d: 'Left, size 5, 10 mm', lot: '4P1177', exp: 'Nov 2026', h: 'Expired', p: 'Good until 30 November 2026. Take another box.' },
+  { c: 'IN-5L', n: 'Plastic insert', d: 'Left, size 5, 10 mm', lot: '6P5611', exp: 'Aug 2028' }, { c: 'BC-40-A', n: 'Bone cement', d: '40 g', lot: 'C3309', exp: 'Mar 2028', h: 'Recalled', p: 'The maker called back lot C3309 on 14 December. Put the box in the recall bin.' }, { c: 'BC-40', n: 'Bone cement', d: '40 g', lot: 'C3412', exp: 'Jun 2028' }];
+let used = [], saved = false; const V = $('#v');
+const say = (k, icon, h, p) => { V.className = `verdict ${k}`; V.innerHTML = `${ui.icon(icon).replace('ui-icon', 'ui-icon lead')}<div><h1 class="h1" id="h" tabindex="-1">${h}</h1><p class="p">${p}</p></div>`; };
+const start = () => say('', 'barcode', 'Scan before you open', 'Side, size, date and recalls are checked first.');
+function scan(b) {
+  $('#err').hidden = true; saved = false;
+  if (b.h) say('is-bad', 'x-circle', `${b.h}. Do not open.`, b.p);
+  else if (used.some((u) => u.b === b)) say('', 'info', 'Already scanned', `${b.n}, ${b.d.toLowerCase()}, is on the list. Two of the same? Each box has its own number.`);
+  else { used.push({ b, s: '' }); say('is-ok', 'check-circle', 'Right one. You can open it.', `${b.n}, ${b.d.toLowerCase()}. Good until ${b.exp}.`); }
+  list();
+}
+function list() {
+  $('#used').innerHTML = used.length ? `<ul class="list used">${used.map((u, i) => `<li><span class="ui-two ui-two--wrap"><span>${u.b.n}, ${u.b.d.toLowerCase()}</span><small>Lot ${u.b.lot}, good until ${u.b.exp}</small></span>${saved ? `<span class="${u.s === 'in' ? 'ok' : 'ui-muted'}">${u.s === 'in' ? 'In the patient' : 'Opened, not used'}</span>` : `<span class="ui-segment" role="group" aria-label="${u.b.n}: what happened"><button data-i="${i}" data-value="in" aria-pressed="${u.s === 'in'}">In the patient</button><button data-i="${i}" data-value="waste" aria-pressed="${u.s === 'waste'}">Not used</button></span>`}</li>`).join('')}</ul>` : '<p class="p ui-muted" style="padding:var(--sp-5) 0;border-block:1px solid var(--line)">Nothing scanned yet</p>';
+  save();
+}
+function save() { const s = $('#save'), n = used.filter((u) => u.s === 'in').length, open = used.filter((u) => !u.s).length; s.hidden = saved; s.disabled = !n || open > 0; s.textContent = open && used.length ? `${many(open, 'part')} still to answer` : n ? `Save ${many(n, 'implant')}` : 'Save implants'; }
+$('#boxes').innerHTML = B.map((b, i) => `<button class="press box" data-b="${i}" type="button">${bars(b.c + b.lot)}<span>${b.n}</span><small>${b.d}<br>${b.c}</small></button>`).join('');
+$('#boxes').onclick = (e) => { const b = e.target.closest('[data-b]'); if (!b) return; scan(B[b.dataset.b]); if (innerWidth < 821) V.scrollIntoView({ block: 'nearest' }); };
+$('#f').onsubmit = (e) => { e.preventDefault(); const v = $('#code').value.trim().toUpperCase(), b = B.find((x) => x.c === v); if (!v) return; if (b) { scan(b); $('#code').value = ''; } else { $('#err').textContent = `No implant with the number ${v}. Check it on the box, or ask the store: do not guess.`; $('#err').hidden = false; say('', 'help', 'Not known. Do not open.', 'No box has this number, so nothing was checked.'); $('#code').select(); } };
+$('#used').addEventListener('ui:change', (e) => { const i = e.target.closest('[data-i]')?.dataset.i; if (i === undefined) return; used[i].s = e.detail.value; save(); });
+$('#save').onclick = () => { saved = true; const n = used.filter((u) => u.s === 'in').length; list(); say('is-ok', 'check-circle', `${many(n, 'implant')} on record`, 'In the notes, sent to the joint register, and on the card for Margaret Doyle.'); $('#h').focus(); };
+if (['ready-to-save', 'saved'].includes(S)) used = [0, 1, 4, 6].map((i) => ({ b: B[i], s: 'in' }));
+start(); if (S === 'default') { scan(B[0]); } if (S === 'wrong-side') { used = [{ b: B[0], s: 'in' }, { b: B[1], s: 'in' }]; scan(B[2]); } if (S === 'expired') scan(B[3]); if (S === 'recalled') scan(B[5]); if (S === 'not-known') { $('#code').value = 'IN-6L'; $('#f').requestSubmit(); } list(); if (S === 'saved') $('#save').click();
+</script>
+</body>
+</html>

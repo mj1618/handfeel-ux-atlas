@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble shooter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.gm { max-width: 1240px; margin: 0 auto; padding: 16px 24px 24px; } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .top h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.015em; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .st { margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; } .st b { font-size: 20px; font-weight: 600; }
+.wrap { position: relative; } .won { position: absolute; z-index: 9999; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 12px; width: max-content; max-width: 92%; padding: 24px 32px; text-align: center; font-size: 16px; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); } .won[hidden] { display: none; } .won b { font-size: 24px; line-height: 32px; font-weight: 600; } .won p { margin: 0; }
+@media (max-width: 640px) { .gm { padding: 12px 16px 16px; } .top h1 { font-size: 20px; line-height: 28px; } .gm { min-height: 100dvh; display: flex; flex-direction: column; } .gm > .wrap, .gm > .play { width: 100%; margin-block: auto; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+.gm { max-width: 760px; } .gm .top { width: 100%; max-width: calc((100dvh - 90px) * .74 + 164px); margin: 0 auto; } .play { display: grid; grid-template-columns: minmax(0, calc((100dvh - 90px) * .74)) 132px; gap: 32px; justify-content: center; margin-top: 12px; } .wrap { min-width: 0; } .bo { display: block; width: 100%; background: var(--surface-2); border-radius: var(--r-lg); outline: 0; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; } .bo:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.b circle { fill: var(--c); } .b path { fill: var(--surface); } .b { transition: opacity .2s; } .b.fall { transition: transform .5s ease-in, opacity .5s; opacity: 0; } .b.pop { opacity: 0; } .dots circle { fill: var(--text); } .land { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 4 4; } .line { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 8 6; }
+.side { display: flex; flex-direction: column; gap: 24px; justify-content: flex-end; } .side p { margin: 0; } .side .nx { display: grid; justify-items: start; gap: 6px; } .nx svg { width: 48px; height: 48px; display: block; } .miss { display: flex; gap: 6px; margin-top: 6px; } .miss i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); } .miss i.on { background: var(--text); }
+@media (max-width: 860px) { .play { grid-template-columns: minmax(0, min(100%, calc((100dvh - 190px) * .74))); gap: 12px; } .side { flex-direction: row; justify-content: space-between; align-items: center; } .side .nx { grid-template-columns: auto auto; align-items: center; gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Bubble shooter</h1><p class="st" id="st"></p></header>
+  <div class="play"><div class="wrap"><svg class="bo" id="bo" viewBox="0 0 420 568" role="application" tabindex="0"><line class="line" x1="0" x2="420" y1="444" y2="444"/><g id="all"></g><g class="dots" id="dots"></g><circle class="land" id="land" r="18"/><g id="gun"></g></svg><div class="won" id="won" hidden><b></b><p></p><button class="ui-btn ui-btn--primary" id="again">Play again</button></div></div>
+  <aside class="side"><div><p id="mt"></p><div class="miss" id="miss" aria-hidden="true"></div></div><div class="nx"><svg id="next" viewBox="-20 -20 40 40" role="img"></svg><button class="ui-btn" id="swap" data-ui-key="x" data-ui-tip="Shoot the other one first" data-ui-tip-key="x"><i data-ui-icon="refresh"></i>Swap</button></div></aside></div>
+</main>
+<script>
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, wait = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.min(ms, 30) : ms));
+/* the same board every time the page opens; after that, chance */
+let seed = 7; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, any = (n) => Math.floor(rnd() * n), shuffle = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = any(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+/* six kinds, each with its own outline as well as its own colour */
+const GEM = [['heart', 'M32 55C14 42 6 32 6 21 6 12 13 7 20 7c5 0 9 3 12 7 3-4 7-7 12-7 7 0 14 5 14 14 0 11-8 21-26 34z'], ['drop', 'M32 5c12 16 20 25 20 35a20 20 0 0 1-40 0C12 30 20 21 32 5z'], ['leaf', 'M10 54C4 26 22 8 56 8c2 32-14 50-38 44l-4 6z'], ['star', 'M32 5l8 17 19 2-14 13 4 19-17-9-17 9 4-19L5 24l19-2z'], ['moon', 'M42 6a27 27 0 1 0 16 34C40 46 28 26 42 6z'], ['diamond', 'M32 5 58 32 32 59 6 32z']].map(([n, d], i) => ({ n, d, c: `var(--c${[2, 1, 3, 4, 6, 5][i]})` }));
+const PLURAL = { leaf: 'leaves' }, gems = (k, n) => (n === 1 ? GEM[k].n : PLURAL[GEM[k].n] || GEM[k].n + 's');
+const gem = (k) => `<svg viewBox="0 0 64 64" aria-hidden="true" style="color:${GEM[k].c}"><path d="${GEM[k].d}" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const R = 20, H = 34.64, C = 10, X0 = 210, Y0 = 520, MAX = 12, LIMIT = 5, KINDS = 5, bo = $('#bo'), all = $('#all'); let g, odd, now, next, ang = -Math.PI / 2, miss, busy = false, over = false, aimed = false;
+const ball = (k, r = 18.5) => `<circle r="${r}" style="--c:${GEM[k].c}"/><path transform="scale(${r / 60}) translate(-32 -32)" d="${GEM[k].d}"/>`, key = (r, c) => r * C + c, shift = (r) => ((r + odd) % 2 ? R : 0), xy = (r, c) => [R + c * 2 * R + shift(r), R + r * H];
+const round = (r, c) => { const s = (r + odd) % 2 ? 0 : -1; return [[r, c - 1], [r, c + 1], [r - 1, c + s], [r - 1, c + s + 1], [r + 1, c + s], [r + 1, c + s + 1]].filter(([a, b]) => a >= 0 && b >= 0 && b < C); };
+const has = ([r, c]) => g.has(key(r, c)), rc = (k) => [Math.floor(k / C), k % C];
+const bubble = (k, x, y) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); e.setAttribute('class', 'b'); e.innerHTML = ball(k); e.style.transform = `translate(${x}px, ${y}px)`; all.append(e); return e; };
+const put = (r, c, k) => g.set(key(r, c), { k, e: bubble(k, ...xy(r, c)) }), left = () => [...new Set([...g.values()].map((b) => b.k))], pick = () => { const l = left(); return l.length ? l[any(l.length)] : 0; };
+/* fly in small steps, off the walls, until something is touched; then the nearest empty place */
+function path(a) { let x = X0, y = Y0, dx = Math.cos(a) * 5, dy = Math.sin(a) * 5; const p = [[x, y]]; for (let n = 0; n < 900; n++) { x += dx; y += dy; if (x < R) { x = 2 * R - x; dx = -dx; } if (x > 420 - R) { x = 2 * (420 - R) - x; dx = -dx; } p.push([x, y]); if (y <= R || [...g.keys()].some((k) => { const [bx, by] = xy(...rc(k)); return Math.hypot(bx - x, by - y) < 2 * R * 0.88; })) break; }
+  let best = null, far = 1e9; for (let r = Math.max(0, Math.floor((y - R) / H) - 1); r <= Math.floor((y - R) / H) + 2; r++) for (let c = 0; c < C; c++) { if (has([r, c]) || (r && !round(r, c).some(has))) continue; const [a2, b2] = xy(r, c), d = Math.hypot(a2 - x, b2 - y); if (d < far) { far = d; best = [r, c]; } } return { p, to: best }; }
+function aim() { ang = Math.min(-0.17, Math.max(-Math.PI + 0.17, ang)); const { p, to } = path(ang), l = xy(...to), show = !busy && !over; $('#dots').innerHTML = show ? p.filter((_, i) => i > 6 && i % 5 === 0 && i < p.length - 3).map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.500"/>`).join('') : ''; const s = $('#land'); s.setAttribute('cx', l[0]); s.setAttribute('cy', l[1]); s.style.display = show ? '' : 'none'; bo.setAttribute('aria-label', `Board, ${g.size} bubbles. In front: ${GEM[now].n}, then ${GEM[next].n}. Aim lands ${touch(to)}. Left and right aim, Space shoots.`); }
+const touch = (to) => { const n = round(...to).filter(has).map((q) => g.get(key(...q)).k); return n.length ? `beside ${[...new Set(n)].map((k) => gems(k, n.filter((q) => q === k).length)).join(' and ')}` : 'at the top'; };
+function draw() { $('#st').innerHTML = `<b>${g.size}</b> ${g.size === 1 ? 'bubble' : 'bubbles'} left`; $('#gun').innerHTML = busy ? '' : `<g class="b" style="transform:translate(${X0}px,${Y0}px)">${ball(now, 22)}</g>`; $('#next').innerHTML = ball(next); $('#next').setAttribute('aria-label', `Next: ${GEM[next].n}`); $('#next').setAttribute('class', 'b'); const n = LIMIT - miss; $('#mt').textContent = `New row after ${many(n, 'miss', 'misses')}`; $('#miss').innerHTML = Array.from({ length: LIMIT }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join(''); aim(); }
+async function shoot() {
+  if (busy || over) return; const { p, to } = path(ang), k = now; busy = true; draw(); const e = bubble(k, X0, Y0); let i = 0;
+  await new Promise((done) => { let t0 = performance.now(); const f = (t) => { i = Math.min(p.length - 1, i + Math.max(1, Math.round((t - t0) * 0.28))); t0 = t; e.style.transform = `translate(${p[i][0]}px, ${p[i][1]}px)`; if (i < p.length - 1) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); }); e.remove(); put(...to, k);
+  const seen = [to], s = new Set([key(...to)]); for (const q of seen) for (const n of round(...q)) if (has(n) && g.get(key(...n)).k === k && !s.has(key(...n))) { s.add(key(...n)); seen.push(n); }
+  if (seen.length > 2) { seen.forEach((q) => { const b = g.get(key(...q)); g.delete(key(...q)); b.e.classList.add('pop'); setTimeout(() => b.e.remove(), 220); }); const hold = new Set(), l = []; for (let c = 0; c < C; c++) if (has([0, c])) { l.push([0, c]); hold.add(c); } for (const q of l) for (const n of round(...q)) if (has(n) && !hold.has(key(...n))) { hold.add(key(...n)); l.push(n); } let f = 0; [...g].forEach(([n, b]) => { if (hold.has(n)) return; f++; g.delete(n); const [x] = xy(...rc(n)); b.e.classList.add('fall'); b.e.style.transform = `translate(${x}px, 600px)`; setTimeout(() => b.e.remove(), 520); }); ui.say(`${seen.length} popped${f ? `, ${f} fell` : ''}`); }
+  else if (++miss === LIMIT) { miss = 0; odd ^= 1; const old = [...g]; g = new Map(old.map(([n, b]) => [n + C, b])); g.forEach((b, n) => { const [x, y] = xy(...rc(n)); b.e.style.transition = 'transform .25s'; b.e.style.transform = `translate(${x}px, ${y}px)`; }); const ks = left(); for (let c = 0; c < C; c++) put(0, c, ks[any(ks.length)]); ui.say('A new row came in'); }
+  now = next; if (g.size && !left().includes(now)) now = pick(); next = g.size ? pick() : next; busy = false; draw(); finish();
+}
+function finish() { const lost = [...g.keys()].some((n) => rc(n)[0] >= MAX); if (g.size && !lost) return; over = true; aim(); const w = $('#won'); w.hidden = false; $('b', w).textContent = lost ? 'The bubbles reached the line' : 'All cleared'; $('p', w).textContent = lost ? `${many(g.size, 'bubble')} were left` : 'Not one bubble is left.'; ui.settle(w); $('#again').focus({ preventScroll: true }); }
+const swap = () => { if (busy || over) return; [now, next] = [next, now]; draw(); ui.say(`Now ${GEM[now].n}`); };
+const to = (e) => { const r = bo.getBoundingClientRect(), x = (e.clientX - r.x) / r.width * 420 - X0, y = Math.min(-4, (e.clientY - r.y) / r.height * 568 - Y0); ang = Math.atan2(y, x); aim(); };
+let down = false; bo.addEventListener('pointerdown', (e) => { if (e.button || over) return; down = true; bo.setPointerCapture(e.pointerId); to(e); }); bo.addEventListener('pointermove', (e) => { if (!over && !busy && (down || e.pointerType === 'mouse')) to(e); }); bo.addEventListener('pointerup', (e) => { if (!down) return; down = false; const r = bo.getBoundingClientRect(); if (e.clientY > r.bottom - 30 * r.height / 568) { ui.say('Not shot'); return; } to(e); shoot(); }); bo.addEventListener('pointercancel', () => { down = false; });
+bo.addEventListener('keydown', (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); ang += k * (e.shiftKey ? 0.01 : 0.035); if (!busy) aim(); } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) shoot(); } }); $('#swap').addEventListener('click', swap);
+/* rows drawn as numbers: neighbours of one kind stand together */
+const ROWS = ['0011224433', '0112224331', '3310042211', '3300441120', '1122000344', '.12..00.4.']; function start(rows = ROWS, o = {}) { all.innerHTML = ''; g = new Map(); odd = 0; rows.forEach((l, r) => [...l].forEach((k, c) => k !== '.' && put(r, c, +k))); miss = o.miss ?? 0; now = o.now ?? 0; next = o.next ?? 2; over = busy = false; ang = -Math.PI / 2 + (o.a ?? 0.12); $('#won').hidden = true; draw(); }
+$('#again').addEventListener('click', () => { start(Array.from({ length: 6 }, () => Array.from({ length: C }, () => any(KINDS)).join(''))); bo.focus({ preventScroll: true }); });
+const S = ui.state; if (S === 'near-the-line') start([...ROWS, '1133.00224', '11.3300.44', '.2.1122..4', '.2..12...0', '.4...1....'], { miss: 4, now: 1, next: 3 }); else if (S === 'last-bubbles') start(['...00.....'], { now: 0, next: 0, a: -0.06 }); else start(undefined, { miss: 2 }); if (S === 'all-cleared') { start(['.0........']); all.innerHTML = ''; g.clear(); draw(); finish(); } if (S === 'line-reached') { start([...ROWS, ...ROWS, '1.........'], { miss: 1 }); finish(); }
+</script>
+</body>
+</html>

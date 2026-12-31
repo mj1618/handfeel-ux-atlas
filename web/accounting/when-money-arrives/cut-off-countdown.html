@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut-off countdown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 48px 24px 32px; } main { max-width: 600px; margin: 0 auto; }
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+  .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+  .try { max-width: 600px; margin: 40px auto 0; padding-top: 16px; border-top: 1px solid var(--line); } .try .ui-label { color: var(--text-muted); font-weight: var(--fw-regular); }
+  @media (max-width: 639px) { body { padding: 20px 16px 24px; } .try { margin-top: 28px; } }
+  main { max-width: 760px; }
+  .first { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 32px; margin: 20px 0 32px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .left { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 16px; } .left b { font-size: var(--fs-32); line-height: var(--lh-32); font-variant-numeric: tabular-nums; } .left.is-near b { color: var(--warn); }
+  .first h2 { font-size: var(--fs-16); line-height: var(--lh-16); } .first .sum { font-size: var(--fs-20); font-weight: var(--fw-strong); text-align: right; }
+  .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .ui-list__row { flex-wrap: wrap; } .ui-list__row .ui-two { flex: 1 1 200px; } .ui-list__row .ui-num { min-width: 92px; text-align: right; }
+  .ui-list--flush .ui-list__row { padding-block: 12px; }
+  @media (max-width: 639px) { .first { padding: 16px; } .first { grid-template-columns: minmax(0, 1fr); } .first .sum { text-align: left; } .ui-list__row .ui-num { text-align: left; } .acts .ui-btn { flex: 1 1 100%; } .ui-list__end { margin-left: 0; width: 100%; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <section class="first" id="first" aria-labelledby="fn"><p class="left" id="left"><b id="lt"></b><span id="ll"></span></p><h2 id="fn"></h2><span class="sum ui-num" id="fs"></span><p class="ui-muted" id="fw"></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--wrap" id="go" type="button"></button><button class="ui-btn ui-btn--lg ui-btn--wrap" id="fast" type="button" hidden></button></div></section>
+  <section id="rest"><div class="ui-heading"><h2>After that</h2></div><ul class="ui-list ui-list--flush" id="list"></ul></section>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Nothing left to approve</h3><p id="nonet"></p></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example times, not a promise from a bank.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, TODAY = D.today();
+/* the bank's calendar: no payments at weekends and on public holidays */
+const OFF = { '2026-12-25': 'Christmas Day', '2026-12-28': 'a public holiday', '2027-01-01': 'New Year’s Day' };
+const banksOpen = d => d.getDay() % 6 !== 0 && !OFF[D.iso(d)], same = (a, b) => D.iso(a) === D.iso(b);
+/* n business days after d; a closed day counts from the next open one */
+const work = (d, n) => { while (n > 0 || !banksOpen(d)) { d = D.addDays(d, 1); if (banksOpen(d)) n--; } return d; };
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], YEAR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => WEEK[d.getDay()] + ' ' + d.getDate() + ' ' + YEAR[d.getMonth()], at = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(Math.floor(m) % 60).padStart(2, '0') + (m % 1440 < 720 ? ' am' : ' pm');
+const amount = s => { const v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? Math.round(v * 100) / 100 : 0; };
+/* writes only what changed, so nothing moves under the pointer and screen readers hear it once */
+const put = (s, text) => { const e = typeof s === 'string' ? $(s) : s; if (e.textContent !== text) e.textContent = text; };
+/* cut: minutes after midnight, in: how many business days until it arrives, inst: may go as instant payments */
+const START = { 'last-minute': 16 * 60 - .9, 'cut-off-missed': 16 * 60 + 6, 'plenty-of-time': 11 * 60 + 15 }[ui.state] || 16 * 60 - 12;
+let items = [
+  { id: 'wages', name: 'Wages, 14 people', sum: 38240, cut: 16 * 60, days: 1, note: 'Payday is Monday.', inst: 2.8 },
+  { id: 'power', name: 'Eastgrid Power', sum: 612.4, cut: 17 * 60, days: 0 },
+  { id: 'kanto', name: 'Kanto Ceramics, Japan', sum: 5120, cut: 18 * 60, days: 2 },
+  { id: 'rent', name: 'Rent, 14 Harrow Street', sum: 3300, cut: 20 * 60, days: 1 }];
+if (ui.state === 'all-approved') items = [];
+const t0 = performance.now(), now = () => START + (performance.now() - t0) / 60000;
+const arrives = i => work(TODAY, i.days + (now() >= i.cut ? 1 : 0)), dn = d => same(d, TODAY) ? 'today' : day(d);
+/* over an hour: hours and minutes. Under an hour: minutes. Under five minutes: seconds too */
+function left(i) { const s = Math.max(0, Math.ceil((i.cut - now()) * 60)); if (s >= 3600) { const m = Math.floor(s % 3600 / 60); return Math.floor(s / 3600) + ' h' + (m ? ` ${m} min` : ''); }; if (s > 300) return Math.ceil(s / 60) + ' min'; return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+let shown = '', told = {};
+function tick() {
+  const n = items.length; $('#first').hidden = $('#rest').hidden = !n; $('#none').hidden = !!n; put('#title', n ? n === 1 ? '1 payment to approve' : n + ' payments to approve' : 'Payments to approve'); if (!n) return put('#nonet', 'New payments turn up here. We send you a message an hour before the first cut-off.');
+  $('#rest').hidden = n < 2;
+  const f = items[0], gone = now() >= f.cut, near = !gone && f.cut - now() <= 15; put('#lt', gone ? 'Too late for ' + WEEK[work(TODAY, f.days).getDay()] : left(f) + ' left'); put('#ll', gone ? 'The cut-off was ' + at(f.cut) : f.days ? 'to arrive on ' + WEEK[arrives(f).getDay()] : 'to arrive today'); $('#left').classList.toggle('is-near', near);
+  put('#fn', f.name); put('#fs', ui.money(f.sum)); put('#fw', gone ? `Now arrives ${dn(arrives(f))}. ${f.note || ''}` : `Approve by ${at(f.cut)}. ${f.note || ''}`);
+  put('#go', gone ? `Approve for ${WEEK[arrives(f).getDay()]}` : 'Approve ' + ui.money(f.sum)); $('#fast').hidden = !(gone && f.inst); if (f.inst) put('#fast', `Send as instant payments, ${ui.money(f.inst)}`);
+  if (gone && !told[f.id]) { told[f.id] = 1; if (now() - f.cut < .1) { ui.settle($('.acts')); ui.say(`Cut-off passed. ${f.name} now arrives ${dn(arrives(f))}.`); } }
+  if (near && !told['n' + f.id]) { told['n' + f.id] = 1; ui.say(`${left(f)} left to approve ${f.name}`); }
+  const key = items.map(i => i.id).join(); if (key !== shown) { shown = key; $('#list').innerHTML = items.slice(1).map(i => `<li class="ui-list__row" data-id="${i.id}"><span class="ui-two ui-two--wrap"><span>${i.name}</span><small></small></span><span class="ui-list__end"><span class="ui-num">${ui.money(i.sum)}</span><button class="ui-btn" type="button" aria-label="Approve ${i.name}">Approve</button></span></li>`).join(''); }
+  items.slice(1).forEach(i => put($(`[data-id="${i.id}"] small`), `${now() >= i.cut ? 'Missed ' + at(i.cut) : left(i) + ' left'}, arrives ${dn(arrives(i))}`));
+}
+function approve(id, how) { const i = items.findIndex(x => x.id === id), it = items[i], when = how ? 'arrives in about a minute' : 'arrives ' + dn(arrives(it)), before = items.slice(); items = items.filter(x => x !== it); tick(); ui.settle($('main')); ui.toast(`${it.name} approved, ${when}`, { action: 'Undo', ms: 10000, onAction() { items = before; tick(); } }); const f = items.length ? $('#go') : null; if (f) f.focus({ preventScroll: true }); }
+$('#go').onclick = () => approve(items[0].id); $('#fast').onclick = () => approve(items[0].id, 1); $('#list').onclick = e => { const b = e.target.closest('button'); if (b) approve(b.closest('li').dataset.id); };
+tick(); setInterval(tick, 250);
+</script>
+</body>
+</html>

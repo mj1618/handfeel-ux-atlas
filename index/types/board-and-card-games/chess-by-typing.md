@@ -77,3 +77,4 @@ The board stays in sight because the phone’s own keyboard does not open. Three
 ## Also consider
 
 - [Chess board](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-board.md): Press a piece and dots show where it can go. Then press a square, or drag it there.
+- Alternative to [Chess move list](https://mj1618.github.io/handfeel-ux-atlas/index/types/chess-analysis/move-list.md) in Chess analysis and training: The whole game stands beside the board in two columns. Press a move and the board shows it.

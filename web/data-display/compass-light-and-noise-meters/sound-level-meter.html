@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound level meter: how loud is it here?</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.m { box-sizing: border-box; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; }
+.m > * { min-width: 0; }
+.m p, .m h2 { margin: 0; }
+.deg { font-size: clamp(64px, 9vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.deg small { font-size: .42em; font-weight: 500; letter-spacing: -.02em; margin-left: .3em; }
+.say { font-size: var(--fs-20); line-height: var(--lh-20); }
+.side { display: grid; gap: 20px; justify-items: start; }
+.hint { font-size: var(--fs-13); color: var(--text-muted); }
+.turn { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; }
+.turn:active { cursor: grabbing; }
+.turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 759px) { .m { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 28px; gap: 20px; align-content: start; } .side { gap: 14px; } }
+.m { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 20px; }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; flex-wrap: wrap; } .deg { font-size: clamp(88px, 13vw, 168px); line-height: .95; } .deg small { font-size: .3em; }
+.word { font-size: clamp(22px, 3vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; } .is-loud .word, .is-loud .deg { color: var(--bad); } .word + p { font-size: var(--fs-16); margin-top: 4px; min-height: 24px; }
+.sum { display: flex; gap: 32px; margin: 0; } .sum div { display: grid; } .sum dt { font-size: var(--fs-13); color: var(--text-muted); } .sum dd { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.g { position: relative; height: 260px; border-bottom: 1px solid var(--line-press); } .g svg { position: absolute; inset: 0; width: 100%; height: 100%; } .area { fill: color-mix(in oklab, var(--accent) 16%, transparent); } .ln { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .lim { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.g span { position: absolute; left: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); background: var(--surface); padding-right: 6px; } .g .lt { color: var(--bad); }
+.ends { display: flex; justify-content: space-between; margin-top: 6px !important; } .bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; } .bar > :last-child { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .fine { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 759px) { .m { justify-content: start; } .g { height: 210px; } .bar > :last-child { margin-left: 0; } .sum { gap: 28px; } }
+</style>
+</head>
+<body>
+<main class="m" id="main">
+  <h1 class="ui-sr">Sound level meter</h1>
+  <div id="none" hidden><div class="ui-empty"><h3>The meter needs the microphone</h3><p>It only measures how loud it is. Nothing is recorded.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="allow">Allow microphone</button></div></div></div>
+  <div class="top" data-live><div><p class="deg"><span id="num" role="meter" aria-label="Sound level" aria-valuemin="20" aria-valuemax="120">0</span><small>dB(A)</small></p><p class="word" id="word"></p><p id="tip"></p></div>
+    <dl class="sum"><div><dt>Lowest</dt><dd id="lo"></dd></div><div><dt>Average</dt><dd id="av"></dd></div><div><dt>Highest</dt><dd id="hi"></dd></div></dl></div>
+  <div data-live><div class="g" role="img" aria-label="Sound level in the last 30 seconds"><svg viewBox="0 0 150 90" preserveAspectRatio="none"><path class="area" id="area"/><path class="lim" d="M0 25H150"/><path class="ln" id="line"/></svg><span class="lt" style="top:calc(27.8% + 3px)">85: limit for an 8-hour day</span></div><p class="hint ends"><span>30 s ago</span><span>Now</span></p></div>
+  <div class="bar" data-live><button class="ui-btn ui-btn--lg" id="pause"><i data-ui-icon="pause"></i><span>Pause</span></button><button class="ui-btn ui-btn--lg" id="again">Start again</button>
+    <span><span class="ui-small ui-muted">Sound in this demo</span><span class="ui-segment" role="group" aria-label="Sound in this demo" id="where"><button aria-pressed="false" data-value="quiet">Empty</button><button aria-pressed="true" data-value="talk">Meeting</button><button aria-pressed="false" data-value="drill">Drill</button></span></span></div>
+  <p class="fine">A phone is a rough guide, not a certified meter. Not medical advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape;
+const norm = (d) => ((d % 360) + 360) % 360, off = (a, b) => { const d = norm(a - b); return d > 180 ? d - 360 : d; };
+const WORDS = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], SHORT = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const point = (d) => Math.round(norm(d) / 45) % 8, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Turning the phone: drag, or the arrow keys. A real phone gives this number by its sensor. The picture follows a little later, like a real needle. */
+function turner(el, draw, opt = {}) {
+  let at = 0, to = 0, raf = 0;
+  const sign = opt.sign || -1, paint = () => { draw(norm(at), norm(to)); el.setAttribute('aria-valuenow', Math.round(norm(to)) % 360); el.setAttribute('aria-valuetext', `${Math.round(norm(to)) % 360} degrees, ${WORDS[point(to)].toLowerCase()}`); };
+  const tick = () => { const d = to - at; if (Math.abs(d) < .05) { at = to; raf = 0; paint(); return; } at += d * .22; paint(); raf = requestAnimationFrame(tick); };
+  const go = (v, now) => { to = v; if (now || still) { at = to; paint(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-label': opt.label || 'Direction the phone points' }).forEach(([k, v]) => el.setAttribute(k, v));
+  let last = null;
+  const angle = (e) => { const r = el.getBoundingClientRect(); return opt.flat ? e.clientX / opt.flat() : Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; last = angle(e); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', (e) => { if (last === null) return; const a = angle(e), d = opt.flat ? a - last : off(a, last); last = a; go(to + sign * d); });
+  ['pointerup', 'pointercancel'].forEach((n) => el.addEventListener(n, () => { last = null; }));
+  el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (e.shiftKey ? 15 : 3); if (n) { e.preventDefault(); go(to + n); } else if (e.key === 'Home') { e.preventDefault(); go(to + off(0, to)); } });
+  return { set: (v) => go(v, true), turnTo: (v) => go(to + off(v, to)), get value() { return norm(to); } };
+}
+const KIND = { quiet: [34, 2, .02], talk: [58, 6, .12], drill: [92, 3, .06] };
+let kind = 'talk', run = true, pts = [], n = 0, all = [], slow = 58, shown = 0;
+const rnd = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(77); let drift = 0;
+const next = () => { const [m, w, jump] = KIND[kind]; drift = drift * .8 + (rnd() - .5) * w; return m + drift + Math.sin(n++ / 9) * w * .45 + (rnd() < jump ? w * 1.3 * rnd() : 0); };
+const mean = (a) => 10 * Math.log10(a.reduce((s, v) => s + 10 ** (v / 10), 0) / a.length);
+/* 85 dB(A) for 8 hours, and half the time for every 3 dB more. */
+const limit = (d) => { const m = 480 / 2 ** ((d - 85) / 3); return m >= 90 ? `${(Math.round(m / 30) / 2).toString().replace('.5', '½')} hours` : m >= 55 ? '1 hour' : `${Math.max(1, m >= 10 ? Math.round(m / 5) * 5 : Math.round(m))} minutes`; };
+const words = (d) => (d >= 85 ? ['Too loud to stay all day', `At this level, up to ${limit(d)} a day. Wear ear protection.`] : d >= 70 ? ['Loud', 'You have to raise your voice.'] : d >= 45 ? ['Normal talking', 'Fine for a meeting. Too lively to concentrate.'] : ['Quiet', 'Good for calls and concentrated work.']);
+const put = (el, s) => { if (el.textContent !== String(s)) el.textContent = s; };
+function add() { const v = Math.min(118, Math.max(22, next())); slow = slow * .55 + v * .45; pts.push(slow); if (pts.length > 151) pts.shift(); all.push(slow); }
+function draw(numbers) {
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${150 - (pts.length - 1 - i)} ${(110 - v).toFixed(1)}`).join(''); $('#line').setAttribute('d', d); $('#area').setAttribute('d', `${d}V90H${151 - pts.length}z`);
+  if (!numbers) return; shown = Math.round(slow); put($('#num'), shown); $('#num').setAttribute('aria-valuenow', shown); const [a, b] = words(slow); $('#num').setAttribute('aria-valuetext', `${shown} decibels, ${a}`); put($('#word'), a); put($('#tip'), b); $('#main').classList.toggle('is-loud', slow >= 85);
+  put($('#lo'), Math.round(Math.min(...all))); put($('#av'), Math.round(mean(all))); put($('#hi'), Math.round(Math.max(...all)));
+}
+const fill = (c) => { pts = []; all = []; slow = KIND[kind][0]; for (let i = 0; i < c; i++) add(); draw(true); };
+let beat = 0; setInterval(() => { if (!run || document.hidden || window.hf?.paused || !$('#none').hidden) return; add(); draw(++beat % (still ? 10 : 3) === 0); }, 200);
+const pause = (v) => { run = !v; $('#pause').innerHTML = `${ic(v ? 'play' : 'pause')}<span>${v ? 'Go on' : 'Pause'}</span>`; if (v) draw(true); };
+$('#pause').onclick = () => { pause(run); ui.say(run ? 'Measuring' : `Paused at ${shown} decibels, average ${$('#av').textContent}`); }; $('#again').onclick = () => { fill(1); pause(false); ui.say('Started again'); };
+$('#where').addEventListener('ui:change', (e) => { kind = e.detail.value; if (!run) pause(false); });
+$('#allow').onclick = () => { ui.setState('default'); $('#pause').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state, no = s === 'no-microphone'; kind = { loud: 'drill', quiet: 'quiet' }[s] || 'talk'; $$('#where button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); $('#none').hidden = !no; $$('[data-live]').forEach((e) => { e.style.display = no ? 'none' : ''; }); fill(s === 'just-started' ? 12 : 151); pause(s === 'paused'); });
+</script>
+</body>
+</html>

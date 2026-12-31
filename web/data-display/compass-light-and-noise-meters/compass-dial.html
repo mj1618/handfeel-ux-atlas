@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compass dial: the card turns under a fixed mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.m { box-sizing: border-box; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; }
+.m > * { min-width: 0; }
+.m p, .m h2 { margin: 0; }
+.deg { font-size: clamp(64px, 9vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.deg small { font-size: .42em; font-weight: 500; letter-spacing: -.02em; margin-left: .3em; }
+.say { font-size: var(--fs-20); line-height: var(--lh-20); }
+.side { display: grid; gap: 20px; justify-items: start; }
+.hint { font-size: var(--fs-13); color: var(--text-muted); }
+.turn { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; }
+.turn:active { cursor: grabbing; }
+.turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 759px) { .m { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 28px; gap: 20px; align-content: start; } .side { gap: 14px; } }
+.dial { display: block; width: min(100%, 560px); margin: 0 auto; border-radius: 50%; }
+.dial text { font-family: var(--font-ui); text-anchor: middle; dominant-baseline: central; fill: var(--text); }
+.dial .ring { fill: var(--surface); stroke: var(--line); }
+.dial .t { stroke: var(--text-muted); stroke-width: 1; } .dial .T { stroke: var(--text); stroke-width: 2.4; }
+.dial .n { font-size: 13px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dial .l { font-size: 30px; font-weight: 700; } .dial .N { fill: var(--bad); }
+@media (max-width: 759px) { .dial { width: min(100%, 340px); } }
+.mark { fill: var(--text); } .cross { stroke: var(--text-muted); stroke-width: 1; }
+.band { fill: none; stroke: var(--bad); stroke-width: 9; } .bug { fill: var(--text); }
+.is-weak .deg { color: var(--text-muted); } .is-weak .dial .n, .is-weak .dial .t, .is-weak .cross { display: none; } .is-weak .dial .l { fill: var(--text-muted); } .is-weak .ring { stroke-dasharray: 6 8; stroke: var(--line-press); }
+.eight { width: 120px; height: 64px; } .eight path { fill: none; stroke: var(--line-press); stroke-width: 3; } .eight rect { fill: var(--text); }
+.side .ui-alert { max-width: 400px; } #off .ui-icon { vertical-align: -4px; }
+</style>
+</head>
+<body>
+<main class="m" id="main">
+  <h1 class="ui-sr">Compass</h1>
+  <svg class="dial turn" id="dial" viewBox="-200 -204 400 404">
+    <circle class="ring" r="180"/><g id="card"></g><path class="band" id="band"/><g id="bug" hidden><path class="bug" d="M-8-196h16l-8 15z"/></g>
+    <path class="cross" d="M-26 0h52M0-26v52"/><path class="mark" d="M-3-204h6v46h-6z"/>
+  </svg>
+  <div class="side">
+    <p class="deg"><span id="num">214°</span><small id="word">SW</small></p>
+    <p class="say" id="off"></p>
+    <button class="ui-btn ui-btn--lg" id="hold"><span id="holdText">Hold this direction</span></button>
+    <div id="weak" hidden><div class="ui-stack">
+      <svg class="eight" viewBox="0 0 120 64" aria-hidden="true"><path d="M60 32C40 4 8 8 8 32s32 28 52 0 52-24 52 0-32 28-52 0z"/><rect x="-5" y="-9" width="10" height="18" rx="2"><animateMotion dur="3s" repeatCount="indefinite" path="M60 32C40 4 8 8 8 32s32 28 52 0 52-24 52 0-32 28-52 0z"/></rect></svg>
+      <p class="say"><b>Move the phone in a figure 8.</b><br>Metal or a magnet nearby disturbs it.</p></div></div>
+    <div id="none" hidden><div class="ui-stack"><p class="say"><b>The compass may not use the motion sensor.</b></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="allow">Allow motion sensor</button></div></div>
+    <p class="hint" id="hint">Drag the dial to turn the phone, or press ← →</p>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape;
+const norm = (d) => ((d % 360) + 360) % 360, off = (a, b) => { const d = norm(a - b); return d > 180 ? d - 360 : d; };
+const WORDS = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], SHORT = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const point = (d) => Math.round(norm(d) / 45) % 8, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Turning the phone: drag, or the arrow keys. A real phone gives this number by its sensor. The picture follows a little later, like a real needle. */
+function turner(el, draw, opt = {}) {
+  let at = 0, to = 0, raf = 0;
+  const sign = opt.sign || -1, paint = () => { draw(norm(at), norm(to)); el.setAttribute('aria-valuenow', Math.round(norm(to)) % 360); el.setAttribute('aria-valuetext', `${Math.round(norm(to)) % 360} degrees, ${WORDS[point(to)].toLowerCase()}`); };
+  const tick = () => { const d = to - at; if (Math.abs(d) < .05) { at = to; raf = 0; paint(); return; } at += d * .22; paint(); raf = requestAnimationFrame(tick); };
+  const go = (v, now) => { to = v; if (now || still) { at = to; paint(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-label': opt.label || 'Direction the phone points' }).forEach(([k, v]) => el.setAttribute(k, v));
+  let last = null;
+  const angle = (e) => { const r = el.getBoundingClientRect(); return opt.flat ? e.clientX / opt.flat() : Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; last = angle(e); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', (e) => { if (last === null) return; const a = angle(e), d = opt.flat ? a - last : off(a, last); last = a; go(to + sign * d); });
+  ['pointerup', 'pointercancel'].forEach((n) => el.addEventListener(n, () => { last = null; }));
+  el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (e.shiftKey ? 15 : 3); if (n) { e.preventDefault(); go(to + n); } else if (e.key === 'Home') { e.preventDefault(); go(to + off(0, to)); } });
+  return { set: (v) => go(v, true), turnTo: (v) => go(to + off(v, to)), get value() { return norm(to); } };
+}
+const card = () => { let s = ''; for (let d = 0; d < 360; d += 3) { const big = d % 30 === 0; s += `<line class="${big ? 'T' : 't'}" y1="-178" y2="${big ? -160 : -169}" transform="rotate(${d})"/>`; if (big) s += `<text class="n" y="-143" transform="rotate(${d})">${d}</text>`; } return s + ['N', 'E', 'S', 'W'].map((l, i) => `<text class="l ${l}" y="-108" transform="rotate(${i * 90})">${l}</text>`).join(''); };
+const xy = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)].map((n) => n.toFixed(2)); };
+const arc = (from, to, r) => { const span = norm(to - from); return `M${xy(from, r)}A${r} ${r} 0 ${span > 180 ? 1 : 0} 1 ${xy(to, r)}`; };
+let held = null;
+$('#card').innerHTML = card();
+const t = turner($('#dial'), (h, to) => {
+  $('#card').setAttribute('transform', `rotate(${-h})`);
+  const n = Math.round(h) % 360; $('#num').textContent = `${n}°`; $('#word').textContent = SHORT[point(h)];
+  $('#bug').toggleAttribute('hidden', held === null);
+  if (held === null) { $('#band').setAttribute('d', ''); return; }
+  const d = off(held, h), a = Math.round(Math.abs(d)); $('#bug').setAttribute('transform', `rotate(${d})`);
+  $('#band').setAttribute('d', a < 3 ? '' : d < 0 ? arc(d, 0, 185) : arc(0, d, 185));
+  const s = a < 3 ? `${ic('check')} On ${held}°` : `Turn ${d < 0 ? 'left' : 'right'} ${a}°`; if ($('#off').innerHTML !== s) $('#off').innerHTML = s;
+});
+function hold(v) { held = v; $('#holdText').textContent = v === null ? 'Hold this direction' : `Let go of ${v}°`; $('#off').hidden = v === null; t.turnTo(t.value); ui.say(v === null ? 'No direction held' : `${v} degrees held`); }
+$('#hold').onclick = () => hold(held === null ? Math.round(t.value) % 360 : null);
+$('#allow').onclick = () => ui.setState('default');
+document.addEventListener('ui:state', () => {
+  const s = ui.state, weak = s === 'needs-calibration', none = s === 'no-access'; held = s === 'off-course' ? 240 : null;
+  hold(held); t.set(214);
+  $('#main').classList.toggle('is-weak', weak); $('#weak').hidden = !weak; $('#none').hidden = !none; $('#hold').hidden = $('#hint').hidden = weak || none; $('.deg').hidden = none;
+});
+</script>
+</body>
+</html>

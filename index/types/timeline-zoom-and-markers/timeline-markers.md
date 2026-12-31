@@ -79,3 +79,4 @@ Add marker is a wide button under the time. Flags are 40 px high. The card comes
 - [Marker list](https://mj1618.github.io/handfeel-ux-atlas/index/types/timeline-zoom-and-markers/marker-list.md): All markers as rows with time, name and note. Press one to go there, tick what is done.
 - [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md): Turn a recording or a picture of a page into text with the right words and names.
 - [Clip from chosen lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/clip-from-chosen-lines.md) in Video editors: Mark lines in the text of a long recording and get a short clip of them with captions.
+- Alternative to [Loop region (cycle area)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multitrack-recording/loop-region.md) in Recording a song in layers: Draw a band on the ruler, and that part of the song goes round and round until you stop it.

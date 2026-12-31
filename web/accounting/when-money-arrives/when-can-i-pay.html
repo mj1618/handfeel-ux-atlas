@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When can I pay this</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 48px 24px 32px; } main { max-width: 600px; margin: 0 auto; }
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+  .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+  .try { max-width: 600px; margin: 40px auto 0; padding-top: 16px; border-top: 1px solid var(--line); } .try .ui-label { color: var(--text-muted); font-weight: var(--fw-regular); }
+  @media (max-width: 639px) { body { padding: 20px 16px 24px; } .try { margin-top: 28px; } }
+  main { max-width: 760px; } form { display: grid; gap: 20px; } .ask { max-width: 280px; } .ans { display: grid; gap: 4px; min-height: 56px; }
+  .plot { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; height: 240px; margin-top: 8px; } .plot button { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--r-md); }
+  .bar { position: absolute; inset: auto 0 0; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--wash-3); } .is-ok .bar { background: var(--primary); } .plot button:hover .bar { filter: brightness(.94); } .plot button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .need::after { content: attr(data-t); position: absolute; left: 0; bottom: 5px; padding: 1px 7px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; }
+  .need { position: absolute; z-index: 2; inset-inline: 0; border-top: 2px dashed var(--text); pointer-events: none; transition: bottom var(--dur-2) var(--ease-out); }
+  .axis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 8px; border-top: 1px solid var(--line-field); padding-top: 8px; text-align: center; font-size: var(--fs-13); line-height: 18px; } .axis small { display: block; font-size: var(--fs-12); color: var(--text-muted); } .axis .is-on { font-weight: var(--fw-strong); } .axis .val { display: block; margin-top: 4px; }
+  .det { margin-top: 16px; min-height: 22px; }
+  @media (max-width: 639px) { .plot, .axis { gap: 6px; } .plot { height: 200px; } .ask { max-width: none; } }
+</style>
+</head>
+<body>
+<main>
+  <form id="form" novalidate>
+    <div class="ui-field ask"><label class="ui-label" for="sum">I want to pay</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num ui-input--xl" id="sum" inputmode="decimal" value="14,000.00"></div></div>
+    <div class="ans" role="status"><h1 class="big" id="ans"></h1><p class="ui-muted" id="why"></p></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--wrap" id="go"></button></div>
+  </form>
+  <section aria-labelledby="ph" style="margin-top: 32px"><div class="ui-heading"><h2 id="ph">Available each day</h2></div><div class="plot" id="plot"></div><div class="axis" id="axis" aria-hidden="true"></div><p class="det" id="det"></p></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example times, not a promise from a bank.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, TODAY = D.today();
+/* the bank's calendar: no payments at weekends and on public holidays */
+const OFF = { '2026-12-25': 'Christmas Day', '2026-12-28': 'a public holiday', '2027-01-01': 'New Year’s Day' };
+const banksOpen = d => d.getDay() % 6 !== 0 && !OFF[D.iso(d)], same = (a, b) => D.iso(a) === D.iso(b);
+/* n business days after d; a closed day counts from the next open one */
+const work = (d, n) => { while (n > 0 || !banksOpen(d)) { d = D.addDays(d, 1); if (banksOpen(d)) n--; } return d; };
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], YEAR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => WEEK[d.getDay()] + ' ' + d.getDate() + ' ' + YEAR[d.getMonth()], at = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(Math.floor(m) % 60).padStart(2, '0') + (m % 1440 < 720 ? ' am' : ' pm');
+const amount = s => { const v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? Math.round(v * 100) / 100 : 0; };
+/* writes only what changed, so nothing moves under the pointer and screen readers hear it once */
+const put = (s, text) => { const e = typeof s === 'string' ? $(s) : s; if (e.textContent !== text) e.textContent = text; };
+/* three deposits that are partly or wholly on hold */
+const FREE = 12180, HELD = [
+  { id: 'cards', name: 'Card takings', from: 'Paid in yesterday', all: 1250, held: 1250, on: '2026-12-14', why: 'Card payments take 2 business days to reach us.' },
+  { id: 'okafor', name: 'Okafor and Daughters', from: 'Paid in Wednesday 9 December', all: 750, held: 750, on: '2026-12-15', why: 'It is their first payment to you, so we check it.' },
+  { id: 'cheque', name: 'Cheque from Bellbird Primary School', from: 'Paid in yesterday', all: 4780, held: 4280, on: '2026-12-16', why: 'The school’s bank has to confirm the cheque.' }];
+const sum = a => Math.round(a.reduce((t, x) => t + x.held, 0) * 100) / 100, dayOf = h => D.fromIso(h.on), W3 = h => WEEK[dayOf(h).getDay()];
+const S = ui.state, held = HELD, DAYS = [...Array(6)].map((_, i) => D.addDays(TODAY, i)), total = d => FREE + sum(held.filter(h => h.on <= D.iso(d))), TOP = 21500; let sel = null, planned = null;
+$('#plot').innerHTML = DAYS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false"><span class="bar" style="height:${total(d) / TOP * 100}%"></span></button>`).join('') + '<span class="need" id="need"></span>';
+$('#axis').innerHTML = DAYS.map((d, i) => `<span>${i ? WEEK[d.getDay()].slice(0, 3) : 'Today'}<small>${d.getDate()} Dec</small><span class="val ui-num"></span></span>`).join('');
+const short = v => innerWidth < 640 ? '$' + (v / 1000).toFixed(1) + 'k' : ui.money(v).replace('.00', '');
+function draw() {
+  const v = amount($('#sum').value), i = DAYS.findIndex(d => total(d) >= v), d = DAYS[i], end = DAYS[5], all = total(end), ok = v > 0 && i >= 0;
+  put('#ans', !v ? 'Type an amount to see the day' : i < 0 ? `You are ${ui.money(v - all)} short` : i ? `You can pay it on ${day(d)}` : 'You can pay it today');
+  put('#why', !v ? '' : i < 0 ? `Your balance is ${ui.money(all)}, all of it free by ${day(end)}.` : `${ui.money(total(d) - v)} is left after it.`);
+  $('#go').hidden = !ok; put('#go', planned ? 'Planned' : i ? `Plan the payment for ${WEEK[d ? d.getDay() : 0]}` : `Pay ${ui.money(v)}`); $('#go').classList.toggle('ui-btn--done', !!planned); $('#go').setAttribute('aria-disabled', !!planned);
+  $('#need').hidden = !v || v > TOP; $('#need').dataset.t = ui.money(v).replace('.00', ''); $('#need').style.bottom = `calc(${Math.min(v / TOP, 1) * 100}% - 1px)`;
+  const s = sel === null ? (ok ? i : 5) : sel; $$('#plot button').forEach((b, k) => { b.classList.toggle('is-ok', v > 0 && total(DAYS[k]) >= v); b.setAttribute('aria-pressed', k === s); put($('.val', $('#axis').children[k]), short(total(DAYS[k]))); b.setAttribute('aria-label', `${k ? day(DAYS[k]) : 'Today'}: ${ui.money(total(DAYS[k]))} available`); $('#axis').children[k].classList.toggle('is-on', k === s); });
+  const come = held.filter(h => h.on === D.iso(DAYS[s])); put('#det', come.length ? `${WEEK[DAYS[s].getDay()]}: ${ui.money(come[0].held)} comes free. ${come[0].name}.` : s ? `Nothing comes free on ${WEEK[DAYS[s].getDay()]}. Banks are closed.` : `Today: ${ui.money(FREE)} is available, ${ui.money(sum(held))} is on hold.`);
+}
+$('#plot').onclick = e => { const b = e.target.closest('button'); if (b) { sel = +b.dataset.i; draw(); } };
+$('#sum').addEventListener('input', () => { sel = planned = null; draw(); }); $('#sum').addEventListener('change', e => { const v = amount(e.target.value); if (v) ui.write(e.target, ui.money(v, '')); draw(); });
+function plan() { planned = true; draw(); const v = amount($('#sum').value), d = DAYS.find(x => total(x) >= v); ui.toast(same(d, TODAY) ? `${ui.money(v)} paid` : `${ui.money(v)} is planned for ${day(d)}`, { action: 'Undo', ms: 10000, onAction() { planned = null; draw(); } }); }
+$('#form').addEventListener('submit', e => { e.preventDefault(); if (!planned && !$('#go').hidden) plan(); }); addEventListener('resize', draw);
+if (S === 'enough-today') $('#sum').value = '2,480.00'; if (S === 'not-enough') $('#sum').value = '20,000.00'; if (S === 'nothing-typed') $('#sum').value = ''; draw();
+</script>
+</body>
+</html>

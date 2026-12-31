@@ -82,3 +82,4 @@ Tradition and text size on the first line, date with arrows on the second. The r
 
 - [Year overview of the readings](https://mj1618.github.io/handfeel-ux-atlas/index/types/daily-quotes-and-advent-calendars/year-of-readings.md): The whole religious year on one page, in its colours. Press a week to see its feast and texts.
 - [Service times](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/service-times.md) in Public timetables: A few fixed times in large type, with length and who it is for.
+- Alternative to [Bible reading plan by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-comic-readers/bible-plan-by-day.md) in Readers for comics, scripture and short books: Fourteen days in a row, today’s chapters with a tick each, and one press to catch up.

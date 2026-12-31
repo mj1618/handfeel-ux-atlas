@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lease liability schedule: what a lease costs in the books, year by year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .thead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .fold { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 0; min-height: 32px; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); cursor: pointer; white-space: nowrap; } .fold .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .plus { display: none; color: var(--text-muted); } tr.sub td { color: var(--text-muted); } tr.sub td:first-child { padding-left: 36px; } tr.now td { background: var(--wash-accent); color: var(--text); } tr.chg td { color: var(--text); } tfoot td { font-weight: var(--fw-strong); border-top: 1px solid var(--text); } .ui-table td, .ui-table th { white-space: nowrap; }
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; } .j { display: grid; gap: var(--sp-3); justify-items: start; } .j table { width: 100%; } .dl { display: grid; gap: var(--sp-3); } .res { padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: 4px; } .res b { font-size: var(--fs-20); line-height: 28px; }
+  .ui-stat dd { white-space: nowrap; } .ui-stat .ui-delta { white-space: normal; display: block; }
+  @media (max-width: 860px) { .lower { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 640px) { .ui-pagehead__actions { width: 100%; order: 3; } .ui-pagehead__actions .ui-btn { flex: 1; } .fold { min-height: 44px; } .thead .ui-segment { width: 100%; } .ui-table { font-size: var(--fs-13); } #t :is(td, th):nth-child(2), #t :is(td, th):nth-child(3) { display: none; } .plus { display: block !important; font-weight: 400; font-size: 12px; } #t :is(td, th) { padding-inline: 5px; } #t :is(td, th):last-child { padding-right: 8px; } #t th, #t .is-pin { white-space: normal; } #t { width: 100%; } #figs { grid-template-columns: 1fr 1fr; } #figs > :first-child { grid-column: 1 / -1; } .is-pin { background: var(--surface); } tr.sub td:first-child { padding-left: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#leases">Leases</a></li></ol></nav><div class="ui-pagehead__title"><h1>Foundry Road showroom</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="chg">Rent has changed</button><button class="ui-btn ui-btn--primary" id="post"></button></div><p class="ui-pagehead__lead">Lease liability from 1 July 2023 to 30 June 2028, at 6% a year</p></header>
+  <dl class="ui-stats" id="figs"></dl>
+  <section class="ui-stack"><div class="thead"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="debt">Lease liability</button><button aria-pressed="false" data-value="right">Right-of-use asset</button></span></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="Schedule"><table class="ui-table ui-table--compact" id="t"></table></div></section>
+  <div class="lower"><section class="j"><h2 class="h2" id="jh"></h2><table class="ui-table ui-table--compact" id="jt"></table></section>
+  <section class="dl"><h2 class="h2">On the first day</h2><dl class="ui-dl" id="first"></dl></section></div>
+  <p class="ui-small ui-muted">Example data, not accounting advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Rent has changed</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="f" novalidate><div class="ui-dialog__body ui-stack"><div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="from">From</label><span class="ui-select"><select id="from"></select></span></div><div class="ui-field is-half"><label class="ui-label" for="rent">New rent a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rent" inputmode="decimal" autocomplete="off" aria-describedby="re"></div><p class="ui-error" id="re" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="res" id="res" aria-live="polite"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add to the schedule</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* 60 rents, each paid on the 1st. Interest runs on what is left after the payment. Month 0 is July 2023 */
+const N = 60, RATE = .06 / 12, FEES = 2400, c = n => Math.round(n * 100) / 100, m2 = n => ui.money(n, '').replace('-0.00', '0.00'), whole = n => ui.money(Math.round(n)).replace(/\.\d\d$/, '');
+const mon = (m, y = true) => { const d = D.addMonths(D.fromIso('2023-07-01'), m); return `${D.MONTHS[d.getMonth()]}${y ? ' ' + d.getFullYear() : ''}`; };
+const pv = (p, n) => c(p * (1 - Math.pow(1 + RATE, -n)) / RATE * (1 + RATE)), DEC = 41;
+let rents = {}, posted = DEC - 1, open = new Set(), show = 'debt';
+function plan() {
+  const rows = []; let p = 8000, L = pv(p, N), R = c(L + FEES), first = L, dep = 0;
+  for (let m = 0; m < N; m++) {
+    const L0 = m ? L : 0, R0 = m ? R : 0; let add = m ? 0 : L, addR = m ? 0 : R;
+    if (rents[m]) { p = rents[m]; const now = pv(p, N - m); add = c(now - L); addR = add; L = now; R = c(R + add); }
+    const i = m === N - 1 ? c(p - L) + 0 : c((L - p) * RATE); let int = m === N - 1 ? 0 : i; if (m === N - 1) { const off = c(p - L); rows[m - 1].int = c(rows[m - 1].int + off); rows[m - 1].L1 = c(rows[m - 1].L1 + off); L = p; }
+    if (!m || rents[m]) dep = R / (N - m); const d = m === N - 1 ? R : c(dep);
+    const L1 = c(L - p + int), R1 = c(R - d); rows.push({ m, L0: m === N - 1 ? L : L0, add, int, p, L1, R0, addR, d, R1 }); L = L1; R = R1;
+  }
+  rows.first = first; return rows;
+}
+const sum = (rs, k) => c(rs.reduce((s, r) => s + r[k], 0));
+function draw() {
+  const P = plan(), at = Math.max(posted, 0), now = P[DEC], y = Math.floor(DEC / 12), yr = P.slice(y * 12, y * 12 + 12), in12 = c(now.L1 - (P[DEC + 12]?.L1 ?? 0)), done = posted >= DEC;
+  $('#post').innerHTML = done ? `${I('check')}December is posted` : 'Post December'; $('#post').className = done ? 'ui-btn ui-btn--done' : 'ui-btn ui-btn--primary'; done ? $('#post').setAttribute('aria-disabled', 'true') : $('#post').removeAttribute('aria-disabled');
+  const left = P[Math.min(DEC + 12, N - 1)].L1;
+  $('#figs').innerHTML = `<div class="ui-stat"><dt>Lease liability, 31 December 2026</dt><dd class="ui-num">${whole(now.L1)} <span class="ui-delta">${whole(c(now.L1 - left))} of it falls in the next 12 months</span></dd></div><div class="ui-stat"><dt>Right-of-use asset</dt><dd class="ui-num">${whole(now.R1)} <span class="ui-delta">what the right to use it is worth</span></dd></div><div class="ui-stat"><dt>Cost this year to June 2027</dt><dd class="ui-num">${whole(sum(yr, 'd') + sum(yr, 'int'))} <span class="ui-delta">you pay ${whole(sum(yr, 'p'))} in rent</span></dd></div>`;
+  const debt = show === 'debt', cols = debt ? ['Start', 'Added', 'Interest', 'Rent paid', 'Owed at the end'] : ['Start', 'Added', 'Written off', 'Worth at the end'];
+  const cells = (a, b) => debt ? [a[0].L0, sum(a, 'add'), sum(a, 'int'), -sum(a, 'p'), b.L1] : [a[0].R0, sum(a, 'addR'), -sum(a, 'd'), b.R1];
+  const td = v => v.map((x, i) => `<td class="is-num">${x === 0 && i === 1 ? '' : m2(x)}</td>`).join('');
+  const plus = n => n ? `<span class="plus">${m2(n)} added</span>` : '';
+  let h = `<thead><tr><th class="is-pin">Year to June</th>${cols.map(x => `<th class="is-num">${x}</th>`).join('')}</tr></thead><tbody>`;
+  for (let k = 0; k < N / 12; k++) { const rs = P.slice(k * 12, k * 12 + 12), on = open.has(k); h += `<tr${k === y ? ' class="now"' : ''}><td class="is-pin"><button class="fold" type="button" data-y="${k}" aria-expanded="${on}">${I('chevron-right', 'sm')}${2024 + k}</button>${plus(sum(rs, debt ? 'add' : 'addR'))}</td>${td(cells(rs, rs[11]))}</tr>`; if (on) h += rs.map(r => `<tr class="sub${rents[r.m] || !r.m ? ' chg' : ''}"><td class="is-pin">${mon(r.m)}${rents[r.m] ? ', new rent' : ''}${plus(debt ? r.add : r.addR)}</td>${td(cells([r], r))}</tr>`).join(''); }
+  $('#t').innerHTML = `${h}</tbody><tfoot><tr><td class="is-pin">All 5 years</td>${td(debt ? [0, sum(P, 'add'), sum(P, 'int'), -sum(P, 'p'), 0] : [0, sum(P, 'addR'), -sum(P, 'd'), 0]).replace('0.00', '')}</tr></tfoot>`;
+  $('#jh').textContent = `Journal for December 2026${done ? ', posted' : ''}`; $('#jt').innerHTML = `<thead><tr><th>Account</th><th class="is-num">Debit</th><th class="is-num">Credit</th></tr></thead><tbody>${[['Interest on leases', now.int, 0], ['Lease liability', c(now.p - now.int), 0], ['Bank', 0, now.p], ['Depreciation, premises', now.d, 0], ['Right-of-use asset', 0, now.d]].map(r => `<tr><td>${r[0]}</td><td class="is-num">${r[1] ? m2(r[1]) : ''}</td><td class="is-num">${r[2] ? m2(r[2]) : ''}</td></tr>`).join('')}</tbody>`;
+  $('#first').innerHTML = `<dt>60 rents of $8,000</dt><dd class="ui-num">${ui.money(480000)}</dd><dt>Less interest at 6%</dt><dd class="ui-num">${ui.money(-(480000 - P.first))}</dd><dt><b>Lease liability</b></dt><dd class="ui-num"><b>${ui.money(P.first)}</b></dd><dt>Legal fees</dt><dd class="ui-num">${ui.money(FEES)}</dd><dt><b>Right-of-use asset</b></dt><dd class="ui-num"><b>${ui.money(c(P.first + FEES))}</b></dd>`;
+}
+const num = s => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+function what() { const m = +$('#from').value, p = num($('#rent').value), P = plan(), was = P[m - 1].L1, old = P[m].p; if (isNaN(p) || p <= 0) { $('#res').innerHTML = `<span class="ui-muted">Now ${ui.money(old)} a month</span>`; return; } const d = c(pv(p, N - m) - was); $('#res').innerHTML = `<span>${d < 0 ? 'Liability and asset both go down by' : 'Liability and asset both go up by'}</span><b class="n">${ui.money(Math.abs(d))}</b><span class="ui-small ui-muted">${plural(N - m, 'rent')} left, ${ui.money(old)} until now. The rate stays at 6%.</span>`; }
+const bad = s => { $('#re').hidden = !s; $('#re span').textContent = s; s ? $('#rent').setAttribute('aria-invalid', 'true') : $('#rent').removeAttribute('aria-invalid'); };
+function ask() { bad(''); $('#from').innerHTML = Array.from({ length: N - DEC - 1 }, (_, i) => DEC + 1 + i).map(m => `<option value="${m}">1 ${mon(m)}</option>`).join(''); $('#from').value = 48; $('#rent').value = ''; what(); ui.open('dlg'); $('#rent').focus(); }
+$('#chg').onclick = ask; $('#from').onchange = what; $('#rent').addEventListener('input', () => { bad(''); what(); }); $('#rent').addEventListener('change', () => { const n = num($('#rent').value); if (!isNaN(n)) ui.write($('#rent'), m2(n)); });
+$('#f').addEventListener('submit', e => { e.preventDefault(); const p = num($('#rent').value), m = +$('#from').value; if (isNaN(p) || p <= 0) { bad('Write the rent for one month, without GST'); $('#rent').focus(); return; } const was = { ...rents }; rents[m] = c(p); open.add(Math.floor(m / 12)); ui.close('dlg'); draw(); ui.toast(`New rent of ${ui.money(p)} from 1 ${mon(m)}`, { action: 'Undo', onAction() { rents = was; draw(); } }); });
+$('#post').onclick = () => { if (posted >= DEC) return; posted = DEC; draw(); ui.toast('Journal for December posted', { kind: 'good', action: 'Undo', onAction() { posted = DEC - 1; draw(); } }); };
+$('#seg').addEventListener('ui:change', e => { show = e.detail.value; draw(); });
+$('#t').addEventListener('click', e => { const b = e.target.closest('.fold'); if (!b) return; const y = +b.dataset.y; open.has(y) ? open.delete(y) : open.add(y); draw(); $(`[data-y="${y}"]`).focus(); });
+$('.ui-crumbs').addEventListener('click', e => { e.preventDefault(); ui.toast('The list of leases is its own page'); });
+function start() { const s = ui.state; rents = { 12: 8288, 24: 8486.91, 36: 8766.98 }; posted = s === 'december-posted' ? DEC : DEC - 1; open = new Set(s === 'months-open' ? [3] : []); show = s === 'right-of-use-asset' ? 'right' : 'debt'; $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === show)); if (s === 'rent-changed') { rents[48] = 9029.99; open.add(4); } if ($('#dlg').open) ui.close('dlg'); draw(); if (s === 'new-rent') { ask(); $('#rent').value = '9,029.99'; what(); } }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

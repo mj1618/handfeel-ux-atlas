@@ -78,3 +78,4 @@ The drawing stays on top. Ends and Corners share a row, everything else is as wi
 
 - [Style bar at the shape](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/style-bar-at-the-shape.md): Select a shape and a small bar appears beside it: fill, line and width.
 - [Pen tool](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pen-tool.md) in Pen and brush tools: Click for a corner, drag for a curve, and press the first point to close the outline.
+- Alternative to [Laser cutter job setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/laser-cnc-and-embroidery-jobs/laser-cutter-job-setup.md) in Laser, CNC and embroidery jobs: Each line colour in the drawing gets a job: cut, score or engrave.

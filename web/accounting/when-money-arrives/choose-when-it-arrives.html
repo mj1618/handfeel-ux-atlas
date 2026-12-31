@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose when it arrives</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 48px 24px 32px; } main { max-width: 600px; margin: 0 auto; }
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+  .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+  .try { max-width: 600px; margin: 40px auto 0; padding-top: 16px; border-top: 1px solid var(--line); } .try .ui-label { color: var(--text-muted); font-weight: var(--fw-regular); }
+  @media (max-width: 639px) { body { padding: 20px 16px 24px; } .try { margin-top: 28px; } }
+  form { display: grid; gap: 24px; } .ui-choices--list .ui-choice { padding-block: 16px; align-items: flex-start; }
+  .ui-choice__text { flex: 1 1 auto; min-width: 0; } .ui-choice__text b { font-size: var(--fs-16); line-height: var(--lh-16); } .fee { margin-left: auto; white-space: nowrap; font-weight: var(--fw-medium); }
+  .ui-choice:has(:disabled) { color: var(--text-muted); cursor: default; } .fit { justify-self: start; margin-top: 4px; }
+  .foot { display: grid; gap: 12px; } .sent { display: grid; gap: 12px; justify-items: start; } .sent > .ui-icon { width: 32px; height: 32px; color: var(--good); }
+</style>
+</head>
+<body>
+<main>
+  <form id="form" novalidate>
+    <div><h1>Pay Northline Timber</h1><p class="ui-muted">Invoice 3318, due <span id="due">today</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="sum">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="sum" inputmode="decimal" value="2,480.00"></div></div>
+    <div><p class="ui-label" id="q">When should it arrive?</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="q" id="ways"></div></div>
+    <div class="foot"><div class="ui-spread"><span>You pay in total</span><b class="ui-num" id="total"></b></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay"></button></div>
+  </form>
+  <section class="sent" id="sent" hidden><i data-ui-icon="check-circle"></i><h1 id="done" tabindex="-1"></h1><p id="donewhen"></p><button class="ui-btn" id="more" type="button">Make another payment</button></section>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example times, not a promise from a bank.</footer>
+<div class="try ui-field"><label class="ui-label" for="clock">Try another time of day <output class="ui-num" id="ct"></output></label><input class="ui-range" type="range" id="clock" min="480" max="1380" step="5"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, TODAY = D.today();
+/* the bank's calendar: no payments at weekends and on public holidays */
+const OFF = { '2026-12-25': 'Christmas Day', '2026-12-28': 'a public holiday', '2027-01-01': 'New Year’s Day' };
+const banksOpen = d => d.getDay() % 6 !== 0 && !OFF[D.iso(d)], same = (a, b) => D.iso(a) === D.iso(b);
+/* n business days after d; a closed day counts from the next open one */
+const work = (d, n) => { while (n > 0 || !banksOpen(d)) { d = D.addDays(d, 1); if (banksOpen(d)) n--; } return d; };
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], YEAR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => WEEK[d.getDay()] + ' ' + d.getDate() + ' ' + YEAR[d.getMonth()], at = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(Math.floor(m) % 60).padStart(2, '0') + (m % 1440 < 720 ? ' am' : ' pm');
+const amount = s => { const v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? Math.round(v * 100) / 100 : 0; };
+/* writes only what changed, so nothing moves under the pointer and screen readers hear it once */
+const put = (s, text) => { const e = typeof s === 'string' ? $(s) : s; if (e.textContent !== text) e.textContent = text; };
+const S = ui.state, LIMIT = 5000; let now = S === 'after-cut-off' ? 16 * 60 + 25 : 14 * 60 + 40, today = S === 'weekend' ? D.fromIso('2026-12-12') : TODAY, own = null;
+const title = d => same(d, today) ? 'Today' : day(d), cap = s => s[0].toUpperCase() + s.slice(1);
+function ways() {
+  const sum = amount($('#sum').value), std = work(today, banksOpen(today) && now < 18 * 60 ? 1 : banksOpen(today) ? 2 : 1), sd = banksOpen(today) && now < 16 * 60, min = 16 * 60 - now;
+  return [
+    { id: 'std', on: std, t: title(std), s: 'Standard transfer', fee: 0, ok: true },
+    { id: 'same', on: today, t: 'Today by 6:00 pm', s: sd ? `Same-day transfer, if you pay by 4:00 pm${min <= 60 ? `, ${min} min left` : ''}` : banksOpen(today) ? `Same-day transfer closed at 4:00 pm. Open again ${day(work(today, 1))}` : `Same-day transfer is closed at the weekend. Open again ${day(work(today, 1))}`, fee: 3, ok: sd },
+    { id: 'now', on: today, t: 'In about a minute', s: sum > LIMIT ? `Instant transfer goes up to ${ui.money(LIMIT)}` : 'Instant transfer, day and night', fee: 7.5, ok: sum <= LIMIT }];
+}
+const W = $('#ways'); W.innerHTML = ways().map(w => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${w.id}"><span class="ui-choice__text"><b></b><span class="ui-small ui-muted"></span><span class="ui-badge ui-badge--accent fit" hidden>Cheapest that is on time</span></span><span class="fee ui-num"></span></label>`).join('');
+let pick = 'std';
+function draw() {
+  const list = ways(), sum = amount($('#sum').value), due = TODAY, best = list.filter(w => w.ok && D.iso(w.on) <= D.iso(due)).sort((a, b) => a.fee - b.fee)[0];
+  /* own choice stays as long as it is possible; otherwise the cheapest that is on time, else the cheapest */
+  pick = own && list.find(w => w.id === own).ok ? own : (best || list[0]).id; const p = list.find(w => w.id === pick);
+  list.forEach((w, i) => { const l = W.children[i], r = $('input', l); r.disabled = !w.ok; r.checked = w.id === pick; put($('b', l), w.t); put($('.ui-small', l), w.s); put($('.fee', l), w.fee ? '+ ' + ui.money(w.fee) : 'Free'); $('.fit', l).hidden = w !== best; });
+  put('#total', ui.money(sum ? sum + p.fee : 0)); put('#pay', sum ? `Pay ${ui.money(sum + p.fee)}` : 'Pay'); put('#ct', `${WEEK[today.getDay()]}, ${at(now)}`); $('#clock').value = now; return p;
+}
+W.addEventListener('change', e => { own = e.target.value; draw(); });
+$('#sum').addEventListener('input', draw); $('#sum').addEventListener('change', e => { const v = amount(e.target.value); if (v) ui.write(e.target, ui.money(v, '')); draw(); });
+$('#clock').addEventListener('input', e => { const was = pick; now = +e.target.value; draw(); if (pick !== was) { ui.settle($('#pay')); ui.say($(`input[value="${pick}"]`).closest('label').querySelector('b').textContent + ' is now chosen'); } });
+const done = p => { const sum = amount($('#sum').value); $('#form').hidden = true; $('#sent').hidden = false; put('#done', `${ui.money(sum)} paid to Northline Timber`); put('#donewhen', `Arrives ${p.id === 'std' ? p.t : p.t[0].toLowerCase() + p.t.slice(1)}. ${p.fee ? `The fee was ${ui.money(p.fee)}.` : 'No fee.'}`); };
+$('#form').addEventListener('submit', e => { e.preventDefault(); const p = draw(); if (!amount($('#sum').value)) { $('#sum').focus(); return ui.toast('Type an amount first', { kind: 'bad' }); } done(p); $('#done').focus(); });
+$('#more').onclick = () => { $('#form').hidden = false; $('#sent').hidden = true; $('#sum').focus(); };
+if (S === 'over-the-limit') $('#sum').value = '8,900.00'; if (S === 'weekend') put('#due', 'yesterday'); const p0 = draw(); if (S === 'paid') done(p0);
+</script>
+</body>
+</html>

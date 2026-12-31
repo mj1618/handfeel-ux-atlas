@@ -90,3 +90,4 @@ Counters, bars, sentence, then the three ways under each other. The bars keep al
 - [Ticket types with quantity buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/ticket-pickers/rows-with-counters.md): One row for each kind: who it is for, the price, and minus and plus. The total follows.
 - [Ticket wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md): Let someone compare plans or lengths, see the full price and choose or change one.
+- Alternative to [Market dates for a season](https://mj1618.github.io/handfeel-ux-atlas/index/types/exhibiting-at-fairs/choose-market-dates.md) in Exhibiting at fairs and markets: Press the Sundays you want on one page and apply for all of them at once.

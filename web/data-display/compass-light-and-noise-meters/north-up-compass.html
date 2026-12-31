@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North-up compass: the needle turns, the card stays</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.m { box-sizing: border-box; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; }
+.m > * { min-width: 0; }
+.m p, .m h2 { margin: 0; }
+.deg { font-size: clamp(64px, 9vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.deg small { font-size: .42em; font-weight: 500; letter-spacing: -.02em; margin-left: .3em; }
+.say { font-size: var(--fs-20); line-height: var(--lh-20); }
+.side { display: grid; gap: 20px; justify-items: start; }
+.hint { font-size: var(--fs-13); color: var(--text-muted); }
+.turn { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; }
+.turn:active { cursor: grabbing; }
+.turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 759px) { .m { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 28px; gap: 20px; align-content: start; } .side { gap: 14px; } }
+.dial { display: block; width: min(100%, 560px); margin: 0 auto; border-radius: 50%; }
+.dial text { font-family: var(--font-ui); text-anchor: middle; dominant-baseline: central; fill: var(--text); }
+.dial .ring { fill: var(--surface); stroke: var(--line); }
+.dial .t { stroke: var(--text-muted); stroke-width: 1; } .dial .T { stroke: var(--text); stroke-width: 2.4; }
+.dial .n { font-size: 13px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.dial .l { font-size: 30px; font-weight: 700; } .dial .N { fill: var(--bad); }
+@media (max-width: 759px) { .dial { width: min(100%, 340px); } }
+.needle { fill: var(--accent); } .needle2 { fill: var(--line-press); }
+.sun { fill: none; stroke: var(--c4); stroke-width: 9; stroke-linecap: round; opacity: .75; }
+.pin { fill: var(--text); } .dial .pinT { font-size: 13px; font-weight: 600; fill: var(--surface); }
+.marks { width: 100%; max-width: 420px; } .marks li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+.marks { list-style: none; margin: 0; padding: 0; } .no { width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--surface); font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+.marks input { border-color: transparent; padding-inline: 6px; } .marks input:hover { border-color: var(--line-press); }
+.key { display: inline-block; width: 22px; height: 8px; border-radius: 4px; background: var(--c4); margin-right: 8px; opacity: .75; }
+</style>
+</head>
+<body>
+<main class="m">
+  <h1 class="ui-sr">North-up compass</h1>
+  <svg class="dial turn" id="dial" viewBox="-200 -204 400 404">
+    <circle class="ring" r="180"/><path class="sun" id="sun"/><g id="card"></g><g id="pins"></g>
+    <g id="needle"><path class="needle" d="M0-172L15 0h-30z"/><path class="needle2" d="M0 96L15 0h-30z"/></g><circle r="6" fill="var(--surface)"/>
+  </svg>
+  <div class="side">
+    <p class="deg"><span id="num">64°</span><small id="word">NE</small></p>
+    <button class="ui-btn ui-btn--lg ui-btn--primary" id="add"><i data-ui-icon="map-pin"></i>Mark this direction</button>
+    <ul class="marks" id="list" aria-label="Marked directions"></ul>
+    <p class="hint"><span class="key"></span>Where the sun goes today, 5:45 am to 8:09 pm</p>
+    <p class="hint">Drag the needle to turn the phone, or press ← →</p>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape;
+const norm = (d) => ((d % 360) + 360) % 360, off = (a, b) => { const d = norm(a - b); return d > 180 ? d - 360 : d; };
+const WORDS = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], SHORT = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const point = (d) => Math.round(norm(d) / 45) % 8, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Turning the phone: drag, or the arrow keys. A real phone gives this number by its sensor. The picture follows a little later, like a real needle. */
+function turner(el, draw, opt = {}) {
+  let at = 0, to = 0, raf = 0;
+  const sign = opt.sign || -1, paint = () => { draw(norm(at), norm(to)); el.setAttribute('aria-valuenow', Math.round(norm(to)) % 360); el.setAttribute('aria-valuetext', `${Math.round(norm(to)) % 360} degrees, ${WORDS[point(to)].toLowerCase()}`); };
+  const tick = () => { const d = to - at; if (Math.abs(d) < .05) { at = to; raf = 0; paint(); return; } at += d * .22; paint(); raf = requestAnimationFrame(tick); };
+  const go = (v, now) => { to = v; if (now || still) { at = to; paint(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-label': opt.label || 'Direction the phone points' }).forEach(([k, v]) => el.setAttribute(k, v));
+  let last = null;
+  const angle = (e) => { const r = el.getBoundingClientRect(); return opt.flat ? e.clientX / opt.flat() : Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; last = angle(e); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', (e) => { if (last === null) return; const a = angle(e), d = opt.flat ? a - last : off(a, last); last = a; go(to + sign * d); });
+  ['pointerup', 'pointercancel'].forEach((n) => el.addEventListener(n, () => { last = null; }));
+  el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (e.shiftKey ? 15 : 3); if (n) { e.preventDefault(); go(to + n); } else if (e.key === 'Home') { e.preventDefault(); go(to + off(0, to)); } });
+  return { set: (v) => go(v, true), turnTo: (v) => go(to + off(v, to)), get value() { return norm(to); } };
+}
+const card = () => { let s = ''; for (let d = 0; d < 360; d += 3) { const big = d % 30 === 0; s += `<line class="${big ? 'T' : 't'}" y1="-178" y2="${big ? -160 : -169}" transform="rotate(${d})"/>`; if (big) s += `<text class="n" y="-143" transform="rotate(${d})">${d}</text>`; } return s + ['N', 'E', 'S', 'W'].map((l, i) => `<text class="l ${l}" y="-108" transform="rotate(${i * 90})">${l}</text>`).join(''); };
+const xy = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)].map((n) => n.toFixed(2)); };
+const arc = (from, to, r) => { const span = norm(to - from); return `M${xy(from, r)}A${r} ${r} 0 ${span > 180 ? 1 : 0} 1 ${xy(to, r)}`; };
+let marks = [], next = 1;
+$('#card').innerHTML = card(); $('#sun').setAttribute('d', arc(242, 118, 187));
+const t = turner($('#dial'), (h) => { $('#needle').setAttribute('transform', `rotate(${h})`); $('#num').textContent = `${Math.round(h) % 360}°`; $('#word').textContent = SHORT[point(h)]; }, { sign: 1 });
+const pins = () => { $('#pins').innerHTML = marks.map((m, i) => { const [x, y] = xy(m.d, 186); return `<circle class="pin" cx="${x}" cy="${y}" r="12"/><text class="pinT" x="${x}" y="${y}">${i + 1}</text>`; }).join(''); $$('.no').forEach((e, i) => { e.textContent = i + 1; }); $('#list').hidden = !marks.length; };
+function row(m) {
+  const li = document.createElement('li'); li.innerHTML = `<span class="no"></span><input class="ui-input" aria-label="Name of this direction" value="${esc(m.name)}" maxlength="40"><span class="ui-num">${m.d}° ${SHORT[point(m.d)]}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Remove ${esc(m.name)}">${ic('x', 'sm')}</button>`;
+  $('input', li).oninput = (e) => { m.name = e.target.value; };
+  $('button', li).onclick = () => { const i = marks.indexOf(m), after = li.nextElementSibling; marks.splice(i, 1); li.remove(); pins(); ($('button', after || $('#list').lastElementChild || document.createElement('i')) || $('#add')).focus();
+    ui.toast(`${m.name || 'Direction'} removed`, { action: 'Undo', onAction() { marks.splice(i, 0, m); $('#list').insertBefore(row(m), $('#list').children[i] || null); pins(); } }); };
+  return li;
+}
+$('#add').onclick = () => {
+  const d = Math.round(t.value) % 360, twin = marks.findIndex((m) => Math.abs(off(m.d, d)) < 2);
+  if (twin >= 0) { $$('#list input')[twin].focus(); ui.toast('This direction is already marked'); return; }
+  const m = { name: `Direction ${next++}`, d }; marks.push(m); const li = row(m); $('#list').append(li); pins(); const f = $('input', li); f.focus(); f.select();
+};
+document.addEventListener('ui:state', () => {
+  const s = ui.state, all = [['Front windows', 24], ['Meeting room windows', 152], ['Loading door', 296], ['Balcony', 68], ['Kitchen window', 205], ['Stairwell with the long window', 338]];
+  marks = all.slice(0, s === 'nothing-marked' ? 0 : s === 'six-marks' ? 6 : 2).map(([name, d]) => ({ name, d })); next = marks.length + 1; $('#list').replaceChildren(...marks.map(row)); t.set(64); pins();
+});
+</script>
+</body>
+</html>

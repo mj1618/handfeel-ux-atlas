@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loot window</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .v { min-height: 100dvh; display: flex; flex-direction: column; } .v-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 24px; min-height: 60px; border-bottom: 1px solid var(--line); } .v-head h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; } .v-head .end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.art { --h: var(--c1); display: block; width: 48px; height: 48px; flex: none; } .art .b { fill: var(--h); } .art .d { fill: color-mix(in oklab, var(--h) 60%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--h) 40%, var(--surface)); } .art .s { fill: none; stroke: var(--h); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--h) 60%, var(--text)); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.coin { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; } .coin .art { width: 1.25em; height: 1.25em; } .big { font-size: 20px; }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: 100%; min-width: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; } button.tile { cursor: pointer; } button.tile:hover { border-color: var(--text); } .tile .art { width: 68%; height: 68%; pointer-events: none; } .tile .n { position: absolute; right: 6px; bottom: 2px; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; } .tile.none { border-style: dashed; border-color: var(--line); background: none; } .tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); z-index: 1; }
+.ghost { position: fixed; z-index: 90; pointer-events: none; width: 72px; height: 72px; transform: translate(-50%, -50%); } .ghost .art { width: 100%; height: 100%; } .h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; } .face { display: block; }
+@media (max-width: 860px) { .v-head { padding: 8px 16px; min-height: 52px; } } @media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+body { background: color-mix(in oklab, var(--text) 78%, var(--surface)); } .room { position: relative; min-height: 100dvh; overflow: hidden; } .back { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chest { position: absolute; left: 25%; top: 58%; translate: -50% -50%; width: min(400px, 34vw); padding: 0; border: 0; border-radius: var(--r-lg); background: none; cursor: pointer; color: inherit; } .chest svg { display: block; width: 100%; } .chest:focus-visible { outline: 3px solid var(--on-strong); outline-offset: 6px; }
+.win { position: absolute; left: 48%; top: 50%; translate: 0 -50%; width: min(480px, 48%); max-height: calc(100dvh - 48px); display: flex; flex-direction: column; background: var(--surface-float); color: var(--text); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; } .win[hidden] { display: none; } .hd { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 20px; } .hd h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.list { list-style: none; margin: 0; padding: 0 8px; overflow: auto; min-height: 0; } .row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: 16px; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row b { font-weight: 600; } .row .ui-status { font-size: 13px; } .row .take { font-weight: 600; visibility: hidden; } .row:hover .take, .row:focus-visible .take { visibility: visible; } .row[aria-disabled="true"] { color: var(--text-muted); cursor: default; } .row[aria-disabled="true"] .take { visibility: visible; font-weight: 400; } .better { color: var(--good); font-size: 13px; font-weight: 600; display: block; }
+.ft { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px 16px; border-top: 1px solid var(--line); margin-top: 8px; } .ft p { margin: 0; } .none { padding: 24px 20px 32px; margin: 0; font-size: 16px; } .full { color: var(--bad); font-weight: 600; }
+@media (max-width: 860px) { .chest { left: 50%; top: 19%; width: min(56vw, 300px); } .win { left: 0; right: 0; top: auto; bottom: 0; translate: none; width: 100%; max-height: 66dvh; border-radius: var(--r-lg) var(--r-lg) 0 0; } .row .take { visibility: visible; } .ft { padding-bottom: 20px; } .ft .ui-kbd { display: none; } }
+</style>
+</head>
+<body>
+<main class="room">
+  <svg class="back" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h1200v760H0z" fill="oklch(0.36 0.03 260)"/><g fill="none" stroke="oklch(0.31 0.03 260)" stroke-width="5"><path d="M0 110h1200M0 220h1200M0 330h1200M0 440h1200M120 0v110M360 0v110M640 0v110M900 0v110M1100 0v110M240 110v110M500 110v110M780 110v110M1010 110v110M100 220v110M380 220v110M620 220v110M920 220v110M260 330v110M520 330v110M800 330v110M1060 330v110"/></g><path d="M0 500h1200v260H0z" fill="oklch(0.28 0.03 55)"/><path d="M0 500h1200v14H0z" fill="oklch(0.24 0.02 55)"/></svg>
+  <button class="chest" id="chest" aria-label="Old chest"></button>
+  <section class="win" id="win" role="dialog" aria-label="Old chest"><header class="hd"><h1>Old chest</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close" data-ui-key="escape"><i data-ui-icon="x"></i></button></header><ul class="list" id="list"></ul><footer class="ft" id="ft"><p id="bag" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="all" data-ui-key="e">Take all <kbd class="ui-kbd">E</kbd></button></footer></section>
+</main>
+<script>
+const ART = {
+  potion: '<path class="l" d="M26 14h12v10l11 18c5 9 0 14-7 14H22c-7 0-12-5-7-14l11-18z"/><path class="b" d="M19 36h26l4 6c5 9 0 14-7 14H22c-7 0-12-5-7-14z"/><path class="d" d="M24 7h16v8H24z"/>',
+  arrows: '<path class="t" d="M16 56V22M32 56V14M48 56V22"/><path class="b" d="M16 8l6 14H10zM32 2l6 14H26zM48 8l6 14H42z"/><path class="d" d="M12 48h8v8h-8zM28 48h8v8h-8zM44 48h8v8h-8z"/>',
+  sword: '<path class="l" d="M46 6h12v12L30 46l-12-12z"/><path class="b" d="M58 6v12L30 46l-6-6z"/><path class="d" d="M12 30l22 22-5 5L7 35zM14 44l6 6-9 9-6-6z"/>',
+  cloak: '<path class="b" d="M24 8h16l14 44c-14 7-30 7-44 0z"/><path class="d" d="M29 16h6l5 39H24z"/><circle class="l" cx="32" cy="14" r="5"/>',
+  ring: '<circle class="s" cx="32" cy="40" r="15"/><path class="d" d="M24 10h16l6 8-14 13-14-13z"/><path class="l" d="M27 13h10l3 5-8 8-8-8z"/>',
+  coin: '<circle class="b" cx="32" cy="32" r="26"/><circle class="t" cx="32" cy="32" r="18"/><path class="l" d="M27 22h10v20H27z"/>',
+  iron: '<path class="b" d="M16 24h32l10 22H6z"/><path class="l" d="M20 16h24l4 8H16z"/><path class="d" d="M6 46h52v6H6z"/>',
+  gem: '<path class="b" d="M18 10h28l12 16-26 30L6 26z"/><path class="l" d="M18 10h28l-7 16H25z"/><path class="d" d="M25 26h14l-7 30z"/>',
+  herb: '<path class="t" d="M32 58V24"/><path class="b" d="M32 34C16 34 10 24 10 12c14 0 22 8 22 22zM32 44c14 0 21-8 21-20-14 0-21 8-21 20z"/>',
+  leather: '<path class="b" d="M14 10l10 6h16l10-6 4 12-6 8 6 14-8 10-10-5h-8l-10 5-8-10 6-14-6-8z"/><path class="t" d="M26 26c4 4 8 4 12 0"/>',
+  torch: '<path class="d" d="M28 30h9l-2 30h-5z"/><path class="b" d="M32 2c4 8 13 12 13 21a12.500 12.500 0 0 1-25 0C20 16 26 14 32 2z"/><path class="l" d="M32 16c2 5 6 6 6 11a6 6 0 0 1-12 0c0-4 4-6 6-11z"/>',
+  honey: '<path class="l" d="M14 20h36v30c0 5-4 8-8 8H22c-4 0-8-3-8-8z"/><path class="b" d="M14 32c8-5 14 5 22 0 6-4 10-2 14 0v18c0 5-4 8-8 8H22c-4 0-8-3-8-8z"/><path class="d" d="M12 10h40v10H12z"/>',
+  string: '<path class="s" d="M14 20c8-14 32-10 30 4S14 34 16 44s26 12 34-2"/><circle class="d" cx="50" cy="40" r="4"/>',
+  bow: '<path class="s" d="M14 8C44 8 56 20 56 50"/><path class="t" d="M14 8 56 50M14 50 44 20M36 19h9v9"/><path class="d" d="M10 46h8v8l-6 2-4-4z"/>',
+  shield: '<path class="b" d="M10 12l22-6 22 6v20c0 14-10 22-22 28C20 54 10 46 10 32z"/><path class="l" d="M32 12v41c-9-5-16-11-16-21V17z"/><circle class="d" cx="32" cy="30" r="6"/>',
+  boot: '<path class="b" d="M20 8h18v26l14 7c4 2 6 5 6 9H20z"/><path class="d" d="M20 48h38v7H20z"/><path class="l" d="M20 8h18v7H20z"/>',
+  helm: '<path class="b" d="M10 40C10 20 18 10 32 10s22 10 22 30v12H10z"/><path class="d" d="M18 34h28v8H36v12h-8V42H18z"/><path class="l" d="M29 6h6v22h-6z"/>',
+  glove: '<path class="b" d="M20 44 11 32c3-5 7-4 9 0l2 3V15c2-4 6-4 7 0v12-16c2-4 6-4 7 0v16-13c2-4 6-4 7 0v15-7c2-4 6-3 6 1v14c0 5-2 7-4 10v3H20z"/><path class="d" d="M19 47h28v10H19z"/>'
+};
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, sum = (l) => l.reduce((a, b) => a + b, 0);
+/* id: name, picture, colour, usual price, piles? */
+const ITEM = Object.fromEntries([['potion', 'Healing potion', 'potion', '--c2', 12, 1], ['mint', 'Mint', 'herb', '--c3', 3, 1], ['arrows', 'Arrows', 'arrows', '--c5', 2, 1], ['iron', 'Iron bar', 'iron', '--text-muted', 14, 1], ['leather', 'Leather', 'leather', '--c4', 8, 1], ['torch', 'Torch', 'torch', '--c2', 4, 1], ['honey', 'Honey', 'honey', '--c4', 9, 1], ['string', 'String', 'string', '--c6', 2, 1], ['sword', 'Short sword', 'sword', '--text-muted', 60], ['longbow', 'Hunter’s longbow', 'bow', '--c1', 90], ['ash', 'Ash bow', 'bow', '--c4', 45], ['shield', 'Round shield', 'shield', '--c2', 50], ['cloak', 'Night cloak', 'cloak', '--c5', 75], ['boots', 'Deer boots', 'boot', '--c4', 40], ['helm', 'Iron helmet', 'helm', '--text-muted', 55], ['ring', 'Copper ring', 'ring', '--c2', 35], ['gem', 'Blue gem', 'gem', '--c1', 120], ['gloves', 'Climbing gloves', 'glove', '--c5', 30]].map(([id, n, a, c, p, pile]) => [id, { id, n, a, c, p, pile: !!pile }]));
+const pic = (a, c, cls = '') => `<svg class="art ${cls}" style="--h:var(${c})" viewBox="0 0 64 64" aria-hidden="true">${ART[a]}</svg>`, art = (id) => pic(ITEM[id].a, ITEM[id].c), coin = (n, cls = '') => `<span class="coin ${cls}">${pic('coin', '--c4')}<span>${n}<span class="ui-sr"> coins</span></span></span>`, nx = (id, n) => (n > 1 ? `${n} × ${ITEM[id].n}` : ITEM[id].n);
+const stepper = (id, max, v = 1, label = 'How many') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="1" max="${max}" value="${v}" aria-label="${label}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More">${ui.icon('plus', 'sm')}</button></div>`;
+const MAX = 20, S = ui.state; let coins = 340, better = ['cloak'], open = true, note = '';
+let bag = [['potion', 3], ['mint', 6], ['ash', 1], ['torch', 2], ['leather', 4], ['helm', 1], ['shield', 1], ['boots', 1]], other = S === 'bag-full' ? 11 : 4;
+/* the order is: coins, then the most valuable */
+let box = S === 'empty-chest' ? [] : S === 'one-thing' ? [['ring', 1]] : [['coin', 46], ['cloak', 1], ['sword', 1], ['iron', 3], ['potion', 2], ['arrows', 12]];
+const used = () => bag.length + other, fits = ([id]) => id === 'coin' || (ITEM[id].pile && bag.some((b) => b[0] === id)) || used() < MAX;
+const label = ([id, n]) => (id === 'coin' ? `${n} coins` : nx(id, n));
+function chest() { const full = box.length; $('#chest').innerHTML = `<svg viewBox="0 0 320 260" aria-hidden="true"><ellipse cx="160" cy="236" rx="150" ry="16" fill="oklch(0.2 0.02 55)"/><path d="${open ? 'M40 110 28 40c44-34 220-34 264 0l-12 70z' : 'M30 132c0-70 40-84 130-84s130 14 130 84z'}" fill="oklch(0.44 0.09 50)"/>${open ? `<path d="M52 104 44 50c40-24 192-24 232 0l-8 54z" fill="oklch(0.27 0.05 45)"/>${full ? '<path d="M44 128c20-34 60-30 80-26 24-22 60-16 74 2 30-8 64-2 78 24z" fill="oklch(0.82 0.15 88)"/><circle cx="118" cy="112" r="9" fill="oklch(0.92 0.12 95)"/><circle cx="196" cy="114" r="8" fill="oklch(0.92 0.12 95)"/>' : ''}` : ''}<path d="M30 124h260v104H30z" fill="oklch(0.52 0.1 52)"/><path d="M30 124h260v14H30zM30 214h260v14H30z" fill="oklch(0.42 0.09 48)"/><path d="M58 124h22v104H58zM240 124h22v104h-22z" fill="oklch(0.62 0.03 250)"/><path d="M142 118h36v44l-18 12-18-12z" fill="oklch(0.7 0.03 250)"/><circle cx="160" cy="142" r="6" fill="oklch(0.25 0.02 250)"/></svg>`; }
+function draw(at) {
+  chest(); $('#win').hidden = !open; $('#chest').setAttribute('aria-label', `Old chest, ${open ? 'open' : box.length ? `closed, ${many(box.length, 'thing')} inside` : 'empty'}`);
+  $('#list').innerHTML = box.map((b, i) => { const ok = fits(b), id = b[0]; return `<li><button class="row" data-i="${i}" ${ok ? '' : 'aria-disabled="true"'}>${id === 'coin' ? pic('coin', '--c4') : art(id)}<span><b>${label(b)}</b>${better.includes(id) ? '<span class="better">Better than yours</span>' : ''}</span><span class="take">${ok ? 'Take' : 'No room'}</span></button></li>`; }).join('') || '<li class="none">Nothing left in here.</li>';
+  const full = used() >= MAX; $('#bag').innerHTML = note || `<span class="${full ? 'full' : 'ui-muted'}">Bag ${used()} of ${MAX}${full ? ', full' : ''}</span>`; $('#all').hidden = !box.some(fits); if (at !== undefined) ($$('.row')[Math.min(at, box.length - 1)] || $('#shut')).focus();
+}
+const keep = () => { const o = [box.map((b) => [...b]), bag.map((b) => [...b]), coins]; return () => { [box, bag, coins] = o; open = true; note = ''; draw(0); }; };
+function add([id, n]) { if (id === 'coin') { coins += n; return; } const p = ITEM[id].pile && bag.find((b) => b[0] === id); if (p) p[1] += n; else bag.push([id, n]); }
+function take(i) { const b = box[i]; if (!b) return; if (!fits(b)) { ui.toast('Your bag is full. Things you already have a pile of still fit'); return; } add(b); box.splice(i, 1); note = `<b>${label(b)}</b> taken`; ui.settle($('#list'), 180); draw(i); note = ''; }
+function all() { const back = keep(), left = [], got = []; for (const b of box) (fits(b) ? (add(b), got) : left).push(b); box = left; if (left.length) { draw(0); ui.toast(`${many(got.length, 'thing')} taken, ${left.length} still in the chest. Your bag is full`, { action: 'Undo', onAction: back }); } else { open = false; draw(); $('#chest').focus(); ui.toast(`${got.length > 3 ? `${got.length} things` : got.map(label).join(', ')} taken`, { action: 'Undo', onAction: back }); } }
+$('#list').addEventListener('click', (e) => { const r = e.target.closest('.row'); if (r) take(+r.dataset.i); }); $('#all').addEventListener('click', all);
+$('#shut').addEventListener('click', () => { open = false; draw(); $('#chest').focus(); }); $('#chest').addEventListener('click', () => { open = !open; draw(open ? 0 : undefined); });
+$('#win').addEventListener('keydown', (e) => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key], r = $$('.row'), i = r.indexOf(document.activeElement); if (k) { e.preventDefault(); r[Math.max(0, Math.min(r.length - 1, i + k))]?.focus(); } });
+if (S === 'closed') open = false; draw();
+</script>
+</body>
+</html>

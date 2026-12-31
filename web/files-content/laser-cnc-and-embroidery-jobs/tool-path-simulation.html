@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool path simulation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.play{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.play .grow{flex:1;min-width:0;margin:0 6px}
+.play .t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wood{position:relative;overflow:hidden;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.clamp{position:absolute;border:0;padding:0;border-radius:4px;background:rgb(72 78 88);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .25);cursor:grab;touch-action:none}
+.clamp::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:rgb(196 200 206)}
+.clamp::after{content:"";position:absolute;inset:-10px}
+.clamp.hit{background:rgb(200 34 44)}
+.clamp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tl{position:relative;height:44px;cursor:pointer;touch-action:none;outline:none;display:flex;gap:2px;align-items:center;user-select:none;-webkit-user-select:none}
+.tl i{height:12px;background:var(--line-field);position:relative;overflow:hidden}.tl i:first-child{border-radius:6px 0 0 6px}.tl i:nth-child(3){border-radius:0 6px 6px 0}
+.tl i b{position:absolute;inset:0;background:var(--primary);transform-origin:left}
+.tl .knob{position:absolute;width:20px;height:20px;border-radius:50%;margin-left:-10px;background:var(--primary);box-shadow:0 0 0 2px var(--surface-2),0 0 0 3px var(--primary);top:12px}
+.tl .hitmark{position:absolute;width:4px;margin-left:-2px;top:8px;height:28px;background:var(--bad);border-radius:2px;box-shadow:0 0 0 2px var(--surface-2)}
+.tl:focus-visible .knob{outline:2px solid var(--accent);outline-offset:5px}
+.steps{list-style:none;margin:0 0 20px;padding:0}
+.steps button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:56px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;font:inherit;color:inherit;cursor:pointer}
+.steps button:hover{background:var(--wash-1)}.steps small{display:block;color:var(--text-muted);font-size:var(--fs-13)}
+.steps [aria-current] b{font-weight:600}.steps b{font-weight:400}
+.ring{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-field);background:conic-gradient(var(--primary) calc(var(--p)*360deg),transparent 0)}
+#msg .ui-alert{margin-bottom:20px}
+@media(max-width:860px){.stage{margin:0 -16px;border-radius:0}.wood{border-radius:0}}
+@media(max-width:640px){.play{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}.play .grow{order:-1;flex:1 0 100%}.play .ui-segment{margin-left:auto}}
+#see{padding:3px 2px;margin:-3px -2px}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Oak sign, Northside Coffee</h1><button class="ui-btn ui-btn--primary" id="send">Send to mill</button></div>
+<div class="grid">
+<section class="stage" aria-label="Simulation"><div class="wood" id="wood"><canvas id="cv" role="img" aria-label="The board from above, carved up to the chosen moment"></canvas></div>
+<div class="play"><button class="ui-btn ui-btn--icon ui-btn--lg" id="play" aria-label="Play" data-ui-key="space"><i data-ui-icon="play"></i></button>
+<div class="grow"><div class="tl" id="tl" role="slider" tabindex="0" aria-label="Time in the job"></div></div>
+<span class="t" id="time"></span>
+<span class="ui-segment" role="group" aria-label="Speed" id="speed"><button aria-pressed="false" data-value="10">10×</button><button aria-pressed="true" data-value="60">60×</button><button aria-pressed="false" data-value="200">200×</button></span></div></section>
+<aside><div id="msg" aria-live="polite"></div>
+<div class="ui-heading"><h2>Steps</h2><span class="ui-muted ui-small" id="held"></span></div>
+<ol class="steps" id="steps"></ol></aside></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+const W=320,H=200,Q=2,GW=W*Q,GH=H*Q,THICK=18;
+const OP=[{n:'Clear the cup',tool:'6 mm cutter, 4 mm deep',d:6,feed:5.200},{n:'Carve the letters',tool:'3 mm cutter, 2 mm deep',d:3,feed:3.400},{n:'Cut out the sign',tool:'6 mm cutter, 3 rounds, 18 mm deep',d:6,feed:5.600}];
+/* the path: x, y, depth, step. A point with depth 0 travels above the wood */
+const pt=[],put=(x,y,z,o)=>{const l=pt.at(-1);if(l&&z&&l.z===z&&l.o===o){const d=Math.hypot(x-l.x,y-l.y),n=Math.max(1,Math.round(d/.8));for(let i=1;i<=n;i++)pt.push({x:l.x+(x-l.x)*i/n,y:l.y+(y-l.y)*i/n,z,o})}else pt.push({x,y,z,o})};
+{const c=px,m=new DOMMatrix().translate(166,62).scale(1.900),P=new Path2D;P.addPath(new Path2D('M-21 -8H15V3A15 15 0 0 1 0 18H-6A15 15 0 0 1-21 3ZM-25 22H19V24A3 3 0 0 1 16 27H-22A3 3 0 0 1-25 24Z'),m);
+ const H1=new Path2D;H1.addPath(new Path2D('M15 -4h3.500a6 6 0 0 1 0 12h-5'),m);
+ for(let y=40;y<120;y+=2.200){let on=0,x0;const row=[];for(let x=100;x<220;x+=.5){const i=['-3','3'].every(d=>c.isPointInPath(P,x+ +d,y)&&c.isPointInPath(P,x,y+ +d*.75));if(i&&!on){x0=x;on=1}if(!i&&on){row.push([x0,x]);on=0}}
+  for(const[a,b]of row){const l=pt.at(-1),near=l&&l.z&&Math.abs(l.y-y)<3&&Math.min(Math.abs(l.x-a),Math.abs(l.x-b))<9,f=l&&Math.abs(l.x-b)<Math.abs(l.x-a);if(!near)put(f?b:a,y,0,0);put(f?b:a,y,4,0);put(f?a:b,y,4,0)}}
+ const hx=t=>[166+1.9*18.5+Math.cos(t)*11.4,62+1.9*2+Math.sin(t)*11.4];put(166+1.9*15,62-1.9*4,0,0);put(166+1.9*15,62-1.9*4,4,0);for(let t=-1.570;t<=1.580;t+=.15)put(...hx(t),4,0);put(166+1.9*13.5,62+1.9*8,4,0);
+ /* steam */[-9,-1,7].forEach(x=>{const X=166+1.9*x;put(X,36,0,0);put(X,36,4,0);for(let i=1;i<=10;i++)put(X+Math.sin(i*.63)*2,36-i*1.200,4,0)})}
+const FONT={N:[[0,1,0,0,.7,1,.7,0]],O:[[.35,0,.1,.12,0,.5,.1,.88,.35,1,.6,.88,.7,.5,.6,.12,.35,0]],R:[[0,1,0,0,.4,0,.62,.12,.62,.38,.4,.5,0,.5],[.35,.5,.68,1]],T:[[0,0,.7,0],[.35,0,.35,1]],H:[[0,0,0,1],[.68,0,.68,1],[0,.5,.68,.5]],S:[[.62,.14,.4,0,.15,.03,.02,.22,.14,.42,.5,.55,.64,.75,.5,.97,.2,1,0,.86]],I:[[.1,0,.1,1]],D:[[0,0,0,1,.35,1,.6,.82,.68,.5,.6,.18,.35,0,0,0]],E:[[.6,0,0,0,0,1,.6,1],[0,.48,.5,.48]]};
+{let x=68;for(const ch of'NORTHSIDE'){for(const s of FONT[ch]){for(let i=0;i<s.length;i+=2){const X=x+s[i]*21,Y=138+s[i+1]*24;if(!i)put(X,Y,0,1);put(X,Y,2,1)}}x+=ch==='I'?11:23.500}}
+{const a=17,b=W-17,c=14,d=H-14,r=14;for(const z of[6,12,18]){const L=[];const arc=(cx,cy,s)=>{for(let i=0;i<=8;i++){const t=s+i/8*Math.PI/2;L.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}};L.push([160,c]);arc(b-r,c+r,-Math.PI/2);arc(b-r,d-r,0);arc(a+r,d-r,Math.PI/2);arc(a+r,c+r,Math.PI);L.push([160,c]);if(z===6)put(160,c,0,2);for(const p of L)put(...p,z,2)}}
+/* time of every point, in seconds */
+let T=0;pt.forEach((p,i)=>{const q=pt[i-1];if(q)T+=p.z&&q.o===p.o?Math.hypot(p.x-q.x,p.y-q.y)/OP[p.o].feed+(p.z!==q.z?3:0):2+Math.hypot(p.x-q.x,p.y-q.y)/40+(q.o!==p.o?60:0);p.t=T});
+OP.forEach((o,i)=>{const k=pt.filter(p=>p.o===i);o.a=i?OP[i-1].b:0;o.b=k.at(-1).t});
+const START=()=>[{x:-8,y:92,w:36,h:16,n:'Left'},{x:308,y:92,w:36,h:16,n:'Right'},{x:80,y:-26,w:16,h:36,n:'Top left'},{x:228,y:-26,w:16,h:36,n:'Top right'}];
+START.home=null;
+let clamps=START(),t=0,bad=null,play=false,speed=60,last=0,ran=0;
+const hits=(c,p)=>{const r=OP[p.o].d/2;return p.z&&p.x>c.x-r&&p.x<c.x+c.w+r&&p.y>c.y-r&&p.y<c.y+c.h+r};
+const holds=c=>Math.min(c.x+c.w,W)-Math.max(c.x,0)>=8&&Math.min(c.y+c.h,H)-Math.max(c.y,0)>=8;
+function test(){bad=null;for(const p of pt){const c=clamps.find(c=>hits(c,p));if(c){bad={t:p.t,c,o:p.o};break}}}
+const hgt=new Float32Array(GW*GH),img=new ImageData(GW,GH),off=document.createElement('canvas');off.width=GW;off.height=GH;let done=0;
+function carve(){let i=done;if(!i||pt[i-1].t>t){hgt.fill(0);i=0}for(;i<pt.length&&pt[i].t<=t;i++){const p=pt[i];if(!p.z)continue;const r=OP[p.o].d/2*Q,X=p.x*Q,Y=p.y*Q;for(let y=Math.max(0,Math.ceil(Y-r));y<=Math.min(GH-1,Y+r);y++){const w=Math.sqrt(r*r-(y-Y)**2);for(let x=Math.max(0,Math.ceil(X-w));x<=Math.min(GW-1,X+w);x++){const k=y*GW+x;if(hgt[k]<p.z)hgt[k]=p.z}}}
+ done=i;const d=img.data;for(let y=0,k=0;y<GH;y++)for(let x=0;x<GW;x++,k++){const z=hgt[k],grain=Math.sin(y*.21+Math.sin(x*.012+y*.03)*2.200)*5+Math.sin(y*.9+x*.01)*3;let l=1-z/THICK*.55;if(x&&y){const s=hgt[k-1]+hgt[k-GW]-2*z;l+=clamp(s,-6,6)*.045}
+  const q=k*4,thru=z>=THICK;d[q]=thru?52:(206+grain)*l;d[q+1]=thru?54:(164+grain)*l;d[q+2]=thru?58:(112+grain*.8)*l;d[q+3]=255}
+ off.getContext('2d').putImageData(img,0,0)}
+const cv=$('#cv');let sc=1;const PAD=14;
+const B=board(cv,(c,w,h)=>{sc=w/(W+PAD*2);carve();c.save();c.scale(sc,sc);c.translate(PAD,PAD);c.imageSmoothingQuality='high';c.drawImage(off,0,0,W,H);
+ const i=Math.max(0,Math.min(done,pt.length)-1),p=pt[i];
+ /* the rest of the step, as a thin line */
+ c.strokeStyle='rgb(40 26 16 / .55)';c.lineWidth=.5;c.beginPath();for(let k=i;k<pt.length&&pt[k].o===p.o;k++)pt[k].z?c.lineTo(pt[k].x,pt[k].y):c.moveTo(pt[k].x,pt[k].y);c.stroke();
+ const hit=bad&&Math.abs(t-bad.t)<.6,r=OP[p.o].d/2;if(t<T){c.fillStyle=hit?'rgb(200 34 44)':'rgb(245 246 248)';c.strokeStyle=hit?'rgb(255 255 255)':'rgb(30 34 40)';c.lineWidth=1;c.beginPath();c.arc(p.x,p.y,r+1.500,0,TAU);c.fill();c.stroke();if(hit){c.strokeStyle='rgb(200 34 44)';c.lineWidth=1.500;c.beginPath();c.arc(p.x,p.y,13,0,TAU);c.stroke()}}
+ c.restore()},()=>(H+PAD*2)/(W+PAD*2));
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function boxes(){$$('.clamp').forEach(b=>b.remove());clamps.forEach((c,i)=>{const b=document.createElement('button');b.className='clamp';b.dataset.i=i;$('#wood').append(b)});seat()}
+function seat(){sc=cv.clientWidth/(W+PAD*2);$$('.clamp').forEach((b,i)=>{const c=clamps[i];b.style.cssText=`left:${(c.x+PAD)*sc}px;top:${(c.y+PAD)*sc}px;width:${c.w*sc}px;height:${c.h*sc}px`;b.classList.toggle('hit',bad?.c===c);b.setAttribute('aria-label',`${c.n} clamp${bad?.c===c?', in the way of the cutter':''}. Arrow keys move it.`)})}
+new ResizeObserver(seat).observe(cv);
+$('#tl').innerHTML=OP.map(o=>`<i style="flex:${o.b-o.a} 1 0"><b></b></i>`).join('')+'<span class="hitmark" id="hm" hidden></span><span class="knob"></span>';
+$('#steps').innerHTML=OP.map((o,i)=>`<li><button data-o="${i}"><span class="ring"></span><span><b>${o.n}</b><small>${o.tool}</small></span><span class="ui-num ui-muted">${mmss(o.b-o.a)}</span></button></li>`).join('');
+function tick(){const o=OP.findIndex(o=>t<=o.b+.01);$$('#tl i b').forEach((b,i)=>b.style.transform=`scaleX(${clamp((t-OP[i].a)/(OP[i].b-OP[i].a),0,1)})`);$('#tl .knob').style.left=t/T*100+'%';$('#time').textContent=`${mmss(t)} of ${mmss(T)}`;
+ const s=$('#tl');s.setAttribute('aria-valuemin',0);s.setAttribute('aria-valuemax',Math.round(T));s.setAttribute('aria-valuenow',Math.round(t));s.setAttribute('aria-valuetext',`${mmss(t)}, ${OP[o].n}`);
+ $$('#steps button').forEach((b,i)=>{i===o?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');$('.ring',b).style.setProperty('--p',clamp((t-OP[i].a)/(OP[i].b-OP[i].a),0,1))});B.again()}
+function verdict(){const n=clamps.filter(holds).length,h=$('#hm');h.hidden=!bad;if(bad)h.style.left=bad.t/T*100+'%';$('#held').textContent=`Held by ${n} clamp${n===1?'':'s'}`;
+ const html=bad?`<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Cutter hits the ${bad.c.n.toLowerCase()} clamp</p><p>At <button class="ui-link" id="see">${mmss(bad.t)}</button>, in “${OP[bad.o].n}”.</p></div><button class="ui-btn ui-btn--sm" id="fix">Move clamp</button></div>`:n<2?`<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The board can move</p><p>Put at least 2 clamps on it.</p></div></div>`:`<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Nothing in the way</p><p>The whole job runs clear of all clamps.</p></div></div>`;
+ if($('#msg').dataset.h!==html){$('#msg').innerHTML=html;$('#msg').dataset.h=html}$('#send').disabled=!!bad||n<2;seat()}
+const seek=s=>{t=clamp(s,0,T);tick()};
+function run(on){play=on&&t<T;$('#play').innerHTML=ui.icon(play?'pause':'play');$('#play').setAttribute('aria-label',play?'Pause':'Play');cancelAnimationFrame(ran);if(play){last=performance.now();ran=requestAnimationFrame(step)}}
+function step(n){const was=t;let nx=t+Math.min(100,n-last)/1000*speed;last=n;if(bad&&was<bad.t&&nx>=bad.t){seek(bad.t+.01);run(false);ui.say('Stopped: the cutter hits a clamp');return}seek(nx);if(t>=T)run(false);else ran=requestAnimationFrame(step)}
+$('#play').onclick=()=>{if(!play&&t>=T)t=0;run(!play)};
+$('#speed').addEventListener('ui:change',e=>speed=+e.detail.value);
+const L=$('#tl'),from=e=>{const r=L.getBoundingClientRect(),s=clamp((e.clientX-r.left)/r.width,0,1)*T;seek(bad&&Math.abs(s-bad.t)<T*.012?bad.t+.01:s)};
+L.addEventListener('pointerdown',e=>{run(false);L.setPointerCapture(e.pointerId);from(e)});L.addEventListener('pointermove',e=>{if(L.hasPointerCapture(e.pointerId))from(e)});
+L.addEventListener('keydown',e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:60,PageDown:-60}[e.key];if(d)seek(t+d);else if(e.key==='Home')seek(0);else if(e.key==='End')seek(T);else return;run(false);e.preventDefault()});
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){run(false);seek(OP[b.dataset.o].a+.1)}});
+$('#msg').addEventListener('click',e=>{if(e.target.id==='see'){run(false);seek(bad.t+.01)}if(e.target.id==='fix'){const c=bad.c,b=bad.t;const s=START()[clamps.indexOf(c)];Object.assign(c,s);if(c.n==='Left')c.x=-24;test();verdict();B.again();$('#play').focus();ui.say('Clamp moved. '+(bad?'Another one is in the way':'Nothing in the way'))}});
+$('#wood').addEventListener('pointerdown',e=>{const b=e.target.closest('.clamp');if(!b)return;const c=clamps[b.dataset.i],x=e.clientX,y=e.clientY,X=c.x,Y=c.y;b.setPointerCapture(e.pointerId);b.onpointermove=m=>{c.x=clamp(X+(m.clientX-x)/sc,-32,W-4);c.y=clamp(Y+(m.clientY-y)/sc,-32,H-4);test();verdict();B.again()};b.onpointerup=b.onpointercancel=()=>{b.onpointermove=null}});
+$('#wood').addEventListener('keydown',e=>{const b=e.target.closest('.clamp'),d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(!b||!d)return;e.preventDefault();const c=clamps[b.dataset.i];c.x=clamp(c.x+d[0],-32,W-4);c.y=clamp(c.y+d[1],-32,H-4);test();verdict();B.again()});
+$('#send').onclick=()=>ui.toast('Sent to the mill. Fit the 6 mm cutter first.');
+document.addEventListener('ui:state',()=>{const s=ui.state;run(false);clamps=START();boxes();if(s==='all-clear'||s==='finished'||s==='carving-letters')clamps[0].x=-24;if(s==='not-held'){clamps[0].x=-31;clamps[1].x=W-5;clamps[2].y=-31}
+ test();verdict();seek(s==='all-clear'?OP[2].a+(OP[2].b-OP[2].a)*.55:s==='finished'?T:s==='carving-letters'?OP[1].a+(OP[1].b-OP[1].a)*.6:s==='not-held'?0:bad.t+.01)});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lease abstract: a long lease on one page, each line with its clause</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-10); align-items: start; } .main { display: grid; gap: var(--sp-8); min-width: 0; }
+  .next h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .next { display: grid; gap: var(--sp-2); justify-items: start; }
+  .grp { display: grid; } .grp h2 { padding-bottom: var(--sp-2); border-bottom: 1px solid var(--text); }
+  .row { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: baseline; width: 100%; padding: 10px var(--sp-2); margin: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-pressed="true"] { background: var(--wash-accent); }
+  .row .k { color: var(--text-muted); } .row .v { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row .v small { display: block; font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); } .row .c { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-press); } .row .gap { font-weight: 400; }
+  .src { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); } .src blockquote { margin: 0; padding: var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); font-size: var(--fs-14); line-height: 1.6; } .src .old { text-decoration: line-through; color: var(--text-muted); }
+  .src h2 { font-size: var(--fs-16); line-height: 24px; } .fix { display: grid; gap: var(--sp-2); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols > .src { display: none; } .ui-dialog .src { position: static; border: 0; padding: 0; } .row { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; min-height: 56px; } .row .v { grid-column: 1; grid-row: 2; } .row .c { grid-column: 2; grid-row: 1 / 3; align-self: center; } .ui-pagehead__actions { width: 100%; order: 3; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Foundry Road showroom</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print one page</button></div><p class="ui-pagehead__lead">Lease of Unit 4, 118 Foundry Road, in short</p></header>
+  <div class="cols"><div class="main"><section class="next" id="next"></section><div id="groups" class="main"></div></div><aside class="src" id="src" aria-live="polite" aria-label="In the lease"></aside></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example lease, not legal advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="In the lease"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><div class="src" id="src2"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* key, name, value, small line, clause, page, words of the lease, what it means, older words */
+const ROWS = {
+  'Dates': [
+    ['term', 'Runs', '1 July 2023 to 30 June 2028', '5 years', '2.1', 6, 'The Term is five (5) years, commencing on 1 July 2023 and expiring at midnight on 30 June 2028.', ''],
+    ['leave', 'Leave early', 'On 30 June 2027, if you say so by 31 January 2027', 'Costs 3 months of rent', '4.3', 9, 'The Tenant may end this Lease on 30 June 2027 (the Break Date) by written notice given to the Landlord not later than 31 January 2027 and paying, on or before the Break Date, an amount equal to three (3) months’ Rent.', 'Send the notice by registered post or courier. Email does not count (clause 24.2).'],
+    ['stay', 'Stay longer', '5 more years, if you ask between 1 October and 31 December 2027', '', '4.1', 8, 'The Tenant may renew this Lease for one further term of five (5) years by written notice given not earlier than nine (9) months and not later than six (6) months before the Expiry Date.', 'You lose this right if rent is late on the day you ask.']],
+  'Money': [
+    ['rent', 'Rent now', '$8,766.98 a month, plus GST', 'Paid on the 1st, one month ahead', '5.1', 11, 'The Tenant must pay the Rent by equal monthly instalments in advance on the first day of each month without deduction.', ''],
+    ['review', 'Rent goes up', 'Each 1 July, by the consumer price index', 'Never down', '6.2', 13, 'On each Review Date the Rent is varied by the percentage change in the Index over the preceding twelve months. The Rent will not fall below the Rent payable immediately before the Review Date.', 'So far 3.6% in 2024, 2.4% in 2025 and 3.3% in 2026.'],
+    ['costs', 'Shared costs', '18% of rates, insurance and cleaning', 'About $1,140 a month', '7.4', 16, 'The Tenant must pay the Tenant’s Proportion, being eighteen per cent (18%), of the Outgoings within fourteen (14) days of a statement.', 'The landlord must send a yearly statement by 30 September.'],
+    ['bond', 'Security', 'Bank guarantee of $24,000', '', '19.1', 41, 'The Tenant must maintain in favour of the Landlord an unconditional bank guarantee in the sum of $24,000 until three (3) months after the Expiry Date.', '']],
+  'What you must do': [
+    ['ins', 'Insure', 'Public liability of $20 million', 'Send the certificate each year by 1 July', '12.1', 27, 'The Tenant must effect and maintain public liability insurance for not less than $20,000,000 for any one claim and produce a certificate of currency on each anniversary of the Commencement Date.', ''],
+    ['air', 'Service', 'Air conditioning, twice a year', '', '9.4', 21, 'The Tenant must at its cost cause the air conditioning exclusively serving the Premises to be serviced by a qualified contractor at intervals not exceeding six (6) months.', 'The lease does not say who pays for a new unit.'],
+    ['good', 'When you leave', 'Take out your fittings and repaint', '', '21.2', 45, 'On or before the Expiry Date the Tenant must remove the Tenant’s Fittings, make good any damage and repaint the interior of the Premises in the colours existing at the Commencement Date.', '']],
+  'What you may do': [
+    ['use', 'Use it as', 'Furniture showroom and storage', '', '8.1', 18, 'The Premises may be used only for the display, sale and storage of furniture and homewares.', ''],
+    ['sub', 'Sublet', 'Only if the landlord agrees in writing', 'They need a good reason to refuse', '15.2', 33, 'The Tenant must not sublet or assign without the Landlord’s prior written consent, which must not be unreasonably withheld.', ''],
+    ['cars', 'Park', '6 cars', 'Was 4 until 14 October 2024', '3.5', 7, 'The Tenant has the exclusive use of six (6) car spaces marked 21 to 26.', 'Changed by Amendment 1, signed on 14 October 2024, page 2.', 'four (4) car spaces marked 21 to 24.'],
+    ['sign', 'Put up a sign', null, '', '', 0, '', 'The words “sign” and “signage” appear nowhere in the lease or in Amendment 1. Ask the landlord before you put one up.']]
+};
+const all = Object.values(ROWS).flat(), get = k => all.find(r => r[0] === k), fixed = {}; let on = 'leave';
+const wide = matchMedia('(min-width: 861px)'), val = r => fixed[r[0]] ?? r[2];
+function next() {
+  const n = $('#next');
+  if (ui.state === 'nothing-due') { n.innerHTML = '<h2>Nothing to do before 1 July 2027</h2><p>Then the rent changes and the insurance certificate is due.</p>'; return; }
+  n.innerHTML = `<h2>Want to leave early? Say so by 31 January 2027</h2><p>${daysTo('2027-01-31')} days left. If you do nothing, the lease runs to 30 June 2028.</p>`;
+}
+function groups() {
+  $('#groups').innerHTML = Object.entries(ROWS).map(([g, rows]) => `<section class="grp"><h2 class="h2">${g}</h2>${rows.map(r => `<button class="row" type="button" data-k="${r[0]}" aria-pressed="${r[0] === on && wide.matches}"><span class="k">${r[1]}</span><span class="v${val(r) ? '' : ' gap'}">${E(val(r) || 'The lease does not say')}${r[3] || fixed[r[0]] ? `<small>${fixed[r[0]] ? 'Corrected by you today' : r[3]}</small>` : ''}</span><span class="c">${r[4] ? 'cl. ' + r[4] : 'why?'}</span></button>`).join('')}</section>`).join('');
+}
+function source(box) {
+  const r = get(on), id = box.id;
+  box.innerHTML = `<div><h2>${r[4] ? `Clause ${r[4]}` : 'Not in the lease'}</h2>${r[4] ? `<p class="ui-small ui-muted">${on === 'cars' ? 'Amendment 1, page 2' : `Lease, page ${r[5]} of 64`}</p>` : ''}</div>${r[6] ? `<blockquote>${r[8] ? `<span class="old">The Tenant has the exclusive use of ${r[8]}</span><br>` : ''}${E(r[6])}</blockquote>` : ''}${r[7] ? `<p>${E(r[7])}</p>` : ''}<div class="fix"><button class="ui-btn ui-btn--sm" type="button" data-fix style="justify-self:start">Correct the summary</button><form hidden class="fix"><label class="ui-label" for="${id}-t">${r[1]}</label><textarea class="ui-textarea" id="${id}-t" rows="2">${E(val(r) || '')}</textarea><div class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--primary">Save</button><button class="ui-btn ui-btn--sm" type="button" data-no>Cancel</button></div></form></div>`;
+}
+const draw = () => { groups(); source($('#src')); };
+$('#groups').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; on = b.dataset.k; if (wide.matches) { $$('.row').forEach(x => x.setAttribute('aria-pressed', x === b)); source($('#src')); } else { source($('#src2')); ui.open('sheet', b); } });
+document.addEventListener('click', e => { const box = e.target.closest('.src'); if (!box) return; const f = $('form', box), b = $('[data-fix]', box); if (e.target.closest('[data-fix]')) { f.hidden = false; b.hidden = true; $('textarea', f).focus(); } if (e.target.closest('[data-no]')) { f.hidden = true; b.hidden = false; b.focus(); } });
+document.addEventListener('submit', e => { const box = e.target.closest('.src'); if (!box) return; e.preventDefault(); const k = on, was = fixed[k], t = $('textarea', box).value.trim(); if (!t || t === val(get(k))) { $('[data-no]', box).click(); return; } fixed[k] = t; if (box.id === 'src2') ui.close('sheet'); draw(); $(`[data-k="${k}"]`).focus({ preventScroll: true }); ui.toast(`${get(k)[1]} corrected. The lease itself stays as signed`, { action: 'Undo', onAction() { was ? fixed[k] = was : delete fixed[k]; draw(); } }); });
+$('#print').onclick = () => print();
+wide.addEventListener('change', () => { if (wide.matches && $('#sheet').open) ui.close('sheet'); draw(); });
+function start() { const s = ui.state; Object.keys(fixed).forEach(k => delete fixed[k]); on = s === 'amended' ? 'cars' : s === 'not-in-the-lease' ? 'sign' : s === 'nothing-due' ? 'rent' : 'leave'; if (s === 'corrected') { on = 'air'; fixed.air = 'Air conditioning, every 6 months. Fernhill Air does it'; } next(); draw(); if (!wide.matches && (s === 'amended' || s === 'not-in-the-lease')) { source($('#src2')); if (!$('#sheet').open) ui.open('sheet'); } }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

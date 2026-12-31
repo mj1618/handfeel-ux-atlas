@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.sw { flex: none; width: 20px; height: 20px; border-radius: var(--r-sm); border: 1px solid var(--line-field); background: var(--c, transparent); } .sw.none { background: none; border-style: dashed; }
+.cols { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; align-items: start; } .cols > * { min-width: 0; }
+.pal { display: grid; gap: 4px; } .b { display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 6px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .b:hover { background: var(--wash-1); } .b[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); } .b .sw { width: 28px; height: 28px; } .b small { display: block; font-size: 13px; color: var(--text-muted); } .b span:last-child { min-width: 0; line-height: 18px; }
+.plan { position: relative; aspect-ratio: 12 / 9.2; --wl: light-dark(var(--text), var(--bg)); border: 3px solid var(--wl); background: var(--wl); max-width: 860px; }
+@media (min-width: 861px) { .plan { width: min(100%, max(520px, calc((100dvh - 220px) * 1.304))); } } .rm { position: absolute; background: var(--surface); border: 1.5px solid var(--wl); cursor: pointer; } .rm > .go { position: absolute; inset: 0; border: 0; padding: 16px; background: var(--c, transparent); color: inherit; font: inherit; cursor: pointer; display: grid; place-items: center; } .rm > .go span { background: var(--surface); border-radius: var(--r-md); padding: 4px 8px; line-height: 18px; font-weight: var(--fw-strong); font-size: 14px; } .rm > .go small { display: block; font-weight: var(--fw-regular); font-size: 13px; color: var(--text-muted); } .rm:hover > .go span { background: var(--wash-accent); } .rm.un > .go { background: repeating-linear-gradient(135deg, var(--surface) 0 8px, var(--surface-2) 8px 16px); }
+.s { position: absolute; z-index: 1; padding: 0; border: 0; background: var(--c, var(--surface-2)); pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 24%, transparent); } .s:focus-visible { z-index: 3; } .s.N { inset: 0 0 auto 0; height: 12px; } .s.S { inset: auto 0 0 0; height: 12px; } .s.W { inset: 0 auto 0 0; width: 12px; } .s.E { inset: 0 0 0 auto; width: 12px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 16px; } .pal { grid-auto-flow: column; grid-auto-columns: 116px; overflow-x: auto; order: 2; padding: 4px 4px 12px; margin-inline: -4px; } .b { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 640px) { .rm > .go { padding: 7px; } .rm > .go span { font-size: 12px; line-height: 15px; padding: 2px 4px; } .rm > .go small { font-size: 12px; } .rm.low small { display: inline; margin-left: 4px; } .rm.low > .go { padding-block: 0; } .s.N, .s.S { height: 7px; } .s.W, .s.E { width: 7px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1>Finish plan</h1><p id="sub"></p></div><button class="ui-btn" id="undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i>Undo</button></header>
+  <div class="cols">
+    <div class="pal" id="pal" role="group" aria-label="Finish to paint with"></div>
+    <div><div class="top"><span class="ui-segment" role="group" aria-label="Surface" id="surf"><button aria-pressed="true" data-value="walls">Walls</button><button aria-pressed="false" data-value="ceiling">Ceiling</button><button aria-pressed="false" data-value="floor">Floor</button></span><label class="ui-choice" id="onel"><input class="ui-switch" type="checkbox" role="switch" id="one"><span>One wall at a time</span></label></div><div class="plan" id="plan"></div></div>
+  </div>
+</main>
+<script>
+/* ==== One house, the same in every option. Example data. ==== */
+const FIN = {
+  P1: { n: 'Warm white', s: 'Matt', c: 'oklch(.95 .018 85)', k: 'paint' }, P2: { n: 'Ceiling white', s: 'Flat', c: 'oklch(.985 .003 95)', k: 'paint' }, P3: { n: 'Soft sage', s: 'Low sheen', c: 'oklch(.77 .045 145)', k: 'paint' },
+  P4: { n: 'Door white', s: 'Satin', c: 'oklch(.965 .006 230)', k: 'paint' }, P5: { n: 'Harbour blue', s: 'Matt', c: 'oklch(.46 .065 245)', k: 'paint' },
+  T1: { n: 'White wall tile', s: 'Gloss, 100 × 200', c: 'oklch(.93 .008 200)', k: 'tile' }, T2: { n: 'Grey floor tile', s: 'Matt, 600 × 600', c: 'oklch(.66 .012 250)', k: 'floor' },
+  W1: { n: 'Oak boards', s: 'Oiled, 180 wide', c: 'oklch(.74 .075 72)', k: 'floor' }, C1: { n: 'Oatmeal carpet', s: 'Wool loop', c: 'oklch(.83 .032 80)', k: 'floor' },
+};
+const SURF = { walls: 'Walls', ceiling: 'Ceiling', trim: 'Trim', floor: 'Floor' }, FITS = { walls: ['paint', 'tile'], ceiling: ['paint'], trim: ['paint'], floor: ['floor'] }, SIDES = { N: 'North wall', E: 'East wall', S: 'South wall', W: 'West wall' };
+/* x y w h in metres on the plan; open: square metres of doors and windows in each wall; one: walls that differ from the rest */
+const ROOMS = [
+  { id: 'living', name: 'Living room', x: 0, y: 0, w: 5.4, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: { W: 'P5' }, open: { N: 5.6, S: 1.7 } },
+  { id: 'kitchen', name: 'Kitchen', x: 5.4, y: 0, w: 3.6, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: { N: 'T1' }, open: { N: 1.6, S: 1.7 } },
+  { id: 'laundry', name: 'Laundry', x: 9, y: 0, w: 3, h: 2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: '', one: {}, open: { N: 0.8, W: 1.7 } },
+  { id: 'bath', name: 'Bathroom', x: 9, y: 2, w: 3, h: 2.2, walls: 'T1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: {}, open: { E: 0.7, S: 1.7 } },
+  { id: 'hall', name: 'Hallway', x: 0, y: 4.2, w: 12, h: 1.4, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 5.1, S: 5.1, W: 2.1 } },
+  { id: 'main', name: 'Main bedroom', x: 0, y: 5.6, w: 4.4, h: 3.6, walls: 'P3', ceiling: 'P2', trim: 'P4', floor: 'C1', one: {}, open: { N: 1.7, S: 3.8 } },
+  { id: 'kids', name: 'Kids’ bedroom', x: 4.4, y: 5.6, w: 3.6, h: 3.6, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'C1', one: { E: 'P3' }, open: { N: 1.7, S: 2.1 } },
+  { id: 'study', name: 'Study', x: 8, y: 5.6, w: 4, h: 3.6, walls: '', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 1.7, S: 2.1 } },
+];
+const HIGH = 2.6, $ = (id) => document.getElementById(id), esc = ui.escape, room = (id) => ROOMS.find((r) => r.id === id);
+const sw = (c) => c ? `<span class="sw" style="--c:${FIN[c].c}"></span>` : '<span class="sw none"></span>', fits = (s) => Object.keys(FIN).filter((c) => FITS[s].includes(FIN[c].k));
+const len = (r, d) => d === 'N' || d === 'S' ? r.w : r.h, wall = (r, d) => len(r, d) * HIGH - (r.open[d] || 0), n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), mm = (n) => Number(n).toLocaleString('en-AU');
+const past = []; const keep = () => past.push(JSON.stringify(ROOMS)), back = () => { const p = past.pop(); if (!p) return false; JSON.parse(p).forEach((r, i) => { ROOMS[i] = r; }); return true; };
+const open2 = () => ROOMS.reduce((n, r) => n + Object.keys(SURF).filter((s) => !r[s]).length, 0);
+if (ui.state === 'nothing-chosen') ROOMS.forEach((r) => { Object.keys(SURF).forEach((s) => { r[s] = ''; }); r.one = {}; });
+let surf = 'walls', brush = 'P3', one = ui.state === 'one-wall'; if (one) { brush = 'P5'; $('one').checked = true; } if (ui.state === 'floor') { surf = 'floor'; brush = 'T2'; }
+const pc = (n, of) => `${n / of * 100}%`;
+function draw(f) {
+  $('pal').innerHTML = fits(surf).map((c) => `<button class="b" data-c="${c}" aria-pressed="${c === brush}">${sw(c)}<span>${c} ${FIN[c].n}<small>${FIN[c].s}</small></span></button>`).join('');
+  $('plan').innerHTML = ROOMS.map((r) => { const c = r[surf], w = surf === 'walls'; const codes = w ? [...new Set(Object.keys(SIDES).map((d) => r.one[d] || r.walls))].filter(Boolean) : [c].filter(Boolean); return `<div class="rm ${codes.length ? '' : 'un'} ${r.h < 1.5 ? 'low' : ''}" data-r="${r.id}" style="left:${pc(r.x, 12)};top:${pc(r.y, 9.2)};width:${pc(r.w, 12)};height:${pc(r.h, 9.2)}"><button class="go" data-go style="${!w && c ? `--c:${FIN[c].c}` : ''}" aria-label="${r.name}, ${surf}: ${codes.join(' and ') || 'not chosen'}"><span>${r.name}<small>${codes.join(' + ') || 'Not chosen'}</small></span></button>${w ? Object.keys(SIDES).map((d) => { const x = r.one[d] || r.walls; return one ? `<button class="s ${d}" data-d="${d}" style="${x ? `--c:${FIN[x].c}` : ''}" aria-label="${r.name}, ${SIDES[d].toLowerCase()}: ${x || 'not chosen'}"></button>` : `<span class="s ${d}" style="${x ? `--c:${FIN[x].c}` : ''}"></span>`; }).join('') : ''}</div>`; }).join('');
+  const n = ROOMS.filter((r) => !r[surf]).length; $('sub').textContent = n ? `${n} ${n === 1 ? 'room has' : 'rooms have'} no ${SURF[surf].toLowerCase().replace('walls', 'wall')} finish yet` : `Every room has its ${surf.replace('walls', 'wall')} finish`; $('onel').hidden = surf !== 'walls'; $('undo').setAttribute('aria-disabled', !past.length); if (f) document.querySelector(f)?.focus();
+}
+document.querySelectorAll('#surf button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === surf));
+$('surf').addEventListener('ui:change', (e) => { surf = e.detail.value; if (!fits(surf).includes(brush)) brush = fits(surf)[0]; draw(); }); $('one').onchange = () => { one = $('one').checked; draw(); };
+$('pal').addEventListener('click', (e) => { const b = e.target.closest('.b'); if (b) { brush = b.dataset.c; draw(`.b[data-c="${brush}"]`); } });
+function paint(r, d, key) { const old = d ? r.one[d] || r.walls : r[surf]; if (old === brush && (d || !Object.keys(r.one).length || surf !== 'walls')) return ui.say(`Already ${brush}`); keep(); if (d) { if (!r.walls) r.walls = brush; else if (brush === r.walls) delete r.one[d]; else r.one[d] = brush; } else { r[surf] = brush; if (surf === 'walls') r.one = {}; } draw(key ? `.rm[data-r="${r.id}"] ${d ? `[data-d="${d}"]` : '.go'}` : ''); ui.say(`${r.name}${d ? `, ${SIDES[d].toLowerCase()}` : ''}: ${FIN[brush].n}`); }
+$('plan').addEventListener('click', (e) => { const el = e.target.closest('.rm'); if (!el) return; const r = room(el.dataset.r), key = e.detail === 0, s = e.target.closest('[data-d]'); if (s) return paint(r, s.dataset.d, key); if (!(one && surf === 'walls')) return paint(r, '', key); if (key) return el.querySelector('[data-d=N]').focus();
+  const b = el.getBoundingClientRect(), to = { N: e.clientY - b.top, S: b.bottom - e.clientY, W: e.clientX - b.left, E: b.right - e.clientX }; paint(r, Object.keys(to).sort((x, y) => to[x] - to[y])[0]); });
+$('undo').onclick = () => { if (back()) draw(); else ui.toast('Nothing to undo'); };
+draw();
+</script>
+</body>
+</html>

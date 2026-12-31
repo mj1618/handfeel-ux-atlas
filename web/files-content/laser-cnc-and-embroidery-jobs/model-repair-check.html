@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model repair check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.view{position:relative}.view canvas{cursor:grab}.view canvas:active{cursor:grabbing}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid var(--surface);background:var(--bad);color:var(--surface);font:600 var(--fs-14)/1 var(--font-ui);cursor:pointer;padding:0}
+.pin::after{content:"";position:absolute;inset:-9px}
+.pin[data-back]{background:var(--surface);color:var(--bad);border-color:var(--bad)}
+.pin[aria-current]{outline:3px solid var(--accent);outline-offset:2px}
+.pin:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ab{position:absolute;left:16px;top:16px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line)}.list li:last-child{border-bottom:1px solid var(--line)}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:8px;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;border-radius:var(--r-md)}
+.it:hover{background:var(--wash-1)}.it[aria-current]{background:var(--wash-accent)}
+.it b{display:block;font-weight:600}.it small{color:var(--text-muted);font-size:var(--fs-13)}
+.no{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-13);font-weight:600;background:var(--bad);color:var(--surface)}
+.no--ok{background:none;color:var(--good)}
+.ask{display:flex;gap:8px;padding:4px 8px 14px 48px;flex-wrap:wrap}
+.go{margin-top:20px;display:flex;gap:8px}.go .ui-btn--primary{flex:1}
+@media(max-width:860px){.stage{margin:0 -16px;border-radius:0}.go{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);z-index:3}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Espresso cup</h1><span class="ui-muted ui-small">espresso-cup.stl, 72 mm high</span></div>
+<div class="grid">
+<section class="stage view" id="view" aria-label="The model"><canvas id="cv" tabindex="0" role="img" aria-label="The cup. Drag or use the arrow keys to turn it."></canvas>
+<span class="ui-segment ab" role="group" aria-label="Compare" id="ab" hidden><button aria-pressed="false" data-value="before">Before</button><button aria-pressed="true" data-value="after">After</button></span></section>
+<aside><div class="ui-heading"><h2 id="h" tabindex="-1"></h2></div><ol class="list" id="list"></ol><div class="go" data-ui-foot id="go"></div></aside></div>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+/* the cup as a net of four-sided faces. tag says which problem a face belongs to */
+const NA=44,NZ=16,HT=72,R=33,face=[];const rAt=z=>R-5*Math.pow(1-Math.min(1,z/40),2);
+const v=(r,a,z)=>[Math.cos(a)*r,Math.sin(a)*r,z];
+{const zs=Array.from({length:NZ+1},(_,i)=>i/NZ*HT),W=z=>z>HT-10?1.200:4,F=(p,tag,o={})=>face.push({p,tag,...o});
+ for(let i=0;i<NA;i++){const a=i/NA*TAU,b=(i+1)/NA*TAU,j=i;
+  for(let k=0;k<NZ;k++){const z=zs[k],y=zs[k+1],ro=rAt(z),rp=rAt(y),hole=j>=27&&j<=32&&k>=5&&k<=9&&!((j===27||j===32)&&(k===5||k===9)),flip=j>=36&&j<=39&&k>=3&&k<=6;
+   F([v(ro,a,z),v(ro,b,z),v(rp,b,y),v(rp,a,y)],hole?'hole':flip?'flip':z>=HT-10?'thin':'');
+   if(k)F([v(ro-W(z),b,z),v(ro-W(z),a,z),v(rp-W(y),a,y),v(rp-W(y),b,y)],z>=HT-10?'thin':'')}
+  F([v(rAt(HT),a,HT),v(rAt(HT),b,HT),v(rAt(HT)-1.200,b,HT),v(rAt(HT)-1.200,a,HT)],'thin');
+  F([v(rAt(0),b,0),v(rAt(0),a,0),[0,0,0]],'');F([v(rAt(4)-4,a,4.500),v(rAt(4)-4,b,4.500),[0,0,4.500]],'')}
+ const M=20,Q=10,c=(t,q)=>{const r=20+Math.cos(q)*4.500;return[31+Math.cos(t)*r,Math.sin(q)*4.500,38+Math.sin(t)*r]};
+ for(let i=0;i<M;i++)for(let q=0;q<Q;q++){const t=-1.75+i/M*3.5,u=-1.75+(i+1)/M*3.5,e=q/Q*TAU,f=(q+1)/Q*TAU;F([c(t,e),c(t,f),c(u,f),c(u,e)],i>=12&&i<=14&&(q<=1||q>=8)?'ear':'')}
+ const X=8,Y=-47,s=6;for(const q of[[[0,0,0],[0,1,0],[1,1,0],[1,0,0]],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[1,1,0],[0,1,0],[0,1,1],[1,1,1]],[[0,1,0],[0,0,0],[0,0,1],[0,1,1]]])F(q.map(([x,y,z])=>[X+x*s,Y+y*s,z*s]),'bit')}
+const P=[{k:'hole',n:'Hole in the wall',d:'24 faces are missing',done:'Closed with 24 faces',at:[...v(33.500,30/NA*TAU,33)],turn:-2.600},
+ {k:'ear',n:'Hole in the handle',d:'12 faces are missing',done:'Closed with 12 faces',at:[31+Math.cos(.61)*24.500,0,38+Math.sin(.61)*24.500],turn:2.450},
+ {k:'flip',n:'Faces turned inside out',d:'16 faces point inwards',done:'16 faces turned round',at:[...v(33.500,38/NA*TAU,22)],turn:2.500},
+ {k:'bit',n:'Loose piece',d:'6 mm block beside the cup',done:'Removed',at:[11,-44,8],turn:2.900},
+ {k:'thin',n:'Rim is too thin',d:'1.2 mm, this printer needs 2.0 mm',done:'Thickened to 2.0 mm',left:'Left at 1.2 mm, may break',at:[...v(33,.7*TAU,68)],turn:2.790,ask:1}];
+let fix={},sel='',turn=2.790,goal=null,tilt=.42,before=false,ran=0;const col={};const colours=()=>{col.a=mix(tone('--text'),tone('--surface'),.62);col.bad=tone('--bad');col.bg=tone('--surface-2');col.t=tone('--text')};colours();
+const isBad=k=>k&&(before||!fix[k]);
+const cv=$('#cv');let proj;
+const B=board(cv,(c,w,h)=>{const s=Math.min(w/128,h/104),ct=Math.cos(turn),st=Math.sin(turn),ce=Math.cos(tilt),se=Math.sin(tilt),ox=w/2,oy=h/2;
+ const cam=([x,y,z])=>{const X=x*ct-y*st,Y=x*st+y*ct,Z=z-36;return[ox+X*s,oy+(Y*se-Z*ce)*s,Y*ce+Z*se]};proj=cam;
+ c.fillStyle=css(mix(col.bg,col.t,.09));c.beginPath();c.ellipse(...cam([4,0,0]).slice(0,2),52*s,52*s*se,0,0,TAU);c.fill();
+ const L=[];for(const f of face){const t=f.tag,bad=isBad(t);if(bad&&(t==='hole'||t==='ear'))continue;if(t==='bit'&&!bad)continue;let q=f.p;const p=q.map(cam),a=(p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[1][1]-p[0][1])*(p[2][0]-p[0][0]);let front=a>0;const A=q[0],b=q[1],d=q[2],u=[b[0]-A[0],b[1]-A[1],b[2]-A[2]],o=[d[0]-A[0],d[1]-A[1],d[2]-A[2]],n=[u[1]*o[2]-u[2]*o[1],u[2]*o[0]-u[0]*o[2],u[0]*o[1]-u[1]*o[0]],m=Math.hypot(...n)||1,nx=(n[0]*ct-n[1]*st)/m,ny=(n[0]*st+n[1]*ct)/m,nz=n[2]/m;
+  L.push([p.reduce((z,k)=>z+k[2],0)/p.length,p,front,(front?1:-1)*(nx*-.45+ny*.35+nz*.8),t,bad])}
+ L.sort((a,b)=>a[0]-b[0]);c.lineWidth=.6;c.lineJoin='round';
+ for(const[,p,front,l,t,bad]of L){let base=col.a;if(bad&&(t==='thin'||t==='bit'))base=mix(col.a,col.bad,.72);let k=mix(base,l>0?[255,255,255]:[0,0,0],l>0?l*.55:-l*.5);if(!front)k=mix(k,[0,0,0],.38);if(bad&&t==='flip'&&front)k=mix(col.bad,[0,0,0],.45);
+  c.fillStyle=c.strokeStyle=css(k);c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]));c.closePath();c.fill();c.stroke()}
+ /* open edges */
+ for(const t of['hole','ear'])if(isBad(t)){const E=new Map,key=q=>q.map(x=>x.toFixed(2)).join();for(const f of face)if(f.tag===t)f.p.forEach((q,i)=>{const r=f.p[(i+1)%f.p.length],a=key(q),b=key(r),k=a<b?a+b:b+a;E.has(k)?E.set(k,null):E.set(k,[q,r])});c.strokeStyle=css(col.bad);c.lineWidth=sel===t?3.500:2.500;c.lineCap='round';c.beginPath();for(const e of E.values())if(e){const[a,b]=e.map(cam);if(a[2]<-14)continue;c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])}c.stroke()}
+ pins()},w=>w<560?.86:.8);
+function pins(){P.forEach((p,i)=>{const b=$(`.pin[data-k=${p.k}]`);if(!b)return;const q=proj(p.at);b.style.left=q[0]+'px';b.style.top=q[1]+'px';b.toggleAttribute('data-back',q[2]<(p.k==='bit'?-99:p.k==='ear'?-16:2));p.k===sel?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
+function face2(k){const p=P.find(p=>p.k===k),from=turn;let to=p.turn;while(to-from>Math.PI)to-=TAU;while(from-to>Math.PI)to+=TAU;cancelAnimationFrame(ran);if(still.matches){turn=to;B.again();return}const t0=performance.now();const go=t=>{const u=clamp((t-t0)/420,0,1);turn=from+(to-from)*(1-(1-u)**3);B.again();if(u<1)ran=requestAnimationFrame(go)};ran=requestAnimationFrame(go)}
+const open=()=>P.filter(p=>!fix[p.k]),auto=()=>open().filter(p=>!p.ask);
+function side(){const o=open(),a=auto();$('#h').textContent=o.length?`${o.length} ${o.length===1?'problem':'problems'} to fix before printing`:'Ready to print';
+ $$('.pin').forEach(b=>b.remove());P.forEach((p,i)=>{if(!isBad(p.k))return;const b=document.createElement('button');b.className='pin';b.dataset.k=p.k;b.textContent=i+1;b.setAttribute('aria-label',`${i+1}: ${p.n}`);$('#view').append(b)});
+ $('#list').innerHTML=P.map((p,i)=>`<li data-k="${p.k}"><button class="it" ${sel===p.k?'aria-current="true"':''}><span class="no ${fix[p.k]?'no--ok':''}">${fix[p.k]?ui.icon('check'):i+1}</span><span><b>${p.n}</b><small>${fix[p.k]===2?p.left:fix[p.k]?p.done:p.d}</small></span></button>${p.ask&&!fix[p.k]?`<div class="ask"><button class="ui-btn ui-btn--sm" data-do="1">Thicken to 2.0 mm</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="2">Leave it</button></div>`:''}</li>`).join('');
+ const any=Object.keys(fix).length;$('#go').innerHTML=(a.length?`<button class="ui-btn ui-btn--primary ui-btn--lg" id="auto">Repair ${a.length===4?'':'the other '}${a.length} automatically</button>`:`<button class="ui-btn ui-btn--primary ui-btn--lg" id="next" ${o.length?'disabled':''}>${o.length?'Decide about the rim':'Continue to slicing'}</button>`)+(any?'<button class="ui-btn ui-btn--lg" id="undo"><i data-ui-icon="undo"></i>Undo</button>':'');
+ $('#ab').hidden=!any;B.again()}
+let past=[];const apply=f=>{past.push({...fix});Object.assign(fix,f);before=false;$$('#ab button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value==='after'));sel='';side();ui.say($('#h').textContent);($('#auto')||$('#next:not(:disabled)')||$('[data-do]')||$('#h')).focus()};
+const pick=k=>{sel=k;$$('.it').forEach(b=>b.closest('li').dataset.k===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));face2(k)};
+$('#list').addEventListener('click',e=>{const d=e.target.dataset.do;if(d)apply({thin:+d});else{const k=e.target.closest('.it')?.parentNode.dataset.k;if(k)pick(k)}});
+$('#view').addEventListener('click',e=>{const k=e.target.closest('.pin')?.dataset.k;if(k)pick(k)});
+$('#go').addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='auto')apply(Object.fromEntries(auto().map(p=>[p.k,1])));if(id==='undo'){fix=past.pop()||{};before=false;sel='';side();($('#auto')||$('[data-do]')).focus()}if(id==='next')ui.toast('Opening the repaired cup in the slicer')});
+$('#ab').addEventListener('ui:change',e=>{before=e.detail.value==='before';side()});
+let dg=null;cv.addEventListener('pointerdown',e=>{cancelAnimationFrame(ran);dg=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!dg)return;turn-=(e.clientX-dg[0])*.01;tilt=clamp(tilt+(e.clientY-dg[1])*.006,.05,1.300);dg=[e.clientX,e.clientY];B.again()});cv.addEventListener('pointerup',()=>dg=null);cv.addEventListener('pointercancel',()=>dg=null);
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(d){e.preventDefault();turn+=d[0];tilt=clamp(tilt+d[1],.05,1.300);B.again()}});
+hf.on('theme',()=>{colours();B.again()});
+document.addEventListener('ui:state',()=>{const s=ui.state;past=[];before=false;fix={};sel='';turn=2.790;tilt=.42;if(s==='needs-a-decision'){fix={hole:1,ear:1,flip:1,bit:1};past=[{}];sel='thin'}if(s==='ready'){fix={hole:1,ear:1,flip:1,bit:1,thin:1};past=[{},{hole:1,ear:1,flip:1,bit:1}]}if(s==='problem-chosen'){sel='ear';turn=2.450}side()});
+</script>
+</body>
+</html>

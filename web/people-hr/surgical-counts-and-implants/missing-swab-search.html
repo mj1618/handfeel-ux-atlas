@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing swab: search and X-ray</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --paper: light-dark(var(--surface), var(--text)); --ink: light-dark(var(--text), var(--surface)); }
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.bad { color: var(--bad); font-weight: var(--fw-medium); } .ok { color: var(--good); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 800px; }
+.stop { background: var(--bad); color: var(--surface); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6); display: grid; gap: 2px; } .stop .h1 { font-size: var(--fs-32); line-height: 40px; } .stop.is-ok { background: var(--surface-2); color: var(--text); }
+.places > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-height: 68px; } .places > li:last-child { border-bottom: 1px solid var(--line); } .places .ui-two { white-space: normal; }
+.res { display: flex; gap: var(--sp-2); align-items: center; color: var(--text-muted); } .facts { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-8); margin: 0; } .facts div { min-width: 0; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { margin: 0; font-weight: var(--fw-medium); }
+.xr { display: grid; gap: var(--sp-4); }
+@media (max-width: 640px) { .stop { padding: var(--sp-4); } .stop .h1 { font-size: 26px; line-height: 33px; } .places > li { grid-template-columns: 1fr; } .places .acts .ui-btn { flex: 1; } .xr .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="stop" id="stop" aria-live="assertive"><h1 class="h1" id="h" tabindex="-1"></h1><p class="p" id="lead"></p></section>
+  <dl class="facts" id="facts"><div><dt>Last right count</dt><dd>10:20 am, 15 small swabs</dd></div><div><dt>Added since</dt><dd>5, at 10:38 am</dd></div><div><dt>Counted now</dt><dd>19 of 20</dd></div></dl>
+  <section id="search"><h2 class="h2">Look here, all at the same time</h2><ul class="list places" id="places" style="margin-top:var(--sp-3)"></ul></section>
+  <section class="xr" id="xr" hidden></section>
+  <p class="quiet">Theatre 4, Margaret Doyle, new left knee. The steps follow one hospital’s policy; yours may differ. Example data.</p>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+// Theatre 4, Northgate Hospital, invented: Margaret Doyle, 71, new left knee. Scrub nurse Ines Moreau, circulating nurse Daniel Okafor, surgeon Ruth Adeyemi.
+const P = [{ id: 'wound', n: 'In the wound and around it', who: 'Ruth Adeyemi, surgeon' }, { id: 'table', n: 'On the instrument table: count again', who: 'Ines Moreau, scrub nurse' }, { id: 'floor', n: 'On the floor and under the table', who: 'Daniel Okafor' }, { id: 'bins', n: 'In every bin and drape', who: 'Daniel Okafor' }, { id: 'bags', n: 'In the swab bags: open and count again', who: 'Daniel Okafor' }];
+let step = 'search', found = '', told = new Set(), film = '';
+if (['x-ray', 'seen-on-x-ray', 'not-on-x-ray'].includes(S)) { P.forEach((p) => { p.no = true; }); step = 'xray'; told = new Set(['c', 'm']); } if (S === 'x-ray') told.clear(); if (S === 'seen-on-x-ray') film = 'seen'; if (S === 'not-on-x-ray') film = 'none';
+if (S === 'half-searched') { P[1].no = P[2].no = true; } if (S === 'found') found = 'bins';
+function draw() {
+  const p = P.find((x) => x.id === found), left = P.filter((x) => !x.no).length;
+  $('#stop').className = `stop${found || film === 'none' ? ' is-ok' : ''}`;
+  $('#h').textContent = found ? 'Found. Count everything again.' : film === 'seen' ? 'The swab is in the knee' : film === 'none' ? 'Not in the patient' : '1 small swab is missing'; $('#lead').textContent = found ? `It was ${p.n.split(':')[0].toLowerCase().replace(/^in every/, 'in a').replace(' and drape', '').replace(' and around it', '').replace(' and under the table', '')}. Closing can go on after a full count that is right.` : film === 'seen' ? 'Take it out before closing, then count everything again.' : film === 'none' ? 'The swab stays missing on paper. It is in the notes and in the incident report.' : step === 'xray' ? 'Do not close and do not wake the patient before the X-ray.' : 'Do not close. The surgeon knows.';
+  $('#facts').hidden = !!(found || film); $('#search').hidden = !!found || step !== 'search'; $('#xr').hidden = !(found || step === 'xray');
+  $$('#places > li').forEach((li, i) => { const x = P[i], a = $('.a', li), h = x.no ? `<span class="res">${ui.icon('check', 'sm')}Not there<button class="ui-btn ui-btn--sm ui-btn--ghost" data-undo="${x.id}" aria-label="Look again: ${x.n}">Look again</button></span>` : `<span class="acts"><button class="ui-btn" data-no="${x.id}" aria-label="Not there: ${x.n}">Not there</button><button class="ui-btn" data-yes="${x.id}" aria-label="Found it: ${x.n}">Found it</button></span>`; if (a.innerHTML !== h) a.innerHTML = h; });
+  if (found) $('#xr').innerHTML = '<div class="acts"><button class="ui-btn ui-btn--primary" id="recount">Start a full count</button><button class="ui-btn" id="oops">It was another one</button></div>';
+  else if (step === 'xray') $('#xr').innerHTML = film ? `<dl class="ui-dl ui-dl--start"><dt>X-ray read by</dt><dd>Ruth Adeyemi, 11:52 am</dd><dt>Told</dt><dd>Consultant and senior nurse</dd><dt>Incident report</dt><dd>Started, IR-2281</dd></dl><div class="acts"><button class="ui-btn ui-btn--primary" id="${film === 'seen' ? 'taken' : 'save'}">${film === 'seen' ? 'Swab taken out' : 'Write into the notes'}</button><button class="ui-btn" id="refilm">Change what was seen</button></div>` : `<h2 class="h2">Not found in any of the 5 places. Now:</h2><fieldset class="ui-choices"><legend class="ui-sr">Tell</legend><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-t="c"${told.has('c') ? ' checked' : ''}><span>Consultant told</span></label><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-t="m"${told.has('m') ? ' checked' : ''}><span>Senior nurse told</span></label></fieldset><div class="ui-stack ui-stack--sm"><h3 class="h2">What does the X-ray show?</h3><p class="p ui-muted">A plain film in theatre. Look for the thread that shows on X-ray.</p><div class="acts"><button class="ui-btn" data-f="seen">The swab is there</button><button class="ui-btn" data-f="none">No swab to see</button></div></div><div><button class="ui-btn ui-btn--ghost" id="back">Back to the search</button></div>`;
+  if (!found && step === 'search' && !left) { step = 'xray'; draw(); ui.settle($('#xr')); $('#h').focus(); }
+}
+$('#places').innerHTML = P.map((x) => `<li><span class="ui-two ui-two--wrap"><span>${x.n}</span><small>${x.who}</small></span><span class="a"></span></li>`).join('');
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, go = () => { draw(); ui.settle($('#xr')); $('#h').focus(); };
+  if (d.no) { const i = P.findIndex((x) => x.id === d.no); P[i].no = true; draw(); if (step === 'search') { const n = $('#places [data-no]'); if (n) n.focus(); } } if (d.undo) { P.find((x) => x.id === d.undo).no = false; draw(); $(`[data-no="${d.undo}"]`).focus(); }
+  if (d.yes) { found = d.yes; go(); } if (b.id === 'oops') { found = ''; step = 'search'; go(); } if (d.f) { film = d.f; go(); } if (b.id === 'refilm') { film = ''; go(); }
+  if (b.id === 'back') { step = 'search'; P.at(-1).no = false; go(); } if (b.id === 'taken') { film = ''; found = 'wound'; go(); }
+  if (b.id === 'recount' || b.id === 'save') { b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${ui.icon('check')}${b.id === 'save' ? 'In the notes' : 'Full count started'}`; b.setAttribute('aria-disabled', 'true'); b.id = ''; $('#oops')?.remove(); $('#refilm')?.remove(); b.focus(); ui.say(b.textContent); } });
+$('#xr').addEventListener('change', (e) => { if (e.target.dataset.t) told[e.target.checked ? 'add' : 'delete'](e.target.dataset.t); });
+draw();
+</script>
+</body>
+</html>

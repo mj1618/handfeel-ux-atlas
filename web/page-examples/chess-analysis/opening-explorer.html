@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess opening explorer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ca :is(h1, h2, h3, p, ol, ul) { margin: 0; padding: 0; } .ca :is(ol, ul) { list-style: none; } [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+  .ca { --pw: oklch(from var(--surface) .99 0 h); --pb: oklch(from var(--accent) .25 .025 h); max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); }
+  .stage { --bs: min(600px, 100dvh - 48px); display: grid; grid-template-columns: minmax(0, var(--bs)) minmax(280px, 400px); gap: var(--sp-8); justify-content: center; } .pane { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; min-height: 0; max-height: var(--bs); }
+  .wrap { position: relative; aspect-ratio: 1; align-self: start; } .arw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: visible; } .arw .good { --k: var(--good); } .arw .bad { --k: var(--bad); } .arw .best { --k: var(--accent); } .arw line { stroke: var(--k); stroke-width: 1.7; } .arw polygon { fill: var(--k); } .arw g { opacity: .88; } .arw .thin { opacity: .5; } .arw .thin line { stroke-width: 1; }
+  .bd { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; user-select: none; -webkit-user-select: none; border-radius: var(--r-md); overflow: hidden; --l: oklch(from var(--accent) .925 .02 h); --d: oklch(from var(--accent) .72 .065 h); } .bd__r { display: contents; }
+  .sq { position: relative; aspect-ratio: 1; background: var(--l); cursor: default; touch-action: manipulation; -webkit-tap-highlight-color: transparent; color: var(--pb); } .sq.dk { background: var(--d); } .sq.mine { cursor: grab; touch-action: none; } .sq.to { cursor: pointer; }
+  .sq.last { background: color-mix(in oklab, oklch(from var(--warn) .85 .13 95) 55%, var(--l)); } .sq.dk.last { background: color-mix(in oklab, oklch(from var(--warn) .8 .13 95) 60%, var(--d)); } .sq.sel { background: oklch(from var(--warn) .82 .15 95); } .sq.chk { background: oklch(from var(--bad) .72 .15 h); } .sq.hint { box-shadow: inset 0 0 0 5px var(--pb); }
+  .sq.to::before { content: ""; position: absolute; inset: 0; margin: auto; width: 30%; height: 30%; border-radius: 50%; background: var(--pb); opacity: .42; } .sq.to.hit::before { width: 92%; height: 92%; background: none; border: 5px solid var(--pb); } .sq.over { box-shadow: inset 0 0 0 4px var(--pb); }
+  .sq:focus-visible { outline: 3px solid var(--pb); outline-offset: -4px; box-shadow: inset 0 0 0 6px var(--pw); z-index: 2; }
+  .sq small { position: absolute; font-size: 11px; line-height: 1; font-weight: 600; pointer-events: none; } .sq .rk { left: 3px; top: 3px; } .sq .fl { right: 3px; bottom: 3px; }
+  .pc { position: absolute; inset: 4%; pointer-events: none; } .pc svg { display: block; width: 100%; height: 100%; overflow: visible; } .pcw { fill: var(--pw); stroke: var(--pb); --in: var(--pb); } .pcb { fill: var(--pb); stroke: var(--pb); --in: var(--pw); } .pc--fly { position: fixed; inset: auto; z-index: 50; } .sq.lift .pc { opacity: .25; }
+  .promo { position: absolute; z-index: 20; display: grid; box-shadow: var(--shadow); border-radius: var(--r-md); overflow: hidden; } .promo button { width: var(--w); height: var(--w); padding: 6%; border: 0; background: oklch(from var(--accent) .925 .02 h); cursor: pointer; } .promo button:is(:hover, :focus-visible) { background: oklch(from var(--warn) .82 .15 95); } .promo button:focus-visible { outline: 3px solid var(--pb); outline-offset: -3px; }
+  .steps { display: flex; gap: var(--sp-2); } .steps .ui-btn { flex: 1 1 0; min-width: 0; } .mv { font: inherit; border: 0; background: none; color: inherit; text-align: left; padding: 0 var(--sp-2); border-radius: var(--r-sm); min-height: 32px; cursor: pointer; font-variant-numeric: tabular-nums; } .mv:hover { background: var(--wash-1); } .mv[aria-current] { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .mv:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @media (max-width: 860px) { .ca { padding: var(--sp-3) var(--sp-4) var(--sp-5); } .stage { --bs: min(100%, 560px); grid-template-columns: minmax(0, 560px); gap: var(--sp-3); } .pane { max-height: none; gap: var(--sp-3); } .mv { min-height: 44px; } }
+
+  h2[tabindex="-1"], p[tabindex="-1"] { outline: 0; }
+/* this option */
+  .top { display: flex; justify-content: space-between; align-items: start; gap: var(--sp-3); } .say { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .path { display: flex; flex-wrap: wrap; align-items: center; min-height: 32px; margin-left: -4px !important; } .path .mv { padding: 0 6px; } .path .no { color: var(--text-muted); font-size: var(--fs-13); padding-left: 4px; } .path li { white-space: nowrap; }
+  .tb { width: 100%; border-collapse: collapse; } .tb th { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); text-align: left; padding: 0 var(--sp-2) var(--sp-2); } .tb :is(th, td):nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; padding-right: var(--sp-4); } .tb td { border-top: 1px solid var(--line); height: 44px; padding: 0 var(--sp-2); } .tb tbody tr { cursor: pointer; } .tb tbody tr:hover { background: var(--wash-1); } .tb .mv { font-weight: var(--fw-strong); font-size: var(--fs-16); margin-left: calc(-1 * var(--sp-2)); min-width: 56px; min-height: 40px; } .tb td:last-child { width: 48%; } .tb small { display: block; font-size: 12px; color: var(--text-muted); }
+  .wdl { display: flex; height: 24px; border: 1px solid var(--line-field); border-radius: var(--r-sm); overflow: hidden; font-size: 12px; line-height: 22px; font-variant-numeric: tabular-nums; text-align: center; } .wdl span { overflow: hidden; } .wdl .w { background: var(--pw); color: var(--pb); } .wdl .d { background: color-mix(in oklab, var(--pb) 30%, var(--pw)); color: var(--pb); } .wdl .b { background: var(--pb); color: var(--pw); }
+  .key { display: flex; gap: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); } .key i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--line-field); border-radius: 3px; margin-right: 6px; vertical-align: -1px; } .scroll { overflow-y: auto; min-height: 0; flex: 0 1 auto; scrollbar-width: thin; } .do { display: flex; gap: var(--sp-2); margin-top: auto; } .none { padding: var(--sp-5) 0; border-top: 1px solid var(--line); } .none p { color: var(--text-muted); margin-top: 4px; }
+  @media (max-width: 860px) { .pane { display: contents; } .stage { grid-template-columns: minmax(0, 560px); } .top { order: -2; } .path { order: -1; min-height: 44px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .wrap { width: min(100%, 100dvh - 440px); min-width: 260px; justify-self: center; } .say { font-size: var(--fs-20); line-height: 26px; } .do { order: 9; margin: 0; } .do .ui-btn { flex: 1; } .scroll { overflow: visible; } .key { order: 8; } }
+</style>
+</head>
+<body>
+<main class="ca"><h1 class="ui-sr">Chess opening explorer</h1>
+  <div class="stage"><div class="wrap" id="board"></div>
+    <section class="pane" aria-label="Openings"><div class="top"><h2 class="say" id="say"></h2><span class="ui-segment" role="group" aria-label="Whose games" id="who"><button aria-pressed="true" data-value="club">Club</button><button aria-pressed="false" data-value="mine">Mine</button></span></div>
+      <ol class="path" id="path" aria-label="Moves so far"></ol><div class="scroll" id="next"></div>
+      <div class="key" id="key"><span><i style="background:var(--pw)"></i>White wins</span><span><i style="background:color-mix(in oklab, var(--pb) 30%, var(--pw))"></i>Draw</span><span><i style="background:var(--pb)"></i>Black wins</span></div>
+      <div class="do"><button class="ui-btn ui-btn--lg" id="back"><i data-ui-icon="chevron-left"></i>Back</button><button class="ui-btn ui-btn--lg" id="turn">Turn board</button></div></section></div>
+</main>
+<script>
+/* ---------- the rules of chess: a square is 0 (a8) to 63 (h1), a piece is a letter, capitals are white ---------- */
+const sqName = (i) => 'abcdefgh'[i % 8] + (8 - (i >> 3)), sqAt = (n) => (8 - +n[1]) * 8 + 'abcdefgh'.indexOf(n[0]), side = (p) => (!p ? '' : p < 'a' ? 'w' : 'b'), PIECE = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+const pieceName = (p) => `${side(p) === 'w' ? 'white' : 'black'} ${PIECE[p.toLowerCase()]}`;
+function fromFen(f) { const [p, t = 'w', c = '-', e = '-', , n = 1] = f.split(' '), b = []; for (const x of p.replaceAll('/', '')) if (+x) for (let i = 0; i < +x; i++) b.push(''); else b.push(x); return { b, t, c, e: e === '-' ? -1 : sqAt(e), n: +n }; }
+function toFen(s) { let o = ''; for (let r = 0; r < 8; r++) { let e = 0; for (let c = 0; c < 8; c++) { const p = s.b[r * 8 + c]; if (!p) e++; else { o += (e || '') + p; e = 0; } } o += (e || '') + (r < 7 ? '/' : ''); } return `${o} ${s.t} ${s.c || '-'} ${s.e < 0 ? '-' : sqName(s.e)} 0 ${s.n}`; }
+const DIR = { n: [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]], b: [[1, 1], [1, -1], [-1, 1], [-1, -1]], r: [[1, 0], [-1, 0], [0, 1], [0, -1]] }; DIR.q = DIR.k = [...DIR.b, ...DIR.r];
+const step = (i, dc, dr) => { const c = (i % 8) + dc, r = (i >> 3) + dr; return c < 0 || c > 7 || r < 0 || r > 7 ? -1 : r * 8 + c; };
+function reach(b, i) { const p = b[i].toLowerCase(), out = []; for (const [c, r] of DIR[p] || []) { let j = step(i, c, r); while (j >= 0) { out.push(j); if (b[j] || p === 'n' || p === 'k') break; j = step(j, c, r); } } return out; }
+function attacked(b, i, by) { for (let j = 0; j < 64; j++) { if (side(b[j]) !== by) continue; if (b[j].toLowerCase() === 'p') { const d = by === 'w' ? -1 : 1; if (step(j, 1, d) === i || step(j, -1, d) === i) return true; } else if (reach(b, j).includes(i)) return true; } return false; }
+const inCheck = (s, t = s.t) => { const k = s.b.indexOf(t === 'w' ? 'K' : 'k'); return k >= 0 && attacked(s.b, k, t === 'w' ? 'b' : 'w'); };
+function play(s, m) { const b = [...s.b], p = b[m.f], w = side(p) === 'w', low = p.toLowerCase(); b[m.t] = m.p ? (w ? m.p.toUpperCase() : m.p) : p; b[m.f] = ''; let e = -1, c = s.c; if (low === 'p') { if (m.t === s.e) b[m.t + (w ? 8 : -8)] = ''; if (Math.abs(m.t - m.f) === 16) e = (m.t + m.f) / 2; } if (low === 'k') { if (m.t - m.f === 2) { b[m.f + 1] = b[m.f + 3]; b[m.f + 3] = ''; } if (m.f - m.t === 2) { b[m.f - 1] = b[m.f - 4]; b[m.f - 4] = ''; } } for (const [q, x] of [[60, 'KQ'], [4, 'kq'], [63, 'K'], [56, 'Q'], [7, 'k'], [0, 'q']]) if (m.f === q || m.t === q) for (const y of x) c = c.replace(y, ''); return { b, t: w ? 'b' : 'w', c: c || '-', e, n: s.n + (w ? 0 : 1) }; }
+function legal(s) { const out = [], w = s.t === 'w', foe = w ? 'b' : 'w', add = (f, t) => { const l = s.b[f].toLowerCase() === 'p' && (t < 8 || t > 55); for (const p of l ? ['q', 'r', 'b', 'n'] : [undefined]) out.push({ f, t, p }); };
+  for (let i = 0; i < 64; i++) { if (side(s.b[i]) !== s.t) continue; if (s.b[i].toLowerCase() === 'p') { const d = w ? -1 : 1, j = step(i, 0, d); if (j >= 0 && !s.b[j]) { add(i, j); const k = step(j, 0, d); if ((i >> 3) === (w ? 6 : 1) && !s.b[k]) add(i, k); } for (const c of [1, -1]) { const k = step(i, c, d); if (k >= 0 && (side(s.b[k]) === foe || k === s.e)) add(i, k); } } else for (const j of reach(s.b, i)) if (side(s.b[j]) !== s.t) add(i, j); }
+  const k = w ? 60 : 4; if (s.b[k] === (w ? 'K' : 'k') && !attacked(s.b, k, foe)) { if (s.c.includes(w ? 'K' : 'k') && !s.b[k + 1] && !s.b[k + 2] && !attacked(s.b, k + 1, foe)) add(k, k + 2); if (s.c.includes(w ? 'Q' : 'q') && !s.b[k - 1] && !s.b[k - 2] && !s.b[k - 3] && !attacked(s.b, k - 1, foe)) add(k, k - 2); }
+  return out.filter((m) => !inCheck(play(s, m), s.t)); }
+function san(s, m) { const p = s.b[m.f].toLowerCase(), hit = s.b[m.t] || (p === 'p' && m.t === s.e); let o; if (p === 'k' && Math.abs(m.t - m.f) === 2) o = m.t > m.f ? 'O-O' : 'O-O-O'; else if (p === 'p') o = (hit ? sqName(m.f)[0] + 'x' : '') + sqName(m.t) + (m.p ? '=' + m.p.toUpperCase() : ''); else { const twin = legal(s).filter((x) => x.t === m.t && x.f !== m.f && s.b[x.f] === s.b[m.f]); let d = ''; if (twin.length) d = twin.every((x) => x.f % 8 !== m.f % 8) ? sqName(m.f)[0] : twin.every((x) => x.f >> 3 !== m.f >> 3) ? sqName(m.f)[1] : sqName(m.f); o = p.toUpperCase() + d + (hit ? 'x' : '') + sqName(m.t); } const n = play(s, m); return o + (inCheck(n) ? (legal(n).length ? '+' : '#') : ''); }
+/* ---------- the board on the screen ---------- */
+const foot = '<path d="M13 43h22v-3c0-2-1.5-3-3-4H16c-1.5 1-3 2-3 4z"/>', SHAPE = {
+  p: '<path d="M20 21h8c0 6 2.5 11 5 15H15c2.5-4 5-9 5-15z"/><circle cx="24" cy="15" r="6.5"/>',
+  r: '<path d="M14 9h5v4h3V9h4v4h3V9h5v9l-4 3 1.5 15h-15L18 21l-4-3z"/><path d="M18 21h12" fill="none" stroke="var(--in)"/>',
+  b: '<path d="M24 10c6 5 8 8.5 8 12 0 3-2 5-4 6l4 8H16l4-8c-2-1-4-3-4-6 0-3.5 2-7 8-12z"/><circle cx="24" cy="7.5" r="2.5"/><path d="M24 16v8M20 20h8" fill="none" stroke="var(--in)"/>',
+  n: '<path d="M16 36c0-8 7-9 7-14-2 1.5-4 3-7 3-1 2-3 2.5-4 1.5s-1.5-3 0-5.5c2-4 3.5-9 9-11l1-4 4 4c8 3 10 12 8 26z"/><circle cx="20" cy="15.5" r="1.2" style="fill:var(--in)" stroke="none"/>',
+  q: '<path d="M11 15l6.5 8L20 11l4 11 4-11 2.5 12 6.5-8-5 21H16z"/><circle cx="10.5" cy="13" r="2.2"/><circle cx="19.5" cy="9" r="2.2"/><circle cx="28.5" cy="9" r="2.2"/><circle cx="37.5" cy="13" r="2.2"/><path d="M17 31h14" fill="none" stroke="var(--in)"/>',
+  k: '<path d="M24 4v11M20 8h8" fill="none" stroke-width="3"/><path d="M24 18c2-6 13-6 13 2 0 6-5 9-6 16H17c-1-7-6-10-6-16 0-8 11-8 13-2z"/><path d="M17.5 31h13M24 18v7" fill="none" stroke="var(--in)"/>' };
+const pieceSvg = (p) => `<svg viewBox="0 0 48 48" class="${side(p) === 'w' ? 'pcw' : 'pcb'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SHAPE[p.toLowerCase()]}${foot}</svg>`;
+function board(el) { let flip = false, was = [], at = 0;
+  el.setAttribute('role', 'grid'); el.innerHTML = Array.from({ length: 8 }, (_, r) => `<div class="bd__r" role="row">${Array.from({ length: 8 }, (_, c) => `<div class="sq${(r + c) % 2 ? ' dk' : ''}" role="gridcell" tabindex="-1">${c ? '' : '<small class="rk" aria-hidden="true"></small>'}${r < 7 ? '' : '<small class="fl" aria-hidden="true"></small>'}<span class="pc"></span></div>`).join('')}</div>`).join('');
+  const cells = [...el.querySelectorAll('.sq')], pos = (i) => (flip ? 63 - i : i), cell = (i) => cells[pos(i)], idx = (c) => { const k = cells.indexOf(c); return k < 0 ? -1 : pos(k); };
+  const names = () => { cells.forEach((c, k) => { const n = sqName(pos(k)); if (c.querySelector('.rk')) c.querySelector('.rk').textContent = n[1]; if (c.querySelector('.fl')) c.querySelector('.fl').textContent = n[0]; }); }; names();
+  const api = { cells, cell, idx, get at() { return at; }, focus(i) { cells[pos(at)].tabIndex = -1; at = i; cell(i).tabIndex = 0; cell(i).focus({ preventScroll: true }); }, roam(i) { cells[pos(at)].tabIndex = -1; at = i; cell(i).tabIndex = 0; },
+    turn() { flip = !flip; was = []; cells.forEach((c) => { c.tabIndex = -1; }); names(); cell(at).tabIndex = 0; },
+    draw(b, mark = () => '', words = () => '') { cells.forEach((c, k) => { const i = pos(k), p = b[i]; if (was[k] !== p) c.querySelector('.pc').innerHTML = p ? pieceSvg(p) : ''; was[k] = p; c.className = `sq${((k >> 3) + k) % 2 ? ' dk' : ''} ${mark(i)}`; c.setAttribute('aria-label', [sqName(i), p ? pieceName(p) : 'empty', words(i)].filter(Boolean).join(', ')); }); },
+    slide(f, t) { const a = cell(f).getBoundingClientRect(), z = cell(t).getBoundingClientRect(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; cell(t).style.zIndex = 3; cell(t).querySelector('.pc').animate([{ transform: `translate(${a.x - z.x}px, ${a.y - z.y}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2, .8, .3, 1)' }).onfinish = () => { cell(t).style.zIndex = ''; }; },
+    arrows(e) { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return false; e.preventDefault(); const k = step(pos(at), ...d); if (k >= 0) api.focus(pos(k)); return true; } };
+  cells[0].tabIndex = 0; return api; }
+/* one press or one drag on the board: tap(i), or drop(from, to), to is -1 outside */
+function handle(bd, el, { can, lift, tap, drop }) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const c = e.target.closest('.sq'); if (!c) return; const f = bd.idx(c); let fly = null, over = null; bd.roam(f); const x0 = e.clientX, y0 = e.clientY, ok = can(f);
+    const under = (v) => { const t = document.elementFromPoint(v.clientX, v.clientY)?.closest?.('.sq'); return t && el.contains(t) ? t : null; };
+    const move = (v) => { if (!ok) return; if (!fly && Math.hypot(v.clientX - x0, v.clientY - y0) > 5) { lift(f); const r = c.getBoundingClientRect(); fly = document.createElement('div'); fly.className = 'pc pc--fly'; fly.style.width = fly.style.height = r.width + 'px'; fly.innerHTML = c.querySelector('.pc').innerHTML; el.after(fly); c.classList.add('lift'); } if (fly) { const r = fly.offsetWidth; fly.style.left = v.clientX - r / 2 + 'px'; fly.style.top = v.clientY - r / (v.pointerType === 'touch' ? 1 : 2) + 'px'; const t = under(v); if (t !== over) { over?.classList.remove('over'); over = t; t?.classList.add('over'); } } };
+    const end = (v) => { removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); over?.classList.remove('over'); c.classList.remove('lift'); if (fly) { fly.remove(); if (v.type === 'pointerup') { const t = under(v); drop(f, t ? bd.idx(t) : -1); } } else if (v.type === 'pointerup' && under(v) === c) tap(f); };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); }); }
+/* ---------- a board with arrows on it; pieces can be moved when o.onMove is given ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function replay(s, sans) { const out = [{ s, m: null, san: '' }]; for (const x of sans) { const m = legal(s).find((y) => san(s, y) === x); if (!m) { console.error('Not a move:', x); break; } s = play(s, m); out.push({ s, m, san: x }); } return out; }
+const numbered = (ply, text) => `${(ply + 1) >> 1}${ply % 2 ? '. ' : '... '}${text}`;
+function stage(host, o = {}) { host.innerHTML = '<div class="bd"></div><svg class="arw" viewBox="0 0 80 80" aria-hidden="true"></svg>'; const el = $('.bd', host), bd = board(el); let s, last, sel = -1, moves = [], flip = false, extra = {}, arr = [];
+  if (!o.onMove) { el.inert = true; host.setAttribute('role', 'img'); } else el.setAttribute('aria-label', 'Chess board. Arrow keys move, Enter picks up and puts down');
+  const free = () => o.onMove && !extra.locked, me = { bd, el, get flip() { return flip; }, get state() { return s; } };
+  const xy = (i) => { const k = flip ? 63 - i : i; return [(k % 8) * 10 + 5, (k >> 3) * 10 + 5]; };
+  me.arrows = (list = []) => { arr = list; $('.arw', host).innerHTML = list.map(({ f, t, kind, thin }) => { const [a, b] = xy(f), [c, d] = xy(t), n = Math.hypot(c - a, d - b), x = (c - a) / n, y = (d - b) / n, w = thin ? 2 : 2.9, e = [c - x * w * 1.7, d - y * w * 1.7]; return `<g class="${kind}${thin ? ' thin' : ''}"><line x1="${a + x * 2.6}" y1="${b + y * 2.6}" x2="${e[0]}" y2="${e[1]}"/><polygon points="${c + x * .6},${d + y * .6} ${e[0] - y * w},${e[1] + x * w} ${e[0] + y * w},${e[1] - x * w}"/></g>`; }).join(''); };
+  const draw = () => { const to = new Set(sel < 0 ? [] : moves.filter((m) => m.f === sel).map((m) => m.t)), king = inCheck(s) ? s.b.indexOf(s.t === 'w' ? 'K' : 'k') : -1; bd.draw(s.b, (i) => [last && (i === last.f || i === last.t) ? 'last' : '', i === sel ? 'sel' : '', i === king ? 'chk' : '', i === extra.hint ? 'hint' : '', to.has(i) ? 'to' + (s.b[i] ? ' hit' : '') : '', free() && side(s.b[i]) === s.t ? 'mine' : ''].join(' '), (i) => (i === sel ? 'picked up' : to.has(i) ? 'can move here' : '')); };
+  me.show = (state, move, x = {}) => { s = state; last = move; extra = x; sel = -1; moves = o.onMove ? legal(s) : []; $('.promo', host)?.remove(); draw(); me.arrows(x.arrows); if (x.slide && move) bd.slide(move.f, move.t); if (!o.onMove) host.setAttribute('aria-label', x.label || 'Chess board'); };
+  me.turn = () => { flip = !flip; bd.turn(); draw(); me.arrows(arr); };
+  const go = (f, t, how) => { const ms = moves.filter((m) => m.f === f && m.t === t); if (!ms.length) return false; if (ms.length > 1) promo(f, t); else o.onMove(ms[0], san(s, ms[0]), how); return true; };
+  const promo = (f, t) => { const w = bd.cell(t).getBoundingClientRect(), h = host.getBoundingClientRect(), p = document.createElement('div'); p.className = 'promo'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Turn the pawn into'); p.style.cssText = `--w:${w.width}px; left:${w.x - h.x}px; ${w.y - h.y < h.height / 2 ? 'top' : 'bottom'}:0`; p.innerHTML = ['q', 'r', 'b', 'n'].map((k) => `<button data-p="${k}" aria-label="${PIECE[k]}">${pieceSvg(s.t === 'w' ? k.toUpperCase() : k)}</button>`).join(''); host.append(p); p.firstChild.focus(); ui.settle(p, 250); p.onclick = (e) => { const b = e.target.closest('button'); if (b) { const m = { f, t, p: b.dataset.p }; p.remove(); o.onMove(m, san(s, m)); } }; p.onkeydown = (e) => { const all = [...p.children], k = all.indexOf(document.activeElement); if (/^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); all[(k + (e.key === 'ArrowDown' ? 1 : 3)) % 4].focus(); } if (e.key === 'Escape') { p.remove(); draw(); bd.focus(f); } e.stopPropagation(); }; };
+  const pick = (i) => { sel = i; draw(); }, press = (i) => { if (!free()) return; if (sel === i) return pick(-1); if (sel >= 0 && go(sel, i)) return; pick(side(s.b[i]) === s.t ? i : -1); };
+  if (o.onMove) { handle(bd, el, { can: (i) => free() && side(s.b[i]) === s.t, lift: pick, tap: press, drop: (f, t) => { if (t < 0 || t === f || !go(f, t, 'drag')) pick(-1); } }); el.addEventListener('keydown', (e) => { if (bd.arrows(e)) return e.stopPropagation(); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); press(bd.at); } if (e.key === 'Escape' && sel >= 0) pick(-1); }); bd.roam(52); }
+  return me; }
+/* keys that work anywhere but in a field, a dialog or on the board */
+const keys = (map) => addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea, select, dialog, .bd, .promo, .ui-segment')) return; if (e.key === ' ' && e.target.closest?.('button')) return; const f = map[e.key]; if (f) { e.preventDefault(); f(e); } });
+/* ---------- the game: Paris 1858, known as the Opera Game ---------- */
+const START = fromFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+const MAIN = replay(START, 'e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#'.split(' '));
+/* ---------- this option: moves | games won by White, drawn, won by Black | the same for your own games ---------- */
+const DB = `e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7|212 171 143|9 4 6
+e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6|61 48 47|2 1 1
+e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4|74 92 61|1 3 2
+e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6|188 121 160|11 3 8
+e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4|44 14 40|
+e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5|96 31 83|4 0 6
+e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5|79 60 71|3 1 2
+e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6|102 58 88|2 0 3
+e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4|70 81 52|1 2 0
+e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6|68 33 40|5 0 2
+e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3|21 4 6|2 0 0
+e4 e5 f4 exf4 Nf3 g5|49 11 46|
+e4 e5 Nc3 Nf6 f4 d5|38 22 35|
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|196 128 203|3 1 7
+e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|83 44 71|1 0 2
+e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6|71 40 69|2 1 1
+e4 c5 Nf3 Nc6 Bb5 g6|66 50 58|
+e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6|90 52 85|1 1 3
+e4 c5 c3 d5 exd5 Qxd5|58 47 55|
+e4 c5 Nc3 Nc6 g3 g6|52 34 55|
+e4 e6 d4 d5 Nc3 Bb4 e5 c5|77 46 80|2 0 4
+e4 e6 d4 d5 e5 c5 c3 Nc6|91 49 88|3 2 2
+e4 e6 d4 d5 exd5 exd5|24 41 22|
+e4 c6 d4 d5 e5 Bf5 Nf3 e6|85 61 83|2 2 3
+e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5|57 50 49|
+e4 d5 exd5 Qxd5 Nc3 Qa5|69 30 51|4 1 1
+e4 d6 d4 Nf6 Nc3 g6|48 25 44|
+d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7|126 118 82|
+d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4|98 94 80|1 0 2
+d4 d5 c4 dxc4 Nf3 Nf6|60 51 44|
+d4 d5 Bf4 Nf6 e3 c5|113 82 97|2 1 4
+d4 d5 Nf3 Nf6 Bf4 e6|72 55 61|1 0 1
+d4 Nf6 c4 g6 Nc3 Bg7 e4 d6|118 76 109|1 1 2
+d4 Nf6 c4 g6 Nc3 d5|54 47 50|
+d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O|81 74 70|
+d4 Nf6 c4 e6 Nf3 b6|45 52 39|
+d4 f5 g3 Nf6|33 21 28|
+c4 e5 Nc3 Nf6 Nf3 Nc6|64 58 57|0 1 1
+c4 c5 Nf3 Nf6|29 41 30|
+Nf3 d5 g3 Nf6 Bg2 e6|61 63 50|
+Nf3 Nf6 c4 g6|34 36 31|
+b3 e5 Bb2 Nc6|22 13 24|`.split('\n').map((r) => { const [m, a, b] = r.split('|'); return { m: m.split(' '), club: a.split(' ').map(Number), mine: b ? b.split(' ').map(Number) : [0, 0, 0] }; });
+const NAMES = { e4: 'King’s pawn opening', 'e4 e5': 'Open game', 'e4 e5 Nf3 Nc6 Bb5': 'Ruy Lopez', 'e4 e5 Nf3 Nc6 Bb5 a6 Bxc6': 'Ruy Lopez, exchange', 'e4 e5 Nf3 Nc6 Bb5 Nf6': 'Ruy Lopez, Berlin', 'e4 e5 Nf3 Nc6 Bc4': 'Italian Game', 'e4 e5 Nf3 Nc6 Bc4 Nf6': 'Two Knights Defence', 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4': 'Evans Gambit', 'e4 e5 Nf3 Nc6 d4': 'Scotch Game', 'e4 e5 Nf3 Nf6': 'Petrov’s Defence', 'e4 e5 Nf3 d6': 'Philidor Defence', 'e4 e5 f4': 'King’s Gambit', 'e4 e5 Nc3': 'Vienna Game', 'e4 c5': 'Sicilian Defence', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6': 'Sicilian, Najdorf', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6': 'Sicilian, Dragon', 'e4 c5 c3': 'Sicilian, Alapin', 'e4 c5 Nc3': 'Closed Sicilian', 'e4 e6': 'French Defence', 'e4 c6': 'Caro-Kann Defence', 'e4 d5': 'Scandinavian Defence', 'e4 d6': 'Pirc Defence', d4: 'Queen’s pawn opening', 'd4 d5 c4': 'Queen’s Gambit', 'd4 d5 c4 e6': 'Queen’s Gambit Declined', 'd4 d5 c4 dxc4': 'Queen’s Gambit Accepted', 'd4 d5 c4 c6': 'Slav Defence', 'd4 d5 Bf4': 'London System', 'd4 d5 Nf3 Nf6 Bf4': 'London System', 'd4 Nf6 c4 g6': 'King’s Indian and Grünfeld', 'd4 Nf6 c4 g6 Nc3 d5': 'Grünfeld Defence', 'd4 Nf6 c4 g6 Nc3 Bg7': 'King’s Indian Defence', 'd4 Nf6 c4 e6 Nc3 Bb4': 'Nimzo-Indian Defence', 'd4 Nf6 c4 e6 Nf3 b6': 'Queen’s Indian Defence', 'd4 f5': 'Dutch Defence', c4: 'English Opening', Nf3: 'Réti Opening', b3: 'Larsen’s Opening' };
+/* counted by position, not by order of moves: two ways to the same position are one */
+const key = (s) => toFen(s).split(' ').slice(0, 3).join(' '), TREE = new Map(), nameAt = new Map(); for (const g of DB) { let s = START; for (const t of g.m) { const k = key(s), m = legal(s).find((x) => san(s, x) === t); if (!m) { console.error('Bad line', g.m.join(' '), t); break; } if (!TREE.has(k)) TREE.set(k, new Map()); const e = TREE.get(k).get(t) || { t, m, club: [0, 0, 0], mine: [0, 0, 0] }; for (const w of ['club', 'mine']) e[w] = e[w].map((v, i) => v + g[w][i]); TREE.get(k).set(t, e); s = play(s, m); } } for (const [l, n] of Object.entries(NAMES)) nameAt.set(key(replay(START, l.split(' ')).at(-1).s), n);
+let path = [{ s: START, m: null, san: '' }], at = 0, who = 'club', rows = []; const view = stage($('#board'), { onMove: (m, t, how) => go(m, t, how) }), sum = (a) => a[0] + a[1] + a[2], S = () => path[at].s;
+function go(m, t, how) { if (path[at + 1]?.san !== t) path = [...path.slice(0, at + 1), { s: play(S(), m), m, san: t }]; at++; show(how !== 'drag'); view.bd.roam(m.t); }
+function show(slide) { const x = path[at]; view.show(x.s, x.m, { slide }); let name = 'Starting position'; for (let i = at; i > 0; i--) if (nameAt.has(key(path[i].s))) { name = nameAt.get(key(path[i].s)); break; } $('#say').textContent = at && name === 'Starting position' ? 'Unnamed opening' : name;
+  $('#path').innerHTML = `<li><button class="mv" data-at="0"${at ? '' : ' aria-current="true"'}>Start</button></li>` + path.slice(1).map((p, i) => `<li>${i % 2 ? '' : `<span class="no">${i / 2 + 1}.</span>`}<button class="mv" data-at="${i + 1}"${at === i + 1 ? ' aria-current="true"' : ''}>${p.san}</button></li>`).join(''); $('#path').scrollLeft = 1e4;
+  rows = [...(TREE.get(key(x.s))?.values() || [])].filter((r) => sum(r[who])).sort((a, b) => sum(b[who]) - sum(a[who])); $('#key').hidden = !rows.length; const all = rows.reduce((n, r) => n + sum(r[who]), 0), ply = at + 1;
+  $('#next').innerHTML = rows.length ? `<table class="tb"><thead><tr><th scope="col">Next move</th><th scope="col">Games</th><th scope="col">Result</th></tr></thead><tbody>${rows.map((r, i) => { const g = r[who], n = sum(g), p = g.map((v) => Math.round(v / n * 100)), few = n < 10; return `<tr data-i="${i}"><td><button class="mv" data-i="${i}">${r.t}</button></td><td>${n.toLocaleString('en-AU')}<small>${Math.round(n / all * 100)}%</small></td><td>${few ? `<span class="ui-small">${[[g[0], 'White'], [g[1], 'drawn'], [g[2], 'Black']].filter(([v]) => v).map(([v, w]) => `${w} ${v}`).join(', ')}</span>` : `<div class="wdl" role="img" aria-label="White wins ${p[0]}%, draw ${p[1]}%, Black wins ${p[2]}%">${['w', 'd', 'b'].map((c, j) => (g[j] ? `<span class="${c}" style="flex:${g[j]} 0 0">${p[j] >= 14 ? p[j] + '%' : ''}</span>` : '')).join('')}</div>`}</td></tr>`; }).join('')}</tbody></table>` : `<div class="none"><h3>${who === 'mine' ? 'You have not played this' : 'No club game went this way'}</h3><p>${who === 'mine' ? 'See what the club does here, or go back a move.' : 'You are on your own from here. Go back to the last known position.'}</p>${who === 'mine' ? '<button class="ui-btn" id="club" style="margin-top:12px">Show club games</button>' : ''}</div>`;
+  $('#back').disabled = !at; ui.say(`${$('#say').textContent}. ${rows.length} next moves`); }
+$('#next').onclick = (e) => { if (e.target.closest('#club')) { $('#who [data-value=club]').click(); return; } const r = e.target.closest('tr[data-i]'); if (!r) return; const kb = document.activeElement?.matches('#next .mv'); const x = rows[r.dataset.i]; ui.settle($('#next'), 300); go(x.m, x.t); if (kb) ($('#next .mv') || $('#back')).focus({ preventScroll: true }); };
+const point = (e) => { const r = e.target.closest('tr[data-i]'); view.arrows(r ? [{ ...rows[r.dataset.i].m, kind: 'best' }] : []); }; $('#next').addEventListener('pointerover', (e) => e.pointerType === 'mouse' && point(e)); $('#next').addEventListener('pointerleave', () => view.arrows()); $('#next').addEventListener('focusin', (e) => e.target.matches(':focus-visible') && point(e)); $('#next').addEventListener('focusout', () => view.arrows());
+$('#next').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; const b = $$('#next .mv'), t = b[b.indexOf(document.activeElement) + d]; e.preventDefault(); t?.focus(); });
+$('#path').onclick = (e) => { const b = e.target.closest('.mv'); if (b) { at = +b.dataset.at; show(); $('#path [aria-current]').focus({ preventScroll: true }); } }; const back = () => { if (at) { at--; show(); if ($('#back').disabled && document.activeElement === document.body) $('#next .mv')?.focus(); } }; $('#back').onclick = back; $('#turn').onclick = () => view.turn(); $('#who').addEventListener('ui:change', (e) => { who = e.detail.value; show(); });
+keys({ ArrowLeft: back, ArrowRight: () => { if (at < path.length - 1) { at++; show(true); } }, Home: () => { at = 0; show(); }, f: () => view.turn() });
+document.addEventListener('ui:state', () => { const l = { default: 'e4 e5 Nf3 Nc6', start: '', mine: 'e4 c5', unknown: 'e4 a5', deep: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6' }[ui.state] ?? 'e4 e5 Nf3 Nc6'; path = replay(START, l.split(' ').filter(Boolean)); at = path.length - 1; who = ui.state === 'mine' ? 'mine' : 'club'; $$('#who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === who)); show(); });
+</script>
+</body>
+</html>

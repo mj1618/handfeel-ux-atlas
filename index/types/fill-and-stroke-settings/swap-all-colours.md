@@ -77,3 +77,4 @@ The drawing stays at the top, the list and the sets scroll below it.
 - [Fill settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/fill-types.md): Pick solid, gradient, picture or pattern as a small tile, and see only its settings.
 - [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md): Let someone choose a colour that fits, or enter an exact one.
 - [Design tokens, shared styles and components](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-tokens-and-styles.md): Set a colour, a type style or a part once, and have it change everywhere it is used.
+- Alternative to [Foreground and background swatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/painting-colours/foreground-and-background-swatch.md) in Mixing and choosing colours while painting: Two overlapping colours: one in front to paint with, one behind, and an arrow to swap.

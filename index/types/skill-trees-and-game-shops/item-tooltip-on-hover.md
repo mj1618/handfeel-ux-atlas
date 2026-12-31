@@ -82,3 +82,5 @@ A tap opens it as a sheet from the bottom edge, with Wear it, Pin and Close as b
 - [Item details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/item-details-panel.md): Choose a thing on the left. The panel on the right shows it large, with bars and its actions.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- Alternative to [Card detail view](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-decks-and-fantasy-teams/card-detail-view.md) in Card decks and fantasy teams: One card large, its special words explained, with minus and plus for the deck.
+- Alternative to [Loot window (take one or all)](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-and-loot-in-games/loot-window.md) in Trading and loot in games: A small window lists what is inside. Press a thing to take it, or take all with one key.

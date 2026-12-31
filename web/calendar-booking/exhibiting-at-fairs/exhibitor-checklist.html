@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exhibitor checklist: what to hand in before the fair, by date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-12); align-items: start; } .main { display: grid; gap: var(--sp-8); min-width: 0; }
+  .next { display: grid; gap: var(--sp-2); justify-items: start; } .next h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; } .next .ui-btn { margin-top: var(--sp-2); }
+  .li { border-bottom: 1px solid var(--line); } .li > button { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; width: 100%; min-height: 60px; padding: var(--sp-2) 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .li > button:hover .t { text-decoration: underline; text-underline-offset: 3px; } .li .t { font-weight: var(--fw-medium); } .li .dt { font-variant-numeric: tabular-nums; color: var(--text-muted); } .li small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .li .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .li [aria-expanded="true"] .ui-icon { rotate: 90deg; } .late .dt { color: var(--bad); font-weight: var(--fw-medium); }
+  .in { padding: 0 0 var(--sp-6) 88px; display: grid; gap: var(--sp-4); justify-items: start; max-width: 560px; } .in > .ui-field, .in > .ui-drop, .in > fieldset { width: 100%; } .list { border-top: 1px solid var(--text); } .done { color: var(--text-muted); } .done li { display: flex; gap: var(--sp-3); align-items: center; min-height: 40px; } .done ul { list-style: none; padding: 0; } .done .ui-btn { margin-left: auto; }
+  .names { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .side { display: grid; gap: var(--sp-3); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .in { padding-left: 0; } .li > button { grid-template-columns: 60px minmax(0, 1fr) auto; gap: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Cafe and Kitchen Fair</h1></div><p class="ui-pagehead__lead">Stand 221, 17 to 19 March 2027. 79 days to go</p></header>
+  <div class="cols"><div class="main"><section class="next" id="next"></section><section id="todo"><h2 class="h2" id="th" style="padding-bottom:8px"></h2><div class="list" id="list"></div></section><section class="done" id="done"><h2 class="h2">Done</h2><ul id="dl"></ul></section></div>
+  <aside class="side"><h2 class="h2">On the day</h2><dl class="ui-dl ui-dl--start"><dt>Set up</dt><dd id="slot">16 March, 1 pm to 6 pm</dd><dt>Open</dt><dd>10 am to 5 pm</dd><dt>Take down</dt><dd>19 March, from 5 pm</dd><dt>Ask</dt><dd>Tomasz, 03 5550 0144</dd></dl></aside></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const T = { pay: ['2027-01-08', 'Pay for the stand', '$2,629.00', 'If it is not paid by then, somebody else gets the stand.', 'Paid $2,629.00'], cert: ['2027-01-29', 'Hand in your insurance certificate', 'Public liability, valid until 19 March 2027', 'Without it you cannot set up.', 'Insurance certificate handed in'], power: ['2027-02-05', 'Order power and furniture', 'After this day it costs 30% more', '', ''], text: ['2027-02-12', 'Write your line for the exhibitor list', 'Up to 120 characters', '', 'Line for the exhibitor list'], staff: ['2027-02-26', 'Name your staff', '4 badges are included', '', ''], slot: ['2027-03-05', 'Choose a time to unload', 'Your van gets 30 minutes at the door', '', ''] }, KEYS = Object.keys(T);
+let done = {}, open = null, late = null, staff = [], checking = false, order = 's10';
+const dd = k => k === late ? '2026-12-22' : T[k][0], left = k => { const n = daysTo(dd(k)); return n < 0 ? `${plural(-n, 'day')} late` : `${plural(n, 'day')} left`; };
+const FORM = {
+  pay: () => `<p>${T.pay[3]}</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-ok="pay">Pay $2,629.00 by card</button><button class="ui-btn" data-inv>Show the invoice</button></div>`,
+  cert: () => checking ? '<p>We have it and are checking it. You hear from us by 4 January.</p>' : `<label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop the certificate here</b><span>PDF or photo</span><input type="file" aria-label="Choose the certificate"></label><button class="ui-btn ui-btn--link" data-ok="cert">Use a sample file</button>`,
+  power: () => `<fieldset class="ui-choices"><legend>Power</legend>${[['s0', 'No power', '$0'], ['s10', 'One socket, 10 amp', '$95, enough for a till and a grinder'], ['s32', 'One socket, 32 amp', '$260, for an espresso machine']].map(o => `<label class="ui-choice"><input class="ui-radio" type="radio" name="pw" value="${o[0]}" ${o[0] === order ? 'checked' : ''}><span class="ui-choice__text"><span>${o[1]}</span><span class="ui-small ui-muted">${o[2]}</span></span></label>`).join('')}</fieldset><fieldset class="ui-choices"><legend>Furniture</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="tb"><span>Table and two chairs, $60</span></label></fieldset><button class="ui-btn ui-btn--primary" data-ok="power">Order</button>`,
+  text: () => `<div class="ui-field"><label class="ui-label" for="ln">Your line <span class="ui-label__hint" id="lc">120 left</span></label><input class="ui-input" id="ln" maxlength="120" placeholder="Coffee roasted to order for cafes"><p class="ui-error" id="le" hidden>${I('alert', 'sm')}<span>Write what visitors find at your stand</span></p></div><button class="ui-btn ui-btn--primary" data-ok="text">Save</button>`,
+  staff: () => `<div class="names" id="nm"></div><form class="ui-row" id="sf" style="width:100%"><div class="ui-field" style="flex:1"><label class="ui-label" for="sn">Name on the badge</label><input class="ui-input" id="sn" autocomplete="off"></div><button class="ui-btn ui-btn--lg" style="align-self:end">Add</button></form><button class="ui-btn ui-btn--primary" data-ok="staff">Save the names</button>`,
+  slot: () => `<fieldset class="ui-choices"><legend>Tuesday 16 March</legend>${['1:00 pm', '1:30 pm', '2:30 pm', '4:00 pm'].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="sl" value="${t}" ${i ? '' : 'checked'}><span>${t}</span></label>`).join('')}</fieldset><button class="ui-btn ui-btn--primary" data-ok="slot">Take this time</button>` };
+const names = () => { const n = $('#nm'); if (n) n.innerHTML = staff.map((s, i) => `<span class="ui-token">${E(s)}<button type="button" data-rm="${i}" aria-label="Remove ${E(s)}">${I('x', 'sm')}</button></span>`).join('') || '<span class="ui-muted">Nobody yet</span>'; };
+function draw() {
+  const todo = KEYS.filter(k => !done[k]).sort((a, b) => dd(a) < dd(b) ? -1 : 1), act = todo.filter(k => !(k === 'cert' && checking)), f = act[0];
+  $('#next').innerHTML = !todo.length ? `<h2 id="nh" tabindex="-1">You are ready</h2><p>Come to door B on 16 March at ${done.slot.v}. Your badges are at the desk.</p>` : f ? `<h2 id="nh" tabindex="-1">${T[f][1]} ${daysTo(dd(f)) < 0 ? 'today' : 'by ' + day(dd(f), false).replace('Jan', 'January').replace('Feb', 'February').replace('Mar', 'March')}</h2><p>${daysTo(dd(f)) < 0 ? `It was due on ${day(dd(f))}. ` : ''}${T[f][3] || T[f][2] + '.'}</p>${open === f ? '' : `<button class="ui-btn ui-btn--primary" data-go="${f}">${{ pay: 'Pay $2,629.00', cert: 'Add the certificate', power: 'Order now', text: 'Write the line', staff: 'Add names', slot: 'Choose a time' }[f]}</button>`}` : `<h2 id="nh" tabindex="-1">Nothing to do for now</h2><p>We are checking your insurance certificate.</p>`;
+  $('#todo').hidden = !todo.length; $('#th').textContent = `${plural(todo.length, 'thing')} to do`;
+  $('#list').innerHTML = todo.map(k => `<div class="li${daysTo(dd(k)) < 0 ? ' late' : ''}"><button type="button" data-k="${k}" aria-expanded="${open === k}"><span class="dt">${day(dd(k), false)}</span><span class="t">${T[k][1]}<small>${k === 'cert' && checking ? 'We are checking it' : daysTo(dd(k)) < 0 ? left(k) : T[k][2]}</small></span>${I('chevron-right', 'sm')}</button>${open === k ? `<div class="in">${FORM[k]()}</div>` : ''}</div>`).join(''); names();
+  const ok = KEYS.filter(k => done[k]); $('#dl').innerHTML = [...ok.reverse().map(k => `<li>${I('check', 'sm')}<span>${E(done[k].t)}</span>${k === 'pay' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-re="${k}" aria-label="Change: ${E(done[k].t)}">Change</button>`}</li>`), `<li>${I('check', 'sm')}<span>Accepted on 21 December</span></li>`].join('');
+  $('#slot').textContent = done.slot ? `16 March, unload at ${done.slot.v}` : '16 March, 1 pm to 6 pm';
+}
+const toggle = (k, f) => { open = open === k ? null : k; draw(); (open && f ? $('.in :is(input, button)') : $(`[data-k="${k}"]`)).focus(); if (open) ui.settle($('.in')); };
+function finish(k) {
+  let v = '', t = T[k][4]; if (k === 'cert') { checking = true; open = null; draw(); $('#nh').focus({ preventScroll: true }); ui.toast('Certificate received. We check it by 4 January', { action: 'Undo', onAction() { checking = false; draw(); } }); return; }
+  if (k === 'power') { order = $('[name=pw]:checked').value; const c = { s0: 0, s10: 95, s32: 260 }[order] + ($('#tb').checked ? 60 : 0); t = c ? `Ordered power and furniture, $${c}` : 'No power or furniture needed'; }
+  if (k === 'text') { v = $('#ln').value.trim(); if (!v) { $('#le').hidden = false; $('#ln').setAttribute('aria-invalid', 'true'); $('#ln').focus(); return; } t = `Your line: ${v}`; }
+  if (k === 'staff') { const x = $('#sn').value.trim(); if (x && staff.length < 4) staff.push(x); if (!staff.length) { $('#sn').focus(); ui.toast('Add at least one name', { kind: 'warn' }); return; } t = `Badges for ${staff.join(', ')}`; } if (k === 'slot') { v = $('[name=sl]:checked').value; t = `Unload at ${v}`; }
+  done[k] = { t, v }; if (late === k) late = null; open = null; draw(); $('#nh').focus({ preventScroll: true }); ui.settle($('#next')); if (innerWidth < 861) $('#next').scrollIntoView({ block: 'center' }); ui.toast(t, { kind: 'good' });
+}
+document.addEventListener('click', e => { const g = s => e.target.closest(`[data-${s}]`)?.dataset[s]; if (g('k')) toggle(g('k')); else if (g('go')) toggle(g('go'), true); else if (g('ok')) finish(g('ok')); else if (g('re')) { const k = g('re'); delete done[k]; open = k; draw(); $(`[data-k="${k}"]`).focus(); } else if (g('rm')) { staff.splice(+g('rm'), 1); names(); $('#sn').focus(); } else if (e.target.closest('[data-inv]')) ui.toast('Invoice 2027-0221 opens as a PDF'); });
+document.addEventListener('submit', e => { e.preventDefault(); const i = $('#sn'), v = i.value.trim(); if (!v) return i.focus(); if (staff.length >= 4) { ui.toast('4 badges are included. Ask Tomasz for more', { kind: 'warn' }); return; } staff.push(v); i.value = ''; names(); i.focus(); });
+$('#list').addEventListener('input', e => { if (e.target.id === 'ln') { $('#lc').textContent = `${120 - e.target.value.length} left`; $('#le').hidden = true; e.target.removeAttribute('aria-invalid'); } }); $('#list').addEventListener('ui:files', () => finish('cert'));
+function start() { const s = ui.state; done = {}; open = null; late = null; checking = false; staff = ['Imogen Hale']; order = 's10'; const all = { pay: { t: T.pay[4] }, cert: { t: T.cert[4] }, power: { t: 'Ordered power and furniture, $320' }, text: { t: 'Your line: Coffee roasted to order for cafes' }, staff: { t: 'Badges for Imogen Hale, Malik Osei' }, slot: { t: 'Unload at 1:30 pm', v: '1:30 pm' } }; if (s === 'one-open') { done.pay = all.pay; done.cert = all.cert; open = 'power'; } if (s === 'being-checked') { done.pay = all.pay; checking = true; } if (s === 'late') late = 'pay'; if (s === 'all-done') done = all; draw(); }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

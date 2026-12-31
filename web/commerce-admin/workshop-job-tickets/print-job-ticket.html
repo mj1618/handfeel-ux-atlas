@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print job ticket</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.fact { display: flex; flex-wrap: wrap; gap: 12px 32px; } .fact div { min-width: 0; } .fact dt { font-size: 13px; color: var(--text-muted); } .fact dd { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.wrap { max-width: 1080px; } .hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; } .hero h1 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .hero .w { color: var(--text-muted); margin: 2px 0 20px; } .hero .n { display: flex; gap: 20px 32px; align-items: end; flex-wrap: wrap; } .n .ui-input { font-size: 32px; height: 56px; width: 148px; font-weight: var(--fw-strong); } .pc { background: var(--surface-2); border-radius: var(--r-lg); padding: 14px; } .pc svg { display: block; width: 100%; height: 170px; } .pc .c { fill: var(--surface); stroke: var(--text); stroke-width: 2; } .pc .p { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; } .pc .st { stroke: var(--text); stroke-width: 4; stroke-linecap: round; } .pc text { fill: var(--text-muted); font: 500 14px var(--font-ui); text-anchor: middle; }
+.tk { border-top: 2px solid var(--text); } .ln { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px; align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line-press); } .ln > * { min-width: 0; } .ln h2, .ln > .k { font-size: 14px; font-weight: var(--fw-medium); color: var(--text-muted); } .ln.h b { font-size: var(--fs-16); } .ln.h { min-height: 44px; } .ln .ui-error { grid-column: 2 / -1; flex-wrap: wrap; } .fx { padding-inline: 11px; } .was { display: block; font-size: 13px; color: var(--warn); margin-top: 4px; } .cl { display: flex; gap: 10px; align-items: center; } .cl .ui-select { flex: 1; min-width: 0; } .ink { display: flex; width: 66px; flex: none; } .ink i { width: 16px; height: 16px; border-radius: 50%; margin-right: -3px; border: 1.5px solid var(--surface); background: var(--i); } .pg { width: 96px; }
+.foot { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+.sn { display: grid; gap: 4px; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; } .pc { order: -1; } .pc svg { height: 120px; } .ln { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; padding: 12px 0; } .ln h2, .ln > .k { grid-column: 1 / -1; } .ln.h .k { display: none; } .ln .ui-error { grid-column: 1 / -1; } .ln:not(.h) .cl { flex-wrap: wrap; } .cl .ui-select { flex: 1 0 100%; } .fx { padding-inline: 0; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-alert ui-alert--warn" id="ch" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="cht"></p><p id="chs"></p></div></div>
+  <section class="hero"><div><h1 id="t"></h1><p class="w" id="w"></p><div class="n"><div class="ui-field"><label class="ui-label" for="copies">Copies</label><input class="ui-input" id="copies" data-k="copies" inputmode="numeric" autocomplete="off"><span class="was" id="wc" hidden></span></div><dl class="fact"><div><dt>Size</dt><dd>A4 upright</dd></div><div><dt>Due</dt><dd id="du"></dd></div></dl></div></div><div class="pc" id="pc"></div></section>
+  <section class="tk" id="tk"></section>
+  <div class="foot"><dl class="fact" id="need"></dl><button class="ui-btn ui-btn--primary" id="send"></button></div>
+</main>
+<script>
+/* ==== One print job, the same in every option. Example data. ==== */
+const JOB = { no: '2046', name: 'Winter catalogue', who: 'Bellbird Homewares', copies: 2000, due: 'Wed 30 Dec, 12 noon' }, TEAM = ['Dana Whitlock', 'Tomás Ferreira', 'Priya Nair', 'Malik Osei', 'Hannah Boateng'];
+/* start: copies the station begins with; from: the steps whose output it takes. Counts are copies, whatever a sheet holds */
+const STEPS = [
+  { n: 10, st: 'Plates', what: '12 plates: 8 for the inside, 4 for the cover', set: 12, unit: 'plates', from: [] },
+  { n: 20, st: 'Press 1', what: 'Print the inside, 4 colours on both sides, 115 gsm silk', set: 2170, from: [] },
+  { n: 30, st: 'Press 2', what: 'Print the cover, 4 colours on both sides, 250 gsm silk', set: 2160, from: [] },
+  { n: 40, st: 'Laminating', what: 'Matt film on the outside of the cover', from: [30] },
+  { n: 50, st: 'Folding', what: 'Fold the inside to 16 pages A4, three folds', from: [20] },
+  { n: 60, st: 'Stitching', what: 'Cover round the inside, 2 wire stitches, trim to 210 × 297 mm', from: [50, 40] },
+  { n: 70, st: 'Packing', what: 'Boxes of 100, a label on each box', from: [60] },
+];
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (n) => Number(n).toLocaleString('en-AU'), int = (t) => { const s = String(t).replace(/[,\s]/g, ''); return /^\d+$/.test(s) ? Number(s) : NaN; };
+/* Code 39: a scanner can read it */
+const C39 = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', '-': 'nwnnnnwnw', '*': 'nwnnwnwnn' };
+const bars = (t, h = 40) => { let x = 0, d = ''; for (const c of `*${t}*`) { [...C39[c]].forEach((k, i) => { const w = k === 'w' ? 3 : 1; if (i % 2 === 0) d += `M${x} 0h${w}v${h}h-${w}z`; x += w; }); x += 1; } return `<svg class="bc" viewBox="0 0 ${x - 1} ${h}" preserveAspectRatio="none" role="img" aria-label="Barcode ${t}"><path d="${d}" fill="currentColor"/></svg>`; };
+const INK = { C: 'oklch(.68 .13 228)', M: 'oklch(.6 .23 355)', Y: 'oklch(.9 .17 100)', K: 'oklch(.25 0 0)', S: 'oklch(.55 .12 150)' }, COL = { '4/4': ['4 colours, both sides', 'CMYK'], '4/0': ['4 colours, one side', 'CMYK'], '1/1': ['Black, both sides', 'K'], '5/5': ['4 colours + green, both sides', 'CMYKS'] };
+const T = { copies: 2000, pages: 16, pin: '115 gsm silk', pco: '250 gsm silk', cin: '4/4', cco: '4/4', fin: 'None', fco: 'Matt film outside', bind: 'Stitched' }; let sent = null, seen = 0;
+if (ui.state === 'does-not-fit') T.pages = 14; if (ui.state === 'changed-after-sending') { sent = { ...T }; T.copies = 2500; T.pco = '300 gsm silk'; } if (ui.state === 'sent') sent = { ...T };
+const heavy = () => parseInt(T.pco, 10) >= 200, up10 = (n) => Math.ceil(n / 10 - 1e-6) * 10, sheets = () => [up10(T.copies * T.pages / 16 * 1.075), up10(T.copies / 2 * 1.08)], plates = () => T.pages / 16 >= 1 ? Math.ceil(T.pages / 16) * (T.cin === '1/1' ? 2 : T.cin === '4/0' ? 4 : T.cin === '5/5' ? 10 : 8) : T.cin === '1/1' ? 1 : T.cin === '5/5' ? 5 : 4;
+const bad = () => !T.pages ? ['Write how many pages the inside has', []] : T.bind === 'Stitched' && T.pages % 4 ? [`${T.pages} pages cannot be stitched. Sheets are folded, so it goes in fours.`, [Math.floor(T.pages / 4) * 4, Math.ceil(T.pages / 4) * 4].filter(Boolean)] : T.bind === 'Glued spine' && T.pages < 48 ? [`${T.pages} pages are too thin to glue. Our binder needs 48.`, ['Stitched']] : T.bind === 'Glued spine' && T.pages % 4 ? [`${T.pages} pages do not fold. It goes in fours.`, [Math.ceil(T.pages / 4) * 4]] : null, diff = () => sent ? Object.keys(T).filter((k) => T[k] !== sent[k]) : [];
+const inks = (v) => `<span class="ink" aria-hidden="true">${[...COL[v][1]].map((c) => `<i style="--i:${INK[c]}"></i>`).join('')}</span>`, was = (k, f = (x) => x) => `<span class="was" data-was="${k}" hidden></span>`, sel = (k, o, l, f = (x) => x) => `<span class="ui-select"><select data-k="${k}" aria-label="${l}">${o.map((x) => `<option value="${x}" ${x === T[k] ? 'selected' : ''}>${f(x)}</option>`).join('')}</select></span>`;
+const P1 = ['90 gsm uncoated', '115 gsm silk', '130 gsm silk', '150 gsm gloss'], P2 = ['200 gsm silk', '250 gsm silk', '300 gsm silk', '115 gsm silk'], FI = ['None', 'Matt film outside', 'Gloss film outside'], cn = (v) => COL[v][0];
+$('tk').innerHTML = `<div class="ln h"><span class="k"></span><b>Inside</b><b>Cover</b></div><div class="ln"><h2>Pages</h2><div class="pg"><input class="ui-input ui-input--num" data-k="pages" inputmode="numeric" autocomplete="off" aria-label="Pages inside" value="${T.pages}">${was('pages')}</div><span class="fx">4</span><p class="ui-error" id="er" hidden></p></div><div class="ln"><h2>Paper</h2><div>${sel('pin', P1, 'Paper inside')}${was('pin')}</div><div>${sel('pco', P2, 'Paper of the cover')}${was('pco')}</div></div><div class="ln"><h2>Colours</h2><div><div class="cl"><span id="i1"></span>${sel('cin', Object.keys(COL), 'Colours inside', cn)}</div>${was('cin')}</div><div><div class="cl"><span id="i2"></span>${sel('cco', Object.keys(COL), 'Colours of the cover', cn)}</div>${was('cco')}</div></div><div class="ln"><h2>Fold</h2><span class="fx" id="f1"></span><span class="fx" id="f2"></span></div><div class="ln"><h2>Finish</h2><span class="fx">None</span><div>${sel('fco', FI, 'Finish of the cover')}${was('fco')}</div></div><div class="ln"><h2>Binding</h2><div>${sel('bind', ['Stitched', 'Glued spine'], 'Binding')}${was('bind')}</div><span class="fx ui-muted" id="bd"></span></div>`;
+function show() { const b = bad(), d = diff(), [a, c] = b ? [0, 0] : sheets(); $('t').textContent = `${JOB.no} ${JOB.name}`; $('w').textContent = JOB.who; $('du').textContent = JOB.due; $('i1').innerHTML = inks(T.cin); $('i2').innerHTML = inks(T.cco);
+  $('f1').textContent = b ? 'Not known yet' : T.pages >= 16 ? `To A4, three folds${T.pages % 16 ? ', last section less' : ''}` : T.pages >= 8 ? 'To A4, two folds' : 'To A4, one fold'; $('f2').textContent = heavy() ? 'Once, creased first' : 'Once'; $('bd').textContent = T.bind === 'Stitched' ? '2 wire stitches in the fold' : 'Cover glued on';
+  const e = b ? `${ui.icon('alert', 'sm')}<span>${b[0]}</span>${b[1].map((x) => `<button class="ui-btn ui-btn--sm" data-fix="${x}">${typeof x === 'number' ? `Make it ${x}` : 'Stitch it'}</button>`).join('')}` : ''; if ($('er').dataset.e !== e) { $('er').innerHTML = e; $('er').dataset.e = e; } $('er').hidden = !b; document.querySelector('[data-k=pages]').toggleAttribute('aria-invalid', false); if (b) document.querySelector('[data-k=pages]').setAttribute('aria-invalid', 'true');
+  document.querySelectorAll('[data-was]').forEach((x) => { const k = x.dataset.was, on = d.includes(k); x.hidden = !on; if (on) x.textContent = `was ${COL[sent[k]]?.[0] || sent[k]}`; }); $('wc').hidden = !d.includes('copies'); if (sent) $('wc').textContent = `was ${num(sent.copies)}`;
+  $('need').innerHTML = `<div><dt>Inside, 640 × 900 mm</dt><dd>${b ? 'Not known' : `${num(a)} sheets`}</dd></div><div><dt>Cover, 450 × 640 mm</dt><dd>${b ? 'Not known' : `${num(c)} sheets`}</dd></div><div><dt>Plates</dt><dd>${b ? 'Not known' : plates() + (T.cco === '1/1' ? 1 : T.cco === '5/5' ? 5 : 4)}</dd></div>`;
+  $('ch').hidden = !(sent && d.length); if (d.length) { $('cht').textContent = `${d.length} ${d.length === 1 ? 'thing' : 'things'} changed after the ticket went out`; $('chs').textContent = 'Plates and press still have the old one. Send the change, and each of them confirms it.'; } $('send').textContent = sent ? d.length ? 'Send the change' : 'With the workshop' : 'Send to the workshop'; $('send').disabled = !!sent && !d.length;
+  const n = Math.min(9, Math.max(1, Math.round(T.pages / 4))), g = T.bind === 'Glued spine'; $('pc').innerHTML = `<svg viewBox="0 0 230 170" role="img" aria-label="${T.pages} pages and cover, ${T.bind.toLowerCase()}"><path class="c" d="M62 16L56 142L172 150V24Z"/>${Array.from({ length: n }, (_, i) => `<path class="p" d="M62 16L${172 - i * 2.4} ${22 + i * .6}V${147 - i * .6}L56 142Z"/>`).reverse().join('')}<path class="c" d="M62 16C96 6 128 8 154 14V138C126 132 92 132 56 142Z"/>${g ? '<path class="c" d="M50 18H62L56 142H46Z"/>' : '<path class="st" d="M61.500 44L61 56M58.500 102L58 114"/>'}<text x="106" y="80">A4</text></svg>`; }
+const put = (k, v) => { T[k] = v; show(); }; $('copies').value = num(T.copies);
+document.querySelector('.wrap').addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; if (k === 'copies' || k === 'pages') { const v = int(e.target.value); if (Number.isNaN(v) || !v || v > (k === 'pages' ? 400 : 500000)) { ui.write(e.target, num(T[k])); return ui.toast(k === 'pages' ? 'Pages: a number from 1 to 400' : 'Copies: a number from 1 to 500,000', { kind: 'bad' }); } ui.write(e.target, num(v)); setTimeout(() => put(k, v), 150); T[k] = v; } else put(k, e.target.value); });
+$('tk').addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'); if (!f) return; const v = f.dataset.fix; if (v === 'Stitched') { document.querySelector('[data-k=bind]').value = v; put('bind', v); document.querySelector('[data-k=bind]').focus(); } else { const i = document.querySelector('[data-k=pages]'); i.value = v; put('pages', Number(v)); i.focus(); } });
+$('send').onclick = () => { if (bad()) { ui.toast('Settle the pages first', { kind: 'warn' }); return document.querySelector('[data-k=pages]').focus(); } const re = !!sent, old = sent; sent = { ...T }; show(); ui.toast(re ? 'The change is with plates and press. They confirm it before they go on' : 'The ticket is with plates, press and bindery', { action: 'Undo', onAction() { sent = old; show(); } }); };
+show();
+</script>
+</body>
+</html>

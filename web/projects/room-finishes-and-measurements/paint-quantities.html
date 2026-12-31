@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint quantities by colour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.sw { flex: none; width: 20px; height: 20px; border-radius: var(--r-sm); border: 1px solid var(--line-field); background: var(--c, transparent); } .sw.none { background: none; border-style: dashed; }
+.wrap { max-width: 1000px; } .g { border-bottom: 1px solid var(--line-press); padding: 16px 0; } .g:first-child { border-top: 1px solid var(--line-press); } .gh { display: grid; grid-template-columns: 48px minmax(0, 1fr) 148px 84px 180px 32px; gap: 16px; align-items: center; } .gh .sw { width: 48px; height: 48px; border-radius: var(--r-md); } .gh h2 { font-size: var(--fs-16); line-height: var(--lh-16); } .gh p { color: var(--text-muted); font-size: 13px; } .gh .tins { font-weight: var(--fw-strong); font-size: var(--fs-16); text-align: right; } .gh .ui-stepper { width: 116px; } .co { font-size: 13px; color: var(--text-muted); display: grid; gap: 4px; justify-items: start; }
+.wh { padding: 12px 0 4px 64px; display: grid; } .wh .ui-choice { padding: 6px 0; min-height: 36px; } .wh .ui-choice > span:last-child { flex: 1; display: flex; justify-content: space-between; gap: 16px; } .off { color: var(--text-muted); text-decoration: line-through; }
+.sum { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; } .sum .ui-field { max-width: 100%; } .fill { transition: none; }
+@media (max-width: 760px) { .gh { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px 12px; } .gh .sw { width: 40px; height: 40px; } .gh .co { grid-column: 2; grid-row: 2; grid-auto-flow: column; align-items: center; gap: 12px; } .gh .lit { display: none; } .gh .tins { grid-column: 2 / -1; grid-row: 3; text-align: left; } .gh > .ui-btn { grid-column: 3; grid-row: 1; } .wh { padding-left: 0; } .sum .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div></header>
+  <div class="ui-alert ui-alert--warn" id="miss" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="misst"></p></div></div>
+  <div id="list"></div>
+  <div class="sum"><p class="ui-small ui-muted">12 m² from a litre, on a smooth wall. Tins of 1, 4 and 10 litres, cheapest mix.</p><button class="ui-btn ui-btn--primary" id="buy"></button></div>
+</main>
+<script>
+/* ==== One house, the same in every option. Example data. ==== */
+const FIN = {
+  P1: { n: 'Warm white', s: 'Matt', c: 'oklch(.95 .018 85)', k: 'paint' }, P2: { n: 'Ceiling white', s: 'Flat', c: 'oklch(.985 .003 95)', k: 'paint' }, P3: { n: 'Soft sage', s: 'Low sheen', c: 'oklch(.77 .045 145)', k: 'paint' },
+  P4: { n: 'Door white', s: 'Satin', c: 'oklch(.965 .006 230)', k: 'paint' }, P5: { n: 'Harbour blue', s: 'Matt', c: 'oklch(.46 .065 245)', k: 'paint' },
+  T1: { n: 'White wall tile', s: 'Gloss, 100 × 200', c: 'oklch(.93 .008 200)', k: 'tile' }, T2: { n: 'Grey floor tile', s: 'Matt, 600 × 600', c: 'oklch(.66 .012 250)', k: 'floor' },
+  W1: { n: 'Oak boards', s: 'Oiled, 180 wide', c: 'oklch(.74 .075 72)', k: 'floor' }, C1: { n: 'Oatmeal carpet', s: 'Wool loop', c: 'oklch(.83 .032 80)', k: 'floor' },
+};
+const SURF = { walls: 'Walls', ceiling: 'Ceiling', trim: 'Trim', floor: 'Floor' }, FITS = { walls: ['paint', 'tile'], ceiling: ['paint'], trim: ['paint'], floor: ['floor'] }, SIDES = { N: 'North wall', E: 'East wall', S: 'South wall', W: 'West wall' };
+/* x y w h in metres on the plan; open: square metres of doors and windows in each wall; one: walls that differ from the rest */
+const ROOMS = [
+  { id: 'living', name: 'Living room', x: 0, y: 0, w: 5.4, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: { W: 'P5' }, open: { N: 5.6, S: 1.7 } },
+  { id: 'kitchen', name: 'Kitchen', x: 5.4, y: 0, w: 3.6, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: { N: 'T1' }, open: { N: 1.6, S: 1.7 } },
+  { id: 'laundry', name: 'Laundry', x: 9, y: 0, w: 3, h: 2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: '', one: {}, open: { N: 0.8, W: 1.7 } },
+  { id: 'bath', name: 'Bathroom', x: 9, y: 2, w: 3, h: 2.2, walls: 'T1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: {}, open: { E: 0.7, S: 1.7 } },
+  { id: 'hall', name: 'Hallway', x: 0, y: 4.2, w: 12, h: 1.4, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 5.1, S: 5.1, W: 2.1 } },
+  { id: 'main', name: 'Main bedroom', x: 0, y: 5.6, w: 4.4, h: 3.6, walls: 'P3', ceiling: 'P2', trim: 'P4', floor: 'C1', one: {}, open: { N: 1.7, S: 3.8 } },
+  { id: 'kids', name: 'Kids’ bedroom', x: 4.4, y: 5.6, w: 3.6, h: 3.6, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'C1', one: { E: 'P3' }, open: { N: 1.7, S: 2.1 } },
+  { id: 'study', name: 'Study', x: 8, y: 5.6, w: 4, h: 3.6, walls: '', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 1.7, S: 2.1 } },
+];
+const HIGH = 2.6, $ = (id) => document.getElementById(id), esc = ui.escape, room = (id) => ROOMS.find((r) => r.id === id);
+const sw = (c) => c ? `<span class="sw" style="--c:${FIN[c].c}"></span>` : '<span class="sw none"></span>', fits = (s) => Object.keys(FIN).filter((c) => FITS[s].includes(FIN[c].k));
+const len = (r, d) => d === 'N' || d === 'S' ? r.w : r.h, wall = (r, d) => len(r, d) * HIGH - (r.open[d] || 0), n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), mm = (n) => Number(n).toLocaleString('en-AU');
+const past = []; const keep = () => past.push(JSON.stringify(ROOMS)), back = () => { const p = past.pop(); if (!p) return false; JSON.parse(p).forEach((r, i) => { ROOMS[i] = r; }); return true; };
+const open2 = () => ROOMS.reduce((n, r) => n + Object.keys(SURF).filter((s) => !r[s]).length, 0);
+if (ui.state === 'nothing-chosen') ROOMS.forEach((r) => { Object.keys(SURF).forEach((s) => { r[s] = ''; }); r.one = {}; });
+const TIN = [[10, 168], [4, 82], [1, 32]], COAT = { P1: 2, P2: 2, P3: 2, P4: 2, P5: 3 }, off = new Set(), show = new Set(ui.state === 'default' ? ['P5'] : []);
+if (ui.state === 'not-measured') { room('kids').w = 0; room('kids').h = 0; } if (ui.state === 'wall-left-out') { off.add('P3mainwalls'); show.add('P3'); }
+const uses = (c) => ROOMS.flatMap((r) => { const l = []; if (!r.w) return l; const ds = Object.keys(SIDES).filter((d) => (r.one[d] || r.walls) === c); if (ds.length) l.push({ k: `${c}${r.id}walls`, n: ds.length === 4 ? `${r.name}, all walls` : ds.length === 1 ? `${r.name}, ${SIDES[ds[0]].toLowerCase()}` : `${r.name}, ${ds.length} walls`, a: ds.reduce((s, d) => s + wall(r, d), 0) }); if (r.ceiling === c) l.push({ k: `${c}${r.id}ceiling`, n: `${r.name}, ceiling`, a: r.w * r.h }); if (r.trim === c) l.push({ k: `${c}${r.id}trim`, n: `${r.name}, trim and door`, a: 2 * (r.w + r.h) * .12 + 3.4 }); return l; });
+function tins(l) { let best = [Infinity]; for (let a = 0; a <= Math.ceil(l / 10); a++) for (let b = 0; b <= Math.ceil(l / 4); b++) { const c = Math.max(0, Math.ceil(l - a * 10 - b * 4 - .001)), p = a * 168 + b * 82 + c * 32; if (p < best[0]) best = [p, a, b, c]; } return best; }
+const calc = (c) => { const u = uses(c).filter((x) => !off.has(x.k)), a = u.reduce((s, x) => s + x.a, 0), l = a * COAT[c] / 12; return { a, l, t: tins(l) }; }, words = (t) => [[t[1], 10], [t[2], 4], [t[3], 1]].filter((x) => x[0]).map((x) => `${x[0]} × ${x[1]} L`).join(' + ') || 'None';
+const PAINT = Object.keys(COAT);
+function figs() { let n = 0, sum = 0; PAINT.forEach((c) => { const q = calc(c), el = document.querySelector(`[data-g="${c}"]`); if (!el) return; n += q.t[1] + q.t[2] + q.t[3]; sum += q.l ? q.t[0] : 0; el.querySelector('.tins').textContent = words(q.t); el.querySelector('.lit').textContent = `${n1(q.l)} L`; el.querySelector('.ar').textContent = `${FIN[c].s}, ${n1(q.a)} m²`; }); $('t').textContent = n ? `${n} tins of paint to buy` : 'No paint to buy'; $('sub').textContent = `14 Marram Street, ${ui.money(sum)}`; $('buy').textContent = `Add ${n} tins to the order`; $('buy').disabled = !n; }
+$('list').innerHTML = PAINT.filter((c) => uses(c).length).map((c) => `<section class="g" data-g="${c}"><div class="gh">${sw(c)}<div><h2>${c} ${FIN[c].n}</h2><p class="ar"></p></div><div class="co"><span id="l${c}">Coats</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One coat fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="1" max="4" value="${COAT[c]}" data-co="${c}" aria-label="Coats of ${FIN[c].n}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One coat more">${ui.icon('plus', 'sm')}</button></div></div><span class="lit ui-num"></span><span class="tins"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--fold" data-o="${c}" aria-expanded="${show.has(c)}" aria-label="Where ${FIN[c].n} goes">${ui.icon('chevron-down')}</button></div><div class="wh" ${show.has(c) ? '' : 'hidden'}>${uses(c).map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-x="${x.k}" ${off.has(x.k) ? '' : 'checked'}><span><span ${off.has(x.k) ? 'class="off"' : ''}>${x.n}</span><span class="ui-num ui-muted">${n1(x.a)} m²</span></span></label>`).join('')}</div></section>`).join('');
+$('list').addEventListener('input', (e) => { const c = e.target.dataset.co; if (c) { const v = Number(e.target.value); if (v >= 1 && v <= 4) { COAT[c] = v; figs(); } } });
+$('list').addEventListener('change', (e) => { const k = e.target.dataset.x; if (k) { off[e.target.checked ? 'delete' : 'add'](k); e.target.closest('label').querySelector('span > span').classList.toggle('off', !e.target.checked); figs(); } });
+$('list').addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; const w = b.closest('.g').querySelector('.wh'); w.hidden = !w.hidden; b.setAttribute('aria-expanded', !w.hidden); });
+$('buy').onclick = () => { const b = $('buy'), t = b.textContent; b.disabled = true; b.textContent = 'Added'; ui.toast(`${t.match(/\d+/)[0]} tins are in the order for Brandt Paints`, { action: 'Undo', onAction() { figs(); } }); };
+const no = ROOMS.filter((r) => !r.w).map((r) => `${r.name}: no size yet`).concat(ROOMS.filter((r) => !r.walls).map((r) => `${r.name}: no wall colour chosen`)); $('miss').hidden = !no.length; $('misst').textContent = `Not counted. ${no.join('. ')}.`;
+if (ui.state === 'nothing-chosen') { $('list').innerHTML = `<div class="ui-empty"><i data-ui-art="box"></i><h3>No colours chosen yet</h3><p>Choose a finish for a room and the tins are counted here.</p></div>`; $('miss').hidden = true; document.querySelector('.sum').hidden = true; $('t').textContent = 'Paint to buy'; $('sub').textContent = '14 Marram Street'; } else figs();
+</script>
+</body>
+</html>

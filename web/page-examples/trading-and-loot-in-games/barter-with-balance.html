@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barter screen with a balance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .v { min-height: 100dvh; display: flex; flex-direction: column; } .v-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 24px; min-height: 60px; border-bottom: 1px solid var(--line); } .v-head h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; } .v-head .end { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.art { --h: var(--c1); display: block; width: 48px; height: 48px; flex: none; } .art .b { fill: var(--h); } .art .d { fill: color-mix(in oklab, var(--h) 60%, var(--text)); } .art .l { fill: color-mix(in oklab, var(--h) 40%, var(--surface)); } .art .s { fill: none; stroke: var(--h); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .art .t { fill: none; stroke: color-mix(in oklab, var(--h) 60%, var(--text)); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.coin { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; } .coin .art { width: 1.25em; height: 1.25em; } .big { font-size: 20px; }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: 100%; min-width: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; } button.tile { cursor: pointer; } button.tile:hover { border-color: var(--text); } .tile .art { width: 68%; height: 68%; pointer-events: none; } .tile .n { position: absolute; right: 6px; bottom: 2px; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; } .tile.none { border-style: dashed; border-color: var(--line); background: none; } .tile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); z-index: 1; }
+.ghost { position: fixed; z-index: 90; pointer-events: none; width: 72px; height: 72px; transform: translate(-50%, -50%); } .ghost .art { width: 100%; height: 100%; } .h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; } .face { display: block; }
+@media (max-width: 860px) { .v-head { padding: 8px 16px; min-height: 52px; } } @media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+.g { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 1.25fr) minmax(0, 1fr); } .side { padding: 16px 20px; min-width: 0; } .side h2 { display: flex; justify-content: space-between; margin-bottom: 12px; } .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .grid .tile { aspect-ratio: .86; align-content: center; padding-bottom: 20px; } .tile .pr { position: absolute; left: 0; right: 0; bottom: 4px; justify-content: center; font-size: 14px; } .tile .pr .art { width: 16px; height: 16px; } .tile .n { top: 2px; bottom: auto; }
+.deal { background: var(--surface-2); padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; } .scale { width: min(100%, 440px); display: block; } .scale .arm { transition: rotate .35s var(--ease-out); transform-origin: 220px 46px; } .scale .pan { transition: translate .35s var(--ease-out); } .scale .ln { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.piles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; } .pile { min-width: 0; min-height: 168px; padding: 10px 12px 12px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); } .pile h2 { font-size: 14px; line-height: 20px; margin-bottom: 8px; display: flex; justify-content: space-between; } .pile .in { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 6px; } .pile .tile .art { width: 74%; height: 74%; } .pile p { margin: 0; color: var(--text-muted); }
+.say { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; text-align: center; } .say.ok { color: var(--good); } .acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; } .tabs { display: none; }
+@media (max-width: 860px) { .g { display: flex; flex-direction: column; } .deal { padding: 10px 16px 12px; gap: 8px; } .scale { width: 210px; } .piles { gap: 8px; } .pile { min-height: 112px; padding: 6px 8px 8px; } .pile .in { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; } .say { font-size: 16px; line-height: 24px; } .acts { width: 100%; } .acts .ui-btn { flex: 1; } .tabs { display: flex; padding: 10px 16px 0; } .tabs .ui-segment { flex: 1; } .tabs button { flex: 1; } .side { padding: 10px 16px 16px; } .side h2 { display: none; } .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .g[data-tab="mine"] #his, .g[data-tab="his"] #mine { display: none; } .deal { order: 0; } .tabs { order: 1; } #mine, #his { order: 2; } }
+</style>
+</head>
+<body>
+<main class="v"><header class="v-head"><h1>Barter with Bram</h1><div class="end"><span id="me"></span></div></header>
+  <div class="g" id="g" data-tab="mine"><section class="side" id="mine" aria-label="Your things"><h2 class="h2">Your things</h2><div class="grid" id="mg"></div></section>
+    <section class="deal" aria-label="The deal"><svg class="scale" id="scale" viewBox="0 0 440 150" role="img"></svg><p class="say" id="say" aria-live="polite"></p><div class="acts"><button class="ui-btn ui-btn--lg" id="even">Even it out</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="deal">Make the deal</button></div><div class="piles"><div class="pile"><h2 class="h2">You give <span id="gv"></span></h2><div class="in" id="give"></div></div><div class="pile"><h2 class="h2">You get <span id="tv"></span></h2><div class="in" id="get"></div></div></div></section>
+    <div class="tabs"><span class="ui-segment" role="group" aria-label="Whose things" id="tab"><button aria-pressed="true" data-value="mine">Your things</button><button aria-pressed="false" data-value="his">Bram’s things</button></span></div>
+    <section class="side" id="his" aria-label="Bram’s things"><h2 class="h2">Bram’s things</h2><div class="grid" id="hg"></div></section></div>
+</main>
+<script>
+const ART = {
+  potion: '<path class="l" d="M26 14h12v10l11 18c5 9 0 14-7 14H22c-7 0-12-5-7-14l11-18z"/><path class="b" d="M19 36h26l4 6c5 9 0 14-7 14H22c-7 0-12-5-7-14z"/><path class="d" d="M24 7h16v8H24z"/>',
+  arrows: '<path class="t" d="M16 56V22M32 56V14M48 56V22"/><path class="b" d="M16 8l6 14H10zM32 2l6 14H26zM48 8l6 14H42z"/><path class="d" d="M12 48h8v8h-8zM28 48h8v8h-8zM44 48h8v8h-8z"/>',
+  sword: '<path class="l" d="M46 6h12v12L30 46l-12-12z"/><path class="b" d="M58 6v12L30 46l-6-6z"/><path class="d" d="M12 30l22 22-5 5L7 35zM14 44l6 6-9 9-6-6z"/>',
+  cloak: '<path class="b" d="M24 8h16l14 44c-14 7-30 7-44 0z"/><path class="d" d="M29 16h6l5 39H24z"/><circle class="l" cx="32" cy="14" r="5"/>',
+  ring: '<circle class="s" cx="32" cy="40" r="15"/><path class="d" d="M24 10h16l6 8-14 13-14-13z"/><path class="l" d="M27 13h10l3 5-8 8-8-8z"/>',
+  coin: '<circle class="b" cx="32" cy="32" r="26"/><circle class="t" cx="32" cy="32" r="18"/><path class="l" d="M27 22h10v20H27z"/>',
+  iron: '<path class="b" d="M16 24h32l10 22H6z"/><path class="l" d="M20 16h24l4 8H16z"/><path class="d" d="M6 46h52v6H6z"/>',
+  gem: '<path class="b" d="M18 10h28l12 16-26 30L6 26z"/><path class="l" d="M18 10h28l-7 16H25z"/><path class="d" d="M25 26h14l-7 30z"/>',
+  herb: '<path class="t" d="M32 58V24"/><path class="b" d="M32 34C16 34 10 24 10 12c14 0 22 8 22 22zM32 44c14 0 21-8 21-20-14 0-21 8-21 20z"/>',
+  leather: '<path class="b" d="M14 10l10 6h16l10-6 4 12-6 8 6 14-8 10-10-5h-8l-10 5-8-10 6-14-6-8z"/><path class="t" d="M26 26c4 4 8 4 12 0"/>',
+  torch: '<path class="d" d="M28 30h9l-2 30h-5z"/><path class="b" d="M32 2c4 8 13 12 13 21a12.500 12.500 0 0 1-25 0C20 16 26 14 32 2z"/><path class="l" d="M32 16c2 5 6 6 6 11a6 6 0 0 1-12 0c0-4 4-6 6-11z"/>',
+  honey: '<path class="l" d="M14 20h36v30c0 5-4 8-8 8H22c-4 0-8-3-8-8z"/><path class="b" d="M14 32c8-5 14 5 22 0 6-4 10-2 14 0v18c0 5-4 8-8 8H22c-4 0-8-3-8-8z"/><path class="d" d="M12 10h40v10H12z"/>',
+  string: '<path class="s" d="M14 20c8-14 32-10 30 4S14 34 16 44s26 12 34-2"/><circle class="d" cx="50" cy="40" r="4"/>',
+  bow: '<path class="s" d="M14 8C44 8 56 20 56 50"/><path class="t" d="M14 8 56 50M14 50 44 20M36 19h9v9"/><path class="d" d="M10 46h8v8l-6 2-4-4z"/>',
+  shield: '<path class="b" d="M10 12l22-6 22 6v20c0 14-10 22-22 28C20 54 10 46 10 32z"/><path class="l" d="M32 12v41c-9-5-16-11-16-21V17z"/><circle class="d" cx="32" cy="30" r="6"/>',
+  boot: '<path class="b" d="M20 8h18v26l14 7c4 2 6 5 6 9H20z"/><path class="d" d="M20 48h38v7H20z"/><path class="l" d="M20 8h18v7H20z"/>',
+  helm: '<path class="b" d="M10 40C10 20 18 10 32 10s22 10 22 30v12H10z"/><path class="d" d="M18 34h28v8H36v12h-8V42H18z"/><path class="l" d="M29 6h6v22h-6z"/>',
+  glove: '<path class="b" d="M20 44 11 32c3-5 7-4 9 0l2 3V15c2-4 6-4 7 0v12-16c2-4 6-4 7 0v16-13c2-4 6-4 7 0v15-7c2-4 6-3 6 1v14c0 5-2 7-4 10v3H20z"/><path class="d" d="M19 47h28v10H19z"/>'
+};
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, sum = (l) => l.reduce((a, b) => a + b, 0);
+/* id: name, picture, colour, usual price, piles? */
+const ITEM = Object.fromEntries([['potion', 'Healing potion', 'potion', '--c2', 12, 1], ['mint', 'Mint', 'herb', '--c3', 3, 1], ['arrows', 'Arrows', 'arrows', '--c5', 2, 1], ['iron', 'Iron bar', 'iron', '--text-muted', 14, 1], ['leather', 'Leather', 'leather', '--c4', 8, 1], ['torch', 'Torch', 'torch', '--c2', 4, 1], ['honey', 'Honey', 'honey', '--c4', 9, 1], ['string', 'String', 'string', '--c6', 2, 1], ['sword', 'Short sword', 'sword', '--text-muted', 60], ['longbow', 'Hunter’s longbow', 'bow', '--c1', 90], ['ash', 'Ash bow', 'bow', '--c4', 45], ['shield', 'Round shield', 'shield', '--c2', 50], ['cloak', 'Night cloak', 'cloak', '--c5', 75], ['boots', 'Deer boots', 'boot', '--c4', 40], ['helm', 'Iron helmet', 'helm', '--text-muted', 55], ['ring', 'Copper ring', 'ring', '--c2', 35], ['gem', 'Blue gem', 'gem', '--c1', 120], ['gloves', 'Climbing gloves', 'glove', '--c5', 30]].map(([id, n, a, c, p, pile]) => [id, { id, n, a, c, p, pile: !!pile }]));
+const pic = (a, c, cls = '') => `<svg class="art ${cls}" style="--h:var(${c})" viewBox="0 0 64 64" aria-hidden="true">${ART[a]}</svg>`, art = (id) => pic(ITEM[id].a, ITEM[id].c), coin = (n, cls = '') => `<span class="coin ${cls}">${pic('coin', '--c4')}<span>${n}<span class="ui-sr"> coins</span></span></span>`, nx = (id, n) => (n > 1 ? `${n} × ${ITEM[id].n}` : ITEM[id].n);
+const stepper = (id, max, v = 1, label = 'How many') => `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="${id}" type="number" min="1" max="${max}" value="${v}" aria-label="${label}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More">${ui.icon('plus', 'sm')}</button></div>`;
+/* drag with any pointer; a press without moving stays a press */
+function dragger(root, sel, { start, over, drop, pic }) {
+  let g = null, just = false;
+  root.addEventListener('pointerdown', (e) => { const el = e.target.closest(sel); if (!el || e.button || !start(el)) return; g = { el, x: e.clientX, y: e.clientY, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.id) return; if (!g.on) { if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 6) return; g.on = true; g.im = document.createElement('div'); g.im.className = 'ghost'; g.im.innerHTML = pic(g.el); document.body.append(g.im); } g.im.style.left = e.clientX + 'px'; g.im.style.top = e.clientY + 'px'; over?.(document.elementFromPoint(e.clientX, e.clientY), g.el); });
+  const end = (e) => { if (!g || e.pointerId !== g.id) return; const o = g; g = null; if (!o.on) return; o.im.remove(); just = true; setTimeout(() => { just = false; }); over?.(null); drop(o.el, e.type === 'pointerup' ? document.elementFromPoint(e.clientX, e.clientY) : null); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  root.addEventListener('click', (e) => { if (just) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+/* arrow keys go to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel); if (!k || !from || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * k[0] + (b - y) * k[1], off = Math.abs((a - x) * k[1]) + Math.abs((b - y) * k[0]); return { el, on, s: on + off * 2 }; }).filter((n) => n.on > 6).sort((a, b) => a.s - b.s)[0]?.el.focus();
+  });
+}
+/* four places. A thing lies in one of them, and a press moves one piece across */
+const S = ui.state, P = (s) => Object.fromEntries(s.split(' ').filter(Boolean).map((t) => t.split(':')).map(([id, n]) => [id, +(n || 1)])); let X = { mine: P('coin:40 sword leather:7 mint:12 ring gloves honey:4 boots'), give: P(''), his: P('coin:85 potion:8 longbow cloak iron:10 torch:6 helm shield'), get: P('') };
+const start = { default: ['sword leather:2', 'cloak potion:1'], 'nothing-on-the-table': ['', ''], 'bram-accepts': ['sword ring', 'cloak potion:1'], 'far-too-little': ['mint:3', 'longbow'], 'much-too-generous': ['sword boots ring', 'torch:2'] }[S] || ['', ''];
+const val = (id) => (id === 'coin' ? 1 : ITEM[id].p), worth = (k) => sum(Object.entries(X[k]).map(([id, n]) => val(id) * n)), name = (id, n = 1) => (id === 'coin' ? many(n, 'coin') : nx(id, n));
+const PAIR = { mine: 'give', give: 'mine', his: 'get', get: 'his' }; function shift(from, id, n) { const to = PAIR[from]; n = Math.min(n, X[from][id] || 0); if (!n) return; X[from][id] -= n; if (!X[from][id]) delete X[from][id]; X[to][id] = (X[to][id] || 0) + n; } start.forEach((s, i) => Object.entries(P(s)).forEach(([id, n]) => shift(i ? 'his' : 'mine', id, n)));
+const tiles = (k) => Object.entries(X[k]).map(([id, n]) => `<button class="tile" data-k="${k}" data-id="${id}" aria-label="${name(id, n)}${id === 'coin' ? '' : `, worth ${val(id)}${n > 1 ? ' each' : ''}`}. Press to ${k === 'mine' ? 'give' : k === 'his' ? 'ask for' : 'put back'}${id === 'coin' ? ' five' : ''}">${id === 'coin' ? pic('coin', '--c4') : art(id)}${n > 1 ? `<span class="n">${n}</span>` : ''}${(k === 'mine' || k === 'his') && id !== 'coin' ? coin(val(id), 'pr') : ''}</button>`).join('');
+/* he agrees when your side is worth at least as much as his */
+function state() { const a = worth('give'), b = worth('get'), d = a - b; return { a, b, d, any: a + b > 0, ok: b > 0 && d >= 0 }; }
+function scale({ d }) { const t = Math.max(-1, Math.min(1, d / 60)), y = t * 24; const pan = (x, s, k) => { const n = Object.keys(X[k]).slice(0, 4); return `<g class="pan" style="translate:0 ${(s * y).toFixed(1)}px"><path class="ln" d="M${x} 46l-52 66M${x} 46l52 66M${x - 64} 112h128c-8 16-22 22-40 22h-48c-18 0-32-6-40-22z" style="fill:var(--surface);stroke-width:3"/>${n.map((id, i) => `<svg x="${x - n.length * 14 + i * 28}" y="80" width="28" height="30" viewBox="0 0 64 64" class="art" style="--h:var(${id === 'coin' ? '--c4' : ITEM[id].c})">${ART[id === 'coin' ? 'coin' : ITEM[id].a]}</svg>`).join('')}</g>`; }; const sc = $('#scale'); if (!sc.firstChild) sc.innerHTML = '<path class="ln" d="M220 20v122M180 146h80"/><g class="arm"><path class="ln" d="M80 46h280"/></g><circle cx="220" cy="46" r="7" style="fill:var(--text)"/><g id="pans"></g>'; const old = $$('.pan', sc).map((p) => p.style.translate); $('#pans').innerHTML = pan(80, 1, 'give') + pan(360, -1, 'get'); $$('.pan', sc).forEach((p, i) => { const to = p.style.translate; if (old[i]) { p.style.translate = old[i]; void p.getBoundingClientRect(); p.style.translate = to; } }); $('.arm', sc).style.rotate = `${(-t * Math.atan(24 / 140) * 57.3).toFixed(1)}deg`; sc.setAttribute('aria-label', d === 0 ? 'The scales are level' : `The scales lean to ${d > 0 ? 'your' : 'Bram’s'} side`); }
+function draw() {
+  const f = document.activeElement?.closest?.('.tile')?.dataset, s = state(); Object.entries({ mg: 'mine', hg: 'his', give: 'give', get: 'get' }).forEach(([id, k]) => { $('#' + id).innerHTML = tiles(k) || `<p>${k === 'give' ? 'Press your things to offer them.' : k === 'get' ? 'Press what you want from Bram.' : 'Nothing left.'}</p>`; }); if (f?.id) ($(`[data-k="${f.k}"][data-id="${f.id}"]`) || $(`[data-k="${PAIR[f.k]}"][data-id="${f.id}"]`))?.focus();
+  $('#me').innerHTML = coin(X.mine.coin || 0, 'big'); $('#gv').textContent = s.a || ''; $('#tv').textContent = s.b || ''; scale(s); const say = $('#say'), t = !s.any ? 'Put something on both sides' : !s.b ? 'What do you want for it?' : s.d < 0 ? `Bram wants ${-s.d} more` : s.d === 0 ? 'Even. Bram agrees' : s.d > 40 ? `You give ${s.d} too much` : `Bram agrees. You give ${s.d} more`; if (say.textContent !== t) say.textContent = t; say.classList.toggle('ok', s.ok && s.d <= 40); $('#deal').disabled = !s.ok; const e = plan(); $('#even').hidden = !s.b || s.d === 0; $('#even').disabled = !e; $('#even').textContent = !e ? 'Not enough coins' : s.d < 0 ? `Add ${-s.d} coins` : `Ask for ${s.d} coins`;
+}
+/* first take back coins that lie on the wrong side, then add coins on the other */
+function plan() { const d = state().d; if (!d) return null; const [back, pay] = d < 0 ? ['get', 'mine'] : ['give', 'his'], n = Math.abs(d), r = Math.min(n, X[back].coin || 0); return (X[pay].coin || 0) >= n - r ? [[back, r], [pay, n - r]] : null; }
+const step = (k, id) => (id === 'coin' ? 5 : 1);
+$('#g').addEventListener('click', (e) => { const b = e.target.closest('.tile'); if (!b) return; const { k, id } = b.dataset; shift(k, id, e.shiftKey ? 1e9 : step(k, id)); draw(); }); arrows($('#g'), '.tile');
+dragger($('#g'), '.tile', { start: () => true, pic: (el) => (el.dataset.id === 'coin' ? pic('coin', '--c4') : art(el.dataset.id)), drop: (el, to) => { const { k, id } = el.dataset, out = k === 'mine' || k === 'his'; if (out ? to?.closest('.deal') : to?.closest('.side, .tabs')) { shift(k, id, out ? step(k, id) : 1e9); draw(); } } }); $$('.deal, .side').forEach((x) => { x.style.touchAction = 'pan-y'; });
+$('#even').addEventListener('click', () => { plan()?.forEach(([k, n]) => shift(k, 'coin', n)); draw(); if ($('#even').hidden) $('#deal').focus(); });
+$('#deal').addEventListener('click', () => { const o = JSON.stringify(X), got = Object.entries(X.get).map(([id, n]) => name(id, n)); for (const [a, b] of [['give', 'his'], ['get', 'mine']]) { Object.entries(X[a]).forEach(([id, n]) => { X[b][id] = (X[b][id] || 0) + n; }); X[a] = {}; } draw(); ui.settle($('.deal')); ui.toast(`Deal. You got ${got.join(', ')}`, { action: 'Undo', onAction: () => { X = JSON.parse(o); draw(); } }); $('#mg .tile').focus(); });
+$('#tab').addEventListener('ui:change', (e) => { $('#g').dataset.tab = e.detail.value; }); draw();
+</script>
+</body>
+</html>

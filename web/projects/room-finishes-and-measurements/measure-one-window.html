@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided window measure</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1180px; margin-inline: auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; gap: 20px; } .head h1 { font-size: 22px; } }
+.sw { flex: none; width: 20px; height: 20px; border-radius: var(--r-sm); border: 1px solid var(--line-field); background: var(--c, transparent); } .sw.none { background: none; border-style: dashed; }
+.m { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; } .m > * { min-width: 0; } .pic { background: var(--surface-2); border-radius: var(--r-lg); padding: 12px; } .pic svg { display: block; width: 100%; height: auto; }
+.fr { fill: var(--surface); stroke: var(--line-press); stroke-width: 2; } .gl { fill: color-mix(in oklab, var(--info) 10%, var(--surface)); stroke: var(--line-field); stroke-width: 2; } .tp { stroke: var(--line-field); stroke-width: 2; stroke-dasharray: 5 6; fill: none; } .got .tp { stroke-dasharray: none; stroke: var(--text-muted); } .now .tp { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; } .tg rect { fill: var(--surface); stroke: var(--line-field); } .now .tg rect { stroke: var(--accent); stroke-width: 2.5; } .use .tg rect { fill: var(--text); } .use .tg text { fill: var(--surface); } .tg text { fill: var(--text); font: 600 17px var(--font-ui); text-anchor: middle; font-variant-numeric: tabular-nums; } .got { cursor: pointer; } .blind { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 2; }
+.q { display: grid; gap: 20px; align-content: center; } .q h2 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; text-wrap: balance; } .q .big { font-size: 28px; height: 64px; } .q .ui-control { height: 64px; } .q .ui-control .ui-input { font-size: 28px; height: 62px; font-weight: var(--fw-strong); } .acts { display: flex; gap: 12px; } .acts .ui-btn--primary { flex: 1; } .two { display: grid; gap: 12px; } .two .ui-btn { height: auto; min-height: 76px; justify-content: flex-start; text-align: left; white-space: normal; padding: 12px 16px; } .two .ui-btn span { display: grid; gap: 2px; } .two small { color: var(--text-muted); font-weight: var(--fw-regular); font-size: 14px; }
+.res { font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .prog { min-width: 180px; } .why { color: var(--text-muted); }
+@media (max-width: 760px) { .m { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pic svg { max-height: 300px; } .q { gap: 14px; } .q h2 { font-size: 22px; line-height: 28px; } .head .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><button class="ui-btn" id="which" data-ui-menu="ws">All windows<i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="m"><div class="pic" id="pic"></div><form class="q" id="q" novalidate></form></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ws" popover></div>
+<script>
+/* ==== One house, the same in every option. Example data. ==== */
+const FIN = {
+  P1: { n: 'Warm white', s: 'Matt', c: 'oklch(.95 .018 85)', k: 'paint' }, P2: { n: 'Ceiling white', s: 'Flat', c: 'oklch(.985 .003 95)', k: 'paint' }, P3: { n: 'Soft sage', s: 'Low sheen', c: 'oklch(.77 .045 145)', k: 'paint' },
+  P4: { n: 'Door white', s: 'Satin', c: 'oklch(.965 .006 230)', k: 'paint' }, P5: { n: 'Harbour blue', s: 'Matt', c: 'oklch(.46 .065 245)', k: 'paint' },
+  T1: { n: 'White wall tile', s: 'Gloss, 100 × 200', c: 'oklch(.93 .008 200)', k: 'tile' }, T2: { n: 'Grey floor tile', s: 'Matt, 600 × 600', c: 'oklch(.66 .012 250)', k: 'floor' },
+  W1: { n: 'Oak boards', s: 'Oiled, 180 wide', c: 'oklch(.74 .075 72)', k: 'floor' }, C1: { n: 'Oatmeal carpet', s: 'Wool loop', c: 'oklch(.83 .032 80)', k: 'floor' },
+};
+const SURF = { walls: 'Walls', ceiling: 'Ceiling', trim: 'Trim', floor: 'Floor' }, FITS = { walls: ['paint', 'tile'], ceiling: ['paint'], trim: ['paint'], floor: ['floor'] }, SIDES = { N: 'North wall', E: 'East wall', S: 'South wall', W: 'West wall' };
+/* x y w h in metres on the plan; open: square metres of doors and windows in each wall; one: walls that differ from the rest */
+const ROOMS = [
+  { id: 'living', name: 'Living room', x: 0, y: 0, w: 5.4, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: { W: 'P5' }, open: { N: 5.6, S: 1.7 } },
+  { id: 'kitchen', name: 'Kitchen', x: 5.4, y: 0, w: 3.6, h: 4.2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: { N: 'T1' }, open: { N: 1.6, S: 1.7 } },
+  { id: 'laundry', name: 'Laundry', x: 9, y: 0, w: 3, h: 2, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: '', one: {}, open: { N: 0.8, W: 1.7 } },
+  { id: 'bath', name: 'Bathroom', x: 9, y: 2, w: 3, h: 2.2, walls: 'T1', ceiling: 'P2', trim: 'P4', floor: 'T2', one: {}, open: { E: 0.7, S: 1.7 } },
+  { id: 'hall', name: 'Hallway', x: 0, y: 4.2, w: 12, h: 1.4, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 5.1, S: 5.1, W: 2.1 } },
+  { id: 'main', name: 'Main bedroom', x: 0, y: 5.6, w: 4.4, h: 3.6, walls: 'P3', ceiling: 'P2', trim: 'P4', floor: 'C1', one: {}, open: { N: 1.7, S: 3.8 } },
+  { id: 'kids', name: 'Kids’ bedroom', x: 4.4, y: 5.6, w: 3.6, h: 3.6, walls: 'P1', ceiling: 'P2', trim: 'P4', floor: 'C1', one: { E: 'P3' }, open: { N: 1.7, S: 2.1 } },
+  { id: 'study', name: 'Study', x: 8, y: 5.6, w: 4, h: 3.6, walls: '', ceiling: 'P2', trim: 'P4', floor: 'W1', one: {}, open: { N: 1.7, S: 2.1 } },
+];
+const HIGH = 2.6, $ = (id) => document.getElementById(id), esc = ui.escape, room = (id) => ROOMS.find((r) => r.id === id);
+const sw = (c) => c ? `<span class="sw" style="--c:${FIN[c].c}"></span>` : '<span class="sw none"></span>', fits = (s) => Object.keys(FIN).filter((c) => FITS[s].includes(FIN[c].k));
+const len = (r, d) => d === 'N' || d === 'S' ? r.w : r.h, wall = (r, d) => len(r, d) * HIGH - (r.open[d] || 0), n1 = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), mm = (n) => Number(n).toLocaleString('en-AU');
+const past = []; const keep = () => past.push(JSON.stringify(ROOMS)), back = () => { const p = past.pop(); if (!p) return false; JSON.parse(p).forEach((r, i) => { ROOMS[i] = r; }); return true; };
+const open2 = () => ROOMS.reduce((n, r) => n + Object.keys(SURF).filter((s) => !r[s]).length, 0);
+if (ui.state === 'nothing-chosen') ROOMS.forEach((r) => { Object.keys(SURF).forEach((s) => { r[s] = ''; }); r.one = {}; });
+/* ==== The windows of the same house: width, drop in mm, fits inside the frame or outside it ==== */
+const WIN = [
+  { id: 'W1', r: 'living', n: 'Left window', w: 1412, d: 1305, m: 'in', b: 'Roller, light filter', c: 'L' }, { id: 'W2', r: 'living', n: 'Right window', w: 1410, d: 1304, m: 'in', b: 'Roller, light filter', c: 'R' },
+  { id: 'W3', r: 'kitchen', n: 'Over the sink', w: 1186, d: 990, m: 'in', b: 'Venetian, 50 mm', c: 'R' }, { id: 'W4', r: 'laundry', n: 'Small window', w: 592, d: 880, m: 'in', b: 'Venetian, 50 mm', c: 'L' },
+  { id: 'W5', r: 'bath', n: 'Frosted window', w: 610, d: 904, m: 'out', b: 'Venetian, 50 mm', c: 'L' }, { id: 'W6', r: 'main', n: 'Garden window', w: 1796, d: 1310, m: 'out', b: 'Roller, blockout', c: 'L' },
+  { id: 'W7', r: 'main', n: 'Side window', w: 88, d: 1308, m: 'in', b: 'Roller, blockout', c: 'R' }, { id: 'W8', r: 'kids', n: 'Street window', w: 1608, d: 1298, m: 'in', b: 'Roller, blockout', c: 'L' },
+  { id: 'W9', r: 'study', n: 'Desk window', w: 1604, d: 0, m: 'in', b: 'Roller, light filter', c: 'R' }, { id: 'W10', r: 'study', n: 'High window', w: 0, d: 0, m: 'in', b: 'Roller, light filter', c: 'R' },
+];
+const BLINDS = ['Roller, light filter', 'Roller, blockout', 'Venetian, 50 mm', 'Roman'], WIDEST = 2700;
+/* what looks like a slip: centimetres, or swapped figures */
+const odd = (v, what) => !v ? '' : v < 300 ? { t: `${mm(v)} mm is very ${what === 'w' ? 'narrow' : 'short'}`, fix: v * 10 } : v > 3500 ? { t: `${mm(v)} mm is very ${what === 'w' ? 'wide' : 'long'}`, fix: v >= 6000 ? Math.round(v / 10) : 0 } : '';
+const read = (t) => { const s = String(t).trim().toLowerCase().replace(/[,\s]/g, ''), m = s.match(/^(\d+(?:\.\d+)?)(mm|cm|m)?$/); return !s ? 0 : m ? Math.round(m[1] * ({ cm: 10, m: 1000 }[m[2]] || 1)) : NaN; };
+/* three readings each way for a blind inside the frame, one each way outside it */
+const IN = [['w1', 'Width at the top', 'Inside the frame, from wall to wall.'], ['w2', 'Width in the middle', 'Keep the tape level.'], ['w3', 'Width at the bottom', 'Just above the sill.'], ['d1', 'Drop on the left', 'From the top of the frame to the sill.'], ['d2', 'Drop in the middle', 'From the top of the frame to the sill.'], ['d3', 'Drop on the right', 'From the top of the frame to the sill.'], ['z', 'Depth of the frame', 'From the glass to the front edge. This blind needs 60 mm.']], OUT = [['w1', 'Width to cover', 'The window with its frame, edge to edge.'], ['d1', 'Drop to cover', 'From the top of the frame to where the blind should end.']];
+const SIDE = 75, UP = 75, DEEP = 60, SLACK = 10; let at = 2; const G = WIN.map((w) => ({ id: w.id, r: w.r, n: w.n, m: '', v: {}, ok: false }));
+G[0].m = 'in'; G[0].v = { w1: 1415, w2: 1412, w3: 1418, d1: 1305, d2: 1303, d3: 1306, z: 95 }; G[0].ok = true; G[1].m = 'in'; G[1].v = { w1: 1410, w2: 1410, w3: 1413, d1: 1304, d2: 1304, d3: 1302, z: 95 }; G[1].ok = true; G[2].m = 'in'; G[2].v = { w1: 1189, w2: 1186 };
+if (ui.state === 'inside-or-outside') { G[2].m = ''; G[2].v = {}; } if (ui.state === 'result') G[2].v = { w1: 1189, w2: 1186, w3: 1188, d1: 990, d2: 988, d3: 990, z: 80 }; if (ui.state === 'not-square') G[2].v = { w1: 1204, w2: 1195, w3: 1186, d1: 990, d2: 988, d3: 990, z: 80 }; if (ui.state === 'outside') { G[2].m = 'out'; G[2].v = { w1: 1310 }; } if (ui.state === 'all-done') { G.forEach((g, i) => { if (g.ok) return; const w = WIN[i].w > 300 ? WIN[i].w : 1200, d = WIN[i].d || 600; g.m = 'out'; g.v = { w1: w, d1: d }; g.ok = true; }); at = 9; }
+let step = ''; const steps = (g) => g.m === 'out' ? OUT : IN, next = (g) => (steps(g).find(([k]) => !g.v[k]) || [''])[0], vals = (g, a) => ['1', '2', '3'].map((i) => g.v[a + i]).filter(Boolean);
+const size = (g) => g.m === 'out' ? [g.v.w1 + 2 * SIDE, g.v.d1 + UP] : [Math.min(...vals(g, 'w')), Math.max(...vals(g, 'd'))], skew = (g) => g.m === 'in' ? Math.max(...vals(g, 'w')) - Math.min(...vals(g, 'w')) : 0;
+const X = { 1: 150, 2: 260, 3: 370 }, Y = { 1: 92, 2: 205, 3: 318 };
+function pic(g, done) { const s = done ? size(g) : [], tag = (x, y, t) => `<g class="tg"><rect x="${x - 38}" y="${y - 15}" width="76" height="30" rx="6"/><text x="${x}" y="${y + 6}">${t}</text></g>`, line = (k) => { if (!g.m) return ''; const wide = k[0] === 'w', i = k[1], c = k === step ? 'now' : g.v[k] ? 'got' : '', use = done && g.m === 'in' && k === (wide ? ['w1', 'w2', 'w3'].find((q) => g.v[q] === s[0]) : ['d1', 'd2', 'd3'].find((q) => g.v[q] === s[1])) ? 'use' : ''; const out = g.m === 'out', y = out ? 24 : Y[i], x = out ? 488 : X[i], a = out ? 60 : 80, b = out ? 460 : 440; return `<g class="${c} ${use}" data-k="${k}" ${g.v[k] ? `tabindex="0" role="button" aria-label="Measure again: ${mm(g.v[k])} mm"` : ''}><path class="tp" d="${wide ? `M${a} ${y}H${b}M${a} ${y - 8}v16M${b} ${y - 8}v16` : `M${x} ${out ? 40 : 60}V${out ? 380 : 360}M${x - 8} ${out ? 40 : 60}h16M${x - 8} ${out ? 380 : 360}h16`}"/>${g.v[k] || k === step ? tag(wide ? (out ? 260 : 260) : x, wide ? y : out ? 210 : [150, 262, 270][i - 1], g.v[k] ? mm(g.v[k]) : '?') : ''}</g>`; };
+  const ks = (g.m === 'out' ? ['w1', 'd1'] : ['w1', 'w2', 'w3', 'd1', 'd2', 'd3']).filter((k) => step === 'z' ? false : done || !step || k[0] === step[0]);
+  return `<svg viewBox="0 0 540 420" role="img" aria-label="The window with the lines to measure"><rect class="fr" x="60" y="40" width="400" height="340"/><rect class="gl" x="80" y="60" width="360" height="300"/><path class="gl" d="M260 60V360"/>${done || !g.m ? `<rect class="blind" x="${g.m === 'out' ? 36 : 84}" y="${g.m === 'out' ? 14 : 62}" width="${g.m === 'out' ? 448 : 352}" height="${g.m === 'out' ? 200 : 110}"/>` : ''}${step === 'z' ? `<path class="fr" d="M80 60L130 100V320L80 360Z"/><g class="now"><path class="tp" d="M80 210H130M80 202v16M130 202v16"/>${tag(190, 210, g.v.z || '?')}</g>` : ks.map(line).join('')}</svg>`; }
+function draw(focus) { const g = G[at], done = g.m && !step && !next(g); if (!step && g.m && !done) step = next(g); const list = steps(g), i = list.findIndex(([k]) => k === step), n = G.filter((x) => x.ok).length;
+  $('t').textContent = `${room(g.r).name}, ${g.n[0].toLowerCase()}${g.n.slice(1)}`; $('sub').textContent = `${n} of ${G.length} windows done`; $('ws').innerHTML = G.map((x, j) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${j === at}" data-j="${j}">${ui.icon('check')}<span>${room(x.r).name}, ${x.n.toLowerCase()}</span><span class="ui-menu__end">${x.ok ? size(x).map(mm).join(' × ') : ''}</span></button>`).join(''); $('pic').innerHTML = pic(g, done);
+  if (!g.m) $('q').innerHTML = `<h2>Where should the blind hang?</h2><div class="two"><button class="ui-btn" type="button" data-m="in"><span>Inside the frame<small>Neat. Needs ${DEEP} mm of depth and 7 readings.</small></span></button><button class="ui-btn" type="button" data-m="out"><span>Outside, over the frame<small>Darker room, hides a crooked frame. 2 readings.</small></span></button></div>`;
+  else if (done) { const s = size(g), sk = skew(g), shallow = g.m === 'in' && g.v.z < DEEP, bad = sk > SLACK || shallow, all = n === G.length || (n === G.length - 1 && !g.ok); $('q').innerHTML = `<div><p class="why">Size to order</p><p class="res">${mm(s[0])} × ${mm(s[1])}</p></div>${bad ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${shallow ? `The frame is ${DEEP - g.v.z} mm too shallow` : `The sides are ${sk} mm out of true`}</p><p>${shallow ? 'The blind would stick out.' : 'You would see a gap at one side.'} Hang it outside instead.</p></div></div>` : ''}<p class="why">${g.m === 'in' ? 'Narrowest width and longest drop. The maker takes off the gap for the brackets.' : `${SIDE} mm added on each side and ${UP} mm on top.`}</p><div class="acts">${bad ? '<button class="ui-btn ui-btn--lg" type="submit">Keep it anyway</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-m="out">Hang it outside</button>' : `<button class="ui-btn ui-btn--lg" type="button" data-a="again">Measure again</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit">${all ? 'Finish' : 'Next window'}</button>`}</div>`; }
+  else { const [k, l, h] = list[i], got = vals(g, 'w'); $('q').innerHTML = `<div><p class="why">${i + 1} of ${list.length}</p><h2>${l}</h2></div><div class="ui-field"><div class="ui-control"><input class="ui-input ui-input--num" id="v" inputmode="decimal" autocomplete="off" enterkeyhint="next" aria-label="${l} in millimetres" aria-describedby="vh" value="${g.v[k] ? mm(g.v[k]) : ''}"><span class="ui-control__affix">mm</span></div><p class="ui-help" id="vh">${h}</p><p class="ui-error" id="ve" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--lg" type="button" data-a="back">Back</button><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit">Next</button></div>`; }
+  if (focus) { const f = $('v') || $('q').querySelector('.ui-btn--primary') || $('q').querySelector('button'); f?.focus(); if (f === $('v')) f.select(); } }
+let sure = ''; $('q').addEventListener('submit', (e) => { e.preventDefault(); const g = G[at]; if (!step) { if (!g.m) return; g.ok = true; const j = G.findIndex((x) => !x.ok); if (j < 0) { ui.toast('All 10 windows are measured. The sizes are in the order'); return draw(); } at = j; draw(true); ui.settle($('q')); return; }
+  const v = read($('v').value), er = $('ve'), o = step === 'z' ? '' : odd(v, step[0]), say = (h) => { er.innerHTML = `${ui.icon('alert', 'sm')}<span>${h}</span>`; er.hidden = false; $('v').setAttribute('aria-invalid', 'true'); $('v').focus(); $('v').select(); }; if (!v) return say('Write the size in millimetres, such as 1188'); if (o && sure !== `${step}${v}`) { sure = `${step}${v}`; return say(`${o.t}. ${o.fix ? `Did you mean ${mm(o.fix)}?` : 'Is that right?'} <button class="ui-link" type="button" data-fix="${o.fix || v}">${o.fix ? `Use ${mm(o.fix)}` : 'Yes, use it'}</button>`); }
+  g.v[step] = v; g.ok = false; step = ''; draw(true); });
+$('q').addEventListener('click', (e) => { const b = e.target.closest('button'), g = G[at]; if (!b) return; if (b.dataset.fix) { sure = `${step}${b.dataset.fix}`; $('v').value = b.dataset.fix; $('q').requestSubmit(); } else if (b.dataset.m) { const was = g.m; g.m = b.dataset.m; g.ok = false; if (was) g.v = {}; step = ''; draw(true); ui.settle($('q')); } else if (b.dataset.a === 'again') { g.v = {}; g.ok = false; step = ''; draw(true); } else if (b.dataset.a === 'back') { const l = steps(g), i = l.findIndex(([k]) => k === step); if (i > 0) step = l[i - 1][0]; else { g.m = ''; g.v = {}; step = ''; } draw(true); } });
+const redo = (e) => { const k = e.target.closest('[role=button][data-k]')?.dataset.k; if (k) { step = k; draw(true); } }; $('pic').addEventListener('click', redo); $('pic').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); redo(e); } });
+$('ws').addEventListener('click', (e) => { const b = e.target.closest('[data-j]'); if (!b) return; ui.hide($('ws')); at = Number(b.dataset.j); step = ''; draw(); setTimeout(() => draw(true), 30); });
+draw();
+</script>
+</body>
+</html>

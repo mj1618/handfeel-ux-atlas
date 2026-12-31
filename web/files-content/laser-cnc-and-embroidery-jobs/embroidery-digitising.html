@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embroidery digitising: stitch settings and stitch player</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.play{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.play .grow{flex:1;min-width:0;margin:0 6px}
+.play .t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid{grid-template-columns:minmax(0,1fr) 380px}
+.cloth{border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden}
+.cloth canvas{cursor:pointer;border-radius:0}
+.play .rng{display:block}
+.track{position:relative}.track i{position:absolute;top:50%;width:3px;height:14px;margin:-7px 0 0 -1px;background:var(--strong);border-radius:1px;pointer-events:none}
+.parts{list-style:none;margin:0 0 24px;padding:0;border-bottom:1px solid var(--line)}
+.parts li{display:grid;grid-template-columns:minmax(0,1fr) 32px;border-top:1px solid var(--line);align-items:center}
+.pt{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;background:none;border:0;padding:0 8px;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:var(--r-md)}
+.pt:hover{background:var(--wash-1)}.pt[aria-pressed=true]{background:var(--wash-accent);font-weight:600}
+.spool{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--text) 30%,transparent)}
+.set{display:grid;gap:18px}.set .ui-segment{justify-self:stretch;display:flex}.set .ui-segment button{flex:1}
+.thr{display:flex;gap:14px;align-items:center}
+.sw{width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 1px color-mix(in oklab,var(--text) 30%,transparent)}
+.sw[aria-checked=true]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+@media(max-width:860px){.stage{margin:0 -16px;border-radius:0;position:sticky;top:0;z-index:2}.cloth{border-radius:0}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.play{padding:4px 16px;gap:10px}.sw{width:36px;height:36px}.parts li{grid-template-columns:minmax(0,1fr) 40px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>Apron badge, 80 mm</h1><button class="ui-btn ui-btn--primary" id="send">Save for machine</button></div>
+<div class="grid">
+<section class="stage" aria-label="Stitches"><div class="cloth"><canvas id="cv" tabindex="0" role="img" aria-label="The badge as it will be stitched"></canvas></div>
+<div class="play"><button class="ui-btn ui-btn--icon ui-btn--lg" id="play" aria-label="Sew" data-ui-key="space"><i data-ui-icon="play"></i></button>
+<div class="grow track" id="track"><input class="rng" type="range" id="at" min="0" max="100" value="100" aria-label="Stitch"></div><span class="t" id="cnt"></span></div></section>
+<aside>
+<div class="ui-heading"><h2>Sewing order</h2><span class="ui-muted ui-small" id="sum"></span></div>
+<ol class="parts" id="parts"></ol>
+<div class="set" id="set"></div><div id="msg" aria-live="polite" style="margin-top:18px"></div>
+</aside></div>
+<p class="note">Example limits. Fabric and thread decide the real ones.</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+const THR={cream:['Cream','rgb(242 234 214)',[242,234,214]],gold:['Gold','rgb(226 160 52)',[226,160,52]],red:['Red','rgb(206 62 52)',[206,62,52]],sage:['Sage','rgb(134 178 142)',[134,178,142]]};
+const KIND={satin:'Satin',fill:'Fill',line:'Running'};
+/* shapes in millimetres, middle at 0,0. line = centre line with a width, area = outline */
+const bez=(p,n=14)=>{const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([0,1].map(k=>u*u*u*p[0][k]+3*u*u*t*p[1][k]+3*u*t*t*p[2][k]+t*t*t*p[3][k]))}return o};
+const arc=(x,y,r,a,b,n)=>Array.from({length:n+1},(_,i)=>[x+Math.cos(a+(b-a)*i/n)*r,y+Math.sin(a+(b-a)*i/n)*r]);
+const SH={ring:{n:'Ring',line:[arc(0,0,37.500,-Math.PI/2,Math.PI*1.5,120)],w:4},
+ dish:{n:'Saucer',line:[[[-22,23],[16,23]]],w:4.500},
+ cup:{n:'Cup',area:[[-19,-8],[13,-8],[13,3],...arc(-2,3,15,0,Math.PI/2,10),...arc(-4,3,15,Math.PI/2,Math.PI,10)]},
+ handle:{n:'Handle',line:[[[13,-3.500],...arc(16,3,6.500,-Math.PI/2,Math.PI/2,16),[12,9.500]]],w:3.500},
+ steam:{n:'Steam',line:[-11,-3,5].map(x=>[...bez([[x,-13],[x-4,-17],[x+4,-19],[x,-23]]),...bez([[x,-23],[x-3,-26],[x+2,-28],[x+1,-30]]).slice(1)]),w:2}};
+const START=()=>[{k:'ring',s:'satin',c:'gold',gap:.4,a:0,u:true},{k:'dish',s:'satin',c:'gold',gap:.4,a:0,u:true},{k:'cup',s:'fill',c:'cream',gap:.4,a:35,u:true},{k:'handle',s:'satin',c:'cream',gap:.4,a:0,u:true},{k:'steam',s:'line',c:'cream',gap:.4,a:0,u:false}];
+let ob=START(),sel='cup',at=1,play=false,plan=[],stops=[],changes=0,ran=0,last=0;
+const along=(l,step)=>{const o=[];let d=0;for(let i=1;i<l.length;i++){const[a,b]=[l[i-1],l[i]],n=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/n,(b[1]-a[1])/n];for(;d<=n;d+=step)o.push([a[0]+u[0]*d,a[1]+u[1]*d,-u[1],u[0]]);d-=n}return o};
+const edge=(l,w)=>{const p=along(l,.8);return[...p.map(q=>[q[0]+q[2]*w/2,q[1]+q[3]*w/2]),...p.reverse().map(q=>[q[0]-q[2]*w/2,q[1]-q[3]*w/2])]};
+/* rows of stitches across an outline, at an angle; len = longest stitch */
+function rows(polys,gap,ang,len){const A=-ang*Math.PI/180,c=Math.cos(A),s=Math.sin(A),P=polys.map(p=>p.map(([x,y])=>[x*c+y*s,-x*s+y*c])),ys=P.flat().map(p=>p[1]),out=[];let dir=1,n=0;
+ for(let y=Math.min(...ys)+gap/2;y<Math.max(...ys);y+=gap,n++){const X=[];for(const p of P)for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];if(a[1]<=y!==b[1]<=y)X.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))}X.sort((a,b)=>a-b);
+  const segs=[];for(let i=0;i+1<X.length;i+=2)segs.push([X[i],X[i+1]]);if(dir<0)segs.reverse();
+  for(const g of segs){const[a,b]=dir>0?g:[g[1],g[0]],L=Math.abs(b-a),pts=[a];if(len<99)for(let d=(n%4+1)*len/4;d<L-.6;d+=len)pts.push(a+Math.sign(b-a)*d);pts.push(b);pts.forEach((x,i)=>out.push([x*c-y*s,x*s+y*c,i||segs.indexOf(g)<1&&out.length?0:1]))}dir=-dir}return out}
+function sew(o){const h=SH[o.k],out=[],add=(p,t)=>p.forEach((q,i)=>out.push({x:q[0],y:q[1],jump:i?q[2]===1&&q.length===3:1,o,t}));
+ const polys=h.area?[h.area]:null,lines=h.line||[[...h.area,h.area[0]]];
+ if(o.s==='line'){for(let r=0;r<(h.line?2:1);r++)lines.forEach(l=>add(along(l,1.300).map(q=>[q[0]+q[2]*r*.45,q[1]+q[3]*r*.45]),0));return out}
+ if(o.u){if(polys)add(rows(polys.map(p=>p.map(([x,y])=>[x*.93-.2,y*.93])),2.200,o.a+90,3),1);else lines.forEach(l=>add(along(l,2).map(q=>[q[0],q[1]]),1))}
+ if(polys)add(rows(polys,o.gap,o.a,o.s==='fill'?3.500:99),0);
+ else if(o.s==='satin')lines.forEach(l=>add(along(l,o.gap/2).map((q,i)=>[q[0]+q[2]*h.w/2*(i%2?1:-1),q[1]+q[3]*h.w/2*(i%2?1:-1)]),0));
+ else if(o.k==='ring'){const l=h.line[0];add(rows([l.map(([x,y])=>[x*(1+h.w/75),y*(1+h.w/75)]),l.map(([x,y])=>[x*(1-h.w/75),y*(1-h.w/75)])],o.gap,o.a,3.500),0)}
+ else lines.forEach(l=>add(rows([edge(l,h.w)],o.gap,o.a,3.500),0));
+ return out}
+function digit(){plan=[];stops=[];ob.forEach((o,i)=>{o.from=plan.length;if(i&&ob[i-1].c!==o.c)stops.push(plan.length);plan.push(...sew(o));o.n=plan.length-o.from});changes=stops.length}
+const long=o=>{let m=0;for(let i=o.from+1;i<o.from+o.n;i++){const a=plan[i-1],b=plan[i];if(!b.jump&&!b.t)m=Math.max(m,Math.hypot(a.x-b.x,a.y-b.y))}return m};
+const cv=$('#cv');let sc=1,cx=0,cy=0;const grip=()=>{const o=ob.find(o=>o.k===sel);if(!o||o.s==='line'||o.s==='satin'&&!SH[o.k].area)return null;const h=SH[o.k],p=(h.area||h.line.flat()),X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x=(Math.min(...X)+Math.max(...X))/2,y=(Math.min(...Y)+Math.max(...Y))/2,r=24,a=-o.a*Math.PI/180;return{o,x,y,ex:x+Math.cos(a)*r,ey:y+Math.sin(a)*r,bx:x-Math.cos(a)*r,by:y-Math.sin(a)*r}};
+const B=board(cv,(c,w,h)=>{sc=Math.min(w,h)/90;cx=w/2;cy=h/2;const cl=[46,60,84];c.fillStyle=css(cl);c.fillRect(0,0,w,h);
+ c.lineWidth=1;c.strokeStyle='rgb(255 255 255 / .05)';c.beginPath();for(let i=-h;i<w;i+=4){c.moveTo(i,h);c.lineTo(i+h,0)}c.stroke();
+ c.translate(cx,cy);c.scale(sc,sc);
+ c.setLineDash([1,1.200]);c.lineWidth=.25;c.strokeStyle='rgb(255 255 255 / .4)';const N=Math.round(at*plan.length);
+ if(at<1)for(const o of ob){const h=SH[o.k];if(o.from+o.n<=N)continue;c.beginPath();for(const l of h.line?h.line.map(l=>o.k==='ring'?l:edge(l,h.w)):[h.area]){l.forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.closePath()}c.stroke()}
+ c.setLineDash([]);c.lineCap='round';
+ for(let i=1;i<N;i++){const a=plan[i-1],b=plan[i];if(b.jump||a.o!==b.o)continue;const t=THR[b.o.c][2],ang=Math.atan2(b.y-a.y,b.x-a.x),l=Math.abs(Math.cos(ang+.7)),q=b.t?mix(t,cl,.35):mix(t,l>.6?[255,255,255]:[0,0,0],l>.6?(l-.6)*.7:(.6-l)*.42+(i%2?.05:0));
+  c.lineWidth=.52;c.strokeStyle='rgb(10 14 24 / .28)';c.beginPath();c.moveTo(a.x+.09,a.y+.12);c.lineTo(b.x+.09,b.y+.12);c.stroke();c.lineWidth=.4;c.strokeStyle=css(q);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+ if(at<1&&N){const p=plan[Math.min(N,plan.length-1)];c.strokeStyle='rgb(255 255 255)';c.lineWidth=.5;c.beginPath();c.arc(p.x,p.y,1.600,0,TAU);c.moveTo(p.x-3,p.y);c.lineTo(p.x+3,p.y);c.moveTo(p.x,p.y-3);c.lineTo(p.x,p.y+3);c.stroke()}
+ else{const g=grip();if(g){c.lineWidth=1.100;c.strokeStyle='rgb(20 26 40 / .8)';c.beginPath();c.moveTo(g.bx,g.by);c.lineTo(g.ex,g.ey);c.stroke();c.lineWidth=.5;c.strokeStyle='rgb(255 255 255)';c.stroke();for(const[x,y,r]of[[g.bx,g.by,1],[g.ex,g.ey,2.400]]){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle='rgb(255 255 255)';c.fill();c.lineWidth=.5;c.strokeStyle='rgb(20 26 40)';c.stroke()}}
+  else if(sel){const h=SH[sel],p=(h.area||h.line.flat()),m=(h.w||0)/2+1.500,X=p.map(q=>q[0]),Y=p.map(q=>q[1]);c.setLineDash([1.500,1]);c.lineWidth=.4;c.strokeStyle='rgb(255 255 255)';c.strokeRect(Math.min(...X)-m,Math.min(...Y)-m,Math.max(...X)-Math.min(...X)+2*m,Math.max(...Y)-Math.min(...Y)+2*m);c.setLineDash([])}}
+},w=>w<560?.82:.74);
+const num=n=>n.toLocaleString('en-AU');
+function player(){const N=Math.round(at*plan.length);$('#at').max=plan.length;$('#at').value=N;$('#cnt').textContent=at<1?`${num(N)} of ${num(plan.length)}`:`${num(N)} stitches`;const o=ob.find(o=>N<o.from+o.n)||ob.at(-1);$('#at').setAttribute('aria-valuetext',`Stitch ${N} of ${plan.length}, ${SH[o.k].n}, ${THR[o.c][0]}`);B.again()}
+function ticks(){$$('#track i').forEach(i=>i.remove());stops.forEach(s=>{const i=document.createElement('i');i.style.left=`calc(10px + (100% - 20px)*${s/plan.length})`;i.title='Change the thread';$('#track').append(i)});$('#sum').textContent=`${Math.max(1,Math.round(plan.length/650))+changes} min, ${changes} thread change${changes===1?'':'s'}`}
+function parts(){$('#parts').innerHTML=ob.map((o,i)=>`<li data-k="${o.k}"><button class="pt" aria-pressed="${sel===o.k}"><span class="spool" style="--c:${THR[o.c][1]}"></span><span>${SH[o.k].n}</span><span class="ui-num ui-muted">${num(o.n)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-up aria-label="Sew ${SH[o.k].n} earlier" ${i?'':'disabled'}><i data-ui-icon="arrow-up sm"></i></button></li>`).join('')}
+function set(){const o=ob.find(o=>o.k===sel);const turn=!!grip();$('#set').innerHTML=`<div class="ui-heading" style="margin:0"><h2>${SH[sel].n}</h2></div>
+<span class="ui-segment" role="group" aria-label="Kind of stitch" id="kind">${Object.entries(KIND).map(([k,n])=>`<button aria-pressed="${o.s===k}" data-value="${k}">${n}</button>`).join('')}</span>
+<div class="slide" ${turn?'':'hidden'}><label for="ang">Direction<output id="ango">${o.a}°</output></label><input class="rng" type="range" id="ang" min="0" max="175" step="5" value="${o.a}"></div>
+<div class="slide" ${o.s==='line'?'hidden':''}><label for="gap">Space between rows<output id="gapo">${o.gap.toFixed(2)} mm</output></label><input class="rng" type="range" id="gap" min="0.2" max="1.5" step="0.05" value="${o.gap}"></div>
+<label class="ui-choice" ${o.s==='line'?'hidden':''}><input class="ui-switch" type="checkbox" role="switch" id="und" ${o.u?'checked':''}><span>Underlay to hold the fabric flat</span></label>
+<div class="thr" role="radiogroup" aria-label="Thread">${Object.entries(THR).map(([k,t])=>`<button class="sw" role="radio" aria-checked="${o.c===k}" tabindex="${o.c===k?0:-1}" data-c="${k}" style="--c:${t[1]}" aria-label="${t[0]}"></button>`).join('')}<span class="ui-muted">${THR[o.c][0]}</span></div>`;warn()}
+function warn(){const o=ob.find(o=>o.k===sel),m=o.s==='line'?0:long(o),h=m>8?['Stitches up to '+Math.round(m)+' mm will snag','Long loose threads catch on buttons and in the wash.','Use fill','fill']:o.s!=='line'&&o.gap<.3?['Too dense','The fabric puckers and the needle can break.','Set 0.40 mm','gap']:o.s!=='line'&&o.gap>.8?['Fabric shows through','Fine for a shaded look, too open for a solid shape.','Set 0.40 mm','gap']:null;
+ const html=h?`<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${h[0]}</p><p>${h[1]}</p></div><button class="ui-btn ui-btn--sm" data-fix="${h[3]}">${h[2]}</button></div>`:'';if($('#msg').dataset.h!==html){$('#msg').innerHTML=html;$('#msg').dataset.h=html}}
+const redo=()=>{digit();parts();ticks();at=1;player();warn()};const all=()=>{digit();parts();ticks();set();player()};
+const cur=()=>ob.find(o=>o.k===sel),choose=k=>{sel=k;stop();at=1;parts();set();player()};
+$('#parts').addEventListener('click',e=>{const k=e.target.closest('li')?.dataset.k;if(!k)return;if(e.target.closest('[data-up]')){const i=ob.findIndex(o=>o.k===k);ob.splice(i-1,0,ob.splice(i,1)[0]);redo();const b=$(`li[data-k=${k}] [data-up]`);(b.disabled?$(`li[data-k=${k}] .pt`):b).focus();ui.say(`${SH[k].n} is number ${i}. ${changes} thread changes`)}else if(e.target.closest('.pt')){choose(k);$(`li[data-k=${k}] .pt`).focus()}});
+$('#set').addEventListener('ui:change',e=>{if(!e.target.closest('#kind'))return;const v=e.detail.value;cur().s=v;redo();set();$(`#kind [data-value=${v}]`).focus()});
+$('#set').addEventListener('input',e=>{const o=cur(),i=e.target.id;if(i==='ang'){o.a=+e.target.value;$('#ango').textContent=o.a+'°'}if(i==='gap'){o.gap=+e.target.value;$('#gapo').textContent=o.gap.toFixed(2)+' mm'}if(i==='und')o.u=e.target.checked;redo()});
+const thread=k=>{cur().c=k;redo();set();$(`[data-c=${k}]`).focus()};
+$('#set').addEventListener('click',e=>{const c=e.target.dataset.c;if(c)thread(c)});
+$('#set').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d&&e.target.dataset.c){e.preventDefault();const k=Object.keys(THR);thread(k[(k.indexOf(e.target.dataset.c)+d+4)%4])}});
+$('#msg').addEventListener('click',e=>{const f=e.target.dataset.fix;if(!f)return;const o=cur();if(f==='fill')o.s='fill';else o.gap=.4;redo();set();$(f==='fill'?'#kind [aria-pressed=true]':'#gap').focus()});
+const stop=()=>{play=false;cancelAnimationFrame(ran);$('#play').innerHTML=ui.icon('play');$('#play').setAttribute('aria-label','Sew')};
+function step(n){const was=at*plan.length;let nx=was+Math.min(60,n-last)*(still.matches?2:.55);last=n;const s=stops.find(s=>was<s&&nx>=s);if(s){at=s/plan.length;const o=ob.find(o=>o.from===s);stop();player();ui.toast(`Thread change: put in ${THR[o.c][0].toLowerCase()}`,{replace:true});return}
+ at=Math.min(1,nx/plan.length);player();if(at>=1)stop();else ran=requestAnimationFrame(step)}
+$('#play').onclick=()=>{if(play){stop();return}if(at>=1)at=0;else at=(Math.round(at*plan.length)+1)/plan.length;play=true;last=performance.now();$('#play').innerHTML=ui.icon('pause');$('#play').setAttribute('aria-label','Pause');ran=requestAnimationFrame(step)};
+$('#at').addEventListener('input',e=>{stop();at=+e.target.value/plan.length;player()});
+let turning=false;const mm=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cx)/sc,(e.clientY-r.top-cy)/sc]};
+const aim=(g,x,y)=>{let a=Math.round(-Math.atan2(y-g.y,x-g.x)*180/Math.PI/5)*5;a=(a%180+180)%180;if(a!==g.o.a){g.o.a=a;$('#ang').value=a;$('#ango').textContent=a+'°';redo()}};
+cv.addEventListener('pointerdown',e=>{const[x,y]=mm(e),g=at>=1&&grip();if(g&&[[g.ex,g.ey],[g.bx,g.by]].some(p=>Math.hypot(p[0]-x,p[1]-y)<4+8/sc)){turning=Math.hypot(g.ex-x,g.ey-y)<Math.hypot(g.bx-x,g.by-y)?1:-1;cv.setPointerCapture(e.pointerId);return}
+ let best=null,bd=4;for(const k in SH){const h=SH[k];if(h.area){const p=new Path2D;h.area.forEach((q,i)=>p[i?'lineTo':'moveTo'](...q));if(px.isPointInPath(p,x,y)){best=k;break}}else for(const l of h.line)for(const q of along(l,1)){const d=Math.hypot(q[0]-x,q[1]-y)-h.w/2;if(d<bd){bd=d;best=k}}}if(best&&best!==sel)choose(best)});
+cv.addEventListener('pointermove',e=>{if(!turning)return;const[x,y]=mm(e),g=grip();turning>0?aim(g,x,y):aim(g,2*g.x-x,2*g.y-y)});cv.addEventListener('pointerup',()=>turning=false);cv.addEventListener('pointercancel',()=>turning=false);
+$('#send').onclick=()=>ui.toast(`Saved: ${num(plan.length)} stitches, ${new Set(ob.map(o=>o.c)).size} threads`);
+document.addEventListener('ui:state',()=>{const s=ui.state;stop();ob=START();sel='cup';at=1;if(s==='snag-warning')ob[2].s='satin';if(s==='too-dense')ob[2].gap=.2;if(s==='satin-chosen')sel='ring';if(s==='extra-thread-change')ob.splice(1,0,ob.splice(4,1)[0]);all();if(s==='half-sewn'){at=.62;player()}});
+</script>
+</body>
+</html>

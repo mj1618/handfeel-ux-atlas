@@ -78,3 +78,4 @@ Picture across the width, controls below in two lines, the strip scrolls sideway
 - [Trim handles on a film strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/film-strip-trimmer.md) in Video editors: Pull the two ends of a strip of small pictures to cut the start and the end.
 - [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.
 - [Pixel art editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/pixel-by-pixel.md) in Pen and brush tools: Colour single squares from a small palette, see the real size beside it, and step through frames.
+- Alternative to [Frame-by-frame timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/frame-by-frame-timeline.md) in Hand-drawn animation: Drawings in a row, each as wide as it stays on screen. Pull its edge to hold it longer.

@@ -83,3 +83,4 @@ The strip is the button. The teams stand under each other, your team first, and 
 - [Match result with scoreboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/match-result.md): Your place or Victory in huge letters, everybody else in a table, and Play again.
 - [Game HUD (heads-up display)](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/game-hud.md) in Game screens: Health, goal, map and items over the game: in the corners, only on change, or in the world.
 - [Score keepers and score tickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/score-keeping.md): Keep the score while a game is played, and let others follow it.
+- Alternative to [Kill feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/kill-feed.md) in Hits, damage and news during a game: Short lines in the corner say who knocked out whom and with what. Yours stand out.

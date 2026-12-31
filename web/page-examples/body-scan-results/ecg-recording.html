@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG recording with countdown and result</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --lightest: light-dark(var(--surface), var(--text)); --darkest: light-dark(var(--text), var(--surface)); --skin: color-mix(in oklab, var(--c2) 24%, var(--lightest)); --skin-2: color-mix(in oklab, var(--c2) 40%, var(--lightest)); --hair: color-mix(in oklab, var(--c2) 22%, var(--darkest)); --wall: color-mix(in oklab, var(--c1) 12%, var(--lightest)); }
+body { background: var(--surface); }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > *, .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.off { color: var(--warn); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 860px; }
+.center { display: grid; gap: var(--sp-5); justify-items: center; text-align: center; } .center > * { min-width: 0; max-width: 100%; }
+.trace { width: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); display: block; height: 220px; background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 22px 22px; --grid: color-mix(in oklab, var(--c2) 16%, var(--surface)); } .trace path { fill: none; stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .trace.is-bad path { stroke: var(--warn); }
+.clock { display: flex; gap: var(--sp-8); justify-content: center; align-items: baseline; } .clock b { font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .clock span { color: var(--text-muted); } .clock .bpm b { font-size: var(--fs-24); line-height: 32px; }
+.center .ui-progress { width: min(100%, 420px); }
+.how { display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-8); justify-content: center; } .how li { width: 190px; display: grid; gap: var(--sp-2); justify-items: center; } .how svg { width: 120px; height: 84px; fill: none; stroke: var(--text-muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .how .hot { stroke: var(--accent); fill: var(--wash-accent); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.sheet { background: var(--lightest); color: var(--darkest); border: 1px solid var(--line); box-shadow: var(--shadow); padding: var(--sp-6); display: grid; gap: var(--sp-4); overflow: hidden; } .sheet .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-6); font-size: var(--fs-13); line-height: 20px; } .sheet h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .sheet p { margin: 0; } .sheet .fine { font-size: var(--fs-12); line-height: 18px; } .sheet svg { width: 100%; height: auto; display: block; } .sheet .g1 { stroke: color-mix(in oklab, var(--c2) 22%, var(--lightest)); stroke-width: .15; } .sheet .g5 { stroke: color-mix(in oklab, var(--c2) 45%, var(--lightest)); stroke-width: .25; } .sheet .ln { fill: none; stroke: var(--darkest); stroke-width: .4; stroke-linejoin: round; } .sheet text { font: 3.4px var(--font-ui); fill: var(--darkest); }
+@media (max-width: 640px) { .trace { height: 170px; } .how { display: grid; gap: var(--sp-3); } .how li { width: auto; grid-template-columns: 84px minmax(0, 1fr); text-align: left; align-items: center; } .how svg { width: 76px; height: 54px; } .sheet { padding: var(--sp-3); } .acts.end .ui-btn { flex: 1 1 100%; } }
+@media print { body * { visibility: hidden; } .sheet, .sheet * { visibility: visible; } .sheet { position: absolute; inset: 0 0 auto 0; border: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div id="view" class="center"></div><p class="quiet" id="foot"></p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, minus = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d);
+// Claire Bennett, 42, 168 cm. Everything here is invented.
+// One heartbeat as a sum of bumps; t in seconds, height in millivolts.
+const bump = (t, m, a, w) => { const d = (t - m) / w; return Math.abs(d) > 5 ? 0 : a * Math.exp(-d * d / 2); };
+const rnd = (i) => { const x = Math.sin(i * 91.7 + 3.1) * 43758.5; return x - Math.floor(x); };
+const beatsOf = (kind) => { const b = []; let t = .45, i = 0; while (t < 31) { b.push(t); t += kind === 'afib' ? .44 + rnd(i) * .5 : kind === 'fast' ? .54 : .88 + Math.sin(i / 2.1) * .025; i++; } return b; };
+const KINDS = { sinus: beatsOf('sinus'), afib: beatsOf('afib'), fast: beatsOf('fast') };
+const mv = (t, kind, noisy) => { let v = Math.sin(t * 1.3) * .03 + (rnd(Math.round(t * 240)) - .5) * .03; for (const b of KINDS[kind]) { const x = t - b; if (x < -.4 || x > .6) continue; v += (kind === 'afib' ? 0 : bump(x, -.16, .13, .022)) + bump(x, -.028, -.1, .009) + bump(x, 0, 1.05, .011) + bump(x, .03, -.24, .012) + bump(x, .25, .27, .042); } if (kind === 'afib') v += Math.sin(t * 38) * .035 + Math.sin(t * 51 + 1) * .03; if (noisy) v += (rnd(Math.round(t * 200)) - .5) * 1.1 + Math.sin(t * 9) * .5; return v; };
+const HOW = [['Sit down and rest your arms on a table', '<path d="M10 66h100M38 66V44q0-12 12-12h20q12 0 12 12v22M24 60l20-10M96 60L76 50"/><circle cx="60" cy="16" r="10"/>'], ['Hold the sensor with both thumbs', '<rect class="hot" x="26" y="30" width="68" height="26" rx="13"/><path d="M8 60q12-4 22-14l10-4q8 0 6 8-6 12-22 22M112 60q-12-4-22-14l-10-4q-8 0-6 8 6 12 22 22"/>'], ['Keep still and do not talk for 30 seconds', '<circle cx="60" cy="42" r="30"/><path class="hot" d="M60 42V12a30 30 0 0 1 26 45z"/>']];
+const R = { sinus: { h: 'Normal rhythm', p: 'Your heart beat evenly: sinus rhythm, 68 beats a minute.', next: 'This is only about these 30 seconds. If you feel unwell, talk to a doctor anyway.' }, afib: { h: 'Signs of atrial fibrillation', p: 'Your heart beat unevenly, about 88 beats a minute.', next: 'If nobody has told you this before, talk to your doctor soon. Take the PDF with you.' }, unclear: { h: 'No clear result', p: 'Your heart was too fast to sort this recording: about 111 beats a minute.', next: 'Rest for five minutes and try again. If it stays fast, call your doctor.' } };
+const FEEL = ['Racing heart', 'Skipped beats', 'Dizzy', 'Short of breath', 'Tired'];
+let kind = S === 'atrial-fibrillation' ? 'afib' : S === 'no-clear-result' ? 'fast' : 'sinus', feel = new Set(), raf = 0, saved = false;
+const res = () => R[kind === 'fast' ? 'unclear' : kind], view = $('#view'), foot = (t) => { $('#foot').textContent = t; };
+const path = (a, b, w, h, noisy) => { let d = ''; const n = Math.round((b - a) * 110); for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n; d += `${i ? 'L' : 'M'}${(w * i / n).toFixed(1)} ${(h * .66 - mv(t, kind, noisy) * h * .42).toFixed(1)}`; } return d; };
+function ready() { view.className = 'center'; view.innerHTML = `<h1 class="h1" tabindex="-1">Record your heart in 30 seconds</h1><ul class="list how">${HOW.map(([t, s]) => `<li><svg viewBox="0 0 120 84" aria-hidden="true">${s}</svg><span>${t}</span></li>`).join('')}</ul><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Start recording</button><p class="p">Chest pain or pressure? Do not record. Call an ambulance.</p>`; foot('It cannot find a heart attack. Example data, not medical advice. In this demo, 30 seconds pass in 12.'); $('#go').onclick = () => { record(0); $('#say').focus(); }; }
+// how: '' runs, 'noisy' and 'off' stand still in that state
+function record(t0, how = '') {
+  view.className = 'center'; view.innerHTML = `<h1 class="h1" id="say" tabindex="-1"></h1><svg class="trace" viewBox="0 0 800 220" preserveAspectRatio="none" role="img" aria-label="Live heart trace"><path id="p1"/><path id="p2"/></svg><div class="clock"><div><b id="left">30</b> <span>seconds left</span></div><div class="bpm"><b id="bpm">--</b> <span>beats a minute</span></div></div><progress class="ui-progress" id="pr" max="30" aria-label="Recorded"></progress><div class="acts"><button class="ui-btn" id="move">Move your hand</button><button class="ui-btn" id="stop">Cancel</button></div>`; foot('“Move your hand” is only in this demo: it shows what happens when you do.');
+  let t = t0, last = 0, bad = how, until = 0, drawn = 0; const W = 800, SPAN = 5;
+  const paint = () => { const x = t % SPAN, a = t - x, hole = .22; $('#p1').setAttribute('d', bad === 'off' ? 'M0 145H800' : path(a, t, W * x / SPAN, 220, bad)); $('#p2').setAttribute('d', bad === 'off' || a <= 0 || x + hole > SPAN ? '' : path(a - SPAN + x + hole, a, W * (1 - (x + hole) / SPAN), 220).replace(/([ML])([\d.]+)/g, (_, c, n) => c + (+n + W * (x + hole) / SPAN).toFixed(1))); $('.trace').classList.toggle('is-bad', !!bad);
+    const s = bad === 'off' ? 'Put your thumbs back on the sensor' : bad ? 'Hold still. The time waits.' : t > 24 ? 'Almost done' : 'Hold still and breathe normally'; if ($('#say').textContent !== s) { $('#say').textContent = s; ui.say(s); }
+    $('#left').textContent = Math.ceil(30 - t); $('#pr').value = t; $('#bpm').textContent = bad || t < 4 ? '--' : kind === 'sinus' ? 68 : 88; };
+  const step = (now) => { if (!$('#say')) return; const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; if (bad && now > until) bad = ''; if (!bad) t += dt * 2.5; if (t >= 30) return result(true); if (!still || now - drawn > 500) { drawn = now; paint(); } raf = requestAnimationFrame(step); };
+  $('#move').onclick = () => { bad = 'noisy'; until = performance.now() + 2500; paint(); }; $('#stop').onclick = () => { cancelAnimationFrame(raf); ready(); $('#go').focus(); };
+  paint(); cancelAnimationFrame(raf); if (how) { $('#move').hidden = true; foot('It cannot find a heart attack. Example data, not medical advice.'); return; } if (!hf.preview) raf = requestAnimationFrame(step);
+}
+function result(focus) {
+  const r = res(), bad = kind !== 'sinus'; view.className = 'ui-stack ui-stack--lg';
+  view.innerHTML = `<header class="head"><div><h1 class="h1" tabindex="-1">${r.h}</h1><p class="p">${r.p}</p></div></header><svg class="trace" viewBox="0 0 800 220" preserveAspectRatio="none" role="img" aria-label="The first seconds of your recording"><path d="${path(0, innerWidth < 640 ? 4 : 8, 800, 220)}"/></svg><p class="p">${r.next}</p>
+    <div><h2 class="h2" id="f-h">Did you feel anything?</h2><div class="chips" role="group" aria-labelledby="f-h" style="padding-top:var(--sp-2)">${FEEL.map((f) => `<button class="ui-btn ui-btn--toggle" data-f="${f}" aria-pressed="${feel.has(f)}">${f}</button>`).join('')}</div></div>
+    <div class="acts end">${kind === 'fast' ? '<button class="ui-btn ui-btn--primary" id="redo">Try again</button>' : `<button class="ui-btn ui-btn--primary" id="${bad ? 'pdf' : 'save'}">${bad ? 'PDF for your doctor' : 'Save'}</button>`}<button class="ui-btn" id="${bad && kind !== 'fast' ? 'save' : 'pdf'}">${bad && kind !== 'fast' ? 'Save' : 'PDF for your doctor'}</button></div>`;
+  foot('It cannot find a heart attack. With chest pain, call an ambulance. Example data, not medical advice.');
+  $('.chips').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; const on = !feel.has(b.dataset.f); feel[on ? 'add' : 'delete'](b.dataset.f); b.setAttribute('aria-pressed', on); };
+  $('#pdf').onclick = () => { pdf(); $('h1', view).focus(); }; const s = $('#save'); if (s) s.onclick = () => { s.className = 'ui-btn ui-btn--done'; s.innerHTML = `${ui.icon('check')}Saved`; s.setAttribute('aria-disabled', 'true'); ui.say('Saved'); }; const d = $('#redo'); if (d) d.onclick = () => { kind = 'sinus'; ready(); $('#go').focus(); };
+  if (focus) { ui.settle(view); $('h1', view).focus(); }
+}
+function pdf() {
+  // real paper scale: 25 mm a second, 10 mm a millivolt; 10 seconds a line
+  const row = (a) => { let d = ''; for (let i = 0; i <= 1800; i++) { const t = a + i / 180; d += `${i ? 'L' : 'M'}${(i / 180 * 25).toFixed(2)} ${(20 - mv(t, kind) * 10).toFixed(2)}`; } return d; }, lines = (n, m, v) => Array.from({ length: Math.floor(n / m) + 1 }, (_, i) => v ? `M${i * m} 0V30` : `M0 ${i * m}H250`).join('');
+  view.className = 'ui-stack ui-stack--lg'; view.innerHTML = `<header class="head"><div><h1 class="h1" tabindex="-1">PDF for your doctor</h1><p class="p ui-muted">One page with the whole recording.</p></div><div class="acts"><button class="ui-btn" id="back">Back</button><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i><span>Print or save</span></button></div></header>
+    <article class="sheet"><div class="meta"><span><b>Claire Bennett</b><br>Born 4 May 1984</span><span>Recorded 28 December 2026, 2:14 pm<br>30 seconds, one lead, both thumbs</span></div><div><h2>${kind === 'sinus' ? 'Sinus rhythm' : kind === 'afib' ? 'Atrial fibrillation' : 'Not classified'}</h2><p>${kind === 'sinus' ? '68' : kind === 'afib' ? '88' : '111'} beats a minute on average. ${feel.size ? `Felt: ${[...feel].join(', ').toLowerCase()}.` : 'No symptoms noted.'}</p></div>${[0, 10, 20].map((a) => `<svg viewBox="0 0 250 34" role="img" aria-label="Trace, second ${a} to ${a + 10}"><path class="g1" d="${lines(250, 1, 1)}${lines(30, 1)}"/><path class="g5" d="${lines(250, 5, 1)}${lines(30, 5)}"/><path class="ln" d="${row(a)}"/><text x="0" y="33.6">${a} s</text></svg>`).join('')}<p class="fine">25 mm a second, 10 mm a millivolt. Sorted by software, not by a doctor.</p></article>`;
+  foot('Example data, not medical advice.'); $('#back').onclick = () => { result(); $('#pdf').focus(); }; $('#print').onclick = () => window.print();
+}
+({ recording: () => record(11.6), 'hold-still': () => record(11.6, 'noisy'), 'thumbs-off': () => record(11.6, 'off'), 'normal-result': result, 'atrial-fibrillation': result, 'no-clear-result': result, pdf }[S] || (hf.preview ? () => record(11.6) : ready))();
+</script>
+</body>
+</html>

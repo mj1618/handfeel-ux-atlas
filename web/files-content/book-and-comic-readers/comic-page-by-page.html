@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic reader, page by page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; background: var(--surface); } [hidden] { display: none !important; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; }
+  .app { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; min-height: 56px; background: var(--surface); } .bar h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); min-width: 0; } .bar .end { margin-left: auto; display: flex; align-items: center; gap: 4px; flex: none; }
+  .foot { display: flex; align-items: center; gap: 16px; padding: 10px 16px; min-height: 60px; } .foot .ui-range { flex: 1; min-width: 0; } .pop { display: grid; gap: 16px; } .pop .ui-label { margin-bottom: 6px; display: block; }
+  .stage { position: relative; background: var(--surface-2); overflow: hidden; } .view { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: pointer; } .view:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; } .in { min-width: 100%; min-height: 100%; display: grid; place-items: center; padding: 16px; width: max-content; box-sizing: border-box; }
+  .spread { display: flex; box-shadow: var(--shadow); } .pg { flex: none; aspect-ratio: 1000 / 1440; background: #fff; } .pg svg { display: block; width: 100%; height: 100%; } .zoom .view { overflow: auto; touch-action: auto; cursor: grab; }
+  .turn { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; } .turn.l { left: 20px; } .turn.r { right: 20px; } .fail { display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; text-align: center; height: 100%; box-sizing: border-box; color: #2b2430; } .fin { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 24px; cursor: default; } .fin h2 { font-size: 24px; line-height: 30px; } .no { white-space: nowrap; }
+  @media (max-width: 700px) { .wide { display: none !important; } .in { padding: 0; } .turn { display: none; } .bar { padding-inline: 8px 4px; } .bar h1 { padding-left: 8px; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar"><h1 class="ui-truncate">The First Order</h1><span class="ui-badge" id="rtl-b" hidden>Right to left</span><div class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="zoom" aria-pressed="false" data-ui-tip="Zoom in" data-ui-tip-side="bottom" data-ui-tip-key="z"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.500 3a5.500 5.500 0 1 0 0 11a5.500 5.500 0 0 0 0-11M12.500 12.500L17 17M8.500 6v5M6 8.500h5" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></button><button class="ui-btn ui-btn--ghost" data-ui-popover="how" data-ui-align="end">View<i data-ui-icon="chevron-down sm"></i></button></div></header>
+  <main class="stage" id="stage"><div class="view" id="view" tabindex="0" role="group" aria-label="Page"><div class="in" id="in"></div></div>
+    <button class="ui-btn ui-btn--icon turn l" id="tl"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon turn r" id="tr"><i data-ui-icon="chevron-right"></i></button></main>
+  <footer class="foot" id="foot"><input class="ui-range" type="range" id="at" min="1" max="9" value="1" aria-label="Page"><span class="ui-num no" id="no"></span></footer>
+</div>
+<div class="ui-popover ui-popover--sheet" id="how" popover aria-label="View"><div class="pop"><div class="wide"><span class="ui-label">Pages</span><span class="ui-segment" role="group" aria-label="Pages" id="two"><button data-value="1" aria-pressed="true">One page</button><button data-value="2" aria-pressed="false">Two pages</button></span></div><div><span class="ui-label">Reading direction</span><span class="ui-segment" role="group" aria-label="Reading direction" id="dir"><button data-value="ltr" aria-pressed="true">Left to right</button><button data-value="rtl" aria-pressed="false">Right to left</button></span></div></div></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+/* drawing, made for this demo */
+const R = (x, y, w, h, f, r = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${m}/>`;
+const P = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, C = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`;
+const O = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+const L = (d, s, w = 3, m = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const at = (x, y, s, b, turn = 0, flip = 1) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${s * flip} ${s})">${b}</g>`;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+let gid = 0;
+const fade = (a, b) => { const id = `g${++gid}`; return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`]; };
+const INK = '#2b2430';
+function head(p, mood = 'smile') {
+  const h = p.hair, k = p.skin, s = p.style;
+  const back = { afro: C(0, -26, 66, h) + C(-46, -6, 34, h) + C(46, -6, 34, h) + C(-34, -60, 34, h) + C(34, -60, 34, h), bun: C(0, -74, 24, h) + O(0, -14, 52, 54, h), bob: P('M-56 30Q-66-66 0-68Q66-66 56 30Q30 44 0 40Q-30 44-56 30Z', h), crop: '', cap: O(0, -10, 50, 46, h) }[s] || '';
+  const front = {
+    afro: P('M-46-8Q-46-50 0-50Q46-50 46-8Q34-34 0-34Q-34-34-46-8Z', h), bun: P('M-46-4Q-50-62 0-62Q50-62 46-4Q38-34 4-42Q-30-36-46-4Z', h), bob: P('M-46 0Q-52-62 0-62Q52-62 46 0Q42-26 26-34Q-14-22-46 0Z', h),
+    crop: P('M-47 0Q-56-40-34-58Q-6-76 26-62Q56-50 47 0Q42-22 34-30Q6-24-22-36Q-40-26-47 0Z', h), cap: P('M-48-14Q-48-66 0-66Q48-66 48-14Z', p.cap || '#2f5f73') + P('M-50-16Q0-30 50-16Q66-10 74-4Q30-14-50-10Z', '#244a5b') }[s] || '';
+  const beard = p.beard ? P('M-45 2Q-44 58 0 58Q44 58 45 2Q38 18 26 17Q0 11-26 17Q-38 18-45 2Z', h) : '';
+  const brow = { shock: [-34, -34], tired: [-18, -22], sad: [-26, -20] }[mood] || [-24, -24];
+  const eyes = mood === 'big' || mood === 'tired' ? L('M-23-2q7-7 14 0M9-2q7-7 14 0', INK, 3.4) : mood === 'shock' ? C(-16, -4, 7.500, '#fff') + C(16, -4, 7.500, '#fff') + C(-16, -4, 4, INK) + C(16, -4, 4, INK) : O(-16, -3, 4, 5, INK) + O(16, -3, 4, 5, INK);
+  const mouth = { smile: L('M-13 25Q0 37 13 25', INK, 3.4), big: P('M-17 21Q0 26 17 21Q14 43 0 43Q-14 43-17 21Z', '#7d2636') + P('M-14 23Q0 27 14 23L12 28Q0 31-12 28Z', '#fff'), flat: L('M-10 29L10 28', INK, 3.4), tired: O(0, 30, 7, 9, '#7d2636'), shock: O(0, 31, 8, 10, '#7d2636'), sad: L('M-11 32Q0 23 11 32', INK, 3.4) }[mood];
+  return back + C(-45, 4, 9, k) + C(45, 4, 9, k) + P('M-45-12Q-46-54 0-54Q46-54 45-12Q46 54 0 56Q-46 54-45-12Z', k) + O(-26, 16, 9, 6, p.blush || '#e07a6a', 'opacity=".28"') + O(26, 16, 9, 6, p.blush || '#e07a6a', 'opacity=".28"') + beard + L(`M-24 ${brow[0]}q8-6 15-1M9 ${brow[1]}q8-5 15 1`, h === '#e9e4dc' ? '#b9b0a4' : h, 3.4) + eyes + L('M-2 4Q-7 14 2 14', p.shade, 3) + mouth + front + (p.glasses ? L('M-29-3a13 13 0 1 0 26 0a13 13 0 1 0-26 0M3-3a13 13 0 1 0 26 0a13 13 0 1 0-26 0M-3-5q3-3 6 0', p.glasses, 2.600) : '') + (p.rings ? C(-46, 17, 4, '#e2b04a') + C(46, 17, 4, '#e2b04a') : '');
+}
+const torso = (p, h = 170) => R(-15, 40, 30, 34, p.shade, 8) + P(`M-84 ${h}Q-88 74-24 64Q0 82 24 64Q88 74 84 ${h}Z`, p.top) + (p.apron ? P(`M-44 ${h}L-38 102H38L44 ${h}Z`, p.apron) + L('M-36 104Q-30 78-20 68M36 104Q30 78 20 68', p.apron, 6) : '');
+const bust = (x, y, s, p, mood, h, flip = 1) => at(x, y, s, (p.style === 'bob' || p.style === 'afro' ? '' : '') + torso(p, h) + head(p, mood), 0, flip);
+/* whole figure, feet at 0,0, about 200 high */
+function fig(x, y, s, p, o = {}) {
+  const legs = o.kneel ? L('M-10-62L-14-6L-44-4M12-62L34-40L34-2', p.legs, 17) : o.sit ? L('M-8-70L30-66L32-4M8-66L44-62L46-4', p.legs, 16) : p.dress ? L('M-9-40V-4M9-40V-4', p.skin, 9) + P('M-9 0h-9v-6h12ZM9 0h9v-6h-12Z', '#5b3b34') : L('M-10-80V-4M10-80V-4', p.legs, 17);
+  const by = o.kneel || o.sit ? 20 : 0;
+  const body = p.dress && !o.sit ? P('M-22-140Q0-150 22-140L40-34Q0-26-40-34Z', p.top) : P('M-25-136Q0-148 25-136L22-70Q0-64-22-70Z', p.top);
+  const arms = o.arm === 'out' ? L('M18-128L50-104L66-112', p.top, 12) + C(68, -113, 6, p.skin) : o.arm === 'up' ? L('M20-128L42-156L40-184', p.top, 12) + C(40, -188, 6, p.skin) : L('M20-128Q38-104 26-82', p.top, 12) + C(25, -80, 6, p.skin);
+  return at(x, y, s, at(0, 0, 1, legs) + at(0, by, 1, body + L('M-20-128Q-38-104-26-82', p.top, 12) + C(-25, -80, 6, p.skin) + arms + at(0, -172, .52, head(p, o.mood)) + (o.over || '')), 0, o.flip || 1);
+}
+/* the comic: every panel is drawn for the space it gets, so pages and strip share one story */
+const NELL = { skin: '#d9a27e', shade: '#bd8461', hair: '#5a3327', style: 'bun', top: '#b8475a', apron: '#f4ede0', legs: '#3b3a48' };
+const THEO = { skin: '#c98f6b', shade: '#ab7352', hair: '#2f2320', style: 'cap', beard: false, top: '#e0a23c', legs: '#40566b' };
+const ABARA = { skin: '#7a4a34', shade: '#643a28', hair: '#e9e4dc', style: 'bun', top: '#6d5a94', glasses: '#2b2430', rings: true, legs: '#3b3a48' };
+const KID = { skin: '#8d5a3f', shade: '#74462f', hair: '#2a1c1a', style: 'afro', top: '#4f8a7b', legs: '#3b3a48' }, MAN = { skin: '#eec3a2', shade: '#d49d79', hair: '#8a5a34', style: 'crop', beard: true, top: '#2f5266', legs: '#3b3a48' };
+const FONT = 'font-family="ui-rounded, system-ui, sans-serif" font-weight="600"';
+const wrapText = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= n) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
+function says(w, h, t, x, y, tx, ty, o = {}) {
+  const fs = o.fs || 31, ls = wrapText(t, o.n || Math.max(11, Math.floor(w / 29))), bw = Math.max(...ls.map((l) => l.length)) * fs * .6 + 44, bh = ls.length * fs * 1.24 + 30;
+  const cx = Math.min(w - bw / 2 - 12, Math.max(bw / 2 + 12, x * w)), cy = Math.max(y * h, 12) + bh / 2, X = tx * w, Y = ty * h, r = Math.min(34, bh / 2), bx = Math.min(cx + bw / 2 - 40, Math.max(cx - bw / 2 + 40, X));
+  const tail = `M${bx - 13} ${cy + bh / 2 - 8}L${X} ${Math.max(Y, cy + bh / 2 + 14)}L${bx + 13} ${cy + bh / 2 - 8}Z`, box = (f, m) => `<rect x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="${r}" fill="${f}" ${m}/>`, sk = `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`;
+  return box('#fff', sk) + P(tail, '#fff', sk) + box('#fff', '') + P(tail, '#fff') + `<text text-anchor="middle" font-size="${fs}" fill="${INK}" ${FONT}>${ls.map((l, i) => `<tspan x="${cx}" y="${cy - bh / 2 + 15 + fs * .92 + i * fs * 1.24}">${ui.escape(l)}</tspan>`).join('')}</text>`;
+}
+const note = (w, t) => { const ls = wrapText(t, Math.floor(w / 21)), bw = Math.max(...ls.map((l) => l.length)) * 16.500 + 32; return R(12, 12, bw, ls.length * 36 + 16, '#ffe9ad', 3, `stroke="${INK}" stroke-width="3"`) + ls.map((l, i) => `<text x="28" y="${48 + i * 36}" font-size="29" fill="${INK}" ${FONT}>${ui.escape(l)}</text>`).join(''); };
+const boom = (x, y, t, fs, c, turn = -8) => `<text transform="translate(${x} ${y}) rotate(${turn})" text-anchor="middle" font-size="${fs}" fill="${c}" stroke="#fff" stroke-width="${fs / 7}" paint-order="stroke" stroke-linejoin="round" ${FONT.replace('600', '800')}>${t}</text>`;
+const loaf = (x, y, s = 1) => at(x, y, s, P('M-34 0Q-40-30 0-30Q40-30 34 0Z', '#c98440') + L('M-14-26l8 12M2-28l8 13M17-24l7 11', '#f0c98a', 4));
+const roll = (x, y, s = 1) => at(x, y, s, O(0, -11, 21, 14, '#d9964e') + L('M-9-18q9-6 18 0', '#f3d29a', 3));
+const sky = (w, h, a, b) => { const [d, f] = fade(a, b); return d + R(0, 0, w, h, f); };
+const SKY = { dawn: ['#3b4468', '#e8a88c'], night: ['#1e2742', '#4f5a80'], day: ['#9fd0e3', '#f3efd9'], rain: ['#75879a', '#b4c0c7'] };
+const rows = (w, h, c, y = .8) => many(Math.ceil(w / 110) + 1, (i) => { const hh = h * (.34 + ((i * 37) % 5) * .05); return R(i * 110 - 20, h * y - hh, 104, hh, c[i % c.length]) + many(4, (j) => R(i * 110 + (j % 2) * 42, h * y - hh + 22 + Math.floor(j / 2) * 46, 22, 28, (i + j) % 3 ? '#ffffff33' : '#f9d98a', 2)); });
+const rain = (w, h) => L(many(Math.round(w * h / 5200), (i) => `M${(i * 137) % w} ${(i * 89) % h}l-8 24`), '#eef4f6', 3, 'opacity=".6"');
+const front = (x, y, s, lit) => at(x, y, s, R(-190, -262, 380, 262, '#9c4f3d') + R(-200, -276, 400, 20, '#7b3b2d') + R(-160, -244, 320, 44, '#f4ede0', 4) + `<text x="0" y="-213" text-anchor="middle" font-size="29" fill="#7b3b2d" ${FONT.replace('600', '800')}>Nell’s Bakery</text>` + R(-166, -176, 208, 132, lit ? '#ffe2a0' : '#a9c6cf', 3) + many(3, (i) => loaf(-122 + i * 60, -52, .700)) + R(-166, -52, 208, 8, '#7b3b2d') + many(8, (i) => P(`M${-172 + i * 27.500}-190h27.500v26q-13.700 14-27.500 0Z`, i % 2 ? '#f4ede0' : '#c4573f')) + R(74, -178, 88, 178, '#40566b', 3) + R(86, -166, 64, 92, lit ? '#ffe2a0' : '#a9c6cf', 2) + C(150, -58, 5, '#e2b04a'));
+const street = (w, h, k) => sky(w, h, ...SKY[k]) + rows(w, h, k === 'day' ? ['#c9b7a3', '#b9a894', '#d6c6b1'] : ['#4a5272', '#565e80', '#414968']) + R(0, h * .8, w, h * .2, k === 'day' ? '#b7b0a6' : '#5a5566') + R(0, h * .8, w, 7, '#ffffff55');
+const shop = (w, h, full = true) => sky(w, h, '#f6e2c4', '#ecc99f') + many(2, (j) => R(w * .06, h * (.3 + j * .2), w * .88, 10, '#a8703f') + (full ? many(Math.floor(w * .88 / 78), (i) => loaf(w * .06 + 42 + i * 78, h * (.3 + j * .2), .860)) : '')).replace(/(<rect[^>]*>)/, '$1');
+const counter = (w, h, y = .82) => R(0, h * y, w, h, '#7a4a2f') + R(0, h * y, w, 16, '#a8703f');
+const hand = (x, y, c) => L(`M${x - 40} ${y + 170}Q${x - 104} ${y + 110} ${x - 92} ${y + 60}`, c, 40) + L(`M${x + 78} ${y + 64}H${x + 90}M${x + 78} ${y + 34}H${x + 92}M${x + 78} ${y + 4}H${x + 90}`, c, 22);
+const phone = (w, h, big, small) => { const s = Math.min(w, h) / 430; return sky(w, h, '#3d5c6b', '#2b4351') + at(w / 2, h * .54, s, L('M-96-170l-34-24M-112-128h-40M96-170l34-24M112-128h40', '#ffd77a', 8) + R(-88, -176, 176, 330, '#1d1a22', 24) + R(-78, -164, 156, 306, '#fffaf0', 16) + C(0, -92, 34, '#c4573f') + P('M-15-100h30l4 26h-38ZM-8-100q0-14 8-14t8 14', 'none', 'stroke="#fff" stroke-width="5"') + `<text text-anchor="middle" font-size="58" y="4" fill="${INK}" ${FONT.replace('600', '800')}>${big}</text><text text-anchor="middle" font-size="25" y="42" fill="${INK}" ${FONT}>${small}</text>` + R(-54, 70, 108, 40, '#2f5266', 20) + `<text text-anchor="middle" font-size="22" y="98" fill="#fff" ${FONT}>Open</text>` + hand(0, 40, '#d9a27e')); };
+const clock = (w, h, a, b) => { const s = Math.min(w, h) / 400, k = (t, l) => { const r = t * Math.PI / 180; return `M0 0L${Math.sin(r) * l} ${-Math.cos(r) * l}`; }; return sky(w, h, '#f0cf9f', '#e2b077') + at(w / 2, h * .56, s, C(0, 0, 140, '#7b3b2d') + C(0, 0, 122, '#fffaf0') + many(12, (i) => L(`M${Math.sin(i * Math.PI / 6) * 108} ${-Math.cos(i * Math.PI / 6) * 108}L${Math.sin(i * Math.PI / 6) * (i % 3 ? 98 : 88)} ${-Math.cos(i * Math.PI / 6) * (i % 3 ? 98 : 88)}`, INK, i % 3 ? 5 : 9)) + L(k(a, 56), INK, 12) + L(k(b, 86), INK, 8) + C(0, 0, 9, '#c4573f')); };
+const basket = (x, y, s) => at(x, y, s, L('M-46-26Q0-104 46-26', '#8a5a38', 8) + many(4, (i) => roll(-33 + i * 22, -24, .900)) + P('M-60-28H60L48 26H-48Z', '#b98246') + L('M-55-10H55M-51 8H51', '#8a5a38', 4));
+const wheel = (x, y) => C(x, y, 44, 'none', `stroke="${INK}" stroke-width="8"`) + L(`M${x - 40} ${y}H${x + 40}M${x} ${y - 40}V${y + 40}`, '#8a8f98', 2) + C(x, y, 6, INK);
+const bike = (x, y, s, wet) => at(x, y, s, wheel(-96, -44) + wheel(112, -44) + fig(-26, -34, 1, NELL, { sit: true, mood: wet ? 'big' : 'smile', arm: 'out' }) + fig(-112, -30, .940, THEO, { sit: true, mood: wet ? 'shock' : 'big', arm: 'out' }) + L('M-96-44L-34-94H62L10-44L-34-94M10-44H-96M62-94L112-44M62-94L54-128H78', '#c4573f', 9) + basket(122, -114, .780));
+const door = (w, h) => sky(w, h, '#cfd8d2', '#b3c1b8') + many(9, (i) => R(0, i * h / 9, w, 3, '#ffffff55')) + R(w * .5, h * .1, w * .4, h, '#7b3b2d', 5) + R(w * .53, h * .14, w * .34, h, '#40566b', 4);
+const bul = (w) => bulbsC(w);
+const bulbsC = (w) => L(`M0 26Q${w / 2} 84 ${w} 26`, INK, 3) + many(9, (i) => { const t = (i + .5) / 9; return C(w * t, 26 + 116 * t * (1 - t) + 8, 9, '#ffd98e'); });
+const v = (w, h) => Math.min(w / 470, h / 420) * 1.560;
+const X = {
+  p1a: [(w, h) => street(w, h, 'night') + C(w * .84, h * .2, 30, '#fbe9c0') + front(w * .5, h * .9, h / 330, true) + note(w, 'Monday, 5:10 am'), 'A bakery with its lights on in a dark street. Monday, 5:10 am.'],
+  p1b: [(w, h) => shop(w, h) + bust(w * .42, h * .62, v(w, h), NELL, 'big', 560) + counter(w, h, .86) + loaf(w * .82, h * .86, 1.300) + says(w, h, 'Day one. Forty loaves!', .5, .04, .46, .36, { n: 9 }), 'Nell behind the counter: “Day one. Forty loaves!”'],
+  p1c: [(w, h) => shop(w, h) + bust(w * .56, h * .64, v(w, h), THEO, 'tired', 560) + counter(w, h, .88) + says(w, h, 'And how many orders?', .4, .04, .5, .4), 'Theo, yawning: “And how many orders?”'],
+  p2a: [(w, h) => shop(w, h) + bust(w * .62, h * .62, v(w, h), NELL, 'flat', 560) + counter(w, h, .84) + at(w * .26, h * .84, v(w, h), P('M-70 0L-58-84H50L38 0Z', '#5b6470') + R(-84, -6, 134, 10, '#3f4650', 4)) + says(w, h, 'None yet.', .34, .05, .52, .36), 'Nell looks at her laptop: “None yet.”'],
+  p2b: [(w, h) => clock(w, h, 246, 72) + note(w, 'Three hours later'), 'A clock shows twelve past eight. Three hours later.'],
+  p2c: [(w, h) => shop(w, h) + bust(w * .3, h * .62, h / 400, NELL, 'sad', 560) + bust(w * .7, h * .64, h / 400, THEO, 'flat', 560, -1) + counter(w, h, .86) + many(5, (i) => loaf(w * (.12 + i * .19), h * .86, 1.100)), 'Nell and Theo wait in silence behind forty loaves.'],
+  p3a: [(w, h) => phone(w, h, '1', 'new order') + boom(w * .22, h * .2, 'Ping!', 54, '#c4573f'), 'A phone goes ping: one new order.'],
+  p3b: [(w, h) => sky(w, h, '#ffd77a', '#f3a65a') + many(14, (i) => at(w / 2, h * .6, 1, P(`M0 0L${-22} ${-w}L22 ${-w}Z`, '#ffffff44'), i * 25.700)) + bust(w * .5, h * .66, v(w, h) * 1.060, NELL, 'big', 560) + says(w, h, 'Theo! Somebody wants twelve rolls!', .5, .03, .5, .36), 'Nell, beaming: “Theo! Somebody wants twelve rolls!”'],
+  p3c: [(w, h) => shop(w, h) + bust(w * .46, h * .62, v(w, h), THEO, 'big', 560) + counter(w, h, .88) + says(w, h, 'Where to?', .68, .06, .54, .36), 'Theo: “Where to?”'],
+  p3d: [(w, h) => shop(w, h) + bust(w * .52, h * .66, v(w, h), NELL, 'shock', 560, -1) + counter(w, h, .9) + says(w, h, '14 Quarry Lane. By nine!', .42, .04, .5, .36, { n: 15 }), 'Nell reads: “14 Quarry Lane. By nine!”'],
+  p4a: [(w, h) => clock(w, h, 256, 210) + note(w, '8:35 am'), 'The clock shows 8:35.'],
+  p4b: [(w, h) => street(w, h, 'day') + bust(w * .5, h * .64, v(w, h), THEO, 'sad', 560) + says(w, h, 'The van is still at the garage.', .5, .04, .52, .36), 'Theo in the street: “The van is still at the garage.”'],
+  p4c: [(w, h) => street(w, h, 'day') + front(w * .2, h * .86, h / 420, false) + bike(w * .62, h * .96, h / 340) + says(w, h, 'Then we ride!', .74, .05, .63, .3), 'Both on one bicycle, rolls in the basket. Nell: “Then we ride!”'],
+  p5a: [(w, h) => sky(w, h, ...SKY.day) + P(`M0 ${h * .7}Q${w * .3} ${h * .4} ${w * .55} ${h * .62}T${w} ${h * .5}V${h}H0Z`, '#93b57f') + P(`M0 ${h * .82}L${w} ${h * .72}V${h}H0Z`, '#8b8792') + L(`M0 ${h * .44}H${w * .16}M0 ${h * .56}H${w * .1}M${w * .02} ${h * .68}H${w * .2}`, '#fff', 6) + at(w * .5, h * .9, h / 330, bike(0, 0, 1), -5) + says(w, h, 'Hold on to the rolls!', .22, .05, .4, .3), 'Racing down a hill. Nell: “Hold on to the rolls!”'],
+  p5b: [(w, h) => sky(w, h, ...SKY.rain) + bust(w * .5, h * .66, v(w, h), THEO, 'shock', 560) + rain(w, h) + says(w, h, 'Is that rain?', .5, .06, .5, .36), 'Drops fall. Theo: “Is that rain?”'],
+  p5c: [(w, h) => sky(w, h, ...SKY.rain) + bust(w * .36, h * .56, v(w, h) * .940, NELL, 'smile', 560) + basket(w * .7, h * .86, v(w, h) * 1.200) + P(`M${w * .5} ${h * .82}Q${w * .56} ${h * .56} ${w * .7} ${h * .6}Q${w * .86} ${h * .56} ${w * .92} ${h * .82}Z`, '#b8475a') + rain(w, h) + says(w, h, 'Not on these rolls.', .62, .05, .42, .36), 'Nell spreads her jacket over the basket: “Not on these rolls.”'],
+  p6a: [(w, h) => door(w, h) + C(w * .3, h * .5, 20, '#e2b04a') + C(w * .3, h * .5, 10, '#fffaf0') + L(`M${w * .02} ${h * .82}L${w * .2} ${h * .6}`, '#b8475a', 46) + L(`M${w * .2} ${h * .6}L${w * .27} ${h * .52}`, '#d9a27e', 24) + `<text x="${w * .7}" y="${h * .4}" text-anchor="middle" font-size="64" fill="#ffe2a0" ${FONT}>14</text>` + boom(w * .3, h * .3, 'Ding!', 54, '#2f5f73'), 'A finger on the bell of number 14. Ding!'],
+  p6b: [(w, h) => door(w, h) + bust(w * .66, h * .62, v(w, h), ABARA, 'shock', 560) + says(w, h, 'Good heavens. You are soaked!', .4, .04, .6, .34, { n: 13 }), 'Mrs Abara opens the door: “Good heavens. You are soaked!”'],
+  p6c: [(w, h) => sky(w, h, ...SKY.rain) + rows(w, h, ['#8596a3', '#7b8c99', '#90a0ab']) + bust(w * .26, h * .64, h / 400, THEO, 'tired', 560) + bust(w * .52, h * .62, h / 390, NELL, 'big', 560) + rain(w, h) + basket(w * .8, h * .88, h / 330) + L(`M${w * .74} ${h * .5}q-12-18 0-34q12-16 0-32M${w * .82} ${h * .48}q-12-18 0-34q12-16 0-32`, '#fff', 5) + says(w, h, 'Twelve rolls. Still warm.', .62, .04, .54, .36), 'Nell, dripping, holds out the basket: “Twelve rolls. Still warm.”'],
+  p7a: [(w, h) => sky(w, h, '#f4d9c0', '#e3b591') + bulbsC(w) + bust(w * .14, h * .64, h / 460, KID, 'big', 560) + bust(w * .36, h * .62, h / 460, ABARA, 'big', 560) + bust(w * .62, h * .64, h / 460, MAN, 'big', 560, -1) + bust(w * .86, h * .64, h / 460, THEO, 'big', 560, -1) + R(0, h * .84, w, h, '#fffaf0') + many(9, (i) => roll(w * (.1 + i * .1), h * .88 + (i % 2) * 14, 1.300)) + says(w, h, 'Everybody, breakfast is here!', .5, .03, .4, .34, { n: 30 }), 'A long table full of people. Mrs Abara: “Everybody, breakfast is here!”'],
+  p7b: [(w, h) => sky(w, h, '#f4d9c0', '#e3b591') + bust(w * .48, h * .64, v(w, h), ABARA, 'smile', 560) + says(w, h, 'The same again tomorrow?', .5, .04, .5, .4), 'Mrs Abara: “The same again tomorrow?”'],
+  p7c: [(w, h) => sky(w, h, '#f4d9c0', '#e3b591') + bust(w * .5, h * .62, v(w, h) * 1.060, NELL, 'big', 560) + says(w, h, 'Every single day.', .5, .05, .5, .32, { n: 12 }), 'Nell: “Every single day.”'],
+  p8a: [(w, h) => phone(w, h, '7', 'new orders') + boom(w * .22, h * .2, 'Ping!', 44, '#c4573f') + boom(w * .8, h * .14, 'Ping!', 54, '#e0a23c', 7), 'The phone again: seven new orders.'],
+  p8b: [(w, h) => shop(w, h, false) + bust(w * .5, h * .64, v(w, h), THEO, 'shock', 560) + counter(w, h, .88) + says(w, h, 'How many loaves tomorrow?', .5, .04, .5, .4), 'Theo, in front of empty shelves: “How many loaves tomorrow?”'],
+  p8c: [(w, h) => street(w, h, 'dawn') + front(w * .5, h * .9, h / 330, true) + note(w, 'Tuesday, 4:10 am') + says(w, h, 'Eighty!', .82, .3, .62, .62), 'The bakery lit up again. Tuesday, 4:10 am. A voice from inside: “Eighty!”']
+};
+const TITLE = 'The First Order', GAP = 20, EDGE = 30, PW = 1000, PH = 1440;
+/* rows of a page: height share, then the panels with their width share */
+const PAGES = [
+  { cover: true },
+  [[.46, ['p1a', 1]], [.54, ['p1b', .54], ['p1c', .46]]], [[.5, ['p2a', .56], ['p2b', .44]], [.5, ['p2c', 1]]], [[.48, ['p3a', .42], ['p3b', .58]], [.52, ['p3c', .48], ['p3d', .52]]], [[.46, ['p4a', .4], ['p4b', .6]], [.54, ['p4c', 1]]],
+  [[.5, ['p5a', 1]], [.5, ['p5b', .46], ['p5c', .54]]], [[.5, ['p6a', .46], ['p6b', .54]], [.5, ['p6c', 1]]], [[.48, ['p7a', 1]], [.52, ['p7b', .54], ['p7c', .46]]], [[.46, ['p8a', .44], ['p8b', .56]], [.54, ['p8c', 1]]]];
+const cover = () => street(PW, PH, 'dawn') + C(770, 330, 90, '#fbe0b4', 'opacity=".9"') + front(500, 1170, 2.050, true) + bust(330, 1160, 1.900, NELL, 'big', 560) + bust(690, 1190, 1.800, THEO, 'smile', 560) + basket(505, 1400, 1.900) + `<text x="500" y="210" text-anchor="middle" font-size="128" fill="#fff" ${FONT.replace('600', '800')} letter-spacing="-4">The First</text><text x="500" y="340" text-anchor="middle" font-size="128" fill="#ffd77a" ${FONT.replace('600', '800')} letter-spacing="-4">Order</text><text x="500" y="410" text-anchor="middle" font-size="34" fill="#fff" ${FONT}>Nell’s Bakery, number 1</text>`;
+/* where each panel of a page stands; right to left mirrors the order in a row, never the drawing */
+const cells = (n, rtl) => { const p = PAGES[n]; if (p.cover) return [{ id: 'cover', x: 0, y: 0, w: PW, h: PH }]; const H = PH - 2 * EDGE - GAP * (p.length - 1), out = []; let y = EDGE; for (const [share, ...ps] of p) { const W = PW - 2 * EDGE - GAP * (ps.length - 1), h = share * H; let x = 0; for (const [id, s] of ps) { const w = s * W; out.push({ id, x: rtl ? PW - EDGE - x - w : EDGE + x, y, w, h }); x += w + GAP; } y += h + GAP; } return out; };
+const drawPage = (n, rtl) => PAGES[n].cover ? cover() : R(0, 0, PW, PH, '#fff') + cells(n, rtl).map((c) => `<svg x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" viewBox="0 0 ${c.w} ${c.h}">${X[c.id][0](c.w, c.h)}<rect x="2" y="2" width="${c.w - 4}" height="${c.h - 4}" fill="none" stroke="${INK}" stroke-width="5"/></svg>`).join('');
+const pageAlt = (n, rtl) => PAGES[n].cover ? 'Cover: The First Order. Nell and Theo in front of the bakery.' : cells(n, rtl).map((c) => X[c.id][1]).join(' ');
+const pageSvg = (n, rtl) => `<svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="Page ${n + 1}. ${ui.escape(pageAlt(n, rtl))}">${drawPage(n, rtl)}</svg>`;
+const LAST = PAGES.length, view = $('#view'), inn = $('#in');
+let page = 0, two = false, rtl = false, zoom = false, broken = new Set();
+const narrow = () => innerWidth <= 700, pair = () => two && !narrow();
+/* the cover stands alone, then 2 and 3, 4 and 5, 6 and 7, 8 and 9 */
+const start = (p) => pair() && p > 0 && p < LAST ? p - (p - 1) % 2 : p, group = () => page >= LAST ? [] : pair() && page > 0 ? [page, page + 1].filter((p) => p < LAST) : [page];
+const size = () => { const n = Math.max(1, group().length), r = $('#stage').getBoundingClientRect(), pad = narrow() ? 0 : 32, w = Math.min((r.width - pad) / n, (r.height - pad) / 1.44); const z = zoom ? Math.max(2, narrow() ? 2 : 1.6) : 1; $$('.pg').forEach((p) => { p.style.width = `${Math.floor(w * z)}px`; }); };
+const draw = () => {
+  page = start(page); const g = group(); $('#app').classList.toggle('zoom', zoom);
+  if (!g.length) inn.innerHTML = '<div class="fin"><h2>The end of number 1</h2><p>Number 2 comes out on Friday 8 January.</p><button class="ui-btn ui-btn--primary" id="again">Read it again</button></div>';
+  else inn.innerHTML = `<div class="spread">${(rtl ? [...g].reverse() : g).map((p) => `<div class="pg">${broken.has(p) ? `<div class="fail"><h2 style="font-size:20px">Page ${p + 1} did not load</h2><p>The pages after it are ready.</p><button class="ui-btn" data-retry="${p}">Try again</button></div>` : pageSvg(p, rtl)}</div>`).join('')}</div>`;
+  const text = g.length ? `${g.map((p) => p + 1).join(' and ')} of ${LAST}` : `${LAST} of ${LAST}`; $('#no').textContent = text; const r = $('#at'); r.value = Math.min(page + 1, LAST); r.setAttribute('aria-valuetext', `Page ${text}`); r.style.transform = rtl ? 'scaleX(-1)' : ''; view.setAttribute('aria-label', g.length ? `Page ${text}` : 'The end');
+  const back = page === 0, end = page >= LAST; $('#tl').disabled = rtl ? end : back; $('#tr').disabled = rtl ? back : end; $('#tl').setAttribute('aria-label', rtl ? 'Next page' : 'Page before'); $('#tr').setAttribute('aria-label', rtl ? 'Page before' : 'Next page');
+  $('#rtl-b').hidden = !rtl; $('#zoom').setAttribute('aria-pressed', zoom); $('#zoom').disabled = !g.length; size();
+};
+const turn = (d) => { const f = document.activeElement, was = page; let n = page + d; if (pair()) n = d > 0 ? page + Math.max(1, group().length) : page >= LAST ? LAST - 1 : page - 1; page = Math.min(LAST, Math.max(0, n)); if (page === was) return; draw(); view.scrollTop = 0; view.scrollLeft = zoom && rtl ? 1e5 : 0; ui.say($('#no').textContent); if (f?.disabled) view.focus({ preventScroll: true }); };
+const setZoom = (on, x = .5, y = 0) => { zoom = on; draw(); if (on) { view.scrollLeft = (view.scrollWidth - view.clientWidth) * x; view.scrollTop = (view.scrollHeight - view.clientHeight) * y; } };
+$('#tl').onclick = () => turn(rtl ? 1 : -1); $('#tr').onclick = () => turn(rtl ? -1 : 1); $('#zoom').onclick = () => setZoom(!zoom, rtl ? 1 : 0);
+$('#at').addEventListener('input', (e) => { page = +e.target.value - 1; draw(); });
+$('#at').addEventListener('keydown', (e) => { if (rtl && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); page = Math.max(0, Math.min(LAST - 1, page + (e.key === 'ArrowLeft' ? Math.max(1, group().length) : -1))); draw(); } });
+$('#two').addEventListener('ui:change', (e) => { two = e.detail.value === '2'; draw(); }); $('#dir').addEventListener('ui:change', (e) => { rtl = e.detail.value === 'rtl'; draw(); });
+/* press the left or right third to turn, twice in the middle to zoom; swipe on a phone */
+let down = null, tap = 0;
+view.addEventListener('pointerdown', (e) => { down = e.target.closest('button') ? null : { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop, type: e.pointerType }; });
+view.addEventListener('pointermove', (e) => { if (zoom && down?.type === 'mouse' && e.buttons) { view.scrollLeft = down.l - (e.clientX - down.x); view.scrollTop = down.t - (e.clientY - down.y); } });
+view.addEventListener('pointerup', (e) => {
+  if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y, r = view.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; down = null;
+  if (!zoom && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) return turn((dx < 0) !== rtl ? 1 : -1);
+  if (Math.hypot(dx, dy) > 8) return;
+  if (zoom || (x > .33 && x < .67)) { const now = Date.now(); if (now - tap < 320) { tap = 0; setZoom(!zoom, x, y); } else tap = now; return; }
+  if (page < LAST || x < .33 !== rtl) turn((x > .5) !== rtl ? 1 : -1);
+});
+inn.addEventListener('click', (e) => { if (e.target.closest('#again')) { page = 0; draw(); view.focus(); } const b = e.target.closest('[data-retry]'); if (b) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { broken.delete(+b.dataset.retry); draw(); view.focus({ preventScroll: true }); }, 600); } });
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input') || $('#how').matches(':popover-open') || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
+  if (k === 'z') setZoom(!zoom, rtl ? 1 : 0); else if (k === 'Escape' && zoom) setZoom(false); else if (zoom && k.startsWith('Arrow')) return;
+  else if (k === 'ArrowRight') turn(rtl ? -1 : 1); else if (k === 'ArrowLeft') turn(rtl ? 1 : -1); else if ((k === ' ' && !e.target.closest('button')) || k === 'PageDown') turn(1); else if (k === 'PageUp') turn(-1); else if (k === 'Home') { page = 0; draw(); } else if (k === 'End') { page = LAST - 1; draw(); } else return; e.preventDefault();
+});
+let was = narrow(); addEventListener('resize', () => { if (narrow() !== was) { was = narrow(); draw(); } else size(); });
+document.addEventListener('ui:state', () => { const s = ui.state; two = s === 'two-pages'; rtl = s === 'right-to-left'; zoom = false; page = { default: 1, 'two-pages': 3, 'right-to-left': 3, 'not-loaded': 5, end: LAST }[s] ?? 1; broken = new Set(s === 'not-loaded' ? [5] : []); $$('#two button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === '2') === two)); $$('#dir button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'rtl') === rtl)); draw(); });
+</script>
+</body>
+</html>

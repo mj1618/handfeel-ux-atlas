@@ -76,3 +76,4 @@ Board, then the pieces in two rows of six under it, then the rest. A dragged pie
 ## Also consider
 
 - [Chess board](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-board.md): Press a piece and dots show where it can go. Then press a square, or drag it there.
+- Alternative to [Chess analysis board](https://mj1618.github.io/handfeel-ux-atlas/index/types/chess-analysis/analysis-board.md) in Chess analysis and training: Move the pieces freely. A bar shows who is ahead, and arrows show the best moves.

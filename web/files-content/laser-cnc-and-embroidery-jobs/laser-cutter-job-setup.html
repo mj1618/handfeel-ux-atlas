@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser cutter job setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.page{max-width:1240px;margin:0 auto;padding:20px 24px 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:var(--fs-20);line-height:var(--lh-20);font-weight:600;margin:0 auto 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.grid>*{min-width:0}
+.stage{background:var(--surface-2);border-radius:var(--r-lg);position:relative}
+canvas{display:block;width:100%;touch-action:none}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-lg)}
+.note{margin:20px 0 0;color:var(--text-muted);font-size:var(--fs-13)}
+.rng{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-field)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+.rng:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.slide{display:grid;gap:2px}.slide>span,.slide>label{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-14)}
+.slide output,.slide b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:640px){.page{padding:14px 16px 24px}.rng{height:44px}}
+.stage{padding:20px}
+.sheet{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.sheet .part{cursor:pointer;outline:none}
+.sheet .hit{fill:transparent;stroke:transparent;stroke-width:5}
+.sheet .sel{stroke:var(--accent);stroke-width:.8;fill:none;stroke-dasharray:2 1.4;pointer-events:none}
+.sheet .part:focus-visible .hit{stroke:color-mix(in oklab,var(--accent) 45%,transparent)}
+.paint{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;flex-wrap:wrap}
+.paint b{font-weight:600}
+.sw{width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 1px color-mix(in oklab,var(--text) 25%,transparent);position:relative}
+.sw[aria-checked=true]{box-shadow:0 0 0 2px var(--surface-2),0 0 0 4px var(--accent)}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.sw::after{content:"";position:absolute;inset:-6px}
+.ops{list-style:none;margin:0;padding:0}
+.ops>li{border-top:1px solid var(--line);padding:12px 0}
+.ops>li:last-child{border-bottom:1px solid var(--line)}
+.op{display:grid;grid-template-columns:24px minmax(0,1fr) 116px 32px;gap:10px;align-items:center}
+.dot{width:24px;height:24px;border-radius:var(--r-sm);background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--text) 30%,transparent)}
+.op__t{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;min-height:36px}
+.op__t b{display:block;font-weight:600}.op__t span{color:var(--text-muted);font-size:var(--fs-13);font-variant-numeric:tabular-nums}
+.op__t:hover span{color:var(--text)}
+.set{padding:12px 0 4px 34px;display:grid;gap:10px}
+.mat{margin-bottom:20px}.err{margin:12px 0 0}
+.go{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}.go .ui-btn--primary{flex:1}
+.sum{display:flex;justify-content:space-between;margin:16px 0 0}
+@media(max-width:860px){.stage{margin:0 -16px;border-radius:0;padding:14px 16px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin-top:12px;border-top:1px solid var(--line);z-index:2}.go{margin-top:0}.err{margin:0 0 10px}}
+@media(max-width:640px){.op{grid-template-columns:24px minmax(0,1fr) 106px 40px}.sw{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="top"><h1>6 coasters, Northside Coffee</h1>
+<span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="colours">Colours</button><button aria-pressed="false" data-value="result">Result</button></span></div>
+<div class="grid">
+<section class="stage" aria-label="Sheet on the laser bed"><svg class="sheet" id="sheet" viewBox="0 0 300 200" role="group" aria-label="Six round coasters on a sheet of 300 by 200 millimetres"></svg>
+<div class="paint" id="paint"></div></section>
+<aside>
+<div class="ui-field mat"><label class="ui-label" for="mat">Material</label><span class="ui-select"><select id="mat"><option value="ply3">Birch plywood, 3 mm</option><option value="acr3">Clear acrylic, 3 mm</option><option value="lea2">Leather, 2 mm</option><option value="ply9">Birch plywood, 9 mm</option></select></span></div>
+<div class="ui-heading"><h2>What each colour does</h2></div>
+<ol class="ops" id="ops"></ol>
+<p class="sum"><span>Time on the machine</span><b class="ui-num" id="total"></b></p>
+<div class="foot" data-ui-foot><div id="msg" aria-live="polite"></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send to laser</button><button class="ui-btn ui-btn--lg" id="trace">Trace outline</button></div></div>
+</aside></div>
+<p class="note">Example settings, not for a real machine.</p>
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),TAU=Math.PI*2;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* A canvas that is sharp on every screen. draw(ctx, width, height) is called at most once a frame */
+function board(cv,draw,ratio){const ctx=cv.getContext('2d');let w=0,h=0,due=0;
+ const paint=()=>{due=0;if(!w)return;ctx.setTransform(cv.width/w,0,0,cv.width/w,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)};
+ const again=()=>{due||=requestAnimationFrame(paint)};
+ const fit=()=>{w=cv.clientWidth;h=Math.round(w*ratio(w));cv.style.height=h+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;paint()};
+ new ResizeObserver(()=>{if(cv.clientWidth!==w)fit()}).observe(cv);fit();return{again,fit,size:()=>[w,h]}}
+/* Reads a colour of the theme as numbers, so that it can be mixed on the canvas */
+const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+function tone(name){px.canvas.width=px.canvas.height=1;px.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(name).trim();px.fillRect(0,0,1,1);return[...px.getImageData(0,0,1,1).data].slice(0,3)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),css=c=>`rgb(${c.map(v=>Math.round(clamp(v,0,255))).join(' ')})`;
+const INK={black:['Black','rgb(24 24 28)'],blue:['Blue','rgb(28 92 224)'],red:['Red','rgb(214 36 44)'],green:['Green','rgb(0 138 72)']};
+const PART={edge:'Edge',ring:'Inner ring',cup:'Cup',steam:'Steam'};
+const OPS={cut:'Cut',score:'Score',engrave:'Engrave',skip:'Skip'};
+/* power %, speed mm/s, passes */
+const MAT={ply3:{cut:[65,12,1],score:[18,80,1],engrave:[40,250,1]},acr3:{cut:[70,8,1],score:[14,90,1],engrave:[28,300,1]},lea2:{cut:[45,18,1],score:[10,100,1],engrave:[18,300,1]},ply9:{cut:[100,4,3],score:[18,80,1],engrave:[40,250,1],no:'This laser cuts plywood up to 6 mm. Choose a thinner sheet, or set Red to Score.'}};
+/* millimetres of line per coaster, and square millimetres when it is filled */
+const LEN={edge:283,ring:239,cup:170,steam:54},AREA={edge:6362,ring:4536,cup:900,steam:60};
+let part={edge:'red',ring:'blue',cup:'black',steam:'blue'},lay=[],mat='ply3',sel='',view='colours',open='';
+const mk=(c,op)=>({c,op,set:null});
+const reset=()=>{part={edge:'red',ring:'blue',cup:'black',steam:'blue'};lay=[mk('black','engrave'),mk('blue','score'),mk('red','cut')];mat='ply3';sel='';open=''};
+const using=c=>Object.keys(part).filter(p=>part[p]===c);
+const conf=l=>l.set||MAT[mat][l.op]||[0,0,0];
+function secs(l){if(!OPS[l.op]||l.op==='skip')return 0;const[,s,n]=conf(l),k=using(l.c);return 6*n*(l.op==='engrave'?k.reduce((a,p)=>a+AREA[p],0)/.1/s+k.length*2:k.reduce((a,p)=>a+LEN[p],0)/s)}
+const time=s=>s<50?`${Math.max(5,Math.round(s/5)*5)} s`:`${Math.round(s/60)} min`;
+const steam=[-9,-1,7].map(x=>`M${x} -14c-3-3 3-5 0-9s2-5 1-7`).join('');
+const cup='M-21 -8H15V3A15 15 0 0 1 0 18H-6A15 15 0 0 1-21 3Z',handle='M15 -4h3.500a6 6 0 0 1 0 12h-5',dish='M-25 22H19V24A3 3 0 0 1 16 27H-22A3 3 0 0 1-25 24Z';
+function look(p){const c=part[p],l=lay.find(x=>x.c===c),op=l?.op;
+ if(view==='colours')return op==='engrave'?`fill:${INK[c][1]};stroke:${INK[c][1]};stroke-width:.3`:`fill:none;stroke:${INK[c][1]};stroke-width:.9${op==='skip'?';stroke-dasharray:1 2':''}`;
+ return op==='engrave'?'fill:rgb(98 60 34);stroke:rgb(98 60 34);stroke-width:.2':op==='score'?'fill:none;stroke:rgb(126 80 44);stroke-width:.7':op==='cut'?'fill:none;stroke:rgb(38 22 14);stroke-width:1.500':'display:none'}
+function shape(p){return{edge:`<circle r="45"/>`,ring:`<circle r="38"/>`,cup:`<path d="${cup}"/><path d="${handle}" class="hd"/><path d="${dish}"/>`,steam:`<path d="${steam}"/>`}[p]}
+function draw(){const res=view==='result',wood=mat==='acr3'?'rgb(222 233 236)':mat==='lea2'?'rgb(190 132 88)':'rgb(230 204 164)',focus=document.activeElement?.dataset?.part;
+ let s=`<rect width="300" height="200" style="fill:${res?wood:'rgb(253 252 250)'}"/>`;
+ if(res&&mat.startsWith('ply'))for(let i=0;i<16;i++)s+=`<path d="M0 ${6+i*12.500}q75 ${(i%5-2)*3} 150 0t150 ${(i%3-1)*3}" style="fill:none;stroke:rgb(196 160 112);stroke-width:.5;opacity:.6"/>`;
+ [50,150,250].forEach((x,a)=>[52,148].forEach((y,b)=>{s+=`<g transform="translate(${x} ${y})">`;
+  for(const p of['edge','ring','steam','cup']){const eng=lay.find(l=>l.c===part[p])?.op==='engrave';
+   s+=`<g class="part" data-part="${p}" ${a+b?'':`tabindex="0" role="button" aria-pressed="${sel===p}" aria-label="${PART[p]}, ${INK[part[p]][0]}"`}><g style="${look(p)}">${shape(p).replace('class="hd"',eng&&p==='cup'?`style="fill:none;stroke-width:3.500"`:'style="fill:none"')}</g>${p==='cup'?`<path class="hit" style="stroke:none" d="${cup}M-25 -8H25V27H-25Z"/>`:`<g class="hit" style="fill:none;pointer-events:stroke">${shape(p)}</g>`}${sel===p?`<g class="sel">${p==='cup'?'<rect x="-29" y="-12" width="58" height="43" rx="3"/>':p==='steam'?'<rect x="-14" y="-33" width="27" height="21" rx="3"/>':`<circle r="${p==='edge'?47:36}"/>`}</g>`:''}</g>`}
+  s+='</g>'}));
+ $('#sheet').innerHTML=s+'<g id="tr"></g>';if(focus)$(`.part[tabindex][data-part=${focus}]`)?.focus();
+ $('#paint').innerHTML=sel?`<b>${PART[sel]}</b><span class="ui-row" role="radiogroup" aria-label="Colour of ${PART[sel]}" style="gap:14px;margin-left:8px">${Object.entries(INK).map(([k,v])=>`<button class="sw" role="radio" aria-checked="${part[sel]===k}" tabindex="${part[sel]===k?0:-1}" data-ink="${k}" style="--c:${v[1]}" aria-label="${v[0]}"></button>`).join('')}</span>`:'<span class="ui-muted">Press a part of the design to give it another colour.</span>'}
+function list(){$('#ops').innerHTML=lay.map((l,i)=>{const[p,s,n]=conf(l),id=l.c,todo=!l.op;return `<li data-c="${id}"><div class="op"><span class="dot" style="--c:${INK[id][1]}"></span>
+<button class="op__t" data-open aria-expanded="${open===id}" ${l.op&&l.op!=='skip'?'':'disabled'}><b>${using(id).map(k=>PART[k]).join(', ')}</b><span>${todo?'Not set yet':l.op==='skip'?'Left out':`${p}%, ${s} mm/s${n>1?`, ${n} times`:''} · ${time(secs(l))}`}</span></button>
+<span class="ui-select"><select aria-label="${INK[id][0]}: what it does" ${todo?'aria-invalid="true"':''}>${todo?'<option value="" selected>Choose</option>':''}${Object.entries(OPS).map(([k,v])=>`<option value="${k}" ${l.op===k?'selected':''}>${v}</option>`).join('')}</select></span>
+<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-up aria-label="Do ${INK[id][0]} earlier" ${i?'':'disabled'}><i data-ui-icon="arrow-up sm"></i></button></div>
+${open===id?`<div class="set"><div class="slide"><label for="pw">Power<output id="pwo">${p}%</output></label><input class="rng" type="range" id="pw" min="1" max="100" value="${p}"></div><div class="slide"><label for="sp">Speed<output id="spo">${s} mm/s</output></label><input class="rng" type="range" id="sp" min="2" max="${l.op==='engrave'?400:120}" value="${s}"></div><button class="ui-btn ui-btn--sm" data-back style="justify-self:start" ${l.set?'':'hidden'}>Back to the material’s settings</button></div>`:''}</li>`}).join('');check()}
+function check(){const act=lay.filter(l=>l.op!=='skip'),ci=act.findIndex(l=>l.op==='cut'),none=lay.find(l=>!l.op),no=MAT[mat].no&&ci>=0;
+ const bad=none?['warn',`${INK[none.c][0]} has no job yet`,`Choose what the laser does with it.`]:no?['bad','Too thick to cut',MAT[mat].no]:ci>=0&&ci<act.length-1?['warn','Cutting comes too early','A loose coaster can shift before the rest is done.','Cut last']:null;
+ $('#msg').innerHTML=bad?`<div class="ui-alert ui-alert--${bad[0]} err"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${bad[1]}</p><p>${bad[2]}</p></div>${bad[3]?`<button class="ui-btn ui-btn--sm" id="last">${bad[3]}</button>`:''}</div>`:'';
+ $('#total').textContent=time(lay.reduce((a,l)=>a+secs(l),0));const b=$('#send');b.disabled=!!(none||no||!act.length);b.className='ui-btn ui-btn--primary ui-btn--lg';b.textContent='Send to laser'}
+const all=()=>{draw();list()};
+$('#sheet').addEventListener('click',e=>{const p=e.target.closest('.part')?.dataset.part||'';sel=p===sel?'':p;draw()});
+$('#sheet').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.dataset.part;if(p){e.preventDefault();sel=p===sel?'':p;draw()}}if(e.key==='Escape'){sel='';draw()}});
+function ink(k){part[sel]=k;if(!lay.some(l=>l.c===k))lay.push(mk(k,''));lay=lay.filter(l=>using(l.c).length);all();$(`[data-ink=${k}]`)?.focus();ui.say(`${PART[sel]} is ${INK[k][0]}`)}
+$('#paint').addEventListener('click',e=>{const k=e.target.dataset.ink;if(k)ink(k)});
+$('#paint').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d&&e.target.dataset.ink){e.preventDefault();const k=Object.keys(INK);ink(k[(k.indexOf(e.target.dataset.ink)+d+4)%4])}});
+$('#ops').addEventListener('change',e=>{if(e.target.tagName!=='SELECT')return;const c=e.target.closest('li').dataset.c,l=lay.find(x=>x.c===c);l.op=e.target.value;l.set=null;if(open===c&&l.op==='skip')open='';all();$(`li[data-c=${c}] select`).focus()});
+$('#ops').addEventListener('input',e=>{if(e.target.type!=='range')return;const l=lay.find(x=>x.c===open);l.set=[...conf(l)];l.set[e.target.id==='pw'?0:1]=+e.target.value;$('[data-back]').hidden=false;$('#pwo').textContent=l.set[0]+'%';$('#spo').textContent=l.set[1]+' mm/s';$(`li[data-c=${open}] .op__t span`).textContent=`${l.set[0]}%, ${l.set[1]} mm/s · ${time(secs(l))}`;check()});
+$('#ops').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const c=li.dataset.c,i=lay.findIndex(l=>l.c===c);
+ if(e.target.closest('[data-up]')){lay.splice(i-1,0,lay.splice(i,1)[0]);list();const b=$(`li[data-c=${c}] [data-up]`);(b.disabled?$(`li[data-c=${c}] [data-open]`):b).focus();ui.say(`${INK[c][0]} is now number ${i}`)}
+ else if(e.target.closest('[data-back]')){lay[i].set=null;list();$(`li[data-c=${c}] [data-open]`).focus()}
+ else if(e.target.closest('[data-open]')){open=open===c?'':c;list();$(`li[data-c=${c}] [data-open]`).focus()}});
+$('#msg').addEventListener('click',e=>{if(e.target.id==='last'){lay=[...lay.filter(l=>l.op!=='cut'),...lay.filter(l=>l.op==='cut')];list();$('#send').focus()}});
+$('#mat').addEventListener('change',e=>{mat=e.target.value;lay.forEach(l=>l.set=null);all()});
+$('#view').addEventListener('ui:change',e=>{view=e.detail.value;draw()});
+$('#send').onclick=e=>{const b=e.currentTarget;b.className='ui-btn ui-btn--done ui-btn--lg';b.innerHTML=ui.icon('check')+'Sent';b.style.flex=1;ui.toast('Sent. Close the lid and press start on the laser.')};
+let tm=0;$('#trace').onclick=()=>{cancelAnimationFrame(tm);const t0=performance.now(),P=[[5,7],[295,7],[295,193],[5,193],[5,7]],L=[290,186,290,186],T=952;ui.say('The laser head traces the outline without burning');
+ const go=t=>{const g=$('#tr');let d=(t-t0)/2600*T;if(d>T||still.matches&&t-t0>1500){g.innerHTML='';return}let i=0;while(d>L[i]&&i<3)d-=L[i++];const f=Math.max(0,d/L[i]),x=P[i][0]+(P[i+1][0]-P[i][0])*f,y=P[i][1]+(P[i+1][1]-P[i][1])*f;
+  g.innerHTML=`<rect x="5" y="7" width="290" height="186" style="fill:none;stroke:rgb(214 36 44);stroke-width:.8;stroke-dasharray:3 3"/>${still.matches?'':`<circle cx="${x}" cy="${y}" r="3" style="fill:rgb(214 36 44)"/>`}`;tm=requestAnimationFrame(go)};tm=requestAnimationFrame(go)};
+document.addEventListener('ui:state',()=>{const s=ui.state;reset();view='colours';
+ if(s==='result')view='result';if(s==='part-selected')sel='cup';if(s==='cut-too-early')lay=[mk('red','cut'),mk('black','engrave'),mk('blue','score')];
+ if(s==='new-colour'){part.steam='green';sel='steam';lay.push(mk('green',''))}if(s==='too-thick')mat='ply9';if(s==='settings-open')open='black';
+ $('#mat').value=mat;$$('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===view));all()});
+</script>
+</body>
+</html>

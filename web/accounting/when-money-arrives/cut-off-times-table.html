@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-11">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut-off times by kind of payment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 48px 24px 32px; } main { max-width: 600px; margin: 0 auto; }
+  h1, h2, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); text-wrap: balance; }
+  .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+  .try { max-width: 600px; margin: 40px auto 0; padding-top: 16px; border-top: 1px solid var(--line); } .try .ui-label { color: var(--text-muted); font-weight: var(--fw-regular); }
+  @media (max-width: 639px) { body { padding: 20px 16px 24px; } .try { margin-top: 28px; } }
+  .ph { display: none; } @media (max-width: 687px) { .ph { display: inline; } .is-any { display: none; } }
+  main { max-width: 960px; display: grid; gap: 20px; } .ask { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; } .ask .ui-field { flex: 0 1 200px; min-width: 140px; }
+  td b { font-weight: var(--fw-strong); } .ui-table td { padding-block: 12px; vertical-align: top; } .ui-table small { white-space: normal; }
+  .gone { color: var(--text-muted); } .soon { color: var(--warn); }
+  @media (max-width: 639px) { .ask .ui-field { flex: 1 1 130px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pay by this time, and it arrives on this day</h1>
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="d">Day you pay</label><div class="ui-control" data-ui-date id="db"><input class="ui-input" id="d" data-value="2026-12-11" data-min="2026-12-11"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="t">Time</label><div class="ui-combo" data-ui-time="30" id="tb"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="t" data-value="2:40 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+    <button class="ui-btn ui-btn--lg" id="now" type="button" hidden>Back to now</button></div>
+  <p id="note" role="status" hidden></p>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Payment</th><th>Pay by</th><th id="hn">Paid now, it arrives</th><th>After the cut-off</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="ui-small ui-muted">All times are Sydney time.</p>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example times, not a promise from a bank.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = ui.date, TODAY = D.today();
+/* the bank's calendar: no payments at weekends and on public holidays */
+const OFF = { '2026-12-25': 'Christmas Day', '2026-12-28': 'a public holiday', '2027-01-01': 'New Year’s Day' };
+const banksOpen = d => d.getDay() % 6 !== 0 && !OFF[D.iso(d)], same = (a, b) => D.iso(a) === D.iso(b);
+/* n business days after d; a closed day counts from the next open one */
+const work = (d, n) => { while (n > 0 || !banksOpen(d)) { d = D.addDays(d, 1); if (banksOpen(d)) n--; } return d; };
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], YEAR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => WEEK[d.getDay()] + ' ' + d.getDate() + ' ' + YEAR[d.getMonth()], at = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(Math.floor(m) % 60).padStart(2, '0') + (m % 1440 < 720 ? ' am' : ' pm');
+const amount = s => { const v = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isFinite(v) ? Math.round(v * 100) / 100 : 0; };
+/* writes only what changed, so nothing moves under the pointer and screen readers hear it once */
+const put = (s, text) => { const e = typeof s === 'string' ? $(s) : s; if (e.textContent !== text) e.textContent = text; };
+const KINDS = [
+  { n: 'Instant transfer', s: 'Up to $5,000.00' },
+  { n: 'Same-day transfer', s: 'Any amount', cut: 16 * 60, days: 0, by: ' by 6:00 pm' },
+  { n: 'Standard transfer', s: 'Suppliers and people', cut: 18 * 60, days: 1 },
+  { n: 'Bill payment', s: 'With a biller code', cut: 17 * 60, days: 0 },
+  { n: 'Wages', s: 'Many people in one file', cut: 18 * 60, days: 1, by: ' by 7:00 am' },
+  { n: 'Overseas transfer', s: 'Other currencies', cut: 15 * 60, days: 3 }];
+const S = ui.state, NOW = [TODAY, 14 * 60 + 40]; let [d, m] = { 'after-cut-off': [TODAY, 17 * 60 + 20], weekend: [D.fromIso('2026-12-12'), 10 * 60], 'public-holiday': [D.fromIso('2026-12-24'), 16 * 60 + 30] }[S] || NOW;
+const nice = x => same(x, d) ? (same(d, TODAY) ? 'Today' : 'The same day') : day(x), hrs = n => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ' ' + n % 60 + ' min' : ''}` : n + ' min';
+function draw() {
+  const isNow = same(d, TODAY) && m === NOW[1], work0 = banksOpen(d); put('#hn', isNow ? 'Paid now, it arrives' : `Paid then, it arrives`); $('#now').hidden = isNow;
+  const next = work(d, 1); let why = ''; if (!work0) why = `${day(d)} is ${OFF[D.iso(d)] || 'at the weekend'}. Only instant transfers go out. The rest leaves ${day(next)}.`; else { const off = []; for (let x = D.addDays(d, 1); D.iso(x) < D.iso(next); x = D.addDays(x, 1)) if (OFF[D.iso(x)]) off.push(`${day(x)} is ${OFF[D.iso(x)]}`); if (off.length) why = off.join(', and ') + '. Nothing but instant transfers moves on those days.'; }
+  $('#note').hidden = !why; put('#note', why);
+  $('#rows').innerHTML = KINDS.map(k => { if (!k.cut) return row(k, 'Any time', 'Every day of the year', 'In about a minute', 'In about a minute');
+    const late = !work0 || m >= k.cut, leaves = late ? next : d, rest = k.cut - m, first = work(leaves, k.days), after = work(work(leaves, 1), k.days);
+    return row(k, late ? `${WEEK[leaves.getDay()]}, ${at(k.cut)}` : at(k.cut), late ? (work0 ? `Closed at ${at(k.cut)}` : 'Closed now') : hrs(rest) + ' left', nice(first) + (k.by || ''), nice(after), late ? 'gone' : rest <= 60 ? 'soon' : ''); }).join('');
+}
+const row = (k, by, left, a, b, c = '') => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${k.n}</span><small>${k.s}</small></span></td><td data-m="end"><span class="ui-two ui-two--wrap"><span class="ui-num">${by}</span><small class="${c}">${left}</small></span></td><td data-m="meta"><b><span class="ph">Arrives: </span>${a}</b></td><td data-m="status" class="ui-muted"><span class="${a === b ? 'is-any' : ''}"><span class="ph">After the cut-off: </span>${a === b ? 'The same' : b}</span></td></tr>`;
+$('#db').addEventListener('ui:change', e => { if (e.detail.value) { d = D.fromIso(e.detail.value); draw(); } });
+const mins = v => { const q = /(\d+):(\d+)\s*(am|pm)?/i.exec(v || ''); return q ? (+q[1] % 12 + (/pm/i.test(q[3] || '') || !q[3] && +q[1] >= 12 ? 12 : 0)) * 60 + +q[2] : null; };
+$('#tb').addEventListener('ui:change', e => { const v = mins(e.detail.value); if (v !== null) { m = v; draw(); } });
+const fields = () => { $('#db').uiSet(D.iso(d)); $('#tb').uiSet(at(m)); };
+$('#now').onclick = () => { [d, m] = NOW; fields(); draw(); $('#d').focus(); };
+draw(); addEventListener('load', () => { if (S !== 'default') fields(); });
+</script>
+</body>
+</html>

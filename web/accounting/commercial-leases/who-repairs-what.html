@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landlord and tenant responsibility matrix: who repairs it, who pays</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .find { display: grid; gap: var(--sp-2); max-width: 520px; } .find label { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: space-between; align-items: center; } table { width: 100%; border-collapse: collapse; } th { text-align: left; font-weight: var(--fw-medium); font-size: var(--fs-13); color: var(--text-muted); padding: 0 var(--sp-3) var(--sp-2) 0; border-bottom: 1px solid var(--text); } .g td { padding: var(--sp-6) 0 var(--sp-2); font-weight: var(--fw-strong); }
+  .r > td { padding: 0 var(--sp-3) 0 0; border-bottom: 1px solid var(--line); height: 48px; } .r:hover { background: var(--wash-1); } .r button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 48px; padding: 0 var(--sp-1); border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .r .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .r [aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .you, .them { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: var(--fs-13); line-height: 20px; white-space: nowrap; } .you { background: var(--strong); color: var(--on-strong); } .them { box-shadow: inset 0 0 0 1px var(--line-press); } .open { color: var(--warn); font-weight: var(--fw-medium); }
+  .x > td { padding: var(--sp-3) var(--sp-3) var(--sp-5) 28px; border-bottom: 1px solid var(--line); } .x .in { display: grid; gap: var(--sp-3); max-width: 640px; justify-items: start; } .lab { display: none; } table :is(td, th):first-child { width: 34%; }
+  @media (max-width: 640px) { table, tbody, tr, td { display: block; } thead { display: none; } .r { padding: var(--sp-2) 0 var(--sp-3); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; gap: 2px var(--sp-4); } .r > td { height: auto; border: 0; padding: 0; } .r > td:first-child { grid-column: 1 / -1; width: auto; } .r button { min-height: 44px; } .lab { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 2px; } .r .cl { display: none; } .r > td:not(:first-child) { padding-left: 4px; } .x > td { padding: var(--sp-3) 4px var(--sp-5); width: auto !important; } .bar .ui-segment { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:960px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Who repairs what</h1></div><p class="ui-pagehead__lead">Foundry Road showroom, from the lease of 1 July 2023</p></header>
+  <div class="find"><label for="q">What is broken?</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Roof, door, light, drain" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="you">You pay</button><button aria-pressed="false" data-value="open">Not clear</button></span></div>
+  <table><thead><tr><th>Part</th><th>Repairs it</th><th>Pays for repairs</th><th>Pays for a new one</th><th class="cl">Clause</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="ui-empty" id="none" hidden><h3 id="nh"></h3><p>The lease does not name it. Ask the landlord before you call anybody.</p><div class="ui-empty__actions"><button class="ui-btn" id="ask">Write to the landlord</button></div></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example lease, not legal advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail" aria-labelledby="mt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt">Write to the landlord</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="ui-muted">To Foundry Road Holdings, repairs@foundryroad.example</p><div class="ui-field"><label class="ui-label" for="mb">Message</label><textarea class="ui-textarea" id="mb" rows="8"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* id, part, other words, repairs, pays repair, pays new, clause, meaning */
+const Y = 'You', L = 'Landlord', S = 'Shared', N = 'Not clear';
+const PARTS = [['Building', [['roof', 'Roof', 'leak rain ceiling water gutter', L, L, L, '10.1', 'The landlord keeps the roof watertight. Tell them in writing; they have 7 days, or 24 hours if water comes in.'], ['wall', 'Outside walls and floor slab', 'crack brick concrete structure', L, L, L, '10.1', 'Cracks from your racking or forklift are yours.'], ['front', 'Shopfront glass and doors', 'window broken door lock handle roller shutter', Y, Y, Y, '9.2', 'Your insurance must cover the glass. Keep the same type and tint.']]],
+  ['Services', [['air', 'Air conditioning', 'aircon hvac heating cooling hot cold', Y, Y, N, '9.4', 'You service it twice a year and pay for repairs. The lease does not say who pays when the unit is worn out. Agree on it before you order one.'], ['power', 'Wiring and switchboard', 'electric electricity fuse trip socket light', L, L, L, '10.2', 'Up to and including the switchboard. After it, wiring you added is yours.'], ['light', 'Lights and tubes', 'lamp bulb light dark', Y, Y, Y, '9.3', 'Inside only. The landlord looks after the car park lights.'], ['drain', 'Drains and pipes', 'toilet blocked water leak tap plumbing', L, S, L, '10.3', 'The landlord sends the plumber. If something you put in blocked it, you get the bill.']]],
+  ['Safety', [['fire', 'Fire alarm and sprinklers', 'smoke extinguisher', L, S, L, '11.1', 'The landlord has them tested. You pay 18% through the shared costs.'], ['ext', 'Fire extinguishers', 'smoke alarm', Y, Y, Y, '11.2', 'Have them tagged every 6 months.']]],
+  ['Outside', [['cars', 'Car park and driveway', 'pothole parking gate light', L, S, L, '7.4', 'You pay 18% of repairs through the shared costs, never for a new surface.'], ['sign', 'Your sign', 'signage lettering', Y, Y, Y, '9.6', 'Take it down and repaint when you leave.']]]];
+let open = null, show = 'all', about = '';
+const who = w => w === Y ? `<span class="you">You</span>` : w === L ? `<span class="them">Landlord</span>` : w === S ? `<span class="them">Shared</span>` : `<span class="open">Not clear</span>`;
+const mark = t => ui.mark(t, $('#q').value.trim());
+function draw() {
+  const q = $('#q').value.trim(), hit = p => (!q || ui.matches(`${p[1]} ${p[2]}`, q)) && (show === 'all' || (show === 'you' ? [p[4], p[5]].includes(Y) || p[4] === S : [p[3], p[4], p[5]].includes(N)));
+  let html = '', n = 0, only = null;
+  for (const [g, ps] of PARTS) { const hs = ps.filter(hit); if (!hs.length) continue; html += `<tr class="g"><td colspan="5">${g}</td></tr>`; for (const p of hs) { n++; only = p[0]; html += `<tr class="r"><td><button type="button" data-id="${p[0]}" aria-expanded="false">${I('chevron-right', 'sm')}<span>${mark(p[1])}</span></button></td><td><span class="lab">Repairs</span>${who(p[3])}</td><td><span class="lab">Pays</span>${who(p[4])}</td><td><span class="lab">Pays for new</span>${who(p[5])}</td><td class="cl ui-muted">${p[6]}</td></tr><tr class="x" id="x-${p[0]}" hidden><td colspan="5"><div class="in"><p>${p[7]}</p><button class="ui-btn ui-btn--sm" type="button" data-mail="${p[0]}">${p[3] === L ? 'Report it to the landlord' : p[5] === N ? 'Ask the landlord who pays' : 'Tell the landlord'}</button><p class="ui-small ui-muted">Clause ${p[6]}</p></div></td></tr>`; } }
+  $('#tb').innerHTML = html; $('table').hidden = !n; $('#none').hidden = !!n; $('#nh').textContent = q ? `Nothing on “${q}”${show === 'all' ? '' : ' here'}` : 'Nothing here';
+  const go = q && n === 1 ? only : open; if (go && $(`#x-${go}`)) unfold(go, true);
+}
+function unfold(id, on) { $(`#x-${id}`).hidden = !on; $(`[data-id="${id}"]`).setAttribute('aria-expanded', on); }
+function write(p) { about = p ? p[1] : $('#q').value.trim(); $('#mb').value = p?.[3] === L ? `Hello,\n\nat Unit 4, 118 Foundry Road there is a problem with: ${p[1].toLowerCase()}.\n\nUnder clause ${p[6]} you look after this. When can somebody come?\n\nPellrowe Furniture` : p?.[5] === N ? `Hello,\n\nthe lease of Unit 4 says we service and repair the ${p[1].toLowerCase()} (clause ${p[6]}). It does not say who pays for a new unit.\n\nCan you confirm that you do?\n\nPellrowe Furniture` : `Hello,\n\nat Unit 4, 118 Foundry Road we have a question about: ${about.toLowerCase()}.\n\n\n\nPellrowe Furniture`; ui.open('mail'); }
+$('#q').addEventListener('input', draw); $('#seg').addEventListener('ui:change', e => { show = e.detail.value; draw(); });
+$('#tb').addEventListener('click', e => { const b = e.target.closest('[data-id]'), m = e.target.closest('[data-mail]'); if (b) { const on = b.getAttribute('aria-expanded') !== 'true'; if (on && open && $(`#x-${open}`)) unfold(open, false); unfold(b.dataset.id, on); open = on ? b.dataset.id : null; } if (m) write(PARTS.flatMap(g => g[1]).find(p => p[0] === m.dataset.mail)); });
+$('#ask').onclick = () => write(null); $('#send').onclick = () => { ui.close('mail'); ui.toast(`Sent to the landlord: ${about.toLowerCase()}`, { kind: 'good' }); };
+function start() { const s = ui.state; open = s === 'not-clear' ? 'air' : null; show = s === 'not-clear' ? 'open' : 'all'; $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === show)); $('#q').value = s === 'searched' ? 'leak' : s === 'not-in-the-lease' ? 'solar panels' : ''; if (s === 'opened') open = 'roof'; draw(); }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

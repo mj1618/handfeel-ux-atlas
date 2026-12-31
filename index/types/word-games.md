@@ -74,6 +74,6 @@ New idea, not seen in a product yet. The same sixteen words, but you sort them i
 
 ## Often used with it
 
-[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md)
+[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Guessing games](https://mj1618.github.io/handfeel-ux-atlas/index/types/guessing-games.md), [Jigsaw and tile puzzles](https://mj1618.github.io/handfeel-ux-atlas/index/types/jigsaw-and-tile-puzzles.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=word-games. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games.json

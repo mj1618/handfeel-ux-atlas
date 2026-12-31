@@ -72,3 +72,4 @@ Eleven letters fit across, about 33 px each. The list stands under the square in
 
 - [Letter wheel](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games/letter-wheel.md): Swipe over letters in a circle to make words, and fill a small crossword without clues.
 - [Crossword with clue lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-lists.md) in Puzzles and mini games: All clues stand beside the grid as Across and Down. Press one to jump to its squares.
+- Alternative to [Hangman](https://mj1618.github.io/handfeel-ux-atlas/index/types/guessing-games/hangman.md) in Guessing games: Guess a word letter by letter. Each wrong letter adds a line to the drawing. Six and it is over.

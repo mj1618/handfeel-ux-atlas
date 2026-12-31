@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implant card for the patient</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --paper: light-dark(var(--surface), var(--text)); --ink: light-dark(var(--text), var(--surface)); }
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.bad { color: var(--bad); font-weight: var(--fw-medium); } .ok { color: var(--good); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 920px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); } .card { aspect-ratio: 85.6 / 54; min-width: 0; border-radius: 3.7% / 5.9%; border: 1px solid var(--line-press); background: var(--paper); color: var(--ink); padding: 5.5%; display: grid; align-content: space-between; box-shadow: var(--shadow); container-type: inline-size; gap: 6px; }
+.card { font-size: 13px; line-height: 1.35; } .card h2 { margin: 0; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; } .card dl { margin: 0; display: grid; gap: 6px; } .card dt { font-size: 11.5px; } .card dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; } .card .big { font-size: 19px; line-height: 1.25; } .card .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .card .code { width: 84px; height: 84px; fill: var(--ink); flex: none; } .card .side { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; } .card .side > div { min-width: 0; }
+.mr { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; } .mr svg { width: 30px; height: 26px; } .mr path { fill: color-mix(in oklab, var(--c4) 45%, var(--paper)); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; } .mr text { font: 700 9px var(--font-ui); fill: var(--ink); }
+.means { display: grid; } .means > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .means > div:last-child { border-bottom: 1px solid var(--line); } .means dt { color: var(--text-muted); } .means dd { margin: 0; } .means dd b { font-weight: var(--fw-strong); }
+.which { max-width: 340px; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr; gap: var(--sp-4); } .means > div { grid-template-columns: 1fr; } .head .acts { width: 100%; } .head .acts .ui-btn { flex: 1; } }
+@container (max-width: 330px) { h2, .big { font-size: 14px; } dt, dd { font-size: 11.5px; line-height: 1.25; } .code { width: 64px; height: 64px; } dl { gap: 3px; } }
+@media print { body * { visibility: hidden; } .cards, .cards * { visibility: visible; } .cards { position: absolute; inset: 0 auto auto 0; grid-template-columns: 85.6mm 85.6mm; } .card { box-shadow: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-field which" id="which" hidden><label class="ui-label" for="pick">Your implants</label><span class="ui-select"><select id="pick"><option value="knee">Left knee, 2026</option><option value="lens">Right eye lens, 2023</option><option value="hip">Right hip, 2014</option></select></span></div>
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></div><div class="acts"><button class="ui-btn" id="print"><i data-ui-icon="printer"></i><span>Print</span></button><button class="ui-btn ui-btn--primary" id="keep">Save to phone</button></div></header>
+  <div id="miss"></div>
+  <div class="cards" id="cards"></div>
+  <section><h2 class="h2" style="padding-bottom:var(--sp-2)">What it means for you</h2><dl class="means" id="means" style="margin:0"></dl></section>
+  <p class="quiet">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+// Theatre 4, Northgate Hospital, invented: Margaret Doyle, 71, new left knee. Scrub nurse Ines Moreau, circulating nurse Daniel Okafor, surgeon Ruth Adeyemi.
+// A square code and a bar code, drawn from the text: they only look right, no reader can read them.
+const seed = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 99991; return () => (h = (h * 137 + 41) % 99991) / 99991; };
+const square = (s, n = 18) => { const r = seed(s); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (x === 0 || y === n - 1 || (y === 0 && x % 2 === 0) || (x === n - 1 && y % 2) || (x && y && x < n - 1 && y < n - 1 && r() > .5)) d += `M${x} ${y}h1v1h-1z`; return `<svg class="code" viewBox="-1 -1 ${n + 2} ${n + 2}" aria-hidden="true"><path d="${d}"/></svg>`; };
+const bars = (s, n = 46) => { const r = seed(s); let x = 0, d = ''; for (let i = 0; i < n; i++) { const w = 1 + Math.floor(r() * 3); if (i % 2 === 0) d += `M${x} 0h${w}v24h-${w}z`; x += w; } return `<svg class="bars" viewBox="0 0 ${x} 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; };
+const C = {
+  knee: { t: 'Left knee replacement', d: '28 December 2026', by: 'Northgate Hospital, 12 Mill Road, Northgate', n: 'Orvane Knee', ty: 'Knee joint, 4 parts', lot: '7K2291, 7K1804, 6P5611, C3412', ref: 'FC-5L', udi: '(01) 09501101530003', mk: 'Orvane Medical, 8 Quay Street, Dunmore', web: 'orvane.example/patients', mr: 1, mri: '<b>Yes, but say so first.</b> Show this card when you book. The scanner must match the limits of your implant.', air: '<b>The gate may beep.</b> Show the card. Staff may still check you by hand.' },
+  lens: { t: 'Lens in the right eye', d: '6 March 2023', by: 'Lakeside Eye Clinic, 3 Harbour Lane, Northgate', n: 'Clearon 21', ty: 'Lens for the eye', lot: '88-1420', ref: 'CL-21', udi: '(01) 09501101530119', mk: 'Clearon Optics, 40 Park Row, Leyton', web: 'clearon.example/lens', mr: 0, mri: '<b>Yes.</b> This lens has no metal. Still say that you have it.', air: '<b>Nothing to do.</b>' },
+  hip: { t: 'Right hip replacement', d: '2014', by: 'St Brannoc Hospital, now closed', n: 'Not known', ty: 'Hip joint', lot: 'Not known', ref: '', udi: '', mk: 'Not known', web: '', mr: 2, mri: '<b>Not before the hospital knows which hip it is.</b> Ask for the old operation notes.', air: '<b>The gate may beep.</b> Say that you have a hip implant.' } };
+let id = S === 'details-missing' ? 'hip' : 'knee', saved = new Set(S === 'saved' ? ['knee'] : []), asked = false; const several = ['several-implants', 'details-missing'].includes(S);
+const tri = '<span class="mr"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2l15 26H2z"/><text x="17" y="24" text-anchor="middle">MR</text></svg>MR Conditional</span>';
+function draw() {
+  const c = C[id], old = c.mr === 2; $('#which').hidden = !several; $('#pick').value = id; $('#h').textContent = old ? 'This card is not complete' : c.t; $('#lead').textContent = old ? 'Nobody can tell yet which hip you have.' : `Fitted on ${c.d}. Keep this card with you.`;
+  $('#miss').innerHTML = old ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Make, model and lot are missing</p><p>Northgate Hospital keeps the notes of St Brannoc.</p></div><button class="ui-btn ui-btn--sm" id="ask"${asked ? ' aria-disabled="true"' : ''}>${asked ? 'Asked today' : 'Ask for my notes'}</button></div>` : '';
+  $('#cards').innerHTML = `<article class="card" aria-label="Front of the card"><h2>Implant card</h2><dl><div><dt>Patient</dt><dd class="big">Margaret Doyle</dd></div><div><dt>Implanted on</dt><dd>${c.d}</dd></div><div><dt>Hospital</dt><dd>${c.by}</dd></div></dl></article>
+  <article class="card" aria-label="Back of the card"><div class="side"><div><dl><div><dt>${c.ty}</dt><dd class="big">${c.n}</dd></div></dl></div>${c.udi ? square(c.udi + c.lot) : ''}</div><dl><div class="two"><div><dt>${c.lot.includes(',') ? 'Lots' : 'Lot'}</dt><dd>${c.lot}</dd></div><div><dt>MRI</dt><dd>${c.mr === 1 ? tri : c.mr ? 'Not known' : 'MR Safe'}</dd></div></div>${c.udi ? `<div><dt>Device number (UDI)</dt><dd>${c.udi}</dd></div>` : ''}<div><dt>Maker</dt><dd>${c.mk}${c.web ? `<br>${c.web}` : ''}</dd></div></dl></article>`;
+  $('#means').innerHTML = [['MRI scan', c.mri], ['Airport', c.air], ['If it is recalled', old ? '<b>Nobody can warn you</b> until make and lot are known.' : '<b>Northgate Hospital writes to you.</b> Tell them when you move.']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const k = $('#keep'), on = saved.has(id); k.className = `ui-btn ${on ? 'ui-btn--done' : old ? '' : 'ui-btn--primary'}`; k.innerHTML = on ? `${ui.icon('check')}Saved` : 'Save to phone'; k.toggleAttribute('aria-disabled', false); if (on) k.setAttribute('aria-disabled', 'true');
+}
+$('#pick').onchange = (e) => { id = e.target.value; draw(); }; $('#print').onclick = () => window.print();
+$('#keep').onclick = () => { if (saved.has(id)) return; saved.add(id); draw(); ui.toast('The card opens without internet', { kind: 'good' }); };
+document.addEventListener('click', (e) => { if (e.target.closest('#ask') && !asked) { asked = true; draw(); $('#ask').focus(); ui.toast('Northgate Hospital answers within two weeks', { kind: 'good' }); } });
+draw();
+</script>
+</body>
+</html>

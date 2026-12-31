@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compass strip over the camera view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+.m { box-sizing: border-box; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; }
+.m > * { min-width: 0; }
+.m p, .m h2 { margin: 0; }
+.deg { font-size: clamp(64px, 9vw, 112px); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.deg small { font-size: .42em; font-weight: 500; letter-spacing: -.02em; margin-left: .3em; }
+.say { font-size: var(--fs-20); line-height: var(--lh-20); }
+.side { display: grid; gap: 20px; justify-items: start; }
+.hint { font-size: var(--fs-13); color: var(--text-muted); }
+.turn { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; }
+.turn:active { cursor: grabbing; }
+.turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 759px) { .m { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 28px; gap: 20px; align-content: start; } .side { gap: 14px; } }
+.v { position: relative; height: 100vh; min-height: 560px; overflow: hidden; --k: 14px; background: oklch(from var(--c1) .86 .05 h); }
+.v h1 { position: absolute; } .world { position: absolute; inset: 0; } .world svg { position: absolute; left: 0; top: 0; height: 100%; }
+.sky2 { fill: oklch(from var(--c1) .8 .045 h); } .sky3 { fill: oklch(from var(--c1) .68 .05 h); } .b1 { fill: oklch(from var(--c1) .55 .05 h); } .b2 { fill: oklch(from var(--c4) .72 .05 h); } .b3 { fill: oklch(from var(--c2) .6 .07 h); } .win { fill: oklch(from var(--c1) .9 .03 h / .55); }
+.gr { fill: oklch(from var(--c1) .5 .015 h); } .kerb { fill: oklch(from var(--c1) .72 .012 h); } .tr { fill: oklch(from var(--c6) .5 .1 h); } .tr2 { fill: oklch(from var(--c6) .42 .09 h); } .st { fill: oklch(from var(--c4) .4 .04 h); }
+.strip { position: absolute; left: 0; right: 0; top: 0; height: 76px; background: var(--strong); color: var(--on-strong); overflow: hidden; }
+.strip svg { position: absolute; left: 0; top: 0; } .strip text { font-family: var(--font-ui); text-anchor: middle; fill: var(--on-strong); font-size: 13px; font-variant-numeric: tabular-nums; } .strip .L { font-size: 22px; font-weight: 700; }
+.strip line { stroke: var(--on-strong); stroke-width: 1; } .strip .dot { fill: oklch(from var(--c4) .8 .15 h); }
+.now { position: absolute; top: 76px; left: 50%; translate: -50% 0; padding: 4px 14px 8px; border-radius: 0 0 10px 10px; background: var(--strong); color: var(--on-strong); font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.now::before { content: ""; position: absolute; left: 50%; top: -22px; width: 3px; height: 22px; translate: -50% 0; background: oklch(from var(--c4) .8 .15 h); }
+.pl { position: absolute; bottom: calc(100% - var(--h)); left: 0; border: 0; padding: 8px 14px; border-radius: 10px; background: var(--surface); color: var(--text); font: 600 var(--fs-16)/20px var(--font-ui); box-shadow: var(--shadow); cursor: pointer; text-align: left; white-space: nowrap; min-height: 44px; }
+.pl small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); } .pl::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 44px; background: var(--surface); }
+.pl[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .pl[aria-pressed="true"] small { color: inherit; } .pl[aria-pressed="true"]::after { background: var(--primary); }
+.pl:focus-visible, .side-b:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sides { position: absolute; inset: auto 16px 64px; display: flex; justify-content: space-between; align-items: end; gap: 12px; pointer-events: none; } .sides > div { display: grid; gap: 8px; min-width: 0; } .sides > div:last-child { justify-items: end; }
+.side-b { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px 6px 10px; border: 0; border-radius: 10px; background: var(--surface); color: var(--text); font: 500 var(--fs-14)/18px var(--font-ui); box-shadow: var(--shadow); cursor: pointer; text-align: start; }
+.side-b.r { padding: 6px 10px 6px 14px; } .side-b.is-sel { background: var(--primary); color: var(--on-primary); }
+.foot { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; margin: 0; padding: 6px 12px; border-radius: 8px; background: var(--surface); font-size: var(--fs-13); color: var(--text-muted); width: max-content; max-width: calc(100% - 56px); text-align: center; }
+.turn:focus-visible { outline-offset: -4px; } .v.dark { background: var(--surface-2); } .v.dark .world svg { display: none; }
+</style>
+</head>
+<body>
+<main class="v" id="v">
+  <h1 class="ui-sr">Compass strip</h1>
+  <div class="world turn" id="world"><svg id="town" aria-hidden="true"></svg></div>
+  <div id="places"></div>
+  <div class="strip" aria-hidden="true"><svg id="tape" height="76"></svg></div>
+  <div class="now" id="now">72° E</div>
+  <div class="sides"><div id="left"></div><div id="right"></div></div>
+  <p class="foot" id="foot">Drag to look around, or press ← →</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], ic = ui.icon, esc = ui.escape;
+const norm = (d) => ((d % 360) + 360) % 360, off = (a, b) => { const d = norm(a - b); return d > 180 ? d - 360 : d; };
+const WORDS = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], SHORT = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const point = (d) => Math.round(norm(d) / 45) % 8, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Turning the phone: drag, or the arrow keys. A real phone gives this number by its sensor. The picture follows a little later, like a real needle. */
+function turner(el, draw, opt = {}) {
+  let at = 0, to = 0, raf = 0;
+  const sign = opt.sign || -1, paint = () => { draw(norm(at), norm(to)); el.setAttribute('aria-valuenow', Math.round(norm(to)) % 360); el.setAttribute('aria-valuetext', `${Math.round(norm(to)) % 360} degrees, ${WORDS[point(to)].toLowerCase()}`); };
+  const tick = () => { const d = to - at; if (Math.abs(d) < .05) { at = to; raf = 0; paint(); return; } at += d * .22; paint(); raf = requestAnimationFrame(tick); };
+  const go = (v, now) => { to = v; if (now || still) { at = to; paint(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-valuemin': 0, 'aria-valuemax': 359, 'aria-label': opt.label || 'Direction the phone points' }).forEach(([k, v]) => el.setAttribute(k, v));
+  let last = null;
+  const angle = (e) => { const r = el.getBoundingClientRect(); return opt.flat ? e.clientX / opt.flat() : Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; last = angle(e); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', (e) => { if (last === null) return; const a = angle(e), d = opt.flat ? a - last : off(a, last); last = a; go(to + sign * d); });
+  ['pointerup', 'pointercancel'].forEach((n) => el.addEventListener(n, () => { last = null; }));
+  el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (e.shiftKey ? 15 : 3); if (n) { e.preventDefault(); go(to + n); } else if (e.key === 'Home') { e.preventDefault(); go(to + off(0, to)); } });
+  return { set: (v) => go(v, true), turnTo: (v) => go(to + off(v, to)), get value() { return norm(to); } };
+}
+const ALL = [['Harbour Street office', 81, '640 m'], ['Fernhill station', 122, '1.1 km'], ['Car park B', 205, '250 m'], ['Corner Café', 312, '90 m']];
+let list = ALL, chosen = -1, k = 14, W = 0;
+const rnd = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(29);
+/* One turn of the town is 3600 units wide, ten for each degree. It is drawn three times, so there is no edge. */
+const town = (() => {
+  let far = '', mid = '', near = '';
+  for (let x = 0; x < 3600; x += 60) far += `<rect class="sky2" x="${x}" y="${(330 - rnd() * 90).toFixed()}" width="61" height="300"/>`;
+  for (let x = 0; x < 3600;) { const w = 70 + rnd() * 80; if (rnd() > .2) far += `<rect class="sky3" x="${x.toFixed()}" y="${(370 - rnd() * 110).toFixed()}" width="${Math.min(w, 3600 - x).toFixed()}" height="260"/>`; x += w; }
+  for (let x = 0; x < 3560;) { const w = Math.min(130 + rnd() * 150, 3600 - x), h = 110 + rnd() * 190, y = 540 - h; mid += `<rect class="${['b1', 'b2', 'b3'][Math.floor(rnd() * 3)]}" x="${x.toFixed()}" y="${y.toFixed()}" width="${w.toFixed()}" height="${h.toFixed()}"/>`; for (let a = x + 16; a < x + w - 26; a += 32) for (let b = y + 18; b < 510; b += 38) mid += `<rect class="win" x="${a.toFixed()}" y="${b.toFixed()}" width="16" height="20"/>`; x += w + (rnd() > .6 ? 50 : 0); }
+  for (let x = 40; x < 3560; x += 150 + rnd() * 240) { const r = 34 + rnd() * 18; near += `<rect class="st" x="${(x - 5).toFixed()}" y="500" width="10" height="70"/><circle class="tr" cx="${x.toFixed()}" cy="${(500 - r).toFixed()}" r="${r.toFixed()}"/><circle class="tr2" cx="${(x + r * .5).toFixed()}" cy="${(510 - r * .6).toFixed()}" r="${(r * .62).toFixed()}"/>`; }
+  return `${far}${mid}<rect class="kerb" x="0" y="540" width="3600" height="32"/><rect class="gr" x="0" y="566" width="3600" height="240"/>${near}`;
+})();
+const three = (s, w) => [0, 1, 2].map((i) => `<g transform="translate(${i * w})">${s}</g>`).join('');
+function size() {
+  W = $('#v').clientWidth; const H = $('#v').clientHeight; k = W < 640 ? 9 : 14; const z = k / 10, s = $('#town');
+  s.setAttribute('width', 1080 * k); s.setAttribute('viewBox', `0 ${(W < 640 ? 800 : 690) - H / z} 10800 ${H / z}`); s.setAttribute('preserveAspectRatio', 'none'); s.innerHTML = three(town, 3600);
+  let ticks = ''; for (let d = 0; d < 360; d += 5) { const L = d % 45 === 0, n = d % 15 === 0; ticks += `<line x1="${d * k}" x2="${d * k}" y1="${n ? 60 : 66}" y2="76"/>${L ? `<text class="L" x="${d * k}" y="44">${SHORT[d / 45]}</text>` : n ? `<text x="${d * k}" y="42">${d}</text>` : ''}`; }
+  ticks += list.map((p) => `<circle class="dot" cx="${p[1] * k}" cy="12" r="5"/>`).join('');
+  $('#tape').setAttribute('width', 1080 * k); $('#tape').innerHTML = `<g>${three(ticks, 360 * k)}</g>`;
+}
+const place = () => { $('#places').innerHTML = list.map((p, i) => `<button class="pl" style="--h:${[56, 46, 60, 50][i]}%" data-i="${i}" aria-pressed="false">${esc(p[0])}<small>${p[2]}</small></button>`).join(''); };
+let sidesNow = '';
+const t = turner($('#world'), (h) => {
+  const shift = W / 2 - (h + 360) * k; $('#town').style.transform = $('#tape').style.transform = `translateX(${shift.toFixed(1)}px)`; const n = `${Math.round(h) % 360}° ${SHORT[point(h)]}`; if ($('#now').textContent !== n) $('#now').textContent = n;
+  const L = [], R = [];
+  $$('.pl').forEach((b, i) => { const d = off(list[i][1], h), x = W / 2 + d * k, w = b.offsetWidth || 160, seen = x > 24 && x < W - 24; b.hidden = !seen; b.style.transform = `translateX(${Math.min(W - w - 8, Math.max(8, x - w / 2)).toFixed(1)}px)`; b.style.setProperty('--x', x); if (!seen) (d < 0 ? L : R).push([Math.abs(d), i]); });
+  const side = (a, r) => a.sort((p, q) => p[0] - q[0]).map(([d, i]) => `<button class="side-b ${r ? 'r' : ''} ${i === chosen ? 'is-sel' : ''}" data-i="${i}">${r ? '' : ic('chevron-left', 'sm')}<span>${esc(list[i][0])}</span>${r ? ic('chevron-right', 'sm') : ''}</button>`).join('');
+  const s = side(L) + '|' + side(R, 1); if (s !== sidesNow) { sidesNow = s; [$('#left').innerHTML, $('#right').innerHTML] = s.split('|'); }
+  if (chosen >= 0) { const d = Math.round(off(list[chosen][1], h)), s2 = Math.abs(d) < 3 ? `${list[chosen][0]} is straight ahead, ${list[chosen][2]}` : `Turn ${d < 0 ? 'left' : 'right'} ${Math.abs(d)}° for ${list[chosen][0]}`; if ($('#foot').textContent !== s2) $('#foot').textContent = s2; }
+}, { flat: () => k });
+const HINT = 'Drag to look around, or press ← →';
+$('#v').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i, side = b.classList.contains('side-b'); chosen = chosen === i ? -1 : i; if (chosen < 0) $('#foot').textContent = HINT; $$('.pl').forEach((p, n) => p.setAttribute('aria-pressed', n === chosen)); sidesNow = ''; t.turnTo(t.value); if (side) $('#world').focus({ focusVisible: false }); });
+addEventListener('resize', () => { size(); t.set(t.value); });
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'no-places' ? [] : ALL; chosen = s === 'place-chosen' ? 2 : -1; $('#v').classList.toggle('dark', s === 'no-camera'); $('#foot').textContent = s === 'no-places' ? 'No saved places within 2 km' : HINT; sidesNow = ''; place(); size(); $$('.pl').forEach((p, n) => p.setAttribute('aria-pressed', n === chosen)); t.set(92); });
+</script>
+</body>
+</html>

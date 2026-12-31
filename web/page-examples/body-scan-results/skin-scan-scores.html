@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin scan report with scores</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --lightest: light-dark(var(--surface), var(--text)); --darkest: light-dark(var(--text), var(--surface)); --skin: color-mix(in oklab, var(--c2) 24%, var(--lightest)); --skin-2: color-mix(in oklab, var(--c2) 40%, var(--lightest)); --hair: color-mix(in oklab, var(--c2) 22%, var(--darkest)); --wall: color-mix(in oklab, var(--c1) 12%, var(--lightest)); }
+body { background: var(--surface); }
+.wrap { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > *, .cols > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.off { color: var(--warn); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 920px; }
+.top { display: flex; gap: var(--sp-5); align-items: center; flex-wrap: wrap; } .top > div { flex: 1 1 260px; min-width: 0; display: grid; gap: var(--sp-1); } .me { width: 76px; height: 76px; border-radius: 50%; overflow: hidden; background: var(--wall); flex: none; } .me svg { width: 100%; height: 100%; display: block; }
+.f-hair { fill: var(--hair); } .f-skin { fill: var(--skin); } .f-skin2 { fill: var(--skin-2); } .f-dark { fill: var(--hair); } .f-eye { fill: var(--lightest); } .f-line, .f-lash, .f-nose, .f-mouth { fill: none; stroke: var(--hair); stroke-linecap: round; } .f-line { stroke-width: 7; } .f-lash { stroke-width: 4; } .f-nose, .f-mouth { stroke: color-mix(in oklab, var(--c2) 60%, var(--hair)); stroke-width: 3; opacity: .7; } .f-lip { fill: color-mix(in oklab, var(--c2) 55%, var(--skin)); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.tile { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); display: grid; gap: 2px; } .tile:hover { background: var(--wash-1); } .tile[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .tile .nm { font-weight: var(--fw-medium); } .tile .wd { font-size: var(--fs-13); color: var(--text-muted); } .tile .wd.off { color: var(--warn); }
+.meter { height: 6px; border-radius: 3px; background: var(--surface-2); margin: 4px 0 6px; overflow: hidden; } .meter i { display: block; height: 100%; background: var(--text-muted); border-radius: 3px; } .is-low .meter i { background: var(--warn); }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); } .about h3 { margin: 0 0 2px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .about h2 { grid-column: 1 / -1; margin-bottom: calc(-1 * var(--sp-4)); }
+.cam { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--sp-8); align-items: center; } .view { background: var(--wall); border-radius: var(--r-lg); overflow: hidden; position: relative; } .view svg { display: block; width: 100%; } .shade { fill: var(--darkest); opacity: 0; } .is-dark .shade { opacity: .38; } .oval { fill: none; stroke: var(--lightest); stroke-width: 5; stroke-dasharray: 12 9; } .is-dark .oval { stroke: color-mix(in oklab, var(--c4) 70%, var(--lightest)); }
+.checks { display: grid; gap: var(--sp-3); } .checks li { display: flex; gap: var(--sp-2); align-items: flex-start; } .checks .ui-icon { flex: none; margin-top: 1px; color: var(--good); } .checks .off .ui-icon { color: var(--warn); }
+@media (max-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .tile { padding: var(--sp-3); } .about, .cam { grid-template-columns: 1fr; gap: var(--sp-4); } .about h2 { margin-bottom: 0; } .view { max-width: 300px; width: 100%; margin: 0 auto; } .top { flex-wrap: nowrap; align-items: flex-start; } .top .ui-btn { display: none; } .me { width: 60px; height: 60px; } #again2 { display: inline-flex; } .tile .nm { overflow-wrap: anywhere; } }
+@media (min-width: 641px) { #again2 { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="cam" id="cam" hidden><div class="view" id="view"><svg viewBox="0 0 400 460" role="img" aria-label="Your face in the camera" id="live"></svg></div>
+    <div class="ui-stack ui-stack--lg"><div><h1 class="h1" id="cam-h" tabindex="-1"></h1><p class="p ui-muted" id="cam-p"></p></div><ul class="list checks" id="checks" aria-live="polite"></ul><div class="acts"><button class="ui-btn ui-btn--primary" id="shoot">Take photo</button><button class="ui-btn" id="cam-x">Cancel</button></div></div></section>
+  <div class="wrap" id="rep" style="padding:0;max-width:none;width:100%">
+    <header class="top"><span class="me"><svg viewBox="70 40 260 290" id="me" aria-hidden="true"></svg></span><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></div><button class="ui-btn" data-again>Scan again</button></header>
+    <div class="tiles" id="tiles" role="group" aria-label="Scores out of 100"></div>
+    <section class="about" id="about" aria-live="polite"></section>
+    <button class="ui-btn ui-btn--block" id="again2" data-again>Scan again</button>
+    <p class="quiet">A photo cannot tell you if a mole or a rash is harmless: show those to a doctor. Example data, not medical advice.</p>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, minus = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d);
+// Claire Bennett, 42, 168 cm. Everything here is invented.
+// A face to put scan results on, 400 by 460.
+const FACE = `<g class="f-hair"><path d="M88 214C70 96 128 28 202 28s132 66 112 188c-2 40-2 70 12 100-60 20-190 20-250 0 14-32 16-62 12-102z"/></g>
+<path class="f-skin2" d="M164 330h72v52c40 14 84 22 104 78H60c20-56 64-64 104-78z"/><path class="f-skin" d="M174 392c-44 12-88 24-104 68h260c-16-44-60-56-104-68-14 14-38 14-52 0z"/>
+<ellipse class="f-skin2" cx="102" cy="222" rx="13" ry="25"/><ellipse class="f-skin2" cx="298" cy="222" rx="13" ry="25"/>
+<path class="f-skin" d="M108 184c0-70 38-104 92-104s92 34 92 104c0 82-34 166-92 166s-92-84-92-166z"/>
+<path class="f-hair" d="M102 200c-2-88 40-130 98-130s100 42 98 130c-14-38-30-62-58-78-34 22-96 24-114 22-12 14-20 32-24 56z"/>
+<g class="f-line"><path d="M136 188q20-14 44-4"/><path d="M220 184q24-10 44 4"/></g>
+<g><path class="f-eye" d="M138 212q20-17 42 1-21 13-42-1zM220 213q22-18 42-1-21 14-42 1z"/><circle class="f-dark" cx="159" cy="211" r="8"/><circle class="f-dark" cx="241" cy="211" r="8"/><path class="f-lash" d="M136 211q22-20 45 1M219 212q23-21 45-1"/></g>
+<path class="f-nose" d="M196 216c-2 24-14 38-12 46 4 9 27 9 32 0"/><path class="f-lip" d="M168 298q18-12 32-5 14-7 32 5-14 20-32 20t-32-20z"/><path class="f-mouth" d="M168 298q32 8 64 0"/>`;
+const T = [
+  { id: 'red', n: 'Redness', v: 52, was: 58, where: 'Both cheeks, and beside the nose.', help: 'Lukewarm water, and one new product at a time. If it burns or stays for weeks, ask a doctor or pharmacist.' },
+  { id: 'wet', n: 'Moisture', v: 66, was: 61, where: 'Forehead and cheeks look a little dry.', help: 'Cream on damp skin. Heating in winter dries skin out.' },
+  { id: 'por', n: 'Pores', v: 71, was: 71, where: 'Nose and the middle of the forehead.', help: 'Everybody has pores. Nothing to do.' },
+  { id: 'spo', n: 'Dark spots', v: 80, was: 79, where: 'Three small ones on the left cheek.', help: 'Sunscreen keeps them from getting darker.' },
+  { id: 'lin', n: 'Fine lines', v: 84, was: 84, where: 'Beside the eyes when you smile.', help: 'Sunscreen does more here than any cream.' },
+  { id: 'smo', n: 'Smoothness', v: 88, was: 86, where: 'Even all over.', help: 'Nothing to do.' }];
+const word = (v) => v >= 85 ? 'Very good' : v >= 70 ? 'Good' : v >= 40 ? 'Fair' : 'Needs care';
+let on = 'red', first = S === 'first-scan', good = S === 'all-good';
+if (good) T.forEach((x) => { x.v = Math.max(x.v, 74 + x.v % 9); });
+$('#me').innerHTML = FACE; $('#live').innerHTML = `${FACE}<rect class="shade" width="200" height="460"/><ellipse class="oval" cx="200" cy="212" rx="126" ry="164"/>`;
+function draw() {
+  const all = Math.round(T.reduce((s, x) => s + x.v, 0) / 6);
+  $('#h').textContent = good ? `Your skin looks good today: ${all} of 100` : 'Mostly good. Redness needs the most care.'; $('#lead').textContent = `${all} of 100 on average, from your photo at 7:20 am.${first ? '' : ' Changes are since 30 November.'}`;
+  $('#tiles').innerHTML = T.map((x) => { const d = x.v - x.was; return `<button class="press tile${x.v < 60 ? ' is-low' : ''}" data-id="${x.id}" aria-pressed="${on === x.id}"><span class="nm">${x.n}</span><b>${x.v}</b><span class="meter" aria-hidden="true"><i style="width:${x.v}%"></i></span><span class="wd${x.v < 60 ? ' off' : ''}">${word(x.v)}${first || good ? '' : d ? `, ${minus(d, 0)}` : ', no change'}</span></button>`; }).join('');
+  about();
+}
+function about() { const x = T.find((t) => t.id === on); $('#about').innerHTML = `<h2 class="h2">${x.n}</h2><div><h3>Where</h3><p class="p">${x.where}</p></div><div><h3>What helps</h3><p class="p">${x.help}</p></div>`; }
+$('#tiles').addEventListener('click', (e) => { const b = e.target.closest('.tile'); if (!b) return; on = b.dataset.id; $$('.tile').forEach((t) => t.setAttribute('aria-pressed', t === b)); about(); if (innerWidth < 641) $('#about').scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }); });
+let t;
+function look(dark) { $('#view').classList.toggle('is-dark', dark); $('#cam-h').textContent = dark ? 'Turn to the window' : 'Good. Look straight and keep still.'; $('#cam-p').textContent = dark ? 'One side of your face is in shadow.' : 'No smile, no make-up if you can.'; $('#checks').innerHTML = [['Face inside the oval', 1], ['Glasses off, hair back', 1], ['Light from the front', !dark]].map(([n, ok]) => `<li class="${ok ? '' : 'off'}">${ui.icon(ok ? 'check' : 'alert')}<span>${n}${ok ? '' : ': not yet'}</span></li>`).join(''); $('#shoot').disabled = dark; }
+function camera(stay) { $('#rep').hidden = true; $('#cam').hidden = false; look(true); clearTimeout(t); if (!stay) t = setTimeout(() => look(false), 2200); }
+function back(sel) { clearTimeout(t); $('#cam').hidden = true; $('#rep').hidden = false; ui.settle($('#rep')); $(sel).focus(); }
+$$('[data-again]').forEach((b) => { b.onclick = () => { camera(); $('#cam-h').focus(); }; });
+$('#cam-x').onclick = () => back('#h');
+$('#shoot').onclick = (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); t = setTimeout(() => { b.removeAttribute('aria-busy'); draw(); back('#h'); ui.toast('Scan saved', { kind: 'good' }); }, 1300); };
+draw(); if (S === 'too-dark') camera(true); if (S === 'ready-for-photo') { camera(true); look(false); }
+</script>
+</body>
+</html>

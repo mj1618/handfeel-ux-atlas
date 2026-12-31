@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a stand on the floor plan and hold it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1120px; margin-inline: auto; } .ui-page > * { min-width: 0; } .n { font-variant-numeric: tabular-nums; white-space: nowrap; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; } .map { display: block; width: 100%; height: auto; } .map .hall { fill: var(--bg); stroke: var(--text-muted); stroke-width: 2; } .map text { font-family: var(--font-ui); fill: var(--text); text-anchor: middle; dominant-baseline: central; font-size: 17px; font-variant-numeric: tabular-nums; pointer-events: none; } .map .lab { fill: var(--text-muted); font-size: 16px; }
+  .st rect { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; } .st[role] { cursor: pointer; } .st[role]:hover rect { fill: var(--wash-accent); } .st .pr { font-size: 14px; fill: var(--text-muted); } .st.off rect { fill: var(--surface-2); stroke: var(--line-press); stroke-width: 1; } .st.off text { fill: var(--text-muted); } .st.dim rect { stroke: var(--line-press); stroke-width: 1; } .st.on rect { fill: var(--primary); stroke: var(--primary); } .st.on text { fill: var(--on-primary); } .st:focus { outline: 0; } .st:focus-visible rect { stroke: var(--accent); stroke-width: 5; }
+  .side { display: grid; gap: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); } .side h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; } .side .p { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .left { display: flex; justify-content: space-between; padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; justify-content: space-between; } .key { display: flex; gap: var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); } .key i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1.5px solid var(--text); } .key .t { background: var(--surface-2); border: 1px solid var(--line-press); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { position: sticky; bottom: 0; margin: 0 -16px; border-radius: var(--r-lg) var(--r-lg) 0 0; border-width: 1px 0 0; background: var(--surface); box-shadow: var(--shadow); padding: var(--sp-4); gap: var(--sp-3); } .mapw { overflow-x: auto; margin-inline: -16px; padding-inline: 16px; } .map { width: 640px; } .side h2 { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Pick your stand</h1></div><p class="ui-pagehead__lead">Cafe and Kitchen Fair, 17 to 19 March 2027, Hall 2</p></header>
+  <div class="tools"><span class="ui-segment" role="group" aria-label="Size" id="size"><button aria-pressed="true" data-value="all">Any size</button><button aria-pressed="false" data-value="6">3 by 2 m</button><button aria-pressed="false" data-value="9">3 by 3 m</button><button aria-pressed="false" data-value="18">6 by 3 m</button></span><p class="key"><span><i></i>Free</span><span><i class="t"></i>Taken</span></p></div>
+  <div class="cols"><div class="mapw" id="mw"><svg class="map" id="map" viewBox="0 0 800 560" role="group" aria-label="Stands in Hall 2"></svg></div><aside class="side" id="side" aria-live="polite" aria-label="Your stand"></aside></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date, TODAY = D.today(), day = (s, y) => D.text(D.fromIso(s), y), daysTo = s => Math.round((D.fromIso(s) - TODAY) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* no, x, y, w, h, m2, price, who has it. 1 m is 24 units */
+const NAMES = ['Fernhill Dairy', 'Copperline Ovens', 'Tern Payments', 'Lindqvist Lighting', 'Merri Tea', 'Paperlane Cups', 'Kingfisher Coolers', 'Apron Works', 'Okafor Signs', 'Rosterly', 'Wattle Bakery'], ST = [];
+{ let k = 0; const add = (no, x, y, m, taken, note) => { const w = m === 18 ? 144 : 72, h = m === 6 ? 48 : 72; ST.push({ no, x, y, w, h, m, price: { 6: 1480, 9: 2150, 18: 3980 }[m] + (note.includes('Corner') ? 240 : 0), by: taken ? NAMES[k++ % NAMES.length] : null, note }); };
+  [[9, 1], [9, 0], [18, 1], [9, 1], [18, 0], [9, 1]].reduce((x, [m, t], i) => { add(201 + i, x, 40, m, t, i === 0 || i === 5 ? 'By the wall, near the loading door' : 'By the wall'); return x + (m === 18 ? 152 : 80); }, 90);
+  for (const [r, y] of [[0, 190], [1, 262]]) [[9, 1, 0], [9, 0, 1], [9, 1, 0]].forEach(([m, a, b], i) => add(211 + r * 4 + i, 130 + i * 72, y, m, r ? b : a, i !== 1 ? 'Corner, open on two sides' : 'In a row'));
+  for (const [r, y] of [[0, 190], [1, 262]]) [[9, 0, 1], [9, 1, 0], [9, 1, 1]].forEach(([m, a, b], i) => add(221 + r * 4 + i, 454 + i * 72, y, m, r ? b : a, i !== 1 ? 'Corner, open on two sides' : 'In a row'));
+  [0, 1, 0, 0, 1, 1, 0].forEach((t, i) => add(231 + i, 110 + i * 82 + (i > 2 ? 28 : 0), 420, 6, t, i === 2 || i === 3 ? 'Beside the entrance' : 'Along the front')); }
+const P = { 6: '3 by 2 m', 9: '3 by 3 m', 18: '6 by 3 m' }, money = n => ui.money(n).slice(0, -3), get = n => ST.find(s => s.no === n);
+let size = 'all', on = null, step = 'none', secs = 0, timer, lost = null;
+const next = s => ST.filter(t => t !== s && t.by && Math.hypot(t.x + t.w / 2 - s.x - s.w / 2, t.y + t.h / 2 - s.y - s.h / 2) < 165).map(t => t.by).slice(0, 2);
+function map() {
+  $('#map').innerHTML = `<rect class="hall" x="20" y="20" width="760" height="500"/><text class="lab" x="400" y="540">Entrance</text><text class="lab" x="400" y="376">Coffee bar and seats</text>${ST.map(s => { const off = s.by, dim = size !== 'all' && s.m !== +size, mine = s.no === on; return `<g class="st${off ? ' off' : ''}${dim ? ' dim' : ''}${mine ? ' on' : ''}" data-no="${s.no}" ${off ? '' : `role="button" tabindex="0" aria-pressed="${mine}" aria-label="Stand ${s.no}, ${P[s.m]}, ${money(s.price)}"`}><title>${off ? `${s.no}: ${s.by}` : `${s.no}, ${P[s.m]}, ${money(s.price)}`}</title><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="2"/><text x="${s.x + s.w / 2}" y="${s.y + s.h / 2 - (off || s.h < 60 ? 0 : 9)}">${s.no}</text>${off || s.h < 60 ? '' : `<text class="pr" x="${s.x + s.w / 2}" y="${s.y + s.h / 2 + 13}">${money(s.price)}</text>`}</g>`; }).join('')}`;
+}
+const clock = () => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+function side(focus) {
+  const s = get(on), box = $('#side'), free = ST.filter(t => !t.by && (size === 'all' || t.m === +size));
+  if (step === 'none') box.innerHTML = `${lost ? `<div class="ui-alert ui-alert--warn" role="alert"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Stand ${lost} was just taken</p></div></div>` : ''}<h2>${plural(free.length, 'free stand')}</h2><p class="ui-muted">${free.length ? `From ${money(Math.min(...free.map(t => t.price)))}, plus GST. Press one on the plan.` : 'None of this size is left. Try another size.'}</p>`;
+  if (step === 'look') box.innerHTML = `<div><h2 id="sh" tabindex="-1">Stand ${s.no}</h2><p>${P[s.m]}. ${s.note}.</p></div><p class="p">${money(s.price)} <span class="ui-small ui-muted" style="font-weight:400">plus GST, for 3 days</span></p>${next(s).length ? `<p class="ui-small ui-muted">Near ${next(s).join(' and ')}</p>` : ''}<button class="ui-btn ui-btn--primary ui-btn--block" data-do="hold">Hold it for 15 minutes</button>`;
+  if (step === 'held') box.innerHTML = `<h2 id="sh" tabindex="-1">Stand ${s.no} is held</h2><p class="left"><span>Yours for</span><b class="n" id="ck" role="timer">${clock()}</b></p><form id="f" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="b">Business name</label><input class="ui-input" id="b" autocomplete="organization"><p class="ui-error" id="be" hidden>${I('alert', 'sm')}<span>Write the name for the plan</span></p></div><div class="ui-field"><label class="ui-label" for="m">Email</label><input class="ui-input" id="m" type="email" autocomplete="email"><p class="ui-error" id="me" hidden>${I('alert', 'sm')}<span>Write the email for the invoice</span></p></div><button class="ui-btn ui-btn--primary ui-btn--block">Book for ${ui.money(s.price * 1.1)}</button><p class="ui-small ui-muted">With GST. The invoice comes by email, due in 7 days.</p></form><button class="ui-btn ui-btn--link" data-do="let">Let it go</button>`;
+  if (step === 'booked') box.innerHTML = `<div><h2 id="sh" tabindex="-1">Stand ${s.no} is yours</h2><p>Pay the invoice of ${ui.money(s.price * 1.1)} by 4 January 2027. Until then we keep it for you.</p></div><button class="ui-btn ui-btn--block" data-do="other">Pick another stand</button>`;
+  box.toggleAttribute('data-ui-foot', innerWidth <= 860); if (focus) { $('#sh')?.focus({ preventScroll: true }); const b = $('.ui-btn', box); b && ui.settle(b); }
+}
+const draw = f => { map(); side(f); };
+function pick(no) { if (step === 'held') { ui.toast(`Stand ${on} is held for you. Let it go first`); return; } if (get(no).by) return; on = no; lost = null; step = 'look'; draw(); $(`[data-no="${no}"]`).focus({ preventScroll: true }); }
+function tick() { clearInterval(timer); timer = setInterval(() => { secs--; const c = $('#ck'); if (c) c.textContent = clock(); if (secs <= 0) { clearInterval(timer); const n = on; step = 'none'; on = null; draw(); ui.toast(`Time is up. Stand ${n} is free again`, { kind: 'warn' }); } }, 1000); }
+$('#map').addEventListener('click', e => { const g = e.target.closest('[data-no]'); if (!g) return; const s = get(+g.dataset.no); s.by ? ui.toast(`Stand ${s.no} is taken by ${s.by}`) : pick(s.no); });
+$('#map').addEventListener('keydown', e => { const g = e.target.closest('[role=button]'); if (!g) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+g.dataset.no); } const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (dir) { e.preventDefault(); const a = get(+g.dataset.no), mid = s => [s.x + s.w / 2, s.y + s.h / 2], [ax, ay] = mid(a); const t = ST.filter(s => !s.by && s !== a).map(s => { const [x, y] = mid(s), f = (x - ax) * dir[0] + (y - ay) * dir[1], o = Math.abs((x - ax) * dir[1]) + Math.abs((y - ay) * dir[0]); return [f > 10 ? f + o * 2 : 1e9, s]; }).sort((p, q) => p[0] - q[0])[0]; if (t && t[0] < 1e9) $(`[data-no="${t[1].no}"]`).focus(); } });
+$('#size').addEventListener('ui:change', e => { size = e.detail.value; if (step === 'look' && size !== 'all' && get(on).m !== +size) { on = null; step = 'none'; } draw(); });
+$('#side').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'hold') { step = 'held'; secs = 900; tick(); draw(true); } if (d === 'let') { clearInterval(timer); const n = on; step = 'look'; draw(true); ui.toast(`Stand ${n} is free again`); } if (d === 'other') { get(on).by = 'you'; on = null; step = 'none'; draw(); $('.st[role]').focus(); } });
+$('#side').addEventListener('submit', e => { e.preventDefault(); const b = !$('#b').value.trim(), m = !/^\S+@\S+\.\S+$/.test($('#m').value.trim()); $('#be').hidden = !b; $('#me').hidden = !m; $('#b').toggleAttribute('aria-invalid', b); $('#m').toggleAttribute('aria-invalid', m); if (b || m) { (b ? $('#b') : $('#m')).focus(); return; } clearInterval(timer); step = 'booked'; draw(true); });
+function start() { clearInterval(timer); const s = ui.state; size = s === 'one-size' ? '18' : 'all'; $$('#size button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === size)); lost = s === 'just-taken' ? 212 : null; if (lost) get(212).by = 'Merri Tea'; else if (get(212).by === 'Merri Tea') get(212).by = null; on = { chosen: 221, held: 221, booked: 221 }[s] ?? null; step = { chosen: 'look', held: 'held', booked: 'booked' }[s] ?? 'none'; if (step === 'held') { secs = 872; tick(); } draw(); if (innerWidth <= 860) $('#mw').scrollLeft = on ? 280 : 0; }
+document.addEventListener('ui:state', () => setTimeout(start, 0)); start();
+</script>
+</body>
+</html>

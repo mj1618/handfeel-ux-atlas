@@ -82,3 +82,4 @@ Starts with one hall. Search and hall buttons on top, card over the full width a
 - [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md): Move around something larger than the screen, and look at it closely.
 - [Desk booking on a floor plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/desk-floor-plan.md) in Seat, desk and room finders: Pick a free desk on the office plan, near your team, or take your last one again.
 - Alternative to [A to Z exhibitor list with hall numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-fair-guides/exhibitor-a-z.md): A plain list from A to Z with a large stand number. Open a row for the way in words.
+- Alternative to [Stand booking on a floor plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/exhibiting-at-fairs/pick-a-stand-on-the-plan.md) in Exhibiting at fairs and markets: Free stands show their price on the hall plan. Press one, hold it, then book.

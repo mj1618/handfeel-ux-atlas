@@ -72,9 +72,11 @@ One thing in the middle, the button at the bottom under the thumb on every step.
 - phone: One thing per screen, button at the bottom.
 - console: A for on, hold B to skip.
 - tv: The remote only needs its middle button.
+- Equivalent to [Rank up screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/rank-up-screen.md) in Hits, damage and news during a game: After the match the points run into a bar, and the emblem changes to the new rank.
 
 ## Also consider
 
 - [Level complete with stars](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/level-complete.md): One to three stars, your time, and Next level. Each star says what it takes.
 - [Badge award pop-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/badge-award.md) in Badges, ranks and streaks: The moment you earn it: one large badge, what it is for, and Share.
 - [Full-screen celebration](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/celebration-screen.md) in Results, celebrations and error details: The whole screen celebrates a first time or a goal, then offers one next step.
+- Alternative to [Level up banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/level-up-banner.md) in Hits, damage and news during a game: The new level appears in large letters over the running game, with what you can do now.

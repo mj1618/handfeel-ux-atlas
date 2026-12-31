@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surgical count board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+:root { --paper: light-dark(var(--surface), var(--text)); --ink: light-dark(var(--text), var(--surface)); }
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.bad { color: var(--bad); font-weight: var(--fw-medium); } .ok { color: var(--good); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--sp-1); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 56px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.in { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 14%, var(--surface)); } .in > div { flex: 1 1 260px; min-width: 0; } .in.is-bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); } .in.is-ok { background: var(--surface-2); }
+.board { width: 100%; border-collapse: collapse; } .board th, .board td { text-align: left; font-weight: 400; padding: var(--sp-2) var(--sp-3); border-top: 1px solid var(--line); height: 60px; } .board th:first-child, .board td:first-child { padding-left: 0; } .board thead th { height: auto; border: 0; color: var(--text-muted); font-size: var(--fs-13); vertical-align: bottom; } .board tbody th { font-weight: var(--fw-medium); } .board tr:last-child > * { border-bottom: 1px solid var(--line); }
+.board .num { text-align: right; font-variant-numeric: tabular-nums; } .board .sum { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .board .cnt { width: 168px; }
+.toks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .tok { min-width: 32px; height: 32px; padding: 0 6px; border-radius: var(--r-sm); background: var(--surface-2); display: inline-grid; place-items: center; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .tok.is-out { text-decoration: line-through; color: var(--text-muted); background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.cnt .ui-input { width: 84px; } .res { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .res .ui-icon { flex: none; } .sign { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; justify-content: space-between; }
+@media (max-width: 760px) { .board, .board tbody { display: block; } .board thead { display: none; } .board tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); align-items: center; } .board th, .board td, .board tr:last-child > * { border: 0; padding: 0; height: auto; } .board .c-in { grid-column: 1 / -1; order: 3; } .board .cnt { width: auto; grid-column: 1 / -1; order: 4; display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; } .board .cnt::before { content: attr(data-l); color: var(--text-muted); font-size: var(--fs-13); } .board .cnt.is-wait { display: none; } .sign .ui-btn, .in .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="quiet">Theatre 4, Margaret Doyle, new left knee</p></div><div class="acts"><button class="ui-btn" data-ui-dialog="put">Swab put inside</button></div></header>
+  <section class="in" id="in" aria-live="polite"></section>
+  <table class="board"><thead><tr><th>Item</th><th>Counted in</th><th class="num">Should be</th><th class="cnt">Before closing the joint</th><th class="cnt">Before closing the skin</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="sign" id="sign"></div>
+  <p class="quiet">Nothing is erased, only crossed out, until the patient has left the theatre. Example data.</p>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="put" aria-labelledby="put-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="put-h">Swab put inside the patient</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="what">Which</label><span class="ui-select"><select id="what"><option>Small swab</option><option>Large swab</option></select></span></div><div class="ui-field"><label class="ui-label" for="where">Where</label><span class="ui-select"><select id="where"><option>behind the knee</option><option>in the thigh bone</option><option>in the shin bone</option><option>beside the kneecap</option></select></span></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="put">Write on the board</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, S = ui.state;
+const many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+// Theatre 4, Northgate Hospital, invented: Margaret Doyle, 71, new left knee. Scrub nurse Ines Moreau, circulating nurse Daniel Okafor, surgeon Ruth Adeyemi.
+const I = [{ id: 'sm', n: 'Small swabs', one: 'small swab', step: 5, t: [5, 5, 5] }, { id: 'lg', n: 'Large swabs', one: 'large swab', step: 5, t: [5] }, { id: 'ne', n: 'Needles', one: 'needle', step: 1, t: [4, 3, 2] }, { id: 'bl', n: 'Blades', one: 'blade', step: 1, t: [2, 1] }, { id: 'in', n: 'Instruments, knee tray', one: 'instrument', step: 1, t: [64] }];
+I.forEach((x) => { x.out = new Set(); x.c = ['', '']; });
+const want = (x) => x.t.reduce((s, n, i) => s + (x.out.has(i) ? 0 : n), 0);
+let inside = [{ w: 'Small swab', at: 'behind the knee', t: '10:42 am' }], turn = 0, counting = false, done = ['', ''], stop = null;
+const NAMES = ['joint', 'skin'];
+if (S !== 'default') inside = [];
+if (S === 'counting') { counting = true; I[0].c[0] = '15'; }
+if (S === 'one-missing') { counting = true; I[0].c[0] = '14'; }
+if (S === 'count-right' || S === 'all-done') { I.forEach((x) => { x.c[0] = String(want(x)); if (S === 'all-done') x.c[1] = x.c[0]; }); if (S === 'count-right') counting = true; else { done = ['11:18 am', '11:41 am']; turn = 2; } }
+const bad = () => I.find((x) => counting && x.c[turn] !== '' && +x.c[turn] !== want(x)), full = () => counting && I.every((x) => x.c[turn] !== '' && +x.c[turn] === want(x));
+function headline() {
+  const b = bad(), n = b ? want(b) - b.c[turn] : 0, box = $('#in'); let h, p, k = '', act = '';
+  if (b) { k = 'is-bad'; h = n > 0 ? `${many(n, b.one)} missing. Do not close.` : `${many(-n, b.one)} too many. Do not close.`; p = 'Tell the surgeon now, then count this line again.'; act = '<button class="ui-btn ui-btn--primary" data-a="again">Count again</button>'; }
+  else if (inside.length) { k = ''; h = `${many(inside.length, 'swab')} inside the patient`; p = inside.map((x) => `${x.w} ${x.at}, since ${x.t}`).join('. '); act = '<button class="ui-btn ui-btn--primary" data-a="out">Taken out</button>'; }
+  else if (turn > 1) { k = 'is-ok'; h = 'Everything is accounted for'; p = 'Both counts were right.'; }
+  else if (counting) { k = 'is-ok'; h = full() ? 'Everything is there' : `Count before closing the ${NAMES[turn]}`; p = full() ? 'Now say it aloud to the surgeon.' : 'One points and counts aloud, the other types. The right number shows after you have typed yours.'; }
+  else { k = 'is-ok'; h = 'Nothing is inside the patient'; p = turn ? 'The joint is closed. The skin is next.' : 'You can start the count for closing the joint.'; }
+  box.className = `in ${k}`; const html = `<div><h1 class="h1" id="h" tabindex="-1">${h}</h1><p class="p">${p}</p></div>${act}`; if (box.innerHTML !== html) box.innerHTML = html;
+}
+function result(x, c) { const v = x.c[c]; if (v === '') return ''; const d = want(x) - v; return c < turn || d === 0 ? `<span class="res"><span class="ok">${ui.icon('check')}</span>${v}</span>` : `<span class="bad">${d > 0 ? `${d} missing` : `${-d} too many`}</span>`; }
+function rows() {
+  $('#rows').innerHTML = I.map((x) => { const hide = counting && x.c[turn] === ''; return `<tr data-id="${x.id}"><th scope="row">${x.n}</th><td class="c-in">${hide ? '<span class="ui-muted">Hidden while you count</span>' : `<span class="toks">${x.t.map((n, i) => `<span class="tok${x.out.has(i) ? ' is-out' : ''}">${n}</span>`).join('')}${counting || turn > 1 ? '' : `<button class="ui-btn ui-btn--sm" data-add aria-label="Add ${x.step} to ${x.n.toLowerCase()}">+ ${x.step}</button>`}</span>`}</td><td class="num sum">${hide ? '' : want(x)}</td>${[0, 1].map((c) => `<td class="cnt${c > turn || (c === turn && !counting) ? ' is-wait' : ''}" data-l="Before closing the ${NAMES[c]}">${counting && c === turn ? `<span class="res"><input class="ui-input ui-input--num" inputmode="numeric" autocomplete="off" aria-label="${x.n} counted" value="${x.c[c]}"><span class="out">${result(x, c)}</span></span>` : result(x, c)}</td>`).join('')}</tr>`; }).join('');
+}
+function sign() {
+  const ok = full(); $('#sign').innerHTML = counting ? `<span class="ui-muted">Ines Moreau counts, Daniel Okafor types</span><span class="acts"><button class="ui-btn" data-a="stop">Stop and start over</button><button class="ui-btn ui-btn--primary" data-a="done"${ok ? '' : ' disabled'}>Surgeon has heard it</button></span>` : turn > 1 ? `<span class="ui-muted">Joint ${done[0]}, skin ${done[1]}. Ines Moreau and Daniel Okafor.</span>` : `<span class="ui-muted">${done[0] ? `Joint count right at ${done[0]}` : 'First count right at 9:08 am, Ines Moreau and Daniel Okafor'}</span><button class="ui-btn${inside.length ? '' : ' ui-btn--primary'}" data-a="count"${inside.length ? ' disabled' : ''}>Count before closing the ${NAMES[turn]}</button>`;
+}
+const draw = () => { headline(); rows(); sign(); $('[data-ui-dialog="put"]').hidden = counting || turn > 0; };
+const focusRow = () => { const x = I.find((i) => i.c[turn] === ''); if (x) $(`[data-id="${x.id}"] input`)?.focus(); };
+document.addEventListener('click', (e) => {
+  const add = e.target.closest('[data-add]'), a = e.target.closest('[data-a]')?.dataset.a;
+  if (add) { const x = I.find((i) => i.id === add.closest('tr').dataset.id), k = x.t.push(x.step) - 1; draw(); $(`[data-id="${x.id}"] [data-add]`).focus(); ui.toast(`${x.step} added to ${x.n.toLowerCase()}`, { action: 'Cross out', ms: 10000, onAction() { x.out.add(k); draw(); } }); }
+  if (a === 'out') { inside.shift(); draw(); ui.settle($('#sign')); $('#h').focus(); ui.toast('Crossed out on the board', { kind: 'good' }); }
+  if (a === 'count') { counting = true; I.forEach((x) => { x.c[turn] = ''; }); draw(); focusRow(); }
+  if (a === 'stop') { counting = false; I.forEach((x) => { x.c[turn] = ''; }); draw(); $('[data-a="count"]').focus(); }
+  if (a === 'again') { bad().c[turn] = ''; draw(); focusRow(); }
+  if (a === 'done') { done[turn] = turn ? '11:41 am' : '11:18 am'; turn++; counting = false; draw(); ui.settle($('#sign')); $('#h').focus(); ui.toast('Count signed by both', { kind: 'good' }); }
+});
+// a finished number redraws only its own line, so the field you are in stays as it is
+function take(inp) { const tr = inp.closest('tr'), x = I.find((i) => i.id === tr.dataset.id), v = inp.value.trim(); if (v === x.c[turn]) return; x.c[turn] = /^\d+$/.test(v) ? String(+v) : ''; $('.out', tr).innerHTML = x.c[turn] === '' && v ? '<span class="bad">Only a number</span>' : result(x, turn); const hide = x.c[turn] === ''; $('.c-in', tr).innerHTML = hide ? '<span class="ui-muted">Hidden while you count</span>' : `<span class="toks">${x.t.map((n, i) => `<span class="tok${x.out.has(i) ? ' is-out' : ''}">${n}</span>`).join('')}</span>`; $('.sum', tr).textContent = hide ? '' : want(x); headline(); const b = $('[data-a="done"]'); if (b) b.disabled = !full(); }
+$('#rows').addEventListener('focusout', (e) => { if (e.target.matches('input') && e.target.isConnected) take(e.target); });
+$('#rows').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('input')) return; e.preventDefault(); take(e.target); if (full()) $('[data-a="done"]').focus(); else if (bad()) $('[data-a="again"]').focus(); else focusRow(); });
+$('#put').addEventListener('close', () => { if ($('#put').returnValue !== 'put') return; inside.push({ w: $('#what').value, at: $('#where').value, t: '10:51 am' }); draw(); });
+draw();
+</script>
+</body>
+</html>

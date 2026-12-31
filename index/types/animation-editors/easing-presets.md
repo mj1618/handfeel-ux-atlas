@@ -68,3 +68,4 @@ Two columns. The track stays at the top while the tiles scroll.
 
 - [Bezier curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors/bezier-curve-editor.md): Pull two handles to shape how a movement starts and ends, and copy the four numbers.
 - [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md) in Fields for design values: Pull points on a line and watch light, colour or speed change with it.
+- Alternative to [Timing chart for in-betweens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hand-drawn-animation/timing-chart.md) in Hand-drawn animation: Two finished drawings and a line with marks between them. Slide a mark, and the guide to trace moves.
