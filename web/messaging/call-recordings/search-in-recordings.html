@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search in what was said</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.player { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(120px, 260px) minmax(80px, 1fr) auto auto auto; gap: 12px; align-items: center; margin-top: auto; padding: 12px 32px; border-top: 1px solid var(--line-press); background: var(--surface); } body { display: flex; flex-direction: column; min-height: 100dvh; } main { width: 100%; }
+  @media (max-width: 640px) { .player { grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 4px 10px; padding: 8px 16px; } .player .ui-range { grid-column: 1 / -1; grid-row: 2; } }
+  .res { margin: 0; } .grp { padding: 20px 0 12px; border-top: 1px solid var(--line); } .grp h2 { margin: 0; font-size: var(--fs-14); } .grp h2 span { font-weight: var(--fw-regular); color: var(--text-muted); } .hits { margin: 8px 0 0; padding: 0; list-style: none; }
+  .hit { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 14px; align-items: start; width: 100%; padding: 10px; margin: 0 -10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 22px; text-align: left; cursor: pointer; } .hit:hover { background: var(--wash-1); } .hit .tm { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .hit b { font-weight: var(--fw-medium); } .is-on .hit { background: var(--wash-accent); }
+  .ctx { margin: 0 0 12px 80px; padding: 0; list-style: none; display: grid; gap: 4px; } .ctx li { color: var(--text-muted); } .ctx li.now { color: var(--text); font-weight: var(--fw-medium); }
+  .big { width: 100%; } .cnt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .cnt p { margin: 0; } .try { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 640px) { .hit { grid-template-columns: minmax(0, 1fr); } .ctx { margin-left: 0; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Search recordings</h1></div></header>
+  <div class="ui-control ui-control--xl big"><i data-ui-icon="search"></i><input class="ui-input ui-input--xl" type="search" id="find" placeholder="A word that was said" aria-label="Search what was said"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div class="cnt" id="cnt"><p id="sum" role="status"></p><span class="ui-select ui-select--sm"><select id="by" aria-label="Said by"></select></span></div>
+  <div class="res" id="res"></div>
+</main>
+<section class="player" id="player" aria-label="Player" hidden></section>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const RECS = [
+  { id: 1, kind: 'phone', t: 'Colleen Marchetti', co: 'Bellbird Primary School', who: ['Colleen Marchetti', 'Imogen Keane'], day: '2026-12-28', at: '9:12 am', len: 402, sum: 'The 24 chairs are late. New delivery on Thursday 7 January, before school starts.', parts: [[24, 'Where the chairs are'], [130, 'New delivery date'], [275, 'Discount for the delay']] },
+  { id: 2, kind: 'video', t: 'Weekly order review', co: 'Priya, Tom and Imogen', who: ['Priya Raghunathan', 'Tom Halvorsen', 'Imogen Keane'], day: '2026-12-28', at: '10:00 am', len: 1695, sum: 'Bellbird goes out first in the new year. Tom orders more packing paper.', parts: [[60, 'Orders that are late'], [540, 'Stock before the holidays'], [1210, 'Who works on 2 January']] },
+  { id: 3, kind: 'phone', t: 'Daniel Okafor', co: 'Okafor and Daughters', who: ['Daniel Okafor', 'Malik Osei'], day: '2026-12-24', at: '3:40 pm', len: 185, sum: 'He pays invoice INV-2046 in two parts, half now and half on 31 January.', parts: [[12, 'Invoice INV-2046'], [95, 'Two payments']] },
+  { id: 4, kind: 'video', t: 'Prices for 2027 with Pellrowe Interiors', co: 'Anneliese Pell-Rowe, Priya and Malik', who: ['Anneliese Pell-Rowe', 'Priya Raghunathan', 'Malik Osei'], day: '2026-12-23', at: '11:00 am', len: 2480, sum: 'Desks go up by 3%. Delivery stays free above $2,000.', parts: [[180, 'What changes in January'], [1020, 'Price of the desks'], [1900, 'Free delivery']] },
+  { id: 5, kind: 'phone', t: '(03) 7010 0552', co: 'Not in your contacts', who: ['(03) 7010 0552', 'Rosa Delgado'], day: '2026-12-23', at: '9:05 am', len: 41, sum: 'Asked if the shop is open on 2 January.', parts: [] },
+  { id: 6, kind: 'video', t: 'Weekly order review', co: 'Priya, Tom and Imogen', who: ['Priya Raghunathan', 'Tom Halvorsen', 'Imogen Keane'], day: '2026-12-21', at: '10:00 am', len: 1510, sum: 'The truck is full until Christmas. Bellbird is told that the chairs may be late.', parts: [[45, 'Truck is full'], [620, 'Returned lamps'], [1100, 'Holiday hours']] },
+  { id: 7, kind: 'phone', t: 'Colleen Marchetti', co: 'Bellbird Primary School', who: ['Colleen Marchetti', 'Rosa Delgado'], day: '2026-12-17', at: '11:05 am', len: 512, sum: 'Ordered 24 chairs for the library, order 4182. Wants them before school starts.', parts: [[30, 'What she needs'], [210, 'Colour and size'], [420, 'Delivery to the side gate']] } ];
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const dayName = (s) => { const d = ui.date.fromIso(s), n = Math.round((ui.date.fromIso(ui.date.iso(ui.date.today())) - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* The player. The demo has no sound: the time runs as it would */
+const P = { r: null, t: 0, on: false, rate: 1, tick() {} };
+function play(r, t) { P.r = r; P.t = t ?? 0; P.on = true; bar(true); P.tick(true); }
+function bar(fresh) { const b = $('#player'); b.hidden = !P.r; document.documentElement.style.setProperty('--bar-bottom', P.r ? '88px' : '0px'); if (!P.r) return;
+  if (fresh) { b.innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--icon ui-btn--lg" id="pp"></button><span class="ui-two pt"><span>${esc(P.r.t)}</span><small id="pn"></small></span><input class="ui-range" type="range" id="ps" min="0" max="${P.r.len}" aria-label="Place in the recording"><span class="ui-num ui-small" id="pc"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="pr" aria-label="Speed"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="px" aria-label="Close the player">${icon('x')}</button>`; ui.enhance(b); }
+  $('#pp').innerHTML = icon(P.on ? 'pause' : 'play'); $('#pp').setAttribute('aria-label', P.on ? 'Pause' : 'Play'); $('#ps').value = P.t; $('#ps').setAttribute('aria-valuetext', `${clock(P.t)} of ${clock(P.r.len)}`); $('#pc').textContent = `${clock(P.t)} / ${clock(P.r.len)}`; $('#pr').textContent = P.rate + '×'; $('#pn').textContent = P.r.parts.filter((p) => p[0] <= P.t).pop()?.[1] || dayName(P.r.day); }
+$('#player').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'pp') { if (P.t >= P.r.len) P.t = 0; P.on = !P.on; } if (b.id === 'pr') P.rate = { 1: 1.5, 1.5: 2, 2: 1 }[P.rate]; if (b.id === 'px') { P.r = null; P.on = false; } bar(); P.tick(true); });
+$('#player').addEventListener('input', (e) => { if (e.target.id === 'ps') { P.t = +e.target.value; bar(); P.tick(true); } });
+setInterval(() => { if (!P.on || hf?.paused) return; P.t = Math.min(P.r.len, P.t + .5 * P.rate); if (P.t >= P.r.len) P.on = false; bar(); P.tick(); }, 500);
+const SAID = { 1: [[24, 'Colleen Marchetti', 'I am calling about the chairs. They should have come last week.'], [38, 'Imogen Keane', 'I am sorry. The truck was full before Christmas, so they are still here.'], [130, 'Imogen Keane', 'The new delivery date is Thursday the seventh of January, in the morning.'], [142, 'Colleen Marchetti', 'That works. School starts on the Monday after.'], [275, 'Colleen Marchetti', 'Is there a discount, because the delivery is two weeks late?'], [284, 'Imogen Keane', 'Yes. I take ten percent off the invoice and send you a new one today.']],
+  2: [[60, 'Priya Raghunathan', 'Bellbird is waiting for 24 chairs. They go out first in the new year.'], [540, 'Tom Halvorsen', 'We have packing paper for one more week. I will order some today.'], [566, 'Priya Raghunathan', 'Can we promise a delivery before the tenth?'], [580, 'Tom Halvorsen', 'Yes, if the truck is back from the garage by then.'], [1210, 'Imogen Keane', 'Who can open the shop on the second of January?']],
+  3: [[12, 'Daniel Okafor', 'It is about invoice 2046. It is more than we can pay at once this month.'], [95, 'Malik Osei', 'We can split it. Half now and half on the 31st of January.'], [110, 'Daniel Okafor', 'Perfect. Can you send that to me in writing?']],
+  4: [[180, 'Anneliese Pell-Rowe', 'From January the wood costs us more, so the desks go up by three percent.'], [1020, 'Priya Raghunathan', 'What happens to the discount for orders over fifty desks?'], [1034, 'Anneliese Pell-Rowe', 'The discount stays as it is, five percent.'], [1900, 'Malik Osei', 'And delivery is still free above two thousand dollars?'], [1912, 'Anneliese Pell-Rowe', 'Yes, that stays the same all year.']],
+  5: [[6, '(03) 7010 0552', 'Hello, are you open on the second of January?'], [14, 'Rosa Delgado', 'Yes, from nine to one.']],
+  6: [[45, 'Tom Halvorsen', 'The truck is full until Christmas. We cannot add another delivery.'], [58, 'Priya Raghunathan', 'Then somebody has to tell Bellbird that the chairs may be late.'], [620, 'Tom Halvorsen', 'Three lamps came back. The switch is broken on all of them.']],
+  7: [[30, 'Colleen Marchetti', 'We need 24 chairs for the library, before school starts.'], [210, 'Rosa Delgado', 'They come in blue and in grey. Which height do you need?'], [420, 'Colleen Marchetti', 'Please make the delivery to the side gate. The front is a building site.']] };
+let on = null;
+$('#by').innerHTML = '<option value="">Said by anybody</option>' + [...new Set(Object.values(SAID).flat().map((l) => l[1]))].filter((x) => !x.startsWith('(')).sort().map((x) => `<option>${esc(x)}</option>`).join('');
+function draw() { const w = $('#find').value.trim(), by = $('#by').value; $('#cnt').hidden = !w;
+  if (!w) { $('#res').innerHTML = `<p class="ui-muted">People also searched for</p><div class="try">${['delivery', 'discount', 'invoice', 'truck'].map((x) => `<button class="ui-btn" data-try="${x}">${x}</button>`).join('')}</div>`; return; }
+  let n = 0, g = 0; const html = RECS.map((r) => { const L = SAID[r.id].map((l, i) => [...l, i]).filter((l) => ui.matches(l[2], w) && (!by || l[1] === by)); if (!L.length) return ''; n += L.length; g++; return `<section class="grp"><h2>${esc(r.t)} <span>${dayName(r.day)}, ${r.at}</span></h2><ul class="hits">${L.map(([s, who, x, i]) => { const me = on && on.r === r.id && on.i === i; return `<li class="${me ? 'is-on' : ''}"><button class="hit" data-r="${r.id}" data-i="${i}" ${me ? 'aria-current="true"' : ''}><span class="tm">${icon('play', 'sm')}${clock(s)}</span><span><b>${esc(who)}:</b> ${ui.mark(x, w)}</span></button>${me ? `<ul class="ctx" id="ctx"></ul>` : ''}</li>`; }).join('')}</ul></section>`; }).join('');
+  $('#sum').innerHTML = n ? `<b>${n} ${n === 1 ? 'place' : 'places'}</b> in ${g} ${g === 1 ? 'recording' : 'recordings'}` : ''; $('#res').innerHTML = html || `<div class="ui-empty"><h2 class="ui-title">Nobody said “${esc(w)}”${by ? `, not ${esc(by)}` : ''}</h2><p>Names and rare words are often written down wrongly. Try another word from the same talk.</p><div class="ui-empty__actions"><button class="ui-btn" data-try="${by ? esc(w) : ''}">${by ? 'Search everybody' : 'Clear search'}</button></div></div>`; ctx(); }
+function ctx() { const c = $('#ctx'); if (!c) return; const L = SAID[on.r]; const now = P.r ? L.findLastIndex((l) => l[0] <= P.t) : on.i; c.innerHTML = L.slice(Math.max(0, on.i - 1), on.i + 3).map((l) => `<li class="${L[now] === l ? 'now' : ''}">${esc(l[1].split(' ')[0])}: ${esc(l[2])}</li>`).join(''); }
+P.tick = () => { if (!P.r && on) { on = null; draw(); } else ctx(); };
+$('#res').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('try' in b.dataset) { $('#find').value = b.dataset.try; $('#by').value = ''; draw(); $('#find').focus(); } if (b.dataset.r) { const r = RECS.find((x) => x.id === +b.dataset.r), i = +b.dataset.i; if (on && on.r === r.id && on.i === i) { P.on = !P.on; return bar(); } on = { r: r.id, i }; play(r, SAID[r.id][i][0]); draw(); $(`[data-r="${r.id}"][data-i="${i}"]`).focus(); } });
+$('#find').addEventListener('input', draw); $('#by').onchange = draw;
+$('#find').value = { 'before-typing': '', 'not-said': 'warranty' }[ui.state] ?? 'delivery'; draw(); if (ui.state === 'playing') { on = { r: 1, i: 2 }; play(RECS[0], 130); P.on = false; bar(); draw(); }
+</script>
+</body>
+</html>

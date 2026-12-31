@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRR waterfall</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.k-new { --k: var(--c1); } .k-back { --k: color-mix(in oklab, var(--c1) 72%, var(--surface)); } .k-up { --k: color-mix(in oklab, var(--c1) 46%, var(--surface)); }
+.k-down { --k: color-mix(in oklab, var(--c2) 55%, var(--surface)); } .k-lost { --k: var(--c2); }
+.dot { width: 10px; height: 10px; border-radius: 3px; background: var(--k); flex: none; }
+.amt { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.chg { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.chg > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chg small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.head h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; } .head p { color: var(--text-muted); margin-top: 2px; }
+.pick { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; }
+.pick .ui-row { gap: var(--sp-2); }
+.fall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.step { position: relative; display: grid; grid-template-rows: 24px 260px auto; border: 0; background: none; color: inherit; font: inherit; padding: 8px 0 10px; text-align: center; border-radius: var(--r-md); min-width: 0; }
+button.step { cursor: pointer; } button.step:hover { background: var(--wash-1); } button.step[aria-pressed="true"] { background: var(--wash-2); } button.step:disabled { cursor: default; background: none; color: var(--text-muted); }
+.step b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.area { position: relative; border-bottom: 1px solid var(--line-press); }
+.bar { position: absolute; left: 16%; right: 16%; bottom: calc(var(--a) * 1%); height: max(3px, calc((var(--b) - var(--a)) * 1%)); background: var(--k); border-radius: 2px; }
+.whole .bar { --k: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+.whole .bar::after { content: ''; position: absolute; left: -3px; right: -3px; bottom: 12px; height: 5px; background: var(--surface); transform: skewY(-4deg); }
+.join { position: absolute; left: 84%; width: 32%; bottom: calc(var(--e) * 1%); border-top: 1px solid var(--line-field); }
+.step .lb { padding-top: 6px; line-height: 20px; } .step small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.wh h2 { font-size: var(--fs-16); line-height: 24px; }
+@media (max-width: 640px) {
+  .fall { grid-template-columns: minmax(0, 1fr); } .step { grid-template-columns: 104px minmax(0, 1fr) 70px; grid-template-rows: auto; align-items: center; gap: 0 8px; min-height: 48px; padding: 4px; text-align: left; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .step .lb { order: 1; padding: 0; } .area { order: 2; height: 24px; border: 0; } .step > b { order: 3; text-align: right; font-size: var(--fs-13); }
+  .bar { top: 4px; bottom: 4px; height: auto; right: auto; left: calc(var(--a) * 1%); width: max(3px, calc((var(--b) - var(--a)) * 1%)); } .whole .bar::after { left: 8px; right: auto; top: -2px; bottom: -2px; height: auto; width: 4px; transform: skewX(-8deg); } .join { display: none; }
+  .pick .ui-segment { width: 100%; } .pick .ui-row { width: 100%; } .pick .ui-select { flex: 1; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div class="pick"><span class="ui-segment" role="group" aria-label="Period" id="quick"><button data-value="month">This month</button><button data-value="quarter">This quarter</button><button data-value="year">This year</button></span><div class="ui-row"><span class="ui-select"><select id="a" aria-label="From"></select></span><span>to</span><span class="ui-select"><select id="b" aria-label="To"></select></span></div></div>
+  <header class="head" aria-live="polite"><h1 id="h"></h1><p id="p"></p></header>
+  <section><div class="fall" id="fall" role="group" aria-label="Steps from start to end"></div><p class="ui-small ui-muted" id="cut" style="margin-top:8px"></p></section>
+  <section class="wh ui-stack ui-stack--sm" id="wh"><h2 id="wt" tabindex="-1"></h2><ul class="chg" id="wl"></ul><div><button class="ui-btn ui-btn--ghost" id="more"></button></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// ---- The same invented business in every option: software sold by the month, January 2026 to today, 28 December.
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const KIND = { new: 'New', back: 'Came back', up: 'Upgrades', down: 'Downgrades', lost: 'Cancelled' }, KEYS = Object.keys(KIND);
+const DATA = (() => {
+  let seed = 20261; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)], P = [['Starter', 49], ['Team', 149], ['Business', 390]], SEAT = 15;
+  const A = 'Bellbird Okafor Northgate Pellrowe Lindqvist Tanaka Moreau Delgado Krause Menon Harbour Whitcombe Ashgrove Calloway Fernside Ironbark Juniper Kestrel Lowther Marlowe Ondine Quarry Redfern Saltbush Thornbury'.split(' '), B = ['Dental', 'Joinery', 'Accounting', 'Bakery', 'Physio', 'Interiors', 'Plumbing', 'Print', 'Architects', 'Tutors', 'Electrical', 'Vets'];
+  const names = new Set(); const name = () => { let n; do n = pick(A) + ' ' + pick(B); while (names.has(n)); names.add(n); return n; };
+  const price = c => P[c.p][1] + c.s * SEAT, plan = c => P[c.p][0] + (c.s ? ', ' + c.s + ' extra ' + (c.s === 1 ? 'seat' : 'seats') : ''), C = [], E = [];
+  const add = (start, p, s, n) => { const c = { id: C.length, n: n || name(), start, p, s, on: true, hist: [] }; C.push(c); return c; };
+  for (let i = 0; i < 118; i++) { const r = rnd(); add(-1, r < .5 ? 0 : r < .87 ? 1 : 2, r < .5 ? 0 : Math.floor(rnd() * 5)); }
+  const big = add(-1, 2, 46, 'Whitcombe and Daughters Property Management Group');
+  const start = C.reduce((t, c) => t + price(c), 0), WHY = ['Too expensive', 'Does not need it any more', 'Moved to another product', 'Closed the business', 'Card failed four times', 'Gave no reason'];
+  const NEW = [9, 8, 11, 10, 12, 13, 9, 11, 14, 13, 8, 11], LOST = [4, 5, 3, 5, 4, 5, 6, 4, 4, 5, 8, 3], UP = [5, 4, 6, 5, 7, 5, 6, 8, 6, 7, 3, 6], DOWN = [2, 1, 2, 3, 1, 2, 2, 1, 2, 2, 7, 2], BACK = [0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2];
+  for (let m = 0; m < 12; m++) {
+    const busy = new Set(), top = m === 11 ? 28 : [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30][m], day = () => 1 + Math.floor(rnd() * top), ev = (c, k, from, was, why) => { busy.add(c); E.push({ c, m, day: day(), k, amt: (c.on ? price(c) : 0) - from, was, now: c.on ? plan(c) : 'Cancelled', mrr: c.on ? price(c) : 0, why }); };
+    const some = f => { const a = C.filter(c => !busy.has(c) && c !== big && f(c)); return a.length ? pick(a) : null; };
+    if (m === 10) { const f = price(big), w = plan(big); big.on = false; ev(big, 'lost', f, w, 'Moved to another product'); }
+    for (let i = 0; i < LOST[m] - (m === 10); i++) { const c = some(c => c.on && (c.p < 2 || rnd() < .25)); const f = price(c), w = plan(c); c.on = false; ev(c, 'lost', f, w, pick(WHY)); }
+    for (let i = 0; i < BACK[m]; i++) { const c = some(c => !c.on); if (!c) continue; c.on = true; ev(c, 'back', 0, 'Cancelled', ''); }
+    for (let i = 0; i < UP[m]; i++) { const c = some(c => c.on); const f = price(c), w = plan(c); if (c.p < 2 && rnd() < .4) c.p++; else c.s += 1 + Math.floor(rnd() * 4); ev(c, 'up', f, w, ''); }
+    for (let i = 0; i < DOWN[m]; i++) { const c = some(c => c.on && (c.p || c.s)); const f = price(c), w = plan(c); if (c.s) c.s = Math.max(0, c.s - 1 - Math.floor(rnd() * 3)); else c.p--; ev(c, 'down', f, w, ''); }
+    for (let i = 0; i < NEW[m]; i++) { const r = rnd(), c = add(m, r < .48 ? 0 : r < .88 ? 1 : 2, r < .48 ? 0 : Math.floor(rnd() * 4)); ev(c, 'new', 0, 'Trial', ''); }
+    C.forEach(c => c.hist[m] = c.on ? price(c) : 0);
+  }
+  const months = MON.map((n, m) => { const e = E.filter(x => x.m === m), s = Object.fromEntries(KEYS.map(k => [k, e.filter(x => x.k === k).reduce((t, x) => t + x.amt, 0)])); return { m, e, s, net: KEYS.reduce((t, k) => t + s[k], 0), paying: C.filter(c => c.hist[m] > 0).length, trials: [31, 29, 38, 36, 41, 42, 33, 37, 46, 44, 35, 39][m] }; });
+  months.reduce((t, x) => (x.from = t, x.to = t + x.net), start);
+  return { C, E, months, start };
+})();
+const $$$ = n => ui.money(n).replace(/\.00$/, ''), sign = n => (n > 0 ? '+' : '') + $$$(n), pct = (n, d = 1) => (n < 0 ? '−' : '') + Math.abs(n).toFixed(d) + '%';
+const kindSum = (e, k) => e.filter(x => x.k === k).reduce((t, x) => t + x.amt, 0);
+const what = x => x.k === 'new' ? x.now : x.k === 'back' ? 'Back on ' + x.now : x.k === 'lost' ? 'Had ' + x.was + (x.why ? '. ' + x.why : '') : 'From ' + x.was + ' to ' + x.now;
+// Who is behind a number: largest first.
+const whoRow = x => '<li><span><span>' + esc(x.c.n) + '</span><small>' + esc(what(x)) + '. ' + x.day + ' ' + LONG[x.m] + '</small></span><b class="amt">' + sign(x.amt) + '</b></li>';
+const bySize = a => [...a].sort((p, q) => Math.abs(q.amt) - Math.abs(p.amt) || p.day - q.day);
+const M = DATA.months; let a, b, k, all;
+const day1 = m => '1 ' + LONG[m], end = m => 'the end of ' + LONG[m];
+$('#a').innerHTML = LONG.map((n, i) => '<option value="' + i + '">Start of ' + n + '</option>').join(''); $('#b').innerHTML = LONG.map((n, i) => '<option value="' + i + '">' + (i === 11 ? 'Today' : 'End of ' + n) + '</option>').join('');
+const span = () => { const x = M.slice(a, b + 1), e = x.flatMap(y => y.e), s = Object.fromEntries(KEYS.map(q => [q, kindSum(e, q)])); return { e, s, from: x[0].from, to: x.at(-1).to }; };
+function draw() {
+  const x = span(), net = x.to - x.from; $('#a').value = a; $('#b').value = b;
+  const q = { '11-11': 'month', '9-11': 'quarter', '0-11': 'year' }[a + '-' + b]; $$('#quick button').forEach(z => z.setAttribute('aria-pressed', z.dataset.value === q));
+  $('#h').textContent = 'Monthly revenue ' + (net < 0 ? 'fell' : 'grew') + ' by ' + $$$(Math.abs(net)) + (q ? ' this ' + q : '');
+  $('#p').textContent = 'From ' + $$$(x.from) + ' on ' + day1(a) + ' to ' + $$$(x.to) + (b === 11 ? ' today.' : ' at ' + end(b) + '.');
+  let run = x.from; const st = KEYS.map(z => { const f = run; run += x.s[z]; return { z, f, t: run }; }), lv = [x.from, x.to, ...st.map(s => s.t)], hi = Math.max(...lv), lo = Math.min(...lv), g = [250, 500, 1000, 2000, 5000, 10000].find(u => (hi - lo) / u <= 6) || 10000, base = Math.max(0, Math.floor((lo - (hi - lo) * .35) / g) * g), y = v => (100 * (v - base) / (hi - base) * .96).toFixed(2);
+  const whole = (t, d, v, j) => '<div class="step whole"><b>' + $$$(v) + '</b><span class="area"><span class="bar" style="--a:0;--b:' + y(v) + '"></span>' + (j ? '<span class="join" style="--e:' + y(v) + '"></span>' : '') + '</span><span class="lb">' + t + '<small>' + d + '</small></span></div>';
+  $('#fall').innerHTML = whole('Start', '1 ' + MON[a], x.from, 1) + st.map(s => { const n = x.e.filter(e => e.k === s.z).length; return '<button class="step k-' + s.z + '" data-k="' + s.z + '" aria-pressed="' + (k === s.z) + '"' + (n ? '' : ' disabled') + '><b>' + (n ? sign(x.s[s.z]) : '$0') + '</b><span class="area"><span class="bar" style="--a:' + y(Math.min(s.f, s.t)) + ';--b:' + y(Math.max(s.f, s.t)) + '"></span><span class="join" style="--e:' + y(s.t) + '"></span></span><span class="lb">' + KIND[s.z] + '<small>' + (n ? n + (n === 1 ? ' customer' : a === b ? ' customers' : ' changes') : 'None') + '</small></span></button>'; }).join('') + whole('End', b === 11 ? 'Today' : 'End of ' + MON[b], x.to);
+  $('#cut').textContent = base ? 'The scale starts at ' + $$$(base) + ', so that the steps can be seen.' : '';
+  who(x);
+}
+function who(x = span()) { const e = bySize(x.e.filter(z => z.k === k)); $('#wt').textContent = KIND[k] + ': ' + (e.length ? sign(x.s[k]) : 'none in this period'); $('#wl').innerHTML = (all ? e : e.slice(0, 6)).map(whoRow).join(''); $('#more').hidden = e.length <= 6 || all; $('#more').textContent = 'Show all ' + e.length; }
+const biggest = () => { const x = span(); return KEYS.reduce((m, z) => Math.abs(x.s[z]) > Math.abs(x.s[m]) ? z : m); };
+const set = (p, q) => { a = p; b = q; all = false; if (!span().e.some(e => e.k === k)) k = biggest(); draw(); };
+document.addEventListener('ui:change', e => { if (e.target.closest('#quick')) set({ month: 11, quarter: 9, year: 0 }[e.detail.value], 11); });
+$('#a').addEventListener('change', e => { const v = +e.target.value; set(v, Math.max(v, b)); }); $('#b').addEventListener('change', e => { const v = +e.target.value; set(Math.min(v, a), v); });
+$('#fall').addEventListener('click', e => { const s = e.target.closest('button.step'); if (!s) return; k = s.dataset.k; all = false; $$('#fall button').forEach(z => z.setAttribute('aria-pressed', z === s)); who(); if (innerWidth < 640) $('#wh').scrollIntoView({ block: 'nearest' }); ui.say($('#wt').textContent); });
+$('#more').addEventListener('click', () => { all = true; who(); $('#wt').focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; [a, b, k] = { 'this-month': [11, 11, 'new'], 'this-year': [0, 11, 'new'], 'month-with-a-loss': [10, 10, 'lost'] }[s] || [9, 11, 'lost']; all = false; draw(); });
+</script>
+</body>
+</html>

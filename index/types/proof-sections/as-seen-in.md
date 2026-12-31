@@ -82,3 +82,4 @@ Papers two by two, an odd last one across both columns. No sliding row. Quotes b
 - [Customer logo strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
 - [Outside review score and awards](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/review-score-from-outside.md): Your stars on other review sites, side by side; press one to read reviews. Awards below.
 - [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections/many-voices.md): Many short quotes in columns; press a topic to read only those, problems included.
+- Alternative to [Press coverage list](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-coverage.md) in Press pages: What others wrote and said about you: three quotes, then every story with its date.

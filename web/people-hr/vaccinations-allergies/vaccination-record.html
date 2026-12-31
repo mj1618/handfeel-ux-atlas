@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccination record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4) var(--sp-8); padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+.next > div:first-child { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.next h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: flex; gap: 10px; } .next h2 .ui-icon { flex: none; margin-top: 4px; }
+.next.is-bad h2 .ui-icon { color: var(--bad); } .next.is-good h2 .ui-icon { color: var(--good); }
+.next__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.rec { --cols: minmax(0, 1fr) 92px 132px 148px 20px; }
+.rec__head, .rec summary { display: grid; grid-template-columns: var(--cols); gap: 0 var(--sp-4); align-items: center; }
+.rec__head { padding: 0 var(--sp-2) var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line); }
+.rec details { border-bottom: 1px solid var(--line); }
+.rec summary { list-style: none; cursor: pointer; padding: 9px var(--sp-2); min-height: 56px; border-radius: var(--r-md); } .rec summary::-webkit-details-marker { display: none; }
+.rec summary:hover { background: var(--wash-1); }
+.rec summary > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .rec details[open] summary > .ui-icon { rotate: 180deg; }
+.rec summary b { font-weight: var(--fw-medium); }
+.num { font-variant-numeric: tabular-nums; }
+.doses { list-style: none; margin: 0; padding: 0 var(--sp-2) var(--sp-4); }
+.doses li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 0 var(--sp-4); padding: 7px var(--sp-3); font-size: var(--fs-13); line-height: 20px; background: var(--surface-2); } .doses li:first-child { border-radius: var(--r-md) var(--r-md) 0 0; padding-top: 10px; } .doses li:last-child { border-radius: 0 0 var(--r-md) var(--r-md); padding-bottom: 10px; } .doses li:only-child { border-radius: var(--r-md); }
+.doses span:last-child { color: var(--text-muted); }
+@media (max-width: 640px) {
+  .next { padding: var(--sp-4); } .next__do, .next__do .ui-btn--primary { width: 100%; }
+  .rec__head { display: none; } .rec { border-top: 1px solid var(--line); }
+  .rec summary { grid-template-columns: minmax(0, 1fr) auto 20px; padding: 10px 0; } .rec summary > :nth-child(3) { display: none; } .rec summary > :nth-child(1) { grid-row: 1 / 3; } .rec summary > :nth-child(2) { grid-column: 2; grid-row: 2; text-align: right; color: var(--text-muted); font-size: var(--fs-13); } .rec summary > :nth-child(4) { grid-column: 2; grid-row: 1; text-align: right; } .rec summary > .ui-icon { grid-column: 3; grid-row: 1 / 3; }
+  .doses { padding: 0 0 var(--sp-4); } .doses li { grid-template-columns: 96px minmax(0, 1fr); } .doses span:last-child { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Mia’s vaccinations</h1><p class="quiet">Born 14 Aug 2022, 4 years old</p></div>
+    <div class="ui-row"><button class="ui-btn" id="print"><i data-ui-icon="download"></i>Statement</button><button class="ui-btn" data-ui-dialog="add">Add a past one</button></div></header>
+  <div id="main"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t"><button class="ui-sheet__grip" type="button"></button>
+  <form id="addf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add a past vaccination</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body form">
+    <div class="ui-field"><label class="ui-label" for="a-v">Vaccine</label><span class="ui-select"><select id="a-v" autofocus></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="a-d">Date</label><div class="ui-control" data-ui-date id="a-dd"><input class="ui-input" id="a-d" data-min="2022-08-14" data-max="2026-12-28" placeholder="14 Aug 2026"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span>Write the date on the paper or card</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="a-w">Where <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="a-w" placeholder="Clinic, pharmacy or country"></div>
+    <p class="quiet">It shows as “Added by you” until the practice has seen the paper.</p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add</button></div></form></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const say = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const CLINIC = 'Harbour Family Practice', NURSE = 'Tomas Reyes, nurse';
+const CHILD = { name: 'Mia Okafor', first: 'Mia', born: '2022-08-14', age: '4 years old' };
+/* An invented schedule, close to what many countries do. A real product takes the one of its country. */
+const AGES = [
+  { id: 'birth', name: 'Birth', due: '2022-08-14', given: '2022-08-14', by: 'Northside Hospital', arm: 'Left leg' },
+  { id: 'm2', name: '2 months', due: '2022-10-14', given: '2022-10-17' }, { id: 'm4', name: '4 months', due: '2022-12-14', given: '2022-12-19' },
+  { id: 'm6', name: '6 months', due: '2023-02-14', given: '2023-02-20' }, { id: 'm12', name: '12 months', due: '2023-08-14', given: '2023-08-21' },
+  { id: 'm18', name: '18 months', due: '2024-02-14', given: '2024-02-26' }, { id: 'y4', name: '4 years', due: '2026-08-14' },
+  { id: 'y12', name: '12 years', due: '2034-08-14' }, { id: 'y14', name: '14 years', due: '2036-08-14' }];
+const AGE = Object.fromEntries(AGES.map((a) => [a.id, a]));
+const VACCINES = [
+  { id: 'boost', name: 'Booster', guards: 'Diphtheria, tetanus, whooping cough, polio', at: ['m18', 'y4', 'y12'] },
+  { id: 'six', name: '6-in-1', guards: 'Diphtheria, tetanus, whooping cough, polio, hepatitis B, Hib', at: ['m2', 'm4', 'm6'] },
+  { id: 'mmr', name: 'MMR', guards: 'Measles, mumps, rubella', at: ['m12', 'm18'] },
+  { id: 'pneu', name: 'Pneumococcal', guards: 'Pneumonia, blood infection', at: ['m2', 'm4', 'm12'] },
+  { id: 'rota', name: 'Rotavirus', guards: 'Severe diarrhoea in babies', at: ['m2', 'm4'] },
+  { id: 'hepb', name: 'Hepatitis B', guards: 'Hepatitis B, first dose', at: ['birth'] },
+  { id: 'chick', name: 'Chickenpox', guards: 'Chickenpox', at: ['m18'] },
+  { id: 'men', name: 'Meningococcal', guards: 'Meningitis, blood infection', at: ['m12', 'y14'] },
+  { id: 'hpv', name: 'HPV', guards: 'Cancers caused by HPV', at: ['y12'] }];
+const batch = (v, age) => (v.id.slice(0, 2) + (AGES.findIndex((a) => a.id === age) * 1373 + v.name.length * 217 + 4021)).toUpperCase();
+/* Book a time: the same small dialog wherever something is due. */
+const TIMES = [['2027-01-05', '4:40 pm'], ['2027-01-06', '9:20 am'], ['2027-01-09', '10:00 am']];
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+function bookDialog(what, done) {
+  $('book')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="bk-t"><button class="ui-sheet__grip" type="button"></button>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-t">Book ${esc(what)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time">${TIMES.map(([d, t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="bk" value="${i}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${day(d)}, ${t}</span><span class="ui-small ui-muted">${NURSE}. 15 minutes</span></span></label>`).join('')}</div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bk-go">Book this time</button></div></dialog>`);
+  $('bk-go').onclick = () => { const [d, t] = TIMES[document.querySelector('[name=bk]:checked').value]; ui.close('book'); done(`${day(d)}, ${t}`); };
+  ui.open('book');
+}
+
+/* ---- this option ---- */
+let booked = ui.state === 'booked' ? 'Tue 5 Jan, 4:40 pm' : '', extra = [], open = ui.state === 'doses-open' ? 'boost' : '';
+const upToDate = ui.state === 'up-to-date', none = ui.state === 'nothing-recorded';
+if (upToDate) AGE.y4.given = '2026-08-18';
+const FLU = { id: 'flu', name: 'Flu', guards: 'This year’s flu', every: true, own: ['2026-04-27', '2025-05-05', '2024-04-22', '2023-04-18'] };
+const dosesOf = (v) => [...(none ? [] : v.own ? v.own.map((d) => ({ d, by: CLINIC, b: 'FL' + d.slice(2, 4) + '07' })) : v.at.filter((a) => AGE[a].given).map((a) => ({ d: AGE[a].given, by: AGE[a].by || CLINIC, b: batch(v, a), age: AGE[a].name }))), ...extra.filter((x) => x.v === v.id)].sort((a, b) => a.d < b.d ? 1 : -1);
+const mine = (v) => extra.filter((x) => x.v === v.id).length;
+function next(v) {
+  if (none) return { t: 'Not known', k: 0 };
+  if (v.every) return { t: 'April 2027', k: 1, d: '2027-04' };
+  const a = v.at.filter((x) => !AGE[x].given)[mine(v)]; if (!a) return { t: 'Complete', k: 2 };
+  return AGE[a].due < TODAY ? booked ? { t: 'Booked', k: 0 } : { t: 'Overdue', k: 0, late: true } : { t: `At ${AGE[a].name}`, k: 1, d: AGE[a].due };
+}
+const row = (v) => { const ds = dosesOf(v), n = next(v), total = v.every ? 0 : v.at.length;
+  return `<details data-id="${v.id}" ${open === v.id ? 'open' : ''}><summary><span class="ui-two ui-two--wrap"><b>${v.name}</b><small>${v.guards}</small></span>
+    <span class="num">${v.every ? 'Yearly' : `${ds.length} of ${total}`}</span><span class="num">${ds[0] ? say(ds[0].d) : 'None yet'}</span>
+    <span class="${n.late ? 'is-late' : n.k === 2 ? 'ui-muted' : ''}">${n.t}</span>${icon('chevron-down', 'sm')}</summary>
+    <ul class="doses">${ds.length ? ds.map((x) => `<li><span class="num">${say(x.d)}</span><span>${esc(x.by || 'Place not given')}</span><span>${x.b ? `Batch ${x.b}` : 'Added by you'}</span></li>`).join('') : `<li><span></span><span>No dose yet</span><span></span></li>`}</ul></details>`; };
+function nextBox() {
+  if (none) return `<section class="next"><div><h2>We have no record for Mia</h2><p class="p ui-muted">This does not mean that she missed any. Add what is on her card, or ask her old clinic to send it.</p></div><div class="next__do"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add from her card</button></div></section>`;
+  if (upToDate || mine(VACCINES[0])) return `<section class="next is-good"><div><h2>${icon('check-circle')}Up to date</h2><p class="p ui-muted">Next is the flu vaccine, from April 2027.</p></div></section>`;
+  if (booked) return `<section class="next"><div><h2>${icon('calendar-check')}Booster on ${booked}</h2><p class="p ui-muted">${NURSE}, ${CLINIC}. Bring her health card.</p></div><div class="next__do"><button class="ui-btn" data-book>Change time</button><button class="ui-btn" data-cancel>Cancel</button></div></section>`;
+  return `<section class="next is-bad"><div><h2>${icon('alert')}Booster overdue</h2><p class="p ui-muted">It was due on 14 August, when she turned 4. One injection.</p></div><div class="next__do"><button class="ui-btn ui-btn--primary" data-book>Book a time</button></div></section>`;
+}
+function draw() {
+  const all = [...VACCINES, FLU].sort((a, b) => next(a).k - next(b).k || (next(a).d || '').localeCompare(next(b).d || ''));
+  $('main').innerHTML = ui.state === 'could-not-load' && !draw.again ? `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">We could not get the record</p><p>Nothing is lost. The register did not answer.</p></div><button class="ui-btn ui-btn--sm" data-again>Try again</button></div>`
+    : `<div style="display:grid;gap:var(--sp-8)">${nextBox()}<section class="rec" aria-label="All vaccines"><div class="rec__head" aria-hidden="true"><span>Vaccine</span><span>Doses</span><span>Last given</span><span>Next</span><span></span></div>${all.map(row).join('')}</section></div>`;
+}
+draw();
+$('main').addEventListener('toggle', (e) => { if (e.target.open) open = e.target.dataset.id; else if (open === e.target.dataset.id) open = ''; }, true);
+$('main').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('book' in b.dataset) bookDialog('the booster', (t) => { const was = booked; booked = t; draw(); ui.toast(`Booked for ${t}`, { action: 'Undo', onAction() { booked = was; draw(); } }); });
+  if ('cancel' in b.dataset) { const was = booked; booked = ''; draw(); ui.toast('Booking cancelled', { action: 'Undo', onAction() { booked = was; draw(); } }); $('main').querySelector('[data-book]').focus(); }
+  if ('again' in b.dataset) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { draw.again = 1; draw(); ui.say('Record loaded'); }, 700); }
+});
+$('print').onclick = () => ui.toast('Statement downloaded (PDF)');
+$('a-v').innerHTML = [...VACCINES, FLU].map((v) => `<option value="${v.id}">${v.name}</option>`).join('');
+$('a-dd').addEventListener('ui:change', () => { $('a-e').hidden = true; });
+$('addf').onsubmit = (e) => { e.preventDefault(); const d = $('a-dd').uiValue; if (!d) { $('a-e').hidden = false; $('a-d').setAttribute('aria-invalid', 'true'); $('a-d').focus(); return; }
+  const x = { v: $('a-v').value, d, by: $('a-w').value.trim() }; extra.push(x); open = x.v; ui.close('add'); draw(); $('addf').reset(); $('a-dd').uiSet('');
+  ui.toast('Vaccination added', { action: 'Undo', onAction() { extra = extra.filter((y) => y !== x); draw(); } }); };
+if (ui.state === 'adding') addEventListener('load', () => ui.open('add'));
+</script>
+</body>
+</html>

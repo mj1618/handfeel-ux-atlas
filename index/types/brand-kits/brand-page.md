@@ -77,3 +77,4 @@ The list of sections becomes a row that sticks to the top. Logos stand two in a 
 - [Logo download](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits/logo-download.md): Say where the logo goes and what is behind it, and get the one right file.
 - [Logo: full and short version](https://mj1618.github.io/handfeel-ux-atlas/index/types/icons-logos/logo-long-and-short.md) in Icons, logos and illustrations: Mark and name where there is room, the mark alone where there is not.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
+- Alternative to [Press kit on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/press-kit-page.md) in Press pages: Pictures, facts, logo and contact on one page, with one button to download it all.

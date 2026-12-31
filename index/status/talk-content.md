@@ -248,7 +248,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Translation editor `translation-workspace` | screen | 40 | built | `page-builders` | 1 of 4 | Translate texts with context and see what is missing |
 | Video message `video-message` | component | 40 | built | `message-kinds` | 2 of 4 | Record a short clip of yourself or the screen and send it |
 | Win-back and cancellation email `win-back-email` | page | 40 | built | `marketing-emails` `transactional-emails` | 2 of 2 | Say goodbye well or ask someone to return |
-| Author page `author-page` | page | 39 | mapped |  | 0 of 0 | Everything by one writer |
+| Author page `author-page` | page | 39 | built | `author-pages` | 4 of 4 | Everything by one writer |
 | Bulk message sender `bulk-message-sender` | flow | 39 | built | `campaigns` | 0 of 0 | One message to many by text or app |
 | Groups directory and group page `community-groups` | page | 39 | built | `community-groups` | 3 of 3 | Find a group, join it and see its life |
 | Content types and fields `content-model-editor` | screen | 39 | built | `form-builders` | 1 of 1 | Decide which fields a kind of content has |
@@ -259,27 +259,27 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Followers and following `followers-list` | screen | 39 | built | `community-groups` | 3 of 3 | See who follows whom, and follow back |
 | Floating video `picture-in-picture` | component | 39 | built | `videos-in-pages` | 1 of 2 | A small video stays in view while you do other things |
 | Quiz results `quiz-results` | page | 39 | built | `quizzes` | 1 of 1 | Score, weak topics and what to practise |
-| Read-later list `read-later` | screen | 39 | mapped |  | 0 of 3 | Keep articles for a quiet moment |
+| Read-later list `read-later` | screen | 39 | built | `saved-reading` | 3 of 3 | Keep articles for a quiet moment |
 | Reading mode `reading-mode` | screen | 39 | reviewed | `article-pages` | 0 of 4 | Only the text, set the way you like it |
-| Save as window `save-dialog` | screen | 39 | mapped |  | 0 of 2 | Name a file, choose place and format |
+| Save as window `save-dialog` | screen | 39 | built | `saved-reading` | 2 of 2 | Name a file, choose place and format |
 | Article series navigation `series-navigation` | component | 39 | built | `article-cards` | 1 of 2 | Show parts of a series and go to the next |
-| Saved messages `starred-messages` | screen | 39 | mapped |  | 0 of 3 | Keep messages for yourself to return to |
+| Saved messages `starred-messages` | screen | 39 | built | `saved-reading` | 3 of 3 | Keep messages for yourself to return to |
 | Mail merge `text-snippets-merge` | flow | 39 | mapped |  | 0 of 3 | Fill one document with data for many people |
 | Summary of a long thread `thread-summary` | component | 39 | reviewed | `mail-inbox` `discussion-pages` `ai-summaries` | 3 of 3 | Know what a long mail or chat is about before reading |
 | Verified mark `verified-mark` | element | 39 | mapped |  | 0 of 5 | Shows an identity or source was checked |
 | Video gallery `video-gallery` | section | 39 | built | `video-galleries` | 3 of 3 | Choose from many clips |
 | Bot commands in chat `bot-commands` | component | 38 | mapped |  | 0 of 4 | Call a bot by typing a short command |
-| Recording notice `call-recording-consent` | component | 38 | mapped |  | 0 of 8 | Everyone knows it is recorded and can object |
+| Recording notice `call-recording-consent` | component | 38 | built | `call-recordings` | 4 of 8 | Everyone knows it is recorded and can object |
 | Contact group `contact-group` | component | 38 | built | `subscriber-lists` | 3 of 4 | One name that stands for many recipients |
 | Must-read announcement `must-read-receipt` | component | 38 | built | `staff-news` | 3 of 6 | Ask people to confirm that they have read something |
 | Quick note `quick-note` | component | 38 | mapped |  | 0 of 4 | Small note from anywhere |
-| Quiz builder `quiz-builder` | screen | 38 | mapped |  | 0 of 3 | Write questions, answers and points |
+| Quiz builder `quiz-builder` | screen | 38 | built | `quiz-builders` | 3 of 3 | Write questions, answers and points |
 | Reading comfort settings `reading-comfort-settings` | component | 38 | mapped |  | 0 of 2 | Text size, line height and theme for reading |
 | Search result snippet `search-result-snippet` | component | 38 | mapped |  | 0 of 7 | How a page looks in a search engine: title, address, text, extras |
 | Video editor `video-editor` | screen | 38 | reviewed | `ripple-storyline-timeline` | 0 of 6 | Cut, join and add words to clips with a live picture |
 | Word count and limits `word-count` | element | 38 | built | `text-fields` | 0 of 3 | Length of a text, and how much is left |
 | Blocked remote images notice `blocked-remote-images` | component | 37 | mapped |  | 0 of 2 | Outside pictures in a mail stay off until the reader allows them |
-| Recordings list `call-recordings-list` | page | 37 | mapped |  | 0 of 2 | Find past calls and meetings by words, people or day |
+| Recordings list `call-recordings-list` | page | 37 | built | `call-recordings` | 2 of 2 | Find past calls and meetings by words, people or day |
 | Creator content list with figures `creator-studio` | screen | 37 | mapped |  | 0 of 0 | All your posts or videos with views and state |
 | Daily briefing `daily-briefing` | screen | 37 | mapped |  | 0 of 2 | A finished set of news you can get through |
 | Documentation version switch `docs-version-switch` | component | 37 | built | `content-freshness` | 1 of 2 | Read the text for the version you use |
@@ -303,12 +303,12 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Slides viewer `slide-viewer` | screen | 37 | built | `presentation-editors` | 2 of 3 | Go through a deck in a page |
 | Stock picture search `stock-image-picker` | component | 37 | built | `media-library-pages` | 1 of 4 | Find a free picture and put it in |
 | Stock photo finder `stock-photo-finder` | component | 37 | built | `media-library-pages` | 1 of 1 | Find free pictures and put them in |
-| Compulsory training list `training-assignments` | screen | 37 | mapped |  | 0 of 0 | Who must do which training, until when |
+| Compulsory training list `training-assignments` | screen | 37 | built | `quiz-builders` | 2 of 2 | Who must do which training, until when |
 | Trending topics `trending-topics` | component | 37 | mapped |  | 0 of 3 | What many talk about right now |
 | Wallet pass `wallet-pass` | component | 37 | reviewed | `wallet-card-stack` | 0 of 3 | Ticket or card kept in the phone's wallet |
 | Ad setup `ad-setup` | page | 36 | mapped |  | 0 of 0 | Where ads show, for whom and for how much |
 | Assignment page `assignment-page` | page | 36 | reviewed | `course-home-pages` | 1 of 2 | What to do, until when, and hand it in |
-| Call history `call-history` | page | 36 | mapped |  | 0 of 2 | See missed and past calls and call back |
+| Call history `call-history` | page | 36 | built | `call-recordings` | 3 of 3 | See missed and past calls and call back |
 | Community rules and join questions `community-guidelines` | flow | 36 | mapped |  | 0 of 3 | Agree to the rules before joining or posting |
 | Messages from the contact form `contact-form-inbox` | page | 36 | mapped |  | 0 of 0 | Read and answer what visitors sent from the site |
 | File request link `file-request-link` | flow | 36 | mapped |  | 0 of 3 | Let someone without an account send you files |
@@ -316,7 +316,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Link to a heading `heading-anchor-link` | element | 36 | mapped |  | 0 of 5 | Copy the address of one part of a page |
 | Location in a message `location-message` | component | 36 | mapped |  | 0 of 2 | Send where you are, once or live |
 | Online exam `online-exam` | screen | 36 | built | `quizzes` | 1 of 5 | A timed test with nothing to distract |
-| People you may know `people-to-follow` | section | 36 | mapped |  | 0 of 2 | Suggest people with the reason |
+| People you may know `people-to-follow` | section | 36 | built | `author-pages` | 3 of 3 | Suggest people with the reason |
 | Photo albums `photo-albums` | screen | 36 | reviewed | `media-library-pages` | 1 of 4 | Put pictures together and share them |
 | Seasons and episodes `season-episode-picker` | component | 36 | reviewed | `video-pages` `record-pages-on-tv` | 1 of 5 | Pick an episode of a series |
 | Shared files card `shared-files-card` | component | 36 | mapped |  | 0 of 0 | Latest shared files and by whom |

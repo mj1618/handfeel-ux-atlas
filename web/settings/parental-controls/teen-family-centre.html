@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teen account with family centre</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1040px; margin-inline: auto; width: 100%; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-10); align-items: start; } .two > * { min-width: 0; }
+  .ui-list__row { cursor: pointer; } button.ui-list__row { width: 100%; border-inline: 0; border-bottom: 0; background: none; font: inherit; color: inherit; text-align: left; }
+  .never { padding: var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: var(--sp-3); } .never ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .never li { display: flex; gap: var(--sp-2); align-items: center; } .never h2 { font-size: var(--fs-16); line-height: 24px; }
+  .set > * { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h"></h1></div><div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="Show" id="side"><button aria-pressed="true" data-value="you">You see</button><button aria-pressed="false" data-value="ava">Ava sees</button></span></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="root"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="oneh"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="oneh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="oneb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="end"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Stop following Ava’s account?</h2></div><div class="ui-dialog__body"><p>You no longer see who she talks to, and her limits end. Ava is told. To start again she has to say yes.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state;
+let P = [['Jonas Weber', 'JW', 4, 2, '26 December', 1, 6], ['Skye Abernathy-Kowalczyk', 'SA', 2, 1, '23 December', 1, 0], ['Zoe Tran', 'ZT', 3, 7, 'March 2024', 0, 14], ['Isla McKinnon', 'IM', 1, 6, 'March 2024', 0, 14], ['Netball under 16', 'N', 5, 5, 'July 2025', 0, 0, 12], ['Dad', 'D', 6, 4, 'the start', 0, 0]].map(([n, i, c, d, since, nw, mut, grp]) => ({ n, i, c, d, since, nw, mut, grp }));
+if (S === 'quiet-week') P = [];
+let ask = S === 'asks-to-loosen', open = false, ended = false, side = S === 'what-ava-sees' ? 'ava' : 'you', wait = S === 'invited', stranger = false;
+const days = n => n === 7 ? 'every day' : n === 1 ? 'on 1 day' : `on ${n} days`;
+const setSide = v => { side = v; $('side').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+function draw() {
+  const you = side === 'you'; $('side').hidden = wait || ended; $('h').textContent = you ? 'Ava’s week' : 'What Mum and Dad see'; $('lead').textContent = wait || ended ? '' : '21 to 27 December';
+  if (wait || ended) return $('root').innerHTML = `<div class="ui-empty">${ui.art('people')}<h3>${wait ? 'Waiting for Ava' : 'You no longer follow Ava’s account'}</h3><p>${wait ? 'You asked today at 2:40 pm. Nothing is shared until she says yes on her phone. She sees the same list of what you see and what you do not.' : 'Ava has been told. She keeps her account and everything in it.'}</p><div class="ui-empty__actions">${wait ? '<button class="ui-btn" data-d="again">Ask again</button><button class="ui-btn ui-btn--ghost" data-d="cancel">Take it back</button>' : '<button class="ui-btn ui-btn--primary" data-d="invite">Ask Ava to share again</button>'}</div></div>`;
+  $('root').innerHTML = `<div class="two"><div class="ui-stack ui-stack--lg">
+    ${ask && you ? `<div class="ui-card"><div class="ui-card__body ui-stack"><div><h2 class="ui-strong">Ava wants messages from people she does not know</h2><p class="ui-muted">She is under 16, so this needs your yes. “For the band I follow”</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-d="yes">Allow it</button><button class="ui-btn" data-d="no">Keep it off</button></div></div></div>` : ''}
+    <section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>${you ? 'Who Ava talked to' : 'Who you talked to'}</h2></div>${P.length ? `<ul class="ui-list ui-list--flush">${P.map((p, i) => `<li><button class="ui-list__row" data-p="${i}"><span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${p.i}</span><span class="ui-two ui-two--wrap"><span>${p.n}</span><small>${p.grp ? `Group of ${p.grp}, ` : ''}${days(p.d)}</small></span><span class="ui-list__end">${p.nw ? '<span class="ui-badge ui-badge--accent">New friend</span>' : ''}${ui.icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul>` : `<p class="ui-muted">Nobody this week. ${you ? 'Ava' : 'You'} did not write or call in the app.</p>`}</section>
+    <section><div class="ui-heading"><h2>Limits</h2></div><div class="set"><div><span>Time</span><span class="ui-num">${P.length ? '1 h 48 min' : '0 min'} a day, of 3 h</span></div><div><span>Quiet at night</span><span>10 pm to 7 am</span></div><div><span>Messages from strangers</span><span>${stranger ? 'On' : 'Off'}</span></div></div></section></div>
+    <aside class="ui-stack ui-stack--lg"><section class="never"><h2>${you ? 'You never see' : 'They never see'}</h2><ul>${['What is written or said', 'Pictures and videos', 'Searches'].map(t => `<li>${ui.icon('eye-off')}<span>${t}</span></li>`).join('')}</ul><p class="ui-small ui-muted">${you ? 'Ava sees this same page about herself.' : 'This page is the same on their phones.'}</p></section>${you ? '<button class="ui-btn ui-btn--ghost" data-ui-dialog="end">Stop following Ava’s account</button>' : '<button class="ui-btn ui-btn--ghost" data-ui-dialog="end">Stop sharing</button>'}</aside></div>`;
+}
+$('side').addEventListener('ui:change', e => { side = e.detail.value; draw(); });
+function person(i, by) { const p = P[i]; $('oneh').textContent = p.n; $('oneb').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>${p.grp ? 'In the group' : 'Friends'} since</dt><dd>${p.since}</dd></div>${p.grp ? `<div><dt>People</dt><dd>${p.grp}</dd></div>` : p.n === 'Dad' ? '' : `<div><dt>Friends in common</dt><dd>${p.mut || 'None'}</dd></div>`}<div><dt>Wrote</dt><dd>${days(p.d)}</dd></div></dl><p>${side === 'you' ? (p.nw && !p.mut ? 'Nobody else Ava knows is a friend of this person. Ask her how they met.' : 'What they wrote stays between them.') : 'What you wrote stays between you.'}</p>`; ui.open('one', by); }
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-p]'); if (r) return person(+r.dataset.p, r); const d = e.target.closest('[data-d]')?.dataset.d; if (!d) return;
+  if (d === 'yes' || d === 'no') { ask = false; stranger = d === 'yes'; draw(); ui.toast(d === 'yes' ? 'Ava can get messages from anyone' : 'It stays off. Ava is told', { action: 'Undo', onAction() { ask = true; stranger = false; draw(); } }); }
+  if (d === 'again') ui.toast('Ava has been asked again'); if (d === 'cancel') { wait = false; ended = true; draw(); } if (d === 'invite') { ended = false; wait = true; draw(); }
+});
+$('end').addEventListener('close', () => { if ($('end').returnValue === 'stop') { ended = true; setSide('you'); draw(); } });
+setSide(side); draw(); if (S === 'person-open') addEventListener('load', () => person(1));
+</script>
+</body>
+</html>

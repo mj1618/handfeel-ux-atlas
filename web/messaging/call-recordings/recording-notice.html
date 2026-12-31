@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording notice with a red mark</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .call { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; height: 100dvh; min-height: 560px; padding: 16px 24px; } .call header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 40px; } .call h1 { margin: 0; font-size: var(--fs-16); }
+  .stage { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 12px; min-height: 0; } .face { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 14px; background: color-mix(in oklab, var(--tone) 16%, var(--surface)); } .face > svg.person { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .face__name { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 4px 10px; border-radius: 14px; overflow: hidden; background: var(--surface); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+  .ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .ctl .ui-btn { min-height: 44px; }
+  .rec { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--bad); border-radius: 18px; background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--text); font: inherit; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+  .ask { position: absolute; left: 50%; top: 50%; z-index: 2; width: min(440px, calc(100% - 24px)); max-height: 100%; overflow: auto; transform: translate(-50%, -50%); display: grid; gap: 16px; padding: 24px; border-radius: 14px; background: var(--surface-float); box-shadow: var(--shadow); } .ask h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: var(--fs-20); line-height: 28px; } .ask p { margin: 0; } .ask .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gone { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 100dvh; padding: 24px; text-align: center; } .gone h1 { margin: 0; font-size: var(--fs-24); } .gone p { margin: 0; max-width: 46ch; color: var(--text-muted); }
+  @media (max-width: 640px) { .call { padding: 12px; gap: 12px; min-height: 0; } .ask { padding: 20px 16px; } .ask .acts .ui-btn { flex: 1 1 auto; } }
+  .bot { display: grid; place-content: center; justify-items: center; gap: 10px; background: var(--surface-2); text-align: center; padding: 12px 12px 44px; } .bot .rec { cursor: default; } .stage.is-five .face:first-child { grid-row: span 1; }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="call" id="call"><header><button class="rec" id="mark" data-ui-popover="facts"><span class="dot"></span><span id="mt">Recording</span></button><h1>Weekly order review</h1><span class="ui-small ui-muted" id="say" role="status"></span></header>
+  <section class="stage" id="stage" aria-label="People in the call"></section>
+  <div class="ctl" role="toolbar" aria-label="Call"><button class="ui-btn" id="mic"></button><button class="ui-btn" id="cam"></button><button class="ui-btn ui-btn--danger-quiet" id="leave"><i data-ui-icon="logout"></i>Leave</button></div></main>
+<div class="ui-popover ui-popover--sheet" id="facts" popover><div class="ui-stack" style="max-width:300px"><b id="fh"></b><p class="ui-small" style="margin:0" id="fp"></p><button class="ui-btn" id="stop2">Ask Priya to stop</button></div></div>
+<main class="gone" id="gone" hidden><h1 tabindex="-1" id="gh">You left the call</h1><p id="gp"></p><button class="ui-btn" id="again">Join again</button></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', tone: 1 }, colleen: { name: 'Colleen Marchetti', tone: 4 }, tom: { name: 'Tom Halvorsen', tone: 3 }, priya: { name: 'Priya Raghunathan', tone: 5 } };
+const HAIR = { me: '<path d="M126 84c0-30 16-46 38-46s38 16 38 46v34c0 10-10 12-12 2V92c-14-2-30-8-38-18-4 10-8 16-14 20v28c-2 8-12 6-12-4z"/>', colleen: '<path d="M128 82c-2-28 14-44 36-44s38 14 36 44c-4-10-10-18-18-22-14 8-34 8-44 2-6 6-8 12-10 20z"/><circle cx="164" cy="34" r="12"/>', tom: '<path d="M130 80c-4-24 10-40 34-40 26 0 38 18 34 40-4-10-6-14-10-18-16 2-34 0-46-6-6 6-10 14-12 24z"/><path d="M140 104c2 22 12 30 24 30s22-8 24-30c-6 10-14 10-24 10s-18 0-24-10z"/>', priya: '<path d="M128 82c0-30 16-44 36-44s36 14 36 44c4 24 8 44 2 54-10 2-14-2-14-8 6-14 6-32 2-48-14-2-28-10-36-20-4 14-12 20-18 22-2 14-2 32 2 46 0 6-6 10-12 8-6-14 0-34 2-54z"/>' };
+const person = (p, tone = PEOPLE[p].tone) => `<svg class="person" style="--tone: var(--c${tone})" viewBox="0 0 328 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="color-mix(in oklab, var(--tone) 26%, var(--surface))"><rect x="24" y="22" width="62" height="78" rx="4"/><rect x="246" y="60" width="58" height="8" rx="2"/><rect x="254" y="34" width="8" height="26"/><rect x="265" y="28" width="8" height="32"/><rect x="276" y="38" width="8" height="22"/></g><path d="M78 205c2-38 28-52 62-56l24 10 24-10c34 4 60 18 62 56z" fill="color-mix(in oklab, var(--tone) 74%, var(--text))"/><path d="M148 122h32v30l-16 10-16-10z" fill="color-mix(in oklab, var(--tone) 38%, var(--surface))"/><ellipse cx="164" cy="90" rx="32" ry="40" fill="color-mix(in oklab, var(--tone) 48%, var(--surface))"/><g fill="color-mix(in oklab, var(--tone) 50%, var(--text))">${HAIR[p]}</g><g fill="none" stroke="color-mix(in oklab, var(--tone) 40%, var(--text))" stroke-width="2.6" stroke-linecap="round"><path d="M150 90v3M178 90v3M156 110c5 5 11 5 16 0"/></g></svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const tile = (p, extra = '') => `<div class="face" data-who="${p}" style="--tone:var(--c${PEOPLE[p].tone})">${person(p)}<span class="face__name">${p === 'me' ? 'You' : PEOPLE[p].name}</span>${extra}</div>`;
+const bot = ui.state === 'note-taker', S = { ask: !['red-mark', 'stopped', 'note-taker'].includes(ui.state), rec: ui.state !== 'stopped', mic: true, cam: true, bot, pause: false, asked: false, t: 42 }; let timer;
+const NAME = () => S.bot ? 'Priya’s note taker is recording' : 'Priya is recording this call';
+const FACTS = 'Picture, sound and what is said in writing. Only the people in this call can open it. It is deleted after 90 days.';
+function draw(focus) { const q = $('.ask'); q?.remove(); const off = S.ask ? '<span class="face__name" style="bottom:auto;top:10px">Not recorded yet</span>' : '';
+  $('#stage').innerHTML = `${tile('priya')}${bot ? (S.bot ? `<div class="face bot"><span style="color:var(--text-muted)">${icon('edit')}</span><span class="rec"><span class="dot"></span>${S.pause ? 'Paused' : 'Recording'}</span><span class="face__name">Priya’s note taker</span><button class="ui-btn ui-btn--ghost ui-btn--icon" style="position:absolute;right:6px;top:6px" data-ui-menu="botm" data-ui-align="end" aria-label="More for the note taker">${icon('more')}</button></div>` : '') : tile('tom')}${tile('colleen')}${tile('me', off)}`;
+  $('#mark').hidden = !S.rec; $('#mark').setAttribute('aria-label', 'Recording. Show who records and why'); $('#fh').textContent = NAME(); $('#fp').textContent = FACTS; $('#stop2').textContent = S.bot ? 'Remove the note taker' : S.asked ? 'Priya has been asked' : 'Ask Priya to stop'; $('#stop2').disabled = S.asked;
+  const M = S.mic && !S.ask, C = S.cam && !S.ask; $('#mic').innerHTML = `${icon('mic')}${M ? 'Mute' : 'Unmute'}`; $('#cam').innerHTML = `${icon('video')}${C ? 'Stop video' : 'Start video'}`; $('#mic').disabled = $('#cam').disabled = S.ask;
+  if (S.ask) { $('#stage').insertAdjacentHTML('beforeend', `<section class="ask" role="alertdialog" aria-labelledby="ah" aria-describedby="ap"><h2 id="ah"><span class="dot"></span>${NAME()}</h2><p id="ap">${FACTS}</p><p class="ui-small ui-muted">You are muted until you choose.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="stay">Stay in the call</button><button class="ui-btn ui-btn--lg" data-a="leave">Leave</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-a="ask">Ask Priya to stop</button></div></section>`); if (focus) $('.ask .ui-btn').focus(); } }
+const time = () => { if (S.rec) $('#mt').textContent = S.pause ? 'Recording paused' : `Recording ${clock(S.t)}`; }; setInterval(() => { if (S.rec && !S.pause && !hf?.paused) { S.t++; time(); } }, 1000);
+function end(why) { S.rec = false; S.ask = false; S.asked = false; ui.hide($('#facts')); draw(); $('#say').textContent = why; }
+function ask() { S.asked = true; S.ask = false; ui.hide($('#facts')); draw(); $('#mic').focus(); $('#say').textContent = 'Priya sees that you asked'; clearTimeout(timer); timer = setTimeout(() => { if (S.rec) end('Priya stopped the recording'); }, 3000); }
+function leave() { clearTimeout(timer); const un = S.ask; $('#call').hidden = true; $('#gone').hidden = false; $('#gp').textContent = un ? 'You were not recorded. Priya can tell you afterwards what was decided.' : S.rec ? 'You are recorded up to this moment. Priya can send you the recording.' : ''; $('#gh').focus(); }
+$('#stage').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'stay') { S.ask = false; draw(); $('#mic').focus(); ui.say('The call is being recorded'); } if (a === 'leave') leave(); if (a === 'ask') ask(); });
+$('#mic').onclick = () => { S.mic = !S.mic; draw(); }; $('#cam').onclick = () => { S.cam = !S.cam; draw(); }; $('#leave').onclick = leave; $('#stop2').onclick = () => { if (S.bot) out(); else ask(); }; $('#again').onclick = () => { $('#gone').hidden = true; $('#call').hidden = false; S.ask = S.rec; draw(true); };
+function out() { S.bot = false; end('You removed the note taker. Nothing is recorded now.'); $('#mic').focus(); }
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="botm" popover><button class="ui-menu__item" id="bp"><span>Pause the note taker</span></button><button class="ui-menu__item ui-menu__item--danger" id="bo"><span>Remove from the call</span></button></div>`);
+$('#bp').onclick = () => { ui.hide($('#botm')); S.pause = !S.pause; $('#bp').textContent = S.pause ? 'Let it go on' : 'Pause the note taker'; draw(); time(); $('#say').textContent = S.pause ? 'Everybody sees that you paused it' : ''; }; $('#bo').onclick = () => { ui.hide($('#botm')); out(); };
+draw(); time(); if (ui.state === 'stopped') $('#say').textContent = 'Priya stopped the recording';
+</script>
+</body>
+</html>

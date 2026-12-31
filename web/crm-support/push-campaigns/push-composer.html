@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push composer with phone preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1080px; margin-inline: auto; width: 100%; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-12); align-items: start; }
+  .two > * { min-width: 0; }
+  .form { display: grid; gap: var(--sp-5); max-width: 520px; }
+  .ui-label { display: flex; } .ui-label .n { margin-left: auto; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .ui-textarea { min-height: 84px; max-height: 200px; field-sizing: content; }
+  .form .ui-segment { justify-self: start; }
+  .when { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .pic { display: flex; align-items: center; gap: var(--sp-3); }
+  .pic .thumb { width: 72px; height: 44px; border-radius: var(--r-md); overflow: hidden; flex: none; }
+  .thumb svg, .thumb img, .note__pic svg, .note__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--sp-2); }
+  .pics button { padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: none; cursor: pointer; aspect-ratio: 8/5; }
+  .side { display: grid; gap: var(--sp-3); justify-items: center; position: sticky; top: var(--sp-6); }
+  .phone { width: 364px; max-width: 100%; height: 600px; border: 9px solid var(--strong); border-radius: 44px; background: color-mix(in oklab, var(--accent) 18%, var(--surface-2)); color: var(--text); overflow: hidden; display: flex; flex-direction: column; }
+  .clock { text-align: center; padding: 48px 0 34px; } .clock b { display: block; font-size: 64px; line-height: 68px; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .clock span { font-size: 15px; line-height: 22px; }
+  .note { display: block; width: auto; margin: 0 10px; padding: 12px 14px; border: 0; border-radius: 18px; background: var(--surface-float); color: var(--text); text-align: left; font: inherit; font-size: 14px; line-height: 19px; cursor: pointer; }
+  .note__row { display: flex; gap: 10px; align-items: flex-start; } .note__row > div { flex: 1; min-width: 0; }
+  .note__app { display: flex; gap: 8px; font-size: 12px; line-height: 17px; color: var(--text-muted); } .note__app time { margin-left: auto; }
+  .note b, .note p { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .note b { -webkit-line-clamp: 1; font-weight: var(--fw-strong); } .note p { -webkit-line-clamp: 3; }
+  .is-android .note p { -webkit-line-clamp: 1; } .is-android .note { border-radius: 24px; }
+  .is-open .note b, .is-open .note p { -webkit-line-clamp: 12; }
+  .note__pic { margin-top: 10px; border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; } .phone:not(.is-open) .note__pic { width: 38px; height: 38px; margin: 0; flex: none; aspect-ratio: auto; border-radius: 6px; } 
+  .is-blank { color: var(--text-muted); }
+  .cut { min-height: 40px; text-align: center; max-width: 320px; }
+  .sent { max-width: 520px; display: grid; gap: var(--sp-5); }
+  .foot { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .form { max-width: none; }
+    .side { order: -1; position: static; margin-inline: calc(-1 * var(--sp-4)); justify-items: stretch; text-align: center; padding-bottom: 0; }
+    .phone { width: auto; height: auto; border: 0; border-radius: 0; padding: 16px 6px; } .clock { display: none; }
+    .side .ui-segment { justify-self: center; } .cut { min-height: 0; justify-self: center; }
+    .foot .ui-btn--primary { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h">New push message</h1></div></header>
+  <div class="two">
+    <form class="form" id="form" novalidate>
+      <div id="top"></div>
+      <div class="ui-field"><label class="ui-label" for="title">Title <span class="ui-label__hint n" id="tn"></span></label>
+        <input class="ui-input" id="title" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="body">Message <span class="ui-label__hint n" id="bn"></span></label>
+        <textarea class="ui-textarea" id="body"></textarea></div>
+      <div class="ui-field"><span class="ui-label" id="picl">Picture <span class="ui-label__hint">&nbsp;Optional</span></span>
+        <div class="pic" id="pic"></div></div>
+      <div class="ui-field"><label class="ui-label" for="opens">Opens</label><span class="ui-select"><select id="opens"><option>Card payments</option><option>Home</option><option>Invoices</option><option>What is new</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="who">Send to</label><span class="ui-select"><select id="who" aria-describedby="whoh"></select></span><p class="ui-help" id="whoh"></p></div>
+      <div class="ui-field"><span class="ui-label" id="whenl">When</span>
+        <span class="ui-segment" role="group" aria-labelledby="whenl" id="when"><button type="button" aria-pressed="true" data-value="now">Now</button><button type="button" aria-pressed="false" data-value="later">Later</button></span></div>
+      <div class="when" id="later" hidden>
+        <div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="dayb"><input class="ui-input" id="day" data-value="2027-01-04" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="at">Time, where each person is</label><div class="ui-combo" data-ui-time="30" id="atb"><div class="ui-control"><input class="ui-input" id="at" data-value="10:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      </div>
+      <p class="ui-error" id="night" hidden><i data-ui-icon="moon sm"></i><span>Most people are asleep then. Between 8 am and 8 pm is better.</span></p>
+      <p class="ui-error" id="err" role="alert" hidden></p>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button><button class="ui-btn ui-btn--lg" type="button" id="test">Send me a test</button></div>
+    </form>
+    <section class="sent" id="sent" hidden></section>
+    <div class="side">
+      <div class="phone" id="phone"><div class="clock"><b id="ct">2:40</b><span id="cd"></span></div>
+        <button class="note" type="button" id="note" aria-expanded="false" aria-label="Preview of the message. Press to open or close it"></button></div>
+      <span class="ui-segment" role="group" aria-label="Preview on" id="os"><button type="button" aria-pressed="true" data-value="iphone">iPhone</button><button type="button" aria-pressed="false" data-value="android">Android</button></span>
+      <p class="ui-small ui-muted cut" id="cut" role="status"></p>
+    </div>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pick" popover aria-label="Choose a picture"><div class="ui-stack ui-stack--sm"><div class="pics" id="pics"></div><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Upload a picture</b><input type="file" accept="image/*" id="file" aria-label="Upload a picture"></label></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sureh"></h2></div><div class="ui-dialog__body"><p id="surep"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--primary" id="go"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, nf = n => n.toLocaleString('en-AU');
+const AUD = [['Everyone', 8412, 5960], ['Owners', 4540, 3480], ['Team and Business plans', 4242, 3110], ['Not opened the app for 30 days', 1130, 740], ['Business plan, staff only', 662, 0]];
+const svg = inner => `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">${inner}</svg>`;
+const bg = c => `<rect width="160" height="90" style="fill:color-mix(in oklab, var(--${c}) 30%, var(--surface))"/>`;
+const PICS = [
+  ['Phone and card', svg(bg('c1') + '<rect x="62" y="10" width="40" height="76" rx="7" style="fill:var(--strong)"/><rect x="65" y="14" width="34" height="68" rx="4" style="fill:var(--surface)"/><circle cx="82" cy="40" r="10" style="fill:var(--c1)"/><path d="m77 40 4 4 7-8" fill="none" stroke-width="2.5" style="stroke:var(--surface)"/><rect x="72" y="58" width="20" height="4" rx="2" style="fill:var(--line-press)"/><g transform="rotate(-14 118 48)"><rect x="96" y="34" width="46" height="29" rx="4" style="fill:var(--c2)"/><rect x="96" y="41" width="46" height="6" style="fill:var(--strong)"/></g>')],
+  ['Invoice', svg(bg('c3') + '<rect x="54" y="12" width="52" height="84" rx="4" style="fill:var(--surface)"/><g style="fill:var(--line-press)"><rect x="62" y="22" width="22" height="5" rx="2"/><rect x="62" y="36" width="36" height="3"/><rect x="62" y="44" width="36" height="3"/><rect x="62" y="52" width="36" height="3"/></g><rect x="78" y="64" width="20" height="8" rx="2" style="fill:var(--c3)"/>')],
+  ['Calendar', svg(bg('c2') + '<rect x="50" y="18" width="60" height="58" rx="5" style="fill:var(--surface)"/><path d="M50 23a5 5 0 0 1 5-5h50a5 5 0 0 1 5 5v9H50z" style="fill:var(--c2)"/><g style="fill:var(--line-press)">' + [0,1,2,3].map(x => [0,1,2].map(y => `<rect x="${57+x*13}" y="${39+y*12}" width="8" height="7" rx="1.5"/>`).join('')).join('') + '</g>')]
+];
+let pic = S === 'with-picture' ? PICS[0] : null, sentAt;
+$('title').value = S === 'empty' ? '' : S === 'too-long' ? 'You can now take card payments on your phone, without a reader' : 'Take card payments on your phone';
+$('body').value = S === 'empty' ? '' : S === 'too-long' ? 'Hold the customer’s card to the back of your phone and the invoice is marked as paid straight away. There is nothing to buy or to connect. The fee is 1.6% for each payment, and the money is in your bank account the next working day. Open an invoice to try it.' : 'Hold a card to your phone and the invoice is paid. No reader needed.';
+$('who').innerHTML = AUD.map((a, i) => `<option value="${i}">${a[0]}</option>`).join('');
+if (S === 'nobody') $('who').value = 4;
+if (['scheduled', 'night'].includes(S)) { $('when').querySelector('[data-value=now]').setAttribute('aria-pressed', false); $('when').querySelector('[data-value=later]').setAttribute('aria-pressed', true); if (S === 'night') $('at').dataset.value = '11:30 pm'; }
+if (['with-picture'].includes(S)) $('phone').classList.add('is-open');
+
+const isLater = () => $('when').querySelector('[data-value=later]').getAttribute('aria-pressed') === 'true';
+const reach = () => AUD[$('who').value];
+/* the parts of the preview are made once and only their text changes */
+$('note').innerHTML = `<div class="note__app"><span>Pellrowe</span><time>now</time></div><div class="note__row"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span><div><b id="pt"></b><p id="pb"></p></div><div class="note__pic" id="pp" hidden></div></div>`;
+$('note').querySelectorAll('.note__row > div')[0].style.flex = 1;
+function drawPic() {
+  const has = !!pic;
+  $('pic').innerHTML = has ? `<span class="thumb">${pic[1]}</span><button class="ui-btn" type="button" data-ui-popover="pick">Change</button><button class="ui-btn ui-btn--ghost" type="button" id="nopic">Remove</button>` : `<button class="ui-btn" type="button" data-ui-popover="pick"><i data-ui-icon="image"></i>Add a picture</button>`;
+  $('pp').hidden = !has; $('pp').innerHTML = has ? pic[1] : '';
+  if (has) $('nopic').onclick = () => { pic = null; drawPic(); draw(); $('pic').querySelector('button').focus(); };
+  place();
+}
+function place() { const open = $('phone').classList.contains('is-open'), row = $('note').querySelector('.note__row'); if (open) $('note').append($('pp')); else row.append($('pp')); $('note').setAttribute('aria-expanded', open); }
+function draw() {
+  const t = $('title').value.trim(), b = $('body').value.trim(), [, all, on] = reach(), later = isLater();
+  $('pt').textContent = t || 'Title'; $('pt').classList.toggle('is-blank', !t); $('pb').textContent = b || 'Message'; $('pb').classList.toggle('is-blank', !b);
+  $('tn').textContent = t.length > 40 ? `${t.length}, best under 40` : t.length || ''; $('bn').textContent = b.length > 120 ? `${b.length}, best under 120` : b.length || '';
+  $('whoh').textContent = on ? `${nf(on)} of ${nf(all)} have notifications turned on.` : `None of these ${nf(all)} people have notifications turned on.`;
+  $('later').hidden = !later;
+  $('send').textContent = !on ? 'Send' : later ? `Schedule for ${nf(on)} people` : `Send to ${nf(on)} people`;
+  const m = ($('at').value || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)/i), h = m && (m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)); $('night').hidden = !(later && m && (h < 8 || h >= 20));
+  const d = later && $('dayb').uiValue ? ui.date.fromIso($('dayb').uiValue) : ui.date.today(); $('cd').textContent = d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }); $('ct').textContent = later && m ? `${m[1]}:${m[2] || '00'}` : '2:40';
+  cut();
+}
+function cut() {
+  const open = $('phone').classList.contains('is-open'), over = el => el.scrollHeight > el.clientHeight + 1, t = over($('pt')), b = over($('pb'));
+  $('cut').textContent = !$('title').value.trim() && !$('body').value.trim() ? 'Your words show here as you type.' : open ? 'Opened. Press it again to close it.' : t || b ? `The end of the ${t && b ? 'title and the message' : t ? 'title' : 'message'} is cut off until people open it.` : 'Everything can be read without opening it.';
+}
+const fail = (msg, el) => { $('err').hidden = !msg; if (msg) { $('err').innerHTML = `${ui.icon('alert', 'sm')}<span>${msg}</span>`; el?.focus(); } };
+$('title').oninput = $('body').oninput = () => { fail(''); draw(); };
+$('who').onchange = () => { fail(''); draw(); };
+$('when').addEventListener('ui:change', draw); $('atb').addEventListener('ui:change', draw); $('dayb').addEventListener('ui:change', draw); $('at').addEventListener('change', draw);
+$('os').addEventListener('ui:change', e => { $('phone').classList.toggle('is-android', e.detail.value === 'android'); draw(); });
+$('note').onclick = () => { $('phone').classList.toggle('is-open'); place(); cut(); };
+$('pics').innerHTML = PICS.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p[0]}">${p[1]}</button>`).join('');
+const chosen = p => { pic = p; $('phone').classList.add('is-open'); drawPic(); draw(); ui.hide($('pick')); };
+$('pics').onclick = e => { const b = e.target.closest('button'); if (b) chosen(PICS[b.dataset.i]); };
+$('file').onchange = () => { const f = $('file').files[0]; if (f) chosen([f.name, `<img alt="" src="${URL.createObjectURL(f)}">`]); $('file').value = ''; };
+$('test').onclick = () => $('title').value.trim() && $('body').value.trim() ? ui.toast('Test sent to your phone, Priya’s iPhone') : need();
+function need() { const t = $('title').value.trim(); fail(t ? 'Write the message first.' : 'Write a title first.', t ? $('body') : $('title')); return false; }
+$('form').onsubmit = e => {
+  e.preventDefault(); const [name, , on] = reach();
+  if (!$('title').value.trim() || !$('body').value.trim()) return need();
+  if (!on) return fail('Nobody would get this. Choose other people, or write a notice inside the app.', $('who'));
+  const day = $('dayb').uiValue, time = $('at').value;
+  if (isLater() && (!day || $('at').getAttribute('aria-invalid') === 'true' || !time)) return fail('Choose a day and a time.', $('day'));
+  $('sureh').textContent = isLater() ? `Schedule for ${nf(on)} people?` : `Send to ${nf(on)} people now?`;
+  $('surep').textContent = isLater() ? `${name}, on ${ui.date.text(ui.date.fromIso(day))} at ${time} where each person is. You can stop it until then.` : `${name}. A push message cannot be taken back.`;
+  $('go').textContent = isLater() ? 'Schedule' : 'Send now'; ui.open('sure', $('send'));
+};
+$('go').onclick = () => { ui.close('sure'); if (S === 'failed') return fail('Not sent to anybody: the push certificate ran out on 27 December. <a class="ui-link" href="#x">Renew it</a>, then send again.', $('send')); done(false); };
+function done(quiet) {
+  const [name, , on] = reach(), later = isLater(); $('form').hidden = true; $('sent').hidden = false; $('h').textContent = later ? 'Scheduled' : 'Sent';
+  $('sent').innerHTML = later ? `<p>${name}, ${nf(on)} people. It goes out on ${ui.date.text(ui.date.fromIso($('dayb').uiValue || '2027-01-04'))} at ${ui.escape($('at').value)}, where each person is.</p><div class="foot"><button class="ui-btn" id="back">Stop and edit</button></div>`
+    : `<p>To ${name.toLowerCase()}, today at 2:40 pm.</p><dl class="ui-stats"><div class="ui-stat"><dt>Arrived</dt><dd id="arr" class="ui-num">0</dd></div><div class="ui-stat"><dt>Opened</dt><dd id="ope" class="ui-num">0</dd></div></dl><p class="ui-small ui-muted" id="live">Counting. Phones that are off get it within 24 hours.</p><div class="foot"><button class="ui-btn" id="back">Write another</button></div>`;
+  $('back').onclick = () => { $('form').hidden = false; $('sent').hidden = true; $('h').textContent = 'New push message'; if (!later) { $('title').value = $('body').value = ''; pic = null; drawPic(); } draw(); $('title').focus(); };
+  if (!quiet) $('back').focus();
+  if (!later) { const a = Math.round(on * .942), o = Math.round(on * .061); let k = quiet ? 20 : 0; (function tick() { if (!$('arr')) return; $('arr').textContent = nf(Math.round(a * k / 20)); $('ope').textContent = nf(Math.round(o * Math.max(0, k - 8) / 12)); if (k++ < 20) setTimeout(tick, 120); })(); }
+}
+$('phone').parentNode.addEventListener('toggle', draw);
+drawPic(); draw(); queueMicrotask(draw); addEventListener('load', () => { draw(); if (S === 'sent') done(true); if (S === 'failed') fail('Not sent to anybody: the push certificate ran out on 27 December. <a class="ui-link" href="#x">Renew it</a>, then send again.'); if (S === 'nobody') fail('Nobody would get this. Choose other people, or write a notice inside the app.'); });
+addEventListener('resize', cut);
+</script>
+</body>
+</html>

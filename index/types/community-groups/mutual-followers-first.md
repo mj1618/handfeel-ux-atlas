@@ -73,3 +73,5 @@ Follow over the whole width, faces above the sentence, then the same rows.
 
 - [Followers and following in tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/followers-and-following-tabs.md): Two tabs with their numbers. New followers on top, Follow back in the row.
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
+- Alternative to [People you may know, row of cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/people-you-may-know-cards.md) in Author pages: A sideways row of people, each with one reason, a Follow button and a cross to send them away.
+- Alternative to [Pick people to follow at the start](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/pick-people-to-follow.md) in Author pages: One screen of people in groups with boxes to tick, then one button that follows them all.

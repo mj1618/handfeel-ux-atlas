@@ -77,6 +77,7 @@ Still a matrix. Shop names stand upright, columns are 46 px wide, the product na
 - phone: Choose one shop at the top and read a plain list of products. See [Column picker table](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
 - tablet: The same matrix; two fingers scroll both ways while the headings stay.
 - voice: “Which shops have no linen shirts?” answers with names, not with a table.
+- Equivalent to [Vaccination schedule grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccination-schedule-grid.md) in Vaccinations and allergies: Vaccines down, ages across. Each cell says given, overdue or the year it is due.
 
 ## Also consider
 

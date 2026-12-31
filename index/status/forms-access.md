@@ -144,7 +144,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Pair a device `device-pairing` | flow | 37 | built | `device-pairing` | 0 of 8 | Connect a new accessory or gadget by code, camera or nearness |
 | Join two accounts `account-linking` | flow | 36 | mapped |  | 0 of 3 | Bring two sign-ins of one person together, with nothing lost |
 | Get in with an invite code `beta-access` | flow | 36 | mapped |  | 0 of 3 | Open a closed product with a code or as a tester |
-| Child account set-up `child-account` | flow | 36 | mapped |  | 0 of 3 | Make and supervise an account for a child |
+| Child account set-up `child-account` | flow | 36 | built | `parental-controls` | 1 of 3 | Make and supervise an account for a child |
 | Copy of what was sent `copy-of-answers` | component | 36 | built | `form-sent-pages` | 0 of 3 | Keep a record of a sent form |
 | Correct and send again `correct-and-resubmit` | flow | 36 | mapped |  | 1 of 3 | Fix what was refused in a sent form |
 | Submit a post or listing `front-end-submission` | flow | 36 | mapped |  | 0 of 3 | Let visitors send something to be checked before it is shown |

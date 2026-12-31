@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End-of-day report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.stage { max-width: 940px; margin-inline: auto; padding: var(--sp-8); display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.slip { padding: var(--sp-6); max-width: none; width: auto; margin: 0; min-width: 0; display: grid; gap: var(--sp-4); font-variant-numeric: tabular-nums; }
+.slip header { text-align: center; } .slip h1 { font-size: var(--fs-16); line-height: 24px; } .slip header p { font-size: var(--fs-13); color: var(--text-muted); }
+.slip h2 { font-size: var(--fs-14); line-height: 20px; margin-bottom: 4px; }
+.ln { display: grid; gap: 2px; border-top: 1px dashed var(--line-field); padding-top: var(--sp-3); } .ln div { display: flex; justify-content: space-between; gap: var(--sp-4); line-height: 22px; } .ln dd { white-space: nowrap; } .ln .sum { font-weight: var(--fw-strong); } .ln .big { font-size: var(--fs-20); line-height: 30px; font-weight: var(--fw-strong); }
+.side { display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-8); min-width: 0; }
+.side h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
+.side .act { display: grid; gap: var(--sp-3); }
+.dif { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.days { display: flex; align-items: center; gap: var(--sp-1); }
+.jump { display: none; }
+@media (max-width: 860px) { .jump:not([hidden]) { display: block; position: sticky; bottom: 0; margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); background: var(--bg); border-top: 1px solid var(--line); z-index: 1; } .stage { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); gap: var(--sp-5); } .side { position: static; } }
+@media print { .side, .jump { display: none !important; } .stage { display: block; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <article class="ui-paper slip" id="slip" aria-label="Report"></article>
+  <div class="jump ui-noprint" id="jump"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="jb">Count the cash and close</button></div>
+  <aside class="side ui-noprint" aria-label="Close the day"><div class="days"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><span id="dn" class="ui-num" style="min-width:96px;text-align:center"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Day after"><i data-ui-icon="chevron-right"></i></button></div><div id="do" class="act"></div></aside>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, $$$ = n => ui.money(n);
+// ---- One day at a cafe counter, Monday 28 December 2026. Prices hold 10% GST. Same payments in both daily options.
+const KINDS = { card: 'Card', cash: 'Cash', online: 'Online orders', gift: 'Gift card' };
+const PAY = (() => {
+  let seed = 4127; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, cents = n => Math.round(n * 100) / 100, out = [];
+  for (let i = 0, t = 421; t < 976; i++, t += 2 + Math.floor(rnd() * 9)) {
+    const r = rnd(), k = r < .66 ? 'card' : r < .86 ? 'cash' : r < .96 ? 'online' : 'gift', a = cents((3 + Math.floor(rnd() * rnd() * 70)) + [0, .5, .8, .5][Math.floor(rnd() * 4)]);
+    const cash = k === 'cash' ? Math.round(a * 2) / 2 : a;
+    out.push({ no: 3108 + i, t, k, a: cash, tip: (k === 'card' || k === 'online') && rnd() < .22 ? cents(Math.max(1, Math.round(a * .1))) : 0, back: 0 });
+  }
+  [[14, 'card'], [47, 'card'], [30, 'cash']].forEach(([i, k]) => { const p = out.slice(i).find(p => p.k === k && p.a > 5 && !p.back); p.back = p.a; });
+  return out;
+})();
+const clock = t => (Math.floor(t / 60) % 12 || 12) + ':' + String(t % 60).padStart(2, '0') + (t < 720 ? ' am' : ' pm');
+const sum = (a, f) => Math.round(a.reduce((t, x) => t + f(x), 0) * 100) / 100;
+const of = (k, a = PAY) => { const p = a.filter(x => !k || x.k === k), sales = sum(p, x => x.a), tips = sum(p, x => x.tip), back = sum(p, x => x.back); return { p, sales, tips, back, total: Math.round((sales + tips - back) * 100) / 100 }; };
+const FLOAT = 200, PAIDOUT = 24.5;
+const EXPECT = Math.round((FLOAT + of('cash').total - PAIDOUT) * 100) / 100;
+const amount = s => { const t = s.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(t) ? +t : NaN; };
+let nr = 412, closed, day, counted, note, zero, open;
+const A = of(), GST = n => Math.round(n / 11 * 100) / 100, neg = n => n ? $$$(-n) : $$$(0);
+const sun = { sales: 1684.5, back: 12.5, tips: 61, card: 1201.3, cash: 341.7, online: 152, gift: 38, tipsCash: 0 };
+function figures() {
+  if (zero) return { n: 0, sales: 0, back: 0, tips: 0, by: { card: 0, cash: 0, online: 0, gift: 0 }, cashIn: 0, cashBack: 0, out: 0 };
+  if (day) return { n: 118, sales: sun.sales, back: sun.back, tips: sun.tips, by: { card: sun.card, cash: sun.cash, online: sun.online, gift: sun.gift }, cashIn: 341.7, cashBack: 0, out: 0 };
+  return { n: PAY.length, sales: A.sales, back: A.back, tips: A.tips, by: Object.fromEntries(Object.keys(KINDS).map(k => [k, of(k).total])), cashIn: of('cash').sales, cashBack: of('cash').back, out: PAIDOUT };
+}
+const line = (a, b, c = '') => '<div' + (c ? ' class="' + c + '"' : '') + '><dt>' + a + '</dt><dd>' + b + '</dd></div>';
+const exp = f => Math.round((FLOAT + f.cashIn - f.cashBack - f.out) * 100) / 100;
+const diff = f => Math.round((counted - exp(f)) * 100) / 100, diffText = d => d === 0 ? 'Exactly right' : $$$(Math.abs(d)) + (d < 0 ? ' short' : ' over');
+function slip() {
+  const f = figures(), net = f.sales - f.back, shut = closed || day;
+  $('#slip').innerHTML = '<header><h1>Bellbird Cafe</h1><p>' + (day ? 'Sunday 27' : 'Monday 28') + ' December 2026. Front counter</p><p>' + (shut ? 'Report ' + (day ? 411 : nr) + ', closed ' + (day ? '3:40 pm' : '4:32 pm') + ' by Malik Osei' : 'Not closed yet. Up to 4:30 pm') + '</p></header>' +
+    '<dl class="ln">' + line('Sales, ' + f.n + ' payments', $$$(f.sales)) + line('Refunds', neg(f.back)) + line('Net sales', $$$(net), 'big') + line('GST in it', $$$(GST(net))) + '</dl>' +
+    '<section class="ln" style="display:block"><h2>How people paid</h2><dl>' + Object.keys(KINDS).map(k => line(KINDS[k], $$$(f.by[k]))).join('') + line('Tips in it', $$$(f.tips)) + line('All money taken', $$$(net + f.tips), 'sum') + '</dl></section>' +
+    '<section class="ln" style="display:block"><h2>Cash drawer</h2><dl>' + line('At the start', $$$(FLOAT)) + line('Cash sales', $$$(f.cashIn)) + line('Cash refunds', neg(f.cashBack)) + (f.out ? line('Paid out: milk', neg(f.out)) : '') + line('Should be there', $$$(exp(f)), 'sum') + (counted === null ? '' : line('Counted', $$$(counted)) + line('Difference', diffText(diff(f)), 'sum') + (note ? line('Note', esc(note)) : '')) + '</dl></section>';
+}
+function side() {
+  const f = figures(), el = $('#do'); $('#prev').disabled = !!day; $('#next').disabled = !day; $('#dn').textContent = day ? 'Sun 27 Dec' : 'Mon 28 Dec'; $('#jump').hidden = !!(day || closed); $('#jb').textContent = open ? '2 bills are still open' : 'Count the cash and close';
+  if (day || closed) { el.innerHTML = '<h2 id="sh" tabindex="-1">' + (day ? 'Sunday' : 'The day') + ' is closed</h2><p class="ui-muted">' + (diff(f) === 0 ? 'The drawer was exactly right. ' : 'The drawer was ' + diffText(diff(f)) + '. ') + '' + (day ? '' : 'If you open the day again, this report is kept and the next one is number ' + (nr + 1) + '.') + '</p><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="print">' + ui.icon('printer') + 'Print</button><button class="ui-btn ui-btn--lg" data-a="mail">Email to the bookkeeper</button>' + (day ? '' : '<div><button class="ui-btn ui-btn--link" data-a="undo">Open the day again</button></div>'); return; }
+  if (open) { el.innerHTML = '<h2 id="sh" tabindex="-1">2 bills are still open</h2><p class="ui-muted">Close them first, so that they are in today’s report.</p><ul class="ui-list ui-list--flush"><li class="ui-list__row"><span class="ui-two"><span>Table 4</span><small>Since 3:50 pm</small></span><span class="ui-list__end ui-num">$31.50</span></li><li class="ui-list__row"><span class="ui-two"><span>Table 9</span><small>Since 4:05 pm</small></span><span class="ui-list__end ui-num">$18.00</span></li></ul><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="bills">Take payment for them</button><button class="ui-btn ui-btn--lg" data-a="carry">Leave them for tomorrow</button>'; return; }
+  el.innerHTML = '<h2 id="sh" tabindex="-1">Close the day</h2><form class="ui-stack" id="f" novalidate><div class="ui-field"><label class="ui-label" for="c">Cash you counted</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="c" inputmode="decimal" autocomplete="off" aria-describedby="ce"></div><div id="ce" aria-live="polite"></div></div><div class="ui-field" id="nf" hidden><label class="ui-label" for="nt">What happened? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nt" placeholder="Such as wrong change given"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Close the day</button></form><div><button class="ui-btn ui-btn--link" data-a="print">Print it as it is now</button></div>';
+  const c = $('#c'), live = () => { const v = amount(c.value); counted = c.value.trim() && !isNaN(v) ? v : null; c.removeAttribute('aria-invalid'); const d = counted === null ? null : diff(f); $('#nf').hidden = !d; $('#ce').innerHTML = d === null ? '<p class="ui-help">With the ' + $$$(FLOAT) + ' from the start.</p>' : '<p class="dif">' + diffText(d) + '</p>'; slip(); };
+  if (counted !== null) c.value = counted.toFixed(2); live(); $('#nt').value = note; c.addEventListener('input', live); $('#nt').addEventListener('input', e => { note = e.target.value.trim(); slip(); });
+  $('#f').addEventListener('submit', e => { e.preventDefault(); if (counted === null) { c.setAttribute('aria-invalid', 'true'); $('#ce').innerHTML = '<p class="ui-error">' + ui.icon('alert', 'sm') + '<span>' + (c.value.trim() ? 'Write an amount, such as 482.50' : 'Count the cash in the drawer and write it here') + '</span></p>'; return c.focus(); } closed = true; draw(true); });
+}
+function draw(focus) { slip(); side(); if (focus) { ui.settle($('#do')); $('#sh').focus(); } }
+$('#prev').addEventListener('click', () => { keep = [counted, note]; day = 1; counted = 541.7; note = ''; draw(); $('#next').focus(); });
+$('#next').addEventListener('click', () => { day = 0; [counted, note] = keep; draw(); $('#prev').focus(); });
+let keep = [null, ''];
+$('#jb').addEventListener('click', () => { const t = $('#c') || $('#sh'); $('.side').scrollIntoView({ block: 'start' }); t.focus({ preventScroll: true }); });
+$('#do').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'print') { try { print(); } catch { /* a frame may not print */ } } if (a === 'mail') ui.toast('Report sent to books@bellbird.example'); if (a === 'undo') { closed = false; nr++; draw(true); }
+  if (a === 'bills') ui.toast('Opens Table 4'); if (a === 'carry') { open = false; draw(true); ui.toast('Both bills stay open and count tomorrow', { action: 'Undo', onAction() { open = true; draw(true); } }); } });
+document.addEventListener('ui:state', () => { const s = ui.state; closed = s === 'closed'; zero = s === 'no-sales'; open = s === 'open-bills'; day = 0; note = ''; counted = s === 'cash-short' ? EXPECT - 5 : closed ? EXPECT : null; draw(); });
+</script>
+</body>
+</html>

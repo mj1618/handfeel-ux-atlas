@@ -79,3 +79,4 @@ Field and button in one row, the result under it, its buttons full width.
 - [Promo code field](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets/promo-code-field.md) in Shopping carts: A quiet link opens the field, which says what the code took off or exactly why not.
 - [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 - [Seat pool](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences/seat-pool.md) in Seats and licences: Seats bought, in use and free on top; give or take back a seat in each row below.
+- Alternative to [Licence key field](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys/licence-key-field.md) in Licence keys and activation: Paste the key from your receipt and press Activate; mistakes are named group by group.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time limits per app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 760px; margin-inline: auto; width: 100%; }
+  .app { display: grid; grid-template-columns: 40px minmax(0, 1fr) 168px; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .app:last-child { border-bottom: 1px solid var(--line); } .list { list-style: none; margin: 0; padding: 0; }
+  .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in oklab, var(--c) 22%, var(--surface)); color: var(--text); }
+  .mid { display: grid; gap: 6px; min-width: 0; } .mid .ui-spread { gap: 2px var(--sp-3); } .mid b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .app > .ui-btn { justify-content: space-between; width: 100%; }
+  .want { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--wash-accent); } .want .ui-row { flex-wrap: wrap; }
+  @media (max-width: 640px) { .app { grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--sp-3); } .app > .ui-btn { width: 124px; } .ad { display: none; } .want { grid-template-columns: 40px minmax(0, 1fr); } .want .ui-row { grid-column: 1 / -1; } .want .ui-row .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Apps on Leo’s tablet</h1></div></header>
+  <div id="want"></div>
+  <div class="ui-control" id="findc" hidden><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find an app" placeholder="Find an app"></div>
+  <div id="root" class="ui-stack ui-stack--lg"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="lim" popover aria-label="Limit"></div>
+<script>
+const $ = id => document.getElementById(id), S = ui.state;
+const hm = m => { const h = Math.floor(m / 60), r = m % 60; return [h && `${h} h`, (r || !h) && `${r} min`].filter(Boolean).join(' '); };
+let A = [['Block Builder', 'grid', 1, 70, 90], ['Short Clips', 'video', 6, 30, 30], ['Race Club', 'flag', 2, 15, 45], ['Web browser', 'globe', 3, 10, 60], ['Class Chat', 'chat', 4, 12, 'always'], ['Story Time', 'bookmark', 5, 25, 'always'], ['Maths Practice', 'percent', 1, 0, 'always'], ['Monster Arena', 'bolt', 6, 0, 'no']].map(([n, i, c, u, l]) => ({ n, i, c, u, l }));
+if (S === 'many-apps') 'Camera,Photos,Music,Weather,Maps,Piano Lessons,Puzzle Box,Drawing Pad,Football Scores,Bird Spotter,Spelling Game,Clock,Notes,Recipes for Kids,Calculator,Stop Motion Studio for Beginners,Radio,Chess,Planets,Swim Timer'.split(',').forEach((n, i) => A.push({ n, i: 'apps', c: i % 6 + 1, u: 0, l: i % 3 ? 'always' : 60 }));
+if (S === 'no-apps') A = [];
+let want = S === 'new-app' ? { n: 'Pixel Pets', i: 'heart', c: 2, u: 0, l: 30 } : null, open = null;
+const TIMES = [15, 30, 45, 60, 90, 120];
+const words = l => l === 'always' ? 'Always' : l === 'no' ? 'Blocked' : `${hm(l)} a day`;
+function row(a) { const up = typeof a.l === 'number' && a.u >= a.l; return `<li class="app"><span class="ic" style="--c:var(--c${a.c})">${ui.icon(a.i)}</span><div class="mid"><div class="ui-spread"><b>${ui.escape(a.n)}</b><span class="ui-small ui-muted ui-num">${a.l === 'no' ? '' : up ? 'Used up' : a.u ? `${hm(a.u)} today` : ''}</span></div>${typeof a.l === 'number' ? `<progress class="ui-progress" max="${a.l}" value="${a.u}" aria-label="${ui.escape(a.n)}, used today"></progress>` : ''}</div><button class="ui-btn" data-ui-menu="lim" data-ui-align="end" data-a="${ui.escape(a.n)}" aria-label="${ui.escape(a.n)}: ${words(a.l)}. Change"><span>${words(a.l).replace(' a day', '<span class="ad"> a day</span>')}</span>${ui.icon('chevron-down', 'sm')}</button></li>`; }
+function draw() {
+  $('want').innerHTML = want ? `<section class="want" aria-label="New app"><span class="ic" style="--c:var(--c${want.c})">${ui.icon('heart')}</span><div><h2 class="ui-strong">Leo wants ${want.n}</h2><p class="ui-small">A game, rated 8 and up. Free, sells things inside.</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" data-w="yes">Allow 30 min a day</button><button class="ui-btn" data-w="no">Block</button></div></section>` : ''; $('want').hidden = !want;
+  $('findc').hidden = A.length < 12;
+  if (!A.length) return $('root').innerHTML = `<div class="ui-empty"><h3>No apps yet</h3><p>They show here once Leo has signed in on his tablet.</p></div>`;
+  const q = $('find').value, hit = A.filter(a => ui.matches(a.n, q)), sort = a => a.sort((x, y) => y.u - x.u || x.n.localeCompare(y.n));
+  const G = [['With a limit', hit.filter(a => typeof a.l === 'number')], ['Always allowed', hit.filter(a => a.l === 'always')], ['Blocked', hit.filter(a => a.l === 'no')]];
+  $('root').innerHTML = hit.length ? G.filter(g => g[1].length).map(g => `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>${g[0]}</h2></div><ul class="list">${sort(g[1]).map(row).join('')}</ul></section>`).join('') : `<p>No app called “${ui.escape(q)}” on Leo’s tablet.</p>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { open = A.find(a => a.n === b.dataset.a); $('lim').innerHTML = `<div class="ui-menu__label">${ui.escape(open.n)}</div>` + [...TIMES, 'always', 'no'].map((l, i) => `${i === 6 ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" role="menuitemradio" aria-checked="${open.l === l}" data-l="${l}">${ui.icon('check')}<span>${l === 'always' ? 'Always allowed' : words(l)}</span></button>`).join(''); } }, true);
+const again = n => { draw(); [...document.querySelectorAll('[data-a]')].find(b => b.dataset.a === n)?.focus(); };
+$('lim').addEventListener('click', e => { const l = e.target.closest('[data-l]')?.dataset.l; if (!l) return; const a = open, was = a.l, nw = isNaN(l) ? l : +l; ui.hide($('lim')); if (nw === was) return; a.l = nw; again(a.n); ui.toast(`${a.n}: ${nw === 'always' ? 'always allowed' : nw === 'no' ? 'blocked' : words(nw)}`, { action: 'Undo', onAction() { a.l = was; again(a.n); } }); });
+$('want').onclick = e => { const w = e.target.closest('[data-w]')?.dataset.w; if (!w) return; const a = want; a.l = w === 'yes' ? 30 : 'no'; A.push(a); want = null; again(a.n); ui.toast(w === 'yes' ? `Leo can use ${a.n} for 30 minutes a day` : `${a.n} is blocked. Leo is told`, { action: 'Undo', onAction() { A = A.filter(x => x !== a); want = a; draw(); } }); };
+$('find').oninput = draw; draw();
+</script>
+</body>
+</html>

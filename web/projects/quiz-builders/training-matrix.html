@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .mx { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 720px; } .mx th, .mx td { padding: 4px; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .mx thead th { padding: 8px; vertical-align: bottom; font-size: var(--fs-13); font-weight: var(--fw-medium); } .mx thead small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+  .mx th:first-child { width: 220px; position: sticky; left: 0; z-index: 1; background: var(--bg); } .wrap { overflow-x: auto; }
+  .c { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 4px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .c:hover { border-color: var(--line-press); } .c svg { flex: none; }
+  .c--over { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); color: var(--text); font-weight: var(--fw-strong); } .c--soon { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); color: var(--text); font-weight: var(--fw-medium); } .c--open { color: var(--text); border-color: var(--line); } .c--none { color: var(--text-muted); }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 6px; } .key i.k { width: 14px; height: 14px; border-radius: 4px; padding: 0; min-height: 0; } .key .c--open { border: 1px solid var(--line-press); }
+  .cards { display: none; margin: 0; padding: 0; list-style: none; } .cards > li { padding: 14px 0; border-bottom: 1px solid var(--line); } .cards .c { min-height: 48px; justify-content: space-between; font-size: var(--fs-14); } .cards .gaps { display: grid; gap: 6px; margin-top: 10px; } .all { display: flex; align-items: center; gap: 6px; }
+  @media (max-width: 760px) { .wrap { display: none; } .cards { display: block; } .key { display: none; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Training matrix</h1></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Team" id="team"><button aria-pressed="true" data-value="">All</button><button aria-pressed="false" data-value="Shop">Shop</button><button aria-pressed="false" data-value="Warehouse">Warehouse</button><button aria-pressed="false" data-value="Office">Office</button></span><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="gaps"><span>Only people with gaps</span></label></div>
+  <div class="wrap" id="wrap"><table class="mx"><thead id="hd"></thead><tbody id="bd"></tbody></table></div><ul class="cards" id="cards"></ul>
+  <ul class="key" id="key"><li><i class="k c c--over"></i>Overdue</li><li><i class="k c c--soon"></i>Due in 14 days</li><li><i class="k c c--open"></i>Due later</li><li><i data-ui-icon="check sm"></i>Passed, valid to this date</li><li>– Not needed</li></ul>
+  <div class="ui-empty" id="none" hidden><h2 class="ui-title">No gaps here</h2><p>Everybody has passed what they need.</p><div class="ui-empty__actions"><button class="ui-btn" id="showall">Show everybody</button></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="ui-stack" style="min-width:240px" id="pb"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const TODAY = ui.date.today(), iso = ui.date.iso, day = (s) => ui.date.fromIso(s), gap = (s) => Math.round((day(s) - day(iso(TODAY))) / 864e5);
+const date = (s) => { const d = day(s); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === TODAY.getFullYear() ? '' : ` ${d.getFullYear()}`}`; };
+const COURSES = [{ id: 'priv', name: 'Customer privacy basics', short: 'Privacy' }, { id: 'fire', name: 'Fire safety', short: 'Fire safety' }, { id: 'card', name: 'Card payments', short: 'Card payments' }, { id: 'lift', name: 'Lifting safely', short: 'Lifting' }, { id: 'resp', name: 'Respect at work', short: 'Respect' }];
+const STAFF = [['Imogen Keane', 'Office', 1], ['Malik Osei', 'Office', 2], ['Tom Halvorsen', 'Warehouse', 3], ['Priya Raghunathan', 'Shop', 5], ['Daniel Whitlock', 'Warehouse', 4], ['Sofia Lindqvist-Barrington', 'Shop', 6], ['Jae Park', 'Warehouse', 1], ['Rosa Delgado', 'Shop', 2], ['Ahmed Farouk', 'Office', 3], ['Ella Novak', 'Shop', 4]].map(([name, team, tone], id) => ({ id, name, team, tone }));
+/* d = passed on, repeats after a year; o = to do until; - = not needed */
+const REC = `d2026-03-12 d2026-09-02 - - d2026-10-05|o2026-12-14 d2026-09-02 d2026-06-18 - o2027-01-29|d2026-05-20 o2026-12-21 - d2026-08-11 d2026-10-05|d2026-03-12 d2026-09-02 d2026-06-18 - d2026-10-06|d2026-04-01 d2026-09-03 - o2027-01-05 d2026-10-05|d2026-01-08 d2026-09-02 o2027-01-08 - o2027-01-29|o2026-12-07 d2026-09-02 - d2026-08-11 d2026-10-07|d2026-03-15 d2026-09-04 d2026-06-20 - d2026-10-05|d2026-07-07 o2027-01-22 - - d2026-10-05|o2027-01-11 o2027-01-22 o2027-01-11 - o2027-01-29`.split('|').map((r) => r.split(' ').map((c) => (c === '-' ? null : { done: c[0] === 'd' ? c.slice(1) : '', due: c[0] === 'o' ? c.slice(1) : '' })));
+const nextYear = (s) => iso(ui.date.addMonths(day(s), 12));
+/* over, soon (14 days), open, done. A pass that runs out within 30 days is to do again */
+function state(r) { const due = r.due || nextYear(r.done), g = gap(due); if (r.done && !r.due && g > 30) return { k: 'done', due, g }; return { k: g < 0 ? 'over' : g <= 14 ? 'soon' : 'open', due, g, again: !!r.done }; }
+const when = (s) => s.k === 'done' ? `Valid to ${date(s.due)}` : s.g < 0 ? `${-s.g} ${s.g === -1 ? 'day' : 'days'} late` : s.g === 0 ? 'Due today' : `Due in ${s.g} ${s.g === 1 ? 'day' : 'days'}`;
+const face = (p, z = '--sm') => `<span class="ui-avatar ui-avatar${z} ui-avatar--${p.tone}" aria-hidden="true">${p.name.split(/[ -]/).slice(0, 2).map((w) => w[0]).join('')}</span>`;
+let team = '', cell = null; const sent = {};
+if (ui.state === 'no-gaps') REC.forEach((r) => r.forEach((x) => { if (x && state(x).k !== 'done') { x.done = '2026-12-10'; x.due = ''; } }));
+const gapsOf = (p) => REC[p.id].map((x, c) => x && { c, s: state(x) }).filter((x) => x && x.s.k !== 'done').sort((a, b) => a.s.g - b.s.g);
+const label = (x) => { if (!x) return ['none', '–', 'not needed']; const s = state(x); return s.k === 'done' ? ['done', date(s.due), 'passed, valid to'] : [s.k, s.k === 'over' ? `${-s.g} days late` : date(s.due), s.k === 'over' ? 'overdue,' : 'due']; };
+const btn = (p, c) => { const [k, t, say] = label(REC[p.id][c]); return `<button class="c c--${k}" data-p="${p.id}" data-c="${c}" data-ui-popover="pop" aria-label="${p.name}, ${COURSES[c].name}: ${say} ${k === 'none' ? '' : t}">${k === 'done' ? icon('check', 'sm') : ''}${t}</button>`; };
+function draw() { const only = $('#gaps').checked, inTeam = STAFF.filter((p) => !team || p.team === team), P = inTeam.filter((p) => !only || gapsOf(p).length), late = inTeam.filter((p) => gapsOf(p).some((g) => g.s.k === 'over')).length, ok = inTeam.filter((p) => !gapsOf(p).length).length;
+  $('#lead').textContent = `${ok} of ${inTeam.length} people have passed everything they need.${late ? ` ${late} ${late === 1 ? 'is' : 'are'} overdue.` : ''}`;
+  $('#hd').innerHTML = `<tr><th scope="col">Person</th>${COURSES.map((c, i) => { const need = inTeam.filter((p) => REC[p.id][i]), d = need.filter((p) => state(REC[p.id][i]).k === 'done').length; return `<th scope="col">${c.short}<small class="ui-num">${need.length ? `${d} of ${need.length}` : 'Not needed'}</small></th>`; }).join('')}</tr>`;
+  $('#bd').innerHTML = P.map((p) => `<tr><th scope="row"><span class="ui-person">${face(p)}<span class="ui-two"><span>${p.name}</span><small>${p.team}</small></span></span></th>${COURSES.map((_, c) => `<td>${btn(p, c)}</td>`).join('')}</tr>`).join('');
+  $('#cards').innerHTML = P.slice().sort((a, b) => (gapsOf(a)[0]?.s.g ?? 999) - (gapsOf(b)[0]?.s.g ?? 999)).map((p) => { const g = gapsOf(p); return `<li><div class="ui-spread"><span class="ui-person">${face(p)}<span class="ui-two"><span>${p.name}</span><small>${p.team}</small></span></span>${g.length ? '' : `<span class="ui-small ui-muted all">${icon('check', 'sm')}All passed</span>`}</div>${g.length ? `<div class="gaps">${g.map(({ c, s }) => `<button class="c c--${s.k}" data-p="${p.id}" data-c="${c}" data-ui-popover="pop"><span>${COURSES[c].name}</span><span>${when(s)}</span></button>`).join('')}</div>` : ''}</li>`; }).join('');
+  $('#none').hidden = !!P.length; $('#wrap').hidden = $('#cards').hidden = $('#key').hidden = !P.length; }
+function fill() { const [p, c] = cell, P = STAFF[p], x = REC[p][c], s = x && state(x), k = p + '-' + c; $('#pb').innerHTML = `<div><b>${COURSES[c].name}</b><br><span class="ui-muted">${P.name}</span></div><p style="margin:0">${!x ? 'Not needed for this person.' : s.k === 'done' ? `Passed ${date(x.done)}. Must be repeated by ${date(s.due)}.` : `${when(s)}, by ${date(s.due)}.${s.again ? ` Last passed ${date(x.done)}.` : ' Never passed.'}`}</p>${!x ? `<button class="ui-btn" data-a="need">Assign, 30 days</button>` : s.k === 'done' ? '' : `<button class="ui-btn ui-btn--primary" data-a="rem" ${sent[k] ? 'disabled' : ''}>${sent[k] ? 'Reminded today' : 'Send a reminder'}</button><button class="ui-btn" data-a="done">Mark as passed today</button>`}`; }
+document.addEventListener('click', (e) => { const b = e.target.closest('.c[data-p]'); if (b) { cell = [+b.dataset.p, +b.dataset.c]; fill(); } }, true);
+const back = () => { const [p, c] = cell; const b = $$(`.c[data-p="${p}"][data-c="${c}"]`).find((x) => x.offsetParent); (b || $('#team button')).focus(); };
+$('#pb').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const [p, c] = cell, was = REC[p][c]; if (a === 'rem') { sent[p + '-' + c] = 1; ui.hide($('#pop')); ui.toast(`Reminder sent to ${STAFF[p].name}`); return; } REC[p][c] = a === 'done' ? { done: iso(TODAY), due: '' } : { done: '', due: iso(ui.date.addDays(TODAY, 30)) }; ui.hide($('#pop')); draw(); back(); ui.toast(a === 'done' ? `${STAFF[p].name} has passed ${COURSES[c].name}` : `Assigned, by ${date(REC[p][c].due)}`, { action: 'Undo', onAction() { REC[p][c] = was; draw(); } }); });
+$('#bd').addEventListener('keydown', (e) => { const b = e.target.closest('.c'); if (!b) return; const td = b.parentElement, tr = td.parentElement, i = td.cellIndex; const go = { ArrowRight: td.nextElementSibling, ArrowLeft: td.previousElementSibling, ArrowDown: tr.nextElementSibling?.cells[i], ArrowUp: tr.previousElementSibling?.cells[i] }[e.key]; const t = go && $('.c', go); if (t) { e.preventDefault(); t.focus(); } });
+$('#team').addEventListener('ui:change', (e) => { team = e.detail.value; draw(); }); $('#gaps').onchange = draw; $('#showall').onclick = () => { $('#gaps').checked = false; draw(); $('#gaps').focus(); };
+if (ui.state === 'only-gaps' || ui.state === 'no-gaps') $('#gaps').checked = true; draw(); if (ui.state === 'cell-open') addEventListener('load', () => $$('.c--over').find((x) => x.offsetParent).click());
+</script>
+</body>
+</html>

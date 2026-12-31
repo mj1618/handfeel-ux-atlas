@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call history</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: flex; flex-direction: column; min-height: 100dvh; } main { width: 100%; } .now { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line-press); background: var(--surface); } .now .ui-two { min-width: 120px; }
+  .cl { margin: 0; padding: 0; list-style: none; } .cl > li { border-bottom: 1px solid var(--line); } .cl .day { padding: 24px 0 6px; font-weight: var(--fw-strong); } .cl .day:first-child { padding-top: 4px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: center; } .who { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .who:hover b { text-decoration: underline; } .who b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who small { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); } .is-miss b, .is-miss small { color: var(--bad); } .is-miss b { font-weight: var(--fw-strong); }
+  .more { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 14px 46px; } .more ul { flex: 1 0 100%; margin: 0 0 4px; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); display: grid; gap: 2px; } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .bar .ui-control { flex: 0 1 260px; } @media (max-width: 640px) { .row { gap: 10px; } .row .ui-btn .t { display: none; } .more { padding-left: 0; } .bar .ui-control { flex: 1 1 100%; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Calls</h1></div></header>
+  <div class="bar" id="bar"><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="miss">Missed</button></span><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Name or number" aria-label="Find a call"></div></div>
+  <ul class="cl" id="list"></ul></main>
+<section class="now" id="now" aria-label="Call" hidden></section>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const CONTACTS = { colleen: ['Colleen Marchetti', 'Bellbird Primary School', '(03) 7010 0418', 4], daniel: ['Daniel Okafor', 'Okafor and Daughters', '(03) 7010 0733', 3], annel: ['Anneliese Pell-Rowe', 'Pellrowe Interiors', '(02) 5550 1190', 6], jae: ['Jae Park', 'Warehouse', '0491 570 156', 1], x1: ['(03) 7010 0552', 'Not in your contacts', '(03) 7010 0552', 0], sam: ['Sam Abara', 'Courier', '0491 570 157', 5] };
+/* who, kind (in, out, miss), day, time, seconds, note */
+const LOG = [['colleen', 'miss', '2026-12-28', '1:52 pm', 0], ['colleen', 'miss', '2026-12-28', '1:20 pm', 0], ['jae', 'out', '2026-12-28', '11:41 am', 96], ['x1', 'miss', '2026-12-28', '10:46 am', 0], ['colleen', 'in', '2026-12-28', '9:12 am', 402, 'The 24 chairs are late. New delivery on 7 January.'], ['daniel', 'in', '2026-12-24', '3:40 pm', 185, 'Pays INV-2046 in two parts.'], ['daniel', 'out', '2026-12-24', '3:15 pm', 0], ['sam', 'miss', '2026-12-24', '8:05 am', 0], ['annel', 'in', '2026-12-23', '11:00 am', 2480, 'Desks go up by 3% in January.'], ['x1', 'in', '2026-12-23', '9:05 am', 41], ['colleen', 'out', '2026-12-17', '11:05 am', 512, 'Ordered 24 chairs, order 4182.'], ['annel', 'out', '2026-12-10', '2:30 pm', 340]].map(([who, k, day, at, sec, note], id) => ({ id, who, k, day, at, sec, note }));
+const C = (w) => { const [name, co, num, tone] = CONTACTS[w]; return { w, name, co, num, tone }; };
+const face = (c, z = '') => `<span class="ui-avatar ${z} ${c.tone ? `ui-avatar--${c.tone}` : ''}" aria-hidden="true">${c.tone ? c.name.split(/[ -]/).slice(0, 2).map((x) => x[0]).join('') : icon('user', 'sm')}</span>`;
+const dayName = (s) => { const d = ui.date.fromIso(s), n = Math.round((ui.date.fromIso(ui.date.iso(ui.date.today())) - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const len = (s) => (s >= 60 ? `${Math.round(s / 60)} min` : `${s} sec`), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const arrow = (k) => icon(k === 'out' ? 'external' : k === 'miss' ? 'x' : 'arrow-down', 'sm');
+const says = (l) => l.k === 'miss' ? 'Missed call' : l.k === 'out' ? (l.sec ? `You called, ${len(l.sec)}` : 'You called, no answer') : `Called you, ${len(l.sec)}`;
+/* the call itself: a bar at the bottom */
+const NOW = { w: null, t: 0, done() {} };
+function call(w) { if (NOW.w) return; NOW.w = w; NOW.t = -3; $('#now').hidden = false; $('#now').innerHTML = `${face(C(w), 'ui-avatar--sm')}<span class="ui-two"><span>${esc(C(w).name)}</span><small id="nt" role="status">Ringing</small></span><button class="ui-btn ui-btn--danger" id="hang">Hang up</button>`; document.documentElement.style.setProperty('--bar-bottom', '76px'); $('#hang').focus({ preventScroll: true }); }
+$('#now').addEventListener('click', (e) => { if (e.target.closest('#hang')) { const w = NOW.w, sec = Math.max(0, NOW.t); NOW.w = null; $('#now').hidden = true; document.documentElement.style.setProperty('--bar-bottom', '0px'); LOG.unshift({ id: LOG.length + 1, who: w, k: 'out', day: ui.date.iso(ui.date.today()), at: '2:15 pm', sec }); NOW.done(w, sec); } });
+setInterval(() => { if (!NOW.w || hf?.paused) return; NOW.t++; const n = $('#nt'); if (n && NOW.t >= 0) { if (NOW.t === 0) n.removeAttribute('role'); n.textContent = clock(NOW.t); } }, 1000);
+let tab = 'all', open = null; if (ui.state === 'empty') LOG.length = 0; if (ui.state === 'missed') { tab = 'miss'; $$('#seg button').forEach((b, i) => b.setAttribute('aria-pressed', i === 1)); }
+/* calls that follow each other, same person, same kind and day, are one row */
+function rows() { const w = $('#find').value.trim(), out = []; for (const l of LOG) { const c = C(l.who); if (tab === 'miss' && l.k !== 'miss') continue; if (w && !ui.matches(`${c.name} ${c.co} ${c.num} ${c.num.replace(/\D/g, '')}`, w)) continue; const p = out.at(-1); if (p && p.who === l.who && p.k === l.k && p.day === l.day) p.all.push(l); else out.push({ ...l, all: [l] }); } return out; }
+function draw(focus) { const R = rows(); let last; $('#bar').hidden = !LOG.length;
+  $('#list').innerHTML = R.map((l) => { const c = C(l.who), n = l.all.length, op = open === l.id, h = l.day !== last ? `<li class="day">${dayName(l.day)}</li>` : ''; last = l.day; return `${h}<li class="${l.k === 'miss' ? 'is-miss' : ''}"><div class="row"><button class="who" data-open="${l.id}" aria-expanded="${op}">${face(c)}<span><b>${esc(c.name)}</b>${n > 1 ? ` <span class="ui-num">(${n})</span>` : ''}<small>${arrow(l.k)}${says(l)}</small></span></button><span class="ui-small ui-muted ui-num">${l.at}</span><button class="ui-btn" data-call="${l.who}" aria-label="Call ${esc(c.name)}">${icon('phone')}<span class="t">Call</span></button></div>${op ? `<div class="more"><ul><li>${esc(c.co)}${c.name === c.num ? '' : `, ${c.num}`}</li>${n > 1 ? l.all.map((x) => `<li>${says(x)} at ${x.at}</li>`).join('') : ''}${l.note ? `<li>${esc(l.note)}</li>` : ''}</ul>${c.tone ? '' : `<button class="ui-btn ui-btn--sm" data-add="${l.who}">${icon('user-plus', 'sm')}Add to contacts</button>`}<button class="ui-btn ui-btn--sm" data-ui-copy="${c.num}">Copy number</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-del="${l.id}">Remove from list</button></div>` : ''}</li>`; }).join('') || `<li style="border:0"><div class="ui-empty"><h2 class="ui-title">${!LOG.length ? 'No calls yet' : $('#find').value.trim() ? `No call with “${esc($('#find').value.trim())}”` : 'No missed calls'}</h2><p>${!LOG.length ? 'Calls you make and get are listed here for 12 months.' : ''}</p></div></li>`; if (focus) ($(focus) || $('#seg button')).focus(); }
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.open) { open = open === +d.open ? null : +d.open; draw(`[data-open="${d.open}"]`); } if (d.call) call(d.call); if (d.add) { CONTACTS[d.add] = ['Marta Nilsen', 'Added today', CONTACTS[d.add][2], 2]; draw(`[data-open="${open}"]`); ui.toast('Saved as Marta Nilsen'); }
+  if (d.del) { const g = rows().find((x) => x.id === +d.del), was = LOG.slice(); g.all.forEach((x) => LOG.splice(LOG.findIndex((y) => y.id === x.id), 1)); open = null; draw('[data-open]'); ui.toast('Removed from the list', { action: 'Undo', onAction() { LOG.splice(0, LOG.length, ...was); draw(); } }); } });
+$('#seg').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); }); $('#find').addEventListener('input', () => draw());
+NOW.done = (w, s) => { draw(`[data-call="${w}"]`); ui.toast(s ? `Call ended after ${clock(s)}` : 'No answer'); };
+if (ui.state === 'details') open = 3; draw(); if (ui.state === 'calling') call('colleen');
+</script>
+</body>
+</html>

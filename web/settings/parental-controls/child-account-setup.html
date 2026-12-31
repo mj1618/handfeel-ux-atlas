@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child account set-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 640px; margin-inline: auto; width: 100%; }
+  .birth { display: grid; grid-template-columns: 84px minmax(0, 1fr) 104px; gap: var(--sp-3); border: 0; padding: 0; margin: 0; } .birth legend { padding: 0 0 6px; font-weight: var(--fw-medium); }
+  .step { display: grid; gap: var(--sp-6); } .step h1 { font-size: var(--fs-24); line-height: 32px; }
+  .foot { display: flex; gap: var(--sp-3); } .foot .ui-btn--primary { min-width: 160px; }
+  .set > * { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .set > :last-child { border-bottom: 1px solid var(--line); }
+  .codebox { display: grid; gap: var(--sp-2); justify-items: center; text-align: center; padding: var(--sp-8) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .codebox b { font-size: 40px; line-height: 48px; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .foot .ui-btn--primary { flex: 1; } .set > * { grid-template-columns: minmax(0, 1fr); } .birth { grid-template-columns: 68px minmax(0, 1fr) 88px; gap: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <ol class="ui-steps" id="steps"></ol>
+  <form id="f" class="step" novalidate></form>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, MON = ui.date.MONTHS;
+let k = { n: 'Leo', d: 14, m: 3, y: 2015, ok: true, user: 'leo.raghunathan', pin: '', mail: '', set: null }, step = { limits: 1, 'sign-in': 2, ready: 3, teen: 1 }[S] ?? 0, over = S === 'own-account';
+if (S === 'default') k.ok = false; if (S === 'teen') Object.assign(k, { n: 'Ava', d: 2, m: 2, y: 2011, mail: 'ava@raghunathan.example' }); if (S === 'too-old') Object.assign(k, { n: 'Sam', d: 5, m: 6, y: 2007 });
+const age = () => { const t = ui.date.today(); let a = t.getFullYear() - k.y; if (t.getMonth() + 1 < k.m || (t.getMonth() + 1 === k.m && t.getDate() < k.d)) a--; return a; };
+const real = () => { const d = new Date(k.y, k.m - 1, k.d); return k.y > 1900 && k.d > 0 && d.getMonth() === k.m - 1 && d <= ui.date.today(); };
+const band = () => { const a = age(); return a < 6 ? 0 : a < 9 ? 1 : a < 13 ? 2 : a < 16 ? 3 : 4; };
+const R = [['time', 'Time a day', ['1 h', '1 h 30 min', '2 h', '3 h', 'No limit']], ['bed', 'Bedtime', ['7 pm', '8 pm', '9 pm', '10 pm', 'None']], ['rate', 'Apps, films, games', ['Rated up to 6', 'Rated up to 8', 'Rated up to 12', 'Rated up to 15', 'Everything']], ['buy', 'Spending', ['Not possible', 'Not possible', 'I say yes each time', 'Up to $20 a month', 'Up to $50 a month']], ['who', 'Contacts', ['Family only', 'Family only', 'People I approve', 'Friends', 'Anyone']]];
+const esc = ui.escape, err = (id, msg) => { const i = $(id), p = $(id + 'e'); if (p) { p.hidden = !msg; p.innerHTML = msg ? `${ui.icon('alert', 'sm')}<span>${msg}</span>` : ''; } if (msg) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); return !!msg; };
+const teen = () => age() >= 13;
+const foot = (t, back = true) => `<div class="foot">${back ? '<button class="ui-btn ui-btn--lg" type="button" id="back">Back</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--lg">${t}</button></div>`;
+const V = [
+  () => `<h1 tabindex="-1">Who is the account for?</h1><div class="ui-field"><label class="ui-label" for="n">First name</label><input class="ui-input" id="n" value="${esc(k.n)}" autocomplete="off" aria-describedby="ne"><p class="ui-error" id="ne" hidden></p></div>
+    <div class="ui-field"><fieldset class="birth" aria-describedby="de say"><legend>Date of birth</legend><input class="ui-input" id="d" inputmode="numeric" maxlength="2" aria-label="Day" value="${k.d}"><span class="ui-select"><select id="m" aria-label="Month">${MON.map((x, i) => `<option value="${i + 1}" ${i + 1 === k.m ? 'selected' : ''}>${x}</option>`).join('')}</select></span><input class="ui-input" id="y" inputmode="numeric" maxlength="4" aria-label="Year" value="${k.y}"></fieldset><p class="ui-error" id="de" hidden></p><p class="ui-help" id="say" aria-live="polite"></p></div>
+    <div class="ui-field"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok" ${k.ok ? 'checked' : ''} aria-describedby="oke"><span>I am the parent or guardian, and the account belongs to mine, priya@raghunathan.example</span></label><p class="ui-error" id="oke" hidden></p></div>${foot('Next', false)}`,
+  () => `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">Limits for ${esc(k.n)}, ${age()}</h1><p>What most parents choose at this age. You can change it any time.</p></div><div class="set">${R.map(([id, t, o]) => `<div><label for="${id}">${t}</label><span class="ui-select"><select id="${id}">${[...new Set(o)].map(x => `<option ${x === k.set[id] ? 'selected' : ''}>${x}</option>`).join('')}</select></span></div>`).join('')}</div>${foot('Next')}`,
+  () => teen() ? `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">How does ${esc(k.n)} sign in?</h1><p>From 13 on with an email of their own. ${esc(k.n)} has to say yes to being linked to you.</p></div><div class="ui-field"><label class="ui-label" for="mail">${esc(k.n)}’s email</label><input class="ui-input" id="mail" type="email" value="${esc(k.mail)}" autocomplete="off" aria-describedby="maile"><p class="ui-error" id="maile" hidden></p></div>${foot('Send invitation')}`
+    : `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">How does ${esc(k.n)} sign in?</h1><p>No email needed.</p></div><div class="ui-field"><label class="ui-label" for="user">User name</label><input class="ui-input" id="user" value="${esc(k.user)}" autocomplete="off" aria-describedby="usere"><p class="ui-error" id="usere" hidden></p></div><div class="ui-field"><label class="ui-label" for="pin">PIN for ${esc(k.n)}, 4 digits</label><input class="ui-input ui-input--code" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" value="${k.pin}" aria-describedby="pine"><p class="ui-error" id="pine" hidden></p></div>${foot('Create account')}`,
+  () => teen() ? `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${esc(k.n)} has an invitation</h1><p>Sent to ${esc(k.mail)}. The limits start when ${esc(k.n)} says yes. The invitation is good for 7 days.</p></div>${foot('Done', false)}`
+    : `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${esc(k.n)}’s account is ready</h1><p>On ${esc(k.n)}’s tablet choose “I am a child” and type this code.</p></div><div class="codebox"><b id="cd">482 917</b><span class="ui-muted">Good for 15 minutes, on one device</span></div><p>When ${esc(k.n)} turns 16, on ${k.d} ${MON[k.m - 1]} ${k.y + 16}, the account can become ${esc(k.n)}’s own. You are asked first.</p>${foot('Done', false)}`
+];
+const own = () => `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">Hand the account over to Ava</h1><p>Ava turns 16 on 2 February. The account can then be her own.</p></div><dl class="ui-dl ui-dl--rows ui-dl--start"><div><dt>She keeps</dt><dd>Everything: photos, apps, friends, messages</dd></div><div><dt>Ends</dt><dd>Your limits, and what you see of her week</dd></div><div><dt>Stays</dt><dd>Her place in the family plan</dd></div><div><dt>She pays</dt><dd>With her own card. Yours is taken off</dd></div></dl><div class="ui-field"><label class="ui-label" for="oe">Ava’s own email</label><input class="ui-input" id="oe" type="email" value="ava@raghunathan.example" autocomplete="off" aria-describedby="oee"><p class="ui-help">She signs in with it from then on.</p><p class="ui-error" id="oee" hidden></p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Hand over on 2 February</button><button class="ui-btn ui-btn--lg" type="button" id="notyet">Not yet</button></div>`;
+function said() { if (!$('say')) return; $('say').textContent = !real() ? '' : age() > 17 ? `${age()} years old.` : `${age()} years old. ${teen() ? 'Can have an own sign-in, linked to you.' : 'Needs a parent’s account until 13.'}`; }
+function draw(focus) {
+  $('steps').hidden = over; $('steps').innerHTML = ['Child', 'Limits', 'Sign-in', 'Ready'].map((t, i) => `<li ${i < step ? 'class="is-done"' : i === step ? 'aria-current="step"' : ''}>${t}</li>`).join('');
+  if (step && !k.set) k.set = Object.fromEntries(R.map(([id, , o]) => [id, o[band()]]));
+  $('f').innerHTML = over ? own() : V[step](); said(); if (focus) { $('f').querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('f')); }
+  if ($('back')) $('back').onclick = () => { step--; draw(true); }; if ($('notyet')) $('notyet').onclick = () => ui.toast('Nothing changes. We ask again in six months');
+}
+$('f').oninput = e => { const { id, value } = e.target; if (id === 'n') k.n = value.trim(); if (['d', 'm', 'y'].includes(id)) { k[id] = +value; k.set = null; err('d', ''); said(); } if (['user', 'pin', 'mail'].includes(id)) k[id] = value.trim(); if (id === 'ok') k.ok = e.target.checked; if (R.some(r => r[0] === id)) k.set[id] = value; if ($(id + 'e') && id !== 'd') err(id, ''); };
+function old() { return err('d', real() ? (age() > 17 ? `${esc(k.n || 'This person')} is ${age()}. Adults have an account of their own. <a class="ui-link" href="#x">Invite to the family instead</a>` : '') : 'Check the date. It is not a day that has been.'); }
+$('f').onsubmit = e => {
+  e.preventDefault(); let bad;
+  if (over) { if (err('oe', /^\S+@\S+\.\S+$/.test($('oe').value) ? '' : 'Write the whole address, with @ and an ending.')) return $('oe').focus(); return ui.toast('Ava has been asked. The account is hers on 2 February'); }
+  if (step === 0) { bad = [[err('n', k.n ? '' : 'Write a first name.'), 'n'], [old(), 'd'], [err('ok', k.ok ? '' : 'Only a parent or guardian can make this account.'), 'ok']]; }
+  if (step === 2) bad = teen() ? [[err('mail', /^\S+@\S+\.\S+$/.test(k.mail) ? '' : 'Write the whole address, with @ and an ending.'), 'mail']] : [[err('user', k.user === 'leo' ? '“leo” is taken. “leo.r11” is free.' : k.user.length < 3 ? 'At least 3 letters or digits.' : ''), 'user'], [err('pin', !/^\d{4}$/.test(k.pin) ? 'Enter 4 digits.' : /^(\d)\1+$|1234/.test(k.pin) ? 'Too easy to guess. Choose other digits.' : ''), 'pin']];
+  const f = bad?.find(b => b[0]); if (f) return $(f[1]).focus();
+  if (step === 3) return ui.toast(`${k.n} is on your parental controls page`); step++; draw(true);
+};
+draw(); if (S === 'too-old') old();
+</script>
+</body>
+</html>

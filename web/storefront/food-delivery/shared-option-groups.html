@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option groups shared by many dishes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by the options of this type */
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.plain { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+.shell { max-width: 1120px; margin: 0 auto; padding: 24px 32px 120px; } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top p { color: var(--text-muted); } .shell h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .shell h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.grip { cursor: grab; touch-action: none; color: var(--text-muted); } .is-dragged { position: relative; z-index: 3; background: var(--surface); box-shadow: var(--shadow); border-radius: var(--r-md); } .is-dragged .grip { cursor: grabbing; } .sorting > * { transition: transform var(--dur-1) var(--ease-out); } .sorting > .is-dragged { transition: none; } .sorting { user-select: none; }
+.price { width: 104px; flex: none; }
+@media (max-width: 640px) { .shell { padding: 16px 16px 120px; } .top h1 { font-size: 22px; line-height: 28px; } }
+/* This option */
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; } .groups li + li { margin-top: 2px; } .g { width: 100%; padding: 10px 12px; border-radius: var(--r-md); display: block; } .g b { display: block; font-weight: var(--fw-medium); font-size: var(--fs-16); line-height: 24px; } .g small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .g:hover { background: var(--wash-1); } .g[aria-current] { background: var(--wash-2); } .g[aria-current] b { font-weight: var(--fw-strong); }
+.ed { display: grid; gap: 28px; min-width: 0; } .rule { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .rule .ui-select { width: auto; } .opt { display: grid; grid-template-columns: 36px minmax(0, 1fr) 128px 36px; gap: 8px; align-items: center; padding: 4px 0; background: var(--surface); } .used { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } #bar { position: fixed; inset: auto 0 0; padding: 12px 32px; } .back { display: none; } .pick { max-height: 320px; overflow: auto; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two[data-show="list"] .ed, .two[data-show="one"] .left { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -12px; } .opt { grid-template-columns: 32px minmax(0, 1fr) 104px 36px; gap: 6px; } .opt .grip { margin-left: -8px; } #bar { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); } #bar p span { display: none; } }
+</style>
+</head>
+<body>
+<main class="shell"><header class="top"><h1>Option groups</h1></header>
+<div class="two" id="two" data-show="list"><nav class="left" aria-label="Option groups"><ul class="groups" id="groups"></ul><button class="ui-btn ui-btn--ghost" id="new"><i data-ui-icon="plus"></i>Add group</button></nav>
+<section class="ed" id="ed" aria-label="Group"><button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>All groups</button>
+<div><h2 id="gh"></h2><p class="ui-muted" id="usedline"></p></div>
+<div class="ui-field" style="max-width:360px"><label class="ui-label" for="gname">Name guests see</label><input class="ui-input" id="gname"></div>
+<div class="rule" role="group" aria-label="How many"><span>Guests</span><span class="ui-select"><select id="must" aria-label="Must or may"><option value="1">must</option><option value="0">may</option></select></span><span>choose</span><span class="ui-select"><select id="max" aria-label="How many"></select></span></div>
+<div><h3>Options</h3><ul id="opts"></ul><button class="ui-btn ui-btn--ghost" id="addopt"><i data-ui-icon="plus"></i>Add option</button></div>
+<div><div class="ui-spread"><h3>Used by</h3><button class="ui-btn ui-btn--sm" data-ui-popover="pick" id="pickbtn">Choose dishes</button></div><div class="used" id="used"></div></div></section></div></main>
+<div class="ui-savebar" id="bar" hidden><p id="bartext"></p><button class="ui-btn" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save"></button></div>
+<div class="ui-popover ui-popover--sheet" id="pick" popover aria-label="Dishes with this group"><fieldset class="ui-choices pick" id="picks"></fieldset></div>
+<div class="ui-menu" id="own" popover><button class="ui-menu__item" id="mk"><span>Give this dish its own copy</span></button><button class="ui-menu__item" id="off"><span>Take the group off this dish</span></button></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* Shared by the options of this type */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const cash = (n) => ui.money(n), many = (n, a, b = `${a}s`) => `${n} ${n === 1 ? a : b}`;
+const clock = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}${x ? `:${String(x).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const num = (t) => { const n = parseFloat(String(t).replace(/[$,\s]/g, '')); return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null; }, plain = (n) => n.toFixed(2);
+/* What guests do not see yet */
+const changes = new Set(); function changed(key) { if (key) changes.add(key); const b = $('#publish'); if (!b) return; b.disabled = !changes.size; b.textContent = changes.size ? `Publish ${many(changes.size, 'change')}` : 'All published'; }
+$('#publish')?.addEventListener('click', () => { const n = changes.size; changes.clear(); changed(); ui.toast(`${many(n, 'change')} published. Guests see ${n === 1 ? 'it' : 'them'} now.`); document.dispatchEvent(new Event('published')); });
+/* Drag by the grip, or move with the arrow keys while it has the focus */
+function sortable(list, move, over) { let d = null; const items = () => [...list.children].filter((x) => x.querySelector('.grip'));
+  list.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || e.button) return; const all = items(), el = all.find((x) => x.contains(g)), from = all.indexOf(el); d = { el, from, to: from, y: e.clientY, x: e.clientX, s: scrollY, tops: all.map((x) => x.getBoundingClientRect()), all, id: e.pointerId, on: false }; g.setPointerCapture(e.pointerId); });
+  list.addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; const dy = e.clientY - d.y + scrollY - d.s; if (!d.on && Math.hypot(dy, e.clientX - d.x) < 5) return; if (!d.on) { d.on = true; list.classList.add('sorting'); d.el.classList.add('is-dragged'); } d.el.style.transform = `translate(${over ? e.clientX - d.x : 0}px, ${dy}px)`; const r = d.tops[d.from], mid = r.top + r.height / 2 + dy; d.over = over?.(e.clientX, e.clientY, true) ?? null; d.to = d.over ? d.from : d.tops.filter((t, i) => i !== d.from && t.top + t.height / 2 < mid).length; d.all.forEach((x, i) => { if (i !== d.from) x.style.transform = i > d.from && i <= d.to ? `translateY(${-r.height}px)` : i < d.from && i >= d.to ? `translateY(${r.height}px)` : ''; }); });
+  const end = (e) => { if (!d || e.pointerId !== d.id) return; const { from, to, all, el, on, over: into } = d; d = null; list.classList.remove('sorting'); el.classList.remove('is-dragged'); all.forEach((x) => { x.style.transform = ''; }); over?.(0, 0, false); if (on && e.type === 'pointerup' && (into || from !== to)) move(from, to, into); };
+  list.addEventListener('pointerup', end); list.addEventListener('pointercancel', end);
+  list.addEventListener('keydown', (e) => { const g = e.target.closest('.grip'), by = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (e.key === 'Escape' && d) { end({ pointerId: d.id, type: 'pointercancel' }); return; } if (!g || !by) return; e.preventDefault(); const all = items(), from = all.findIndex((x) => x.contains(g)), to = from + by; if (to < 0 || to >= all.length) return; move(from, to); items()[to].querySelector('.grip').focus(); ui.say(`Now ${to + 1} of ${all.length}`); }); }
+const shift = (a, from, to) => { a.splice(to, 0, a.splice(from, 1)[0]); };
+/* This option */
+const DISHES = ['Cheeseburger', 'Grilled barramundi', 'Chicken schnitzel', 'Steak and chips', 'Crispy squid', 'Mushroom risotto', 'Chicken Caesar salad', 'Falafel bowl', 'Slow-roasted lamb shoulder'];
+let gid = 1; const G = (name, must, max, opts, used) => ({ id: gid++, name, must, max, opts: opts.map(([n, p]) => ({ n, p })), used });
+let list = [G('Choose a side', 1, 1, [['Chips', 0], ['Green salad', 0], ['Roast potatoes', 0], ['Greens with lemon', 3]], [0, 1, 2, 8]), G('Sauces', 0, 2, [['Pepper sauce', 2.5], ['Mushroom sauce', 2.5], ['Garlic mayonnaise', 1.5]], [2, 3, 4]), G('How it is cooked', 1, 1, [['Rare', 0], ['Medium', 0], ['Well done', 0]], [0, 3]), G('Extras', 0, 4, [['Bacon', 4], ['Fried egg', 3], ['Avocado', 4], ['Extra cheese', 2]], [0, 6, 7]), G('Gluten-free bun', 0, 1, [['Gluten-free bun', 2]], [])];
+let cur = list[0], before = null, dish = null; const copy = (g) => JSON.parse(JSON.stringify(g)); before = copy(cur);
+const ruleText = (g) => `${g.must ? 'Must' : 'May'} choose ${g.max === 1 ? '1' : g.must ? g.max : `up to ${g.max}`}`, dishesText = (g) => (g.used.length > 1 ? `Used by ${g.used.length} dishes` : g.used.length ? `Only ${DISHES[g.used[0]]}` : 'Not used yet');
+const groups = () => { $('#groups').innerHTML = list.map((g) => `<li><button class="plain g" data-g="${g.id}"${g === cur ? ' aria-current="true"' : ''}><b>${esc(g.name)}</b><small>${ruleText(g)}. ${dishesText(g)}</small></button></li>`).join(''); };
+const opts = () => { $('#opts').innerHTML = cur.opts.map((o, i) => `<li class="opt" data-o="${i}"><button class="ui-btn ui-btn--ghost ui-btn--icon grip" aria-label="Move ${esc(o.n)}, with the up and down keys">${icon('grip')}</button><input class="ui-input" data-n value="${esc(o.n)}" aria-label="Option ${i + 1}"><div class="ui-control"><span class="ui-control__affix">+ $</span><input class="ui-input ui-input--num" data-p inputmode="decimal" value="${plain(o.p)}" aria-label="Extra price of ${esc(o.n || 'this option')}"></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x aria-label="Remove ${esc(o.n || 'this option')}">${icon('x')}</button></li>`).join(''); };
+const maxes = () => { const top = Math.max(1, cur.opts.length); cur.max = Math.min(cur.max, top); $('#max').innerHTML = Array.from({ length: top }, (_, i) => `<option value="${i + 1}"${cur.max === i + 1 ? ' selected' : ''}>${i === 0 ? '1 of these' : cur.must ? `${i + 1} of these` : `up to ${i + 1}`}</option>`).join(''); };
+const used = () => { $('#used').innerHTML = cur.used.length ? cur.used.map((i) => `<button class="ui-btn ui-btn--sm" data-d="${i}" data-ui-menu="own">${DISHES[i]}${icon('chevron-down', 'sm')}</button>`).join('') : '<p class="ui-muted">No dish has this group yet.</p>'; $('#picks').innerHTML = DISHES.map((d, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}"${cur.used.includes(i) ? ' checked' : ''}><span>${d}</span></label>`).join(''); };
+const lines = () => { $('#gh').textContent = cur.name || 'New group'; $('#usedline').textContent = dishesText(cur); };
+function draw() { groups(); lines(); $('#gname').value = cur.name; $('#must').value = cur.must; maxes(); opts(); used(); dirty(); }
+function dirty() { const yes = JSON.stringify(cur) !== JSON.stringify(before); $('#bar').hidden = !yes; const n = new Set([...cur.used, ...before.used]).size; $('#bartext').innerHTML = n ? `This changes ${many(n, 'dish', 'dishes')}<span>: ${[...new Set([...cur.used, ...before.used])].slice(0, 3).map((i) => DISHES[i]).join(', ')}${n > 3 ? ` and ${n - 3} more` : ''}</span>` : 'No dish uses this group yet'; $('#save').textContent = n ? `Save for ${many(n, 'dish', 'dishes')}` : 'Save group'; groups(); }
+function open(g) { if (g !== cur && !$('#bar').hidden) { ui.toast('Save or discard your changes first', { kind: 'warn' }); return; } cur = g; before = copy(g); draw(); }
+$('#groups').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; open(list.find((g) => g.id === +b.dataset.g)); $('#two').dataset.show = 'one'; if (matchMedia('(max-width: 860px)').matches) { scrollTo(0, 0); $('#back').focus(); ui.settle($('#ed')); } else $('#groups [aria-current]').focus(); });
+$('#back').onclick = () => { if (!$('#bar').hidden) return ui.toast('Save or discard your changes first', { kind: 'warn' }); $('#two').dataset.show = 'list'; $('#groups [aria-current]').focus(); };
+$('#gname').oninput = (e) => { cur.name = e.target.value; lines(); dirty(); }; $('#must').onchange = (e) => { cur.must = +e.target.value; maxes(); dirty(); }; $('#max').onchange = (e) => { cur.max = +e.target.value; dirty(); };
+$('#opts').addEventListener('input', (e) => { const o = cur.opts[+e.target.closest('[data-o]').dataset.o]; if (e.target.matches('[data-n]')) o.n = e.target.value; else { const n = num(e.target.value || 0); if (n !== null) o.p = n; } dirty(); });
+$('#opts').addEventListener('change', (e) => { if (e.target.matches('[data-p]')) ui.write(e.target, plain(cur.opts[+e.target.closest('[data-o]').dataset.o].p)); });
+$('#opts').addEventListener('click', (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const i = +b.closest('[data-o]').dataset.o, [o] = cur.opts.splice(i, 1), g = cur, m = cur.max; maxes(); opts(); dirty(); ($$('[data-x]')[Math.min(i, cur.opts.length - 1)] || $('#addopt')).focus(); ui.toast(`${o.n || 'Option'} removed`, { action: 'Undo', onAction() { if (g !== cur) return; g.opts.splice(i, 0, o); g.max = m; maxes(); opts(); dirty(); } }); });
+sortable($('#opts'), (from, to) => { shift(cur.opts, from, to); opts(); dirty(); });
+$('#addopt').onclick = () => { cur.opts.push({ n: '', p: 0 }); maxes(); opts(); dirty(); $$('[data-n]').at(-1).focus(); };
+$('#picks').addEventListener('change', () => { cur.used = $$('#picks :checked').map((c) => +c.value); $('#used').innerHTML = ''; const sel = cur.used; used(); cur.used = sel; lines(); dirty(); });
+$('#used').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) dish = +b.dataset.d; }, true);
+$('#off').onclick = () => { ui.hide($('#own')); cur.used = cur.used.filter((i) => i !== dish); used(); lines(); dirty(); };
+$('#mk').onclick = () => { ui.hide($('#own')); const g = copy(cur); g.id = gid++; g.name = cur.name; g.used = [dish]; cur.used = cur.used.filter((i) => i !== dish); before.used = before.used.filter((i) => i !== dish); list.splice(list.indexOf(cur) + 1, 0, g); used(); lines(); dirty(); ui.toast(`${DISHES[dish]} has its own copy now. Changes here no longer reach it.`); };
+$('#save').onclick = () => { cur.opts = cur.opts.filter((o) => o.n.trim()); if (!cur.name.trim() || !cur.opts.length) { ui.toast(cur.name.trim() ? 'Add at least one option' : 'Give the group a name', { kind: 'warn' }); (cur.name.trim() ? $('#addopt') : $('#gname')).focus(); return; } const n = new Set([...cur.used, ...before.used]).size; before = copy(cur); draw(); ui.toast(n ? `Saved for ${many(n, 'dish', 'dishes')}` : 'Group saved'); };
+$('#undo').onclick = () => { if (before.fresh) { list = list.filter((g) => g !== cur); cur = list[0]; before = copy(cur); $('#two').dataset.show = 'list'; } else { const i = list.indexOf(cur); cur = list[i] = copy(before); } draw(); };
+$('#new').onclick = () => { if (!$('#bar').hidden) return ui.toast('Save or discard your changes first', { kind: 'warn' }); const g = G('', 1, 1, [['', 0], ['', 0]], []); list.push(g); cur = g; before = { ...copy(g), fresh: true }; draw(); $('#two').dataset.show = 'one'; $('#gname').focus(); };
+draw(); if (ui.state !== 'default') $('#two').dataset.show = 'one';
+if (ui.state === 'price-changed') { cur.opts[3].p = 4; draw(); } if (ui.state === 'not-used-yet') open(list[4]); if (ui.state === 'own-copy') { dish = 1; $('#mk').click(); } if (ui.state === 'new-group') $('#new').click();
+});
+</script>
+</body>
+</html>

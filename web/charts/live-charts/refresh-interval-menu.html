@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refresh button with interval menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .now { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .now b { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+  .live { display: inline-flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .live b { color: var(--text); font-weight: var(--fw-medium); font-size: inherit; line-height: inherit; letter-spacing: 0; }
+  .live::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .live.is-off::before { background: none; box-shadow: inset 0 0 0 2px var(--text-muted); } .live.is-bad::before { background: var(--bad); }
+  .quiet { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-4); } }
+
+  /* this option */
+  .stage { display: grid; gap: var(--sp-6); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); } .stage .head h1 { font-size: var(--fs-20); line-height: 28px; } .stage .head p { margin: 2px 0 0; }
+  .ctl { display: flex; align-items: center; gap: var(--sp-3); } .ctl .ui-btn { white-space: nowrap; } #go { min-width: 124px; } #how { min-width: 92px; } #how span { flex: 1; text-align: left; }
+  .ui-stat dd b { font-weight: var(--fw-strong); font-size: var(--fs-32); line-height: 40px; border-radius: var(--r-sm); } .ui-stat dd b.is-new { animation: new 1.6s var(--ease-out); } @keyframes new { from { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); } }
+  .ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6); } .ways > div { display: grid; align-content: start; justify-items: start; gap: var(--sp-2); } .ways h2 { margin: 0; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .ways p { margin: 0; } .fake { pointer-events: none; }
+  @media (max-width: 760px) { .ways { grid-template-columns: 1fr 1fr; } .stage { padding: var(--sp-4); } .ctl, .ctl .ui-btn-group { width: 100%; } #go { flex: 1; } }
+  @media (max-width: 440px) { .ways { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } } @media (prefers-reduced-motion: reduce) { .ui-stat dd b.is-new { animation: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="stage" aria-label="Shop today"><header class="head"><div><h1>Shop today</h1><p class="small quiet" id="line"></p></div>
+    <div class="ctl"><span class="ui-btn-group" id="grp"><button class="ui-btn ui-btn--lg" id="go" type="button"><i data-ui-icon="refresh"></i>Refresh</button><button class="ui-btn ui-btn--lg" id="how" type="button" data-ui-menu="when" data-ui-align="end" data-ui-anchor="grp"><span id="set"></span><i data-ui-icon="chevron-down sm"></i></button></span></div></header>
+    <dl class="ui-stats"><div class="ui-stat"><dt>Sales</dt><dd><b id="f1"></b></dd></div><div class="ui-stat"><dt>Orders</dt><dd><b id="f2"></b></dd></div><div class="ui-stat"><dt>Visitors right now</dt><dd><b id="f3"></b></dd></div></dl></section>
+  <div class="ways">
+    <div><h2>Off: only by hand</h2><span class="ui-btn-group fake" inert><span class="ui-btn"><i data-ui-icon="refresh"></i>Refresh</span><span class="ui-btn">Off<i data-ui-icon="chevron-down sm"></i></span></span><p class="small quiet">Updated 2:12 pm</p></div>
+    <div><h2>Loading: old figures stay</h2><span class="ui-btn-group fake" inert><span class="ui-btn"><span class="ui-spinner ui-spinner--sm"></span>Refresh</span><span class="ui-btn">30 s<i data-ui-icon="chevron-down sm"></i></span></span><p class="small quiet">Updating</p></div>
+    <div><h2>Failed: tries again by itself</h2><span class="ui-btn-group fake" inert><span class="ui-btn"><i data-ui-icon="refresh"></i>Refresh</span><span class="ui-btn">30 s<i data-ui-icon="chevron-down sm"></i></span></span><p class="small ui-error" style="margin:0"><i data-ui-icon="alert sm"></i><span>Figures from 2:38 pm</span></p></div>
+    <div><h2>Little room: one button</h2><span class="ui-btn ui-btn--icon fake"><i data-ui-icon="refresh"></i></span><p class="small quiet">The interval moves into its menu</p></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="when" popover aria-label="Refresh by itself"><div class="ui-menu__label">Refresh by itself</div></div>
+<script>
+  /* An online homewares shop on Monday 28 December 2026. It is 2:40 pm when the page opens, and time goes on from there. Figures come from the time alone, so a minute looks the same in every option. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), OPEN = 14 * 3600 + 40 * 60, born = performance.now(), now = () => OPEN + (performance.now() - born) / 1000;
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), many = (n, one, more = `${one}s`) => `${num(n)} ${n === 1 ? one : more}`, cash = (n) => `$${num(n)}`;
+  const at = (t, sec = true) => { t = Math.floor(t); const h = Math.floor(t / 3600), p = (v) => String(v).padStart(2, '0'); return `${(h + 11) % 12 + 1}:${p(Math.floor(t / 60) % 60)}${sec ? `:${p(t % 60)}` : ''}`; }, clock = (t, sec) => `${at(t, sec)} ${t >= 43200 ? 'pm' : 'am'}`;
+  const span = (s) => { s = Math.max(0, Math.round(s)); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`; };
+  const dice = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  const drift = (t, s) => { const i = Math.floor(t / s), f = t / s - i, u = f * f * (3 - 2 * f); return dice(i + s) * (1 - u) + dice(i + 1 + s) * u; };
+  /* Visitors on the site. A newsletter went out at 2:24 pm. */
+  const NEWS = 14 * 3600 + 24 * 60, visitors = (t) => { const d = t - NEWS; return 132 + 30 * drift(t, 240) + 20 * drift(t, 41) + 9 * drift(t, 8) + (d > 0 ? 104 * Math.min(1, d / 80) * Math.exp(-Math.max(0, d - 80) / 420) : 0); };
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  const scale = (lo, hi, parts = 4) => { const raw = Math.max(1, hi - lo) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .85) * m; return { step, lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step }; };
+  /* The scale keeps still. It only changes when the line would leave it, or needs less than half of it. */
+  function calmScale(old, lo, hi) { const next = scale(Math.max(0, lo - 4), hi + 4); return !old || lo < old.lo || hi > old.hi || (hi - lo) < (old.hi - old.lo) * .4 && next.hi - next.lo < old.hi - old.lo ? next : old; }
+  const every = (fn) => { const go = () => { if (!hf.paused) fn(); requestAnimationFrame(go); }; requestAnimationFrame(go); };
+
+  /* This option. */
+  const WAYS = [[0, 'Off', 'Off'], [10, '10 s', 'Every 10 seconds'], [30, '30 s', 'Every 30 seconds'], [60, '1 min', 'Every minute'], [300, '5 min', 'Every 5 minutes'], [900, '15 min', 'Every 15 minutes']];
+  let step = 30, got = 0, due = 0, busy = false, broken = false, tries = 0, left = null; const set = (el, h) => { if (el.innerHTML !== h) el.innerHTML = h; };
+  $('#when').insertAdjacentHTML('beforeend', WAYS.map(([v, , t]) => `<button class="ui-menu__item" type="button" role="menuitemradio" data-step="${v}" aria-checked="false">${ui.icon('check')}<span>${t}</span></button>`).join(''));
+  const orders = (t) => 43 + Math.floor((t - OPEN + 34) / 21), sales = (n) => { let s = 5664; for (let k = 44; k <= n; k++) s += 40 + Math.round(dice(k) * 210); for (let k = 43; k > n; k--) s -= 40 + Math.round(dice(k) * 210); return s; };
+  function figures(mark) { const n = orders(got); [['#f1', cash(sales(n))], ['#f2', num(n)], ['#f3', num(visitors(got))]].forEach(([id, v]) => { const el = $(id); if (el.textContent === v) return; el.textContent = v; if (mark) { el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); } }); }
+  /* The clock stops while the page is out of sight or the menu is open. */
+  const waits = () => document.hidden || hf.paused || $('#when').matches(':popover-open');
+  function line() {
+    const w = WAYS.find((x) => x[0] === step), t = now(); set($('#set'), w[1]); $('#how').setAttribute('aria-label', `Refresh by itself: ${w[2]}`); $$('#when [data-step]').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.step === step)));
+    const again = step && !busy ? `, again in ${span(Math.max(1, left ?? due - t))}` : ''; set($('#line'), broken ? `<span style="color:var(--bad)">Could not refresh.</span> These figures are from ${clock(got)}${again}` : busy ? `Updated ${clock(got)}. Updating` : `Updated ${clock(got)}${again}`);
+  }
+  function load(byHand) {
+    if (busy) return; busy = true; $('#go').setAttribute('aria-busy', 'true'); line();
+    setTimeout(() => { busy = false; $('#go').removeAttribute('aria-busy'); const bad = broken && ++tries < 2; if (!bad) { got = now(); broken = false; tries = 0; figures(true); } due = now() + (bad ? step * 2 : step); if (byHand) ui.say(bad ? 'Could not refresh' : `Updated ${clock(got)}`); line(); }, 700);
+  }
+  $('#go').addEventListener('click', () => load(true));
+  $('#when').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (!b) return; ui.hide($('#when')); step = +b.dataset.step; left = null; due = now() + step; line(); ui.say(step ? `Refreshes ${WAYS.find((x) => x[0] === step)[2].toLowerCase()}` : 'Refreshes only when you press Refresh'); });
+  const state = (s) => { const t = now(); step = s === 'off' ? 0 : 30; broken = s === 'failed'; tries = 0; got = s === 'off' ? t - 1660 : broken ? t - 95 : t - 6; due = t + (broken ? 41 : 24); busy = false; figures(false); line(); };
+  document.addEventListener('ui:state', () => state(ui.state)); state(ui.state);
+  setInterval(() => { const t = now(); if (waits()) { left ??= due - t; return; } if (left !== null) { due = t + left; left = null; } if (step && !busy && t >= due) load(false); else line(); }, 250);
+</script>
+</body>
+</html>

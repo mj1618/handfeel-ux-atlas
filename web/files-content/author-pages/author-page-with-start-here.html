@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author page with a start-here list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .site { display: flex; align-items: center; min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; }
+  .wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--w, 760px) + 2 * var(--sp-6)); margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-16); }
+  :where(.wrap) :where(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; } :where(.wrap) :where(ul, ol) { padding: 0; list-style: none; }
+  h1 { font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; overflow-wrap: anywhere; }
+  .h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .quiet { color: var(--text-muted); } .meta { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .t { color: inherit; text-decoration: none; text-wrap: pretty; } .t:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .row { position: relative; padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); } .row .t::after { content: ""; position: absolute; inset: 0; }
+  .row h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .row p { margin-top: var(--sp-1); }
+  #post { --w: 640px; } #post h1 { margin-top: var(--sp-6); outline: 0; text-wrap: balance; } #post .by { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-5) 0; }
+  #post .lead { font-size: 18px; line-height: 28px; text-wrap: pretty; }
+  @media (max-width: 760px) { .site { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } h1 { font-size: 26px; line-height: 34px; } .row { padding: var(--sp-4) 0; } .row h3 { font-size: 18px; line-height: 26px; } }
+
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-6); align-items: center; } .who .ui-avatar { width: 104px; height: 104px; font-size: 34px; grid-row: 1 / span 2; }
+  .who h1 { align-self: end; } .who > .quiet { align-self: start; margin-top: 2px; } .who p { font-size: var(--fs-16); line-height: 24px; } .who .bio { grid-column: 1 / -1; margin-top: var(--sp-5); font-size: 18px; line-height: 28px; text-wrap: pretty; } .who .do { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-5); }
+  @media (max-width: 760px) { .who { gap: 0 var(--sp-4); } .who .ui-avatar { width: 72px; height: 72px; font-size: 24px; } .who .bio { font-size: 16px; line-height: 25px; margin-top: var(--sp-4); } .who .do { margin-top: var(--sp-4); } }
+
+  .part { margin-top: var(--sp-10); } .part > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-4); }
+  .picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-4) !important; }
+  .pick { position: relative; display: flex; flex-direction: column; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .pick:hover { background: var(--wash-1); }
+  .pick h3 { margin: var(--sp-3) 0 var(--sp-2); font-size: var(--fs-20); line-height: 27px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .pick .t::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } .pick .meta { margin-top: auto; padding-top: var(--sp-4); }
+  .no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .is-read .no { background: var(--surface-2); color: var(--text-muted); }
+  .part .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-6); align-items: baseline; padding: 14px 0; } .part .row h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); letter-spacing: 0; } .part .row p { margin: 0; }
+  .part.latest header { padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); } .end { margin-top: var(--sp-5); }
+  @media (max-width: 760px) { .part { margin-top: var(--sp-8); } .picks { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .pick { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--sp-4); padding: var(--sp-4); } .pick > * { grid-column: 2; } .pick .no { grid-column: 1; grid-row: 1; } .pick h3 { margin: 2px 0 var(--sp-1); font-size: 18px; } .pick .meta { padding-top: var(--sp-2); } .part .row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="site"><a href="#home">Harrow Journal</a></header>
+<main class="wrap" id="main" style="--w:960px">
+  <header class="who"><span class="ui-avatar ui-avatar--5" aria-hidden="true">PR</span><h1>Priya Raghunathan</h1><p class="quiet" id="role">Head of accounts at Harrow Street</p>
+    <p class="bio" id="bio">Priya has chased late invoices for eleven years. She writes about getting paid without losing the customer.</p>
+    <div class="do" id="do"><button class="ui-btn ui-btn--primary ui-btn--toggle" data-follow="priya" data-name="Priya Raghunathan" data-main aria-pressed="false">Follow</button></div></header>
+  <div id="parts">
+    <section class="part" id="start"><header><h2 class="h2" id="st">New here? Start with these three</h2><p class="quiet" id="sub">Chosen by Priya</p></header><ol class="picks" id="picks"></ol></section>
+    <section class="part latest" id="latest"><header><h2 class="h2">Latest</h2><p class="quiet" id="new"></p></header><ul id="list"></ul><p class="end"><button class="ui-btn" id="all">All 30 articles</button></p></section>
+  </div>
+</main>
+<article class="wrap" id="post" hidden></article>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + ui.date.MONTHS[m - 1] + ' ' + y; };
+// Everything Priya wrote: title, date, topic, minutes, what it says
+const articles = [
+  ['When a good customer pays late', '2026-12-16', 'Getting paid', 6, 'Call on day three, write on day ten, and stop supplying on day thirty.'],
+  ['Which customers to call and which to write to', '2026-11-12', 'Getting paid', 5, 'Four questions that tell you whether a phone call will help.'],
+  ['What a purchase order number is good for', '2026-10-03', 'Getting paid', 4, 'Large customers will not pay without it. Ask before you send the invoice.'],
+  ['When to give up on a debt', '2026-08-19', 'Getting paid', 7, 'What a collector costs, what a court costs, and when to write it off.'],
+  ['GST on deposits, with three examples', '2026-07-08', 'Tax', 8, 'A deposit counts once it is part of the price. Until then it does not.'],
+  ['A cash forecast you will keep up to date', '2026-06-11', 'Cash flow', 9, 'Thirteen weeks, one line for each customer who matters, ten minutes on Mondays.'],
+  ['Paying yourself from a company', '2026-05-06', 'Tax', 7, 'Wages, dividends or a loan, and what each means in July.'],
+  ['What to ask before you change accounting software', '2026-03-25', 'Bookkeeping', 6, 'Start with how you get your records out again.'],
+  ['Set payment terms that people keep', '2026-02-10', 'Getting paid', 5, 'Fourteen days works as well as thirty. A date works better than both.'],
+  ['Close the month in one day', '2025-12-03', 'Bookkeeping', 8, 'A list of eleven steps, in the order that saves the most waiting.'],
+  ['What card payments really cost', '2025-10-21', 'Getting paid', 6, 'The fee is one part. The days until the money arrives are the other.'],
+  ['How much cash to keep in the bank', '2025-09-09', 'Cash flow', 5, 'Count the weeks you could pay everyone without one new sale.'],
+  ['Receipts: what to keep and for how long', '2025-07-30', 'Tax', 4, 'Five years, and a photo is enough if you can read it.'],
+  ['The first five reports worth reading', '2025-06-17', 'Bookkeeping', 7, 'Who owes you comes first. Profit comes third.'],
+  ['Hiring your first bookkeeper', '2025-04-29', 'Bookkeeping', 6, 'Give them one real week of records and see what they ask.'],
+  ['Deposits that customers do not mind', '2025-03-12', 'Getting paid', 4, 'Say what the deposit pays for, and when they get it back.'],
+  ['Why the bank balance and the books disagree', '2025-01-22', 'Bookkeeping', 5, 'Three causes explain nearly every difference.'],
+  ['Credit notes without confusion', '2024-11-27', 'Bookkeeping', 4, 'One credit note for each invoice, and the reason in plain words.'],
+  ['A price rise, explained to customers', '2024-10-09', 'Cash flow', 6, 'Tell them the date and the new price. Leave out the apology.'],
+  ['Plan for the quiet months', '2024-08-21', 'Cash flow', 7, 'Put aside a share of each busy week, before you see it in the balance.'],
+  ['Super for casual staff', '2024-07-03', 'Tax', 5, 'Who gets it, from which day, and when it has to arrive.'],
+  ['Match the bank in ten minutes a day', '2024-05-15', 'Bookkeeping', 5, 'Small and daily beats large and monthly.'],
+  ['Late fees: allowed, useful, or neither', '2024-04-02', 'Getting paid', 5, 'They work when they stand on the invoice from the start.'],
+  ['What your accountant wishes you knew', '2024-02-20', 'Tax', 6, 'Seven sentences that make the yearly bill smaller.'],
+  ['The invoice that gets paid first', '2024-01-16', 'Getting paid', 4, 'The amount, the date and the account number, all above the fold.'],
+  ['Cash or accrual: which one suits you', '2023-11-08', 'Bookkeeping', 8, 'If you hold stock, the choice is nearly made for you.'],
+  ['Pay suppliers early for a discount', '2023-09-27', 'Cash flow', 4, 'Two per cent for twenty days is worth more than it looks.'],
+  ['Moving on from spreadsheets', '2023-08-16', 'Bookkeeping', 6, 'The signs that yours has become too large to trust.'],
+  ['Your first tax return as a company', '2023-06-28', 'Tax', 9, 'What to gather, what to leave to somebody else, and the dates.'],
+  ['Write a payment reminder that works', '2023-05-10', 'Getting paid', 5, 'Four lines, one amount, one date and one link.'],
+].map(([title, date, topic, min, about], i) => ({ i, title, date, topic, min, about }));
+/** Follow and Following, on every button with data-follow */
+const following = new Set();
+const paintFollow = (b) => { const on = following.has(b.dataset.follow), who = b.dataset.name; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'Following ' : 'Follow ') + who); b.innerHTML = (on ? ui.icon('check', 'sm') : '') + '<span>' + (on ? 'Following' : 'Follow') + '</span>'; if (b.dataset.main !== undefined) b.classList.toggle('ui-btn--primary', !on); };
+const paintFollows = () => document.querySelectorAll('[data-follow]').forEach(paintFollow);
+const follow = (id, on) => { on ? following.add(id) : following.delete(id); paintFollows(); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-follow]'); if (!b) return;
+  const id = b.dataset.follow, first = b.dataset.name.split(' ')[0], on = !following.has(id); follow(id, on);
+  if (on) ui.toast('You will see new articles by ' + first + ' on your home page'); else ui.toast('You no longer follow ' + first, { action: 'Undo', onAction: () => follow(id, true) });
+});
+/** An article opens in place of the page, and Back returns to where you were */
+let backTo = 0, opener = null;
+function openArticle(a, by = 'Priya Raghunathan', av = '5') {
+  opener = document.activeElement; backTo = scrollY; $('main').hidden = true; const p = $('post'); p.hidden = false;
+  p.innerHTML = '<button class="ui-btn ui-btn--ghost" id="back" style="margin-left:-12px">' + ui.icon('arrow-left') + 'Back</button><h1 tabindex="-1">' + esc(a.title) + '</h1><div class="by"><span class="ui-avatar ui-avatar--' + av + '" aria-hidden="true">' + by.split(' ').map((w) => w[0]).slice(0, 2).join('') + '</span><span><a class="ui-link" href="#author" id="byline">' + esc(by) + '</a><span class="meta" style="display:block">' + day(a.date) + ', ' + a.min + ' min</span></span></div><p class="lead">' + esc(a.about) + '</p>';
+  scrollTo(0, 0); p.querySelector('h1').focus({ preventScroll: true });
+  $('back').onclick = $('byline').onclick = (e) => { e.preventDefault(); p.hidden = true; $('main').hidden = false; document.dispatchEvent(new Event('back')); scrollTo(0, backTo); const same = opener?.isConnected ? opener : document.querySelector('[data-a="' + opener?.dataset.a + '"]'); same?.focus({ preventScroll: true }); };
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.a) openArticle(articles[a.dataset.a]); });
+
+// The writer picks up to three and says who each is for
+const chosen = [[29, 'If somebody owes you money today'], [8, 'If you want fewer late payers next year'], [5, 'If you never know what is in the bank next month']];
+const mostRead = [[0, 'Read by 4,120 people'], [24, 'Read by 3,870 people'], [10, 'Read by 2,415 people']];
+let read = new Set(), all = false;
+function draw() {
+  const s = ui.state, picks = s === 'no-picks' ? mostRead : chosen, back = s === 'been-here', left = picks.filter(([i]) => !read.has(i)).length;
+  $('st').textContent = s === 'no-picks' ? 'Most read' : back ? (left ? 'Still to read from her three' : 'You have read her three') : 'New here? Start with these three'; $('sub').textContent = s === 'no-picks' ? 'In the last 12 months' : 'Chosen by Priya';
+  $('picks').innerHTML = picks.map(([i, why], k) => { const a = articles[i], r = read.has(i); return '<li class="pick' + (r ? ' is-read' : '') + '"><span class="no" aria-hidden="true">' + (r ? ui.icon('check', 'sm') : k + 1) + '</span><h3><a class="t" href="#a" data-a="' + i + '">' + esc(a.title) + '</a></h3><p>' + why + '</p><p class="meta">' + (r ? 'Read' : a.min + ' min') + '</p></li>'; }).join('');
+  const last = back ? '2026-11-01' : '9'; const fresh = articles.filter((a) => a.date > last).length;
+  $('new').textContent = back ? fresh + ' new since you were here on 1 November' : '';
+  $('list').innerHTML = articles.slice(0, all ? 30 : 5).map((a) => '<li class="row"><h3><a class="t" href="#a" data-a="' + a.i + '">' + esc(a.title) + '</a>' + (a.date > last ? ' <span class="ui-badge ui-badge--accent">New</span>' : '') + '</h3><p class="meta">' + day(a.date) + '</p></li>').join(''); $('all').hidden = all;
+  // Somebody who comes back wants what is new, so the two parts change places
+  $('parts').prepend(back ? $('latest') : $('start'));
+}
+$('all').onclick = () => { all = true; draw(); $('list').querySelectorAll('a')[5].focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (a) read.add(+a.dataset.a); }, true);
+document.addEventListener('back', draw);
+document.addEventListener('ui:state', () => { all = false; read = new Set(ui.state === 'been-here' ? [29] : []); following.clear(); if (ui.state === 'been-here') following.add('priya'); paintFollows(); draw(); });
+</script>
+</body>
+</html>

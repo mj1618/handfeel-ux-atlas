@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingredients beside the steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by the options of this type */
+:root { --f-tray: #3f464d; --f-tray2: #59626b; --f-table: #e4d6c0; --f-pot: #e3ae4f; --f-pot2: #c98a2e; --f-skin: #b9682c; --f-skin2: #8c4519; --f-lem: #f5d94c; --f-lem2: #fbf0ac; --f-herb: #4f7f36; --f-feta: #fdfaf2; }
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+.amt { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.ing { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 8px 0; min-height: 44px; cursor: pointer; font-size: var(--fs-16); line-height: 24px; } .ing .ui-check { margin-top: 2px; } .ing small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ing:has(:checked) > span { color: var(--text-muted); text-decoration: line-through; }
+.serves { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .serves b { font-weight: var(--fw-medium); }
+/* This option */
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 32px 96px; } .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .top p { color: var(--text-muted); }
+.two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; } .side { position: sticky; top: 0; align-self: start; padding-top: 24px; } .side h2, .main h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .side .serves { margin: 12px 0 8px; } .side ul { margin-inline: -12px; } .side .ing { padding: 5px 12px; min-height: 36px; border-radius: var(--r-md); } .side .ing small { color: var(--text); } .side li.now .ing { background: var(--wash-accent); }
+.main { padding-top: 24px; } .steps { margin-top: 12px; display: grid; gap: 4px; } .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: var(--r-lg); padding: 16px 20px; cursor: pointer; font-size: 18px; line-height: 28px; } .step:hover { background: var(--wash-1); } .step > b { font-weight: var(--fw-strong); font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .step strong { display: block; font-weight: var(--fw-strong); } .step[aria-current] { border-color: var(--accent); } .step.past { color: var(--text-muted); } .step.past .ui-icon { margin-top: 4px; } .step .amt { font-weight: var(--fw-medium); }
+.nowbar { display: none; } .end { margin: 16px 20px 0; }
+@media (max-width: 860px) { .page { padding: 16px 16px 140px; } .top { padding-bottom: 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .side { display: none; } .main { padding-top: 16px; } .steps { margin-inline: -8px; } .step { grid-template-columns: 32px minmax(0, 1fr); padding: 14px 8px; font-size: 17px; line-height: 26px; } .end { margin-inline: 0; } .nowbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; position: fixed; z-index: 5; inset: auto 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .nowbar p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .nowbar b { display: block; font-size: 14px; line-height: 20px; font-weight: var(--fw-medium); color: var(--text); } }
+</style>
+</head>
+<body>
+<main class="page"><header class="top"><h1>Lemon chicken with roast potatoes</h1><p>1 h 10 min, one tray</p></header>
+<div class="two"><aside class="side" id="side" aria-labelledby="ih"><div id="list"><h2 id="ih">Ingredients</h2><div class="serves"><b>For</b><span data-stepper></span><span>people</span></div><ul id="ings"></ul><p class="ui-help" id="more" hidden>More than 6 people: use two trays and roast 10 minutes longer.</p></div></aside>
+<section class="main" aria-labelledby="sh"><h2 id="sh">Steps</h2><ol class="steps" id="steps"></ol><p class="end ui-muted" id="hint">Press the step you are at. Its ingredients are marked in the list.</p></section></div></main>
+<div class="nowbar" id="nowbar"><p id="nowtext"></p><button class="ui-btn ui-btn--lg" id="openall">All ingredients</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="all" aria-label="Ingredients"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="allbody"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--block ui-btn--lg" data-ui-close>Back to the steps</button></div></dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* Shared by the options of this type */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* amount for 4 people, unit, name for one and for many, how to prepare it */
+const ING = { potato: [800, 'g', 'potatoes', '', 'waxy, skin on'], chicken: [8, '', 'chicken thigh', 'chicken thighs', 'bone in, skin on'], lemon: [1, 'half', 'lemon', 'lemons', 'zest and juice'], garlic: [3, '', 'garlic clove', 'garlic cloves', 'crushed'], oil: [4, 'tbsp', 'olive oil', '', ''], oregano: [2, 'tsp', 'dried oregano', '', ''], salt: [2, 'tsp', 'salt', '', ''], stock: [200, 'ml', 'chicken stock', '', ''], feta: [100, 'g', 'feta', '', 'crumbled'], parsley: [10, 'g', 'parsley', '', 'chopped'] };
+/* {id} or {id:amount} is an ingredient, [minutes|name] a time */
+const STEPS = [
+  ['Cut the potatoes', 'Heat the oven to 200 °C. Cut {potato} into 3 cm chunks.'],
+  ['Roast the potatoes', 'Toss them on a large tray with {oil:2} and {salt:1}. Roast for [20|Potatoes].'],
+  ['Make the marinade', 'Grate the zest of {lemon} into a bowl and squeeze in the juice. Stir in {garlic}, {oregano}, {oil:2} and {salt:1}.'],
+  ['Coat the chicken', 'Turn {chicken} in the bowl until coated. Leave for [10|Marinade] while the potatoes roast.'],
+  ['Roast it all together', 'Turn the potatoes. Lay the chicken on top, skin up, and pour {stock} around it. Roast for [35|Chicken], until it is 75 °C inside.'],
+  ['Rest and serve', 'Rest for [5|Resting]. Scatter over {feta} and {parsley}.']];
+let people = 4;
+const quarter = (n) => { const q = Math.max(1, Math.round(n * 4)), w = Math.floor(q / 4); return `${w || ''}${['', '¼', '½', '¾'][q % 4]}`; };
+function amount(id, base) { const [all, unit, one, many] = ING[id]; let n = (base ?? all) * people / 4;
+  if (unit === 'g' || unit === 'ml') { n = Math.max(5, Math.round(n / 5) * 5); return n >= 1000 ? `${n / 1000} ${unit === 'g' ? 'kg' : 'l'}` : `${n} ${unit}`; }
+  if (unit === '') return String(Math.max(1, Math.ceil(n - .01)));
+  if (unit === 'half') return quarter(Math.ceil(n * 2 - .01) / 2);
+  return `${quarter(n)} ${unit}`; }
+function named(id, base) { const [all, unit, one, many] = ING[id], a = amount(id, base); return `${a} ${many && !/^(1|½)$/.test(a) ? many : one}`; }
+const needs = (i) => [...STEPS[i][1].matchAll(/\{(\w+)(?::([\d.]+))?\}/g)].map((m) => [m[1], m[2] ? +m[2] : null]);
+const times = (i) => [...STEPS[i][1].matchAll(/\[(\d+)\|(\w+)\]/g)].map((m) => [+m[1], m[2]]);
+const stepText = (i, time = (min) => `${min} minutes`) => STEPS[i][1].replace(/\{(\w+)(?::([\d.]+))?\}/g, (_, id, n) => `<b class="amt">${named(id, n && +n)}</b>`).replace(/\[(\d+)\|(\w+)\]/g, (_, min, name) => time(+min, name, i));
+/* the list of ingredients; what is ticked stays ticked when the amounts change */
+const ticked = new Set();
+function drawIngredients(box, extra = () => '') { box.innerHTML = Object.keys(ING).map((id) => `<li><label class="ing"><input class="ui-check" type="checkbox" data-ing="${id}"${ticked.has(id) ? ' checked' : ''}><span><span class="amt">${amount(id)}</span> ${named(id).slice(amount(id).length + 1)}${ING[id][4] ? `, ${ING[id][4]}` : ''}${extra(id)}</span></label></li>`).join(''); }
+document.addEventListener('change', (e) => { const id = e.target.dataset?.ing; if (id) { ticked[e.target.checked ? 'add' : 'delete'](id); $$(`[data-ing="${id}"]`).forEach((c) => { c.checked = e.target.checked; }); } });
+const MORE = 'More than 6 people: use two trays and roast 10 minutes longer.';
+function onPeople(draw) { const f = $('#people'); const go = () => { const n = Math.round(+f.value); if (n >= 1 && n <= 12) { people = n; const w = $('#more'); if (w) w.hidden = n <= 6; draw(); } }; f.addEventListener('input', go); f.addEventListener('change', () => { if (!(+f.value >= 1 && +f.value <= 12)) f.value = people; go(); }); go(); }
+function setPeople(n) { const f = $('#people'); f.value = n; f.dispatchEvent(new Event('input', { bubbles: true })); }
+const stepper = `<span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One person fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="people" type="number" min="1" max="12" value="4" aria-label="People"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One person more">${icon('plus', 'sm')}</button></span>`;
+$$('[data-stepper]').forEach((el) => { el.innerHTML = stepper; ui.enhance(el); });
+/* the dish, drawn */
+function dish(w = 720, h = 405) { let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const x0 = w * .07, y0 = h * .1, W = w * .86, H = h * .8, at = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 9; x++) at.push([x0 + W * (.075 + x * .106) + rnd() * 16, y0 + H * (.13 + y * .185) + rnd() * 12]);
+  const pots = at.map(([x, y]) => { const a = rnd() * 90 | 0, s = 21 + rnd() * 9; return `<g transform="translate(${x | 0} ${y | 0}) rotate(${a})"><rect x="${-s}" y="${-s * .75}" width="${s * 2}" height="${s * 1.5}" rx="11" fill="var(--f-pot2)"/><rect x="${-s + 3}" y="${-s * .75 + 1}" width="${s * 2 - 8}" height="${s * 1.5 - 8}" rx="9" fill="var(--f-pot)"/></g>`; }).join('');
+  const hen = [[.2, .3, -20], [.44, .25, 12], [.7, .3, -8], [.86, .6, 70], [.62, .74, 20], [.34, .74, -14], [.13, .68, 60], [.45, .5, 6]].map(([x, y, a]) => `<g transform="translate(${x0 + W * x | 0} ${y0 + H * y | 0}) rotate(${a})"><path d="M-62 6c-4-32 24-46 56-42s66 10 66 36-30 40-62 38-57-8-60-32z" fill="var(--f-skin2)"/><path d="M-54 2c-2-26 22-36 50-33s56 8 56 29-26 30-53 29-51-6-53-25z" fill="var(--f-skin)"/><path d="M-34-12c10-9 26-10 40-8" stroke="var(--f-pot)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/></g>`).join('');
+  const lem = [[.29, .5], [.6, .48], [.79, .84], [.08, .38]].map(([x, y]) => `<g transform="translate(${x0 + W * x | 0} ${y0 + H * y | 0})"><circle r="25" fill="var(--f-lem)"/><circle r="20" fill="var(--f-lem2)"/><path d="M0-19V19M-16-10 16 10M-16 10 16-10" stroke="var(--f-lem)" stroke-width="4"/></g>`).join('');
+  let bits = ''; for (let i = 0; i < 46; i++) { const x = x0 + W * (.06 + rnd() * .88) | 0, y = y0 + H * (.1 + rnd() * .8) | 0; bits += i % 3 ? `<path d="M${x} ${y}q7-9 14 0q-7 7-14 0z" fill="var(--f-herb)" transform="rotate(${rnd() * 180 | 0} ${x} ${y})"/>` : `<rect x="${x}" y="${y}" width="11" height="9" rx="3" fill="var(--f-feta)"/>`; }
+  return `<svg class="pic" viewBox="0 0 ${w} ${h}" role="img" aria-label="Roast chicken with lemon, potatoes and feta on a tray"><rect width="${w}" height="${h}" fill="var(--f-table)"/><rect x="${x0 - 14}" y="${y0 - 14}" width="${W + 28}" height="${H + 28}" rx="34" fill="var(--f-tray2)"/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="24" fill="var(--f-tray)"/>${pots}${hen}${lem}${bits}</svg>`; }
+$$('[data-dish]').forEach((el) => { const [w, h] = (el.dataset.dish || '720 405').split(' ').map(Number); el.innerHTML = dish(w, h); });
+/* This option */
+let now = 0; const part = (id) => { if (now >= STEPS.length) return ''; const n = needs(now).find(([k]) => k === id); return n && n[1] && n[1] < ING[id][0] ? `<small>${amount(id, n[1])} of it in step ${now + 1}</small>` : ''; };
+function list() { drawIngredients($('#ings'), part); const mine = now < STEPS.length ? needs(now).map(([k]) => k) : []; $$('#ings li').forEach((li) => li.classList.toggle('now', mine.includes($('input', li).dataset.ing)));
+  $('#nowtext').innerHTML = now >= STEPS.length ? 'All steps done<b>Dinner is ready</b>' : `For step ${now + 1}<b>${needs(now).map(([k, n]) => named(k, n)).join(', ')}</b>`; }
+function steps() { $('#steps').innerHTML = STEPS.map((s, i) => `<li><button class="step${i < now ? ' past' : ''}" data-i="${i}"${i === now ? ' aria-current="step"' : ''}>${i < now ? icon('check') : `<b>${i + 1}</b>`}<span><strong>${s[0]}</strong>${stepText(i)}</span></button></li>`).join('') + (now >= STEPS.length ? '' : ''); $('#hint').textContent = now >= STEPS.length ? 'All steps done. Press any step to go back to it.' : now ? 'Press the step again when it is done.' : 'Press the step you are at. Its ingredients are marked in the list.'; }
+const draw = () => { list(); steps(); };
+onPeople(draw);
+$('#steps').addEventListener('click', (e) => { const b = e.target.closest('.step'); if (!b) return; const i = +b.dataset.i; now = i === now ? i + 1 : i; draw(); $(`.step[data-i="${Math.min(now, STEPS.length - 1)}"]`).focus({ preventScroll: true }); ui.settle($('#steps')); $('.step[aria-current]')?.scrollIntoView({ block: 'nearest' }); ui.say(now < STEPS.length ? `Step ${now + 1}. You need ${needs(now).map(([k, n]) => named(k, n)).join(', ')}` : 'All steps done'); });
+$('#steps').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const all = $$('.step'); all[Math.min(all.length - 1, Math.max(0, all.indexOf(document.activeElement) + d))].focus(); });
+/* One list, moved into the sheet on a phone */
+$('#openall').addEventListener('click', () => { $('#allbody').append($('#list')); ui.open('all', $('#openall')); }); $('#all').addEventListener('close', () => $('#side').append($('#list')));
+if (ui.state === 'at-step-three') { now = 2; draw(); } if (ui.state === 'for-eight') setPeople(8); if (ui.state === 'all-done') { now = STEPS.length; draw(); }
+});
+</script>
+</body>
+</html>

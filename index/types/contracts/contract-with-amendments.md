@@ -74,3 +74,4 @@ The documents become one select above the terms. Name, value and source of a ter
 
 - [Contract page](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contract-page.md): One contract to read: next date on top, clauses in the middle, parties and signatures beside.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
+- Alternative to [Job offer letter editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/job-offer-letter-editor.md) in Candidates and job offers: Fill in pay and first day on the left; the letter on the right changes as you type.

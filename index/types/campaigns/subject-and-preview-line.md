@@ -86,3 +86,4 @@ One column: fields, switch, then the phone inbox over the full width. The comput
 - [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md): One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - [Block email editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/built-in-blocks.md): Build the email from blocks: add, drag and type right in it, with settings at the side.
 - [Full-width list](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/full-width-list.md) in Inbox pages: One line per message across the page; a message opens as its own page.
+- Alternative to [Push message A/B test](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/push-ab-test.md) in Push messages and announcements: Write two versions, send each to a small part, and the one more people open goes to the rest.

@@ -87,3 +87,4 @@ It is the phone form: full height, buttons in the lower half for the thumb. The 
 
 - [Call card in the corner](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/call-card-in-the-corner.md): A small card or a bar on top holds the call while you go on working.
 - [Phone support call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/phone-support-call-screen.md) in Help desk pages: Who is calling, why they probably call, what to say, and notes to type while you talk.
+- Alternative to [Spoken recording notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/spoken-recording-notice.md) in Calls and recordings: Press Record. The caller first hears that the call is recorded and can say no.

@@ -96,6 +96,7 @@ The names stay beside the plot in a 130 px column, 46 px high each, beside a cha
 - [Grouped and stacked columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/parts-of-several-totals.md) in Bar and share charts: One column per total, split into the same few parts, stacked or side by side.
 - [Stacked share bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-bar-in-parts.md) in Bar and share charts: One long bar is the whole; its coloured parts show the shares, listed below.
 - Alternative to [Year-by-year projection](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-by-year-projection.md) in Checkers and calculators: A chart and a table spread the sum over years; pick a year to read where you stand.
+- Alternative to [MRR movement chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/mrr-movement-chart.md) in Subscription and sales figures: Bars per month: new and upgraded revenue above zero, downgraded and cancelled below.
 
 ## Tested by agents, not by people
 

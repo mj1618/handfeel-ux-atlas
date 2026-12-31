@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording notice before joining</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .join { display: grid; align-content: center; gap: 24px; max-width: 520px; min-height: 100dvh; margin: 0 auto; padding: 32px 20px; } .join p { margin: 0; } .join h1 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.018em; } .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--bad); }
+  .facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 20px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; } .ways { display: grid; gap: 10px; } .ways .ui-btn { min-height: 48px; } .ways p { text-align: center; }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="join" id="join"><p class="ui-muted" id="call">Weekly order review, today 10:00 am</p>
+  <div class="ui-stack"><h1><span class="dot"></span><span id="h">This call will be recorded</span></h1>
+  <dl class="facts"><dt>By</dt><dd>Priya Raghunathan, Harrow Street</dd><dt>Why</dt><dd>To write up what is decided</dd><dt>Who can open it</dt><dd>The 4 people invited</dd><dt>Deleted</dt><dd>On 28 March 2027</dd></dl></div>
+  <div class="ways"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="yes">Join and be recorded</button><button class="ui-btn ui-btn--xl ui-btn--block" id="listen">Join without being recorded</button><p class="ui-small ui-muted">You listen and write in the chat. Your microphone and camera stay off.</p><button class="ui-btn ui-btn--ghost ui-btn--block" id="ask">Ask Priya not to record</button></div></main>
+<main class="join" id="after" hidden><h1 tabindex="-1" id="ah"></h1><p id="ap"></p><div class="ui-row ui-row--wrap" id="aa"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="msg" data-ui-strict><form id="mf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Ask Priya not to record</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="mt">Message</label><textarea class="ui-textarea" id="mt" rows="4" autofocus>Hi Priya, I would rather not be recorded. Can we have this call without it?</textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send to Priya</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+let timer; const back = () => { clearTimeout(timer); $('#after').hidden = true; $('#join').hidden = false; $('#yes').focus(); };
+function after(h, p, btns, dot, focus = true) { $('#join').hidden = true; $('#after').hidden = false; $('#ah').innerHTML = `${dot ? '<span class="dot"></span>' : ''}<span>${h}</span>`; $('#ap').textContent = p; $('#aa').innerHTML = ''; btns.forEach(([t, f, prim]) => { const b = document.createElement('button'); b.className = `ui-btn ui-btn--lg ${prim ? 'ui-btn--primary' : ''}`; b.textContent = t; b.onclick = f; $('#aa').append(b); }); if (focus) $('#ah').focus(); }
+const join = (f) => after('You are in the call', 'It is being recorded. The red mark stays at the top until it stops.', [['Leave the call', back]], true, f);
+const listen = (f) => after('You are listening', 'You are not recorded: your microphone and camera are off. What you write in the chat is not kept either.', [['Speak and be recorded', () => join()], ['Leave the call', back]], false, f);
+const wait = (f) => { after('Priya has your message', 'You are not in the call. She can switch the recording off or write back to you.', [['Join without being recorded', () => listen()], ['Back', back]], false, f); };
+$('#yes').onclick = () => join(); $('#listen').onclick = () => listen(); $('#ask').onclick = () => ui.open('msg');
+$('#mf').onsubmit = (e) => { e.preventDefault(); if (!$('#mt').value.trim()) return $('#mt').focus(); ui.close('msg'); wait(); timer = setTimeout(() => after('Priya switched the recording off', 'This call is not recorded.', [['Join the call', () => after('You are in the call', 'It is not recorded.', [['Leave the call', back]]), true]]), 5000); };
+if (ui.state === 'listening') listen(false); if (ui.state === 'asked-not-to-record') wait(false); if (ui.state === 'already-recording') { $('#h').textContent = 'This call is being recorded'; $('#call').textContent = 'Weekly order review, started 6 minutes ago'; }
+</script>
+</body>
+</html>

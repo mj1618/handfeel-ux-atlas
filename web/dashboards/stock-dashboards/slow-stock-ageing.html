@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow stock and stock ageing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-pagehead__lead b { font-weight: var(--fw-strong); color: var(--text); }
+  .quiet { color: var(--text-muted); } .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .place { display: flex; align-items: center; gap: var(--sp-2); } .place label { color: var(--text-muted); font-size: var(--fs-13); }
+  .wraps { white-space: normal; overflow-wrap: anywhere; }
+
+  /* this option */
+  .ages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); align-items: end; border-bottom: 1px solid var(--line-field); }
+  .age { display: flex; flex-direction: column; justify-content: flex-end; height: 212px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; border-radius: var(--r-md) var(--r-md) 0 0; }
+  .age b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; font-variant-numeric: tabular-nums; } .age span { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .age i { display: block; height: calc(var(--h) * 1px); min-height: 2px; margin-top: var(--sp-2); border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--text-muted) 42%, var(--surface)); }
+  .age.old i { background: var(--warn); } .age:hover { background: var(--wash-1); } .has-pick .age:not([aria-pressed="true"]) i { background: color-mix(in oklab, var(--text-muted) 22%, var(--surface)); } .age[aria-pressed="true"]:not(.old) i { background: var(--c1); } .age[aria-pressed="true"] span { color: var(--text); font-weight: var(--fw-medium); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: var(--h-md); } .bar h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .ui-table .ui-two { max-width: 380px; } td.do { width: 220px; text-align: right; } .done { white-space: normal; } .onphone { display: none; }
+  @media (max-width: 640px) { .onphone { display: inline; } .ages { gap: 6px; } .age { height: 178px; } .age b { font-size: var(--fs-14); line-height: 20px; } .age span { font-size: var(--fs-12); line-height: 15px; min-height: 30px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="title"></h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <section aria-label="Stock by age, at cost"><div class="ages" id="ages" role="group" aria-label="Show stock by age"></div></section>
+  <section aria-label="Products"><div class="bar"><h2 id="what"></h2><button class="ui-btn ui-btn--sm" id="reset" type="button" hidden>Show over 6 months</button></div><div id="list"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="do" popover><div class="ui-menu__label" id="dowhat"></div><button class="ui-menu__item" data-do="Marked down 30%"><i data-ui-icon="percent"></i><span>Mark down 30%</span></button><button class="ui-menu__item" data-do="Moving to City shop"><i data-ui-icon="truck"></i><span>Move to City shop</span></button><button class="ui-menu__item" data-do="Asked to take it back"><i data-ui-icon="undo"></i><span>Ask supplier to take it back</span></button><button class="ui-menu__item" data-do="No longer ordered"><i data-ui-icon="x"></i><span>Stop ordering it</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="Kept as it is"><i data-ui-icon="check"></i><span>Keep it, look again in 3 months</span></button></div>
+<script>
+  /* Harrow Homewares: one warehouse and two shops, Monday 28 December 2026, 2:10 pm. The same products in every option; every figure is added up from these rows. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+  const sum = (list, f = (v) => v) => list.reduce((t, v) => t + f(v), 0), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const TODAY = D.today(), dayIn = (n) => D.addDays(TODAY, n), DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = D.MONTHS.map((m) => m.slice(0, 3));
+  const day = (n) => { const d = dayIn(n); return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`; };
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), cash = (n) => `$${num(n)}`, many = (n, one, more = `${one}s`) => `${num(n)} ${n === 1 ? one : more}`;
+  const PLACES = ['Warehouse', 'City shop', 'Harbour shop'], SELLS = [.66, .2, .14];
+  const GROUPS = ['Bedding', 'Lighting', 'Tableware', 'Rugs', 'Storage', 'Candles and gifts'];
+  // one supplier per group: name, days until a delivery is here, units in a box
+  const SUPPLIERS = [['Larkfield Linen', 9, 6], ['Brightwater Lighting', 14, 2], ['Oakhand Ceramics', 21, 12], ['Tidewater Rugs', 28, 1], ['Fieldway Storage', 10, 6], ['Wren Candles', 5, 12]].map(([name, days, box]) => ({ name, days, box }));
+  // code, name, group, cost, price, [stock per place], sold a week, [units on the way, in days], [share that is old, its age, age of the rest], days since the last sale
+  const P = [
+    ['BD-101', 'Linen quilt cover, queen, oat', 0, 68, 189, [42, 6, 4], 9, 0, [0, 0, 24], 0],
+    ['BD-102', 'Linen quilt cover, king, oat', 0, 76, 219, [5, 1, 0], 7, 0, [0, 0, 51], 0],
+    ['BD-103', 'Linen quilt cover set with two pillowcases, super king, stonewashed blue', 0, 92, 259, [18, 2, 1], 2, 0, [.4, 133, 40], 3],
+    ['BD-110', 'Cotton sheet set, queen, white', 0, 39, 119, [88, 10, 8], 14, 0, [0, 0, 31], 0],
+    ['BD-111', 'Cotton sheet set, king, white', 0, 44, 129, [0, 0, 0], 8, [48, 3], [0, 0, 0], 4],
+    ['BD-120', 'Wool blanket, grey', 0, 58, 165, [96, 9, 7], 3, 0, [.6, 290, 84], 2],
+    ['BD-130', 'Down pillow, pair', 0, 31, 89, [40, 6, 5], 10, 0, [0, 0, 19], 0],
+    ['LT-201', 'Table lamp, brass', 1, 54, 149, [8, 2, 1], 6, 0, [0, 0, 47], 0],
+    ['LT-202', 'Floor lamp, black', 1, 88, 249, [22, 3, 2], 3, 0, [.2, 128, 36], 1],
+    ['LT-203', 'Pendant light, opal glass, 30 cm', 1, 47, 139, [0, 1, 0], 5, [30, 8], [0, 0, 58], 1],
+    ['LT-204', 'Reading lamp with clamp', 1, 23, 69, [64, 8, 6], 4, 0, [.5, 141, 62], 2],
+    ['LT-205', 'Wall light, brushed steel', 1, 39, 115, [57, 0, 2], .5, 0, [.9, 410, 190], 61],
+    ['TW-301', 'Dinner plate, speckled white', 2, 7.5, 24, [310, 40, 28], 46, 0, [0, 0, 33], 0],
+    ['TW-302', 'Cereal bowl, speckled white', 2, 6.2, 19, [52, 14, 10], 38, 0, [0, 0, 45], 0],
+    ['TW-303', 'Mug, speckled white', 2, 4.9, 16, [240, 36, 30], 52, 0, [0, 0, 28], 0],
+    ['TW-304', 'Serving platter, large', 2, 16, 49, [0, 0, 0], 4, 0, [0, 0, 0], 9],
+    ['TW-305', 'Water jug, clear glass', 2, 9.8, 32, [75, 11, 6], 7, 0, [.3, 124, 55], 1],
+    ['TW-306', 'Espresso cups, set of 4', 2, 12, 38, [118, 4, 6], 1.5, 0, [.8, 330, 150], 19],
+    ['RG-401', 'Wool rug, 160 × 230 cm, natural', 3, 210, 595, [14, 2, 1], 2, 0, [0, 0, 49], 2],
+    ['RG-402', 'Wool rug, 200 × 300 cm, natural', 3, 335, 895, [7, 1, 1], 2, 0, [0, 0, 56], 3],
+    ['RG-403', 'Jute rug, round, 150 cm', 3, 74, 199, [31, 2, 2], 1, 0, [.5, 240, 97], 12],
+    ['RG-404', 'Hallway runner, striped, 80 × 300 cm', 3, 66, 179, [24, 0, 1], .3, 0, [1, 455, 0], 94],
+    ['RG-405', 'Cotton bath mat, white', 3, 8, 26, [130, 22, 14], 18, 0, [0, 0, 41], 0],
+    ['ST-501', 'Seagrass basket, medium', 4, 14, 42, [12, 3, 2], 15, [40, 2], [0, 0, 39], 0],
+    ['ST-502', 'Seagrass basket, large', 4, 19, 56, [46, 5, 4], 9, 0, [0, 0, 26], 0],
+    ['ST-503', 'Linen laundry hamper', 4, 27, 79, [36, 4, 3], 5, 0, [.1, 122, 44], 1],
+    ['ST-504', 'Wooden crates, set of 3', 4, 22, 65, [83, 2, 4], 2, 0, [.7, 260, 110], 6],
+    ['ST-505', 'Wall hooks, oak, set of 5', 4, 8.5, 28, [140, 18, 12], 11, 0, [.2, 139, 52], 0],
+    ['ST-506', 'Shoe rack, bamboo', 4, 24, 69, [2, 0, 1], 6, 0, [0, 0, 57], 1],
+    ['CG-601', 'Soy candle, fig', 5, 6.8, 29, [150, 30, 22], 34, 0, [0, 0, 17], 0],
+    ['CG-602', 'Soy candle, cedar', 5, 6.8, 29, [8, 3, 2], 28, 0, [0, 0, 38], 0],
+    ['CG-603', 'Soy candle, winter spice', 5, 6.8, 29, [214, 26, 19], 6, 0, [.75, 95, 46], 2],
+    ['CG-604', 'Reed diffuser, citrus', 5, 9.5, 39, [0, 0, 0], 12, [36, -2], [0, 0, 0], 6],
+    ['CG-605', 'Gift box, empty, large', 5, 2.1, 8, [260, 40, 30], 21, [120, 6], [.3, 151, 60], 0],
+    ['CG-606', 'Taper candles, box of 12', 5, 5.4, 22, [97, 14, 10], 9, 0, [.2, 127, 48], 1],
+  ].map(([code, name, g, cost, price, at, week, way, old, sold]) => {
+    const all = sum(at), lead = SUPPLIERS[g].days, p = { code, name, g, cost, price, at, week, sold, lead, box: SUPPLIERS[g].box, supplier: SUPPLIERS[g].name, way: way ? { n: way[0], in: way[1] } : null };
+    const n = Math.round(all * old[0]); p.layers = [[n, old[1]], [all - n, old[2]]].filter(([k]) => k > 0); return p;
+  });
+  const left = (p, place = -1) => (place < 0 ? sum(p.at) : p.at[place]);
+  /* How many days the stock lasts at the pace of the last 28 days. */
+  const lasts = (p, place = -1) => { const n = left(p, place); return n ? Math.floor(n / (p.week * (place < 0 ? 1 : SELLS[place]) / 7)) : 0; };
+  const isOut = (p, place = -1) => left(p, place) === 0, isLow = (p, place = -1) => lasts(p, place) < p.lead;
+  const covered = (p) => !!p.way && (p.way.in >= 0 ? p.way.in <= p.lead : true);
+  /* Enough for four weeks after the delivery, in whole boxes. */
+  const suggest = (p) => Math.max(1, Math.ceil((p.week * (p.lead / 7 + 4) - left(p)) / p.box)) * p.box;
+  const lastsText = (d) => (d === 0 ? 'Out' : d < 14 ? many(d, 'day') : d < 84 ? `${Math.floor(d / 7)} weeks` : d < 730 ? `${Math.round(d / 30.4)} months` : `${Math.round(d / 365)} years`);
+  const wayText = (p) => (!p.way ? '' : p.way.in < 0 ? `${p.way.n} due ${day(p.way.in)}, late` : `${p.way.n} on ${day(p.way.in)}`);
+
+  /* This option. */
+  const AGES = [['Under 2 months', 0, 60], ['2 to 4 months', 61, 120], ['4 to 6 months', 121, 182], ['6 to 12 months', 183, 365], ['Over a year', 366, 9999]], OLD = 3;
+  let pick = null, fresh = false, target = null; const done = new Map();
+  const goods = () => (fresh ? P.map((p) => ({ ...p, layers: p.layers.map(([n, d]) => [n, Math.min(d, 118)]) })) : P);
+  const within = (p, lo, hi) => sum(p.layers.filter(([, d]) => d >= lo && d <= hi), ([n]) => n), worth = (lo, hi) => sum(goods(), (p) => within(p, lo, hi) * p.cost);
+  const months = (d) => (d < 61 ? many(Math.round(d / 7), 'week') : d < 730 ? many(Math.round(d / 30.4), 'month') : `${Math.round(d / 365)} years`);
+  function chart() {
+    const v = AGES.map(([, a, b]) => worth(a, b)), all = sum(v), most = Math.max(...v), H = innerWidth <= 640 ? 104 : 136, old = sum(v.slice(OLD));
+    $('#title').textContent = old ? `${cash(old)} has been lying here over 6 months` : 'Nothing is older than 6 months'; $('#lead').textContent = old ? `That is ${Math.round(100 * old / all)}% of the ${cash(all)} in stock, at cost.` : `All ${cash(all)} of stock, at cost, came in since July.`;
+    $('#ages').classList.toggle('has-pick', pick !== null);
+    $('#ages').innerHTML = AGES.map(([n], i) => `<button class="age${i >= OLD ? ' old' : ''}" type="button" data-i="${i}" aria-pressed="${pick === i}"><b>${cash(v[i])}</b><span>${n}</span><i style="--h:${(H * v[i] / most).toFixed(1)}"></i></button>`).join('');
+  }
+  function table() {
+    const [lo, hi] = pick === null ? [183, 9999] : [AGES[pick][1], AGES[pick][2]], list = goods().map((p) => ({ p, n: within(p, lo, hi) })).filter((x) => x.n).sort((a, b) => b.n * b.p.cost - a.n * a.p.cost);
+    $('#what').textContent = `${pick === null ? 'Over 6 months' : AGES[pick][0]}: ${many(list.length, 'product')}`; $('#reset').hidden = pick === null || fresh;
+    if (!list.length) { $('#list').innerHTML = '<div class="ui-empty"><h3>Nothing this old</h3><p>Choose another age above to see what is in it.</p></div>'; return; }
+    $('#list').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Product</th><th class="is-num">Units</th><th class="is-num">Tied up</th><th>Last sold</th><th>All gone in</th><th><span class="ui-sr">What to do</span></th></tr></thead><tbody>${list.map(({ p, n }) => `<tr data-code="${p.code}"><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${p.code}</small></span></td><td class="is-num">${n}</td><td class="is-num" data-m="end">${cash(n * p.cost)}</td><td class="quiet">${p.sold ? `${many(p.sold, 'day')} ago` : 'Today'}</td><td data-m="meta"><span class="onphone">All gone in </span>${months(lasts(p))}</td><td class="do" data-m="meta-end">${done.has(p.code) ? `<span class="ui-status ui-status--done done">${done.get(p.code)}</span>` : `<button class="ui-btn ui-btn--sm" type="button" data-ui-menu="do" data-ui-align="end" aria-label="Decide about ${esc(p.name)}">Decide${ui.icon('chevron-down', 'sm')}</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  $('#ages').addEventListener('click', (e) => { const b = e.target.closest('.age'); if (!b) return; const i = +b.dataset.i; pick = pick === i ? null : i; chart(); table(); $(`.age[data-i="${i}"]`).focus({ preventScroll: true }); });
+  $('#ages').addEventListener('keydown', (e) => { const b = e.target.closest('.age'), s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (b && s) { e.preventDefault(); $(`.age[data-i="${+b.dataset.i + s}"]`)?.focus(); } });
+  $('#reset').addEventListener('click', () => { pick = null; chart(); table(); $('.age[data-i="3"]').focus({ preventScroll: true }); });
+  $('#list').addEventListener('click', (e) => { const tr = e.target.closest('[data-ui-menu]')?.closest('tr'); if (tr) { target = tr.dataset.code; $('#dowhat').textContent = P.find((p) => p.code === target).name; } }, true);
+  $('#do').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const c = target, p = P.find((x) => x.code === c); ui.hide($('#do')); done.set(c, b.dataset.do); table(); ui.settle($('#list')); ui.toast(`${b.dataset.do}: ${p.name}`, { action: 'Undo', ms: 10000, onAction() { done.delete(c); table(); $(`tr[data-code="${c}"] button`)?.focus({ preventScroll: true }); } }); });
+  const state = (s) => { fresh = s === 'nothing-old'; pick = s === 'one-age' ? 4 : fresh ? 1 : null; done.clear(); chart(); table(); };
+  addEventListener('resize', () => chart()); document.addEventListener('ui:state', () => state(ui.state)); state(ui.state);
+</script>
+</body>
+</html>

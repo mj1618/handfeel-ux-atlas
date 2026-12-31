@@ -99,6 +99,8 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Pricing cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listings: search and pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Variant order table](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+- Alternative to [Room cards with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/room-cards-with-prices.md) in Hotel websites: One large card per kind of room: pictures, size, bed, how many it sleeps, and the price.
+- Alternative to [Room comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/room-comparison-table.md) in Hotel websites: Rooms side by side in columns, one line each for size, bed, view and noise, with plans to scale.
 
 ## Tested by agents, not by people
 

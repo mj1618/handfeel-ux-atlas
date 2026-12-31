@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily screen time limits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 860px; margin-inline: auto; width: 100%; }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-4); }
+  .d { display: grid; justify-items: center; gap: var(--sp-2); min-width: 0; text-align: center; } .d b { font-size: var(--fs-16); line-height: 22px; font-variant-numeric: tabular-nums; min-height: 44px; display: grid; align-content: end; } .d span.n { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .d.is-today span.n { color: var(--text); font-weight: var(--fw-strong); }
+  .track { position: relative; width: 100%; max-width: 84px; height: 260px; border-radius: var(--r-md); background: var(--surface-2); cursor: pointer; }
+  .fill { position: absolute; inset: auto 0 0; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 34%, var(--surface)); } .used { position: absolute; inset: auto 0 0; border-radius: 0 0 var(--r-md) var(--r-md); background: var(--primary); }
+  .h { position: absolute; left: 0; right: 0; height: 44px; margin-bottom: -22px; display: grid; place-items: center; touch-action: none; cursor: ns-resize; border-radius: var(--r-md); } .h::before { content: ""; width: calc(100% + 6px); height: 8px; border-radius: 4px; background: var(--accent); margin-inline: -3px; } .h:focus-visible { outline: 0; } .h:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .d.is-off .fill { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
+  .fine { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .fine output { min-width: 96px; text-align: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .fine b { margin-right: auto; }
+  .more { border-top: 1px solid var(--line); } .more > * { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .more .ui-row { flex-wrap: wrap; justify-content: flex-end; } .more .ui-select { width: 116px; }
+  @media (max-width: 640px) { .week { gap: 5px; } .d b { font-size: var(--fs-13); line-height: 17px; min-height: 36px; font-weight: var(--fw-strong); } .track { height: 210px; } .fine b { width: 100%; } .fine { justify-content: space-between; } .fine .ui-segment { width: 100%; } .more > .bed { display: grid; } .more .ui-row { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Screen time for Leo</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-stack ui-stack--lg">
+    <span class="ui-segment" role="group" aria-label="Which days change together" id="mode" style="justify-self:start;align-self:flex-start"><button aria-pressed="true" data-value="group">School days and weekend</button><button aria-pressed="false" data-value="each">Each day</button></span>
+    <div class="week" id="week"></div>
+    <div class="fine"><b id="who"></b><button class="ui-btn ui-btn--icon" id="less" aria-label="15 minutes less"><i data-ui-icon="minus sm"></i></button><output id="val"></output><button class="ui-btn ui-btn--icon" id="more" aria-label="15 minutes more"><i data-ui-icon="plus sm"></i></button><button class="ui-btn" id="none"></button></div>
+    <div class="more">
+      <div class="bed"><span class="ui-two"><span>Bedtime</span><small>Only calls work then</small></span><span class="ui-row"><span class="ui-select"><select id="b1" aria-label="Bedtime from"><option>8 pm</option><option>8:30 pm</option><option selected>9 pm</option><option>9:30 pm</option><option>10 pm</option></select></span><span>to</span><span class="ui-select"><select id="b2" aria-label="Bedtime until"><option>6 am</option><option>6:30 am</option><option selected>7 am</option><option>8 am</option></select></span></span></div>
+      <label for="hol"><span class="ui-two ui-two--wrap"><span>School holidays</span><small>Weekend time on every day, until 28 January</small></span><input class="ui-switch" type="checkbox" role="switch" id="hol"></label>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], F = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], TOP = 300;
+const hm = m => { const h = Math.floor(m / 60), r = m % 60; return [h && `${h} h`, (r || !h) && `${r} min`].filter(Boolean).join(' '); };
+const say = m => m > TOP ? 'No limit' : m ? hm(m) : 'None';
+let v = S === 'each-day' ? [90, 60, 90, 60, 120, 180, 150] : S === 'no-limit-weekend' ? [90, 90, 90, 90, 90, 315, 315] : [90, 90, 90, 90, 90, 180, 180], used = S === 'time-used-up' ? 90 : 50, sel = 0, mode = S === 'each-day' ? 'each' : 'group', hol = S === 'school-holidays';
+$('hol').checked = hol; $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode));
+$('week').innerHTML = D.map((d, i) => `<div class="d ${i ? '' : 'is-today'}" data-i="${i}"><b></b><div class="track"><div class="fill"></div>${i ? '' : '<div class="used"></div>'}<div class="h" role="slider" tabindex="0" aria-orientation="vertical" aria-label="${F[i]}" aria-valuemin="0" aria-valuemax="315"></div></div><span class="n">${i ? d : 'Today'}</span></div>`).join('');
+const days = [...$('week').children], eff = i => hol && i < 5 ? v[5] : v[i];
+const same = i => mode === 'each' && !(hol && i < 5) ? [i] : hol ? (mode === 'each' ? [5] : [5, 6]) : i < 5 ? [0, 1, 2, 3, 4] : [5, 6];
+function draw() {
+  days.forEach((d, i) => { const m = eff(i), p = Math.min(100, m / TOP * 100); d.classList.toggle('is-off', m > TOP); d.querySelector('b').textContent = say(m); d.querySelector('.fill').style.height = p + '%'; const h = d.querySelector('.h'); h.style.bottom = p + '%'; h.setAttribute('aria-valuenow', m); h.setAttribute('aria-valuetext', say(m)); if (!i) d.querySelector('.used').style.height = Math.min(p, used / TOP * 100) + '%'; });
+  const m = eff(sel); $('val').textContent = say(m); $('who').textContent = hol ? (mode === 'each' && sel > 5 ? F[sel] : mode === 'each' ? 'Monday to Saturday' : 'Every day') : mode === 'each' ? F[sel] : sel < 5 ? 'Monday to Friday' : 'Saturday and Sunday';
+  $('less').disabled = m <= 0; $('more').disabled = m > TOP; $('none').textContent = m > TOP ? 'Set a limit' : 'No limit';
+  const t = eff(0); $('lead').textContent = t > TOP ? 'No limit today.' : t > used ? `${hm(t - used)} left today. ${hm(used)} used.` : `Today’s time is used up.`;
+}
+let before; const keep = () => before = [...v];
+function told() { if (before.join() === v.join()) return; const was = before; ui.toast(`${$('who').textContent}: ${say(eff(sel))}${eff(sel) > TOP ? '' : ' a day'}`, { action: 'Undo', onAction() { v = [...was]; draw(); } }); }
+const set = (i, m) => { sel = i; m = Math.max(0, Math.min(TOP + 15, Math.round(m / 15) * 15)); same(i).forEach(x => v[x] = m); draw(); };
+let drag = null, timer;
+$('week').addEventListener('pointerdown', e => { const tr = e.target.closest('.track'); if (!tr || e.button) return; const i = +tr.parentNode.dataset.i, h = e.target.closest('.h'); keep(); if (!h) { if (e.pointerType === 'touch') return; } drag = { i, tr, id: e.pointerId }; tr.setPointerCapture(e.pointerId); if (!h) move(e); sel = i; draw(); tr.querySelector('.h').focus({ preventScroll: true }); e.preventDefault(); });
+const at = (e, tr) => { const r = tr.getBoundingClientRect(); return (r.bottom - e.clientY) / r.height * TOP; };
+const move = e => { const m = at(e, drag.tr); set(drag.i, m > TOP + 8 ? TOP + 15 : Math.min(m, TOP)); };
+$('week').addEventListener('pointermove', e => drag && e.pointerId === drag.id && move(e));
+const end = e => { if (!drag) return; const c = e.type === 'pointercancel'; drag = null; if (c) { v = [...before]; draw(); } else told(); };
+$('week').addEventListener('pointerup', end); $('week').addEventListener('pointercancel', end);
+$('week').addEventListener('click', e => { const tr = e.target.closest('.track'); if (!tr || e.target.closest('.h') || e.pointerType !== 'touch') return; keep(); set(+tr.parentNode.dataset.i, Math.min(TOP, at(e, tr))); told(); });
+const nudge = (i, m) => { if (!timer) keep(); clearTimeout(timer); set(i, m); timer = setTimeout(() => { timer = 0; told(); }, 700); };
+$('week').addEventListener('focusin', e => { if (e.target.matches('.h')) { sel = +e.target.closest('.d').dataset.i; draw(); } });
+$('week').addEventListener('keydown', e => { if (!e.target.matches('.h')) return; const i = +e.target.closest('.d').dataset.i, m = eff(i), k = { ArrowUp: m + 15, ArrowDown: m - 15, PageUp: m + 60, PageDown: m - 60, Home: 0, End: TOP + 15 }[e.key]; if (k != null) { e.preventDefault(); nudge(i, k); } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); days[i + (e.key === 'ArrowRight' ? 1 : -1)]?.querySelector('.h').focus(); } });
+$('less').onclick = () => nudge(sel, eff(sel) - 15); $('more').onclick = () => nudge(sel, eff(sel) + 15); $('none').onclick = () => { keep(); set(sel, eff(sel) > TOP ? 120 : TOP + 15); told(); };
+$('mode').addEventListener('ui:change', e => { mode = e.detail.value; if (mode === 'group') { keep(); v = [v[0], v[0], v[0], v[0], v[0], v[5], v[5]]; if (before.join() !== v.join()) { const was = before; ui.toast('Monday’s time now counts for all school days, Saturday’s for the weekend', { action: 'Undo', onAction() { v = [...was]; mode = 'each'; $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'each')); draw(); } }); } } draw(); });
+$('hol').onchange = () => { hol = $('hol').checked; draw(); };
+$('b1').onchange = $('b2').onchange = () => ui.toast(`Bedtime ${$('b1').value} to ${$('b2').value}, every night`);
+draw();
+</script>
+</body>
+</html>

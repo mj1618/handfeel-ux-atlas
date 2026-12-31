@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcement composer with preview in place</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1240px; margin-inline: auto; width: 100%; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; } .two > * { min-width: 0; }
+  .app { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; min-height: 520px; display: flex; flex-direction: column; margin-inline: auto; width: 100%; }
+  .app.is-phone { max-width: 360px; min-height: 560px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-5); padding: 10px var(--sp-5); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .bar b { color: var(--text); display: flex; gap: 8px; align-items: center; } .is-phone .bar span:not(.ui-avatar) { display: none; }
+  .fake { padding: var(--sp-6) var(--sp-5); display: grid; gap: var(--sp-4); } .fake h3 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); color: var(--text-muted); }
+  .fake i { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); } .line { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: var(--sp-6); padding: 9px 0; border-top: 1px solid var(--line); }
+  .n { --t: var(--info); display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-3) var(--sp-5); background: color-mix(in oklab, var(--t) 13%, var(--surface)); border-bottom: 1px solid color-mix(in oklab, var(--t) 40%, var(--surface)); }
+  .n[data-tone=warn] { --t: var(--warn); } .n[data-tone=bad] { --t: var(--bad); }
+  .n > .ui-icon { margin-top: 5px; color: color-mix(in oklab, var(--t) 80%, var(--text)); flex: none; }
+  .n__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .n textarea { display: block; width: 100%; margin: 0; padding: 4px 6px; border: 1px dashed var(--line-field); border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; line-height: 20px; resize: none; field-sizing: content; min-height: 30px; overflow: hidden; }
+  .n textarea:hover { background: var(--wash-1); } .n textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; background: var(--surface); } .n textarea::placeholder { color: var(--text-muted); opacity: 1; } .n textarea:read-only { border-color: transparent; } #t { font-weight: var(--fw-strong); }
+  .n__x { flex: none; width: 28px; height: 30px; display: grid; place-items: center; }
+  .app[data-place=dialog] .n { order: 9; position: absolute; left: 50%; top: 96px; transform: translateX(-50%); width: min(420px, calc(100% - 32px)); background: var(--surface-float); border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--sp-5); flex-wrap: wrap; }
+  .app[data-place=dialog]::after { content: ""; position: absolute; inset: 0; background: var(--scrim); } .app[data-place=dialog] .n { z-index: 1; }
+  .app[data-place=dialog] #t { font-size: var(--fs-16); line-height: 24px; }
+  .set { display: grid; gap: var(--sp-5); } .set .ui-segment { width: 100%; } .set .ui-segment > * { flex: 1; }
+  .dates { display: grid; gap: var(--sp-3); }
+  .cap { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+  .live { display: grid; gap: var(--sp-4); }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .app, .app.is-phone { min-height: 0; max-width: none; } .app[data-place=dialog] { min-height: 320px; } .app[data-place=dialog] .n { top: 40px; } .cap .ui-segment { display: none; } .fake .line:nth-of-type(n+4) { display: none; } .bar span:not(.ui-avatar) { display: none; } .n { padding-inline: var(--sp-3); } .set .go { position: sticky; bottom: 0; padding: var(--sp-3) 0; background: var(--bg); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h">New announcement</h1></div></header>
+  <div class="two">
+    <section aria-label="Preview">
+      <div class="cap"><p class="ui-small ui-muted" id="hint">Type right in the notice. This is where people see it.</p>
+        <span class="ui-segment" role="group" aria-label="Preview on" id="dev"><button type="button" aria-pressed="true" data-value="desk">Computer</button><button type="button" aria-pressed="false" data-value="phone">Phone</button></span></div>
+      <div class="app" id="app" data-place="banner">
+        <div class="bar"><b><span class="ui-avatar ui-avatar--xs ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span>Pellrowe</b><span>Home</span><span>Invoices</span><span>Bank</span><span>Reports</span></div>
+        <div class="n" id="n" data-tone="warn"><span id="ic" hidden></span>
+          <div class="n__text"><textarea id="t" rows="1" maxlength="80" aria-label="Headline" placeholder="Headline"></textarea><textarea id="m" rows="1" maxlength="240" aria-label="Message" placeholder="What it means for people, and until when"></textarea></div>
+          <span class="n__x" id="x" aria-hidden="true"></span></div>
+        <div class="fake" aria-hidden="true"><h3>Invoices</h3><div class="line"><i></i><i></i><i></i></div><div class="line"><i></i><i></i><i></i></div><div class="line"><i></i><i></i><i></i></div><div class="line"><i></i><i></i><i></i></div><div class="line"><i></i><i></i><i></i></div><div class="line"><i></i><i></i><i></i></div></div>
+      </div>
+    </section>
+    <form class="set" id="set" novalidate>
+      <div class="ui-field"><span class="ui-label" id="l1">Shown as</span><span class="ui-segment" role="group" aria-labelledby="l1" id="place"><button type="button" aria-pressed="true" data-value="banner">Banner</button><button type="button" aria-pressed="false" data-value="dialog">Dialog</button></span></div>
+      <div class="ui-field"><span class="ui-label" id="l2">Kind</span><span class="ui-segment" role="group" aria-labelledby="l2" id="tone"><button type="button" aria-pressed="false" data-value="info">News</button><button type="button" aria-pressed="true" data-value="warn">Warning</button><button type="button" aria-pressed="false" data-value="bad">Problem</button></span></div>
+      <div class="ui-field"><label class="ui-label" for="who">Who sees it</label><span class="ui-select"><select id="who"><option value="8412">Everyone</option><option value="4540">Owners</option><option value="1750">Admins</option><option value="2950">Team plan</option><option value="1292">Business plan</option></select></span></div>
+      <div class="dates">
+        <div class="ui-field"><label class="ui-label" for="from">From</label><div class="ui-control" data-ui-date id="fb"><input class="ui-input" id="from" data-value="2027-01-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the first day"><i data-ui-icon="calendar"></i></button></div></div>
+        <div class="ui-field"><label class="ui-label" for="to">Until the end of</label><div class="ui-control" data-ui-date id="tb"><input class="ui-input" id="to" data-value="2027-01-03" data-min="2026-12-28" placeholder="Until I take it down"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for the last day"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="toh"></p></div>
+      </div>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="close" checked><span>People can close it</span></label>
+      <div class="ui-alert ui-alert--warn" id="clash" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>“Card payments on your phone” runs until 5 January. Only one banner shows at a time, and this one would go first.</p></div></div>
+      <p class="ui-error" id="err" role="alert" hidden></p>
+      <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button></div>
+    </form>
+    <section class="live" id="live" hidden></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, nf = n => Number(n).toLocaleString('en-AU'), D = ui.date;
+const val = id => $(id).querySelector('[aria-pressed=true]').dataset.value;
+const press = (id, v) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v));
+$('t').value = S === 'empty' ? '' : 'Bank feeds pause on Sunday';
+$('m').value = S === 'empty' ? '' : '3 January, 2 to 5 am. Invoices and payments keep working.';
+if (S === 'dialog') press('place', 'dialog');
+if (S === 'problem') { press('tone', 'bad'); $('t').value = 'Bank feeds are down'; $('m').value = 'New transactions since 1 pm are missing. We are working on it.'; $('from').dataset.value = '2026-12-28'; $('to').dataset.value = ''; $('close').checked = false; }
+if (S === 'two-at-once') { $('from').dataset.value = '2026-12-28'; }
+let live = false;
+const icons = { info: 'info', warn: 'alert', bad: 'x-circle' };
+const from = () => $('fb').uiValue ?? $('from').dataset.value, to = () => $('tb').uiValue ?? $('to').dataset.value;
+const short = iso => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 9)}`; };
+function draw() {
+  const tone = val('tone'), today = from() === D.iso(D.today());
+  $('app').dataset.place = val('place'); $('n').dataset.tone = tone;
+  $('n').querySelector(':scope > .ui-icon')?.remove(); $('ic').insertAdjacentHTML('beforebegin', ui.icon(icons[tone]));
+  $('x').innerHTML = $('close').checked ? ui.icon('x', 'sm') : '';
+  $('toh').textContent = $('to').getAttribute('aria-invalid') === 'true' ? '' : to() ? '' : 'No last day: it stays until you take it down.';
+  $('go').textContent = `${today ? 'Publish' : 'Schedule'} for ${nf($('who').value)} people`;
+  $('clash').hidden = S !== 'two-at-once' || val('place') === 'dialog';
+}
+for (const id of ['place', 'tone', 'fb', 'tb']) $(id).addEventListener('ui:change', () => { bad(''); draw(); });
+$('dev').addEventListener('ui:change', e => $('app').classList.toggle('is-phone', e.detail.value === 'phone'));
+$('close').onchange = $('who').onchange = draw; $('t').oninput = $('m').oninput = () => bad('');
+$('t').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('m').focus(); } };
+const bad = (msg, el) => { $('err').hidden = !msg; if (msg) { $('err').innerHTML = `${ui.icon('alert', 'sm')}<span>${msg}</span>`; el?.focus(); } };
+$('set').onsubmit = e => {
+  e.preventDefault();
+  if (!$('t').value.trim()) return bad('Write a headline in the notice.', $('t'));
+  if (!from() || $('from').getAttribute('aria-invalid') === 'true') return bad('Choose the first day.', $('from'));
+  if ($('to').getAttribute('aria-invalid') === 'true') return bad('Choose the last day, or leave it empty.', $('to'));
+  if (to() && to() < from()) return bad('The last day is before the first day.', $('to'));
+  publish();
+};
+function publish(quiet) {
+  const today = from() === D.iso(D.today()); $('set').hidden = true; $('live').hidden = false; $('h').textContent = today ? 'Showing now' : 'Scheduled'; $('hint').textContent = 'This is what people see.';
+  $('t').readOnly = $('m').readOnly = true;
+  $('live').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Who</dt><dd>${$('who').selectedOptions[0].text}, ${nf($('who').value)}</dd></div><div><dt>From</dt><dd>${today ? 'Today, 2:40 pm' : short(from())}</dd></div><div><dt>Until</dt><dd>${to() ? 'End of ' + short(to()) : 'You take it down'}</dd></div>${today ? '<div><dt>Seen by</dt><dd id="seen" class="ui-num">0</dd></div>' : ''}</dl><div class="ui-row ui-row--wrap"><button class="ui-btn" id="edit">Edit</button><button class="ui-btn ui-btn--danger-quiet" id="down">${today ? 'Take it down' : 'Do not show it'}</button></div>`;
+  const back = msg => { $('set').hidden = false; $('live').hidden = true; $('t').readOnly = $('m').readOnly = false; $('h').textContent = msg ? 'New announcement' : 'Edit announcement'; $('hint').textContent = 'Type right in the notice. This is where people see it.'; draw(); $('t').focus(); };
+  $('edit').onclick = () => back(); $('down').onclick = () => { back(true); ui.toast(today ? 'Taken down. Nobody sees it any more' : 'Not scheduled. The words are kept as a draft', { action: 'Undo', onAction: () => publish() }); };
+  if (!quiet) $('edit').focus();
+  if (today) { let n = 0; (function tick() { const el = $('seen'); if (!el) return; el.textContent = nf(n); n += 3; if (n < 60) setTimeout(tick, 700); })(); }
+}
+addEventListener('load', () => { draw(); if (S === 'published') { $('fb').uiSet('2026-12-28'); draw(); publish(true); } });
+</script>
+</body>
+</html>

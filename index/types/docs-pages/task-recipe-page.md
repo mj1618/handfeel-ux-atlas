@@ -95,6 +95,7 @@ The same column at full width. Title, answer, variations and the whole request f
 - [Step-by-step help article](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- Alternative to [Recipe page with a recipe card](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/recipe-card-page.md) in Recipe pages: A long page to read, with a button that jumps to the card you cook from.
 - Alternative to [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md): Steps on the left, the whole file on the right with the new lines marked.
 - Alternative to [Upgrade guide between versions](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages/upgrade-guide-between-versions.md) in Changelog and release pages: Pick the version you have and the one you want, and get one checklist for the jump.
 

@@ -90,4 +90,5 @@ Made for the way back from the interview: the scale in one row, “Did not come 
 - [Multi-criteria rating](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/several-qualities.md) in Ratings and reviews: A short table: rate each named quality from 1 to 5, or say you are not sure.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Two-sided performance review](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/two-sided-performance-review.md): Employee and manager answer the same questions, then see both answers side by side.
+- Alternative to [Candidate profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/candidate-profile.md) in Candidates and job offers: The CV on one side, scores and notes on the other. Who disagrees is seen at once.
 - Alternative to [Anonymous answer review](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/anonymous-answer-review.md): Everyone’s answers to one question under each other, without names, each scored 1 to 5.

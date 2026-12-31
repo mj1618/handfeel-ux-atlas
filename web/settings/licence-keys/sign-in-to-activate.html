@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to activate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.stage { max-width: 1120px; margin-inline: auto; padding: var(--sp-10) var(--sp-8); display: grid; gap: var(--sp-6); justify-items: center; }
+.win { width: 100%; max-width: 520px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 4px var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.win__body { padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.win__body > * { min-width: 0; }
+.win h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; text-wrap: balance; }
+.lead { color: var(--text-muted); margin-top: 6px; text-wrap: pretty; }
+.ok { display: flex; align-items: center; gap: var(--sp-2); }
+.ok > .ui-icon { color: var(--good); flex: none; }
+.links { margin-left: -2px; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+@media (max-width: 640px) { body { background: var(--surface); } .stage { padding: var(--sp-4); } .win__body { padding: var(--sp-5) var(--sp-4); } }
+.pair { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); justify-items: center; align-items: start; }
+.pair.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.addr { flex: 1; min-width: 0; padding: 3px 10px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); }
+.code { font-family: var(--font-mono); font-size: var(--fs-32); line-height: 40px; letter-spacing: .06em; font-weight: var(--fw-strong); }
+.codebox { display: grid; gap: 2px; padding: var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); }
+.wait { display: flex; gap: var(--sp-2); align-items: center; color: var(--text-muted); }
+@media (max-width: 860px) { .pair.two { grid-template-columns: minmax(0, 1fr); } .pair.two #web { order: -1; border-color: var(--line-press); } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="pair" id="pair">
+  <section class="win" id="app" aria-label="Invoice Desk"><div class="win__body" id="v"></div></section>
+  <section class="win" id="web" aria-label="Your browser" hidden><div class="win__bar"><i data-ui-icon="globe sm"></i><span class="addr">account.invoicedesk.example</span></div><div class="win__body" id="w"></div></section>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// 5 groups of 5. No 0, O, 1, I or L. The fifth letter of each group is worked out from the first four, so a slip is found in its own group.
+const AB = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const last = g => AB[[...g.slice(0, 4)].reduce((t, c, i) => t + AB.indexOf(c) * (2 * i + 3), 0) % AB.length];
+const make = s => s.split(' ').map(g => g + last(g)).join('-');
+const v = $('#v'), w = $('#w'), CODE = 'KT-4827';
+const LIC = [['team', 'Team licence', 'Harrow Studio. On 2 of 3 computers', 1], ['solo', 'Personal licence', 'Imogen Kaur. On 1 of 1 computers', 0]];
+let who = 'imogen@harrow.example', timer;
+const link = (a, t) => '<button type="button" class="ui-btn ui-btn--link" data-a="' + a + '">' + t + '</button>';
+const big = (a, t, plain) => '<button type="button" class="ui-btn ' + (plain ? '' : 'ui-btn--primary ') + 'ui-btn--xl ui-btn--block" data-a="' + a + '">' + t + '</button>';
+const head = (h, p, ok) => '<div><h1 id="h" tabindex="-1"' + (ok ? ' class="ok"' : '') + '>' + (ok ? ui.icon('check-circle') : '') + h + '</h1><p class="lead">' + p + '</p></div>';
+function show(html, focus = true) { v.innerHTML = html; if (focus) { ui.settle(v); $('#h', v).focus(); } }
+function browser(html) { $('#web').hidden = !html; $('#pair').classList.toggle('two', !!html); if (html) { w.innerHTML = html.replaceAll('id="h"', 'id="wh"'); ui.settle(w); } }
+const start = focus => { browser(); show(head('Activate Invoice Desk', 'Sign in with the account you bought it with. There is no key to look up.') + big('go', 'Sign in to activate') + '<div class="links">' + link('key', 'Use a licence key instead') + link('trial', 'Not now, 12 trial days left') + '</div>', focus); };
+function waiting() {
+  show(head('Go on in your browser', 'It should show this code. If it does not, press Cancel.') + '<div class="codebox"><span class="ui-small ui-muted">Code</span><span class="code">' + CODE + '</span></div><p class="wait"><span class="ui-spinner ui-spinner--sm"></span>Waiting for your browser</p><div class="links">' + link('again', 'Open the browser again') + link('copy', 'Copy the address') + link('cancel', 'Cancel') + '</div>');
+  browser(ask());
+}
+const ask = () => head('Is this your computer?', 'It wants to use your Invoice Desk licence.') + '<div class="codebox"><span class="ui-small ui-muted">The app shows the same code</span><span class="code">' + CODE + '</span></div><dl class="ui-dl ui-dl--rows"><div><dt>Computer</dt><dd>Imogen’s laptop, macOS</dd></div><div><dt>Signed in as</dt><dd>' + ui.escape(who) + '</dd></div></dl><div class="ui-stack ui-stack--sm">' + big('allow', 'Yes, activate it') + big('deny', 'No, this is not mine', 1) + '</div><div class="links">' + link('other', 'Use another account') + '</div>';
+function choose() {
+  browser(); show(head('Which licence for this computer?', 'Both belong to ' + ui.escape(who) + '.') + '<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Licence">' + LIC.map((l, i) => '<label class="ui-choice"><input class="ui-radio" type="radio" name="l" value="' + l[0] + '"' + (l[3] ? ' checked' : ' disabled') + '><span class="ui-choice__text"><span>' + l[1] + '</span><span class="ui-small ui-muted">' + l[2] + (l[3] ? '' : '. No room for another') + '</span></span></label>').join('') + '</div>' + big('use', 'Activate'));
+}
+const done = () => { browser(); show(head('Invoice Desk is activated', 'It stays activated without internet for 30 days at a time.', 1) + '<dl class="ui-dl ui-dl--rows"><div><dt>Licence</dt><dd>Team, for Harrow Studio</dd></div><div><dt>Account</dt><dd>' + ui.escape(who) + '</dd></div><div><dt>Computers</dt><dd>3 of 3 in use</dd></div></dl>' + big('open', 'Open Invoice Desk') + '<div class="links">' + link('out', 'Sign out on this computer') + '</div>'); };
+const none = () => { browser(); show(head('No licence in this account', ui.escape(who) + ' has not bought Invoice Desk. Was it bought with another address?') + big('go2', 'Use another account') + '<div class="links">' + link('buy', 'Buy a licence') + link('key', 'Use a licence key instead') + '</div>'); };
+const refused = () => { browser(); show(head('Not activated', 'You said in the browser that this is not your computer. Nothing was changed.') + big('go', 'Try again') + '<div class="links">' + link('key', 'Use a licence key instead') + '</div>'); };
+const late = () => { browser(); show(head('The code has run out', 'A code works for 10 minutes.') + big('go', 'Get a new code')); };
+function other() {
+  if ($('#web').hidden) waiting();
+  w.innerHTML = '<div><h1 id="wh" tabindex="-1">Use another account</h1></div><form class="ui-stack" id="of" novalidate><div class="ui-field"><label class="ui-label" for="em">Email</label><input class="ui-input ui-input--xl" id="em" type="email" value="office@harrow.example"></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Continue</button></form><p class="ui-small ui-muted">In this demo office@harrow.example has no licence.</p>';
+  $('#em').focus(); $('#of').addEventListener('submit', e => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test($('#em').value.trim())) { $('#em').setAttribute('aria-invalid', 'true'); return $('#em').focus(); } who = $('#em').value.trim(); w.innerHTML = ask().replaceAll('id="h"', 'id="wh"'); ui.settle(w); $('#wh').focus(); });
+}
+const A = { go: waiting, go2: () => { who = 'imogen@harrow.example'; waiting(); other(); }, allow: () => who.startsWith('office') ? none() : choose(), deny: refused, cancel: start, other, use: done, out: () => { start(); ui.toast('Signed out. The licence is free for another computer.', { action: 'Undo', onAction: done }); } };
+const SAY = { key: 'Opens the licence key field', trial: 'The trial goes on until 9 January', again: 'The browser is open beside the app', buy: 'Opens the shop', open: 'Invoice Desk opens' };
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (a === 'copy') { navigator.clipboard?.writeText('https://account.invoicedesk.example/device').catch(() => {}); ui.toast('Address copied. Open it on any device and type the code.'); } else if (A[a]) A[a](); else ui.toast(SAY[a]); });
+document.addEventListener('ui:state', () => { who = ui.state === 'no-licence' ? 'office@harrow.example' : 'imogen@harrow.example'; ({ waiting, 'choose-licence': choose, 'no-licence': none, refused, 'code-ran-out': late, activated: done }[ui.state] || (() => start(false)))(); });
+</script>
+</body>
+</html>

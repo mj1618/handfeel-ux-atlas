@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press contacts by topic</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+h1, h2, h3, p, dl, dd, figure, ul { margin: 0; } img { display: block; }
+.call { display: grid; gap: 2px; } .call h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-2); }
+.call .who { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .call .tel { font-size: var(--fs-20); line-height: 30px; font-weight: var(--fw-strong); white-space: nowrap; color: var(--accent); text-decoration: none; } .call .tel:hover { text-decoration: underline; } .call .mail { overflow-wrap: anywhere; padding: 3px 0; }
+@media (max-width: 859px) { .call .tel { padding: 7px 0; } .call .mail { padding: 11px 0; } }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-10) var(--sp-8) var(--sp-16); box-sizing: border-box; } h1 { font-size: var(--fs-32); line-height: 40px; } h1 + p { font-size: var(--fs-16); line-height: 24px; margin-top: 4px; }
+.duty { margin-top: var(--sp-5); display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); background: var(--surface); } .duty[hidden] { display: none; } .duty b { font-size: var(--fs-16); } .duty .tel { margin-left: auto; font-size: var(--fs-20); font-weight: 600; color: var(--accent); text-decoration: none; }
+.body { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-12); margin-top: var(--sp-8); align-items: start; }
+.topics { border: 0; margin: 0; padding: 0; } .topics legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); padding: 0; margin-bottom: var(--sp-2); }
+.topics label { display: flex; align-items: center; gap: 12px; padding: 11px 12px; margin: 0 -12px; border-radius: var(--r-md); cursor: pointer; font-size: var(--fs-16); line-height: 22px; } .topics label:hover { background: var(--wash-1); } .topics label:has(:checked) { background: var(--wash-accent); font-weight: var(--fw-strong); }
+.card { border-left: 1px solid var(--line); padding-left: var(--sp-10); } .who2 { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; } .who2 .ui-avatar { width: 76px; height: 76px; font-size: 24px; } .who2 h2 { font-size: var(--fs-24); line-height: 30px; }
+.num { display: inline-block; font-size: 34px; line-height: 44px; font-weight: var(--fw-strong); color: var(--accent); text-decoration: none; margin-top: var(--sp-4); white-space: nowrap; } .num:hover { text-decoration: underline; } .mail { font-size: var(--fs-16); } .hours { margin-top: 6px; }
+.write { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .write h3 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-3); } .write .ui-fields { max-width: 520px; }
+.sent h3 { font-size: var(--fs-20); line-height: 28px; margin: 0; } .sent p { font-size: var(--fs-16); line-height: 24px; margin-top: 6px; }
+@media (max-width: 859px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 26px; line-height: 33px; } .body { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-5); } .topics label { min-height: 48px; box-sizing: border-box; } .card { border: 0; border-top: 1px solid var(--line); padding: var(--sp-5) 0 0; scroll-margin-top: 8px; } .num { font-size: 30px; } .duty .tel { margin: 0; padding: 6px 0; } .duty { padding: var(--sp-3) var(--sp-4); } .mail { display: inline-block; padding: 10px 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Press contacts</h1><p class="ui-muted">For journalists. Customers reach us at <a class="ui-link" href="#help">Help</a>.</p>
+  <div class="duty" id="duty" hidden><i data-ui-icon="phone"></i><b>The office is closed until 9 am.</b><span>Your deadline is before that? Call the duty phone.</span><a class="tel ui-num" href="tel:+61491570110">0491 570 110</a></div>
+  <div class="body"><fieldset class="topics" id="topics"><legend>What is your story about?</legend></fieldset><section class="card" id="card" aria-live="polite" aria-label="Your contact"><div id="who"></div>
+    <div class="write"><form id="form" novalidate><h3>Or send your question</h3><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="msg">Question</label><textarea class="ui-textarea" id="msg" rows="3" aria-describedby="e1"></textarea><p class="ui-error" id="e1" hidden>Write your question</p></div><div class="ui-field is-half"><label class="ui-label" for="when">I need the answer by</label><span class="ui-select"><select id="when"><option>Today, 5 pm</option><option>Tomorrow, 12 noon</option><option>This week</option><option>No deadline</option></select></span></div><div class="ui-field is-half"><label class="ui-label" for="me">Your email or phone</label><input class="ui-input" id="me" autocomplete="email" aria-describedby="e2"><p class="ui-error" id="e2" hidden>Write how we can reach you</p></div></div><div style="margin-top:20px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send</button></div></form><div class="sent" id="sent" tabindex="-1" hidden></div></div></section></div>
+</main>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), e = ui.escape;
+const FOLK = { rosa: ['Rosa Lindqvist', 'Head of press', 'RL', 3, '0491 570 156', 'rosa'], hamish: ['Hamish Doyle', 'Press, products and pictures', 'HD', 2, '0491 570 157', 'hamish'], anh: ['Anh Tran', 'Press, figures and jobs', 'AT', 5, '0491 570 158', 'anh'] };
+const TOPICS = [['Shops and openings', 'rosa'], ['Products and prices', 'hamish'], ['Repairs and environment', 'rosa'], ['Sales figures and jobs', 'anh'], ['Interview with a founder', 'rosa'], ['Pictures and filming', 'hamish'], ['Something else', 'rosa']];
+let pick = 0, away = false; const first = (n) => n.split(' ')[0];
+$('topics').insertAdjacentHTML('beforeend', TOPICS.map(([t], i) => `<label><input class="ui-radio" type="radio" name="topic" value="${i}">${t}</label>`).join(''));
+function show() {
+  const k = TOPICS[pick][1], off = away && k === 'anh', p = FOLK[off ? 'rosa' : k], closed = ui.state === 'office-closed';
+  $('who').innerHTML = `<div class="who2"><span class="ui-avatar ui-avatar--${p[3]}" aria-hidden="true">${p[2]}</span><div><h2>${p[0]}</h2><p class="ui-muted">${p[1]}</p></div></div>${off ? `<p style="margin-top:14px">Anh Tran is away until 4 January. ${first(p[0])} answers for her.</p>` : ''}<a class="num ui-num" href="tel:+61${p[4].slice(1).replaceAll(' ', '')}">${p[4]}</a><br><a class="ui-link mail" href="mailto:${p[5]}@harrowstreet.example">${p[5]}@harrowstreet.example</a><p class="hours ui-muted">${closed ? 'Back tomorrow at 9 am' : 'Answers today until 5:30 pm'}</p>`;
+}
+const again = () => { $('sent').hidden = true; $('form').hidden = false; };
+$('topics').addEventListener('change', (ev) => { pick = +ev.target.value; again(); show(); });
+$('topics').addEventListener('click', (ev) => { if (ev.target.matches('input') && ev.detail && innerWidth < 860) setTimeout(() => $('card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 60); });
+const check = (id, err) => { const ok = !!$(id).value.trim(); $(err).hidden = ok; ok ? $(id).removeAttribute('aria-invalid') : $(id).setAttribute('aria-invalid', 'true'); return ok; };
+['msg', 'me'].forEach((id, i) => $(id).addEventListener('input', () => { if ($(id).hasAttribute('aria-invalid')) check(id, 'e' + (i + 1)); }));
+function done(focus) { const p = FOLK[away && TOPICS[pick][1] === 'anh' ? 'rosa' : TOPICS[pick][1]], w = $('when').value; $('form').hidden = true; $('sent').hidden = false; $('sent').innerHTML = `<h3>Sent to ${p[0]}</h3><p>Your deadline: <b>${w.charAt(0).toLowerCase() + w.slice(1)}</b>. ${first(p[0])} answers at ${e($('me').value.trim())}.</p>${w.startsWith('Today') ? `<p>No answer by 4 pm? Call ${p[4]}.</p>` : ''}<button class="ui-btn" id="more" style="margin-top:16px">Send another question</button>`; if (focus) $('sent').focus(); }
+$('form').addEventListener('submit', (ev) => { ev.preventDefault(); const a = check('msg', 'e1'), b = check('me', 'e2'); if (!a) return $('msg').focus(); if (!b) return $('me').focus(); const s = $('send'); s.setAttribute('aria-busy', 'true'); setTimeout(() => { s.removeAttribute('aria-busy'); done(true); }, 600); });
+$('sent').addEventListener('click', (ev) => { if (ev.target.closest('#more')) { $('msg').value = ''; again(); $('msg').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; $('duty').hidden = s !== 'office-closed'; $('when').options[0].text = s === 'office-closed' ? 'Tomorrow, 9 am' : 'Today, 5 pm'; away = s === 'contact-away'; pick = away ? 3 : 0; document.querySelectorAll('[name=topic]')[pick].checked = true; again(); show(); if (s === 'question-sent') { $('msg').value = 'When does the shop in Geelong open?'; $('me').value = 'dana@southernledger.example'; done(); } });
+})();
+</script>
+</body>
+</html>

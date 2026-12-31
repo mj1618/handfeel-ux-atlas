@@ -76,6 +76,7 @@ The home of this one. The card has the full width; large is the whole screen in 
 - phone: The pass in the phone's wallet, also from the lock screen. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - watch: Code full screen when the wrist is raised, near the time of the event.
 - panel: The other side: a gate that shows a large tick or a cross with the reason.
+- Equivalent to [Vaccine card with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccine-card-with-code.md) in Vaccinations and allergies: A card to show at the door. The code proves it, and you choose how much it tells.
 
 ## Also consider
 

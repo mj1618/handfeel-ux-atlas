@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B test of a push message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1040px; margin-inline: auto; width: 100%; }
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); } .v { min-width: 0; display: grid; gap: var(--sp-4); align-content: start; }
+  .v__h { display: flex; align-items: center; gap: var(--sp-2); min-height: 28px; } .v__h h2 { font-size: var(--fs-16); line-height: 24px; }
+  .wall { padding: 28px 18px; border-radius: 22px; background: color-mix(in oklab, var(--accent) 18%, var(--surface-2)); display: grid; align-items: center; min-height: 150px; } .v.is-best .wall { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--good); }
+  .note { max-width: 360px; width: 100%; margin-inline: auto; padding: 12px 14px; border-radius: 18px; background: var(--surface-float); font-size: 14px; line-height: 19px; }
+  .note__app { display: flex; justify-content: space-between; font-size: 12px; line-height: 17px; color: var(--text-muted); } .note__row { display: flex; gap: 10px; } .note__row > div { min-width: 0; flex: 1; } .note b, .note p { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; } .note b { -webkit-line-clamp: 1; } .note p { -webkit-line-clamp: 3; }
+  .big { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .split { display: flex; height: 40px; border-radius: var(--r-md); overflow: hidden; font-size: var(--fs-13); font-weight: var(--fw-medium); gap: 2px; } .split span { display: grid; place-items: center; min-width: 26px; background: var(--wash-accent); } .split span:last-child { background: var(--surface-2); flex: 1; }
+  .foot { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; } .sw { display: none; }
+  .verdict { display: grid; gap: var(--sp-2); } .verdict h2 { font-size: var(--fs-24); line-height: 32px; }
+  @media (max-width: 760px) { .sw { display: flex; } .sw > * { flex: 1; } .ab { grid-template-columns: minmax(0, 1fr); gap: 0; } .setup .ab { gap: var(--sp-4); } .setup .ab .v { display: contents; } .setup .v__h { display: none; } .setup .wall { padding: 12px; min-height: 0; border-radius: var(--r-lg); order: 1; } .setup .sw { order: 2; } .setup .f { order: 3; } .setup .ab[data-show="0"] .f[data-v="1"], .setup .ab[data-show="1"] .f[data-v="0"] { display: none; } .res .ab { gap: var(--sp-6); } .wall { min-height: 0; padding: 16px 12px; } .plan { grid-template-columns: minmax(0, 1fr); } .foot .ui-btn--primary { flex: 1; } .setup .note__app span::after { content: " (" attr(data-v) ")"; } }
+  .sw.ui-segment { order: 2; }
+  @media (min-width: 761px) { .sw.ui-segment { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h">Test two versions</h1></div></header>
+  <form class="setup ui-stack ui-stack--lg" id="setup" novalidate>
+    <div class="ab" id="ab" data-show="0"><span class="ui-segment sw" role="group" aria-label="Edit version" id="sw"><button type="button" aria-pressed="true" data-value="0">Edit A</button><button type="button" aria-pressed="false" data-value="1">Edit B</button></span></div>
+    <div class="plan"><div class="ui-field"><label class="ui-label" for="share">Try it with <output class="ui-label__hint" id="so"></output></label><input class="ui-range" type="range" id="share" min="4" max="60" step="2" value="20"></div>
+      <div class="ui-field"><label class="ui-label" for="wait">Then send the better one to the rest after</label><span class="ui-select"><select id="wait"><option value="2">2 hours</option><option value="4" selected>4 hours</option><option value="24">24 hours</option></select></span></div></div>
+    <div class="split" id="split" aria-hidden="true"></div>
+    <p id="say"></p>
+    <p class="ui-error" id="err" role="alert" hidden></p>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+  </form>
+  <section class="res ui-stack ui-stack--lg" id="res" hidden></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, nf = n => n.toLocaleString('en-AU'), ALL = 5960, AB = ['A', 'B'];
+const M = [['Take card payments on your phone', 'Hold a card to your phone and the invoice is paid. No reader needed.'], ['Get paid before you leave the job', 'Hold a card to your phone and the invoice is paid. No reader needed.']];
+if (S === 'same-words') M[1] = [...M[0]]; if (S === 'small-group') $('share').value = 6;
+const note = (m, v) => `<div class="note"><div class="note__app"><span data-v="${AB[v]}">Pellrowe</span><span class="ui-sr">Version ${AB[v]}</span><time>now</time></div><div class="note__row"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">P</span><div><b data-pt="${v}">${ui.escape(m[0])}</b><p data-pb="${v}">${ui.escape(m[1])}</p></div></div></div>`;
+$('ab').insertAdjacentHTML('beforeend', M.map((m, v) => `<section class="v" aria-label="Version ${AB[v]}"><div class="v__h"><h2>Version ${AB[v]}</h2></div><div class="wall">${note(m, v)}</div><div class="f ui-stack" data-v="${v}"><div class="ui-field"><label class="ui-label" for="t${v}">Title ${AB[v]}</label><input class="ui-input" id="t${v}" data-t="${v}" value="${ui.escape(m[0])}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="b${v}">Message ${AB[v]}</label><textarea class="ui-textarea" id="b${v}" data-b="${v}" rows="2">${ui.escape(m[1])}</textarea></div></div></section>`).join(''));
+const each = () => Math.round(ALL * $('share').value / 200);
+function draw() {
+  const p = +$('share').value, n = each();
+  M.forEach((m, v) => { document.querySelector(`[data-pt="${v}"]`).textContent = m[0] || 'Title'; document.querySelector(`[data-pb="${v}"]`).textContent = m[1] || 'Message'; });
+  $('so').textContent = `${p}% of ${nf(ALL)} people`;
+  $('split').innerHTML = `<span style="width:${p / 2}%">A</span><span style="width:${p / 2}%">B</span><span>The better one</span>`;
+  $('say').textContent = n < 300 ? `${nf(n)} people get A and ${nf(n)} get B. That is too few to tell: use at least 12%.` : `${nf(n)} people get A, ${nf(n)} get B. The other ${nf(ALL - 2 * n)} get the one that more people open.`;
+  $('go').textContent = `Start with ${nf(2 * n)} people`;
+}
+const bad = (msg, el) => { $('err').hidden = !msg; if (msg) { $('err').innerHTML = `${ui.icon('alert', 'sm')}<span>${msg}</span>`; el?.focus(); } };
+$('setup').oninput = e => { const { t, b } = e.target.dataset; if (t) M[t][0] = e.target.value.trim(); if (b) M[b][1] = e.target.value.trim(); bad(''); draw(); };
+$('sw').addEventListener('ui:change', e => $('ab').dataset.show = e.detail.value);
+const SAME = 'A and B say the same. Change the title or the message of one of them.';
+$('setup').onsubmit = e => {
+  e.preventDefault(); const gap = M.findIndex(m => !m[0] || !m[1]);
+  if (gap > -1) { $('sw').children[gap].click(); return bad(`Version ${AB[gap]} needs a title and a message.`, $((M[gap][0] ? 'b' : 't') + gap)); }
+  if (M[0].join() === M[1].join()) return bad(SAME, $('t1')); result('running');
+};
+function result(kind, quiet) {
+  const n = each(), rest = nf(ALL - 2 * n), R = { running: [[.031, .044], 'B is ahead', `Too early to say. The better one goes to the other ${rest} at 6:40 pm.`], winner: [[.058, .091], 'B is better', `It went to the other ${rest} people at 6:40 pm.`], 'no-difference': [[.071, .073], 'No real difference', `Either is fine. Nothing has gone to the other ${rest} people: choose one.`] }[kind];
+  $('setup').hidden = true; $('res').hidden = false; $('h').textContent = kind === 'running' ? 'Test is running' : 'Test is finished';
+  $('res').innerHTML = `<div class="verdict"><h2>${R[1]}</h2><p>${R[2]}</p></div><div class="ab">${M.map((m, v) => `<section class="v ${kind === 'winner' && v ? 'is-best' : ''}" aria-label="Version ${AB[v]}"><div class="v__h"><h2>Version ${AB[v]}</h2>${kind === 'winner' && v ? '<span class="ui-badge ui-badge--good">Better</span>' : ''}</div><div class="wall">${note(m, v)}</div><div><p class="big">${(R[0][v] * 100).toFixed(1)}%</p><p class="ui-muted">opened, ${Math.round(R[0][v] * n)} of ${nf(n)} people</p></div>${kind === 'winner' ? '' : `<div><button class="ui-btn" data-pick="${v}">Send ${AB[v]} to the rest${kind === 'running' ? ' now' : ''}</button></div>`}</section>`).join('')}</div>${kind === 'running' ? '<div class="foot"><button class="ui-btn ui-btn--danger-quiet" id="stop">Stop the test</button></div>' : ''}`;
+  $('res').querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { $('pt').textContent = `Send ${AB[b.dataset.pick]} to ${rest} people?`; $('pb').textContent = 'A push message cannot be taken back.'; $('sure').dataset.v = b.dataset.pick; ui.open('sure', b); });
+  if ($('stop')) $('stop').onclick = () => { $('setup').hidden = false; $('res').hidden = true; $('h').textContent = 'Test two versions'; $('go').focus(); ui.toast(`Stopped. The other ${rest} people get nothing`); };
+  if (!quiet) { $('h').tabIndex = -1; $('h').focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+addEventListener('DOMContentLoaded', () => { $('sure').addEventListener('close', () => { if ($('sure').returnValue !== 'send') return; const v = $('sure').dataset.v; $('h').textContent = 'Test is finished'; const n = each(); $('res').querySelector('.verdict').innerHTML = `<h2>You chose ${AB[v]}</h2><p>It is on its way to the other ${nf(ALL - 2 * n)} people.</p>`; $('res').querySelectorAll('[data-pick]').forEach(b => b.parentNode.remove()); $('stop')?.parentNode.remove(); }); });
+draw(); if (S === 'same-words') bad(SAME); if (['running', 'winner', 'no-difference'].includes(S)) result(S, true);
+</script>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2></div><div class="ui-dialog__body"><p id="pb"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send now</button></div></dialog>
+</body>
+</html>

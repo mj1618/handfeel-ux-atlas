@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordings list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.player { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(120px, 260px) minmax(80px, 1fr) auto auto auto; gap: 12px; align-items: center; margin-top: auto; padding: 12px 32px; border-top: 1px solid var(--line-press); background: var(--surface); } body { display: flex; flex-direction: column; min-height: 100dvh; } main { width: 100%; }
+  @media (max-width: 640px) { .player { grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 4px 10px; padding: 8px 16px; } .player .ui-range { grid-column: 1 / -1; grid-row: 2; } }
+  .rec { border-top: 1px solid var(--line); } .rec__row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 0; } .pl { width: 40px; height: 40px; border-radius: 50%; } .rec.is-on .pl { background: var(--primary); color: var(--on-primary); }
+  .open { display: grid; gap: 2px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .open b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .open:hover b { text-decoration: underline; } .open small { font-size: var(--fs-13); color: var(--text-muted); } .open .sum { margin-top: 4px; }
+  .end { display: grid; justify-items: end; gap: 2px; } .parts { display: grid; justify-items: start; margin: 0 0 12px 54px; } .parts button { gap: 12px; } .parts .ui-num { min-width: 40px; text-align: right; color: var(--text-muted); } .day { margin: 28px 0 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .day:first-child { margin-top: 0; }
+  .ui-toolbar .ui-control { flex: 1 1 260px; } @media (max-width: 640px) { .parts { margin-left: 40px; } .rec__row { gap: 10px; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Recordings</h1></div></header>
+  <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Title, person or topic" aria-label="Find a recording"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="who" aria-label="Person"></select></span><span class="ui-select"><select id="day" aria-label="Day"><option value="999">Any day</option><option value="0">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></span></div>
+  <div id="list" aria-live="off"></div>
+</main>
+<section class="player" id="player" aria-label="Player" hidden></section>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const RECS = [
+  { id: 1, kind: 'phone', t: 'Colleen Marchetti', co: 'Bellbird Primary School', who: ['Colleen Marchetti', 'Imogen Keane'], day: '2026-12-28', at: '9:12 am', len: 402, sum: 'The 24 chairs are late. New delivery on Thursday 7 January, before school starts.', parts: [[24, 'Where the chairs are'], [130, 'New delivery date'], [275, 'Discount for the delay']] },
+  { id: 2, kind: 'video', t: 'Weekly order review', co: 'Priya, Tom and Imogen', who: ['Priya Raghunathan', 'Tom Halvorsen', 'Imogen Keane'], day: '2026-12-28', at: '10:00 am', len: 1695, sum: 'Bellbird goes out first in the new year. Tom orders more packing paper.', parts: [[60, 'Orders that are late'], [540, 'Stock before the holidays'], [1210, 'Who works on 2 January']] },
+  { id: 3, kind: 'phone', t: 'Daniel Okafor', co: 'Okafor and Daughters', who: ['Daniel Okafor', 'Malik Osei'], day: '2026-12-24', at: '3:40 pm', len: 185, sum: 'He pays invoice INV-2046 in two parts, half now and half on 31 January.', parts: [[12, 'Invoice INV-2046'], [95, 'Two payments']] },
+  { id: 4, kind: 'video', t: 'Prices for 2027 with Pellrowe Interiors', co: 'Anneliese Pell-Rowe, Priya and Malik', who: ['Anneliese Pell-Rowe', 'Priya Raghunathan', 'Malik Osei'], day: '2026-12-23', at: '11:00 am', len: 2480, sum: 'Desks go up by 3%. Delivery stays free above $2,000.', parts: [[180, 'What changes in January'], [1020, 'Price of the desks'], [1900, 'Free delivery']] },
+  { id: 5, kind: 'phone', t: '(03) 7010 0552', co: 'Not in your contacts', who: ['(03) 7010 0552', 'Rosa Delgado'], day: '2026-12-23', at: '9:05 am', len: 41, sum: 'Asked if the shop is open on 2 January.', parts: [] },
+  { id: 6, kind: 'video', t: 'Weekly order review', co: 'Priya, Tom and Imogen', who: ['Priya Raghunathan', 'Tom Halvorsen', 'Imogen Keane'], day: '2026-12-21', at: '10:00 am', len: 1510, sum: 'The truck is full until Christmas. Bellbird is told that the chairs may be late.', parts: [[45, 'Truck is full'], [620, 'Returned lamps'], [1100, 'Holiday hours']] },
+  { id: 7, kind: 'phone', t: 'Colleen Marchetti', co: 'Bellbird Primary School', who: ['Colleen Marchetti', 'Rosa Delgado'], day: '2026-12-17', at: '11:05 am', len: 512, sum: 'Ordered 24 chairs for the library, order 4182. Wants them before school starts.', parts: [[30, 'What she needs'], [210, 'Colour and size'], [420, 'Delivery to the side gate']] } ];
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const dayName = (s) => { const d = ui.date.fromIso(s), n = Math.round((ui.date.fromIso(ui.date.iso(ui.date.today())) - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* The player. The demo has no sound: the time runs as it would */
+const P = { r: null, t: 0, on: false, rate: 1, tick() {} };
+function play(r, t) { P.r = r; P.t = t ?? 0; P.on = true; bar(true); P.tick(true); }
+function bar(fresh) { const b = $('#player'); b.hidden = !P.r; document.documentElement.style.setProperty('--bar-bottom', P.r ? '88px' : '0px'); if (!P.r) return;
+  if (fresh) { b.innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--icon ui-btn--lg" id="pp"></button><span class="ui-two pt"><span>${esc(P.r.t)}</span><small id="pn"></small></span><input class="ui-range" type="range" id="ps" min="0" max="${P.r.len}" aria-label="Place in the recording"><span class="ui-num ui-small" id="pc"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="pr" aria-label="Speed"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="px" aria-label="Close the player">${icon('x')}</button>`; ui.enhance(b); }
+  $('#pp').innerHTML = icon(P.on ? 'pause' : 'play'); $('#pp').setAttribute('aria-label', P.on ? 'Pause' : 'Play'); $('#ps').value = P.t; $('#ps').setAttribute('aria-valuetext', `${clock(P.t)} of ${clock(P.r.len)}`); $('#pc').textContent = `${clock(P.t)} / ${clock(P.r.len)}`; $('#pr').textContent = P.rate + '×'; $('#pn').textContent = P.r.parts.filter((p) => p[0] <= P.t).pop()?.[1] || dayName(P.r.day); }
+$('#player').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'pp') { if (P.t >= P.r.len) P.t = 0; P.on = !P.on; } if (b.id === 'pr') P.rate = { 1: 1.5, 1.5: 2, 2: 1 }[P.rate]; if (b.id === 'px') { P.r = null; P.on = false; } bar(); P.tick(true); });
+$('#player').addEventListener('input', (e) => { if (e.target.id === 'ps') { P.t = +e.target.value; bar(); P.tick(true); } });
+setInterval(() => { if (!P.on || hf?.paused) return; P.t = Math.min(P.r.len, P.t + .5 * P.rate); if (P.t >= P.r.len) P.on = false; bar(); P.tick(); }, 500);
+let open = 1; if (ui.state === 'empty') RECS.length = 0; if (ui.state === 'still-being-written') { Object.assign(RECS[1], { busy: true }); open = 2; }
+$('#who').innerHTML = '<option value="">Anybody</option>' + [...new Set(RECS.flatMap((r) => r.who))].filter((w) => !w.startsWith('(')).sort().map((w) => `<option>${esc(w)}</option>`).join('');
+const age = (r) => Math.round((ui.date.today() - ui.date.fromIso(r.day)) / 864e5);
+function draw() { const w = $('#find').value.trim(), who = $('#who').value, d = +$('#day').value, L = RECS.filter((r) => (!w || ui.matches([r.t, r.co, r.sum, ...r.who, ...r.parts.map((p) => p[1])].join(' '), w)) && (!who || r.who.includes(who)) && age(r) <= d); let last;
+  $('#tools').hidden = !RECS.length;
+  $('#list').innerHTML = !RECS.length ? `<div class="ui-empty">${ui.art('chat')}<h2 class="ui-title">No recordings yet</h2><p>Press Record in a call. It is here a minute after you hang up.</p></div>` : L.map((r) => { const op = open === r.id, on = P.r === r, head = r.day !== last ? `<h2 class="day">${dayName(r.day)}</h2>` : ''; last = r.day; const pt = r.parts.map(([s, t]) => `<button class="ui-btn ui-btn--ghost" data-play="${r.id}" data-at="${s}"><span class="ui-num">${clock(s)}</span>${ui.mark(t, w)}</button>`).join('');
+    return `${head}<article class="rec ${on ? 'is-on' : ''}"><div class="rec__row"><button class="ui-btn ui-btn--icon pl" data-play="${r.id}" aria-label="${on && P.on ? 'Pause' : 'Play'} ${esc(r.t)}, ${dayName(r.day)}">${icon(on && P.on ? 'pause' : 'play')}</button><button class="open" data-open="${r.id}" aria-expanded="${op}"><b>${ui.mark(r.t, w)}</b><small>${ui.mark(r.co, w)}</small><span class="sum">${r.busy ? '<span class="ui-muted">Summary is being written, about 2 minutes. You can play it already.</span>' : ui.mark(r.sum, w)}</span></button><span class="end"><span class="ui-num">${clock(r.len)}</span><span class="ui-small ui-muted ui-num">${r.at}</span></span></div>${op && !r.busy ? `<div class="parts">${pt || '<span class="ui-small ui-muted">Too short to be split into parts</span>'}</div>` : ''}</article>`; }).join('') || `<div class="ui-empty"><h2 class="ui-title">No recording found</h2><p>${w ? `Nothing with “${esc(w)}” in the title, names or summary.` : 'Nothing for this person and time.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all recordings</button></div></div>`; }
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'clear') { $('#find').value = ''; $('#who').value = ''; $('#day').value = '999'; draw(); $('#find').focus(); } if (b.dataset.open) { open = open === +b.dataset.open ? 0 : +b.dataset.open; draw(); $(`[data-open="${b.dataset.open}"]`).focus(); }
+  if (b.dataset.play) { const r = RECS.find((x) => x.id === +b.dataset.play); if (b.dataset.at) play(r, +b.dataset.at); else if (P.r === r) { P.on = !P.on; bar(); } else { play(r); } draw(); $(b.dataset.at ? `[data-play="${r.id}"][data-at="${b.dataset.at}"]` : `.pl[data-play="${r.id}"]`)?.focus(); } });
+let was = false; P.tick = (force) => { if (force || was !== P.on) { was = P.on; const f = document.activeElement?.dataset?.play, a = document.activeElement?.dataset?.at; draw(); if (f) $(a ? `[data-play="${f}"][data-at="${a}"]` : `.pl[data-play="${f}"]`)?.focus(); } };
+$('#find').addEventListener('input', draw); $('#who').onchange = $('#day').onchange = draw;
+if (ui.state === 'none-found') $('#find').value = 'warranty'; draw(); if (ui.state === 'playing') { play(RECS[0], 130); P.on = false; bar(); draw(); }
+</script>
+</body>
+</html>

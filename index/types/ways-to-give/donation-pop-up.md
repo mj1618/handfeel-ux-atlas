@@ -77,6 +77,7 @@ A sheet from the bottom, as high as its content, pulled down by its handle. The 
 - phone: The same steps in a sheet from the bottom, with wallet payment in the first one. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/detent-place-sheet/)
 - tablet: The same window in the middle.
 - voice: "Give $20 to the community centre." It repeats amount and charity, and waits for a yes.
+- Equivalent to [Donation appeal first](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/donation-appeal-first.md) in Charity websites: The need in one line, people at work, and a box to give an amount, all on the first screen.
 
 ## Also consider
 

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription change list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.k-new { --k: var(--c1); } .k-back { --k: color-mix(in oklab, var(--c1) 72%, var(--surface)); } .k-up { --k: color-mix(in oklab, var(--c1) 46%, var(--surface)); }
+.k-down { --k: color-mix(in oklab, var(--c2) 55%, var(--surface)); } .k-lost { --k: var(--c2); }
+.dot { width: 10px; height: 10px; border-radius: 3px; background: var(--k); flex: none; }
+.amt { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.chg { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.chg > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chg small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.tools { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; } .tools .ui-control { width: 240px; }
+#t td { overflow-wrap: anywhere; } #t .chev { width: 40px; } #t .when { white-space: nowrap; width: 1px; } .ui-fig > b { white-space: nowrap; } .ph { display: none; }
+.kd { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.past { list-style: none; padding: 4px 0 12px; display: grid; gap: 6px; } .past li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .ph { display: inline; } .tools, .tools .ui-control, .tools .ui-select { width: 100%; } .past { padding: 8px 16px 12px; } .past li { grid-template-columns: 84px minmax(0, 1fr) auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Subscription changes</h1><div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a customer" aria-label="Find a customer"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="mon" aria-label="Period"></select></span></div></header>
+  <div class="ui-figs" id="figs" role="tablist" aria-label="Kind of change"></div>
+  <div id="panel"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t"><thead><tr><th>Date</th><th>Customer</th><th>Change</th><th>Plan</th><th class="is-num">MRR</th><th class="is-num">Pays now</th><th class="chev"><span class="ui-sr">History</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden></div><p style="padding-top:12px"><button class="ui-btn" id="more" hidden></button></p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// ---- The same invented business in every option: software sold by the month, January 2026 to today, 28 December.
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const KIND = { new: 'New', back: 'Came back', up: 'Upgrades', down: 'Downgrades', lost: 'Cancelled' }, KEYS = Object.keys(KIND);
+const DATA = (() => {
+  let seed = 20261; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)], P = [['Starter', 49], ['Team', 149], ['Business', 390]], SEAT = 15;
+  const A = 'Bellbird Okafor Northgate Pellrowe Lindqvist Tanaka Moreau Delgado Krause Menon Harbour Whitcombe Ashgrove Calloway Fernside Ironbark Juniper Kestrel Lowther Marlowe Ondine Quarry Redfern Saltbush Thornbury'.split(' '), B = ['Dental', 'Joinery', 'Accounting', 'Bakery', 'Physio', 'Interiors', 'Plumbing', 'Print', 'Architects', 'Tutors', 'Electrical', 'Vets'];
+  const names = new Set(); const name = () => { let n; do n = pick(A) + ' ' + pick(B); while (names.has(n)); names.add(n); return n; };
+  const price = c => P[c.p][1] + c.s * SEAT, plan = c => P[c.p][0] + (c.s ? ', ' + c.s + ' extra ' + (c.s === 1 ? 'seat' : 'seats') : ''), C = [], E = [];
+  const add = (start, p, s, n) => { const c = { id: C.length, n: n || name(), start, p, s, on: true, hist: [] }; C.push(c); return c; };
+  for (let i = 0; i < 118; i++) { const r = rnd(); add(-1, r < .5 ? 0 : r < .87 ? 1 : 2, r < .5 ? 0 : Math.floor(rnd() * 5)); }
+  const big = add(-1, 2, 46, 'Whitcombe and Daughters Property Management Group');
+  const start = C.reduce((t, c) => t + price(c), 0), WHY = ['Too expensive', 'Does not need it any more', 'Moved to another product', 'Closed the business', 'Card failed four times', 'Gave no reason'];
+  const NEW = [9, 8, 11, 10, 12, 13, 9, 11, 14, 13, 8, 11], LOST = [4, 5, 3, 5, 4, 5, 6, 4, 4, 5, 8, 3], UP = [5, 4, 6, 5, 7, 5, 6, 8, 6, 7, 3, 6], DOWN = [2, 1, 2, 3, 1, 2, 2, 1, 2, 2, 7, 2], BACK = [0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2];
+  for (let m = 0; m < 12; m++) {
+    const busy = new Set(), top = m === 11 ? 28 : [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30][m], day = () => 1 + Math.floor(rnd() * top), ev = (c, k, from, was, why) => { busy.add(c); E.push({ c, m, day: day(), k, amt: (c.on ? price(c) : 0) - from, was, now: c.on ? plan(c) : 'Cancelled', mrr: c.on ? price(c) : 0, why }); };
+    const some = f => { const a = C.filter(c => !busy.has(c) && c !== big && f(c)); return a.length ? pick(a) : null; };
+    if (m === 10) { const f = price(big), w = plan(big); big.on = false; ev(big, 'lost', f, w, 'Moved to another product'); }
+    for (let i = 0; i < LOST[m] - (m === 10); i++) { const c = some(c => c.on && (c.p < 2 || rnd() < .25)); const f = price(c), w = plan(c); c.on = false; ev(c, 'lost', f, w, pick(WHY)); }
+    for (let i = 0; i < BACK[m]; i++) { const c = some(c => !c.on); if (!c) continue; c.on = true; ev(c, 'back', 0, 'Cancelled', ''); }
+    for (let i = 0; i < UP[m]; i++) { const c = some(c => c.on); const f = price(c), w = plan(c); if (c.p < 2 && rnd() < .4) c.p++; else c.s += 1 + Math.floor(rnd() * 4); ev(c, 'up', f, w, ''); }
+    for (let i = 0; i < DOWN[m]; i++) { const c = some(c => c.on && (c.p || c.s)); const f = price(c), w = plan(c); if (c.s) c.s = Math.max(0, c.s - 1 - Math.floor(rnd() * 3)); else c.p--; ev(c, 'down', f, w, ''); }
+    for (let i = 0; i < NEW[m]; i++) { const r = rnd(), c = add(m, r < .48 ? 0 : r < .88 ? 1 : 2, r < .48 ? 0 : Math.floor(rnd() * 4)); ev(c, 'new', 0, 'Trial', ''); }
+    C.forEach(c => c.hist[m] = c.on ? price(c) : 0);
+  }
+  const months = MON.map((n, m) => { const e = E.filter(x => x.m === m), s = Object.fromEntries(KEYS.map(k => [k, e.filter(x => x.k === k).reduce((t, x) => t + x.amt, 0)])); return { m, e, s, net: KEYS.reduce((t, k) => t + s[k], 0), paying: C.filter(c => c.hist[m] > 0).length, trials: [31, 29, 38, 36, 41, 42, 33, 37, 46, 44, 35, 39][m] }; });
+  months.reduce((t, x) => (x.from = t, x.to = t + x.net), start);
+  return { C, E, months, start };
+})();
+const $$$ = n => ui.money(n).replace(/\.00$/, ''), sign = n => (n > 0 ? '+' : '') + $$$(n), pct = (n, d = 1) => (n < 0 ? '−' : '') + Math.abs(n).toFixed(d) + '%';
+const kindSum = (e, k) => e.filter(x => x.k === k).reduce((t, x) => t + x.amt, 0);
+const what = x => x.k === 'new' ? x.now : x.k === 'back' ? 'Back on ' + x.now : x.k === 'lost' ? 'Had ' + x.was + (x.why ? '. ' + x.why : '') : 'From ' + x.was + ' to ' + x.now;
+let per, kind, q, n, quiet; const ALL = [...DATA.E].sort((a, b) => b.m - a.m || b.day - a.day || b.c.id - a.c.id);
+$('#mon').innerHTML = '<option value="12">All of 2026</option>' + LONG.map((x, i) => '<option value="' + i + '">' + (i === 11 ? 'December so far' : x) + '</option>').reverse().join('');
+const inPer = () => quiet ? [] : ALL.filter(x => (per === 12 || x.m === per) && ui.matches(x.c.n, q));
+function figs() {
+  const e = inPer(); $('#figs').innerHTML = ['all', ...KEYS].map(k => { const a = k === 'all' ? e : e.filter(x => x.k === k), s = a.reduce((t, x) => t + x.amt, 0); return '<button class="ui-fig" role="tab" aria-controls="panel" aria-selected="' + (k === kind) + '" tabindex="' + (k === kind ? 0 : -1) + '" data-value="' + k + '"><b>' + (s ? sign(s) : '$0') + '</b><span>' + (k === 'all' ? 'All changes' : KIND[k]) + ' ' + a.length + '</span></button>'; }).join('');
+}
+function rows() {
+  const e = inPer().filter(x => kind === 'all' || x.k === kind), cut = e.slice(0, n); let d = '';
+  $('#t').hidden = !e.length; $('#none').hidden = !!e.length; $('#more').hidden = e.length <= n; $('#more').textContent = 'Show ' + Math.min(40, e.length - n) + ' more of ' + e.length;
+  const when = per === 12 ? 'in 2026' : 'in ' + LONG[per];
+  $('#none').innerHTML = q ? '<h3>No “' + esc(q) + '” ' + when + '</h3><p>Look in the whole year, or check the name.</p><div class="ui-empty__actions">' + (per === 12 ? '' : '<button class="ui-btn" data-a="year">Look in all of 2026</button>') + '<button class="ui-btn" data-a="clear">Clear search</button></div>' : '<h3>' + (kind === 'all' ? 'No changes ' : 'Nothing under ' + KIND[kind] + ' ') + when + '</h3><p>' + (kind === 'all' ? 'Every customer pays what they paid before.' : 'Other kinds of change may have some.') + '</p>';
+  $('#tb').innerHTML = cut.map((x, i) => {
+    const g = x.day + ' ' + MON[x.m], first = g !== d; d = g;
+    return '<tr><td class="when ui-muted">' + (first ? g : '<span class="ui-sr">' + g + '</span>') + '</td><td data-m="title">' + ui.mark(x.c.n, q) + '</td><td data-m="status"><span class="kd k-' + x.k + '"><span class="dot"></span>' + { new: 'New', back: 'Came back', up: 'Upgrade', down: 'Downgrade', lost: 'Cancelled' }[x.k] + '</span></td><td data-m="meta"><span class="ph">' + g + '. </span>' + esc(what(x)) + '</td><td class="is-num" data-m="end"><b>' + sign(x.amt) + '</b></td><td class="is-num ui-muted">' + (x.mrr ? $$$(x.mrr) : 'Nothing') + '</td><td class="chev" data-m="status-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-h="' + i + '" aria-expanded="false" aria-controls="h' + i + '" aria-label="History of ' + esc(x.c.n) + '">' + ui.icon('chevron-down', 'sm') + '</button></td></tr><tr class="ui-table__expand" id="h' + i + '" hidden><td colspan="7"><ul class="past">' + ALL.filter(y => y.c === x.c).map(y => '<li><span>' + y.day + ' ' + MON[y.m] + '</span><span>' + esc(what(y)) + '</span><span class="amt">' + sign(y.amt) + '</span></li>').join('') + (x.c.start < 0 ? '<li><span>Before 2026</span><span>Became a customer</span><span></span></li>' : '') + '</ul></td></tr>';
+  }).join('');
+}
+const draw = () => { figs(); rows(); };
+$('#figs').addEventListener('ui:change', e => { if (!e.detail.value || e.detail.value === kind) return; kind = e.detail.value; n = 40; rows(); });
+$('#q').addEventListener('input', e => { q = e.target.value.trim(); n = 40; draw(); });
+$('#mon').addEventListener('change', e => { per = +e.target.value; quiet = false; n = 40; draw(); });
+$('#more').addEventListener('click', () => { const from = n; n += 40; rows(); $('[data-h="' + from + '"]').focus(); });
+$('#none').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'year') { per = 12; $('#mon').value = 12; draw(); $('#q').focus(); } if (a === 'clear') { q = $('#q').value = ''; draw(); $('#q').focus(); } });
+$('#tb').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; const r = $('#h' + b.dataset.h); r.hidden = !r.hidden; b.setAttribute('aria-expanded', !r.hidden); });
+document.addEventListener('ui:state', () => { const s = ui.state; per = s === 'whole-year' ? 12 : s === 'cancelled-in-november' ? 10 : 11; kind = s === 'cancelled-in-november' ? 'lost' : 'all'; q = s === 'nothing-found' ? 'Harbour Vets and Partners' : ''; quiet = s === 'no-changes'; n = 40; $('#q').value = q; $('#mon').value = per; draw(); });
+</script>
+</body>
+</html>

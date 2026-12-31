@@ -92,6 +92,7 @@ The search folds into one row, “Sydney to Hobart, Any day in February, 2 trave
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 - Alternative to [Flexible dates search](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-search-forms/flexible-dates.md) in Travel search forms: Say a weekend in March or a week in May. You get the cheapest dates, not a calendar.
+- Alternative to [Room price calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/room-price-calendar.md) in Hotel websites: Rooms down, nights across, a price in every cell. Press the first and the last night.
 
 ## Tested by agents, not by people
 

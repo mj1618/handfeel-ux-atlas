@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symptom checker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 640px; gap: var(--sp-6); }
+.q { display: grid; gap: var(--sp-5); } .q h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+.ans { display: grid; gap: var(--sp-2); }
+.ans .ui-btn { justify-content: flex-start; min-height: 52px; padding: 10px var(--sp-4); font-size: var(--fs-16); font-weight: var(--fw-regular); white-space: normal; text-align: left; height: auto; }
+.ans .ui-choice { min-height: 52px; padding: 10px var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); align-items: center; font-size: var(--fs-16); cursor: pointer; } .ans .ui-choice:hover { background: var(--wash-1); } .ans .ui-choice:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.care { border: 2px solid var(--tone); border-radius: var(--r-lg); overflow: hidden; } .care h2 { margin: 0; padding: var(--sp-5) var(--sp-6); background: var(--tone); color: var(--surface); font-size: 28px; line-height: 35px; font-weight: var(--fw-strong); outline: 0; }
+.care__b { display: grid; gap: var(--sp-4); padding: var(--sp-5) var(--sp-6) var(--sp-6); font-size: var(--fs-16); line-height: 25px; } .care__b p { margin: 0; } .care__b .ui-btn { justify-self: start; }
+.emergency, .urgent { --tone: var(--bad); } .routine { --tone: var(--info); } .self { --tone: var(--good); }
+.said { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .said li { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .said li > span { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .care h2 { font-size: 24px; line-height: 31px; padding: var(--sp-4); } .care__b { padding: var(--sp-4); } .care__b .ui-btn { width: 100%; } .foot .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="main"></main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const say = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const CLINIC = 'Harbour Family Practice', NURSE = 'Tomas Reyes, nurse';
+const CHILD = { name: 'Mia Okafor', first: 'Mia', born: '2022-08-14', age: '4 years old' };
+/* An invented schedule, close to what many countries do. A real product takes the one of its country. */
+const AGES = [
+  { id: 'birth', name: 'Birth', due: '2022-08-14', given: '2022-08-14', by: 'Northside Hospital', arm: 'Left leg' },
+  { id: 'm2', name: '2 months', due: '2022-10-14', given: '2022-10-17' }, { id: 'm4', name: '4 months', due: '2022-12-14', given: '2022-12-19' },
+  { id: 'm6', name: '6 months', due: '2023-02-14', given: '2023-02-20' }, { id: 'm12', name: '12 months', due: '2023-08-14', given: '2023-08-21' },
+  { id: 'm18', name: '18 months', due: '2024-02-14', given: '2024-02-26' }, { id: 'y4', name: '4 years', due: '2026-08-14' },
+  { id: 'y12', name: '12 years', due: '2034-08-14' }, { id: 'y14', name: '14 years', due: '2036-08-14' }];
+const AGE = Object.fromEntries(AGES.map((a) => [a.id, a]));
+const VACCINES = [
+  { id: 'boost', name: 'Booster', guards: 'Diphtheria, tetanus, whooping cough, polio', at: ['m18', 'y4', 'y12'] },
+  { id: 'six', name: '6-in-1', guards: 'Diphtheria, tetanus, whooping cough, polio, hepatitis B, Hib', at: ['m2', 'm4', 'm6'] },
+  { id: 'mmr', name: 'MMR', guards: 'Measles, mumps, rubella', at: ['m12', 'm18'] },
+  { id: 'pneu', name: 'Pneumococcal', guards: 'Pneumonia, blood infection', at: ['m2', 'm4', 'm12'] },
+  { id: 'rota', name: 'Rotavirus', guards: 'Severe diarrhoea in babies', at: ['m2', 'm4'] },
+  { id: 'hepb', name: 'Hepatitis B', guards: 'Hepatitis B, first dose', at: ['birth'] },
+  { id: 'chick', name: 'Chickenpox', guards: 'Chickenpox', at: ['m18'] },
+  { id: 'men', name: 'Meningococcal', guards: 'Meningitis, blood infection', at: ['m12', 'y14'] },
+  { id: 'hpv', name: 'HPV', guards: 'Cancers caused by HPV', at: ['y12'] }];
+const batch = (v, age) => (v.id.slice(0, 2) + (AGES.findIndex((a) => a.id === age) * 1373 + v.name.length * 217 + 4021)).toUpperCase();
+/* Book a time: the same small dialog wherever something is due. */
+const TIMES = [['2027-01-05', '4:40 pm'], ['2027-01-06', '9:20 am'], ['2027-01-09', '10:00 am']];
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+function bookDialog(what, done) {
+  $('book')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="bk-t"><button class="ui-sheet__grip" type="button"></button>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-t">Book ${esc(what)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time">${TIMES.map(([d, t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="bk" value="${i}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${day(d)}, ${t}</span><span class="ui-small ui-muted">${NURSE}. 15 minutes</span></span></label>`).join('')}</div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bk-go">Book this time</button></div></dialog>`);
+  $('bk-go').onclick = () => { const [d, t] = TIMES[document.querySelector('[name=bk]:checked').value]; ui.close('book'); done(`${day(d)}, ${t}`); };
+  ui.open('book');
+}
+
+/* ---- this option ---- */
+const S = ui.state;
+const RED = ['Struggling to breathe', 'Blue, grey or blotchy skin or lips', 'Hard to wake, or confused', 'Having a fit'], AMBER = ['Drinks much less than usual', 'Fever for 5 days', 'A new rash', 'Getting worse'];
+const HELP = { emergency: ['Call 000 now', 'An ambulance is the right thing for this. Stay with your child.', 'phone', 'Call 000'], hospital: ['Go to hospital now', 'A fever in a baby under 3 months has to be checked today, even if they seem well.', 'map-pin', 'Find the nearest one'],
+  urgent: ['See a doctor today', 'The practice keeps times free for this. It is open until 6:00 pm.', 'phone', 'Call the practice'], self: ['Look after them at home', 'Offer small drinks often and let them rest. Check again if anything changes.', 'bell', 'Remind me to check in 4 hours'] };
+let a = { age: '', red: null, amber: null }, step = 0;
+if (S === 'worst-signs') { a.age = '1 to 5 years'; step = 1; } if (S === 'result-emergency') { a = { age: '1 to 5 years', red: [RED[0]], amber: null }; step = 3; } if (S === 'result-doctor') { a = { age: '1 to 5 years', red: [], amber: [AMBER[0], AMBER[2]] }; step = 3; } if (S === 'result-home') { a = { age: '1 to 5 years', red: [], amber: [] }; step = 3; }
+const level = () => a.red?.length ? 'emergency' : a.age === 'Under 3 months' ? 'hospital' : a.amber?.length ? 'urgent' : 'self';
+const ticks = (l, had) => l.map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${x}" ${had?.includes(x) ? 'checked' : ''}><span>${x}</span></label>`).join('');
+function draw(focus = true) {
+  const head = `<div class="bar">${step ? `<button class="ui-btn ui-btn--ghost" data-back>${icon('arrow-left')}Back</button>` : '<p class="quiet">Fever in a child</p>'}${step < 3 ? `<p class="quiet">Question ${step + 1} of 3</p>` : ''}</div>`;
+  let b;
+  if (step === 0) b = `<section class="q"><h2 tabindex="-1">How old is your child?</h2><div class="ans">${['Under 3 months', '3 to 12 months', '1 to 5 years', 'Over 5 years'].map((x) => `<button class="ui-btn" data-age="${x}">${x}</button>`).join('')}</div><p class="quiet">Example questions. Your own clinicians write and check them.</p></section>`;
+  if (step === 1 || step === 2) { const red = step === 1; b = `<section class="q"><h2 tabindex="-1">${red ? 'Do you see any of these right now?' : 'And any of these?'}</h2><div class="ans" role="group" aria-label="Signs">${ticks(red ? RED : AMBER, red ? a.red : a.amber)}</div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" data-next></button></div></section>`; }
+  if (step === 3) { const k = level(), h = HELP[k], why = k === 'hospital' ? [] : [...(a.red || []), ...(a.amber || [])]; b = `<section class="care ${k === 'hospital' ? 'emergency' : k}"><h2 tabindex="-1">${h[0]}</h2><div class="care__b"><p>${h[1]}</p><button class="ui-btn ui-btn--primary ui-btn--lg" data-do>${icon(h[2])}${h[3]}</button></div></section>
+    <section><h2 class="h2">What you told us</h2><ul class="said"><li><span>${a.age}</span><button class="ui-btn ui-btn--sm" data-to="0" aria-label="Change the age">Change</button></li>${a.age === 'Under 3 months' && !a.red ? '' : `<li><span>${why.length ? list(why.map((x, i) => i ? x.toLowerCase() : x)) : 'None of the signs'}</span><button class="ui-btn ui-btn--sm" data-to="${a.red?.length || !a.amber ? 1 : 2}" aria-label="Change the signs">Change</button></li>`}</ul></section>
+    ${k === 'self' ? '<p class="p"><b>Ring us if</b> they drink less, get a rash, or the fever lasts 5 days.</p>' : ''}<div><button class="ui-btn" data-again>Start again</button></div>`; }
+  $('main').innerHTML = `<h1 class="ui-sr">Symptom checker</h1>${head}${b}`; label(); if (focus) { $('main').querySelector('h2').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('main')); }
+}
+const picked = () => [...$('main').querySelectorAll('.ans :checked')].map((x) => x.value);
+const label = () => { const b = $('main').querySelector('[data-next]'); if (b) { const n = picked().length; b.textContent = n ? 'See what to do' : 'None of these'; } };
+draw(false);
+$('main').addEventListener('change', label);
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.age) { a.age = d.age; step = 1; draw(); }
+  else if ('next' in d) { const p = picked(); if (step === 1) { a.red = p; if (p.length) a.amber = null; step = p.length || a.age === 'Under 3 months' ? 3 : 2; } else { a.amber = p; step = 3; } draw(); }
+  else if ('back' in d) { step = step === 3 ? (a.red?.length || !a.amber ? 1 : 2) : step - 1; draw(); }
+  else if (d.to) { step = +d.to; draw(); } else if ('again' in d) { a = { age: '', red: null, amber: null }; step = 0; draw(); }
+  else if ('do' in d) { const k = level(); if (k === 'self') { b.className = 'ui-btn ui-btn--done ui-btn--lg'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = icon('check') + 'We will remind you'; } else ui.toast({ emergency: 'On a phone this calls 000', hospital: 'On a phone this opens the map', urgent: 'On a phone this calls 03 5550 0142' }[k]); } });
+</script>
+</body>
+</html>

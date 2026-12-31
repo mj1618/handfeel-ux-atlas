@@ -80,6 +80,9 @@ The large number, then the bars in full width, then today, devices, orders and s
 - [Wall display dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - [One-page overview](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md): Show that content or a change is on its way, and what to do when it is slow or fails.
+- Alternative to [Live counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/live-counter.md) in Live charts: One number for right now, with a dot, or with small bars for the last 30 minutes.
+- Alternative to [Live view with counters and a feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/live-shop-view.md) in Live charts: How many are on the site, in carts and at the checkout, with a list of what they do.
+- Alternative to [Live visitor map and globe](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts/live-map.md) in Live charts: Dots on a turning globe or a flat map show where visitors are and orders come from.
 
 ## Tested by agents, not by people
 

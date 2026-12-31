@@ -87,6 +87,7 @@ The amount and the minutes stand on the first line, then the title, the reason a
 - [Automation suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/work-still-by-hand.md): Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.
 - [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - Alternative to [What your filter leaves out](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/what-the-filter-leaves-out.md): Under the filter: how much is outside it, and which few customers or groups weigh most there.
+- Alternative to [Slow stock and stock ageing](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/slow-stock-ageing.md) in Stock dashboards: Stock by how long it has been there, with a decision to take for each old product.
 
 ## Tested by agents, not by people
 

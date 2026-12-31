@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licence key list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.stage { max-width: 1120px; margin-inline: auto; padding: var(--sp-10) var(--sp-8); display: grid; gap: var(--sp-6); justify-items: center; }
+.win { width: 100%; max-width: 520px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 4px var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.win__body { padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.win__body > * { min-width: 0; }
+.win h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; text-wrap: balance; }
+.lead { color: var(--text-muted); margin-top: 6px; text-wrap: pretty; }
+.ok { display: flex; align-items: center; gap: var(--sp-2); }
+.ok > .ui-icon { color: var(--good); flex: none; }
+.links { margin-left: -2px; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+@media (max-width: 640px) { body { background: var(--surface); } .stage { padding: var(--sp-4); } .win__body { padding: var(--sp-5) var(--sp-4); } }
+body { background: var(--surface); }
+.ui-page { max-width: 960px; margin-inline: auto; }
+.lic { border-top: 1px solid var(--line-press); padding: var(--sp-5) 0 var(--sp-6); display: grid; gap: var(--sp-4); }
+.lic__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); align-items: start; }
+.lic h2 { font-size: var(--fs-16); line-height: 24px; }
+.keyrow { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; justify-content: flex-end; }
+.keyrow code { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.pcs { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.pcs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.pcs li.free { color: var(--text-muted); }
+#q { min-width: 0; }
+@media (max-width: 640px) { .lic__top { grid-template-columns: minmax(0, 1fr); } .keyrow { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Your licences</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar" id="bar" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Product, computer or person" aria-label="Find a licence"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="list"></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// 5 groups of 5. No 0, O, 1, I or L. The fifth letter of each group is worked out from the first four, so a slip is found in its own group.
+const AB = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const last = g => AB[[...g.slice(0, 4)].reduce((t, c, i) => t + AB.indexOf(c) * (2 * i + 3), 0) % AB.length];
+const make = s => s.split(' ').map(g => g + last(g)).join('-');
+const pc = (n, by, at, now) => ({ n, by, at, now });
+const base = () => [
+  { id: 'desk5', n: 'Invoice Desk 5', plan: 'Team', max: 3, till: 'Updates until 14 March 2027', key: make('7QHM XR94 KP6W 3VNC HD58'), pcs: [pc('Front desk PC', 'Malik Osei', 'Open now', 1), pc('Imogen’s laptop', 'Imogen Kaur', 'Today'), pc('Old laptop', 'Imogen Kaur', '4 August')] },
+  { id: 'bank', n: 'Bank feeds add-on', plan: 'For one computer', max: 1, till: 'Updates until 14 March 2027', key: make('B4RW 6TGE NX2J 9QYA 5MZK'), pcs: [] },
+  { id: 'desk4', n: 'Invoice Desk 4', plan: 'Team', max: 3, ended: 1, till: 'Updates ended 2 May 2025. It still works', key: make('4AAC 8GHN QT5Y B7KD 2WEX'), pcs: [pc('Reception PC', 'Oluwaseun Adebayo-Fitzgerald', '19 December')] }];
+const CLIENTS = ['Bellbird Primary School', 'Okafor and Daughters', 'Harbour Bakery', 'Northgate Dental', 'Lindqvist Joinery', 'Pellrowe Accounting', 'Whitcombe and Daughters Property Management Group', 'Tanaka Studio', 'Moreau Interiors', 'Delgado Plumbing', 'Krause Optics', 'Menon Physio'];
+const many = () => [...base(), ...CLIENTS.map((c, i) => ({ id: 'c' + i, n: 'Invoice Desk 5', plan: 'For ' + c, max: 1 + i % 3, till: 'Updates until ' + (3 + i * 2) + ' ' + ['May', 'June', 'October'][i % 3] + ' 2027', key: make([0, 1, 2, 3, 4].map(g => [0, 1, 2, 3].map(x => AB[(i * 7 + g * 11 + x * 5 + i * x) % AB.length]).join('')).join(' ')), pcs: [pc('Office PC', c.split(' ')[0] + ' office', i % 4 ? 'Today' : '12 November')] }))];
+let L = [], shown = new Set(), q = '';
+const mask = k => '•••••-•••••-…-' + k.slice(-5);
+const row = l => {
+  const left = l.max - l.pcs.length, on = shown.has(l.id);
+  return '<section class="lic" id="' + l.id + '" aria-label="' + ui.escape(l.n + ', ' + l.plan) + '"><div class="lic__top"><div><h2>' + ui.mark(l.n, q) + '</h2><p class="ui-small ui-muted">' + ui.mark(l.plan, q) + '. ' + l.till + '</p></div><div class="keyrow"><code id="k-' + l.id + '" aria-label="Key ' + (on ? '' : 'ending in ' + l.key.slice(-5)) + '">' + (on ? l.key : mask(l.key)) + '</code><button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="show" aria-pressed="' + on + '" aria-label="' + (on ? 'Hide' : 'Show') + ' the key"><i data-ui-icon="' + (on ? 'eye-off' : 'eye') + '"></i></button><button class="ui-btn" data-ui-copy="' + l.key + '"><i data-ui-icon="copy"></i>Copy key</button></div></div>' +
+    '<div><p class="ui-spread" style="padding-bottom:8px"><b>' + (l.pcs.length ? l.pcs.length + ' of ' + l.max + (l.max === 1 ? ' computer' : ' computers') + ' in use' : 'Not used yet') + '</b>' + (l.pcs.length ? '' : '<button class="ui-btn ui-btn--link" data-a="get">Download and activate</button>') + '</p>' +
+    (l.pcs.length ? '<ul class="pcs">' + l.pcs.map((p, i) => '<li><span class="ui-two ui-two--wrap"><span>' + ui.mark(p.n, q) + '</span><small>' + ui.mark(p.by, q) + '. ' + (p.now ? 'Open now' : 'Last used ' + p.at.replace('Today', 'today')) + '</small></span><button class="ui-btn ui-btn--sm" data-a="out" data-i="' + i + '" aria-label="Sign out ' + ui.escape(p.n) + '">Sign out</button></li>').join('') + (left ? '<li class="free">Room for ' + left + ' more</li>' : '') + '</ul>' : '') + '</div></section>';
+};
+function draw() {
+  const hit = L.filter(l => ui.matches([l.n, l.plan, l.key.slice(-5), ...l.pcs.map(p => p.n + ' ' + p.by)].join(' '), q));
+  $('#bar').hidden = L.length < 8;
+  $('#lead').textContent = L.length ? 'Bought with imogen@harrow.example' : '';
+  $('#list').innerHTML = !L.length ? '<div class="ui-empty"><i data-ui-art="search"></i><h3>No licences for imogen@harrow.example</h3><p>Perhaps they were bought with another address, or by somebody else.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-a="other">Look under another address</button></div></div>'
+    : hit.length ? hit.map(row).join('') : '<div class="ui-empty"><h3>Nothing fits “' + ui.escape(q) + '”</h3><p>You can search for a product, a computer, a person or the last five letters of a key.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="clear">Clear search</button></div></div>';
+}
+$('#q').addEventListener('input', e => { q = e.target.value.trim(); draw(); });
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, l = L.find(x => x.id === b.closest('.lic')?.id);
+  if (a === 'show') { shown.has(l.id) ? shown.delete(l.id) : shown.add(l.id); draw(); $('#' + l.id + ' [data-a="show"]').focus(); }
+  if (a === 'out') { const i = +b.dataset.i, [p] = l.pcs.splice(i, 1); draw(); ($('#' + l.id + ' [data-a="out"]') || $('#' + l.id + ' [data-a]')).focus(); ui.settle($('#' + l.id)); ui.toast(p.n + ' is signed out' + (p.now ? '. Its work was saved first.' : '.') + ' Its place is free.', { action: 'Undo', ms: 10000, onAction: () => { l.pcs.splice(i, 0, p); draw(); } }); }
+  if (a === 'clear') { q = $('#q').value = ''; draw(); $('#q').focus(); }
+  if (a === 'get') ui.toast('Download started. The key is filled in for you.'); if (a === 'other') ui.toast('Opens sign-in with another address');
+});
+document.addEventListener('ui:state', () => { const s = ui.state; q = $('#q').value = ''; shown.clear(); L = s === 'none' ? [] : s === 'many' ? many() : base(); if (s === 'key-shown') shown.add('desk5'); draw(); });
+</script>
+</body>
+</html>

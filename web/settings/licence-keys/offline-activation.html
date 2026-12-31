@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline activation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.stage { max-width: 1120px; margin-inline: auto; padding: var(--sp-10) var(--sp-8); display: grid; gap: var(--sp-6); justify-items: center; }
+.win { width: 100%; max-width: 520px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 4px var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.win__body { padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.win__body > * { min-width: 0; }
+.win h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; text-wrap: balance; }
+.lead { color: var(--text-muted); margin-top: 6px; text-wrap: pretty; }
+.ok { display: flex; align-items: center; gap: var(--sp-2); }
+.ok > .ui-icon { color: var(--good); flex: none; }
+.links { margin-left: -2px; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+@media (max-width: 640px) { body { background: var(--surface); } .stage { padding: var(--sp-4); } .win__body { padding: var(--sp-5) var(--sp-4); } }
+.pair { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; justify-items: center; }
+.pair.one { grid-template-columns: minmax(0, 1fr); }
+.addr { flex: 1; min-width: 0; padding: 3px 10px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text); }
+.st { list-style: none; padding: 0; display: grid; }
+.st > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); padding-bottom: var(--sp-6); position: relative; }
+.st > li:last-child { padding-bottom: 0; }
+.st > li:not(:last-child)::before { content: ''; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 1px; background: var(--line-press); }
+#way { justify-self: start; }
+.n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-13); font-weight: var(--fw-strong); border: 1px solid var(--line-press); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.is-now > .n { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.is-done > .n { border-color: transparent; background: var(--surface-2); color: var(--good); }
+.st h2 { font-size: var(--fs-16); line-height: 28px; }
+.st .b { display: grid; gap: var(--sp-3); justify-items: start; } .st .b > * { min-width: 0; } .st .b p { color: var(--text-muted); text-wrap: pretty; } .st .b .ui-field { width: 100%; }
+.st > li:not(.is-now) h2 { font-weight: var(--fw-regular); color: var(--text-muted); }
+.big { font-family: var(--font-mono); font-size: var(--fs-20); line-height: 30px; letter-spacing: .04em; color: var(--text); overflow-wrap: anywhere; }
+.mono { font-family: var(--font-mono); text-transform: uppercase; }
+.addr2 { color: var(--text); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+@media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } #web { border-color: var(--line-press); } }
+</style>
+</head>
+<body>
+<main class="stage"><div class="pair" id="pair">
+  <section class="win" id="app" aria-label="Invoice Desk, on the computer without internet"><div class="win__bar"><i data-ui-icon="laptop sm"></i><span>The computer without internet</span></div><div class="win__body" id="v"></div></section>
+  <section class="win" id="web" aria-label="The website, on any device with internet"><div class="win__bar"><i data-ui-icon="globe sm"></i><span class="addr">activate.invoicedesk.example</span></div><div class="win__body" id="w"></div></section>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pick"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="files"></ul></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// 5 groups of 5. No 0, O, 1, I or L. The fifth letter of each group is worked out from the first four, so a slip is found in its own group.
+const AB = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const last = g => AB[[...g.slice(0, 4)].reduce((t, c, i) => t + AB.indexOf(c) * (2 * i + 3), 0) % AB.length];
+const make = s => s.split(' ').map(g => g + last(g)).join('-');
+const v = $('#v'), w = $('#w'), REQ = 'office-pc.request', LICF = 'office-pc.licence', OLD = 'reception-pc.licence';
+const RC = '4827 1906 3354', AC = make('M7QK 2RTX 9HWB').replace(/-/g, ' ');
+let step, site, way, error, siteError;
+const btn = (a, t, main) => '<button type="button" class="ui-btn ui-btn--lg' + (main ? ' ui-btn--primary' : '') + '" data-a="' + a + '">' + t + '</button>';
+const link = (a, t) => '<button type="button" class="ui-btn ui-btn--link" data-a="' + a + '">' + t + '</button>';
+const err = t => '<p class="ui-error">' + ui.icon('alert', 'sm') + '<span>' + t + '</span></p>';
+const li = (n, title, body) => '<li class="' + (step > n ? 'is-done' : step === n ? 'is-now' : '') + '"' + (step === n ? ' aria-current="step"' : '') + '><span class="n">' + (step > n ? ui.icon('check', 'sm') : n) + '</span><div class="b"><h2>' + title + '</h2>' + (step === n ? body : '') + '</div></li>';
+function draw(focus) {
+  if (step === 4) {
+    $('#web').hidden = true; $('#pair').classList.add('one');
+    v.innerHTML = '<div><h1 id="h" class="ok" tabindex="-1">' + ui.icon('check-circle') + 'Invoice Desk is activated</h1><p class="lead">This computer never has to go online. The licence stays until 14 March 2027.</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Licence</dt><dd>Team, for Harrow Studio</dd></div><div><dt>Computer</dt><dd>Office PC, 3 of 3 in use</dd></div></dl><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="open">Open Invoice Desk</button><div class="links">' + link('free', 'Move the licence to another computer') + '</div>';
+  } else {
+    $('#web').hidden = false; $('#pair').classList.remove('one');
+    const file = way === 'file';
+    v.innerHTML = '<div><h1 id="h" tabindex="-1">Activate without internet</h1><p class="lead">' + (file ? 'You need a USB stick and any device that is online.' : 'You need a phone. There is nothing to install on it.') + '</p></div><span class="ui-segment" role="group" aria-label="How" id="way"><button type="button" aria-pressed="' + file + '" data-value="file">With a file</button><button type="button" aria-pressed="' + !file + '" data-value="code">With a code</button></span><ol class="st">' +
+      (file ? li(1, 'Save the request file', '<p>Put it on the USB stick. It says which computer this is, and nothing else.</p>' + btn('save', ui.icon('download') + 'Save request file', 1))
+        + li(2, 'Swap it for a licence file', '<p>Saved as <b>' + REQ + '</b>. Open <span class="addr2">activate.invoicedesk.example</span> on a device that is online, choose the request file, and save what you get back.</p><div class="links">' + link('have', 'I have the licence file') + link('save', 'Save the request again') + '</div>')
+        + li(3, 'Choose the licence file', '<p>It ends in .licence.</p>' + (error ? err(error) : '') + btn('pickl', ui.icon('folder') + 'Choose licence file', 1))
+      : li(1, 'Go to the address on your phone', '<p class="addr2">activate.invoicedesk.example</p>' + btn('there', 'I am there', 1))
+        + li(2, 'Type this code there', '<p class="big" aria-label="Request code ' + RC + '">' + RC + '</p>' + btn('typed', 'Done, I got a code back', 1))
+        + li(3, 'Type the code you got back', '<div class="ui-field"><label class="ui-label" for="ac">Activation code</label><input class="ui-input ui-input--xl mono" id="ac" autocomplete="off" spellcheck="false" autocapitalize="characters"><div id="ac-e">' + (error ? err(error) : '') + '</div></div>' + btn('code', 'Activate', 1))) + '</ol>';
+  }
+  drawSite();
+  if (focus) { ui.settle(v); ($('#ac') || $('#h')).focus(); }
+}
+function drawSite() {
+  const file = way === 'file';
+  w.innerHTML = '<div><h1 id="wh" tabindex="-1">' + (site ? (file ? 'Your licence file is ready' : 'Your activation code') : 'Activate an offline computer') + '</h1><p class="lead">' + (site ? (file ? 'It works only on Office PC. Take it back on the USB stick.' : 'Type it on the computer. It works only there.') : file ? 'Choose the request file you saved there.' : 'Type the code the computer shows.') + '</p></div>' +
+    (site ? (file ? (site === 'saved' ? '<p class="ok">' + ui.icon('check') + 'Saved as ' + LICF + '</p>' : '') + btn('savel', ui.icon('download') + (site === 'saved' ? 'Save it again' : 'Save licence file'), site !== 'saved') : '<p class="big">' + AC + '</p>') + '<p class="ui-small ui-muted">Team licence, 3 of 3 computers in use.</p>'
+      : file ? (siteError ? err(siteError) : '') + btn('pickr', ui.icon('upload') + 'Choose request file', step > 1)
+        : '<form class="ui-stack" id="sf" novalidate><div class="ui-field"><label class="ui-label" for="rc">Request code</label><input class="ui-input ui-input--xl ui-mono" id="rc" inputmode="numeric" autocomplete="off"><div id="rc-e"></div></div>' + '<button class="ui-btn ui-btn--lg">Get activation code</button></form>');
+  const f = $('#sf'); if (!f) return;
+  f.addEventListener('submit', e => { e.preventDefault(); const d = $('#rc').value.replace(/\D/g, ''); if (d === RC.replace(/ /g, '')) { site = 'ready'; drawSite(); $('#wh').focus(); if (step < 3) { step = 3; draw(); } } else { $('#rc').setAttribute('aria-invalid', 'true'); $('#rc-e').innerHTML = err(d.length === 12 ? 'That code does not fit. Compare it four numbers at a time.' : 'The code has 12 numbers. You typed ' + d.length + '.'); $('#rc').focus(); } });
+}
+let want;
+function picker(k) {
+  want = k; $('#pt').textContent = k === 'r' ? 'Choose the request file' : 'Choose the licence file';
+  const F = [[REQ, 'Today, 9:14 am', step > 1], [LICF, 'Today, 9:20 am', site === 'saved'], [OLD, '3 August 2026', true]].filter(f => f[2]);
+  $('#files').innerHTML = F.map(f => '<li><button type="button" class="ui-list__row" data-f="' + f[0] + '">' + ui.icon('file') + '<span class="ui-two"><span>' + f[0] + '</span><small>' + f[1] + '</small></span></button></li>').join('');
+  ui.open('pick');
+}
+function take(f) {
+  ui.close('pick');
+  if (want === 'r') { if (f === REQ) { site = 'ready'; siteError = ''; } else siteError = f + ' is a licence file. Choose the file that ends in .request.'; drawSite(); ui.settle(w); setTimeout(() => $('#wh').focus(), 30); return; }
+  if (f === LICF) { step = 4; error = ''; return setTimeout(() => draw(true), 30); }
+  error = f === OLD ? 'That file is for Reception PC. Save a request file on this computer and swap it again.' : f + ' is the request. The file you got back ends in .licence.'; draw(); setTimeout(() => $('[data-a="pickl"]').focus(), 30);
+}
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-f]'); if (f) return take(f.dataset.f);
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'save') { step = 2; draw(true); }
+  else if (a === 'have' || a === 'typed') { step = 3; draw(true); }
+  else if (a === 'there') { step = 2; draw(true); }
+  else if (a === 'pickr') picker('r'); else if (a === 'pickl') picker('l');
+  else if (a === 'savel') { site = 'saved'; if (step < 3) step = 3; draw(); $('#wh').focus(); }
+  else if (a === 'code') { const t = $('#ac').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (t === AC.replace(/ /g, '')) { step = 4; return draw(true); } $('#ac').setAttribute('aria-invalid', 'true'); $('#ac-e').innerHTML = err(t.length === 15 ? 'That code does not fit. Compare it group by group.' : 'The code has 15 letters and numbers. You typed ' + t.length + '.'); $('#ac').focus(); }
+  else if (a === 'free') ui.toast('Saves a file that proves the licence was removed here'); else if (a === 'open') ui.toast('Invoice Desk opens');
+});
+document.addEventListener('ui:change', e => { if (e.target.closest('#way')) { way = e.detail.value; step = 1; site = ''; error = siteError = ''; draw(); $('#way [aria-pressed="true"]').focus(); } });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; way = s === 'code' ? 'code' : 'file'; error = siteError = ''; site = ''; step = 1;
+  if (s === 'swap') step = 2; if (s === 'code') step = 2; if (s === 'load') { step = 3; site = 'saved'; }
+  if (s === 'wrong-file') { step = 3; site = 'saved'; error = 'That file is for Reception PC. Save a request file on this computer and swap it again.'; }
+  if (s === 'activated') step = 4; draw();
+});
+</script>
+</body>
+</html>

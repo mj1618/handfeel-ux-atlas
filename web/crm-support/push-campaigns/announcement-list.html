@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcement list with seen and closed counts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1040px; margin-inline: auto; width: 100%; }
+  .n { --t: var(--info); display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--t) 13%, var(--surface)); border: 1px solid color-mix(in oklab, var(--t) 40%, var(--surface)); overflow-wrap: anywhere; }
+  .n[data-tone=warn] { --t: var(--warn); } .n[data-tone=bad] { --t: var(--bad); } .n > div { flex: 1; min-width: 0; } .n > .ui-icon { flex: none; color: color-mix(in oklab, var(--t) 80%, var(--text)); }
+  .now { display: grid; gap: var(--sp-4); } .now .ui-spread { gap: var(--sp-3); }
+  .ui-table td { vertical-align: middle; } .t { all: unset; cursor: pointer; padding-block: 4px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .t:hover { text-decoration: underline; } .t:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .plans { display: grid; gap: var(--sp-3); } .plans .ui-spread { font-size: var(--fs-13); }
+  .ui-dialog__body { display: grid; gap: var(--sp-6); align-content: start; }
+  @media (max-width: 640px) { .t { padding-block: 6px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Announcements</h1></div><div class="ui-pagehead__actions" id="new"><button class="ui-btn ui-btn--primary" data-new>New announcement</button></div></header>
+  <div id="root" class="ui-stack ui-stack--lg"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="oneh"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="oneh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="oneb"></div><div class="ui-dialog__foot" id="onef"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, nf = n => n.toLocaleString('en-AU'), pc = (a, b) => Math.round(a / b * 100);
+const icons = { info: 'info', warn: 'alert', bad: 'x-circle' };
+let L = [
+  { id: 1, st: 'now', tone: 'info', t: 'Card payments on your phone', m: 'Hold a card to your phone and the invoice is paid.', who: 'Everyone', all: 8412, when: '21 Dec to 5 Jan', seen: 5214, closed: 1880, by: [['Starter', 2210, 4170], ['Team', 2044, 2950], ['Business', 960, 1292]] },
+  { id: 2, st: 'next', tone: 'warn', t: 'Bank feeds pause on Sunday', m: '3 January, 2 to 5 am. Invoices and payments keep working.', who: 'Everyone', all: 8412, when: '1 to 3 Jan' },
+  { id: 3, st: 'next', tone: 'info', t: 'Your activity statement is due on 28 February', m: 'Check the figures under Reports.', who: 'Owners', all: 4540, when: '1 to 28 Feb' },
+  { id: 4, st: 'done', tone: 'info', t: 'Phone support is closed over Christmas', m: 'Email us, we answer every day.', who: 'Everyone', all: 8412, when: '22 to 27 Dec', seen: 4902, closed: 3310, by: [['Starter', 1980, 4170], ['Team', 1960, 2950], ['Business', 962, 1292]] },
+  { id: 5, st: 'done', tone: 'bad', t: 'Card payments are slow', m: 'Payments go through, but take up to a minute.', who: 'Everyone', all: 8412, when: '9 Dec, 9:10 to 11:45 am', seen: 1204, closed: null, by: [['Starter', 402, 4170], ['Team', 488, 2950], ['Business', 314, 1292]] },
+  { id: 6, st: 'done', tone: 'info', t: 'Prices change on 1 December', m: 'See what your plan costs from then.', who: 'Owners', all: 4540, when: '1 to 30 Nov', seen: 4404, closed: 4286, by: [['Starter', 3010, 3120], ['Team', 1158, 1180], ['Business', 236, 240]] }
+];
+if (S === 'nothing-showing') L = L.filter(x => x.id !== 1);
+if (S === 'first-announcement') L = [];
+const banner = x => `<div class="n" data-tone="${x.tone}">${ui.icon(icons[x.tone])}<div><b>${ui.escape(x.t)}</b><p>${ui.escape(x.m)}</p></div></div>`;
+const seen = x => x.seen == null ? '' : `${pc(x.seen, x.all)}%`;
+const closed = x => x.seen == null ? '' : x.closed == null ? 'Cannot be closed' : `${pc(x.closed, x.all)}%`;
+function table(title, rows, counts) {
+  return rows.length ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>${title}</h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy" aria-label="${title}"><thead><tr><th>Announcement</th><th style="width:220px">Shown</th>${counts ? '<th class="is-num" style="width:90px">Seen</th><th class="is-num" style="width:150px">Closed</th>' : '<th class="is-num" style="width:240px">People</th>'}</tr></thead><tbody>${rows.map(x => `<tr><td data-m="title"><button class="t" data-open="${x.id}">${ui.escape(x.t)}</button></td><td data-m="meta">${x.when}</td>${counts ? `<td class="is-num" data-m="end">${seen(x)}<span class="ui-sr"> seen</span></td><td class="is-num">${closed(x)}</td>` : `<td class="is-num" data-m="end">${x.who === 'Everyone' ? 'Everyone' : `${x.who}, ${nf(x.all)}`}</td>`}</tr>`).join('')}</tbody></table></div></section>` : '';
+}
+function draw() {
+  $('new').hidden = !L.length;
+  if (!L.length) return $('root').innerHTML = `<div class="ui-empty">${ui.art('chat')}<h3>No announcements yet</h3><p>Tell everybody, or some people, about a pause, a problem or something new, inside the app.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-new>New announcement</button></div></div>`;
+  const now = L.filter(x => x.st === 'now');
+  $('root').innerHTML = `<section class="now"><div class="ui-heading"><h2>Showing now</h2></div>${now.map(x => `${banner(x)}<dl class="ui-stats"><div class="ui-stat"><dt>Seen</dt><dd>${pc(x.seen, x.all)}% <span class="ui-delta">${nf(x.seen)} of ${nf(x.all)} people</span></dd></div><div class="ui-stat"><dt>Closed</dt><dd>${pc(x.closed, x.all)}% <span class="ui-delta">${nf(x.closed)} people</span></dd></div></dl><div class="ui-spread"><p class="ui-muted">${x.who}, ${x.when}</p><div class="ui-row"><button class="ui-btn" data-open="${x.id}">Details</button><button class="ui-btn ui-btn--danger-quiet" data-down="${x.id}">Take it down</button></div></div>`).join('') || '<p class="ui-muted">Nothing. People see no announcement in the app.</p>'}</section>${table('Coming up', L.filter(x => x.st === 'next'))}${table('Ended', L.filter(x => x.st === 'done'), true)}`;
+}
+function open(id, by) {
+  const x = L.find(l => l.id == id); $('oneh').textContent = { now: 'Showing now', next: 'Coming up', done: 'Ended' }[x.st];
+  $('oneb').innerHTML = `${banner(x)}<dl class="ui-dl ui-dl--rows"><div><dt>Who</dt><dd>${x.who}, ${nf(x.all)}</dd></div><div><dt>Shown</dt><dd>${x.when}</dd></div>${x.seen == null ? '' : `<div><dt>Seen</dt><dd class="ui-num">${nf(x.seen)}</dd></div><div><dt>Closed</dt><dd class="ui-num">${x.closed == null ? 'Cannot be closed' : nf(x.closed)}</dd></div>`}</dl>${x.by ? `<section class="plans"><h3 class="ui-strong">Seen by plan</h3>${x.by.map(b => `<div class="ui-stack ui-stack--sm"><div class="ui-spread"><span>${b[0]}</span><span class="ui-num ui-muted">${nf(b[1])} of ${nf(b[2])}</span></div><progress class="ui-progress" max="${b[2]}" value="${b[1]}" aria-label="${b[0]}, seen"></progress></div>`).join('')}<p class="ui-small ui-muted">The others have not opened the app since it went up.</p></section>` : ''}`;
+  $('onef').innerHTML = x.st === 'done' ? `<button class="ui-btn" data-copy="${id}">Use again</button>` : `<button class="ui-btn ui-btn--danger-quiet is-start" data-down="${id}">${x.st === 'now' ? 'Take it down' : 'Do not show it'}</button><button class="ui-btn" data-copy="${id}">Use again</button>`;
+  ui.open('one', by);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open],[data-down],[data-copy],[data-new]'); if (!b) return; const d = b.dataset;
+  if (d.open) return open(d.open, b);
+  if ('new' in d) return ui.toast('The announcement composer opens here, empty');
+  if (d.copy) { ui.close('one'); return ui.toast('The announcement composer opens here, with these words'); }
+  const x = L.find(l => l.id == d.down), was = { ...x }, live = x.st === 'now'; if ($('one').open) ui.close('one');
+  if (live) { x.st = 'done'; x.when = '21 to 28 Dec'; } else L = L.filter(l => l !== x);
+  draw(); ui.toast(live ? 'Taken down. Nobody sees it any more' : 'It will not be shown', { action: 'Undo', onAction() { if (live) Object.assign(x, was); else { L.push(x); L.sort((a, b) => a.id - b.id); } draw(); } });
+});
+draw(); if (S === 'details-open') addEventListener('load', () => open(1));
+</script>
+</body>
+</html>

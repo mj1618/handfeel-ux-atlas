@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz from a document</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; } .doc { max-height: calc(100dvh - 150px); overflow: auto; padding-right: 12px; line-height: 1.7; } .doc h2 { margin: 0 0 8px; font-size: var(--fs-16); } .doc p { margin: 0 0 12px; } .doc mark { padding: 2px 0; background: color-mix(in oklab, var(--accent) 20%, var(--surface)); color: var(--text); }
+  .rev { display: grid; gap: 20px; position: sticky; top: 24px; } .rev h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .ans { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .ans li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .ans li.ok { border-color: var(--good); font-weight: var(--fw-medium); } .ans li.ok svg { color: var(--good); } .ans small { margin-left: auto; color: var(--good); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .prog { display: grid; gap: 6px; } .edit { display: grid; gap: 12px; } .edit__a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: center; } .kept { margin: 0; padding-left: 24px; display: grid; gap: 10px; } .kept small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .where { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .rev { position: static; } .doc { display: none; } .where { display: block; margin: 0; padding: 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .acts .ui-btn { flex: 1 1 auto; } }
+  @media (max-width: 640px) { .ui-pagehead__title { flex-basis: 100%; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h">Quiz from a document</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="other" hidden>Use another text</button></div></header>
+  <form id="start" class="ui-stack" style="max-width:640px" hidden><div class="ui-field"><label class="ui-label" for="src">Text to ask about</label><textarea class="ui-textarea" id="src" rows="11" aria-describedby="srce"></textarea><p class="ui-error" id="srce" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <label class="ui-drop ui-drop--sm" id="drop"><i data-ui-icon="upload"></i><b>Choose a text file</b><span>or drop it here</span><input type="file" accept=".txt,.md,text/plain" aria-label="Choose a text file"></label><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Suggest questions</button></div></form>
+  <div class="two" id="two" hidden><section class="rev" aria-label="Suggested question" id="rev"></section><section class="doc" id="doc" tabindex="0" aria-label="The document"></section></div>
+  <section id="done" class="ui-stack" style="max-width:640px" hidden></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const TEXT = `Customer privacy policy
+
+We only collect what we need to deliver an order: a name, an address, a phone number and an email address. We never ask for a date of birth.
+
+When somebody asks what we know about them, we answer within 30 days. Before we answer, we check who is asking with their email address and the number of their last order.
+
+Orders are kept for seven years because tax law asks for it. Everything else is deleted two years after the last order.
+
+If details go to the wrong person, tell the privacy officer on the same day. The privacy officer decides whether the customer must be told.
+
+Customer lists stay in the shop system. They are not sent to private email and not stored on private phones.`;
+const READY = [
+  { q: 'Somebody asks what we know about them. How long do we have to answer?', a: ['30 days', '7 days', '60 days'], r: 0, s: 'we answer within 30 days' },
+  { q: 'How do we check who is asking?', a: ['With a copy of their passport', 'With their email address and last order number', 'With their date of birth'], r: 1, s: 'we check who is asking with their email address and the number of their last order' },
+  { q: 'Why do we keep orders for seven years?', a: ['For advertising', 'In case of a return', 'Because tax law asks for it'], r: 2, s: 'Orders are kept for seven years because tax law asks for it' },
+  { q: 'You sent details to the wrong person. What do you do?', a: ['Tell the privacy officer on the same day', 'Wait and see if anybody complains', 'Ask the customer to delete it'], r: 0, s: 'tell the privacy officer on the same day' },
+  { q: 'Which of these do we never ask for?', a: ['A phone number', 'A date of birth', 'An address'], r: 1, s: 'We never ask for a date of birth' },
+  { q: 'Where may a customer list be stored?', a: ['On a private phone', 'In private email', 'Only in the shop system'], r: 2, s: 'Customer lists stay in the shop system' }];
+let text = TEXT, S = [], i = 0, hist = [], editing = false, timer;
+function suggest(t) { if (t.trim() === TEXT) return structuredClone(READY); const out = []; for (const s of t.match(/[^.!?\n]+[.!?]?/g) || []) { const m = s.match(/\b\d[\d.,]*\b/); if (!m || s.trim().split(/\s+/).length < 5) continue; const n = parseFloat(m[0].replace(/,/g, '')), clean = s.trim(), num = m[0].replace(/[.,]$/, ''), a = [num, String(Math.max(1, Math.round(n / 2) === n ? n + 1 : Math.round(n / 2))), String(Math.round(n * 2) || 2)], sh = out.length % 3; const o = a.slice(); [o[0], o[sh]] = [o[sh], o[0]]; out.push({ q: 'Which number is missing? ' + clean.replace(num, '___'), a: o, r: sh, s: clean }); if (out.length === 10) break; } return out; }
+const whole = (s) => (text.match(/[^.!?\n]+[.!?]?/g) || []).find((x) => x.includes(s))?.trim() || s;
+const show = (k) => { ['start', 'two', 'done'].forEach((x) => { $('#' + x).hidden = x !== k; }); $('#other').hidden = k === 'start'; };
+function doc() { const cur = S[i]; $('#doc').innerHTML = text.split(/\n+/).map((p, k) => { let h = esc(p); if (cur && p.includes(cur.s)) h = h.replace(esc(cur.s), (m) => `<mark>${m}</mark>`); return k ? `<p>${h}</p>` : `<h2>${h}</h2>`; }).join(''); const m = $('#doc mark'); if (m) { const d = $('#doc'); d.scrollTop = m.offsetTop - d.offsetTop - 80; } }
+function draw(focus) { const c = S[i]; if (!c) return finish(); show('two'); doc();
+  $('#rev').innerHTML = `<div class="prog"><span class="ui-small ui-muted ui-num">Suggestion ${i + 1} of ${S.length}</span><progress class="ui-progress" max="${S.length}" value="${i}" aria-label="Suggestions looked at"></progress></div>` + (editing ? `<form class="edit" id="ef"><div class="ui-field"><label class="ui-label" for="eq">Question</label><textarea class="ui-textarea" id="eq" rows="2" style="min-height:64px">${esc(c.q)}</textarea></div><fieldset style="border:0;margin:0;padding:0;display:grid;gap:8px"><legend class="ui-label" style="padding:0 0 8px">Answers. Mark the right one</legend>${c.a.map((a, k) => `<div class="edit__a"><input class="ui-radio" type="radio" name="er" value="${k}" ${k === c.r ? 'checked' : ''} aria-label="Answer ${k + 1} is right"><input class="ui-input" data-a="${k}" value="${esc(a)}" aria-label="Answer ${k + 1}"></div>`).join('')}</fieldset><div class="acts"><button class="ui-btn ui-btn--primary">Keep this version</button><button class="ui-btn" type="button" data-do="cancel">Cancel</button></div></form>`
+    : `<h2 tabindex="-1" id="q">${esc(c.q)}</h2><ul class="ans">${c.a.map((a, k) => `<li class="${k === c.r ? 'ok' : ''}">${icon(k === c.r ? 'check-circle' : 'circle')}<span>${esc(a)}</span>${k === c.r ? '<small>Right answer</small>' : ''}</li>`).join('')}</ul><p class="where"><span class="ui-small ui-muted">From the document</span><br>${esc(whole(c.s)).replace(esc(c.s), (m) => `<b>${m}</b>`)}</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-do="keep" data-ui-key="k">Keep</button><button class="ui-btn ui-btn--lg" data-do="edit" data-ui-key="e">Edit</button><button class="ui-btn ui-btn--lg" data-do="skip" data-ui-key="s">Skip</button>${i ? `<button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="back">${icon('undo')}Back</button>` : ''}</div>`);
+  if (focus) $(editing ? '#eq' : '#q')?.focus(); }
+function finish() { show('done'); const k = S.filter((x) => x.keep), c = S.length - k.length; $('#done').innerHTML = k.length ? `<h2 class="ui-title" tabindex="-1" id="dh">${k.length} ${k.length === 1 ? 'question' : 'questions'} kept${c ? `, ${c} skipped` : ''}</h2><ol class="kept">${k.map((x) => `<li>${esc(x.q)}<small>${esc(x.a[x.r])}</small></li>`).join('')}</ol><div class="acts"><button class="ui-btn ui-btn--primary" data-do="make">Make a quiz with ${k.length === 1 ? 'it' : `these ${k.length}`}</button><button class="ui-btn" data-do="back">Back to the last one</button></div>` : `<h2 class="ui-title" tabindex="-1" id="dh">You skipped them all</h2><p>Try a longer text, or look at them again.</p><div class="acts"><button class="ui-btn ui-btn--primary" data-do="again">Look again</button></div>`; $('#dh').focus(); }
+document.addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; if (d === 'keep' || d === 'skip') { S[i].keep = d === 'keep'; i++; draw(true); } if (d === 'edit') { editing = true; draw(true); } if (d === 'cancel') { editing = false; draw(true); } if (d === 'back') { i = Math.max(0, i - 1); draw(true); } if (d === 'again') { i = 0; draw(true); } if (d === 'make') { const b = e.target.closest('button'); b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${icon('check')}Draft quiz made`; b.removeAttribute('data-do'); ui.toast('Saved as a draft. Nobody sees it until you publish.', { kind: 'good' }); } });
+$('#rev').addEventListener('submit', (e) => { e.preventDefault(); const c = S[i]; const q = $('#eq').value.trim(); if (!q) return $('#eq').focus(); const empty = $$('[data-a]').find((x) => !x.value.trim()); if (empty) { empty.setAttribute('aria-invalid', 'true'); return empty.focus(); } c.q = q; c.a = $$('[data-a]').map((x) => x.value.trim()); c.r = +$('[name=er]:checked').value; c.keep = true; editing = false; i++; draw(true); });
+const err = (t) => { $('#srce').hidden = !t; $('#srce span').textContent = t; $('#src').setAttribute('aria-invalid', !!t); };
+$('#start').onsubmit = (e) => { e.preventDefault(); text = $('#src').value.trim(); if (text.split(/\s+/).length < 20) { err('Paste at least a few sentences, 20 words or more'); return $('#src').focus(); } err(''); $('#go').setAttribute('aria-busy', 'true'); timer = setTimeout(() => { $('#go').removeAttribute('aria-busy'); S = suggest(text); i = 0; if (!S.length) { err('There is nothing clear enough to ask about. Texts with rules, numbers and names work best.'); return $('#src').focus(); } draw(true); }, 1100); };
+$('#src').addEventListener('input', () => err('')); $('#other').onclick = () => { editing = false; $('#src').value = text; show('start'); $('#src').focus(); };
+$('#drop').addEventListener('ui:files', async (e) => { const f = e.detail.files[0]; if (!f) return; if (f.size > 1e6 || !/text|^$/.test(f.type)) return err('This file cannot be read. Choose a text file, or paste the text.'); $('#src').value = await f.text(); err(''); });
+S = suggest(TEXT); $('#src').value = TEXT;
+if (ui.state === 'paste-a-text') { $('#src').value = ''; show('start'); } else if (ui.state === 'nothing-to-ask') { $('#src').value = 'Welcome to the team. We are happy that you are here and hope that you will like it as much as we do. Come and say hello whenever you like.'; show('start'); err('There is nothing clear enough to ask about. Texts with rules, numbers and names work best.'); } else if (ui.state === 'all-looked-at') { S.forEach((x, k) => { x.keep = k !== 4; }); i = S.length; draw(); } else { if (ui.state === 'edit') editing = true; draw(); }
+</script>
+</body>
+</html>

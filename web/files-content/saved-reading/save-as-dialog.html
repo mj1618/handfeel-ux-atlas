@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save as window, short</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .doc { padding: var(--sp-5) var(--sp-6) var(--sp-16); } .doc > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); max-width: 760px; margin: 0 auto var(--sp-5); } .doc h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .doc header p { margin: 0; }
+  .doc .ui-paper { max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: var(--sp-10); } .doc .ui-paper p { max-width: 36em; }
+  .same { margin-top: var(--sp-2); }
+  @media (max-width: 760px) { .doc { padding: var(--sp-4); } .doc .ui-paper { padding: var(--sp-5); } }
+
+  #dlg .ui-dialog__body { padding-top: var(--sp-3); } #dlg .ui-dialog__foot { flex-wrap: wrap; } .fmt .ui-choice { padding-block: var(--sp-2); }
+</style>
+</head>
+<body>
+<main class="doc" id="page"><header><div><h1 id="docname">Untitled quote</h1><p class="ui-small ui-muted" id="docstate">Not saved yet</p></div><button class="ui-btn ui-btn--primary" id="open">Save as</button></header>
+  <article class="ui-paper"><h2 class="ui-title">Quote Q-118</h2><p>For Bellbird Primary School, 28 December 2026</p><dl class="ui-dl"><dt>24 classroom chairs</dt><dd class="ui-num">$2,136.00</dd><dt>6 folding tables</dt><dd class="ui-num">$1,314.00</dd><dt>Delivery on 14 January</dt><dd class="ui-num">$112.00</dd></dl><p>Prices include GST and hold until 31 January 2027.</p></article></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><form id="form" novalidate autocomplete="off"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save as</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Not saved: your storage is full</p><p>This file needs 2 MB. Delete something, or save it on this computer.</p></div></div>
+    <div class="ui-field"><label class="ui-label" for="fname">Name</label><div class="ui-control"><input class="ui-input" id="fname" autofocus maxlength="120" aria-describedby="fname-e"><span class="ui-control__affix" id="ext">.pdf</span></div><p class="ui-error" id="fname-e" role="status" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="where">Folder</label><div class="ui-combo" id="combo" data-ui-combo data-ui-create="New folder “{}”"><div class="ui-control"><i data-ui-icon="folder"></i><input class="ui-input" id="where"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show folders"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Folders" id="folders"></div></div><p class="ui-error" id="where-e" role="status" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="fmt">Format</label><span class="ui-select"><select id="fmt" aria-describedby="fmt-h"></select></span><p class="ui-help" id="fmt-h"></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn" type="button" id="both" hidden>Keep both</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const kinds = { pdf: ['PDF', 'For sending. Looks the same everywhere.'], docx: ['Word document', 'For somebody who has to change it.'], txt: ['Plain text', 'Words only. Prices lose their columns.'] };
+// Folders with what is in them: name, day, who
+const tree = {
+  'My files': { sub: ['Contracts', 'Letters', 'Quotes'], files: [['Year end checklist.docx', '22 December', 'You']] },
+  Contracts: { up: 'My files', sub: [], files: [['Lease Fitzroy.pdf', '3 March', 'You']] },
+  Letters: { up: 'My files', sub: [], files: [] },
+  Quotes: { up: 'My files', sub: ['2025'], files: [['Quote Q-118 Bellbird Primary School.docx', '14 December', 'You'], ['Quote Q-117 Okafor and Daughters.pdf', '11 December', 'Malik Osei'], ['Quote Q-116 Pell Rowe.pdf', '2 December', 'You'], ['Quote Q-115 Fitzroy Community Hall, second version with folding tables.pdf', '27 November', 'You']] },
+  2025: { up: 'Quotes', sub: [], files: [['Quote Q-074 Bellbird Primary School.pdf', '9 December 2025', 'You']] },
+  'Shared with the team': { sub: ['Price lists', 'Policies'], files: [] },
+  'Price lists': { up: 'Shared with the team', sub: [], files: [['Price list 2027.pdf', '18 December', 'Malik Osei']] },
+  Policies: { up: 'Shared with the team', sub: [], locked: 'Only Hana Sato can add files here', files: [['Returns.pdf', '1 July', 'Hana Sato']] },
+};
+const has = (folder, file) => tree[folder]?.files.find(([n]) => n.toLowerCase() === file.toLowerCase());
+const free = (folder, name, ext) => { let k = 2; while (has(folder, name + ' ' + k + '.' + ext)) k++; return name + ' ' + k; };
+const clean = (v) => v.trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\.(pdf|docx|txt)$/i, '');
+const FIRST = 'Quote Q-118 Bellbird Primary School';
+let saving = false;
+function saved(folder, file) { tree[folder].files = [[file, '28 December', 'You'], ...tree[folder].files.filter(([n]) => n !== file)]; $('docname').textContent = file; $('docstate').textContent = 'Saved in ' + folder; ui.toast('Saved in ' + folder, { action: 'Copy link', onAction: () => ui.toast('Link copied') }); }
+
+$('fmt').innerHTML = Object.entries(kinds).map(([k, [n]]) => '<option value="' + k + '">' + n + ' (.' + k + ')</option>').join('');
+const opt = (f, sub, sel) => '<div class="ui-option" role="option" aria-selected="' + !!sel + '" data-value="' + f + '" data-label="' + f + '"><span class="ui-two"><span>' + f + '</span><small>' + sub + '</small></span></div>';
+const path = (f) => tree[f].up ? path(tree[f].up) + ' / ' + tree[f].up : ''; const where = (f) => path(f).replace(/^ \/ /, '') || 'Top level';
+$('folders').innerHTML = '<div class="ui-listbox__label">Used lately</div>' + opt('Quotes', 'My files', true) + opt('Price lists', 'Shared with the team') + '<div class="ui-listbox__label">All folders</div>' + Object.keys(tree).filter((f) => !['Quotes', 'Price lists'].includes(f)).map((f) => opt(f, tree[f].locked ?? where(f))).join('');
+let folder = 'Quotes';
+const note = (id, text) => { const p = $(id + '-e'); p.hidden = !text; p.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + text + '</span>' : ''; text ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); };
+/** Looks for the same name at once, so nobody finds out after pressing Save */
+function look() {
+  const ext = $('fmt').value, name = clean($('fname').value), twin = has(folder, name + '.' + ext); $('ext').textContent = '.' + ext; $('fmt-h').textContent = kinds[ext][1];
+  note('fname', twin ? esc(folder) + ' already has this file, saved ' + twin[1] + (twin[2] === 'You' ? ' by you' : ' by ' + twin[2]) : ''); note('where', tree[folder]?.locked ?? '');
+  $('both').hidden = !twin; $('both').textContent = twin ? 'Keep both' : ''; $('save').textContent = twin ? 'Replace' : 'Save'; $('save').className = 'ui-btn ' + (twin ? 'ui-btn--danger-quiet' : 'ui-btn--primary'); $('both').className = 'ui-btn ui-btn--primary';
+}
+function reset() { $('fname').value = FIRST; $('fmt').value = 'pdf'; folder = 'Quotes'; $('combo').uiSet?.('Quotes'); $('fail').hidden = true; look(); }
+$('fname').addEventListener('input', look); $('fmt').onchange = look;
+$('combo').addEventListener('ui:change', (e) => { const v = e.detail.value; if (!v) return; if (!tree[v]) tree[v] = { up: 'My files', sub: [], files: [] }; folder = v; look(); });
+function put(name) {
+  if (saving) return; if (!name) { note('fname', 'Give the file a name'); return $('fname').focus(); } if (tree[folder].locked) { return $('where').focus(); }
+  const b = document.activeElement?.id === 'both' ? $('both') : $('save'); saving = true; b.setAttribute('aria-busy', 'true'); $('fail').hidden = true;
+  setTimeout(() => { saving = false; b.removeAttribute('aria-busy'); if (ui.state === 'storage-full') { $('fail').hidden = false; return; } ui.close('dlg'); saved(folder, name + '.' + $('fmt').value); }, 700);
+}
+$('form').onsubmit = (e) => { e.preventDefault(); if (e.submitter === $('save') && !$('both').hidden && document.activeElement === $('fname')) return $('both').focus(); put(clean($('fname').value)); };
+$('both').onclick = () => { const n = free(folder, clean($('fname').value), $('fmt').value); $('fname').value = n; put(n); };
+const show = () => { reset(); if (ui.state === 'same-name') { $('fmt').value = 'docx'; look(); } if (ui.state === 'no-right-to-save') { folder = 'Policies'; $('combo').uiSet('Policies'); look(); } if (ui.state === 'storage-full') $('fail').hidden = false; ui.open('dlg', $('open')); $('fname').select(); };
+$('open').onclick = show;
+document.addEventListener('ui:state', () => setTimeout(() => { if (ui.state === 'saved') { ui.close('dlg'); saved('Quotes', FIRST + '.pdf'); } else show(); }, 0));
+</script>
+</body>
+</html>

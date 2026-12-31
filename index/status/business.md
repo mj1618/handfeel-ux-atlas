@@ -170,7 +170,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Tenant repair request `tenant-repair-request` | flow | 40 | reviewed | `property-screen` `help-centres` | 2 of 7 | Tenant reports a fault with photo and access times |
 | Video doctor visit `video-doctor-visit` | flow | 40 | built | `patient-forms` | 2 of 3 | Wait room, device check, call, notes beside |
 | Workout session screen `workout-session-screen` | screen | 40 | built | `workout-session-screen` | 0 of 7 | Big live numbers during exercise, paged by swipe |
-| Candidate profile `candidate-profile` | page | 39 | mapped |  | 0 of 0 | CV, scores and notes |
+| Candidate profile `candidate-profile` | page | 39 | built | `candidate-pages` | 2 of 2 | CV, scores and notes |
 | Contract page `contract-page` | page | 39 | built | `contracts` | 2 of 2 | Clauses, parties and signatures |
 | Contracts list `contracts-list` | page | 39 | built | `contracts` | 3 of 3 | Contracts with dates and state |
 | Mileage log `mileage-log` | component | 39 | mapped |  | 0 of 5 | Distance claim by map, odometer or auto tracking |
@@ -178,10 +178,10 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Personal budget planner `personal-budget-planner` | screen | 39 | built | `budgets-forecasts` | 1 of 5 | Limits per spending group and how much is left |
 | Post a job `post-a-job` | flow | 39 | mapped |  | 0 of 0 | Writes and publishes a job |
 | Prescription writer `prescription-writer` | flow | 39 | mapped |  | 0 of 3 | Choose drug, strength, dose, quantity and pharmacy, then sign |
-| Push message composer `push-message-composer` | screen | 39 | mapped |  | 0 of 0 | Title, picture, phone preview |
+| Push message composer `push-message-composer` | screen | 39 | built | `push-campaigns` | 2 of 2 | Title, picture, phone preview |
 | Savings goal `savings-goal` | component | 39 | built | `savings-goals` | 7 of 9 | Name, picture, target, auto save |
-| Vaccination record and schedule `vaccination-record-and-schedule` | component | 39 | mapped |  | 0 of 6 | Vaccines by age with given, due and overdue |
-| Allergy list `allergy-list` | component | 38 | mapped |  | 0 of 0 | Substances, reactions and severity; says so when none are known |
+| Vaccination record and schedule `vaccination-record-and-schedule` | component | 39 | built | `vaccinations-allergies` | 4 of 6 | Vaccines by age with given, due and overdue |
+| Allergy list `allergy-list` | component | 38 | built | `vaccinations-allergies` | 1 of 1 | Substances, reactions and severity; says so when none are known |
 | Bank rules editor `bank-rules-editor` | screen | 38 | mapped |  | 0 of 0 | Conditions that match or post bank lines on their own |
 | Cycle tracker `cycle-tracker` | screen | 38 | built | `health-diaries` | 2 of 7 | Past and expected days, symptoms and fertile days in a calendar or ring |
 | Document expiry list `document-expiry-tracker` | screen | 38 | built | `hr-screen` | 1 of 4 | Licences and papers that run out, before they do |
@@ -203,8 +203,8 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Floor plan viewer `floor-plan-viewer` | component | 37 | mapped |  | 0 of 2 | Tap a room to see photo and size |
 | Food search and add `food-search-and-add` | flow | 37 | built | `health-diaries` | 1 of 4 | Find food, choose amount and meal |
 | Good, better, best quote `good-better-best-quote` | screen | 37 | reviewed | `quotes` | 1 of 1 | Three priced options to choose on the spot |
-| Interview scheduling `interview-scheduling` | flow | 37 | mapped |  | 0 of 0 | Finds a time and tells all |
-| Job offer letter `job-offer-letter` | screen | 37 | mapped |  | 0 of 0 | Pay, start date and signing |
+| Interview scheduling `interview-scheduling` | flow | 37 | built | `candidate-pages` | 2 of 2 | Finds a time and tells all |
+| Job offer letter `job-offer-letter` | screen | 37 | built | `candidate-pages` | 2 of 2 | Pay, start date and signing |
 | Kitchen display `kitchen-display` | screen | 37 | reviewed | `order-handling` | 1 of 9 | Tells the kitchen what to make and what is late |
 | Loan calculator `loan-calculator` | component | 37 | reviewed | `checkers-calculators` | 1 of 4 | Sum, term, rate give monthly |
 | Merchant payout view `merchant-payout-view` | screen | 37 | built | `payouts` | 3 of 3 | Sales, fees, on the way, paid |
@@ -219,7 +219,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Shipment progress steps `shipment-progress-steps` | component | 37 | reviewed | `status-trackers` | 2 of 2 | Picked up, at port, customs, delivered |
 | Supplier payments `supplier-payments` | page | 37 | mapped |  | 0 of 0 | Money out to suppliers |
 | Walk-in queue desk `walk-in-queue` | screen | 37 | mapped |  | 0 of 3 | People waiting without a booking, who is next and for how long |
-| Care card `care-card` | component | 36 | mapped |  | 0 of 4 | Coloured box: self care, see a doctor, or emergency |
+| Care card `care-card` | component | 36 | built | `vaccinations-allergies` | 2 of 6 | Coloured box: self care, see a doctor, or emergency |
 | Cash up `cash-up` | component | 36 | reviewed | `point-of-sale` | 1 of 6 | Notes by kind, sum, over or short |
 | Certificate `certificate` | component | 36 | reviewed | `printed-documents` | 1 of 5 | Prove that something was finished, checkable by a code |
 | Document made from questions `document-made-from-questions` | flow | 36 | mapped |  | 0 of 2 | Answers fill a contract or court form |
@@ -230,7 +230,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Insurance quote `insurance-quote` | flow | 36 | mapped |  | 0 of 8 | Risk questions then price, change cover |
 | Lead score `lead-score` | component | 36 | built | `customer-lists` | 0 of 0 | Why a lead is hot or cold, factor by factor |
 | Loan application `loan-application` | flow | 36 | mapped |  | 0 of 3 | Need, income, offer, sign |
-| Restaurant menu editor `menu-editor` | screen | 36 | mapped |  | 0 of 5 | Dishes, prices, options and times a menu is on |
+| Restaurant menu editor `menu-editor` | screen | 36 | built | `food-delivery` | 4 of 5 | Dishes, prices, options and times a menu is on |
 | Multi-dimension tagging `multi-dimension-tagging` | screen | 36 | mapped |  | 0 of 3 | Tag a line with department, project and more |
 | Patient flags `patient-flags` | component | 36 | mapped |  | 0 of 3 | Warnings pinned to a patient: fall risk, infection, violence, no resuscitation |
 | Patient list `patient-list` | page | 36 | mapped |  | 0 of 0 | Patients with last visit |

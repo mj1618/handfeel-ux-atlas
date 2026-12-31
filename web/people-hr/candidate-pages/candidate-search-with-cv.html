@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate search with CV preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+/* a CV on paper */
+.cv { padding: var(--sp-8); display: grid; gap: var(--sp-5); } .cv h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .cv h3 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.cv p { margin: 0; } .cv ul { margin: 4px 0 0; padding-left: 18px; } .cv li { line-height: 21px; } .cv__job { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-weight: var(--fw-medium); } .cv__job span:last-child { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; } .cv__jobs { display: grid; gap: var(--sp-3); }
+@media (max-width: 640px) { .cv { padding: var(--sp-5) var(--sp-4); } }
+
+/* ---- this option ---- */
+body { overflow: hidden; } .app { height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / 372px minmax(0, 1fr); }
+.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); } .top h1 { margin: 0 var(--sp-4) 0 0; } .top .ui-control { flex: 1 1 260px; max-width: 420px; } .top .ui-select { width: auto; }
+.left { overflow-y: auto; border-right: 1px solid var(--line); padding: var(--sp-2); } .left > p { padding: var(--sp-2) var(--sp-3); }
+.pl { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .row { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 10px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current=true] { background: var(--wash-accent); } .row b { font-weight: var(--fw-strong); } .row small { font-size: var(--fs-13); } .row > .ui-icon { color: var(--accent); }
+.row .hit { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); margin-top: 2px; }
+.right { overflow-y: auto; background: var(--surface-2); padding: 0 var(--sp-6) var(--sp-8); outline-offset: -2px; } .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-3) 0; background: var(--surface-2); } .bar__pos { flex: 1; font-variant-numeric: tabular-nums; } .right .cv { max-width: 760px; margin: 0 auto; } .bar { max-width: 760px; margin: 0 auto; } .back { display: none; }
+@media (max-width: 860px) { .app { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); } .top { padding: var(--sp-3) var(--sp-4); } .top h1 { width: 100%; } .top .ui-control { flex-basis: 100%; max-width: none; } .left { border: 0; } .right { padding: 0 var(--sp-4) var(--sp-8); } .app:not(.is-open) .right, .app.is-open :is(.left, .top) { display: none; } .app.is-open { grid-template-rows: minmax(0, 1fr); } .back { display: inline-flex; } .bar__pos, .bar .step { display: none; } .bar { flex-wrap: nowrap; } .bar .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="top"><h1 class="h1">Candidates</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Skill, job or name" aria-label="Search all CVs" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="place" aria-label="Place"><option value="">Any place</option><option>Melbourne</option><option>Geelong</option><option>Ballarat</option><option>Hobart</option></select></span>
+    <button class="ui-btn ui-btn--toggle" id="only" aria-pressed="false"><i data-ui-icon="star"></i>Shortlist <span class="ui-num" id="sn"></span></button></header>
+  <section class="left" aria-label="Found"><p class="quiet" id="n" role="status"></p><ul class="pl" id="pl"></ul><div id="none"></div></section>
+  <section class="right" id="right" aria-label="CV" tabindex="-1"></section>
+</main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const COMPANY = 'Harrow Street Homewares', JOB = 'Customer support specialist';
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), DAY = (d) => D.DAYS[d.getDay()];
+const say = (s) => { const d = D.fromIso(s); return `${DAY(d).slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+const sayLong = (s) => { const d = D.fromIso(s); return `${DAY(d)} ${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6, job: 'Head of support' }, tom: { name: 'Tom Abernathy', av: 2, job: 'Support specialist' }, aisha: { name: 'Aisha Bello', av: 3, job: 'Warehouse lead' }, luca: { name: 'Luca Ferrante', av: 1, job: 'Managing director' } };
+
+/* ---- this option ---- */
+const PEOPLE = [
+  { id: 'samuel', name: 'Samuel Adeyemi', av: 4, now: 'Team leader, homeware shop', where: 'Melbourne', years: 8, about: 'Shop team leader who likes the difficult customers best. Looking for a support job with regular hours.', work: [['Team leader, homeware shop', '2020 to now', ['Leads 6 people and trains every new one', 'Answers all complaints by phone and email', 'Set up card look-up for returns without a receipt']], ['Shop assistant, same shop', '2018 to 2020', ['Till, stock and phone orders']]], study: 'Certificate III in Retail, 2018', skills: 'Phone support, complaints, training, returns, spreadsheets', speaks: 'English, Yoruba' },
+  { id: 'oliver', name: 'Oliver Brandt', av: 1, now: 'Barista and shift trainer', where: 'Geelong', years: 6, about: 'Café trainer who keeps calm in the morning rush.', work: [['Barista and shift trainer, café', '2022 to now', ['Trains new staff on two sites', 'Cut wrong milk orders from weekly to one in five months']], ['Waiter, bistro', '2020 to 2022', ['Bookings by phone, 80 seats']]], study: 'Year 12, 2019', skills: 'Training, bookings, ordering stock', speaks: 'English, German' },
+  { id: 'chloe', name: 'Chloe Nguyen', av: 3, now: 'IT help desk, university', where: 'Melbourne', years: 5, about: 'Help desk agent who writes guides so that people need not ask twice.', work: [['IT help desk, university', '2023 to now', ['Answers 40 tickets a day by email and phone', 'Wrote the password guide that ended a yearly rush']], ['Library assistant', '2021 to 2023', ['Loans, returns and questions at the desk']]], study: 'Diploma of Information Technology, 2021', skills: 'Ticket systems, help articles, phone support, troubleshooting', speaks: 'English, Vietnamese' },
+  { id: 'maria', name: 'Maria-Fernanda Echeverría de la Torre', av: 6, now: 'Hotel reception, nights', where: 'Melbourne', years: 9, about: 'Night receptionist, used to solving things alone at 3 am.', work: [['Night receptionist, hotel with 140 rooms', '2019 to now', ['Handles complaints and refunds alone at night', 'Phone and email in two languages']], ['Tour guide', '2017 to 2019', ['Groups of up to 30']]], study: 'Bachelor of Tourism, 2017', skills: 'Complaints, refunds, bookings, phone support', speaks: 'English, Spanish' },
+  { id: 'ingrid', name: 'Ingrid Solberg', av: 5, now: 'Customer success manager, software', where: 'Hobart', years: 8, about: 'Looks after business customers from the first call to the renewal.', work: [['Customer success manager, software', '2021 to now', ['60 business customers', 'Runs training by video']], ['Account manager, software', '2018 to 2021', ['Renewals and price questions']]], study: 'Bachelor of Commerce, 2017', skills: 'Training, renewals, ticket systems, reports', speaks: 'English, Norwegian' },
+  { id: 'marcus', name: 'Marcus Whitfield', av: 2, now: 'Delivery driver', where: 'Ballarat', years: 5, about: 'Knows what happens to a parcel after it leaves the warehouse.', work: [['Delivery driver, parcel service', '2024 to now', ['120 stops a day, few complaints']], ['Bicycle mechanic', '2021 to 2024', ['Repairs, quotes and customers at the counter']]], study: 'Certificate III in Bicycle Mechanics, 2021', skills: 'Deliveries, couriers, quotes', speaks: 'English' },
+  { id: 'priya', name: 'Priya Raghunathan', av: 5, now: 'Call centre agent, insurance', where: 'Melbourne', years: 3, about: 'Two years of phone support for claims, ready for something with less script.', work: [['Call centre agent, insurance', '2024 to now', ['55 calls a day, claims and complaints', 'Coach for three new agents']], ['Pharmacy assistant', '2023 to 2024', ['Counter and phone orders']]], study: 'Bachelor of Arts, 2023', skills: 'Phone support, complaints, coaching', speaks: 'English, Tamil' },
+  { id: 'ben', name: 'Ben Kowalczyk', av: 1, now: 'Warehouse and returns, online shop', where: 'Geelong', years: 4, about: 'Handles returns today and answers half of the questions about them already.', work: [['Warehouse and returns, online shop', '2022 to now', ['Checks 90 returns a day', 'Writes to customers about damaged goods']]], study: 'Year 12, 2021', skills: 'Returns, refunds, couriers, stock', speaks: 'English, Polish' }];
+/* a CV as one sheet; q marks what was searched for */
+const cv = (p, q = '') => { const m = (t) => ui.mark(t, q); return `<article class="ui-paper cv" aria-label="CV of ${esc(p.name)}"><header><h2>${m(p.name)}</h2><p class="ui-muted">${m(p.where)}. ${esc(p.name.split(' ')[0].toLowerCase())}@mail.example</p></header><p>${m(p.about)}</p>
+  <section><h3>Work</h3><div class="cv__jobs">${p.work.map(([t, y, l]) => `<div><p class="cv__job"><span>${m(t)}</span><span>${y}</span></p><ul>${l.map((x) => `<li>${m(x)}</li>`).join('')}</ul></div>`).join('')}</div></section>
+  <section><h3>Skills</h3><p>${m(p.skills)}</p></section><section><h3>Study and languages</h3><p>${m(p.study)}. ${m(p.speaks)}</p></section></article>`; };
+const S = ui.state; let cur = 'samuel', star = new Set(S === 'shortlist' ? ['samuel', 'priya', 'chloe'] : ['priya']), invited = new Set(), only = S === 'shortlist', people = S === 'no-candidates' ? [] : PEOPLE;
+if (S === 'searching') $('q').value = 'phone support'; if (S === 'nothing-found') $('q').value = 'forklift licence';
+const parts = (p) => [p.now, p.skills, p.about, ...p.work.flatMap((w) => [w[0], ...w[2]]), p.study, p.speaks];
+const text = (p) => [p.name, p.where, ...parts(p)].join(' | ');
+/* found in work and skills counts more than one mention; without a search the newest come first */
+const rank = (p, q) => q ? parts(p).filter((t) => ui.matches(t, q)).length : 0;
+const found = () => { const q = $('q').value.trim(), pl = $('place').value; return people.filter((p) => (!pl || p.where === pl) && (!only || star.has(p.id)) && ui.matches(text(p), q)).sort((a, b) => rank(b, q) - rank(a, q)); };
+function drawList() { const q = $('q').value.trim(), f = found(); if (!f.some((p) => p.id === cur)) cur = f[0]?.id;
+  $('sn').textContent = star.size || ''; $('only').setAttribute('aria-pressed', only);
+  $('n').textContent = !people.length ? '' : f.length ? q ? `${count(f.length, 'CV')} with “${q}”, best match first` : `${count(f.length, 'candidate')}, newest first` : ''; $('n').hidden = !$('n').textContent;
+  $('pl').innerHTML = f.map((p) => { const hit = q && parts(p).slice(1).find((t) => ui.matches(t, q)); return `<li><button class="row" data-id="${p.id}" aria-current="${p.id === cur}">${face(p)}<span class="ui-two"><b class="ui-truncate">${ui.mark(p.name, q)}</b><small class="ui-muted">${ui.mark(p.now, q)}, ${p.where}</small></span>${star.has(p.id) ? `<svg class="ui-icon" role="img" aria-label="On the shortlist"><use href="#i-star"/></svg>` : '<span></span>'}${hit ? `<span class="hit">${ui.mark(hit, q)}</span>` : ''}</button></li>`; }).join('');
+  $('none').innerHTML = f.length ? '' : !people.length ? `<div class="ui-empty">${ui.art('people')}<h3>No candidates yet</h3><p>Everybody who applies stays here, for the next job too.</p></div>` : `<div class="ui-empty"><h3>${q ? `Nobody has “${esc(q)}”` : 'Nobody here'}</h3><p>${only ? 'You are looking at the shortlist only.' : 'Try another word for the same skill.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show everybody</button></div></div>`; }
+function drawCv() { const p = people.find((x) => x.id === cur), f = found(), i = f.findIndex((x) => x.id === cur); if (!p) { $('right').innerHTML = ''; return; } const inv = invited.has(p.id);
+  $('right').innerHTML = `<div class="bar"><button class="ui-btn ui-btn--icon back" data-a="back" aria-label="Back to the list">${icon('arrow-left')}</button><span class="bar__pos quiet">${i + 1} of ${f.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon step" data-a="prev" ${i < 1 ? 'disabled' : ''} aria-label="Previous CV">${icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon step" data-a="next" ${i >= f.length - 1 ? 'disabled' : ''} aria-label="Next CV">${icon('chevron-down')}</button><button class="ui-btn ui-btn--toggle" data-a="star" aria-pressed="${star.has(p.id)}">${icon('star')}Shortlist</button><button class="ui-btn ${inv ? 'ui-btn--done' : 'ui-btn--primary'}" data-a="invite" ${inv ? 'aria-disabled="true"' : ''}>${inv ? icon('check') + 'Invited' : 'Invite to apply'}</button></div>${cv(p, $('q').value.trim())}`; }
+drawList(); drawCv();
+const go = (id, focus) => { cur = id; document.querySelectorAll('.row').forEach((r) => r.setAttribute('aria-current', r.dataset.id === id)); drawCv(); $('right').scrollTop = 0; const r = document.querySelector(`.row[data-id="${id}"]`); r?.scrollIntoView({ block: 'nearest' }); if (focus) r?.focus(); };
+const re = () => { drawList(); drawCv(); };
+$('q').oninput = re; $('place').onchange = re; $('only').onclick = () => { only = !only; re(); };
+$('pl').onclick = (e) => { const b = e.target.closest('.row'); if (!b) return; go(b.dataset.id); $('app').classList.add('is-open'); if (getComputedStyle($('app').querySelector('.left')).display === 'none') $('right').focus(); };
+$('pl').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const f = found(), n = f[f.findIndex((p) => p.id === e.target.closest('.row').dataset.id) + d]; if (n) go(n.id, true); };
+$('q').onkeydown = (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); document.querySelector('.row[aria-current=true]')?.focus(); } };
+$('none').onclick = (e) => { if (e.target.closest('#clear')) { $('q').value = ''; $('place').value = ''; only = false; re(); $('q').focus(); } };
+$('right').onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; const f = found(), i = f.findIndex((p) => p.id === cur), id = cur, name = people.find((p) => p.id === cur).name.split(' ')[0], again = (x) => $('right').querySelector(`[data-a=${x}]:not(:disabled)`)?.focus();
+  if (a === 'back') { $('app').classList.remove('is-open'); document.querySelector(`.row[data-id="${cur}"]`)?.focus(); }
+  if (a === 'prev' || a === 'next') { go(f[i + (a === 'next' ? 1 : -1)].id); again(a) ?? again(a === 'next' ? 'prev' : 'next'); }
+  if (a === 'star') { star.has(id) ? star.delete(id) : star.add(id); drawList(); cur = id; if (only && !star.has(id)) cur = found()[Math.min(i, found().length - 1)]?.id; drawList(); drawCv(); again('star'); }
+  if (a === 'invite' && !invited.has(id)) { invited.add(id); drawCv(); again('invite'); ui.toast(`${name} gets an email about ${JOB}`, { ms: 10000, action: 'Undo', onAction() { invited.delete(id); drawCv(); } }); } };
+</script>
+</body>
+</html>

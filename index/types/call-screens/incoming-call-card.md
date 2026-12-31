@@ -82,3 +82,4 @@ The card spans the top of the screen with the same three buttons. When the app i
 - [Full-screen incoming call with slide to answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/full-screen-incoming-call.md): The caller fills the screen; slide the green knob to the right to answer.
 - [Caller ID, spam warning and call screening](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md): Shows what is known about a number, and can ask the caller first.
 - [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- Alternative to [Call history](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/call-history.md) in Calls and recordings: All calls by day, newest first, missed ones in red, with a Call button on each row.

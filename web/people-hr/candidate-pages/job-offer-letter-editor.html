@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job offer letter editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+/* a CV on paper */
+.cv { padding: var(--sp-8); display: grid; gap: var(--sp-5); } .cv h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .cv h3 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.cv p { margin: 0; } .cv ul { margin: 4px 0 0; padding-left: 18px; } .cv li { line-height: 21px; } .cv__job { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-weight: var(--fw-medium); } .cv__job span:last-child { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; } .cv__jobs { display: grid; gap: var(--sp-3); }
+@media (max-width: 640px) { .cv { padding: var(--sp-5) var(--sp-4); } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1200px; gap: var(--sp-6); }
+.cols { display: grid; grid-template-columns: 348px minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.pay.ui-input { text-align: left; } .pay { font-size: 22px; font-weight: var(--fw-strong); } .ui-control:has(.pay) { height: 48px; } .pay.ui-input { height: 46px; }
+.band { position: relative; height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); margin: 10px 0 4px; } .band i { position: absolute; top: 0; bottom: 0; background: var(--line-field); border-radius: 3px; } .band b { position: absolute; top: -5px; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); translate: -50% 0; } .band b.is-over { background: var(--warn); }
+.ends { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.letter { padding: 48px 56px; font-size: 15px; line-height: 24px; display: grid; gap: var(--sp-4); max-width: 760px; } .letter p { margin: 0; } .letter h2 { margin: var(--sp-2) 0 0; font-size: 20px; line-height: 28px; font-weight: var(--fw-strong); }
+.f { padding: 0 2px; margin: 0 -2px; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; font-weight: var(--fw-strong); cursor: pointer; text-align: left; text-decoration: underline dotted 1px; text-underline-offset: 4px; min-height: 24px; } .f:hover, .f.on { background: color-mix(in oklab, var(--accent) 18%, transparent); }
+.letter dl { margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px var(--sp-4); padding: var(--sp-3) 0; border-block: 1px solid var(--line); } .letter dt { color: var(--text-muted); } .letter dd { margin: 0; }
+.sig { height: 40px; border-bottom: 1px solid var(--text); width: min(260px, 100%); margin-top: var(--sp-2); }
+.view { display: none; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .view { display: flex; } .view .ui-segment { flex: 1; } .view button { flex: 1; } .cols[data-v=form] .sheet, .cols[data-v=letter] #form { display: none; } .letter { padding: var(--sp-5) var(--sp-4); } .letter dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .letter dd { margin-bottom: 8px; } .send { position: fixed; inset: auto 0 0; z-index: 5; padding: 10px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .send .ui-btn { width: 100%; } .f { min-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Offer for Samuel Adeyemi</h1><p class="quiet" id="sub">Draft, only you can see it</p></div><div class="send" id="send" data-ui-foot></div></header>
+  <div id="note"></div>
+  <div class="view"><span class="ui-segment" role="group" aria-label="Show" id="vw"><button aria-pressed="true" data-value="form">Terms</button><button aria-pressed="false" data-value="letter">Letter</button></span></div>
+  <div class="cols" id="cols" data-v="form">
+    <form class="form" id="form" novalidate aria-label="Terms">
+      <div class="ui-field"><label class="ui-label" for="pay">Pay per year</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num pay" id="pay" inputmode="numeric" aria-describedby="pay-h pay-e"></div>
+        <div aria-hidden="true"><div class="band"><i style="left:20%;right:50%"></i><b id="mark"></b></div><div class="ends"><span>This job pays $66,000 to $75,000</span></div></div><p class="ui-help" id="pay-h"></p><p class="ui-error" id="pay-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="start">First day</label><div class="ui-control" data-ui-date id="sd"><input class="ui-input" id="start" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="sd-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="answer">Answer by</label><div class="ui-control" data-ui-date id="ad"><input class="ui-input" id="answer" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="ad-e" hidden></p></div>
+      <div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="hours">Hours a week</label><input class="ui-input" id="hours" type="number" min="4" max="38"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="trial">Trial period</label><span class="ui-select"><select id="trial"><option value="0">None</option><option value="3">3 months</option><option value="6">6 months</option></select></span></div></div>
+      <div class="ui-field"><label class="ui-label" for="extra">Also promised <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="extra"></textarea></div>
+    </form>
+    <div class="sheet"><article class="ui-paper letter" id="letter" aria-label="The letter"></article></div>
+  </div>
+</main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const COMPANY = 'Harrow Street Homewares', JOB = 'Customer support specialist';
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), DAY = (d) => D.DAYS[d.getDay()];
+const say = (s) => { const d = D.fromIso(s); return `${DAY(d).slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+const sayLong = (s) => { const d = D.fromIso(s); return `${DAY(d)} ${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6, job: 'Head of support' }, tom: { name: 'Tom Abernathy', av: 2, job: 'Support specialist' }, aisha: { name: 'Aisha Bello', av: 3, job: 'Warehouse lead' }, luca: { name: 'Luca Ferrante', av: 1, job: 'Managing director' } };
+
+/* ---- this option ---- */
+const SUPER = .12, money0 = (n) => ui.money(n).replace(/\.00$/, '');
+const OFFER = { name: 'Samuel Adeyemi', first: 'Samuel', role: JOB, start: '2027-01-18', pay: 72000, hours: 38, leave: 20, trial: 3, answer: '2027-01-08', extra: 'Work from home two days a week after the first month.' };
+const S = ui.state, o = { ...OFFER }, HOLIDAYS = { '2027-01-01': 'New Year’s Day', '2027-01-26': 'Australia Day' };
+if (S === 'above-the-range') o.pay = 79000; if (S === 'first-day-is-a-holiday') o.start = '2027-01-26';
+let step = S === 'sent' ? 'sent' : S === 'waiting-for-approval' ? (o.pay = 79000, 'asked') : 'draft', on = '';
+const f = (k, t) => `<button type="button" class="f ${on === k ? 'on' : ''}" data-f="${k}" title="Change">${t}</button>`;
+function letter() { const q = o.pay ? money0(o.pay) : '$…';
+  $('letter').innerHTML = `<p><b>${COMPANY}</b><br>12 Harrow Street, Fitzroy</p><p>28 December 2026</p><h2>${o.role}</h2><p>Dear ${o.first},</p><p>We enjoyed meeting you, and we would like you to join us.</p>
+    <dl><dt>First day</dt><dd>${f('start', o.start ? sayLong(o.start) : '…')}</dd><dt>Pay</dt><dd>${f('pay', `${q} a year`)}, plus ${o.pay ? money0(Math.round(o.pay * SUPER)) : '…'} super</dd><dt>Hours</dt><dd>${f('hours', `${o.hours || '…'} hours a week`)}${o.hours >= 38 ? ', full time' : ', part time'}</dd><dt>Holidays</dt><dd>${o.leave} paid days a year${o.hours >= 38 ? '' : ', in proportion to your hours'}</dd><dt>Trial period</dt><dd>${f('trial', o.trial ? `${o.trial} months` : 'None')}</dd></dl>
+    ${o.extra ? `<p>${f('extra', esc(o.extra))}</p>` : ''}<p>Please answer by ${f('answer', o.answer ? sayLong(o.answer) : '…')}. If anything is unclear, call me on 03 5550 0117.</p><p>Kind regards,<br>Grace Nakamura<br><span class="ui-muted">Head of support</span></p><div><div class="sig"></div><p class="ui-small ui-muted">Samuel Adeyemi, date</p></div>`; }
+const over = () => o.pay > 75000;
+const err = (id, t) => { const e = $(id); e.hidden = !t; e.innerHTML = t ? icon('alert', 'sm') + `<span>${t}</span>` : ''; const i = e.closest('.ui-field').querySelector('input'); t ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); return !!t; };
+function check() { const d = o.start && D.fromIso(o.start);
+  const bad = [err('pay-e', !o.pay ? 'Write the yearly pay' : o.pay < 1300 * (o.hours || 38) ? `This is below the minimum wage for ${o.hours || 38} hours a week` : ''), err('sd-e', !o.start ? 'Choose the first day' : HOLIDAYS[o.start] ? `${say(o.start)} is ${HOLIDAYS[o.start]}. The next working day is ${say(D.iso(D.addDays(d, 1)))}` : [0, 6].includes(d.getDay()) ? `${say(o.start)} is a ${DAY(d)}. Choose a weekday` : ''), err('ad-e', !o.answer ? 'Choose a date' : o.start && o.answer >= o.start ? 'This is after the first day' : '')];
+  $('pay-h').textContent = o.pay && !bad[0] ? over() ? 'Above the range. Luca has to agree first' : `${ui.money(o.pay / 26)} every two weeks before tax` : '';
+  $('mark').style.left = Math.min(100, Math.max(0, (o.pay - 60000) / 300)) + '%'; $('mark').className = over() ? 'is-over' : ''; return bad.findIndex(Boolean); }
+function bar() { const main = step === 'sent' ? '<button class="ui-btn" data-s="back">Take it back</button>' : step === 'asked' ? '<button class="ui-btn" data-s="unask">Change the terms</button>' : `<button class="ui-btn ui-btn--primary" data-s="${over() ? 'ask' : 'send'}">${over() ? 'Ask Luca to approve' : 'Send offer'}</button>`; if ($('send').innerHTML !== main) $('send').innerHTML = main;
+  $('sub').textContent = { draft: 'Draft, only you can see it', asked: 'Waiting for Luca since today, 2:14 pm', sent: `Sent today, 2:14 pm. Answer by ${say(o.answer)}` }[step];
+  $('note').innerHTML = step === 'sent' ? `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Samuel has the offer</p><p>He can accept and sign it online. We tell you when he opens it, and remind him on ${say(D.iso(D.addDays(D.fromIso(o.answer), -2)))}.</p></div></div>` : step === 'asked' ? `<div class="ui-alert ui-alert--info">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Luca has to agree to ${money0(o.pay)}</p><p>It is ${money0(o.pay - 75000)} above the range. The offer is sent as soon as he says yes.</p></div></div>` : ''; $('note').hidden = !$('note').innerHTML;
+  $('form').querySelectorAll('input,select,textarea,button').forEach((x) => { x.disabled = step !== 'draft'; }); }
+const all = () => { letter(); check(); bar(); };
+$('pay').value = o.pay.toLocaleString('en-AU'); $('hours').value = o.hours; $('trial').value = o.trial; $('extra').value = o.extra;
+$('start').dataset.value = o.start; $('answer').dataset.value = o.answer; all();
+$('pay').addEventListener('input', () => { o.pay = +$('pay').value.replace(/[^\d.]/g, '') || 0; letter(); $('mark').style.left = Math.min(100, Math.max(0, (o.pay - 60000) / 300)) + '%'; $('mark').className = over() ? 'is-over' : ''; bar(); });
+$('pay').addEventListener('change', () => { if (o.pay) ui.write($('pay'), Math.round(o.pay).toLocaleString('en-AU')); check(); });
+$('hours').addEventListener('input', () => { o.hours = +$('hours').value; letter(); check(); }); $('trial').addEventListener('change', () => { o.trial = +$('trial').value; letter(); }); $('extra').addEventListener('input', () => { o.extra = $('extra').value.trim(); letter(); });
+$('sd').addEventListener('ui:change', (e) => { o.start = e.detail.bad ? '' : $('sd').uiValue; all(); }); $('ad').addEventListener('ui:change', (e) => { o.answer = e.detail.bad ? '' : $('ad').uiValue; all(); });
+$('form').addEventListener('focusin', (e) => { on = e.target.id; $('letter').querySelectorAll('.f').forEach((b) => b.classList.toggle('on', b.dataset.f === on)); });
+$('letter').onclick = (e) => { const b = e.target.closest('.f'); if (!b) return; if (step !== 'draft') return ui.toast(step === 'sent' ? 'Already sent. Take it back to change it' : 'Luca is looking at it. Press Change the terms first'); show('form'); $(b.dataset.f).focus(); };
+const show = (v) => { $('cols').dataset.v = v; $('vw').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+$('vw').addEventListener('ui:change', (e) => show(e.detail.value)); $('form').onsubmit = (e) => e.preventDefault();
+$('send').onclick = (e) => { const s = e.target.closest('[data-s]')?.dataset.s; if (!s) return; const again = () => $('send').querySelector('button').focus();
+  if (s === 'send' || s === 'ask') { const bad = check(); if (bad >= 0) { show('form'); $(['pay', 'start', 'answer'][bad]).focus(); return; } step = s === 'send' ? 'sent' : 'asked'; all(); again(); scrollTo(0, 0); ui.toast(s === 'send' ? 'Offer sent' : 'Luca has been asked', { ms: 10000, action: 'Undo', onAction() { step = 'draft'; all(); } }); }
+  else { step = 'draft'; all(); again(); ui.toast(s === 'back' ? 'Taken back. Samuel can no longer sign it' : 'Back to draft'); } };
+</script>
+</body>
+</html>

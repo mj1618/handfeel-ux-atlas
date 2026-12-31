@@ -86,6 +86,7 @@ Two faces in a row. The PIN field brings up the number keyboard.
 - phone: Two in a row, and the phone remembers its owner.
 - voice: The voice itself tells who is speaking.
 - car: The key or phone in the car picks the driver. See [Sign-in in a car](https://mj1618.github.io/handfeel-ux-atlas/components/car/sign-in-on-car/component.json): Parked: scan a code with your phone. Driving: the code is gone, and you listen without an account. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/car/sign-in-on-car/)
+- Equivalent to [Parental controls with a card per child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/card-per-child.md) in Parental controls and child accounts: One card for each child: time left today, what they ask for, Pause, and their limits.
 
 ## Also consider
 

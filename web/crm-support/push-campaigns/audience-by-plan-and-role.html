@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audience by plan and role</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 980px; margin-inline: auto; width: 100%; }
+  .sum { display: grid; gap: 2px; } .sum b { font-size: 40px; line-height: 46px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .sum p { font-size: var(--fs-16); line-height: 24px; }
+  table.g { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; margin: 0 -6px; width: calc(100% + 12px); }
+  .g th { font-weight: var(--fw-medium); text-align: left; } .g th:first-child { width: 22%; }
+  .g button { width: 100%; min-height: 60px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px; overflow-wrap: anywhere; }
+  .g button:hover { background: var(--wash-1); } .g button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .g td button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-strong); } .g td .ui-icon { color: var(--accent); width: 16px; height: 16px; } .g [aria-pressed=false] .ui-icon { display: none; }
+  .g th button { min-height: 40px; border-color: transparent; font-size: var(--fs-14); font-weight: var(--fw-medium); background: none; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 4px; } .g tbody th button { justify-content: flex-start; min-height: 60px; }
+  .low { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); align-items: start; } .low > * { min-width: 0; display: grid; gap: var(--sp-3); }
+  .foot { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
+  @media (max-width: 640px) { .low { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .g th:first-child { width: 25%; } table.g { border-spacing: 4px; margin-inline: -4px; width: calc(100% + 8px); } .g button { font-size: var(--fs-14); min-height: 52px; } .g th button { font-size: var(--fs-13); } .g td .ui-icon { display: none; } .foot { position: sticky; bottom: 0; background: var(--bg); padding-block: var(--sp-3); } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Bank feeds pause on Sunday</a></li></ol></nav><div class="ui-pagehead__title"><h1>Who gets it?</h1></div></header>
+  <div class="sum" role="status"><b id="n"></b><p id="words"></p></div>
+  <table class="g" id="g" aria-label="People by plan and role"></table>
+  <div class="low">
+    <fieldset class="ui-choices"><legend>Leave out</legend>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="o1" data-share=".09"><span>People without a bank feed</span></label>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="o2" data-share=".02"><span>New in the last 7 days</span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="p">Does somebody get it?</label>
+      <div class="ui-combo" data-ui-combo id="pc"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="p" placeholder="Name or email"></div>
+        <div class="ui-listbox" role="listbox" aria-label="People">
+          <div class="ui-option" role="option" data-value="0"><span class="ui-two"><span>Rosa Whitlam</span><small>Starter, owner</small></span></div>
+          <div class="ui-option" role="option" data-value="1"><span class="ui-two"><span>Malik Osei</span><small>Team, admin</small></span></div>
+          <div class="ui-option" role="option" data-value="2"><span class="ui-two"><span>Margaux Oyelaran-Featherstone</span><small>Business, staff</small></span></div>
+          <div class="ui-option" role="option" data-value="3"><span class="ui-two"><span>Tom Nguyen</span><small>Business, owner</small></span></div></div></div>
+      <p id="ans" role="status"></p></div>
+  </div>
+  <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="use">Use these people</button><p class="ui-error" id="err" role="alert" hidden></p></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, nf = n => n.toLocaleString('en-AU');
+const PL = ['Starter', 'Team', 'Business'], RO = ['Owner', 'Admin', 'Staff'], RS = ['Owners', 'Admins', 'Staff'];
+const N = [[3120, 640, 410], [1180, 720, 1050], [240, 390, 662]];
+const WHO = [['Rosa Whitlam', 0, 0, 0], ['Malik Osei', 1, 1, 0], ['Margaux Oyelaran-Featherstone', 2, 2, 0], ['Tom Nguyen', 2, 0, 1]];
+let on = N.map((r, i) => r.map((_, j) => S === 'everyone' ? true : S === 'nobody' ? false : S === 'one-group' ? i === 2 && j === 0 : i > 0 && j < 2));
+if (S === 'left-out') { $('o1').checked = true; $('o2').checked = true; }
+$('g').innerHTML = `<thead><tr><th><button data-all aria-label="Everyone">All</button></th>${RO.map((r, j) => `<th scope="col"><button data-c="${j}" aria-label="${RS[j]} on every plan">${r}</button></th>`).join('')}</tr></thead><tbody>${PL.map((p, i) => `<tr><th scope="row"><button data-r="${i}" aria-label="Everyone on ${p}">${p}</button></th>${N[i].map((n, j) => `<td><button data-i="${i}" data-j="${j}" aria-label="${p}, ${RS[j].toLowerCase()}, ${n} people">${ui.icon('check')}${nf(n)}</button></td>`).join('')}</tr>`).join('')}</tbody>`;
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+function words() {
+  const all = on.flat().every(Boolean), none = !on.flat().some(Boolean); if (all) return 'Everyone.'; if (none) return 'Press the groups that should get it.';
+  const groups = {}; on.forEach((r, i) => { const k = r.map(Number).join(''); if (k !== '000') (groups[k] ||= []).push(PL[i]); });
+  return Object.entries(groups).map(([k, p]) => `${k === '111' ? 'Everyone' : list(RS.filter((_, j) => k[j] === '1').map((r, x) => x ? r.toLowerCase() : r))} on ${p.length === 3 ? 'every plan' : list(p)}`).join('. ') + '.';
+}
+const total = () => { let n = N.flat().filter((_, i) => on.flat()[i]).reduce((a, b) => a + b, 0), cut = 0; for (const o of ['o1', 'o2']) if ($(o).checked) cut += Math.round(n * $(o).dataset.share); return [n - cut, cut]; };
+function draw() {
+  const [n, cut] = total(); $('n').textContent = n ? `${nf(n)} people` : 'Nobody yet'; $('words').textContent = words() + (cut ? ` ${nf(cut)} left out.` : '');
+  $('g').querySelectorAll('td button').forEach(b => b.setAttribute('aria-pressed', on[b.dataset.i][b.dataset.j])); if (n) $('err').hidden = true; answer();
+}
+function answer() {
+  const v = $('pc').uiValue; if (v === '' || v == null) return $('ans').textContent = ''; const [name, i, j, noFeed] = WHO[v] || []; if (!name) return;
+  const inG = on[i][j], out = inG && noFeed && $('o1').checked;
+  $('ans').innerHTML = `<b>${inG && !out ? 'Yes' : 'No'}.</b> ${name} is ${/^[AO]/.test(RO[j]) ? 'an' : 'on the'} ${RO[j].toLowerCase()} on ${PL[i]}${out ? ', but has no bank feed' : ''}.`.replace('is on the staff on', 'is staff on');
+}
+$('g').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const { i, j, r, c } = b.dataset, flip = cells => { const v = !cells.every(([a, z]) => on[a][z]); cells.forEach(([a, z]) => on[a][z] = v); };
+  if (i) flip([[i, j]]); else if (r) flip([0, 1, 2].map(z => [r, z])); else if (c) flip([0, 1, 2].map(a => [a, c])); else flip([0, 1, 2].flatMap(a => [0, 1, 2].map(z => [a, z]))); draw();
+};
+$('g').onkeydown = e => { const k = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]; if (!k) return; e.preventDefault(); const bs = [...$('g').querySelectorAll('button')], at = bs.indexOf(e.target), r = Math.floor(at / 4) + k[0], c = at % 4 + k[1]; if (r >= 0 && r < 4 && c >= 0 && c < 4) bs[r * 4 + c].focus(); };
+$('o1').onchange = $('o2').onchange = draw; $('pc').addEventListener('ui:change', answer);
+$('use').onclick = () => { const [n] = total(); if (!n) { $('err').hidden = false; $('err').innerHTML = `${ui.icon('alert', 'sm')}<span>Press at least one group in the table.</span>`; $('g').querySelector('td button').focus(); return; } ui.toast(`“Bank feeds pause on Sunday” goes to ${nf(n)} people`); };
+draw(); if (S === 'check-a-person') addEventListener('load', () => { $('pc').uiSet('0'); answer(); });
+</script>
+</body>
+</html>

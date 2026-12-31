@@ -78,3 +78,4 @@ The panel covers the chat. "Go to message" closes it and shows the message.
 
 - [Pinned message bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/pinned-message-bar.md): One pinned message stands under the chat header; press it to go there and see the next.
 - [Media, files and links](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/media-files-and-links.md): All pictures, documents and links sent in one chat, in tabs, month by month.
+- Alternative to [Starred messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/starred-messages.md) in Read later and saved things: Press the star on a message; it stands in one list for all chats, with the way back to it.

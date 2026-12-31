@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question bank with random draw</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .each { margin: 0; font-size: var(--fs-20); line-height: 28px; } .each b { font-weight: var(--fw-strong); } .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .topic { border-top: 1px solid var(--line); } .topic:last-child { border-bottom: 1px solid var(--line); } .topic__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 10px 0; }
+  .name { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .name:hover { background: var(--wash-1); } .name svg { flex: none; transition: transform var(--dur-2); } .name[aria-expanded="true"] svg { transform: rotate(90deg); } .name b { font-weight: var(--fw-medium); }
+  .draw { display: flex; align-items: center; gap: 10px; } .draw .ui-stepper { width: 124px; } .draw .of { min-width: 44px; } .same { grid-column: 1 / -1; margin: 0 0 4px 38px; }
+  .qs { margin: 0 0 12px 38px; padding: 0; list-style: none; } .qs li { display: grid; grid-template-columns: minmax(0, 1fr) 72px 128px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .qs .ui-btn { justify-self: end; }
+  .sample { margin: 0; padding-left: 28px; display: grid; gap: 10px; } .sample small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .topic__row { grid-template-columns: minmax(0, 1fr); } .draw { margin-left: 38px; } .qs { margin-left: 8px; } .qs li { grid-template-columns: minmax(0, 1fr) auto; } .qs .pc { display: none; } .each { font-size: var(--fs-16); line-height: 24px; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Yearly staff quiz</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="sample">Show a sample</button></div></header>
+  <p class="each" id="each" role="status"></p>
+  <div class="ui-stack" id="bank"><div class="bar"><div class="ui-control" style="flex:1 1 240px"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a question" aria-label="Find a question"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New question</button></div>
+  <div id="topics"></div></div>
+  <div class="ui-empty" id="none" hidden><h2 class="ui-title">No questions in the bank</h2><p>Write questions once and use them in every quiz.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="new2">New question</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sm"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What one person could get</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ol class="sample" id="sl"></ol></div><div class="ui-dialog__foot"><button class="ui-btn" id="again"><i data-ui-icon="refresh"></i>Draw again</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="nq" data-ui-strict><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">New question</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nt">Question</label><input class="ui-input" id="nt" aria-describedby="nte" autofocus><p class="ui-error" id="nte" hidden><i data-ui-icon="alert sm"></i><span>Write the question</span></p></div><div class="ui-field"><label class="ui-label" for="na">Right answer</label><input class="ui-input" id="na" aria-describedby="nae"><p class="ui-error" id="nae" hidden><i data-ui-icon="alert sm"></i><span>Write the right answer</span></p></div><div class="ui-field"><label class="ui-label" for="nw">Topic</label><span class="ui-select"><select id="nw"></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add to the bank</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const raw = { Privacy: `What do you do first when someone asks to delete their account?|Check who they are|82
+Which details may you read out on the phone?|None before checking who calls|64
+How long do we keep old orders?|Seven years|41
+You sent an invoice to the wrong customer. Who do you tell?|The privacy officer, the same day|77
+May you send a customer list to your private email?|No|93
+How many days do we have to answer a request for details?|30|58
+Where do printed address lists go?|Into the locked paper bin|88`, 'Card payments': `May you write down a card number?|No, never|91
+A card is refused twice. What do you offer?|Another way to pay|85
+What do you check on the terminal each morning?|Seal and serial number|49
+A caller asks for a refund to another card. What do you say?|Only to the card that paid|62
+Who may open the terminal?|Only the bank’s technician|73`, 'Fire safety': `Where is the meeting point?|Car park, by the gate|79
+What do you do before you open a warm door?|Leave it shut|66
+Which extinguisher is for electrical fires?|The one with the black band|54
+Who calls the fire brigade?|Whoever sees the fire|71`, 'Respect at work': `Who can you talk to in confidence?|Any contact person on the list|83
+A colleague jokes about someone’s accent. What can you do?|Say that it is not okay|76
+How soon do we answer a complaint?|Within five working days|45` };
+let id = 0; const BANK = Object.entries(raw).map(([name, t]) => ({ name, draw: 0, qs: t.split('\n').map((l) => { const [text, right, pc] = l.split('|'); return { id: ++id, text, right, pc: +pc, always: false }; }) }));
+BANK[0].draw = 3; BANK[1].draw = 2; BANK[2].draw = 2; BANK[0].qs[3].always = true; let shut = new Set(BANK.map((t) => t.name)); shut.delete('Privacy');
+if (ui.state === 'everybody-gets-the-same') { BANK[2].draw = 4; shut.add('Privacy'); } if (ui.state === 'empty') BANK.forEach((t) => { t.qs = []; t.draw = 0; });
+const free = (t) => t.qs.filter((x) => !x.always).length, fixed = (t) => t.qs.length - free(t);
+function headline() { const all = BANK.reduce((s, t) => s + t.qs.length, 0), dr = BANK.reduce((s, t) => s + t.draw, 0), fx = BANK.reduce((s, t) => s + fixed(t), 0); $('#none').hidden = !!all; $('#bank').hidden = $('#each').hidden = !all; $('#sample').hidden = !all; $('#sample').disabled = !(dr + fx);
+  $('#each').innerHTML = dr + fx ? `Each person gets <b>${dr + fx} questions</b>: ${[dr && `${dr} drawn at random`, fx && `${fx} that everyone gets`].filter(Boolean).join(' and ')}.` : 'Choose how many questions to draw from each topic.'; }
+const note = (t) => t.draw && t.draw === free(t) ? `Everyone gets all ${t.draw}. Add questions to this topic to vary them.` : '';
+const li = (x, w) => `<li><span class="ui-two ui-two--wrap"><span>${ui.mark(x.text, w)}</span><small>${ui.mark(x.right, w)}</small></span><span class="ui-small ui-muted ui-num pc">${x.pc ? `${x.pc}% right` : 'New'}</span><button class="ui-btn ui-btn--sm ui-btn--toggle" data-q="${x.id}" aria-pressed="${x.always}" aria-label="Everyone gets: ${esc(x.text)}">${icon('pin', 'sm')}Everyone</button></li>`;
+function draw() { const w = $('#find').value.trim(); let hits = 0;
+  $('#topics').innerHTML = BANK.map((t, i) => { const qs = w ? t.qs.filter((x) => ui.matches(x.text + ' ' + x.right, w)) : t.qs; hits += qs.length; if (w && !qs.length) return ''; const op = w || !shut.has(t.name); return `<section class="topic" aria-label="${t.name}"><div class="topic__row"><button class="name" data-t="${i}" aria-expanded="${!!op}">${icon('chevron-right', 'sm')}<b>${t.name}</b></button><div class="draw"><span class="ui-muted" id="d${i}">Draw</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer from ${t.name}">${icon('minus', 'sm')}</button><input class="ui-input" type="number" min="0" max="${free(t)}" value="${t.draw}" data-n="${i}" aria-label="Questions to draw from ${t.name}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more from ${t.name}">${icon('plus', 'sm')}</button></div><span class="ui-muted ui-num of">of ${free(t)}</span></div><p class="same ui-small" id="s${i}" ${note(t) ? '' : 'hidden'}>${note(t)}</p></div>${op ? `<ul class="qs">${qs.map((x) => li(x, w)).join('')}</ul>` : ''}</section>`; }).join('') || `<div class="ui-empty"><h2 class="ui-title">No question with “${esc(w)}”</h2><div class="ui-empty__actions"><button class="ui-btn" id="clr">Clear search</button></div></div>`; headline(); }
+$('#find').addEventListener('input', draw);
+$('#topics').addEventListener('input', set); $('#topics').addEventListener('change', set);
+function set(e) { const i = e.target.dataset.n; if (i === undefined) return; const t = BANK[i]; t.draw = Math.min(free(t), Math.max(0, parseInt(e.target.value, 10) || 0)); if (e.type === 'change' && e.target.value !== String(t.draw)) e.target.value = t.draw; $('#s' + i).textContent = note(t); $('#s' + i).hidden = !note(t); headline(); }
+$('#topics').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) { const nm = BANK[b.dataset.t].name; if (shut.has(nm)) shut.delete(nm); else shut.add(nm); draw(); $(`[data-t="${b.dataset.t}"]`).focus(); } if (b.id === 'clr') { $('#find').value = ''; draw(); $('#find').focus(); }
+  if (b.dataset.q) { for (const t of BANK) { const x = t.qs.find((y) => y.id === +b.dataset.q); if (x) { x.always = !x.always; const was = t.draw; t.draw = Math.min(t.draw, free(t)); if (x.always && was === t.draw && t.draw) t.draw--; else if (!x.always && t.draw < free(t)) t.draw++; ui.say(x.always ? 'Everyone gets this question' : 'Back in the random draw'); } } draw(); $(`[data-q="${b.dataset.q}"]`).focus(); } });
+function pull() { const out = []; for (const t of BANK) { const pool = t.qs.filter((x) => !x.always).sort(() => Math.random() - .5).slice(0, t.draw); out.push(...t.qs.filter((x) => x.always).map((x) => [x, `${t.name}, everyone gets it`]), ...pool.map((x) => [x, t.name])); } $('#sl').innerHTML = out.map(([x, s]) => `<li>${esc(x.text)}<small>${s}</small></li>`).join(''); }
+$('#sample').onclick = () => { pull(); ui.open('sm'); }; $('#again').onclick = () => { pull(); ui.say('New sample'); };
+const ask = () => { $('#nf').reset(); ['nt', 'na'].forEach((k) => mark(k, false)); $('#nw').innerHTML = BANK.map((t, i) => `<option value="${i}">${t.name}</option>`).join(''); ui.open('nq'); }; const mark = (k, on) => { $(`#${k}e`).hidden = !on; $('#' + k).setAttribute('aria-invalid', on); };
+$('#new').onclick = $('#new2').onclick = ask;
+$('#nf').onsubmit = (e) => { e.preventDefault(); const miss = ['nt', 'na'].filter((k) => { const m = !$('#' + k).value.trim(); mark(k, m); return m; }); if (miss.length) return $('#' + miss[0]).focus(); const t = BANK[$('#nw').value]; t.qs.unshift({ id: ++id, text: $('#nt').value.trim(), right: $('#na').value.trim(), pc: 0, always: false }); shut.delete(t.name); $('#find').value = ''; ui.close('nq'); draw(); ui.toast(`Added to ${t.name}`, { kind: 'good' }); };
+if (ui.state === 'search') $('#find').value = 'card'; draw(); if (ui.state === 'sample') addEventListener('load', () => $('#sample').click());
+</script>
+</body>
+</html>

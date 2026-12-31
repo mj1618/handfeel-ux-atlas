@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue by start month</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.k-new { --k: var(--c1); } .k-back { --k: color-mix(in oklab, var(--c1) 72%, var(--surface)); } .k-up { --k: color-mix(in oklab, var(--c1) 46%, var(--surface)); }
+.k-down { --k: color-mix(in oklab, var(--c2) 55%, var(--surface)); } .k-lost { --k: var(--c2); }
+.dot { width: 10px; height: 10px; border-radius: 3px; background: var(--k); flex: none; }
+.amt { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.chg { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.chg > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chg small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.head h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.02em; text-wrap: balance; } .head p { color: var(--text-muted); margin-top: 2px; text-wrap: pretty; }
+.ctl { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.co { width: 100%; border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; table-layout: fixed; } .co th { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); padding: 4px 2px; text-align: center; } .co th:first-child { text-align: left; width: 104px; } .co th:nth-child(2) { width: 84px; } .co tbody th { color: var(--text); font-size: var(--fs-14); }
+.co td { padding: 0; text-align: center; height: 38px; }
+.co .first { text-align: right; padding-right: 12px; }
+.co td button { width: 100%; height: 38px; border: 0; padding: 0; font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; color: var(--text); cursor: pointer; border-radius: var(--r-sm); background: color-mix(in oklab, var(--c1) calc(var(--s) * 1%), var(--surface)); } .co td button.over { font-weight: var(--fw-strong); } .co td button.low { background: color-mix(in oklab, var(--c2) calc(var(--s) * 1%), var(--surface)); } .co td button:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
+.small { display: none; }
+.sm { border-top: 1px solid var(--line-press); } .sm details { border-bottom: 1px solid var(--line); } .sm summary { display: grid; grid-template-columns: 84px minmax(0, 1fr) 60px 16px; gap: var(--sp-2); align-items: center; min-height: 52px; cursor: pointer; list-style: none; } .sm summary::-webkit-details-marker { display: none; } .sm [open] summary .ui-icon { transform: rotate(180deg); }
+.meter { position: relative; height: 10px; background: var(--surface-2); border-radius: 2px; } .meter i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 2px; } .meter::after { content: ''; position: absolute; left: 76.9%; top: -4px; bottom: -4px; border-left: 1.5px solid var(--text); }
+.mini { list-style: none; padding: 0 0 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; } .mini button { width: 100%; min-height: 48px; border: 0; border-radius: var(--r-md); background: var(--surface-2); color: inherit; font: inherit; font-variant-numeric: tabular-nums; padding: 2px; cursor: pointer; } .mini small { display: block; font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { .big { display: none; } .small { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 id="h"></h1><p id="p"></p></header>
+  <div class="ctl"><span class="ui-segment" role="group" aria-label="Count" id="what"><button data-value="money" aria-pressed="true">Revenue</button><button data-value="heads" aria-pressed="false">Customers</button></span><span class="ui-segment" role="group" aria-label="Show" id="as"><button data-value="pct" aria-pressed="true">Share kept</button><button data-value="num" aria-pressed="false">Amount</button></span></div>
+  <div class="big"><table class="co" id="t"></table></div>
+  <div class="small"><p class="ui-small ui-muted" style="padding-bottom:8px">Kept today. The line is 100%, the first month.</p><div class="sm" id="s"></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="who"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="wp" class="ui-muted"></p><ul class="chg" id="wl"></ul></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// ---- The same invented business in every option: software sold by the month, January 2026 to today, 28 December.
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const KIND = { new: 'New', back: 'Came back', up: 'Upgrades', down: 'Downgrades', lost: 'Cancelled' }, KEYS = Object.keys(KIND);
+const DATA = (() => {
+  let seed = 20261; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)], P = [['Starter', 49], ['Team', 149], ['Business', 390]], SEAT = 15;
+  const A = 'Bellbird Okafor Northgate Pellrowe Lindqvist Tanaka Moreau Delgado Krause Menon Harbour Whitcombe Ashgrove Calloway Fernside Ironbark Juniper Kestrel Lowther Marlowe Ondine Quarry Redfern Saltbush Thornbury'.split(' '), B = ['Dental', 'Joinery', 'Accounting', 'Bakery', 'Physio', 'Interiors', 'Plumbing', 'Print', 'Architects', 'Tutors', 'Electrical', 'Vets'];
+  const names = new Set(); const name = () => { let n; do n = pick(A) + ' ' + pick(B); while (names.has(n)); names.add(n); return n; };
+  const price = c => P[c.p][1] + c.s * SEAT, plan = c => P[c.p][0] + (c.s ? ', ' + c.s + ' extra ' + (c.s === 1 ? 'seat' : 'seats') : ''), C = [], E = [];
+  const add = (start, p, s, n) => { const c = { id: C.length, n: n || name(), start, p, s, on: true, hist: [] }; C.push(c); return c; };
+  for (let i = 0; i < 118; i++) { const r = rnd(); add(-1, r < .5 ? 0 : r < .87 ? 1 : 2, r < .5 ? 0 : Math.floor(rnd() * 5)); }
+  const big = add(-1, 2, 46, 'Whitcombe and Daughters Property Management Group');
+  const start = C.reduce((t, c) => t + price(c), 0), WHY = ['Too expensive', 'Does not need it any more', 'Moved to another product', 'Closed the business', 'Card failed four times', 'Gave no reason'];
+  const NEW = [9, 8, 11, 10, 12, 13, 9, 11, 14, 13, 8, 11], LOST = [4, 5, 3, 5, 4, 5, 6, 4, 4, 5, 8, 3], UP = [5, 4, 6, 5, 7, 5, 6, 8, 6, 7, 3, 6], DOWN = [2, 1, 2, 3, 1, 2, 2, 1, 2, 2, 7, 2], BACK = [0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2];
+  for (let m = 0; m < 12; m++) {
+    const busy = new Set(), top = m === 11 ? 28 : [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30][m], day = () => 1 + Math.floor(rnd() * top), ev = (c, k, from, was, why) => { busy.add(c); E.push({ c, m, day: day(), k, amt: (c.on ? price(c) : 0) - from, was, now: c.on ? plan(c) : 'Cancelled', mrr: c.on ? price(c) : 0, why }); };
+    const some = f => { const a = C.filter(c => !busy.has(c) && c !== big && f(c)); return a.length ? pick(a) : null; };
+    if (m === 10) { const f = price(big), w = plan(big); big.on = false; ev(big, 'lost', f, w, 'Moved to another product'); }
+    for (let i = 0; i < LOST[m] - (m === 10); i++) { const c = some(c => c.on && (c.p < 2 || rnd() < .25)); const f = price(c), w = plan(c); c.on = false; ev(c, 'lost', f, w, pick(WHY)); }
+    for (let i = 0; i < BACK[m]; i++) { const c = some(c => !c.on); if (!c) continue; c.on = true; ev(c, 'back', 0, 'Cancelled', ''); }
+    for (let i = 0; i < UP[m]; i++) { const c = some(c => c.on); const f = price(c), w = plan(c); if (c.p < 2 && rnd() < .4) c.p++; else c.s += 1 + Math.floor(rnd() * 4); ev(c, 'up', f, w, ''); }
+    for (let i = 0; i < DOWN[m]; i++) { const c = some(c => c.on && (c.p || c.s)); const f = price(c), w = plan(c); if (c.s) c.s = Math.max(0, c.s - 1 - Math.floor(rnd() * 3)); else c.p--; ev(c, 'down', f, w, ''); }
+    for (let i = 0; i < NEW[m]; i++) { const r = rnd(), c = add(m, r < .48 ? 0 : r < .88 ? 1 : 2, r < .48 ? 0 : Math.floor(rnd() * 4)); ev(c, 'new', 0, 'Trial', ''); }
+    C.forEach(c => c.hist[m] = c.on ? price(c) : 0);
+  }
+  const months = MON.map((n, m) => { const e = E.filter(x => x.m === m), s = Object.fromEntries(KEYS.map(k => [k, e.filter(x => x.k === k).reduce((t, x) => t + x.amt, 0)])); return { m, e, s, net: KEYS.reduce((t, k) => t + s[k], 0), paying: C.filter(c => c.hist[m] > 0).length, trials: [31, 29, 38, 36, 41, 42, 33, 37, 46, 44, 35, 39][m] }; });
+  months.reduce((t, x) => (x.from = t, x.to = t + x.net), start);
+  return { C, E, months, start };
+})();
+const $$$ = n => ui.money(n).replace(/\.00$/, ''), sign = n => (n > 0 ? '+' : '') + $$$(n), pct = (n, d = 1) => (n < 0 ? '−' : '') + Math.abs(n).toFixed(d) + '%';
+const kindSum = (e, k) => e.filter(x => x.k === k).reduce((t, x) => t + x.amt, 0);
+const what = x => x.k === 'new' ? x.now : x.k === 'back' ? 'Back on ' + x.now : x.k === 'lost' ? 'Had ' + x.was + (x.why ? '. ' + x.why : '') : 'From ' + x.was + ' to ' + x.now;
+let kind, as, from;
+const cs = s => DATA.C.filter(c => c.start === s), val = (s, m) => cs(s).reduce((t, c) => t + (kind === 'money' ? c.hist[m] : c.hist[m] > 0), 0);
+const show = (s, m) => as === 'pct' ? Math.round(100 * val(s, m) / val(s, s)) + '%' : kind === 'money' ? $$$(val(s, m)) : String(val(s, m));
+const tone = r => r >= 100 ? [Math.min(25, 21 + (r - 100) * .5), ' over'] : r >= 90 ? [13, ''] : r >= 80 ? [6, ''] : [Math.min(28, 10 + (80 - r)), ' low'];
+const nth = n => n === 0 ? 'the first month' : n === 1 ? '1 month later' : n + ' months later';
+function draw() {
+  const S = []; for (let s = from; s < 12; s++) S.push(s); const n = S.length;
+  const old = S.filter(s => s < 11), now = old.reduce((t, s) => t + val(s, 11), 0), first = old.reduce((t, s) => t + val(s, s), 0), r = Math.round(100 * now / first);
+  $('#h').textContent = kind === 'money' ? 'Customers from this year pay ' + r + '% of what they started with' : r + '% of this year’s customers still pay';
+  $('#p').textContent = kind === 'money' ? (r >= 100 ? 'Upgrades more than make up for the ones who left.' : 'Upgrades do not quite make up for the ones who left.') + ' Each row is one start month.' : now + ' of the ' + first + ' who started between ' + LONG[from] + ' and November. Each row is one start month.';
+  $('#t').style.maxWidth = 188 + S.length * 84 + 'px'; $('#t').innerHTML = '<caption class="ui-sr">' + (kind === 'money' ? 'Revenue' : 'Customers') + ' by start month and months since</caption><thead><tr><th scope="col">Started in</th><th scope="col" class="first">At first</th>' + S.slice(1).map((_, i) => '<th scope="col"><span aria-hidden="true">' + (i ? '' : '+') + (i + 1) + (i ? '' : ' month') + '</span><span class="ui-sr">' + nth(i + 1) + '</span></th>').join('') + '</tr></thead><tbody>' +
+    S.map(s => '<tr><th scope="row">' + LONG[s] + '</th><td class="first">' + (kind === 'money' ? $$$(val(s, s)) : val(s, s)) + '</td>' + S.slice(1).map((_, i) => { const m = s + i + 1; if (m > 11) return '<td></td>'; const r = 100 * val(s, m) / val(s, s), [t, c] = tone(r); return '<td><button class="' + c.trim() + '" style="--s:' + t.toFixed(0) + '" data-s="' + s + '" data-m="' + m + '" aria-label="Started in ' + LONG[s] + ', ' + nth(i + 1) + ', ' + show(s, m) + '">' + show(s, m) + '</button></td>'; }).join('') + '</tr>').join('') + '</tbody>';
+  const was = $$('#s [open]').map(d => d.dataset.s);
+  $('#s').innerHTML = S.map(s => { const r = 100 * val(s, 11) / val(s, s); return '<details data-s="' + s + '"' + (was.includes(String(s)) ? ' open' : '') + '><summary><span>' + LONG[s] + '</span><span class="meter"><i style="--v:' + Math.min(100, r / 1.3).toFixed(1) + '"></i></span><b class="amt">' + show(s, 11) + '</b>' + ui.icon('chevron-down', 'sm') + '</summary><ul class="mini">' + MON.slice(s).map((x, i) => '<li><button data-s="' + s + '" data-m="' + (s + i) + '" aria-label="' + LONG[s + i] + ', ' + show(s, s + i) + '">' + show(s, s + i) + '<small>' + x + '</small></button></li>').join('') + '</ul></details>'; }).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return; const s = +b.dataset.s, m = +b.dataset.m, a = cs(s).map(c => ({ c, d: c.hist[m] - c.hist[s] })).sort((x, y) => (x.c.hist[m] > 0) - (y.c.hist[m] > 0) || x.d - y.d), left = a.filter(x => !x.c.hist[m]).length;
+  $('#wt').textContent = 'Started in ' + LONG[s];
+  $('#wp').textContent = 'In ' + LONG[m] + ' they paid ' + $$$(a.reduce((t, x) => t + x.c.hist[m], 0)) + ', against ' + $$$(a.reduce((t, x) => t + x.c.hist[s], 0)) + ' at first. ' + (left ? left + ' of ' + a.length + (left === 1 ? ' has left.' : ' have left.') : 'All ' + a.length + ' still pay.');
+  $('#wl').innerHTML = a.map(({ c, d }) => '<li><span><span>' + esc(c.n) + '</span><small>' + (c.hist[m] ? (d ? $$$(c.hist[s]) + ' at first' : 'Same as at first') : 'Left, paid ' + $$$(c.hist[s])) + '</small></span>' + (c.hist[m] ? '<b class="amt">' + $$$(c.hist[m]) + '</b>' : '<span class="ui-badge">Left</span>') + '</li>').join('');
+  ui.open('who', b);
+});
+document.addEventListener('ui:change', e => { if (e.target.closest('#what')) { kind = e.detail.value; draw(); } if (e.target.closest('#as')) { as = e.detail.value; draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; kind = s === 'customers' ? 'heads' : 'money'; as = s === 'amounts' ? 'num' : 'pct'; from = s === 'first-months' ? 9 : 0; $$('#what button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === kind)); $$('#as button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === as)); draw(); });
+</script>
+</body>
+</html>

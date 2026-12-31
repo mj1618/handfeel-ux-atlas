@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .now { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .now b { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+  .live { display: inline-flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .live b { color: var(--text); font-weight: var(--fw-medium); font-size: inherit; line-height: inherit; letter-spacing: 0; }
+  .live::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--good); } .live.is-off::before { background: none; box-shadow: inset 0 0 0 2px var(--text-muted); } .live.is-bad::before { background: var(--bad); }
+  .quiet { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); gap: var(--sp-4); } }
+
+  /* this option */
+  .demo { max-width: 860px; } .head { align-items: center; } .head h1 { font-size: var(--fs-20); line-height: 28px; } .switch { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-medium); font-size: var(--fs-16); cursor: pointer; }
+  .say { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; } .say p { margin: 0; }
+  .rank { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rank li { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(60px, 200px) 44px 36px; gap: var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); background: var(--surface); } .rank li > * { min-width: 0; } .rank .n { color: var(--text-muted); font-variant-numeric: tabular-nums; } .rank b { text-align: right; font-variant-numeric: tabular-nums; }
+  .track i { display: block; height: 10px; border-radius: 3px; background: var(--c1); width: calc(var(--w) * 1%); transition: width var(--dur-3) var(--ease-out); }
+  .rank .ui-btn[aria-pressed="true"] { color: var(--accent); } .rank .ui-btn[aria-pressed="true"] svg { fill: currentColor; } .is-hit { animation: hit 1.6s var(--ease-out); } @keyframes hit { from { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); } }
+  @media (max-width: 640px) { .rank li { grid-template-columns: 20px minmax(0, 1fr) 36px 44px; min-height: 56px; padding: 6px 0; } .track { display: none; } .say { min-height: 48px; } }
+  @media (prefers-reduced-motion: reduce) { .is-hit { animation: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><h1>Best sellers today</h1><label class="switch"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on"><span>Live</span></label></header>
+  <div><div class="say"><p class="live" id="st"></p><button class="ui-btn ui-btn--sm" id="once" type="button" hidden>Update once</button></div><ol class="rank" id="list"></ol></div>
+</main>
+<script>
+  /* An online homewares shop on Monday 28 December 2026. It is 2:40 pm when the page opens, and time goes on from there. Figures come from the time alone, so a minute looks the same in every option. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), OPEN = 14 * 3600 + 40 * 60, born = performance.now(), now = () => OPEN + (performance.now() - born) / 1000;
+  const num = (n) => Math.round(n).toLocaleString('en-AU'), many = (n, one, more = `${one}s`) => `${num(n)} ${n === 1 ? one : more}`, cash = (n) => `$${num(n)}`;
+  const at = (t, sec = true) => { t = Math.floor(t); const h = Math.floor(t / 3600), p = (v) => String(v).padStart(2, '0'); return `${(h + 11) % 12 + 1}:${p(Math.floor(t / 60) % 60)}${sec ? `:${p(t % 60)}` : ''}`; }, clock = (t, sec) => `${at(t, sec)} ${t >= 43200 ? 'pm' : 'am'}`;
+  const span = (s) => { s = Math.max(0, Math.round(s)); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`; };
+  const dice = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  const drift = (t, s) => { const i = Math.floor(t / s), f = t / s - i, u = f * f * (3 - 2 * f); return dice(i + s) * (1 - u) + dice(i + 1 + s) * u; };
+  /* Visitors on the site. A newsletter went out at 2:24 pm. */
+  const NEWS = 14 * 3600 + 24 * 60, visitors = (t) => { const d = t - NEWS; return 132 + 30 * drift(t, 240) + 20 * drift(t, 41) + 9 * drift(t, 8) + (d > 0 ? 104 * Math.min(1, d / 80) * Math.exp(-Math.max(0, d - 80) / 420) : 0); };
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  const scale = (lo, hi, parts = 4) => { const raw = Math.max(1, hi - lo) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .85) * m; return { step, lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step }; };
+  /* The scale keeps still. It only changes when the line would leave it, or needs less than half of it. */
+  function calmScale(old, lo, hi) { const next = scale(Math.max(0, lo - 4), hi + 4); return !old || lo < old.lo || hi > old.hi || (hi - lo) < (old.hi - old.lo) * .4 && next.hi - next.lo < old.hi - old.lo ? next : old; }
+  const every = (fn) => { const go = () => { if (!hf.paused) fn(); requestAnimationFrame(go); }; requestAnimationFrame(go); };
+
+  /* This option. */
+  const GOODS = [['Mug, speckled white', 31], ['Soy candle, fig', 30], ['Dinner plate, speckled white', 27], ['Cotton bath mat, white', 26], ['Seagrass basket, large', 24], ['Cotton sheet set, queen, white', 23], ['Linen quilt cover set with two pillowcases, super king, stonewashed blue', 21], ['Table lamp, brass', 20]];
+  let on = true, cut = 0, held = false, lost = null, wake = 0, shown = 0; const EVERY = 2.6, marked = new Set(), list = $('#list'), count = (t) => Math.max(0, Math.floor((t - OPEN) / EVERY) + 40);
+  /* Sale number k is of one product. What has been sold follows from how many sales there were. */
+  const sold = (n) => { const v = GOODS.map((g) => g[1]); for (let k = 0; k < n; k++) v[Math.floor(dice(k * 13 + 7) * GOODS.length)]++; return v; }, live = () => count(Math.min(now(), lost ?? Infinity)), still2 = () => !on || held;
+  GOODS.forEach(([name], i) => { const li = document.createElement('li'); li.dataset.i = i; li.innerHTML = `<span class="n"></span><span class="wraps">${esc(name)}</span><span class="track" aria-hidden="true"><i></i></span><b></b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-pressed="false" aria-label="Put on the home page: ${esc(name)}">${ui.icon('star')}</button>`; list.append(li); });
+  /* Rows are moved, never drawn again: the button under the pointer and the focus stay what they are. */
+  function rows(n, mark) {
+    const v = sold(n), was = sold(shown), order = [...list.children].sort((a, b) => v[b.dataset.i] - v[a.dataset.i] || a.dataset.i - b.dataset.i), top = Math.max(...v), y = new Map(order.map((li) => [li, li.offsetTop])), focus = document.activeElement; shown = n;
+    if (order.some((li, k) => li !== list.children[k])) { list.append(...order); if (list.contains(focus)) focus.focus({ preventScroll: true }); if (mark && !still.matches) order.forEach((li) => { const d = y.get(li) - li.offsetTop; if (d) li.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); }); }
+    order.forEach((li, k) => { const i = +li.dataset.i, b = $('b', li); $('.n', li).textContent = k + 1; $('i', li).style.setProperty('--w', 100 * v[i] / top); b.textContent = v[i]; if (mark && v[i] !== was[i]) { b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit'); } });
+  }
+  let words = '';
+  function draw(mark = true) {
+    const n = live(); if (!still2() && n !== shown) rows(n, mark); const wait = n - shown, more = wait ? `, ${many(wait, 'sale')} since` : '';
+    const s = lost !== null ? ['is-bad', `<b>Not live.</b> Last sale ${clock(lost)}, trying again`] : !on ? ['is-off', `<b>Stopped</b> at ${clock(cut)}${more}`] : held ? ['is-off', `<b>Held</b> while you are in the list${more}`] : ['', 'Moves as sales come in'], h = s.join('|'); if (h !== words) { words = h; $('#st').className = `live ${s[0]}`; $('#st').innerHTML = `<span>${s[1]}</span>`; }
+    $('#once').hidden = on || !wait || lost !== null;
+  }
+  $('#on').addEventListener('change', (e) => { on = e.target.checked; if (!on) cut = now(); ui.say(on ? 'Live' : 'Stopped'); draw(); }); $('#once').addEventListener('click', () => { cut = now(); rows(live(), true); draw(); $('#on').focus({ preventScroll: true }); ui.say(`Updated ${clock(cut)}`); });
+  const hold = (v) => { if (held !== v) { held = v; draw(); } };
+  list.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); }); list.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !(list.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) hold(false); });
+  list.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { hold(true); clearTimeout(wake); wake = setTimeout(() => hold(false), 4000); } });
+  list.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold(true); }); list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget) && !list.matches(':hover')) hold(false); });
+  list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = b.closest('li').dataset.i, now2 = !marked.has(i); now2 ? marked.add(i) : marked.delete(i); b.setAttribute('aria-pressed', String(now2)); ui.toast(now2 ? `${GOODS[i][0]} is on the home page` : `${GOODS[i][0]} is off the home page`); });
+  const state = (s) => { const t = now(); on = s !== 'stopped'; cut = t - 21; held = false; lost = s === 'connection-lost' ? t - 40 : null; $('#on').checked = on; rows(count(on ? Math.min(t, lost ?? t) : cut), false); draw(false); };
+  document.addEventListener('ui:state', () => state(ui.state)); state(ui.state); setInterval(() => { if (!hf.paused) draw(); }, 500);
+</script>
+</body>
+</html>

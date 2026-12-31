@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccination schedule grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1200px; gap: var(--sp-6); }
+.sum { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+.gridwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); position: relative; }
+.sg { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1060px; table-layout: fixed; }
+.sg th, .sg td { padding: 0; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); font-weight: var(--fw-regular); text-align: left; vertical-align: middle; }
+.sg tr > :first-child { position: sticky; left: 0; z-index: 2; width: 216px; background: var(--surface); border-left: 0; padding: 8px var(--sp-4); }
+.sg tbody tr:last-child > * { border-bottom: 0; }
+.sg thead th { height: 44px; padding: 0 10px; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); } .sg thead th.is-now { color: var(--text); font-weight: var(--fw-strong); }
+.sg .is-now { background: var(--surface-2); }
+.sg td { height: 52px; }
+.c { width: 100%; min-height: 51px; padding: 6px 10px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.c:hover { background: var(--wash-2); } .c:focus-visible { outline-offset: -2px; } .c .ui-icon { flex: none; color: var(--text-muted); }
+.c--late { background: var(--bad); color: var(--surface); font-weight: var(--fw-strong); } .c--late:hover { background: color-mix(in oklab, var(--bad) 88%, var(--text)); } .c--late .ui-icon { color: inherit; }
+.c--later { color: var(--text-muted); }
+.c--new .ui-icon { color: var(--good); }
+.allergy { display: flex; gap: 6px; margin: 0; } .allergy .ui-icon { color: var(--bad); flex: none; }
+.pop { width: 268px; display: grid; gap: var(--sp-3); }
+@media (max-width: 640px) { .sg { min-width: 1010px; } .sg tr > :first-child { width: 128px; padding: 8px 10px; } .sg tr > :first-child small { display: none; } .gridwrap { margin: 0 calc(var(--sp-4) * -1); border-radius: 0; border-inline: 0; } .c { min-height: 52px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Mia Okafor</h1><p class="quiet">Born 14 Aug 2022, 4 years old</p></div><p class="allergy"><i data-ui-icon="alert"></i><span><b>Allergies:</b> peanut, penicillin</span></p></header>
+  <div class="head"><p class="sum" id="sum" role="status"></p><button class="ui-btn ui-btn--primary" id="rec"></button></div>
+  <div class="gridwrap" id="gw" tabindex="0" role="region" aria-label="Vaccines by age"><table class="sg"><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+</main>
+<div class="ui-popover" id="info" popover><div class="pop" id="info-b"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="give" aria-labelledby="g-t"><button class="ui-sheet__grip" type="button"></button><form id="gf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="g-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body form">
+    <fieldset class="ui-choices" id="g-which"><legend>Vaccines</legend><div id="g-list" class="ui-stack ui-stack--sm"></div></fieldset>
+    <p class="ui-error" id="g-e2" hidden><i data-ui-icon="alert sm"></i><span>Tick at least one</span></p>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="g-d">Date given</label><div class="ui-control" data-ui-date id="g-dd"><input class="ui-input" id="g-d" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field is-half"><label class="ui-label" for="g-b">Batch number</label><input class="ui-input" id="g-b" placeholder="On the box" autocomplete="off" aria-describedby="g-e"><p class="ui-error" id="g-e" hidden><i data-ui-icon="alert sm"></i><span>Copy it from the box, such as BO4471</span></p></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="g-else"><span>Given somewhere else, batch not known</span></label>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const say = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const CLINIC = 'Harbour Family Practice', NURSE = 'Tomas Reyes, nurse';
+const CHILD = { name: 'Mia Okafor', first: 'Mia', born: '2022-08-14', age: '4 years old' };
+/* An invented schedule, close to what many countries do. A real product takes the one of its country. */
+const AGES = [
+  { id: 'birth', name: 'Birth', due: '2022-08-14', given: '2022-08-14', by: 'Northside Hospital', arm: 'Left leg' },
+  { id: 'm2', name: '2 months', due: '2022-10-14', given: '2022-10-17' }, { id: 'm4', name: '4 months', due: '2022-12-14', given: '2022-12-19' },
+  { id: 'm6', name: '6 months', due: '2023-02-14', given: '2023-02-20' }, { id: 'm12', name: '12 months', due: '2023-08-14', given: '2023-08-21' },
+  { id: 'm18', name: '18 months', due: '2024-02-14', given: '2024-02-26' }, { id: 'y4', name: '4 years', due: '2026-08-14' },
+  { id: 'y12', name: '12 years', due: '2034-08-14' }, { id: 'y14', name: '14 years', due: '2036-08-14' }];
+const AGE = Object.fromEntries(AGES.map((a) => [a.id, a]));
+const VACCINES = [
+  { id: 'boost', name: 'Booster', guards: 'Diphtheria, tetanus, whooping cough, polio', at: ['m18', 'y4', 'y12'] },
+  { id: 'six', name: '6-in-1', guards: 'Diphtheria, tetanus, whooping cough, polio, hepatitis B, Hib', at: ['m2', 'm4', 'm6'] },
+  { id: 'mmr', name: 'MMR', guards: 'Measles, mumps, rubella', at: ['m12', 'm18'] },
+  { id: 'pneu', name: 'Pneumococcal', guards: 'Pneumonia, blood infection', at: ['m2', 'm4', 'm12'] },
+  { id: 'rota', name: 'Rotavirus', guards: 'Severe diarrhoea in babies', at: ['m2', 'm4'] },
+  { id: 'hepb', name: 'Hepatitis B', guards: 'Hepatitis B, first dose', at: ['birth'] },
+  { id: 'chick', name: 'Chickenpox', guards: 'Chickenpox', at: ['m18'] },
+  { id: 'men', name: 'Meningococcal', guards: 'Meningitis, blood infection', at: ['m12', 'y14'] },
+  { id: 'hpv', name: 'HPV', guards: 'Cancers caused by HPV', at: ['y12'] }];
+const batch = (v, age) => (v.id.slice(0, 2) + (AGES.findIndex((a) => a.id === age) * 1373 + v.name.length * 217 + 4021)).toUpperCase();
+/* Book a time: the same small dialog wherever something is due. */
+const TIMES = [['2027-01-05', '4:40 pm'], ['2027-01-06', '9:20 am'], ['2027-01-09', '10:00 am']];
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+function bookDialog(what, done) {
+  $('book')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="bk-t"><button class="ui-sheet__grip" type="button"></button>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-t">Book ${esc(what)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time">${TIMES.map(([d, t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="bk" value="${i}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${day(d)}, ${t}</span><span class="ui-small ui-muted">${NURSE}. 15 minutes</span></span></label>`).join('')}</div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bk-go">Book this time</button></div></dialog>`);
+  $('bk-go').onclick = () => { const [d, t] = TIMES[document.querySelector('[name=bk]:checked').value]; ui.close('book'); done(`${day(d)}, ${t}`); };
+  ui.open('book');
+}
+
+/* ---- this option ---- */
+const S = ui.state, done = {};
+/* done['vaccine/age'] = { d, b } */
+for (const v of VACCINES) for (const a of v.at) if (AGE[a].given && S !== 'no-record') done[`${v.id}/${a}`] = { d: AGE[a].given, b: batch(v, a), by: AGE[a].by || CLINIC };
+if (S === 'several-missed') for (const k of ['mmr/m18', 'chick/m18', 'boost/m18', 'men/m12']) delete done[k];
+if (S === 'up-to-date') done['boost/y4'] = { d: '2026-08-18', b: 'BO4471', by: CLINIC };
+const late = () => VACCINES.flatMap((v) => v.at.filter((a) => !done[`${v.id}/${a}`] && AGE[a].due < TODAY).map((a) => ({ v, a, k: `${v.id}/${a}` })));
+const short = (s) => { const d = D.fromIso(s); return `${MON(d)} ${d.getFullYear()}`; };
+const nowAge = 'y4';
+$('hd').innerHTML = `<th scope="col">Vaccine</th>` + AGES.map((a) => `<th scope="col" class="${a.id === nowAge ? 'is-now' : ''}">${a.name}</th>`).join('');
+function draw() {
+  $('tb').innerHTML = VACCINES.map((v) => `<tr><th scope="row"><span class="ui-two ui-two--wrap"><span>${v.name}</span><small>${v.guards}</small></span></th>${AGES.map((a) => {
+    const k = `${v.id}/${a.id}`, now = a.id === nowAge ? 'is-now' : ''; if (!v.at.includes(a.id)) return `<td class="${now}"></td>`;
+    const g = done[k], who = `${v.name}, ${a.name}: `;
+    return `<td class="${now}">${g ? `<button class="c ${g.fresh ? 'c--new' : ''}" data-k="${k}" aria-label="${who}given ${say(g.d)}">${icon('check', 'sm')}${short(g.d)}</button>`
+      : a.due < TODAY ? `<button class="c c--late" data-k="${k}" aria-label="${who}overdue since ${say(a.due)}">${icon('alert', 'sm')}Overdue</button>` : `<button class="c c--later" data-k="${k}" aria-label="${who}due ${say(a.due)}">${a.due.slice(0, 4)}</button>`}</td>`; }).join('')}</tr>`).join('');
+  const l = late(); $('sum').innerHTML = l.length ? `<b>${count(l.length, 'dose')} overdue</b>${l.length === 1 ? `: ${l[0].v.name.toLowerCase()} at ${AGE[l[0].a].name}` : S === 'no-record' ? '. No record found: ask for her card first' : ''}` : '<b>Up to date.</b> Nothing due until she is 12';
+  $('rec').textContent = l.length ? 'Record vaccines given' : 'Record a vaccine'; $('rec').classList.toggle('ui-btn--primary', !!l.length);
+}
+draw();
+const gw = $('gw'), show = () => { const c = gw.querySelector('thead .is-now'); gw.scrollLeft = Math.max(0, c.offsetLeft - gw.clientWidth + c.offsetWidth + 40); }; requestAnimationFrame(show);
+let choice = [];
+function record(k) {
+  const l = late(), [vid, aid] = (k || '').split('/'); const v = VACCINES.find((x) => x.id === vid);
+  choice = k && !l.some((x) => x.k === k) ? [{ v, a: aid, k }] : l.length ? l : VACCINES.flatMap((x) => x.at.filter((a) => !done[`${x.id}/${a}`]).map((a) => ({ v: x, a, k: `${x.id}/${a}` })));
+  $('g-t').textContent = 'Record vaccines given'; $('g-list').innerHTML = choice.map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${x.k}" ${x.k === k || (!k && choice.length === 1) ? 'checked' : ''}><span class="ui-choice__text"><span>${x.v.name}, ${AGE[x.a].name}</span><span class="ui-small ui-muted">${x.v.guards}</span></span></label>`).join('');
+  $('g-b').value = ''; $('g-b').disabled = false; $('g-else').checked = false; for (const id of ['g-e', 'g-e2']) $(id).hidden = true; $('g-b').removeAttribute('aria-invalid'); $('g-dd').uiSet?.(TODAY); ui.open('give'); $('g-b').focus();
+}
+$('rec').onclick = () => record();
+$('tb').onclick = (e) => { const b = e.target.closest('.c'); if (!b) return; const k = b.dataset.k, g = done[k], [vid, aid] = k.split('/'), v = VACCINES.find((x) => x.id === vid);
+  if (!g && AGE[aid].due < TODAY) return record(k);
+  $('info-b').innerHTML = g ? `<div><h2 class="h2">${v.name}, ${AGE[aid].name}</h2><p class="quiet">${v.guards}</p></div><dl class="ui-dl"><dt>Given</dt><dd>${say(g.d)}</dd><dt>Batch</dt><dd>${esc(g.b || 'Not known')}</dd></dl><p class="quiet">${g.by}</p><button class="ui-btn ui-btn--sm" data-undo="${k}">Remove, it was a mistake</button>`
+    : `<div><h2 class="h2">${v.name}, ${AGE[aid].name}</h2><p class="quiet">${v.guards}</p></div><p class="p">Due from ${say(AGE[aid].due)}.</p><button class="ui-btn ui-btn--sm" data-early="${k}">Record it now</button>`;
+  ui.show($('info'), b); };
+$('info').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('info')); if (b.dataset.early) return record(b.dataset.early);
+  const k = b.dataset.undo, was = done[k]; delete done[k]; draw(); ui.toast('Dose removed', { action: 'Undo', onAction() { done[k] = was; draw(); } }); $('tb').querySelector(`[data-k="${k}"]`).focus(); };
+/* arrow keys go from cell to cell */
+$('tb').onkeydown = (e) => { const b = e.target.closest('.c'), dir = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (!b || !dir) return; e.preventDefault();
+  const rows = [...$('tb').rows]; let x = b.parentNode.cellIndex, y = b.closest('tr').rowIndex - 1; for (;;) { x += dir[0]; y += dir[1]; const td = rows[y]?.cells[x]; if (!td || x < 1) return; const c = td.querySelector('.c'); if (c) return c.focus(); } };
+$('g-else').onchange = (e) => { $('g-b').disabled = e.target.checked; if (e.target.checked) { $('g-e').hidden = true; $('g-b').removeAttribute('aria-invalid'); } };
+$('g-list').onchange = () => { $('g-e2').hidden = true; };
+$('gf').onsubmit = (e) => { e.preventDefault(); const ks = [...$('g-list').querySelectorAll(':checked')].map((x) => x.value), b = $('g-b').value.trim(), other = $('g-else').checked, d = $('g-dd').uiValue;
+  $('g-e2').hidden = !!ks.length; const bad = !b && !other; $('g-e').hidden = !bad; $('g-b').toggleAttribute('aria-invalid', bad); if (bad) $('g-b').setAttribute('aria-invalid', 'true');
+  if (!ks.length) return $('g-list').querySelector('input').focus(); if (!d) return $('g-d').focus(); if (bad) return $('g-b').focus();
+  for (const k of ks) done[k] = { d, b, by: other ? 'Given somewhere else' : NURSE, fresh: true }; ui.close('give'); draw(); requestAnimationFrame(() => $('tb').querySelector(`[data-k="${ks[0]}"]`)?.focus());
+  ui.toast(`${count(ks.length, 'dose')} recorded`, { action: 'Undo', onAction() { ks.forEach((k) => delete done[k]); draw(); } }); };
+if (S === 'recording') addEventListener('load', () => { record('boost/y4'); });
+</script>
+</body>
+</html>

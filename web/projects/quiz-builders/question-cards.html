@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz builder with question cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .bar .ui-input { width: 64px; } .bar .ui-control { width: 108px; }
+  .cards { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; } .qc { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .qc.is-open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .qc.is-bad { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  .shut { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 14px 16px; border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .shut:hover { background: var(--wash-1); }
+  .shut b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .no { color: var(--text-muted); }
+  .ed { display: grid; gap: 16px; padding: 16px; } .ed__top { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; align-items: end; }
+  .opts { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; } .opts legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+  .opt { display: grid; grid-template-columns: 24px minmax(0, 1fr) 112px 36px; gap: 8px; align-items: center; } .opt > .hit { display: grid; place-items: center; min-height: 36px; cursor: pointer; }
+  .opt .right { visibility: hidden; display: flex; align-items: center; gap: 4px; color: var(--good); font-size: var(--fs-13); font-weight: var(--fw-medium); } .opt:has(:checked) .right { visibility: visible; } .opt:has(:checked) .ui-input { border-color: var(--good); }
+  .ed__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); } .ed__foot label { display: flex; align-items: center; gap: 8px; margin-right: auto; } .ed__foot label .ui-input { width: 60px; }
+  .pv { display: grid; gap: 24px; } .pv fieldset { margin: 0; padding: 0; border: 0; } .pv legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .ed__top { grid-template-columns: minmax(0, 1fr); } .opt { grid-template-columns: 32px minmax(0, 1fr) 40px; } .opt > .hit { min-height: 44px; } .opt .right { grid-column: 2; grid-row: 2; } .opt:not(:has(:checked)) .right { display: none; } }
+  @media (max-width: 640px) { .ui-pagehead__title { flex-basis: 100%; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Customer privacy basics</h1><span class="ui-badge" id="badge">Draft</span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="try">Preview</button><button class="ui-btn ui-btn--primary" id="publish">Publish</button></div></header>
+  <div class="ui-stack" id="full"><div class="bar"><label for="pass" class="ui-label">Pass mark</label><div class="ui-control"><input class="ui-input ui-input--num" id="pass" inputmode="numeric" value="80"><span class="ui-control__affix">%</span></div><span class="ui-muted" id="sum" role="status"></span></div>
+    <ol class="cards" id="cards"></ol><div><button class="ui-btn" data-ui-menu="kinds"><i data-ui-icon="plus"></i>Add question</button></div></div>
+  <div class="ui-empty" id="none" hidden><h2 class="ui-title">Write the first question</h2><p>Most quizzes start with a question that has one right answer.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add question</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover><button class="ui-menu__item" data-add="one"><span>One right answer</span></button><button class="ui-menu__item" data-add="many"><span>Several right answers</span></button><button class="ui-menu__item" data-add="yes"><span>True or false</span></button><button class="ui-menu__item" data-add="text"><span>Short answer</span></button></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="pv" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Preview: Customer privacy basics</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div id="res" role="status"></div><form class="pv" id="pvf"></form></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" form="pvf">Hand in</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const TYPES = { one: 'One right answer', many: 'Several right answers', yes: 'True or false', text: 'Short answer' };
+let n = 0; const q = (type, text, opts, right, pts, why = '') => ({ id: ++n, type, text, opts, right, pts, why });
+let Q = [
+  q('one', 'A customer asks you to delete their account. What do you do first?', ['Check who they are', 'Delete it at once', 'Ask them to write a letter', 'Forward the request to everyone'], [0], 2, 'Anybody could be calling. Ask for the email address and the last order number.'),
+  q('many', 'Which of these are personal details?', ['Name and phone number', 'Delivery address', 'Our opening hours', 'Order history'], [0, 1, 3], 3),
+  q('yes', 'You may send a customer list to your private email to work from home.', ['True', 'False'], [1], 1),
+  q('text', 'How many days do we have to answer a request for someone’s details?', ['30', 'thirty', '30 days'], [0, 1, 2], 1),
+  q('one', 'You sent an invoice to the wrong customer. Who do you tell?', ['Nobody, if they delete it', 'The privacy officer, the same day', 'Your manager, at the next meeting'], [1], 1)
+];
+let open = 1, bad = {}, live = false;
+const total = () => Q.reduce((s, x) => s + x.pts, 0), pass = () => Math.min(100, Math.max(0, parseInt($('#pass').value, 10) || 0));
+const need = () => Math.ceil(total() * pass() / 100);
+function sum() { $('#sum').textContent = Q.length ? `${need()} of ${total()} points to pass` : ''; }
+function fault(x) { if (!x.text.trim()) return 'Write the question'; const o = x.opts.filter((t) => t.trim()); if (x.type === 'text') return o.length ? '' : 'Write at least one answer that counts as right'; if (o.length < 2) return 'Write at least two answers'; if (!x.right.some((i) => x.opts[i]?.trim())) return 'Mark the right answer'; return ''; }
+const optRow = (x, i) => x.type === 'text'
+  ? `<div class="opt"><span class="hit" style="cursor:default;color:var(--good)">${icon('check')}</span><input class="ui-input" data-opt="${i}" value="${esc(x.opts[i])}" aria-label="Accepted answer ${i + 1}"><span class="right"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del-opt="${i}" aria-label="Remove answer ${i + 1}">${icon('x', 'sm')}</button></div>`
+  : `<div class="opt"><label class="hit"><input class="${x.type === 'many' ? 'ui-check' : 'ui-radio'}" type="${x.type === 'many' ? 'checkbox' : 'radio'}" name="r${x.id}" data-right="${i}" ${x.right.includes(i) ? 'checked' : ''} aria-label="Answer ${i + 1} is right"></label><input class="ui-input" data-opt="${i}" value="${esc(x.opts[i])}" ${x.type === 'yes' ? 'readonly' : ''} placeholder="Answer" aria-label="Answer ${i + 1}"><span class="right">${icon('check', 'sm')}Right answer</span>${x.type === 'yes' ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-del-opt="${i}" aria-label="Remove answer ${i + 1}">${icon('x', 'sm')}</button>`}</div>`;
+const card = (x, i) => x.id !== open ? `<li class="qc ${bad[x.id] ? 'is-bad' : ''}"><button class="shut" data-open="${x.id}" aria-expanded="false"><span class="no ui-num">${i + 1}</span><span><b>${esc(x.text) || 'Question without words'}</b></span><span class="ui-small ui-muted ui-num">${x.pts} ${x.pts === 1 ? 'point' : 'points'}</span></button></li>`
+  : `<li class="qc is-open ${bad[x.id] ? 'is-bad' : ''}" data-id="${x.id}"><div class="ed">
+    <div class="ed__top"><div class="ui-field"><label class="ui-label" for="qt">Question ${i + 1}</label><textarea class="ui-textarea" id="qt" rows="2" style="min-height:64px">${esc(x.text)}</textarea></div>
+    <div class="ui-field"><label class="ui-label" for="ty">Kind</label><span class="ui-select"><select id="ty">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${k === x.type ? 'selected' : ''}>${v}</option>`).join('')}</select></span></div></div>
+    <fieldset class="opts"><legend>${x.type === 'text' ? 'Answers that count as right' : x.type === 'many' ? 'Answers. Tick all that are right' : 'Answers. Mark the right one'}</legend>${x.opts.map((_, k) => optRow(x, k)).join('')}${x.type === 'yes' ? '' : `<div><button class="ui-btn ui-btn--ghost" data-more>${icon('plus')}Add answer</button></div>`}</fieldset>
+    <p class="ui-error" id="qe" role="alert" ${bad[x.id] ? '' : 'hidden'}>${icon('alert', 'sm')}<span>${bad[x.id] || ''}</span></p>
+    ${x.why || x.showWhy ? `<div class="ui-field"><label class="ui-label" for="why">Explanation <span class="ui-label__hint">Shown after answering</span></label><textarea class="ui-textarea" id="why" rows="2" style="min-height:64px">${esc(x.why)}</textarea></div>` : `<div><button class="ui-btn ui-btn--ghost" data-why>${icon('plus')}Add explanation</button></div>`}
+    <div class="ed__foot"><label>Points <input class="ui-input ui-input--num" id="pts" inputmode="numeric" value="${x.pts}"></label>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" data-mv="-1" data-ui-tip="Move up" ${i ? '' : 'disabled'}>${icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-mv="1" data-ui-tip="Move down" ${i < Q.length - 1 ? '' : 'disabled'}>${icon('arrow-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-dup data-ui-tip="Duplicate">${icon('copy')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del data-ui-tip="Delete">${icon('trash')}</button></div></div></li>`;
+function draw(focus) { $('#cards').innerHTML = Q.map(card).join(''); $('#none').hidden = !!Q.length; $('#full').hidden = !Q.length; $('#publish').disabled = $('#try').disabled = !Q.length; sum(); if (focus) { const el = $(focus); el?.focus(); el?.closest('.qc')?.scrollIntoView({ block: 'nearest' }); } }
+const cur = () => Q.find((x) => x.id === open);
+function touched() { if (live) { live = false; $('#badge').textContent = 'Unpublished changes'; $('#badge').className = 'ui-badge ui-badge--warn'; $('#publish').textContent = 'Publish changes'; } if (bad[open] && !fault(cur())) { delete bad[open]; $('#qe').hidden = true; $('.qc.is-open').classList.remove('is-bad'); } sum(); }
+function add(type) { const x = q(type, '', type === 'yes' ? ['True', 'False'] : type === 'text' ? [''] : ['', ''], type === 'text' ? [0] : [], 1), at = Q.findIndex((y) => y.id === open); Q.splice(at < 0 ? Q.length : Q.length, 0, x); open = x.id; draw('#qt'); touched(); }
+$('#cards').addEventListener('input', (e) => { const x = cur(), t = e.target; if (t.id === 'qt') x.text = t.value; else if (t.id === 'why') x.why = t.value; else if (t.id === 'pts') x.pts = Math.min(100, Math.max(0, parseInt(t.value, 10) || 0)); else if (t.dataset.opt) x.opts[t.dataset.opt] = t.value; else return; touched(); });
+$('#cards').addEventListener('change', (e) => { const x = cur(), t = e.target; if (t.dataset.right) { const i = +t.dataset.right; x.right = x.type === 'many' ? (t.checked ? [...x.right, i] : x.right.filter((k) => k !== i)) : [i]; touched(); }
+  if (t.id === 'pts') t.value = x.pts; if (t.id === 'ty') { const was = x.type; x.type = t.value; if (x.type === 'yes') { x.kept = x.opts; x.opts = ['True', 'False']; x.right = []; } else if (was === 'yes') { x.opts = x.kept || ['', '']; x.right = []; } if (x.type === 'one') x.right = x.right.slice(0, 1); if (x.type === 'text') x.right = x.opts.map((_, i) => i); delete bad[x.id]; draw('#ty'); touched(); } });
+$('#cards').addEventListener('keydown', (e) => { const i = e.target.dataset.opt, x = cur(); if (i === undefined || x.type === 'yes') return; if (e.key === 'Enter') { e.preventDefault(); if (+i < x.opts.length - 1) $(`[data-opt="${+i + 1}"]`).focus(); else $('[data-more]').click(); } if (e.key === 'Backspace' && !e.target.value && x.opts.length > 1) { e.preventDefault(); drop(+i); } });
+function drop(i) { const x = cur(); x.opts.splice(i, 1); x.right = x.right.filter((k) => k !== i).map((k) => (k > i ? k - 1 : k)); draw(`[data-opt="${Math.max(0, i - 1)}"]`); touched(); }
+$('#cards').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, x = cur(), at = Q.indexOf(x);
+  if (d.open) { open = +d.open; draw('#qt'); } else if ('more' in d) { x.opts.push(''); if (x.type === 'text') x.right.push(x.opts.length - 1); draw(`[data-opt="${x.opts.length - 1}"]`); } else if (d.delOpt) { drop(+d.delOpt); } else if ('why' in d) { x.showWhy = true; draw('#why'); }
+  else if (d.mv) { Q.splice(at, 1); Q.splice(at + +d.mv, 0, x); draw(`[data-mv="${d.mv}"]:not(:disabled), [data-mv]:not(:disabled)`); ui.say(`Now question ${at + 1 + +d.mv}`); touched(); }
+  else if ('dup' in d) { const c = { ...structuredClone(x), id: ++n }; Q.splice(at + 1, 0, c); open = c.id; draw('#qt'); touched(); }
+  else if ('del' in d) { Q.splice(at, 1); open = Q[Math.min(at, Q.length - 1)]?.id; draw(Q.length ? '#qt' : '#first'); ui.toast('Question deleted', { action: 'Undo', onAction() { Q.splice(at, 0, x); open = x.id; draw('#qt'); } }); } });
+$$('[data-add]').forEach((b) => b.onclick = () => { ui.hide($('#kinds')); setTimeout(() => add(b.dataset.add)); }); $('#first').onclick = () => add('one');
+$('#pass').addEventListener('input', sum); $('#pass').addEventListener('change', () => { $('#pass').value = pass(); sum(); });
+$('#publish').onclick = () => { bad = {}; Q.forEach((x) => { const f = fault(x); if (f) bad[x.id] = f; }); const f = Q.find((x) => bad[x.id]); if (f) { open = f.id; draw(!f.text.trim() ? '#qt' : '[data-right], [data-opt]'); const c = Object.keys(bad).length; if (c > 1) ui.toast(`${c} questions are not finished`, { kind: 'bad' }); return; } live = true; draw(); $('#badge').textContent = 'Published'; $('#badge').className = 'ui-badge ui-badge--good'; $('#publish').textContent = 'Publish'; ui.toast('Published. Staff can take the quiz now.', { kind: 'good' }); };
+$('#try').onclick = () => { $('#res').innerHTML = ''; $('#pvf').innerHTML = Q.map((x, i) => `<fieldset><legend>${i + 1}. ${esc(x.text)}</legend><div class="ui-stack ui-stack--sm">${x.type === 'text' ? `<input class="ui-input" name="p${x.id}" aria-label="Your answer" style="max-width:240px">` : x.opts.map((o, k) => `<label class="ui-choice"><input class="${x.type === 'many' ? 'ui-check' : 'ui-radio'}" type="${x.type === 'many' ? 'checkbox' : 'radio'}" name="p${x.id}" value="${k}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`).join(''); ui.open('pv'); };
+$('#pvf').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target); const got = Q.reduce((s, x) => { const a = f.getAll('p' + x.id); const ok = x.type === 'text' ? x.opts.some((o) => o.trim() && o.trim().toLowerCase() === String(a[0]).trim().toLowerCase()) : a.length === x.right.length && a.every((v) => x.right.includes(+v)); return s + (ok ? x.pts : 0); }, 0), ok = got >= need(); $('#res').innerHTML = `<div class="ui-alert ui-alert--${ok ? 'good' : 'warn'}" style="margin-bottom:20px">${icon(ok ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${ok ? 'Passed' : 'Not passed'}: ${got} of ${total()} points</p><p>${need()} are needed.</p></div></div>`; $('#res').scrollIntoView({ block: 'nearest' }); };
+if (ui.state === 'empty') { Q = []; $('h1').textContent = 'New quiz'; } if (ui.state === 'no-right-answer') Q[1].right = [];
+draw(); if (ui.state === 'no-right-answer') $('#publish').click(); if (ui.state === 'short-answer') { open = 4; draw(); } if (ui.state === 'preview') addEventListener('load', () => $('#try').click());
+</script>
+</body>
+</html>

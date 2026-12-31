@@ -78,3 +78,4 @@ The list is closed. Next stands above previous, both full width.
 - [Related articles at the end](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/related-articles.md): Three cards after the last line of an article, each with the reason why it is there.
 - [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
 - [Article with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/article-with-sidebar.md) in Article and blog post pages: A side column shows the series, related articles, a sign-up and the author.
+- Alternative to [Author page with a start-here list](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-page-with-start-here.md) in Author pages: Three pieces chosen by the writer stand first, each with whom it is for. The newest follow.

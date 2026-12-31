@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccine card with a code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 880px; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; }
+.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; }
+.card { display: grid; gap: var(--sp-4); justify-items: center; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: 16px; text-align: center; background: var(--surface); }
+.card h2 { margin: 0; font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.card .ok { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .ok .ui-icon { color: var(--good); flex: none; } .no .ui-icon { color: var(--bad); }
+.qr { width: min(100%, 240px); padding: 0; border: 0; border-radius: var(--r-md); background: none; cursor: zoom-in; display: block; } .qr svg, .big svg { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.qr__paper { fill: Canvas; } .qr__ink { fill: CanvasText; } .qr, .big { color-scheme: light; }
+.side { display: grid; gap: var(--sp-6); }
+.sees { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: var(--sp-2); } .sees ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; } .sees li { display: flex; justify-content: space-between; gap: var(--sp-4); } .sees li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.miss { grid-column: 1 / -1; max-width: 560px; display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: 16px; } .miss h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: flex; gap: 10px; } .miss h2 .ui-icon { color: var(--bad); flex: none; margin-top: 4px; }
+.big { width: min(100%, 60vh, 480px); margin: 0 auto; }
+#full .ui-dialog__body { text-align: center; display: grid; gap: var(--sp-3); }
+@media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--sp-5) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1 class="h1">Vaccine card</h1><span class="ui-segment" role="group" aria-label="Whose card" id="kids"><button data-value="daniel">Daniel</button><button data-value="mia">Mia</button></span></div>
+  <div id="view" style="display:contents"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="full" aria-labelledby="f-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="f-t">Daniel Okafor</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="big" id="big"></div><p class="p">Hold it up to their camera</p></div></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const say = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const CLINIC = 'Harbour Family Practice', NURSE = 'Tomas Reyes, nurse';
+const CHILD = { name: 'Mia Okafor', first: 'Mia', born: '2022-08-14', age: '4 years old' };
+/* An invented schedule, close to what many countries do. A real product takes the one of its country. */
+const AGES = [
+  { id: 'birth', name: 'Birth', due: '2022-08-14', given: '2022-08-14', by: 'Northside Hospital', arm: 'Left leg' },
+  { id: 'm2', name: '2 months', due: '2022-10-14', given: '2022-10-17' }, { id: 'm4', name: '4 months', due: '2022-12-14', given: '2022-12-19' },
+  { id: 'm6', name: '6 months', due: '2023-02-14', given: '2023-02-20' }, { id: 'm12', name: '12 months', due: '2023-08-14', given: '2023-08-21' },
+  { id: 'm18', name: '18 months', due: '2024-02-14', given: '2024-02-26' }, { id: 'y4', name: '4 years', due: '2026-08-14' },
+  { id: 'y12', name: '12 years', due: '2034-08-14' }, { id: 'y14', name: '14 years', due: '2036-08-14' }];
+const AGE = Object.fromEntries(AGES.map((a) => [a.id, a]));
+const VACCINES = [
+  { id: 'boost', name: 'Booster', guards: 'Diphtheria, tetanus, whooping cough, polio', at: ['m18', 'y4', 'y12'] },
+  { id: 'six', name: '6-in-1', guards: 'Diphtheria, tetanus, whooping cough, polio, hepatitis B, Hib', at: ['m2', 'm4', 'm6'] },
+  { id: 'mmr', name: 'MMR', guards: 'Measles, mumps, rubella', at: ['m12', 'm18'] },
+  { id: 'pneu', name: 'Pneumococcal', guards: 'Pneumonia, blood infection', at: ['m2', 'm4', 'm12'] },
+  { id: 'rota', name: 'Rotavirus', guards: 'Severe diarrhoea in babies', at: ['m2', 'm4'] },
+  { id: 'hepb', name: 'Hepatitis B', guards: 'Hepatitis B, first dose', at: ['birth'] },
+  { id: 'chick', name: 'Chickenpox', guards: 'Chickenpox', at: ['m18'] },
+  { id: 'men', name: 'Meningococcal', guards: 'Meningitis, blood infection', at: ['m12', 'y14'] },
+  { id: 'hpv', name: 'HPV', guards: 'Cancers caused by HPV', at: ['y12'] }];
+const batch = (v, age) => (v.id.slice(0, 2) + (AGES.findIndex((a) => a.id === age) * 1373 + v.name.length * 217 + 4021)).toUpperCase();
+/* Book a time: the same small dialog wherever something is due. */
+const TIMES = [['2027-01-05', '4:40 pm'], ['2027-01-06', '9:20 am'], ['2027-01-09', '10:00 am']];
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+function bookDialog(what, done) {
+  $('book')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="bk-t"><button class="ui-sheet__grip" type="button"></button>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-t">Book ${esc(what)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time">${TIMES.map(([d, t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="bk" value="${i}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${day(d)}, ${t}</span><span class="ui-small ui-muted">${NURSE}. 15 minutes</span></span></label>`).join('')}</div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bk-go">Book this time</button></div></dialog>`);
+  $('bk-go').onclick = () => { const [d, t] = TIMES[document.querySelector('[name=bk]:checked').value]; ui.close('book'); done(`${day(d)}, ${t}`); };
+  ui.open('book');
+}
+
+/* ---- this option ---- */
+const CODES = ['0000000000000000000000000000000/0111111101011001111100011111110/0100000101011100000011010000010/0101110101011100110001010111010/0101110100010100011011010111010/0101110101001101000011010111010/0100000100100100011100010000010/0111111101010101010101011111110/0000000000001010010101000000000/0100111111101110101011100101110/0101011011001110110110001101100/0101010100001010101100110001000/0110101011101010101001101110010/0111010111101010010010111000010/0110101011000011011100011111110/0010001111000110010011001101010/0111001010001100000010001101010/0100110100111101110011001010000/0110100011111011001011000101100/0111010110000100111111101110010/0111001001100001110101000011000/0110101101100011101011111111100/0000000001100101011101000110000/0111111101101101011011010110000/0100000101001001101111000100110/0101110101101111000011111110000/0101110101001000100110100000100/0101110100110100110010101101110/0100000100101001010010011011010/0111111101101001100111001100000/0000000000000000000000000000000', '0000000000000000000000000000000/0111111100001110000111011111110/0100000100010111100000010000010/0101110101010001000011010111010/0101110101001011111010010111010/0101110101101000001010010111010/0100000101011000110100010000010/0111111101010101010101011111110/0000000001111001100110000000000/0101111100101111011001011111000/0111100010110110000111111100010/0001011100101101110101111000000/0011101011100100000001010110100/0100010101100111001001100011000/0101110011010110111111111100010/0001100100100001110001011111000/0011100000110000000011111100100/0000011100110000111010000011000/0100010000001010000011111101010/0100100100011011100100110101000/0100101001000010010110100000100/0100111101111101101001111101110/0000000001010100111101000111110/0111111100101100110011010111000/0100000101110001010111000100100/0101110101010100111001111101110/0101110101100111000101000011110/0101110101000001110000111111100/0100000100010000010011101010100/0111111101011010001110000101000/0000000000000000000000000000000'], S = ui.state;
+const KID = { name: 'Daniel Okafor', born: '2019-05-03' }, GIVEN = [['Booster', '2023-05-15'], ['MMR, 2 doses', '2020-11-16'], ['Chickenpox', '2020-11-16'], ['Meningococcal', '2020-05-11'], ['6-in-1, 3 doses', '2019-11-11']];
+let kid = S === 'vaccine-missing' ? 'mia' : 'daniel', full = S === 'all-dates-shared', until = S === 'expired' ? '2026-12-01' : '2027-06-28';
+/* the code: always dark on white, whatever the theme, or cameras cannot read it */
+const code = () => { const r = CODES[full ? 1 : 0].split('/'), n = r.length; let d = ''; r.forEach((row, y) => [...row].forEach((c, x) => { if (c === '1') d += `M${x + 1} ${y + 1}h1v1h-1z`; })); return `<svg viewBox="0 0 ${n + 2} ${n + 2}" shape-rendering="crispEdges" role="img" aria-label="Code for ${KID.name}"><rect class="qr__paper" width="${n + 2}" height="${n + 2}"/><path class="qr__ink" d="${d}"/></svg>`; };
+const sees = () => `<p class="quiet">Whoever scans it sees</p><p class="p"><b>${KID.name}</b>, born ${say(KID.born)}<br>Up to date for his age, checked 28 Dec 2026</p>${full ? `<ul>${GIVEN.map(([n, d]) => `<li><span>${n}</span><span>${say(d)}</span></li>`).join('')}</ul>` : ''}`;
+function draw() {
+  const old = until < TODAY;
+  document.querySelectorAll('#kids button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kid));
+  if (kid === 'mia') { $('view').innerHTML = `<section class="miss"><h2>${icon('alert')}Mia needs her booster first</h2><p class="p">It was due on 14 August, when she turned 4. Her card is ready as soon as it is recorded.</p><div class="acts"><button class="ui-btn ui-btn--primary" data-book>Book a time</button><button class="ui-btn" data-letter>Show what she has had</button></div><div id="had" hidden><ul class="ui-list ui-list--flush">${VACCINES.filter((v) => AGE[v.at[0]].given).map((v) => { const g = v.at.filter((a) => AGE[a].given); return `<li class="ui-list__row"><span class="ui-list__main">${v.name}</span><span class="ui-list__end ui-num ui-muted">${say(AGE[g[g.length - 1]].given)}</span></li>`; }).join('')}</ul></div></section>`; return; }
+  $('view').innerHTML = `<article class="card" aria-label="Card">
+      <div><h2>${KID.name}</h2><p class="quiet">Born ${say(KID.born)}</p></div>
+      ${old ? `<p class="p ok no">${icon('alert')}Ended on ${say(until)}</p><p class="p ui-muted">His vaccines are fine. Only the code is old.</p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-new>Get a new code</button>`
+    : `<p class="p ok">${icon('check-circle')}Vaccines up to date</p><button class="qr" data-full aria-label="Show the code full screen">${code()}</button><p class="quiet">Valid until ${say(until)}</p>`}</article>
+    ${old ? '' : `<div class="side"><fieldset class="ui-choices"><legend>What the code shows</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="0" ${full ? '' : 'checked'}><span class="ui-choice__text"><span>Only “up to date”</span><span class="ui-small ui-muted">Enough for schools and childcare</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="1" ${full ? 'checked' : ''}><span class="ui-choice__text"><span>Every vaccine with its date</span><span class="ui-small ui-muted">For a new doctor or travel</span></span></label></fieldset>
+      <div class="sees" id="sees">${sees()}</div>
+      <div class="acts"><button class="ui-btn ui-btn--primary" data-send>Send to school</button><button class="ui-btn" data-print>${icon('printer')}Print</button></div></div>`}`;
+}
+draw();
+$('kids').addEventListener('ui:change', (e) => { kid = e.detail.value; draw(); });
+$('view').addEventListener('change', (e) => { if (e.target.name !== 'w') return; full = e.target.value === '1'; document.querySelector('.qr').innerHTML = code(); $('sees').innerHTML = sees(); ui.say(full ? 'The code now shows every vaccine' : 'The code now shows only up to date'); });
+$('view').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if ('full' in b.dataset) { $('big').innerHTML = code(); ui.open('full'); }
+  if ('new' in b.dataset) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { until = '2027-06-28'; draw(); ui.say('New code, valid until 28 June 2027'); document.querySelector('.qr').focus(); }, 600); }
+  if ('send' in b.dataset) ui.open('send'); if ('print' in b.dataset) ui.toast('Card sent to the printer');
+  if ('letter' in b.dataset) { const h = $('had'); h.hidden = !h.hidden; b.textContent = h.hidden ? 'Show what she has had' : 'Hide the list'; b.setAttribute('aria-expanded', !h.hidden); }
+  if ('book' in b.dataset) bookDialog('the booster', (t) => { ui.toast(`Booked for ${t}`); document.querySelector('.miss .p').textContent = `Booked for ${t}. Her card is ready as soon as the booster is recorded.`; b.textContent = 'Change time'; b.classList.remove('ui-btn--primary'); }); });
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="send" aria-labelledby="s-t"><button class="ui-sheet__grip" type="button"></button><form id="sf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="s-t">Send Daniel’s card</h2></div><div class="ui-dialog__body form"><div class="ui-field"><label class="ui-label" for="s-m">School’s email</label><input class="ui-input" id="s-m" type="email" value="office@bellbird.example" autofocus aria-describedby="s-e"><p class="ui-error" id="s-e" hidden>${icon('alert', 'sm')}<span>Write a whole address, such as office@school.example</span></p></div><p class="quiet" id="s-w"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send card</button></div></form></dialog>`);
+$('send').addEventListener('ui:open', () => { $('s-w').textContent = full ? 'They will see every vaccine with its date.' : 'They will see only that he is up to date.'; });
+$('sf').onsubmit = (e) => { e.preventDefault(); const v = $('s-m').value.trim(), ok = /^\S+@\S+\.\S+$/.test(v); $('s-e').hidden = ok; ok ? $('s-m').removeAttribute('aria-invalid') : $('s-m').setAttribute('aria-invalid', 'true'); if (!ok) return $('s-m').focus(); ui.close('send'); ui.toast(`Card sent to ${v}`); };
+if (S === 'full-screen') addEventListener('load', () => { $('big').innerHTML = code(); ui.open('full'); });
+</script>
+</body>
+</html>

@@ -79,3 +79,4 @@ Both the box and the menu come up from the bottom. Rows are 48 px high.
 - [Star and a Favourites group in the sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites/star-to-sidebar.md): Press the star beside a title, and the page stands under Favourites in the sidebar.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - [Named collections](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/named-collections.md) in Saved items and wish list pages: Saved things sit in lists you name, each shown as a card with four pictures.
+- Alternative to [Reading list with tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/reading-list-with-tags.md) in Read later and saved things: Subjects on the left, saved articles on the right. An article can stand under several.

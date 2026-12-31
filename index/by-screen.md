@@ -58,6 +58,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - report-library-pages (reports page; reporting page): report-builders, financial-reports, search-boxes, data-tables, permissions, share-dialogs
 - form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views
 - analytics-screen (report explorer; conversion funnel): analytics-report-pages, dashboards, trend-charts, bar-share-charts, stat-tiles, date-ranges, table-filters, report-builders
+- stock-dashboards (inventory dashboard; low stock report): stock-control, trend-charts, stat-tiles, collection-editors
+- subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
 
 ## Marketing pages
 
@@ -122,7 +124,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
+- author-pages (writer page; contributor page): avatars, social-posts
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
+- glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes
 
 ## Forms
 
@@ -153,6 +157,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 - gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
+- recipe-pages (cooking page; cook mode): number-fields, tabs
 
 ## CRM and support
 
@@ -204,3 +209,4 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - people-directories (Staff directories and org charts; employee directory): list-and-detail, avatars, search-boxes, table-filters, stacked-lists, description-lists, trees-reordering, leave
 - job-board-pages (careers page; open positions): list-and-detail, table-filters, stacked-lists, multi-step-forms, form-validation, hiring
 - hr-screen (HR dashboard; HR portal): leave, rosters, people-directories, approvals, time-tracking, attention-insights, setup-checklists, permissions
+- candidate-pages (Candidates and job offers; applicant profile): hiring, signature-requests, signature-fields, event-editors, comments

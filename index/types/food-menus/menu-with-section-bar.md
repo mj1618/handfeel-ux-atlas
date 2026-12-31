@@ -87,3 +87,4 @@ One column of rows with an 88 px picture. The bar scrolls sideways and is cut of
 - [Menu with sticky categories](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/menu-with-sticky-categories.md) in Product lists and shop filters: Everything on one page in groups. A bar of group names stays on top and jumps.
 - [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md): Let people move between the pages of a product and see where they are.
 - Alternative to [One-page printed menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/printed-menu-sheet.md): The whole menu on one sheet without pictures, in columns, quick to read and to print.
+- Alternative to [Menu editor with sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/menu-editor-with-sections.md) in Food delivery and menu editing: Sections at the left, dishes at the right: drag them, type a price, switch one off for today.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parental controls with a card per child</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1080px; margin-inline: auto; width: 100%; }
+  .kids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); align-items: stretch; }
+  .kid { display: grid; gap: var(--sp-4); align-content: start; grid-template-rows: auto auto 1fr auto; padding: var(--sp-5); }
+  .kid h2 { font-size: var(--fs-16); line-height: 24px; } .kid .ui-person { gap: var(--sp-3); }
+  .left b { display: block; font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .left .ui-progress { margin-top: var(--sp-3); }
+  .ask { display: grid; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-md); background: var(--wash-accent); align-self: start; } .ask .ui-row { flex-wrap: wrap; }
+  .acts { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-self: end; } .acts > * { flex: 1; }
+  .detail { max-width: 720px; display: grid; gap: var(--sp-6); } .rows { display: grid; }
+  .r { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: var(--sp-5); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .r:last-child { border-bottom: 1px solid var(--line); } .r h3 { font-size: var(--fs-14); line-height: 20px; }
+  .r .ui-stepper { justify-self: start; } .r output { font-variant-numeric: tabular-nums; min-width: 88px; text-align: center; font-weight: var(--fw-medium); } .step { display: flex; align-items: center; justify-content: space-between; }
+  @media (max-width: 860px) { .kids { grid-template-columns: minmax(0, 1fr); } .kid { gap: var(--sp-3); padding: var(--sp-4); } }
+  @media (max-width: 560px) { .r { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="page"></main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state;
+const hm = m => { const h = Math.floor(m / 60), r = m % 60; return [h && `${h} h`, (r || !h) && `${r} min`].filter(Boolean).join(' '); };
+let K = [
+  { id: 'leo', n: 'Leo', age: 11, c: 1, max: 120, used: 120, ask: 30, rate: 12, buy: 'ask', who: 'ok', bed: '9 pm' },
+  { id: 'mia', n: 'Mia', age: 7, c: 2, max: 90, used: 20, rate: 8, buy: 'no', who: 'family', bed: '8 pm' },
+  { id: 'ava', n: 'Ava', age: 15, c: 5, max: 180, used: 125, rate: 15, buy: '20', who: 'friends', bed: '10 pm' }
+];
+if (S === 'nobody-asks') { K[0].ask = 0; K[0].used = 85; }
+if (S === 'paused') { K[0].ask = 0; K.forEach(k => k.paused = true); }
+if (S === 'offline') { K[0].ask = 0; K[0].used = 85; K[1].off = true; K[1].paused = true; }
+if (S === 'no-children') K = [];
+let at = S === 'child-open' ? 'leo' : null;
+const left = k => Math.max(0, k.max - k.used);
+const face = k => `<span class="ui-person"><span class="ui-avatar ui-avatar--lg ui-avatar--${k.c}" aria-hidden="true">${k.n[0]}</span><span class="ui-two"><h2>${k.n}</h2><small>${k.age} years</small></span></span>`;
+const big = k => k.paused ? ['Paused', k.off ? 'Waiting: the tablet is offline. It pauses when it connects.' : 'Calls to you still work.'] : !k.max ? [hm(k.used), `today. No daily limit, off at ${k.bed}.`] : left(k) ? [`${hm(left(k))} left`, `${hm(k.used)} of ${hm(k.max)} used today`] : ['Time is up', `All of today’s ${hm(k.max)} used`];
+function draw() {
+  if (!K.length) return $('page').innerHTML = `<div class="ui-empty">${ui.art('people')}<h3>No children yet</h3><p>Give your child an account of their own. You decide on time, apps, spending and contacts.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="add">Add a child</button></div></div>`;
+  if (at) return detail();
+  const all = K.every(k => k.paused);
+  $('page').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Parental controls</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-do="add"><i data-ui-icon="plus"></i>Add a child</button><button class="ui-btn" data-do="all">${all ? 'Resume all' : 'Pause all'}</button></div></header>
+  <div class="kids">${K.map(k => { const b = big(k); return `<section class="ui-card kid" aria-label="${k.n}">${face(k)}<div class="left"><b>${b[0]}</b><span class="ui-muted">${b[1]}</span>${k.max && !k.paused ? `<progress class="ui-progress ui-progress--thick" max="${k.max}" value="${k.used}" aria-label="Time used by ${k.n}"></progress>` : ''}</div>${k.ask ? `<div class="ask"><p><b>${k.n} asks for ${k.ask} more minutes</b><br>Block Builder. “One more level”</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do="give" data-k="${k.id}">Give ${k.ask} minutes</button><button class="ui-btn" data-do="no" data-k="${k.id}">Not today</button></div></div>` : '<span></span>'}<div class="acts"><button class="ui-btn" data-do="pause" data-k="${k.id}" aria-label="${k.paused ? 'Resume' : 'Pause'} ${k.n}">${ui.icon(k.paused ? 'play' : 'pause', 'sm')}${k.paused ? 'Resume' : 'Pause'}</button><button class="ui-btn" data-do="open" data-k="${k.id}" aria-label="Limits for ${k.n}">Limits</button></div></section>`; }).join('')}</div>`;
+}
+const sel = (id, label, v, o) => `<span class="ui-select"><select id="${id}" aria-label="${label}">${o.map(([x, t]) => `<option value="${x}" ${String(x) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select></span>`;
+const BUY = [['no', 'Not possible'], ['ask', 'Ask me each time'], ['20', 'Up to $20 a month'], ['50', 'Up to $50 a month']], WHO = [['family', 'Family only'], ['ok', 'People I approve'], ['friends', 'Friends'], ['any', 'Anyone']], RATE = [[6, 'Rated up to 6'], [8, 'Rated up to 8'], [12, 'Rated up to 12'], [15, 'Rated up to 15'], [17, 'Everything']];
+function detail() {
+  const k = K.find(x => x.id === at), row = (h, p, c) => `<div class="r"><div><h3>${h}</h3><p class="ui-small ui-muted">${p}</p></div>${c}</div>`;
+  $('page').innerHTML = `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-do="back">Parental controls</a></li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" id="h">Limits for ${k.n}</h1></div></header><div class="detail"><div class="rows">
+  ${row('Time', 'Games, videos and the web. Calls and reading are not counted.', `<div class="step"><button class="ui-btn ui-btn--icon" id="less" aria-label="15 minutes less">${ui.icon('minus', 'sm')}</button><output id="max" aria-live="polite">${k.max ? hm(k.max) + ' a day' : 'No limit'}</output><button class="ui-btn ui-btn--icon" id="more" aria-label="15 minutes more">${ui.icon('plus', 'sm')}</button></div>`)}
+  ${row('Bedtime', 'The devices turn off then, until 7 am.', sel('bed', 'Bedtime', k.bed, ['7 pm', '8 pm', '8:30 pm', '9 pm', '10 pm', '11 pm'].map(x => [x, x])))}
+  ${row('Apps, films and games', 'Anything rated higher does not open.', sel('rate', 'Apps, films and games', k.rate, RATE))}
+  ${row('Spending', 'Apps and things inside apps.', sel('buy', 'Spending', k.buy, BUY))}
+  ${row('Contacts', 'Who can call and write.', sel('who', 'Contacts', k.who, WHO))}</div></div>`;
+  const set = (d, words, undo) => { const was = { ...k }; Object.assign(k, d); ui.toast(words, { action: 'Undo', onAction() { Object.assign(k, was); if (at === k.id) detail(); } }); };
+  const step = d => { let m = Math.max(15, (k.max || 375) + d); if (m > 360) m = 0; if (m === k.max) return; const t = m ? hm(m) + ' a day' : 'No limit'; set({ max: m }, `${k.n}: ${t}`); $('max').textContent = t; };
+  $('less').onclick = () => step(-15); $('more').onclick = () => step(15);
+  for (const id of ['bed', 'rate', 'buy', 'who']) $(id).onchange = e => set({ [id]: e.target.value }, `${k.n}: ${e.target.selectedOptions[0].text}`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const { do: d, k: id } = b.dataset, k = K.find(x => x.id === id); e.preventDefault();
+  const again = q => { draw(); document.querySelector(q)?.focus(); }, undo = (was) => ({ action: 'Undo', onAction() { K = was; draw(); } }), was = K.map(x => ({ ...x }));
+  if (d === 'add') return ui.toast('The child account set-up opens here');
+  if (d === 'open') { at = id; draw(); $('h').focus(); scrollTo(0, 0); }
+  if (d === 'back') { const w = at; at = null; again(`[data-do=open][data-k=${w}]`); }
+  if (d === 'pause') { k.paused = !k.paused; if (!k.paused) k.off = false; again(`[data-do=pause][data-k=${id}]`); ui.toast(k.paused ? `${k.n}’s devices are paused` : `${k.n} can go on`, undo(was)); }
+  if (d === 'all') { const v = !K.every(x => x.paused); K.forEach(x => x.paused = v); again('[data-do=all]'); ui.toast(v ? 'All devices are paused' : 'Everybody can go on', undo(was)); }
+  if (d === 'give') { k.max += k.ask; const n = k.ask; k.ask = 0; again(`[data-do=pause][data-k=${id}]`); ui.toast(`${k.n} has ${n} more minutes, today only`, undo(was)); }
+  if (d === 'no') { k.ask = 0; again(`[data-do=pause][data-k=${id}]`); ui.toast(`${k.n} is told: not today`, undo(was)); }
+});
+draw();
+</script>
+</body>
+</html>

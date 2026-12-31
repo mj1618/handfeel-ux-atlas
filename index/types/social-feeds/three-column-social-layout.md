@@ -85,7 +85,7 @@ The left column becomes a tab bar: Home, Groups, Events, Saved. The right column
 - [Team activity feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/team-activity-feed.md) in App home pages: Shows what your colleagues changed since your last visit, by project.
 - Alternative to [Feed with topic chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds/topic-chips.md): A row of topics on top; press one and the feed shows only that.
 - Alternative to [Group page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups/group-page-with-tabs.md) in Groups and followers: The group’s name and Join on top; posts, events, members and rules each in a tab.
-- Alternative to [Community spaces with chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.
+- Alternative to [Who to follow, beside the feed](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/who-to-follow-beside-the-feed.md) in Author pages: Three people in a small box beside the feed: name, reason, Follow, and a button for others.
 
 ## Tested by agents, not by people
 

@@ -85,3 +85,4 @@ The list fills the screen and a chat opens over it. A swipe to the right on a ro
 - [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
 - [Remind me menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders/remind-me.md) in Reminders and appointment reminders: Press the bell on a task or message and pick later today, tomorrow or next week.
 - Alternative to [New messages line and jump button](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-actions/new-messages-line.md): A line shows where you stopped reading, and a button counts what is still below.
+- Alternative to [Message with a reminder](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/remind-me-about-message.md) in Read later and saved things: Press the bell on a message, choose a time, and it comes back then with Done and Later.

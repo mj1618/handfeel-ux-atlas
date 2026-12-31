@@ -83,3 +83,4 @@ Nobody can scan their own screen: put Open the app first, and the code behind Us
 - [Device code: type a code from a TV or terminal](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation/code-from-another-device.md) in Allow an app to use your account (OAuth consent): The TV shows a short code; type it here, compare, then allow.
 - [QR code with link](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/qr-code.md): A square code a phone camera opens, with the same link written below.
 - [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.
+- Alternative to [Vaccine card with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccine-card-with-code.md) in Vaccinations and allergies: A card to show at the door. The code proves it, and you choose how much it tells.

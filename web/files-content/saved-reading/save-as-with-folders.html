@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save as window with folders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .doc { padding: var(--sp-5) var(--sp-6) var(--sp-16); } .doc > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); max-width: 760px; margin: 0 auto var(--sp-5); } .doc h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .doc header p { margin: 0; }
+  .doc .ui-paper { max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: var(--sp-10); } .doc .ui-paper p { max-width: 36em; }
+  .same { margin-top: var(--sp-2); }
+  @media (max-width: 760px) { .doc { padding: var(--sp-4); } .doc .ui-paper { padding: var(--sp-5); } }
+
+  #dlg .ui-dialog__body { padding: 0; } .br { display: grid; grid-template-columns: 200px minmax(0, 1fr); height: min(380px, 48vh); border-block: 1px solid var(--line); }
+  .pl { padding: var(--sp-3) var(--sp-2); border-right: 1px solid var(--line); overflow-y: auto; } .pl p { margin: var(--sp-2) var(--sp-2) var(--sp-1); font-size: var(--fs-12); color: var(--text-muted); } .pl button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 34px; padding: 0 var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .pl button:hover { background: var(--wash-1); } .pl button[aria-current] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+  .in { display: flex; flex-direction: column; min-width: 0; } .in > header { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); } .in h3 { margin: 0; flex: 1; min-width: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .ls { flex: 1; margin: 0; padding: var(--sp-1); list-style: none; overflow-y: auto; } .it { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; width: 100%; min-height: 36px; padding: 4px var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .it:hover { background: var(--wash-1); } .it:focus-visible { outline-offset: -2px; } .it.is-file { color: var(--text-muted); } .it span { overflow-wrap: anywhere; } .it small { font-size: var(--fs-13); color: var(--text-muted); }
+  .nothing { padding: var(--sp-8); text-align: center; color: var(--text-muted); } .nf { display: flex; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); } .nf .ui-input { flex: 1; min-width: 0; }
+  .what { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) var(--sp-5); } .what .wide { grid-column: 1 / -1; } #fail { margin: var(--sp-4) var(--sp-5) 0; }
+  @media (max-width: 760px) { .br { grid-template-columns: minmax(0, 1fr); height: 40vh; } .pl { display: none; } .what { grid-template-columns: minmax(0, 1fr); padding: var(--sp-3) var(--sp-4); } .it { min-height: 48px; } .it small { display: none; } }
+</style>
+</head>
+<body>
+<main class="doc" id="page"><header><div><h1 id="docname">Untitled quote</h1><p class="ui-small ui-muted" id="docstate">Not saved yet</p></div><button class="ui-btn ui-btn--primary" id="open">Save as</button></header>
+  <article class="ui-paper"><h2 class="ui-title">Quote Q-118</h2><p>For Bellbird Primary School, 28 December 2026</p><dl class="ui-dl"><dt>24 classroom chairs</dt><dd class="ui-num">$2,136.00</dd><dt>6 folding tables</dt><dd class="ui-num">$1,314.00</dd><dt>Delivery on 14 January</dt><dd class="ui-num">$112.00</dd></dl><p>Prices include GST and hold until 31 January 2027.</p></article></main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="dlg"><form id="form" novalidate autocomplete="off"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save as</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-alert ui-alert--bad" id="fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Not saved: your storage is full</p><p>This file needs 2 MB. Delete something, or save it on this computer.</p></div></div>
+    <div class="what"><div class="ui-field"><label class="ui-label" for="fname">Name</label><div class="ui-control"><input class="ui-input" id="fname" autofocus maxlength="120" aria-describedby="fname-e"><span class="ui-control__affix" id="ext">.pdf</span></div></div><div class="ui-field"><label class="ui-label" for="fmt">Format</label><span class="ui-select"><select id="fmt"></select></span></div><p class="ui-error wide" id="fname-e" role="status" hidden></p></div>
+    <div class="br"><nav class="pl" id="places" aria-label="Places"></nav><section class="in" aria-labelledby="fold"><header><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" id="up"><i data-ui-icon="arrow-left"></i></button><h3 id="fold" aria-live="polite"></h3><button class="ui-btn ui-btn--sm" type="button" id="mk"><i data-ui-icon="folder-plus"></i>New folder</button></header><div class="nf" id="nf" hidden><input class="ui-input ui-input--sm" id="nfn" aria-label="Name of the new folder" maxlength="60"><button class="ui-btn ui-btn--sm" type="button" id="nfa">Create</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" id="nfx">Cancel</button></div><ul class="ls" id="ls"></ul></section></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn" type="button" id="both" hidden>Keep both</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const kinds = { pdf: ['PDF', 'For sending. Looks the same everywhere.'], docx: ['Word document', 'For somebody who has to change it.'], txt: ['Plain text', 'Words only. Prices lose their columns.'] };
+// Folders with what is in them: name, day, who
+const tree = {
+  'My files': { sub: ['Contracts', 'Letters', 'Quotes'], files: [['Year end checklist.docx', '22 December', 'You']] },
+  Contracts: { up: 'My files', sub: [], files: [['Lease Fitzroy.pdf', '3 March', 'You']] },
+  Letters: { up: 'My files', sub: [], files: [] },
+  Quotes: { up: 'My files', sub: ['2025'], files: [['Quote Q-118 Bellbird Primary School.docx', '14 December', 'You'], ['Quote Q-117 Okafor and Daughters.pdf', '11 December', 'Malik Osei'], ['Quote Q-116 Pell Rowe.pdf', '2 December', 'You'], ['Quote Q-115 Fitzroy Community Hall, second version with folding tables.pdf', '27 November', 'You']] },
+  2025: { up: 'Quotes', sub: [], files: [['Quote Q-074 Bellbird Primary School.pdf', '9 December 2025', 'You']] },
+  'Shared with the team': { sub: ['Price lists', 'Policies'], files: [] },
+  'Price lists': { up: 'Shared with the team', sub: [], files: [['Price list 2027.pdf', '18 December', 'Malik Osei']] },
+  Policies: { up: 'Shared with the team', sub: [], locked: 'Only Hana Sato can add files here', files: [['Returns.pdf', '1 July', 'Hana Sato']] },
+};
+const has = (folder, file) => tree[folder]?.files.find(([n]) => n.toLowerCase() === file.toLowerCase());
+const free = (folder, name, ext) => { let k = 2; while (has(folder, name + ' ' + k + '.' + ext)) k++; return name + ' ' + k; };
+const clean = (v) => v.trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\.(pdf|docx|txt)$/i, '');
+const FIRST = 'Quote Q-118 Bellbird Primary School';
+let saving = false;
+function saved(folder, file) { tree[folder].files = [[file, '28 December', 'You'], ...tree[folder].files.filter(([n]) => n !== file)]; $('docname').textContent = file; $('docstate').textContent = 'Saved in ' + folder; ui.toast('Saved in ' + folder, { action: 'Copy link', onAction: () => ui.toast('Link copied') }); }
+
+$('fmt').innerHTML = Object.entries(kinds).map(([k, [n]]) => '<option value="' + k + '">' + n + '</option>').join('');
+let folder = 'Quotes';
+const err = (t) => { $('fname-e').hidden = !t; $('fname-e').innerHTML = t ? ui.icon('alert', 'sm') + '<span>' + t + '</span>' : ''; };
+function look() { const ext = $('fmt').value, name = clean($('fname').value), twin = has(folder, name + '.' + ext), no = tree[folder].locked; $('ext').textContent = '.' + ext; err(no ? no + '. Choose another folder.' : twin ? 'This folder already has a file with that name, saved ' + twin[1] + (twin[2] === 'You' ? ' by you' : ' by ' + twin[2]) : ''); (twin && !no) ? $('fname').setAttribute('aria-invalid', 'true') : $('fname').removeAttribute('aria-invalid');
+  const t = twin && !no; $('both').hidden = !t; $('both').className = 'ui-btn ui-btn--primary'; $('save').textContent = t ? 'Replace' : 'Save in ' + folder; $('save').className = 'ui-btn ui-btn--wrap ' + (t ? 'ui-btn--danger-quiet' : 'ui-btn--primary'); $('save').setAttribute('aria-disabled', !!no); $('mk').hidden = !!no; }
+function go(f, focus) { folder = f; const d = tree[f]; $('fold').textContent = (d.up ? d.up + ' / ' : '') + f; $('up').hidden = !d.up && matchMedia('(min-width: 761px)').matches; $('up').setAttribute('aria-label', 'Up to ' + (d.up ?? 'all places')); $('nf').hidden = true;
+  $('places').innerHTML = '<p>Used lately</p>' + ['Quotes', 'Price lists'].map(pl).join('') + '<p>Places</p>' + ['My files', 'Shared with the team'].map(pl).join('');
+  $('ls').innerHTML = d.sub.map((s) => '<li><button type="button" class="it" data-f="' + s + '">' + ui.icon('folder') + '<span>' + esc(s) + '</span><small>' + (tree[s].locked ? 'Cannot save here' : '') + '</small></button></li>').join('') + d.files.map(([n, w]) => '<li><button type="button" class="it is-file" data-n="' + esc(n) + '" aria-label="Use the name ' + esc(n) + '">' + ui.icon('file') + '<span>' + esc(n) + '</span><small>' + w + '</small></button></li>').join('') || '<li class="nothing">Nothing in this folder yet</li>'; look(); if (focus) ($('ls').querySelector('button') ?? ($('up').hidden ? $('fname') : $('up'))).focus(); }
+const pl = (f) => '<button type="button" data-p="' + f + '"' + (f === folder ? ' aria-current="true"' : '') + '>' + ui.icon('folder', 'sm') + f + '</button>';
+function places() { folder = 'My files'; $('fold').textContent = 'All places'; $('up').hidden = true; $('mk').hidden = true; $('ls').innerHTML = ['My files', 'Shared with the team'].map((s) => '<li><button type="button" class="it" data-f="' + s + '">' + ui.icon('folder') + '<span>' + s + '</span><small></small></button></li>').join(''); look(); $('mk').hidden = true; $('ls').querySelector('button').focus(); }
+$('places').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) { go(b.dataset.p); $('places').querySelector('[aria-current]')?.focus(); } };
+$('ls').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) { go(b.dataset.f, true); ui.settle($('ls'), 350); } else { const m = b.dataset.n.match(/^(.*)\.(\w+)$/); $('fname').value = m[1]; $('fmt').value = m[2]; look(); } };
+$('ls').onkeydown = (e) => { const all = [...$('ls').querySelectorAll('button')], i = all.indexOf(document.activeElement); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus(); } if ((e.key === 'Backspace' || e.key === 'ArrowLeft') && tree[folder].up) { e.preventDefault(); $('up').click(); } if (e.key === 'ArrowRight' && document.activeElement.dataset.f) document.activeElement.click(); };
+$('up').onclick = () => { const was = folder, u = tree[folder].up; if (!u) return places(); go(u); ([...$('ls').querySelectorAll('[data-f]')].find((b) => b.dataset.f === was) ?? $('fname')).focus(); };
+$('mk').onclick = () => { $('nf').hidden = false; $('nfn').value = ''; $('nfn').focus(); };
+const make = () => { const n = clean($('nfn').value); if (!n) return $('nfn').focus(); if (!tree[n]) { tree[n] = { up: folder, sub: [], files: [] }; tree[folder].sub.push(n); tree[folder].sub.sort(); } go(n); $('fname').focus(); }, stop = () => { $('nf').hidden = true; $('mk').focus(); };
+$('nfa').onclick = make; $('nfx').onclick = stop; $('nfn').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); make(); } if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); stop(); } };
+$('fname').addEventListener('input', look); $('fmt').onchange = look;
+function put(name, b) { if (saving || tree[folder].locked) return; if (!name) { err('Give the file a name'); return $('fname').focus(); } saving = true; b.setAttribute('aria-busy', 'true'); $('fail').hidden = true; setTimeout(() => { saving = false; b.removeAttribute('aria-busy'); if (ui.state === 'storage-full') { $('fail').hidden = false; return; } ui.close('dlg'); saved(folder, name + '.' + $('fmt').value); }, 700); }
+$('form').onsubmit = (e) => { e.preventDefault(); if (!$('both').hidden && document.activeElement === $('fname')) return $('both').focus(); put(clean($('fname').value), $('save')); };
+$('both').onclick = () => { const n = free(folder, clean($('fname').value), $('fmt').value); $('fname').value = n; put(n, $('both')); };
+const show = () => { const s = ui.state; $('fname').value = FIRST; $('fmt').value = s === 'same-name' ? 'docx' : 'pdf'; $('fail').hidden = s !== 'storage-full'; go(s === 'no-right-to-save' ? 'Policies' : s === 'empty-folder' ? 'Letters' : 'Quotes'); ui.open('dlg', $('open')); $('fname').focus(); $('fname').select(); };
+$('open').onclick = show; document.addEventListener('ui:state', () => setTimeout(show, 0));
+</script>
+</body>
+</html>

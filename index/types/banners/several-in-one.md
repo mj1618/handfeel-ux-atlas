@@ -82,6 +82,7 @@ The count is at the right of the button, under the text. The list covers the pag
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Expandable alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
 - [Stacked toasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/stacked-toasts.md) in Toasts and undo messages: Several toasts pile up; open the pile to undo any one of them.
+- Alternative to [Announcement composer with preview in place](https://mj1618.github.io/handfeel-ux-atlas/index/types/push-campaigns/announcement-composer.md) in Push messages and announcements: Type right in the banner, on a picture of your app, then set who sees it and until when.
 
 ## Tested by agents, not by people
 

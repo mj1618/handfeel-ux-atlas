@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe with tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by the options of this type */
+:root { --f-tray: #3f464d; --f-tray2: #59626b; --f-table: #e4d6c0; --f-pot: #e3ae4f; --f-pot2: #c98a2e; --f-skin: #b9682c; --f-skin2: #8c4519; --f-lem: #f5d94c; --f-lem2: #fbf0ac; --f-herb: #4f7f36; --f-feta: #fdfaf2; }
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.pic { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+.amt { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.ing { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 8px 0; min-height: 44px; cursor: pointer; font-size: var(--fs-16); line-height: 24px; } .ing .ui-check { margin-top: 2px; } .ing small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ing:has(:checked) > span { color: var(--text-muted); text-decoration: line-through; }
+.serves { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .serves b { font-weight: var(--fw-medium); }
+/* This option */
+.app { max-width: 1040px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 48px; align-items: start; } .cover { position: sticky; top: 32px; } .cover h1 { margin-top: 16px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .cover p { margin-top: 4px; color: var(--text-muted); }
+.tabbar { position: sticky; top: 0; z-index: 4; background: var(--surface); } .tabbar .ui-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .tabbar .ui-tab { justify-content: center; min-height: 48px; font-size: var(--fs-16); } .panel { padding: 20px 0 96px; min-height: 520px; } .panel[hidden] { display: none; } .panel .serves { margin-bottom: 8px; }
+.step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 17px; line-height: 26px; } .step .ui-check { margin-top: 3px; } .step strong { display: block; font-weight: var(--fw-strong); } .step .amt { font-weight: var(--fw-medium); } .step:has(:checked) > span { color: var(--text-muted); } .step:has(:checked) .txt { display: none; }
+.add { margin-top: 16px; } .mine { display: grid; gap: 12px; } .mine li { padding: 12px 0; border-bottom: 1px solid var(--line); } .mine small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); padding: 0 16px; } .cover { position: static; margin-inline: -16px; } .cover .pic { border-radius: 0; } .cover h1 { margin: 12px 16px 0; font-size: 22px; line-height: 28px; } .cover p { margin: 2px 16px 8px; } }
+</style>
+</head>
+<body>
+<main class="app"><header class="cover"><div data-dish="720 360"></div><h1>Lemon chicken with roast potatoes</h1><p>1 h 10 min, one tray</p></header>
+<div id="body"><div class="tabbar" id="tabbar"><div class="ui-tabs" role="tablist" aria-label="Recipe"><button class="ui-tab" role="tab" aria-controls="p-ing" data-value="ing">Ingredients</button><button class="ui-tab" role="tab" aria-controls="p-steps" data-value="steps">Steps</button><button class="ui-tab" role="tab" aria-controls="p-notes" data-value="notes">Notes</button></div></div>
+<div class="panel" id="p-ing"><div class="serves"><b>For</b><span data-stepper></span><span>people</span></div><p class="ui-help" id="more" hidden>More than 6 people: use two trays and roast 10 minutes longer.</p><ul id="ings"></ul><button class="ui-btn ui-btn--lg add" id="shop"><i data-ui-icon="cart"></i><span id="shopword"></span></button></div>
+<div class="panel" id="p-steps" hidden><ol id="steps"></ol><p class="ui-help" id="done" aria-live="polite" style="margin-top:12px"></p></div>
+<div class="panel" id="p-notes" hidden><form class="ui-stack" id="nf"><div class="ui-field"><label class="ui-label" for="note">New note <span class="ui-label__hint">Only you see it</span></label><textarea class="ui-textarea" id="note"></textarea></div><div><button class="ui-btn">Save note</button></div></form><ul class="mine" id="mine"></ul></div></div></main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+/* Shared by the options of this type */
+const { icon, escape: esc } = ui, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* amount for 4 people, unit, name for one and for many, how to prepare it */
+const ING = { potato: [800, 'g', 'potatoes', '', 'waxy, skin on'], chicken: [8, '', 'chicken thigh', 'chicken thighs', 'bone in, skin on'], lemon: [1, 'half', 'lemon', 'lemons', 'zest and juice'], garlic: [3, '', 'garlic clove', 'garlic cloves', 'crushed'], oil: [4, 'tbsp', 'olive oil', '', ''], oregano: [2, 'tsp', 'dried oregano', '', ''], salt: [2, 'tsp', 'salt', '', ''], stock: [200, 'ml', 'chicken stock', '', ''], feta: [100, 'g', 'feta', '', 'crumbled'], parsley: [10, 'g', 'parsley', '', 'chopped'] };
+/* {id} or {id:amount} is an ingredient, [minutes|name] a time */
+const STEPS = [
+  ['Cut the potatoes', 'Heat the oven to 200 °C. Cut {potato} into 3 cm chunks.'],
+  ['Roast the potatoes', 'Toss them on a large tray with {oil:2} and {salt:1}. Roast for [20|Potatoes].'],
+  ['Make the marinade', 'Grate the zest of {lemon} into a bowl and squeeze in the juice. Stir in {garlic}, {oregano}, {oil:2} and {salt:1}.'],
+  ['Coat the chicken', 'Turn {chicken} in the bowl until coated. Leave for [10|Marinade] while the potatoes roast.'],
+  ['Roast it all together', 'Turn the potatoes. Lay the chicken on top, skin up, and pour {stock} around it. Roast for [35|Chicken], until it is 75 °C inside.'],
+  ['Rest and serve', 'Rest for [5|Resting]. Scatter over {feta} and {parsley}.']];
+let people = 4;
+const quarter = (n) => { const q = Math.max(1, Math.round(n * 4)), w = Math.floor(q / 4); return `${w || ''}${['', '¼', '½', '¾'][q % 4]}`; };
+function amount(id, base) { const [all, unit, one, many] = ING[id]; let n = (base ?? all) * people / 4;
+  if (unit === 'g' || unit === 'ml') { n = Math.max(5, Math.round(n / 5) * 5); return n >= 1000 ? `${n / 1000} ${unit === 'g' ? 'kg' : 'l'}` : `${n} ${unit}`; }
+  if (unit === '') return String(Math.max(1, Math.ceil(n - .01)));
+  if (unit === 'half') return quarter(Math.ceil(n * 2 - .01) / 2);
+  return `${quarter(n)} ${unit}`; }
+function named(id, base) { const [all, unit, one, many] = ING[id], a = amount(id, base); return `${a} ${many && !/^(1|½)$/.test(a) ? many : one}`; }
+const needs = (i) => [...STEPS[i][1].matchAll(/\{(\w+)(?::([\d.]+))?\}/g)].map((m) => [m[1], m[2] ? +m[2] : null]);
+const times = (i) => [...STEPS[i][1].matchAll(/\[(\d+)\|(\w+)\]/g)].map((m) => [+m[1], m[2]]);
+const stepText = (i, time = (min) => `${min} minutes`) => STEPS[i][1].replace(/\{(\w+)(?::([\d.]+))?\}/g, (_, id, n) => `<b class="amt">${named(id, n && +n)}</b>`).replace(/\[(\d+)\|(\w+)\]/g, (_, min, name) => time(+min, name, i));
+/* the list of ingredients; what is ticked stays ticked when the amounts change */
+const ticked = new Set();
+function drawIngredients(box, extra = () => '') { box.innerHTML = Object.keys(ING).map((id) => `<li><label class="ing"><input class="ui-check" type="checkbox" data-ing="${id}"${ticked.has(id) ? ' checked' : ''}><span><span class="amt">${amount(id)}</span> ${named(id).slice(amount(id).length + 1)}${ING[id][4] ? `, ${ING[id][4]}` : ''}${extra(id)}</span></label></li>`).join(''); }
+document.addEventListener('change', (e) => { const id = e.target.dataset?.ing; if (id) { ticked[e.target.checked ? 'add' : 'delete'](id); $$(`[data-ing="${id}"]`).forEach((c) => { c.checked = e.target.checked; }); } });
+const MORE = 'More than 6 people: use two trays and roast 10 minutes longer.';
+function onPeople(draw) { const f = $('#people'); const go = () => { const n = Math.round(+f.value); if (n >= 1 && n <= 12) { people = n; const w = $('#more'); if (w) w.hidden = n <= 6; draw(); } }; f.addEventListener('input', go); f.addEventListener('change', () => { if (!(+f.value >= 1 && +f.value <= 12)) f.value = people; go(); }); go(); }
+function setPeople(n) { const f = $('#people'); f.value = n; f.dispatchEvent(new Event('input', { bubbles: true })); }
+const stepper = `<span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One person fewer">${icon('minus', 'sm')}</button><input class="ui-input" id="people" type="number" min="1" max="12" value="4" aria-label="People"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One person more">${icon('plus', 'sm')}</button></span>`;
+$$('[data-stepper]').forEach((el) => { el.innerHTML = stepper; ui.enhance(el); });
+/* the dish, drawn */
+function dish(w = 720, h = 405) { let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const x0 = w * .07, y0 = h * .1, W = w * .86, H = h * .8, at = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 9; x++) at.push([x0 + W * (.075 + x * .106) + rnd() * 16, y0 + H * (.13 + y * .185) + rnd() * 12]);
+  const pots = at.map(([x, y]) => { const a = rnd() * 90 | 0, s = 21 + rnd() * 9; return `<g transform="translate(${x | 0} ${y | 0}) rotate(${a})"><rect x="${-s}" y="${-s * .75}" width="${s * 2}" height="${s * 1.5}" rx="11" fill="var(--f-pot2)"/><rect x="${-s + 3}" y="${-s * .75 + 1}" width="${s * 2 - 8}" height="${s * 1.5 - 8}" rx="9" fill="var(--f-pot)"/></g>`; }).join('');
+  const hen = [[.2, .3, -20], [.44, .25, 12], [.7, .3, -8], [.86, .6, 70], [.62, .74, 20], [.34, .74, -14], [.13, .68, 60], [.45, .5, 6]].map(([x, y, a]) => `<g transform="translate(${x0 + W * x | 0} ${y0 + H * y | 0}) rotate(${a})"><path d="M-62 6c-4-32 24-46 56-42s66 10 66 36-30 40-62 38-57-8-60-32z" fill="var(--f-skin2)"/><path d="M-54 2c-2-26 22-36 50-33s56 8 56 29-26 30-53 29-51-6-53-25z" fill="var(--f-skin)"/><path d="M-34-12c10-9 26-10 40-8" stroke="var(--f-pot)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/></g>`).join('');
+  const lem = [[.29, .5], [.6, .48], [.79, .84], [.08, .38]].map(([x, y]) => `<g transform="translate(${x0 + W * x | 0} ${y0 + H * y | 0})"><circle r="25" fill="var(--f-lem)"/><circle r="20" fill="var(--f-lem2)"/><path d="M0-19V19M-16-10 16 10M-16 10 16-10" stroke="var(--f-lem)" stroke-width="4"/></g>`).join('');
+  let bits = ''; for (let i = 0; i < 46; i++) { const x = x0 + W * (.06 + rnd() * .88) | 0, y = y0 + H * (.1 + rnd() * .8) | 0; bits += i % 3 ? `<path d="M${x} ${y}q7-9 14 0q-7 7-14 0z" fill="var(--f-herb)" transform="rotate(${rnd() * 180 | 0} ${x} ${y})"/>` : `<rect x="${x}" y="${y}" width="11" height="9" rx="3" fill="var(--f-feta)"/>`; }
+  return `<svg class="pic" viewBox="0 0 ${w} ${h}" role="img" aria-label="Roast chicken with lemon, potatoes and feta on a tray"><rect width="${w}" height="${h}" fill="var(--f-table)"/><rect x="${x0 - 14}" y="${y0 - 14}" width="${W + 28}" height="${H + 28}" rx="34" fill="var(--f-tray2)"/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="24" fill="var(--f-tray)"/>${pots}${hen}${lem}${bits}</svg>`; }
+$$('[data-dish]').forEach((el) => { const [w, h] = (el.dataset.dish || '720 405').split(' ').map(Number); el.innerHTML = dish(w, h); });
+/* This option */
+const done = new Set(), missing = () => Object.keys(ING).filter((k) => !ticked.has(k)).length;
+const word = () => { const n = missing(); $('#shopword').textContent = n ? `Add ${n === 10 ? 'all 10' : n} to shopping list` : 'You have everything'; $('#shop').disabled = !n; };
+function steps() { $('#steps').innerHTML = STEPS.map((s, i) => `<li><label class="step"><input class="ui-check ui-check--lg" type="checkbox" data-step="${i}"${done.has(i) ? ' checked' : ''}><span><strong>${i + 1}. ${s[0]}</strong><span class="txt">${stepText(i)}</span></span></label></li>`).join(''); }
+const status = () => { $('#done').textContent = done.size === 0 ? 'Tick a step when it is done. It folds up.' : done.size === STEPS.length ? 'All steps done. Dinner is ready.' : `${done.size} of ${STEPS.length} steps done`; };
+onPeople(() => { drawIngredients($('#ings')); steps(); }); word(); status();
+document.addEventListener('change', (e) => { if (e.target.dataset?.ing) word(); if (e.target.dataset?.step) { done[e.target.checked ? 'add' : 'delete'](+e.target.dataset.step); status(); } });
+$('#shop').onclick = () => { const n = missing(); ui.toast(`${n} ${n === 1 ? 'ingredient' : 'ingredients'} for ${people} added to your shopping list`, { action: 'Undo', onAction() { ui.toast('Taken off your shopping list'); } }); };
+/* Each tab goes back to the place it was left at */
+const place = {}; let tab = 'ing'; const barTop = () => $('#body').getBoundingClientRect().top + scrollY;
+$('.ui-tabs').addEventListener('ui:change', (e) => { if (e.detail.value === tab) return; place[tab] = scrollY; tab = e.detail.value; const stuck = place.last = scrollY >= barTop(); requestAnimationFrame(() => { if (stuck) scrollTo(0, Math.max(barTop(), place[tab] ?? 0)); }); });
+const notes = []; const drawNotes = () => { $('#mine').innerHTML = notes.map((n) => `<li>${esc(n[0])}<small>${n[1]}</small></li>`).join(''); };
+$('#nf').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#note'), v = f.value.trim(); if (!v) { f.focus(); return; } notes.unshift([v, 'Today']); f.value = ''; drawNotes(); ui.toast('Note saved'); });
+const openTab = (v) => queueMicrotask(() => $(`[data-value="${v}"]`).click());
+if (ui.state === 'steps') { done.add(0).add(1); steps(); status(); openTab('steps'); } if (ui.state === 'some-at-home') { ['oil', 'salt', 'garlic', 'oregano'].forEach((k) => ticked.add(k)); drawIngredients($('#ings')); word(); } if (ui.state === 'notes') { notes.push(['Used 10 thighs and one more lemon. 40 minutes in our oven.', 'Sun 8 Nov'], ['Too salty with our stock. Leave out half the salt.', 'Sat 12 Sep']); drawNotes(); openTab('notes'); }
+});
+</script>
+</body>
+</html>

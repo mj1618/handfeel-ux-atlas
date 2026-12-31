@@ -98,6 +98,7 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
 - [Seller page with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
 - Alternative to [Link in bio page](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
+- Alternative to [Author page, newest first](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-page-newest-first.md) in Author pages: Who they are in one sentence, a Follow button, then everything they wrote, newest first.
 
 ## Tested by agents, not by people
 

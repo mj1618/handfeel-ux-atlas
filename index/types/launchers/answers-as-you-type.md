@@ -85,3 +85,4 @@ Full screen with the same row. A tap on it copies. The foot with the keys is lef
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md): A search field that is always visible and finds every kind of record.
 - [Number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
+- Alternative to [Glossary search](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/glossary-search.md) in Glossary pages: Type a word, a short form or what you mean, and read the answer at once.

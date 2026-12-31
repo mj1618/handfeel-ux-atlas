@@ -83,3 +83,4 @@ Headline 40 px on two lines, button below it. Days scroll sideways with the sixt
 - [Visitor information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-information-page.md): Hours, price and address on top, then every question people ask, each with a short answer.
 - [Open now badge](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-contact-marks/open-now-badge.md) in Call bars, app badges and open-now marks: One word, open or closed, with the time it changes. Press it to see the week.
 - [Today and tomorrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables/today-and-tomorrow.md) in Public timetables: The next class is the headline. Below it what is left today, and tomorrow beside it.
+- Alternative to [Get help first](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/get-help-first.md) in Charity websites: The page opens with where to get help today. Giving is a quiet link.

@@ -96,7 +96,7 @@ The years become a strip that stays under the site header and scrolls sideways t
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
 - Alternative to [Article list](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-cards/article-list-rows.md) in Article cards, lists and related articles: One article per row: title and first lines, with a small picture at the side.
 - Alternative to [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/blog-index-pages/newsletter-archive-with-sign-up.md): Read the latest issue in full beside the sign-up form, with past issues below.
-- Alternative to [Text list with image preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/portfolio-pages/text-list-with-image-preview.md) in Portfolio pages: A sortable list of project names; the picture beside it follows the row you are on.
+- Alternative to [Newsroom with press contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/press-pages/newsroom.md) in Press pages: Latest news on top, older releases by date below, the press contact always beside it.
 
 ## Tested by agents, not by people
 

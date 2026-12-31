@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat with yourself</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } :where(.app) :where(h1, h2, h3, p, ul) { margin: 0; } :where(.app) :where(ul) { padding: 0; list-style: none; }
+  .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 100dvh; min-height: 480px; } .app.has-panel { grid-template-columns: 248px minmax(0, 1fr) 360px; }
+  .chats { padding: var(--sp-4) var(--sp-2); border-right: 1px solid var(--line); overflow-y: auto; } .chats h1 { padding: 0 var(--sp-2) var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .chats button { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 0 var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .chats button:hover { background: var(--wash-1); } .chats button[aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .chats .ui-count { margin-left: auto; } .chats .first { margin-bottom: var(--sp-3); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+  .talk, .panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .panel { border-left: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 56px; box-sizing: border-box; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); } .bar h2 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bar .back { display: none; margin-left: -8px; }
+  .log { flex: 1; overflow-y: auto; padding: var(--sp-4) var(--sp-2) var(--sp-6); } .day { padding: var(--sp-3) var(--sp-3) var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); text-align: center; }
+  .m { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px var(--sp-3); border-radius: var(--r-md); } .m:hover { background: var(--wash-1); } .m > .ui-avatar { width: 32px; height: 32px; } .m header { display: flex; align-items: baseline; gap: var(--sp-2); } .m b { font-weight: var(--fw-strong); } .m time, .meta { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .m p { line-height: 22px; overflow-wrap: anywhere; } .m.is-hit { background: var(--wash-accent); } .m .act { align-self: start; opacity: 0; } .m:hover .act, .m:focus-within .act, .m .act.is-on, .m .act:has([aria-expanded=true]) { opacity: 1; }
+  .send { display: flex; gap: var(--sp-2); align-items: end; padding: var(--sp-3) var(--sp-4) var(--sp-4); } .send textarea { flex: 1; min-width: 0; min-height: 40px; height: 40px; resize: none; }
+  .items { flex: 1; overflow-y: auto; } .item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); padding: var(--sp-4); border-bottom: 1px solid var(--line); } .item:hover { background: var(--wash-1); } .go { padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 22px; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .go::after { content: ""; position: absolute; inset: 0; } .item .ui-btn { position: relative; z-index: 1; } .item .meta { grid-column: 1; margin-top: var(--sp-1); }
+  .full .ui-icon { fill: currentColor; color: var(--accent); } .full .ui-btn:not(:hover) { background: none; }
+  @media (hover: none) { .m .act { opacity: 1; } }
+  @media (max-width: 1000px) { .app.has-panel { grid-template-columns: minmax(0, 1fr) 340px; } .has-panel .chats { display: none; } }
+  @media (max-width: 760px) { .app, .app.has-panel { grid-template-columns: minmax(0, 1fr); } .chats, .talk, .panel { display: none !important; } [data-view=chats] .chats { display: block !important; border: 0; } [data-view=talk] .talk, [data-view=panel] .panel { display: flex !important; border: 0; } .bar .back { display: inline-flex; } .m .act { opacity: 1; } .m { padding-inline: var(--sp-2); } }
+
+  .kinds { display: flex; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .kinds button { flex: none; min-height: 32px; padding: 0 var(--sp-3); border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .kinds button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-medium); }
+  .n { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-1); margin: var(--sp-2) var(--sp-3); } .n .b { max-width: min(560px, 82%); box-sizing: border-box; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--wash-accent); overflow-wrap: anywhere; line-height: 22px; } .n .from { display: inline-flex; align-items: center; min-height: 24px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .n .from:hover { text-decoration: underline; } .n time { display: block; margin-top: 2px; font-size: var(--fs-12); color: var(--text-muted); text-align: right; } .n .file { display: flex; align-items: center; gap: var(--sp-2); } .n > .ui-btn { opacity: 0; } .n:hover > .ui-btn, .n:focus-within > .ui-btn { opacity: 1; }
+  .me-av { background: var(--primary); color: var(--on-primary); }
+  @media (hover: none) { .n > .ui-btn { opacity: 1; } } @media (max-width: 760px) { .n > .ui-btn { opacity: 1; } .kinds button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="app" id="app" data-view="talk"><nav class="chats" aria-label="Chats"><h1>Chats</h1><ul id="chats"></ul></nav>
+<section class="talk" aria-labelledby="tt"><header class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon back" data-to="chats" aria-label="All chats"><i data-ui-icon="arrow-left"></i></button><h2 id="tt"></h2><span class="ui-small ui-muted" id="only">Only you see this</span></header><div class="kinds" id="kinds" role="group" aria-label="Show"></div><div class="log" id="log" tabindex="0" role="region" aria-label="Messages"></div><form class="send" id="send"><textarea class="ui-textarea" id="text" rows="1" aria-label="Message" placeholder="Write a message"></textarea><button class="ui-btn ui-btn--lg">Send</button></form></section></main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Copy</span></button><button class="ui-menu__item" data-do="edit" id="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui, app = $('app');
+const people = { mo: ['Malik Osei', 'MO', 3], rd: ['Rosa Delgado', 'RD', 6], hs: ['Hana Sato', 'HS', 5], me: ['You', 'IK', 1] };
+const chats = { deliveries: ['Deliveries', 'users'], malik: ['Malik Osei', 'mo'], rosa: ['Rosa Delgado', 'rd'], hana: ['Hana Sato', 'hs'] };
+// id, chat, who, day, time, text
+const msgs = [
+  ['d1', 'deliveries', 'mo', 'Thu 24 Dec', '9:12 am', 'Bellbird Primary School wants the chairs before term starts on 27 January.'],
+  ['d2', 'deliveries', 'rd', 'Thu 24 Dec', '9:20 am', 'The carrier can do 14 or 19 January, both before noon.'],
+  ['d3', 'deliveries', 'me', 'Thu 24 Dec', '9:24 am', '14 January please. I will tell the school.'],
+  ['d4', 'deliveries', 'rd', 'Thu 24 Dec', '9:41 am', 'Booked. Use the side gate and ask for Mr Halloran at the office.'],
+  ['d5', 'deliveries', 'mo', 'Thu 24 Dec', '11:05 am', 'New freight prices from 1 January: up to 5 kg $9.80, up to 20 kg $16.40, a pallet $112.'],
+  ['d6', 'deliveries', 'hs', 'Today', '8:50 am', 'The label printer works again. It was only a paper jam.'],
+  ['d7', 'deliveries', 'mo', 'Today', '9:15 am', 'Imogen, can you send Pell Rowe the signed delivery note for INV-2046?'],
+  ['d8', 'deliveries', 'rd', 'Today', '9:31 am', 'We are closed on Friday 1 January. The last pick-up is on Thursday at 2 pm.'],
+  ['m1', 'malik', 'mo', 'Tue 22 Dec', '3:10 pm', 'The checklist for the year end: stock count, open invoices, wages. harrowstreet.example/year-end'],
+  ['m2', 'malik', 'me', 'Tue 22 Dec', '3:14 pm', 'Thanks. I will do the stock count on Wednesday.'],
+  ['r1', 'rosa', 'rd', 'Wed 23 Dec', '4:30 pm', 'While I am away from 4 to 15 January, call the depot on 03 5550 0142.'],
+  ['h1', 'hana', 'hs', 'Mon 21 Dec', '10:02 am', 'You have 11 days of leave left. They stay valid until June.'],
+].map(([id, chat, who, day, time, text]) => ({ id, chat, who, day, time, text }));
+let chat = 'deliveries';
+const face = (w, c = '') => '<span class="ui-avatar ' + c + ' ui-avatar--' + people[w][2] + '" aria-hidden="true">' + people[w][1] + '</span>';
+const view = (v) => { app.dataset.view = v; };
+const small = () => matchMedia('(max-width: 760px)').matches;
+/** The log of one chat. extra(m) gives the buttons, under(m) a line below the text */
+function log(extra, under = () => '') { let d = ''; const l = msgs.filter((m) => m.chat === chat); $('log').innerHTML = l.map((m) => { const h = m.day === d ? '' : '<p class="day">' + m.day + '</p>'; d = m.day; return h + '<article class="m" id="' + m.id + '" tabindex="-1">' + face(m.who) + '<div><header><b>' + people[m.who][0] + '</b><time>' + m.time + '</time></header><p>' + (m.gone ? '<i class="ui-muted">This message was deleted</i>' : esc(m.text)) + '</p>' + under(m) + '</div>' + (m.gone ? '' : extra(m)) + '</article>'; }).join(''); }
+const chatButtons = () => Object.entries(chats).map(([k, [n, i]]) => '<li><button type="button" data-chat="' + k + '"' + (k === chat ? ' aria-current="true"' : '') + '>' + (people[i] ? face(i, 'ui-avatar--sm') : '<span class="ui-avatar ui-avatar--sm ui-avatar--square" aria-hidden="true">' + ui.icon(i, 'sm') + '</span>') + '<span>' + n + '</span></button></li>').join('');
+function jump(id) { const m = msgs.find((x) => x.id === id); chat = m.chat; drawAll(); view('talk'); const el = $(id); el.scrollIntoView({ block: 'center' }); el.classList.add('is-hit'); el.focus({ preventScroll: true }); setTimeout(() => el.classList.remove('is-hit'), 2400); }
+function sendBox() { const f = $('send'), t = $('text'); f.onsubmit = (e) => { e.preventDefault(); const v = t.value.trim(); if (!v) return; t.value = ''; sent(v); $('log').scrollTop = 1e6; }; t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } }; }
+let sent = (v) => { msgs.push({ id: 'x' + Date.now(), chat, who: 'me', day: 'Today', time: '10:05 am', text: v }); drawAll(); };
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-chat]'); if (c) { chat = c.dataset.chat; drawAll(); view('talk'); $('log').scrollTop = 1e6; if (!small()) $('chats').querySelector('[aria-current]')?.focus({ preventScroll: true }); } const v = e.target.closest('[data-to]'); if (v) view(v.dataset.to); });
+
+// kind: note, link, file, from (a message sent on from another chat)
+const start = [
+  ['n1', 'Tue 22 Dec', '3:15 pm', 'link', 'harrowstreet.example/year-end', 'm1'],
+  ['n2', 'Thu 24 Dec', '9:42 am', 'from', 'Booked. Use the side gate and ask for Mr Halloran at the office.', 'd4'],
+  ['n3', 'Thu 24 Dec', '5:20 pm', 'note', 'Ask Malik: do we still give schools 5 per cent?'],
+  ['n4', 'Today', '9:02 am', 'file', 'Shelf plan store room.jpg', '', '1.8 MB'],
+  ['n5', 'Today', '9:40 am', 'note', 'Shopping for the office: tea, printer paper, light bulb for the hall'],
+].map(([id, day, time, kind, text, src, size]) => ({ id, day, time, kind, text, src, size }));
+let notes = [], kind = '', cur = null, editing = null; const kinds = { '': 'All', from: 'From chats', link: 'Links', file: 'Files' };
+const keepBtn = (m) => { const on = notes.some((n) => n.src === m.id); return '<div class="act' + (on ? ' is-on full' : '') + '"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-keep="' + m.id + '" aria-label="' + (on ? 'In your notes' : 'Send to my notes') + '" data-ui-tip="' + (on ? 'In your notes' : 'Send to my notes') + '">' + ui.icon('bookmark') + '</button></div>'; };
+function drawAll() {
+  const me = chat === 'me'; $('tt').textContent = me ? 'My notes' : chats[chat][0]; $('only').hidden = !me; $('kinds').hidden = !me || !notes.length; $('text').placeholder = me ? 'Write yourself a note' : 'Write a message';
+  $('chats').innerHTML = '<li class="first"><button type="button" data-chat="me"' + (me ? ' aria-current="true"' : '') + '><span class="ui-avatar ui-avatar--sm me-av" aria-hidden="true">' + ui.icon('bookmark', 'sm') + '</span><span>My notes</span></button></li>' + chatButtons();
+  if (!me) { const y = $('log').scrollTop; log(keepBtn); $('log').scrollTop = y; return; }
+  $('kinds').innerHTML = Object.entries(kinds).map(([k, n]) => '<button type="button" aria-pressed="' + (k === kind) + '" data-kind="' + k + '">' + n + '</button>').join('');
+  let d = ''; const l = notes.filter((n) => !kind || n.kind === kind);
+  $('log').innerHTML = l.map((n) => { const h = n.day === d ? '' : '<p class="day">' + n.day + '</p>', s = n.src && msgs.find((m) => m.id === n.src); d = n.day; return h + '<div class="n" id="' + n.id + '"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="menu" data-more="' + n.id + '" aria-label="More for: ' + esc(n.text.slice(0, 40)) + '">' + ui.icon('more') + '</button><div class="b">' + (s ? '<button class="from" type="button" data-jump="' + s.id + '">' + people[s.who][0] + (chats[s.chat][0] === people[s.who][0] ? '' : ' in ' + chats[s.chat][0]) + '</button><br>' : '') + (n.kind === 'link' ? '<a class="ui-link" href="#link">' + esc(n.text) + '</a>' : n.kind === 'file' ? '<span class="file">' + ui.icon('image') + '<span>' + esc(n.text) + '<br><span class="meta">' + n.size + '</span></span></span>' : esc(n.text)) + '<time>' + (n.edited ? 'Changed, ' : '') + n.time + '</time></div></div>'; }).join('') || '<div class="ui-empty">' + (notes.length ? '<h3>None of these yet</h3>' : '<i data-ui-art="chat"></i><h3>A chat with yourself</h3><p>Write a note, or press the bookmark on any message to send it here. Only you see it.</p>') + '</div>';
+}
+sent = (v) => { if (chat !== 'me') { msgs.push({ id: 'x' + Date.now(), chat, who: 'me', day: 'Today', time: '10:05 am', text: v }); return drawAll(); } if (editing) { editing.text = v; editing.edited = true; editing = null; } else { notes.push({ id: 'x' + Date.now(), day: 'Today', time: '10:05 am', kind: /^(https?:\/\/)?[\w-]+(\.[\w-]+)+\/?\S*$/.test(v) ? 'link' : 'note', text: v }); kind = ''; } drawAll(); };
+document.addEventListener('click', (e) => { const l = e.target.closest('a[href="#link"]'); if (l) { e.preventDefault(); ui.toast('Opens ' + l.textContent); } const j = e.target.closest('[data-jump]'); if (j) return jump(j.dataset.jump); const k = e.target.closest('[data-kind]'); if (k) { kind = k.dataset.kind; drawAll(); $('kinds').querySelector('[aria-pressed=true]').focus(); } const m = e.target.closest('[data-more]'); if (m) { cur = notes.find((n) => n.id === m.dataset.more); $('edit').hidden = cur.kind !== 'note'; }
+  const b = e.target.closest('[data-keep]'); if (b) { const s = msgs.find((x) => x.id === b.dataset.keep), had = notes.find((n) => n.src === s.id); if (had) { ui.toast('Already in your notes', { action: 'Show', onAction() { chat = 'me'; kind = ''; drawAll(); } }); return; } const n = { id: 'x' + Date.now(), day: 'Today', time: '10:05 am', kind: 'from', text: s.text, src: s.id }; notes.push(n); drawAll(); $(s.id).querySelector('[data-keep]').focus({ preventScroll: true }); ui.toast('Sent to your notes', { action: 'Undo', onAction() { notes.splice(notes.indexOf(n), 1); drawAll(); } }); } });
+$('menu').addEventListener('click', (e) => { const w = e.target.closest('[data-do]')?.dataset.do; if (!w || !cur) return; const n = cur; if (w === 'copy') ui.toast('Copied'); if (w === 'edit') { editing = n; $('text').value = n.text; setTimeout(() => $('text').focus(), 60); } if (w === 'del') { const k = notes.indexOf(n); notes.splice(k, 1); drawAll(); setTimeout(() => $('text').focus(), 60); ui.toast('Deleted', { action: 'Undo', onAction() { notes.splice(k, 0, n); drawAll(); } }); } });
+sendBox();
+document.addEventListener('ui:state', () => { const s = ui.state; notes = s === 'first-time' ? [] : start.map((n) => ({ ...n })); kind = s === 'only-from-chats' ? 'from' : ''; chat = s === 'in-another-chat' ? 'deliveries' : 'me'; drawAll(); view('talk'); $('log').scrollTop = 1e6; });
+</script>
+</body>
+</html>

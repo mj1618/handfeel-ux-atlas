@@ -79,4 +79,5 @@ A tap opens the card, a tap elsewhere closes it. The card is as wide as it needs
 - [Definition inside the sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/inline-definition.md): Press the word and its meaning joins the sentence; the text moves on to make room.
 - [Glossary side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/glossary-side-panel.md): A list of every hard word stays open beside the text; press a word and it jumps to it.
 - [Help popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Definitions in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/definitions-in-text.md) in Glossary pages: Dotted words in an article; point at one or press it to read its meaning there.
 - Alternative to [Dictionary lookup on any word](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/dictionary-lookup.md): Double-click any word, marked or not, and a small card shows its meaning.

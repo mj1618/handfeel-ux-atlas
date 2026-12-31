@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask everyone before recording</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .call { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; height: 100dvh; min-height: 560px; padding: 16px 24px; } .call header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 40px; } .call h1 { margin: 0; font-size: var(--fs-16); }
+  .stage { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 12px; min-height: 0; } .face { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 14px; background: color-mix(in oklab, var(--tone) 16%, var(--surface)); } .face > svg.person { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .face__name { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 4px 10px; border-radius: 14px; overflow: hidden; background: var(--surface); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+  .ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .ctl .ui-btn { min-height: 44px; }
+  .rec { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--bad); border-radius: 18px; background: color-mix(in oklab, var(--bad) 12%, var(--surface)); color: var(--text); font: inherit; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); }
+  .ask { position: absolute; left: 50%; top: 50%; z-index: 2; width: min(440px, calc(100% - 24px)); max-height: 100%; overflow: auto; transform: translate(-50%, -50%); display: grid; gap: 16px; padding: 24px; border-radius: 14px; background: var(--surface-float); box-shadow: var(--shadow); } .ask h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: var(--fs-20); line-height: 28px; } .ask p { margin: 0; } .ask .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gone { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 100dvh; padding: 24px; text-align: center; } .gone h1 { margin: 0; font-size: var(--fs-24); } .gone p { margin: 0; max-width: 46ch; color: var(--text-muted); }
+  @media (max-width: 640px) { .call { padding: 12px; gap: 12px; min-height: 0; } .ask { padding: 20px 16px; } .ask .acts .ui-btn { flex: 1 1 auto; } }
+  .ppl { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; } .ppl li { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .ppl .y { color: var(--good); display: flex; align-items: center; gap: 6px; } .line { display: flex; align-items: center; gap: 8px; }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="call"><header><h1>Weekly order review</h1><span class="line" id="line" role="status"></span></header>
+  <section class="stage" id="stage" aria-label="People in the call"></section>
+  <div class="ctl" role="toolbar" aria-label="Call"><button class="ui-btn" id="mic" data-ui-press aria-pressed="false"><i data-ui-icon="mic"></i>Mute</button><button class="ui-btn" id="rec"><span class="dot"></span><span id="rt">Record</span></button><button class="ui-btn ui-btn--danger-quiet" id="leave"><i data-ui-icon="logout"></i>Leave</button></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const PEOPLE = { me: { name: 'Imogen Keane', tone: 1 }, colleen: { name: 'Colleen Marchetti', tone: 4 }, tom: { name: 'Tom Halvorsen', tone: 3 }, priya: { name: 'Priya Raghunathan', tone: 5 } };
+const HAIR = { me: '<path d="M126 84c0-30 16-46 38-46s38 16 38 46v34c0 10-10 12-12 2V92c-14-2-30-8-38-18-4 10-8 16-14 20v28c-2 8-12 6-12-4z"/>', colleen: '<path d="M128 82c-2-28 14-44 36-44s38 14 36 44c-4-10-10-18-18-22-14 8-34 8-44 2-6 6-8 12-10 20z"/><circle cx="164" cy="34" r="12"/>', tom: '<path d="M130 80c-4-24 10-40 34-40 26 0 38 18 34 40-4-10-6-14-10-18-16 2-34 0-46-6-6 6-10 14-12 24z"/><path d="M140 104c2 22 12 30 24 30s22-8 24-30c-6 10-14 10-24 10s-18 0-24-10z"/>', priya: '<path d="M128 82c0-30 16-44 36-44s36 14 36 44c4 24 8 44 2 54-10 2-14-2-14-8 6-14 6-32 2-48-14-2-28-10-36-20-4 14-12 20-18 22-2 14-2 32 2 46 0 6-6 10-12 8-6-14 0-34 2-54z"/>' };
+const person = (p, tone = PEOPLE[p].tone) => `<svg class="person" style="--tone: var(--c${tone})" viewBox="0 0 328 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="color-mix(in oklab, var(--tone) 26%, var(--surface))"><rect x="24" y="22" width="62" height="78" rx="4"/><rect x="246" y="60" width="58" height="8" rx="2"/><rect x="254" y="34" width="8" height="26"/><rect x="265" y="28" width="8" height="32"/><rect x="276" y="38" width="8" height="22"/></g><path d="M78 205c2-38 28-52 62-56l24 10 24-10c34 4 60 18 62 56z" fill="color-mix(in oklab, var(--tone) 74%, var(--text))"/><path d="M148 122h32v30l-16 10-16-10z" fill="color-mix(in oklab, var(--tone) 38%, var(--surface))"/><ellipse cx="164" cy="90" rx="32" ry="40" fill="color-mix(in oklab, var(--tone) 48%, var(--surface))"/><g fill="color-mix(in oklab, var(--tone) 50%, var(--text))">${HAIR[p]}</g><g fill="none" stroke="color-mix(in oklab, var(--tone) 40%, var(--text))" stroke-width="2.6" stroke-linecap="round"><path d="M150 90v3M178 90v3M156 110c5 5 11 5 16 0"/></g></svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const tile = (p, extra = '') => `<div class="face" data-who="${p}" style="--tone:var(--c${PEOPLE[p].tone})">${person(p)}<span class="face__name">${p === 'me' ? 'You' : PEOPLE[p].name}</span>${extra}</div>`;
+/* view: asked (Priya asks you), host (you ask), answers; result: '', on, no */
+const S = { view: { host: '', answers: 'answers', recording: '', 'somebody-said-no': 'no' }[ui.state] ?? 'asked', on: ui.state === 'recording', by: ui.state === 'default' ? 'Priya' : 'You', t: 0, a: { priya: 'yes', tom: 'yes', colleen: '' } }; let T = []; const later = (f, ms) => T.push(setTimeout(f, ms));
+$('#stage').innerHTML = tile('priya') + tile('tom') + tile('colleen') + tile('me');
+const words = { yes: `<span class="y">${icon('check', 'sm')}Agreed</span>`, '': '<span class="ui-muted">No answer yet</span>' };
+function line() { $('#line').innerHTML = S.on ? `<span class="rec" style="cursor:default"><span class="dot"></span>Recording <span id="tm">${clock(S.t)}</span></span><span class="ui-small ui-muted">Everybody agreed</span>` : S.wait ? `<span class="ui-spinner ui-spinner--sm"></span><span class="ui-small">${S.wait}</span>` : S.note ? `<span class="ui-small">${S.note}</span>` : ''; $('#rt').textContent = S.on ? 'Stop recording' : 'Record'; $('#rec').disabled = !!S.view || !!S.wait; }
+function card() { $('.ask')?.remove(); let h = '';
+  if (S.view === 'asked') h = `<h2 id="ah">May Priya record this call?</h2><p id="ap">She wants to write up the decisions. The four of you can open the recording, and it is deleted after 90 days.</p><p class="ui-small ui-muted">It starts only when everybody says yes.</p><div class="acts"><button class="ui-btn ui-btn--lg" data-a="yes">Yes, record</button><button class="ui-btn ui-btn--lg" data-a="no">No, do not record</button></div>`;
+  if (S.view === 'why') h = `<h2 id="ah">Ask to record</h2><form class="ui-stack" id="wf"><div class="ui-field"><label class="ui-label" for="why">What is it for?</label><input class="ui-input" id="why" value="To write up the decisions"><p class="ui-help">Everybody sees this before they answer.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg">Ask 3 people</button><button class="ui-btn ui-btn--lg" type="button" data-a="cancel">Cancel</button></div></form>`;
+  if (S.view === 'answers') { const n = Object.values(S.a).filter((x) => !x).length; h = `<h2 id="ah">Waiting for ${n === 1 ? 'Colleen' : `${n} answers`}</h2><ul class="ppl" id="ap">${['priya', 'tom', 'colleen'].map((p) => `<li><span>${PEOPLE[p].name}</span>${words[S.a[p]]}</li>`).join('')}</ul><p class="ui-small ui-muted">Nothing is recorded yet.</p><div class="acts"><button class="ui-btn ui-btn--lg" data-a="cancel">Stop asking</button></div>`; }
+  if (S.view === 'no') h = `<h2 id="ah">Not everybody agreed</h2><p id="ap">The call is not recorded. You can write notes that all of you see.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-a="notes">Write notes together</button><button class="ui-btn ui-btn--lg" data-a="cancel">Go on without</button></div>`;
+  if (h) $('#stage').insertAdjacentHTML('beforeend', `<section class="ask" role="${S.view === 'asked' ? 'alertdialog' : 'dialog'}" aria-labelledby="ah" ${h.includes('id="ap"') ? 'aria-describedby="ap"' : ''}>${h}</section>`); line(); }
+const start = () => { S.view = ''; S.wait = ''; S.on = true; S.t = 0; card(); ui.say('Everybody agreed. Recording has started.'); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; T.forEach(clearTimeout); T = []; S.note = ''; if (a === 'yes') { S.view = ''; S.wait = 'You said yes. Waiting for Colleen'; later(start, 2600); } if (a === 'no') { S.view = ''; S.note = 'Not recorded. Priya sees that somebody said no, not who.'; } if (a === 'cancel') { S.view = ''; S.note = 'This call is not recorded'; } if (a === 'notes') { S.view = ''; S.note = 'The shared notes open beside the call'; } card(); (a === 'yes' ? $('#mic') : $('#rec')).focus(); });
+$('#stage').addEventListener('submit', (e) => { e.preventDefault(); S.a = { priya: '', tom: '', colleen: '' }; S.view = 'answers'; card(); $('.ask .ui-btn').focus(); [['priya', 1200], ['tom', 2200], ['colleen', 4200]].forEach(([p, ms]) => later(() => { S.a[p] = 'yes'; if (p === 'colleen') { start(); $('#rec').focus(); } else { card(); $('.ask .ui-btn').focus(); ui.say(`${PEOPLE[p].name} agreed`); } }, ms)); });
+$('#rec').onclick = () => { S.note = ''; if (S.on) { S.on = false; S.note = `Recording stopped after ${clock(S.t)}`; line(); } else { S.view = 'why'; card(); $('#why').focus(); } }; $('#leave').onclick = () => ui.toast('You would leave the call here');
+$('#stage').addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.view === 'why') $('[data-a="cancel"]').click(); });
+setInterval(() => { if (S.on && !hf?.paused) { S.t++; if ($('#tm')) $('#tm').textContent = clock(S.t); } }, 1000); if (S.on) S.t = 42; card();
+</script>
+</body>
+</html>

@@ -77,3 +77,4 @@ Fewer names on the scale and columns no narrower than $20. A tap chooses one col
 - [Box plot by group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/box-plot.md): One bar per group from low to high, the middle marked, so ranges can be compared.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
+- Alternative to [Slow stock and stock ageing](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/slow-stock-ageing.md) in Stock dashboards: Stock by how long it has been there, with a decision to take for each old product.

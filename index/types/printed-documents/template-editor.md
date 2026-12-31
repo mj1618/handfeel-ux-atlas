@@ -83,6 +83,7 @@ Settings first, then the four invoices, which scroll sideways, then the page, wh
 - tablet: The page fills the screen; settings slide over it from the left.
 - desktop: The page in a second window, or a real test print beside the keyboard.
 - Equivalent to [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
+- Equivalent to [Job offer letter editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages/job-offer-letter-editor.md) in Candidates and job offers: Fill in pay and first day on the left; the letter on the right changes as you type.
 
 ## Also consider
 

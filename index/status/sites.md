@@ -209,10 +209,10 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Academy page `academy-page` | page | 38 | mapped |  | 2 of 2 | Free lessons and certificates about a product |
 | Notice board section `announcements-section` | section | 38 | mapped |  | 0 of 3 | Short dated news from a school, club or town |
 | Biography page `biography-page` | page | 38 | reviewed | `public-profile-pages` | 0 of 2 | A person's life and work in words and pictures |
-| Charity website `charity-website` | page | 38 | mapped |  | 1 of 4 | Whole site: cause, proof, give, take part, get help |
+| Charity website `charity-website` | page | 38 | built | `charity-websites` | 5 of 5 | Whole site: cause, proof, give, take part, get help |
 | Code example section `code-example-section` | section | 38 | mapped |  | 0 of 3 | Shows developers how it looks in use |
-| Glossary page `glossary-page` | page | 38 | mapped |  | 1 of 6 | Terms of a field with short meanings |
-| Hotel website `hotel-website` | page | 38 | mapped |  | 2 of 5 | Whole site: rooms, price, place, booking |
+| Glossary page `glossary-page` | page | 38 | built | `glossary-pages` | 7 of 7 | Terms of a field with short meanings |
+| Hotel website `hotel-website` | page | 38 | built | `hotel-websites` | 5 of 5 | Whole site: rooms, price, place, booking |
 | Impact report page `impact-page` | page | 38 | reviewed | `about-pages` | 1 of 3 | What was achieved and where the money went |
 | Wiki and knowledge website `knowledge-website` | page | 38 | reviewed | `team-wiki-pages` `docs-pages` | 2 of 2 | Whole site: search, articles, topic tree |
 | Logistics screens `logistics-screen` | screen | 38 | reviewed | `logistics-screen` | 5 of 5 | Whole screens for sending goods and drivers |
@@ -221,7 +221,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Temporary closure notice `open-now-announcement` | component | 38 | reviewed | `banners` | 1 of 2 | Holiday closure or changed hours, seen before anything else |
 | Photographer website `photographer-website` | page | 38 | reviewed | `portfolio-pages` | 1 of 3 | Whole site: sets of pictures, prices and booking a date |
 | Résumé page `resume-page` | page | 38 | reviewed | `public-profile-pages` | 1 of 4 | A career on one page, readable and printable |
-| Rooms and rates section `rooms-section` | section | 38 | mapped |  | 0 of 3 | Kinds of room with picture, size, beds and price |
+| Rooms and rates section `rooms-section` | section | 38 | built | `hotel-websites` | 3 of 3 | Kinds of room with picture, size, beds and price |
 | Scrollytelling `scrollytelling` | layout | 38 | reviewed | `feature-sections` `article-pages` | 1 of 6 | A story told while you scroll; the picture beside the text changes |
 | Classes and courses section `class-cards-section` | section | 37 | built | `course-catalogues` | 3 of 3 | Kinds of training with level, length and teacher |
 | Country and language page `country-selector-page` | page | 37 | reviewed | `language-region-pickers` | 1 of 4 | Choose where you are before the site opens |
@@ -231,7 +231,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Impact numbers section `impact-section` | section | 37 | reviewed | `about-pages` | 1 of 3 | What gifts or work achieved |
 | Invitation and RSVP page `invitation-page` | page | 37 | reviewed | `event-page-designs` `event-pages` | 2 of 4 | When, where, dress code and a reply |
 | Online course platform website `online-course-website` | page | 37 | mapped |  | 2 of 3 | Whole site: catalogue, courses, learner area |
-| Press page `press-page` | page | 37 | mapped |  | 0 of 7 | News, facts, pictures and a contact for reporters |
+| Press page `press-page` | page | 37 | built | `press-pages` | 7 of 9 | News, facts, pictures and a contact for reporters |
 | Roadmap section `roadmap-section` | section | 37 | reviewed | `changelog-pages` | 1 of 3 | What is planned and what is done, on a marketing page |
 | Showcase of made things `showcase-page` | page | 37 | mapped |  | 1 of 3 | What others built with it |
 | Urgent help strip `urgent-call-strip` | section | 37 | mapped |  | 0 of 2 | Number and first steps for people in trouble right now |

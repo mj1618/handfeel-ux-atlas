@@ -166,13 +166,13 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Workspace data deletion `workspace-data-deletion` | flow | 40 | built | `storage-and-backups` | 1 of 3 | Delete all data of a company, with proof and waiting time |
 | A/B test setup `experiment-setup` | page | 39 | built | `experiments-rollouts` | 0 of 2 | Try two versions on part of the people and pick the better |
 | Locked feature mark `locked-feature-mark` | component | 39 | mapped |  | 0 of 3 | Shows a paid thing in place |
-| System announcement composer `announcement-manager` | page | 38 | mapped |  | 0 of 3 | Write a notice for all or some users, with start and end |
+| System announcement composer `announcement-manager` | page | 38 | built | `push-campaigns` | 3 of 3 | Write a notice for all or some users, with start and end |
 | Automatic top-up rule `auto-recharge` | component | 38 | reviewed | `usage-limits` | 1 of 2 | Buy more by itself when the balance is low |
 | Record layout editor `form-layout-editor` | page | 38 | mapped |  | 0 of 3 | Which fields show on a record, in what order and for whom |
 | Import text wizard `import-text-wizard` | flow | 38 | mapped |  | 0 of 2 | Set separator and kinds of column, see result |
-| Licence activation `licence-key` | flow | 38 | mapped |  | 0 of 4 | Enter a key or sign in to unlock bought software |
+| Licence activation `licence-key` | flow | 38 | built | `licence-keys` | 5 of 5 | Enter a key or sign in to unlock bought software |
 | Reduce motion switch `motion-setting` | component | 38 | built | `settings-pages` | 1 of 2 | Stop or lessen movement |
-| Parental controls `parental-controls` | page | 38 | mapped |  | 0 of 7 | Limits for a child on time, content, spending and contacts |
+| Parental controls `parental-controls` | page | 38 | built | `parental-controls` | 6 of 7 | Limits for a child on time, content, spending and contacts |
 | Payout schedule settings `payout-settings` | component | 38 | built | `payouts` | 1 of 1 | How often money goes to my bank, and to which account |
 | Price tier editor `tier-pricing-editor` | component | 38 | built | `price-setup` | 2 of 3 | Prices that change with the amount, without gaps |
 | Widget configurator `widget-configurator` | screen | 38 | mapped |  | 0 of 4 | Set the look and behaviour of a chat, form or booking widget, then copy it |
@@ -193,7 +193,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Price change notice `price-change-notice` | component | 36 | mapped |  | 0 of 3 | Prices go up: when, how much for me, and my choices |
 | Profile visibility setting `profile-visibility` | component | 36 | mapped |  | 0 of 5 | Who can find me and see my profile |
 | Settings change history `settings-changes` | component | 36 | mapped |  | 0 of 3 | Who changed this setting, and put it back |
-| Subscription revenue report `subscription-metrics` | page | 36 | mapped |  | 0 of 5 | New, grown, shrunk and lost income per month |
+| Subscription revenue report `subscription-metrics` | page | 36 | built | `subscription-metrics` | 4 of 5 | New, grown, shrunk and lost income per month |
 | Sync direction and conflict rules `sync-conflict-rules` | component | 36 | mapped |  | 0 of 3 | Which side wins when both changed |
 | System log viewer `system-logs` | page | 36 | reviewed | `log-explorers` | 3 of 3 | Raw lines from the system, with filter |
 | Consent and cookie setup `consent-setup` | page | 35 | mapped |  | 0 of 3 | Texts, purposes and rules of our consent notice |

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual dictionary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); box-sizing: border-box; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-5); } h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-10); align-items: start; }
+.sheet { position: relative; padding: 36px 48px; min-height: 0; width: 100%; max-width: none; margin: 0; box-sizing: border-box; font-size: 14px; }
+.sheet h2 { font-size: 24px; line-height: 30px; margin: 0; }
+.p { position: relative; display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; margin: 0 -8px; cursor: pointer; }
+.sheet .p { width: calc(100% + 16px); }
+.p i.n { position: absolute; right: calc(100% + 4px); top: 50%; translate: 0 -50%; }
+.n { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; font: 600 12px/1 var(--font-ui); font-style: normal; background: var(--accent); color: var(--on-accent); }
+.p:hover, .p.is-hot { background: color-mix(in oklab, var(--accent) 9%, transparent); border-color: var(--accent); } .p[aria-pressed="true"] { background: color-mix(in oklab, var(--accent) 15%, transparent); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .p:focus-visible, .wd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ln { display: flex; justify-content: space-between; gap: 16px; } .ln > :last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 56px; } .gap { height: 18px; } .rule { border-top: 1px solid currentColor; margin: 6px 0; opacity: .25; } .lab { font-size: 12px; } .big { font-weight: 600; font-size: 16px; }
+.sheet table { width: 100%; border-collapse: collapse; margin: 14px 0 8px; } .sheet th, .sheet td { text-align: right; padding: 7px 0; border-bottom: 1px solid color-mix(in oklab, currentColor 18%, transparent); font-variant-numeric: tabular-nums; } .sheet th { font-size: 12px; font-weight: 500; } .sheet th:first-child, .sheet td:first-child { text-align: left; }
+.sums { margin-left: 45%; }
+.say { min-height: 188px; outline: none; } .say h2 { font-size: var(--fs-24); line-height: 30px; margin: 0; } .say p { font-size: var(--fs-16); line-height: 25px; margin: 6px 0 0; } .say .ex { color: var(--text-muted); font-size: var(--fs-14); line-height: 22px; margin-top: 10px; }
+.words { list-style: none; margin: var(--sp-4) 0 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line); }
+.wd { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 7px 10px; margin: 0 -10px; border-radius: var(--r-md); cursor: pointer; min-height: 36px; box-sizing: content-box; width: 100%; } .wd { box-sizing: border-box; width: calc(100% + 20px); } .wd:hover, .wd.is-hot { background: var(--wash-1); } .wd[aria-pressed="true"] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+.shutsay { display: none; }
+@media (max-width: 859px) {
+  .wrap { padding: var(--sp-4) var(--sp-4) 260px; } .top { margin-bottom: var(--sp-4); } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; }
+  .body { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .sheet { padding: 20px 14px 20px 34px; font-size: 13px; } .sheet h2 { font-size: 20px; } .two { gap: 6px 10px; } .sums { margin-left: 0; } .p { min-height: 40px; } .two .p i.n { right: auto; left: auto; } .two > div:nth-child(even) .p i.n, .two > :nth-child(even).p i.n { right: 6px; top: 14px; } .two > :nth-child(odd).p i.n { right: calc(100% + 4px); }
+  .say { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; min-height: 0; max-height: 46vh; overflow: auto; background: var(--surface-float); border-top: 1px solid var(--line-press); box-shadow: var(--shadow); padding: var(--sp-4) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom)); } .say h2 { font-size: var(--fs-20); line-height: 26px; }
+  .words { margin: 0; } .wd { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1>What is this called?</h1><span class="ui-segment" role="group" aria-label="Paper" id="seg"><button aria-pressed="true" data-value="invoice">Invoice</button><button aria-pressed="false" data-value="pl">Profit and loss</button><button aria-pressed="false" data-value="bs">Balance sheet</button></span></header>
+  <div class="body"><article class="ui-paper sheet" id="sheet"></article><div><section class="say" id="say" aria-live="polite"></section><ol class="words" id="words" aria-label="Words on this paper"></ol></div></div>
+</main>
+<script>
+(() => {
+/* The glossary: name | other names and short forms | words people use for it | meaning | example | related */
+const RAW = `
+Accounts payable|AP, creditors|money I owe, unpaid bills, suppliers|Money you owe suppliers for bills you have not paid yet.|Harbour Paper sends you a bill for $640, due in 30 days. Until you pay it, the $640 is in accounts payable.|Accounts receivable, Payment terms, Liability
+Accounts receivable|AR, debtors|money owed to me, customers owe me, unpaid invoices|Money customers owe you for invoices they have not paid yet.|You invoice Bellbird Primary School $4,290. Until they pay, the $4,290 is in accounts receivable.|Accounts payable, Aged receivables, Bad debt
+Accrual accounting|accrual basis, accruals|count income before it is paid|Counting income when you earn it and costs when you owe them, not when the money moves.|You finish a job for $2,000 on 28 June and get paid on 12 July. The $2,000 counts in June.|Cash accounting, Accrued expense, Profit and loss statement
+Accrued expense||cost not billed yet|A cost you already have, before the bill for it has come.|You used $180 of power in June, and the bill comes in July. June still carries the $180.|Accrual accounting, Liability
+Aged receivables|ageing report, aged debtors|who is late paying, overdue invoices|A list of unpaid invoices, sorted by how late they are.|Of $9,300 owed to you, $6,100 is not due yet, $2,400 is up to 30 days late and $800 is more than 60 days late.|Accounts receivable, Bad debt, Payment terms
+Amortisation||spread the cost of software|Spreading the cost of something you cannot touch, such as a licence, over the years you use it.|A $3,000 licence for three years counts as $1,000 a year.|Depreciation, Asset
+Asset||things I own|Something your business owns that is worth money.|The van, the stock on the shelf, the money in the bank and the invoices customers still have to pay.|Fixed asset, Current assets, Liability
+Audit trail|change history|who changed it|A record of who changed what in your books, and when.|The history shows that Malik changed an invoice from $420 to $460 on 3 December.|General ledger, Journal entry
+Bad debt||customer will not pay|Money a customer owes you that you no longer expect to get.|A customer closes down owing you $800. You write off the $800 as a bad debt.|Accounts receivable, Write-off, Aged receivables
+Balance sheet|statement of financial position|what the business is worth|What your business owns, what it owes and what is left for you, on one day.|On 30 June you own $84,000 and owe $31,000. Your equity is $53,000.|Asset, Liability, Equity
+Bank reconciliation|bank rec, matching|check against the bank, match transactions|Checking that your books and your bank account show the same payments.|The bank shows a payment of $318.40. You match it to invoice 2046, and both sides agree.|General ledger, Cash flow
+Break-even point||when do I make money|The amount of sales at which you make neither a profit nor a loss.|Fixed costs are $6,000 a month and you keep $20 from each sale. You break even at 300 sales.|Overheads, Gross profit
+Business activity statement|BAS|tax form, report GST|The form you send the tax office to report GST and some other taxes.|For October to December you collected $3,900 in GST and paid $1,450. You report both and pay $2,450.|GST, Financial year
+Cash accounting|cash basis|count money when it arrives|Counting income and costs on the day the money moves.|You finish a job in June and get paid on 12 July. The income counts in July.|Accrual accounting, Cash flow
+Cash flow||money in and out, running out of money|The money coming in and going out of your business over a period.|In November $24,100 came in and $26,300 went out. Your cash flow was −$2,200.|Working capital, Net profit
+Chart of accounts|account list, categories|categories for my spending|The list of categories you sort every payment into.|A bus fare goes into “Travel”, and a box of paper goes into “Office supplies”.|General ledger, Expense
+Cost of goods sold|COGS, cost of sales|what my products cost me|What it cost you to buy or make the things you sold.|You sold 40 lamps that cost you $55 each. Your cost of goods sold is $2,200.|Gross profit, Margin
+Credit note|adjustment note|refund an invoice, cancel an invoice, invoice was wrong|A document that takes back all or part of an invoice.|You invoiced for 10 chairs and delivered 9. A credit note for $120 puts it right.|Invoice, Accounts receivable
+Credit||buy now pay later, opposite of debit|Getting goods or services now and paying for them later.|Harbour Paper lets you order today and pay in 30 days. They give you credit.|Payment terms, Accounts payable
+Current assets||cash and stock|Money, and things you expect to turn into money within a year.|Bank balance, stock and unpaid customer invoices. Not the van.|Asset, Working capital
+Depreciation||my van loses value, spread the cost of equipment|Spreading the cost of equipment over the years you use it.|A $30,000 van used for five years costs you $6,000 a year in your books.|Fixed asset, Amortisation
+Double-entry bookkeeping||debit and credit|Writing down every payment twice: where the money came from and where it went.|You buy a desk for $400. Equipment goes up by $400, and the bank goes down by $400.|General ledger, Trial balance, Journal entry
+Equity|owner’s equity, net assets|my share, what is left for me|What is left for the owners when everything owed is taken from everything owned.|You own $84,000 and owe $31,000, so the equity is $53,000.|Balance sheet, Retained earnings
+Expense||cost, spending|Money spent on running the business.|Rent, wages, software and the coffee for the meeting room.|Overheads, Net profit
+Financial year|FY, tax year|when does the year end|The twelve months your books and your tax return cover.|In Australia it usually runs from 1 July to 30 June. FY2027 ends on 30 June 2027.|Business activity statement, Opening balance
+Fixed asset|non-current asset|equipment, van, machines|Something you buy to use for years, not to sell.|A delivery van, an oven or a computer.|Depreciation, Asset
+General ledger|GL, the books|all my transactions|The full record of every payment and change in your business, sorted by account.|Open “Travel” in the ledger to see every fare and hotel since July.|Chart of accounts, Trial balance
+Gross profit||profit before rent and wages|What is left from sales after paying for the goods you sold.|Sales of $31,200 less $17,400 for goods leaves a gross profit of $13,800.|Net profit, Cost of goods sold, Margin
+GST|goods and services tax|sales tax, VAT, tax on invoices|A 10% tax added to most things sold in Australia. You collect it and pass it on.|You charge $100 plus $10 GST. The customer pays $110, and $10 is not yours to keep.|Business activity statement, Invoice
+Invoice|tax invoice, bill|ask a customer for money|A document that asks a customer to pay for what they bought.|Invoice 2046 asks Bellbird Primary School for $4,290 by 27 January.|Quote, Credit note, Payment terms
+Journal entry|manual journal|fix a mistake in the books|A change you write into the books by hand.|At the end of June you add $500 of depreciation for the van.|General ledger, Double-entry bookkeeping
+Liability||loan, what I owe|Something your business owes.|A bank loan, unpaid bills and the GST you have collected.|Asset, Accounts payable, Balance sheet
+Margin|profit margin, gross margin|how much I keep from a sale|The part of the selling price that you keep, in per cent.|You buy a lamp for $60 and sell it for $100. You keep $40, so the margin is 40%.|Markup, Gross profit
+Markup||how much to add to the price|What you add to the cost to get the selling price, in per cent.|You buy a lamp for $60 and sell it for $100. You added $40 to $60, so the markup is 67%.|Margin, Cost of goods sold
+Net profit|bottom line, net income|profit, what I really earn, profit after everything|What is left from sales after all costs.|A gross profit of $13,800 less $9,600 for rent, wages and the rest leaves a net profit of $4,200.|Gross profit, Profit and loss statement
+Opening balance||starting amount, move from another program|What was in an account on the day you start.|You move to new software on 1 July with $12,480 in the bank. That is your opening balance.|Balance sheet, Financial year
+Overheads|fixed costs, operating costs|rent, costs I have every month|Costs you have even when you sell nothing.|Rent, insurance, internet and the bookkeeper.|Expense, Break-even point
+Payment terms|net 30, due date|how long customers have to pay|How long a customer has to pay an invoice.|“Net 30” on an invoice of 28 December means it is due by 27 January.|Invoice, Aged receivables
+Petty cash|cash float|cash in the drawer|A small amount of cash kept for small purchases.|$100 in the drawer for stamps, milk and parking.|Expense, Bank reconciliation
+Profit and loss statement|P&L, income statement|did I make money, did we earn anything|Your sales and costs over a period, and what is left.|October to December: sales $92,200, costs $79,400, net profit $12,800.|Net profit, Balance sheet
+Purchase order|PO|order from a supplier|A document that tells a supplier what you want to buy, and at what price.|PO 318 orders 40 lamps from Northlight at $55 each.|Invoice, Accounts payable
+Quote|estimate|tell a customer the price|A price you offer a customer before they decide.|Quote 512 offers 24 chairs for $2,880, valid until 31 January.|Invoice, Purchase order
+Remittance advice||tell a supplier I paid|A note that tells a supplier which bills your payment covers.|“We paid $1,120 today for bills 7781 and 7790.”|Accounts payable, Purchase order
+Retained earnings||profit kept in the business|Profit from past years that stayed in the business.|You earned $90,000 in three years and took out $60,000. $30,000 is retained.|Equity, Net profit
+Revenue|sales, turnover, income|money from customers|All the money you earn from selling, before any costs.|You sold goods for $31,200 in December. Your revenue is $31,200, whatever you spent.|Gross profit, Net profit
+Superannuation|super|pension, retirement money for staff|Money you pay into a retirement fund for your staff, on top of their wages.|On wages of $5,000 you pay another 12%, which is $600.|Expense, Liability
+Trial balance||do the books add up|A list of all accounts that checks the two sides of your books are equal.|Debits $148,230 and credits $148,230: the books add up.|General ledger, Double-entry bookkeeping
+Working capital||money for the next months|What you could use soon, less what you must pay soon.|Current assets of $38,000 less $21,000 of bills due leaves $17,000.|Current assets, Cash flow
+Write-off||give up on an unpaid invoice|Taking something off your books because it will not be paid or cannot be used.|You write off an $800 invoice when the customer has closed down.|Bad debt, Depreciation`;
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const TERMS = RAW.trim().split('\n').map((l) => { const [name, aka, words, d, ex, rel] = l.split('|'); return { id: slug(name), name, aka: aka ? aka.split(', ') : [], words, d, ex, rel: rel.split(', ') }; });
+const T = Object.fromEntries(TERMS.map((t) => [t.id, t])), byName = (n) => T[slug(n)];
+/* words that only a picture needs */
+const OWN = { abn: { name: 'ABN', d: 'The number that identifies an Australian business. It has 11 digits.', ex: 'Without it on your invoice, a customer may have to hold back part of the payment for tax.' }, number: { name: 'Invoice number', d: 'A number that no other invoice of yours has.', ex: 'The customer writes 2046 in the bank transfer, so you know what was paid.' }, subtotal: { name: 'Subtotal', d: 'What all lines add up to, before GST.', ex: 'Eight chairs and four lamps come to $3,900.' }, total: { name: 'Amount due', d: 'What the customer has to pay, with GST.', ex: '$3,900 and $390 GST are $4,290.' } };
+const get = (id) => OWN[id] || T[id], e = ui.escape, $ = (id) => document.getElementById(id);
+const part = (id, html, cls = '') => `<button type="button" class="p ${cls}" data-p="${id}"><i class="n" aria-hidden="true"></i>${html}</button>`;
+const ln = (a, b) => `<span class="ln"><span>${a}</span><span>${b}</span></span>`;
+const PAPERS = {
+  invoice: ['number', `<h2>Tax invoice</h2><div class="gap"></div><div class="two"><div style="padding:6px 0"><b>Harrow Street Homewares</b><br>18 Gertrude St, Fitzroy</div>${part('number', '<span class="lab">Invoice number</span><br><b>2046</b>')}${part('abn', '<span class="lab">ABN</span><br>00 123 456 789')}${part('payment-terms', '<span class="lab">Due 27 January 2027</span><br>30 days')}<div style="padding:6px 0"><span class="lab">For</span><br>Bellbird Primary School</div>${part('purchase-order', '<span class="lab">Your order</span><br>PO 318')}</div>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody><tr><td>Oak chair</td><td>8</td><td>320.00</td><td>2,560.00</td></tr><tr><td>Desk lamp</td><td>4</td><td>335.00</td><td>1,340.00</td></tr></tbody></table><div class="sums">${part('subtotal', ln('Subtotal', '3,900.00'))}${part('gst', ln('GST 10%', '390.00'))}<div class="rule"></div>${part('total', ln('Amount due', '$4,290.00'), 'big')}</div>`],
+  pl: ['gross-profit', `<h2>Profit and loss</h2><p style="margin:2px 0 18px">December 2026</p>${part('revenue', ln('Sales', '31,200'))}${part('cost-of-goods-sold', ln('Cost of goods', '−17,400'))}<div class="rule"></div>${part('gross-profit', ln('Gross profit', '13,800'), 'big')}<div class="gap"></div>${part('overheads', ln('Rent, wages and insurance', '−8,900'))}${part('depreciation', ln('Van and oven, this month’s share', '−700'))}<div class="rule"></div>${part('net-profit', ln('Net profit', '4,200'), 'big')}`],
+  bs: ['equity', `<h2>Balance sheet</h2><p style="margin:2px 0 18px">31 December 2026</p><b>What we own</b>${part('current-assets', ln('Bank, stock, unpaid invoices', '58,000'))}${part('fixed-asset', ln('Van, oven, shelves', '26,000'))}${part('asset', ln('Total', '84,000'), 'big')}<div class="gap"></div><b>What we owe</b>${part('accounts-payable', ln('Unpaid bills', '−11,000'))}${part('liability', ln('Total, with the bank loan', '−31,000'), 'big')}<div class="rule"></div>${part('equity', ln('What is left for the owners', '53,000'), 'big')}`] };
+let ids = [], cur, sheet = 'invoice';
+function draw(key, chosen) {
+  sheet = key; const [first, html] = PAPERS[key]; $('sheet').innerHTML = html; const ps = [...$('sheet').querySelectorAll('.p')]; ids = ps.map((p) => p.dataset.p);
+  ps.forEach((p, i) => { p.querySelector('.n').textContent = i + 1; p.setAttribute('aria-label', `${i + 1}, ${p.textContent.replace(/^\d+/, '').trim().replace(/\s+/g, ' ')}. What is this called?`); });
+  $('words').innerHTML = ids.map((id, i) => `<li><button type="button" class="wd" data-p="${id}"><span class="n" aria-hidden="true">${i + 1}</span>${e(get(id).name)}</button></li>`).join('');
+  $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === key))); pick(chosen || first);
+}
+function pick(id) { cur = id; const t = get(id); document.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === id))); $('say').innerHTML = `<h2>${e(t.name)}</h2><p>${e(t.d)}</p><p class="ex">${e(t.ex)}</p>`; }
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-p]'); if (!b) return; pick(b.dataset.p); const other = document.querySelector(`#sheet [data-p="${b.dataset.p}"]`); if (b.classList.contains('wd') && innerWidth < 860) other.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); else if (innerWidth < 860) { const r = other.getBoundingClientRect(), top = $('say').getBoundingClientRect().top; if (r.bottom > top - 12) scrollBy({ top: r.bottom - top + 24 }); } });
+const hot = (id, on) => document.querySelectorAll(`[data-p="${id}"]`).forEach((b) => b.classList.toggle('is-hot', on));
+document.addEventListener('pointerover', (ev) => { const b = ev.target.closest?.('[data-p]'); if (b && ev.pointerType === 'mouse') hot(b.dataset.p, true); }); document.addEventListener('pointerout', (ev) => { const b = ev.target.closest?.('[data-p]'); if (b) hot(b.dataset.p, false); });
+document.addEventListener('keydown', (ev) => { const b = ev.target.closest?.('[data-p]'); if (!b || !['ArrowDown', 'ArrowUp'].includes(ev.key)) return; ev.preventDefault(); const box = b.closest('#sheet, #words'), all = [...box.querySelectorAll('[data-p]')], n = all[(all.indexOf(b) + (ev.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length]; n.focus(); pick(n.dataset.p); });
+$('seg').addEventListener('ui:change', (ev) => draw(ev.detail.value));
+document.addEventListener('ui:state', () => draw({ 'profit-and-loss': 'pl', 'balance-sheet': 'bs' }[ui.state] || 'invoice'));
+})();
+</script>
+</body>
+</html>

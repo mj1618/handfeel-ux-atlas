@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for more time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 1120px; margin-inline: auto; width: 100%; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } .duo > section { display: grid; gap: var(--sp-3); min-width: 0; } .duo h2 { font-size: var(--fs-16); line-height: 24px; }
+  .dev { border: 10px solid var(--strong); background: var(--surface); overflow: hidden; } .tab { border-radius: 28px; height: 500px; display: grid; } .ph { border-radius: 40px; height: 560px; display: flex; flex-direction: column; background: var(--surface); }
+  .kid { display: grid; align-content: center; justify-items: center; gap: var(--sp-5); text-align: center; padding: var(--sp-6); } .kid > * { max-width: 420px; } .kid h3 { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .kid p { font-size: var(--fs-16); line-height: 24px; }
+  .opts { display: flex; gap: var(--sp-2); flex-wrap: wrap; justify-content: center; } .kid .ui-input--code { width: 160px; text-align: center; } .kid .ui-field { justify-items: center; text-align: left; } .why { width: 320px; max-width: 100%; }
+  .play { background: color-mix(in oklab, var(--c1) 22%, var(--surface)); }
+  .par { padding: 28px 18px 18px; display: grid; gap: var(--sp-5); align-content: start; flex: 1; } .par h3 { font-size: var(--fs-24); line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.014em; } .par .acts { display: grid; gap: var(--sp-2); } .par .ui-person small { color: var(--text-muted); }
+  .sw.ui-segment { display: none; }
+  @media (max-width: 900px) { .sw.ui-segment { display: flex; } .sw > * { flex: 1; } .duo { grid-template-columns: minmax(0, 1fr); gap: 0; } .duo h2 { display: none; } .duo[data-show=parent] .k, .duo[data-show=kid] .p { display: none; } .dev { border-width: 6px; } .tab, .ph { height: auto; min-height: 520px; border-radius: 26px; } .kid { padding: var(--sp-5) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Ask for more time</h1></div></header>
+  <span class="ui-segment sw" role="group" aria-label="Show" id="sw"><button aria-pressed="true" data-value="parent">Your phone</button><button aria-pressed="false" data-value="kid">Leo’s tablet</button></span>
+  <div class="duo" id="duo" data-show="parent"><section class="k" aria-label="Leo’s tablet"><h2>Leo’s tablet</h2><div class="dev tab" id="kid" aria-live="polite"></div></section><section class="p" aria-label="Your phone"><h2>Your phone</h2><div class="dev ph" id="par" aria-live="polite"></div></section></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let st = ui.state === 'default' ? 'asked' : ui.state, ask = 30, got = 30, why = 'One more level', word = '', timer;
+const until = m => { const t = 16 * 60 + 40 + m; return `${Math.floor(t / 60) - 12}:${String(t % 60).padStart(2, '0')} pm`; };
+const len = m => m === 60 ? '1 hour' : `${m} minutes`, MORE = [15, 30, 60];
+const kid = {
+  'almost-up': () => `<div class="kid play"><h3>5 minutes left</h3><p>Finish your level. Games and videos stop at 4:40 pm.</p><button class="ui-btn ui-btn--lg" data-go="time-up">Ask for more time</button></div>`,
+  'time-up': () => `<div class="kid"><h3>Time is up for today</h3><p>You can still read, call and do maths.</p><div class="opts" role="group" aria-label="How much more">${MORE.map(m => `<button class="ui-btn ui-btn--lg ui-btn--toggle" data-ask="${m}" aria-pressed="${m === ask}">${m === 60 ? '1 hour' : m + ' min'}</button>`).join('')}</div><div class="ui-field why"><label class="ui-label" for="why">Why? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" maxlength="60" value="${ui.escape(why)}"></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-send>Ask Mum and Dad</button></div>`,
+  asked: () => `<div class="kid"><h3>You asked for ${len(ask)}</h3><p>Mum and Dad have it on their phones.</p><button class="ui-btn ui-btn--ghost" data-code>A parent is here</button></div>`,
+  'no-answer': () => `<div class="kid"><h3>No answer yet</h3><p>You asked 10 minutes ago. Call them, or read until they answer.</p><div class="opts"><button class="ui-btn ui-btn--lg" data-call>Call Mum</button><button class="ui-btn ui-btn--lg" data-code>A parent is here</button></div></div>`,
+  'parent-code': () => `<form class="kid" id="codef" novalidate><h3>Parent code</h3><div class="ui-field"><label class="ui-label" for="code">Your 4 digits give Leo ${len(ask)}</label><input class="ui-input ui-input--code" id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="codee"><p class="ui-error" id="codee" hidden></p></div><div class="opts"><button class="ui-btn" type="button" data-go="asked">Back</button><button class="ui-btn ui-btn--primary">Give ${len(ask)}</button></div></form>`,
+  yes: () => `<div class="kid play"><h3>${len(got)} more</h3><p>Mum said yes. Games and videos work until ${until(got)}.</p></div>`,
+  no: () => `<div class="kid"><h3>Not today</h3><p>${word ? `Mum: “${ui.escape(word)}”<br>` : ''}Your time starts again tomorrow at 7 am.</p><p class="ui-muted">Reading, maths and calls still work.</p></div>`
+};
+const who = `<span class="ui-person"><span class="ui-avatar ui-avatar--1" aria-hidden="true">L</span><span class="ui-two"><span>Leo, 11</span><small>${st === 'no-answer' ? '10 minutes ago' : 'now'}</small></span></span>`;
+const request = () => `<div class="par">${who}<div class="ui-stack ui-stack--sm"><h3>Leo asks for ${len(ask)}</h3>${why ? `<p>“${ui.escape(why)}”</p>` : ''}</div><dl class="ui-dl ui-dl--rows"><div><dt>Used today</dt><dd>2 h of 2 h</dd></div><div><dt>Mostly</dt><dd>Block Builder</dd></div><div><dt>Bedtime</dt><dd>9 pm</dd></div></dl><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-give="${ask}">Give ${len(ask)}</button>${ask > 15 ? `<button class="ui-btn ui-btn--lg" data-give="15">Give 15 minutes</button>` : ''}<button class="ui-btn ui-btn--lg" data-no>Not today</button></div></div>`;
+const calm = t => `<div class="par">${who}<h3>${t}</h3></div>`;
+const par = {
+  'almost-up': () => calm('5 minutes left today'), 'time-up': () => calm('Time is up for today'), asked: request, 'no-answer': request, 'parent-code': request,
+  yes: () => `<div class="par">${who}<div class="ui-stack ui-stack--sm"><h3>Leo has ${len(got)} more</h3><p>Until ${until(got)}, today only.</p></div><div class="acts"><button class="ui-btn ui-btn--lg" data-go="asked">Take it back</button></div></div>`,
+  no: () => `<div class="par">${who}<h3>You said not today</h3><form id="wordf" class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="word">Tell Leo why <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="word" maxlength="60" value="${ui.escape(word)}" placeholder="Dinner is at six"></div><button class="ui-btn">Send to Leo</button></form><div class="acts"><button class="ui-btn ui-btn--ghost" data-go="asked">Change my answer</button></div></div>`
+};
+function go(s, side) { st = s; $('kid').innerHTML = kid[s](); $('par').innerHTML = par[s](); if (side) { const box = $(side), t = box.querySelector('input') || box.querySelector('h3'); if (t.matches('h3')) t.tabIndex = -1; t.focus({ preventScroll: true }); ui.settle(box); } }
+const show = v => { $('duo').dataset.show = v; $('sw').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+$('sw').addEventListener('ui:change', e => $('duo').dataset.show = e.detail.value);
+$('duo').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, side = $('kid').contains(b) ? 'kid' : 'par';
+  if (d.ask) { ask = +d.ask; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+  if ('send' in d) { why = $('why').value.trim(); go('asked', 'kid'); ui.toast('Your phone: Leo asks for ' + len(ask), { action: 'Show', onAction: () => show('parent') }); }
+  if (d.go) { word = ''; go(d.go, side); } if ('code' in d) go('parent-code', 'kid'); if ('call' in d) ui.toast('Calling Mum. Calls always work');
+  if (d.give) { got = +d.give; go('yes', side); } if ('no' in d) { word = ''; go('no', side); }
+});
+$('duo').addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'codef') { if (/^\d{4}$/.test($('code').value)) { got = ask; go('yes', 'kid'); } else { $('codee').hidden = false; $('codee').textContent = 'Enter all 4 digits.'; $('code').setAttribute('aria-invalid', true); $('code').focus(); } }
+  if (e.target.id === 'wordf') { word = $('word').value.trim(); $('kid').innerHTML = kid.no(); ui.toast(word ? 'Leo sees your words' : 'Leo sees “Not today”'); }
+});
+if (['almost-up', 'time-up', 'parent-code'].includes(st)) show('kid');
+go(st);
+</script>
+</body>
+</html>

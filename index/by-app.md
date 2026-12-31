@@ -6,11 +6,11 @@ For somebody starting a product. These types have options made for that kind of 
 ## Shop: products, orders, stock, checkout
 
 - Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, storefront-screen, shop-category-pages, buying-choices
-- Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, stock-delivery-messages, promotion-sections, basket-extras, selling-forms
+- Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, promotion-sections, basket-extras, selling-forms, food-delivery
 
 ## Accounting: invoices, bills, bank, reports
 
-- Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, property-screen
+- Screens: order-history-pages, approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, automation-runs, stock-dashboards
 - Parts: bills-expenses, bank-reconciliation, financial-reports, budgets-forecasts, company-cards, chart-of-accounts, pay-runs, tax-returns
 
 ## CRM: contacts, deals, quotes
@@ -40,23 +40,23 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## HR: staff, leave, rosters, pay
 
-- Screens: search-results-pages, team-wiki-pages, people-directories, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages
+- Screens: team-wiki-pages, people-directories, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages
 - Parts: change-history, leave, pay-runs, hiring, performance-reviews, staff-news, quizzes, course-builders
 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboards, dashboard-designs, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages
-- Parts: data-tables, table-filters, trend-charts, share-dialogs, bar-share-charts, report-builders, code-editors, funnel-retention-charts
+- Parts: data-tables, table-filters, trend-charts, share-dialogs, report-builders, code-editors, funnel-retention-charts, live-charts
 
 ## Content: articles, pages, media
 
-- Screens: social-feeds, media-library-pages, content-screen, page-builders, video-pages, site-settings, draft-previews, event-discovery-pages
+- Screens: social-feeds, media-library-pages, content-screen, page-builders, site-settings, draft-previews, event-discovery-pages, recipe-pages
 - Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt, video-galleries
 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, booking-screen, staff-booking-lists, people-directories, patient-forms, health-topic-pages, health-screen, health-record-pages
-- Parts: working-hours, maps, rosters, patient-records, booking-extras, queues-check-in, health-diaries, quizzes
+- Parts: working-hours, rosters, patient-records, booking-extras, queues-check-in, health-diaries, quizzes, vaccinations-allergies
 
 ## Education: courses, lessons, students
 
@@ -70,5 +70,5 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Logistics: shipments, routes, warehouse
 
-- Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, map-search-pages, availability-results-pages, hr-screen, logistics-screen
+- Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
 - Parts: data-tables, address-fields, status-trackers, rates-zones, stock-control, purchase-requests, order-entry, inspections

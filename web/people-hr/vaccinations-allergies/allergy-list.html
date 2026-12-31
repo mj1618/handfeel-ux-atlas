@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allergy list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 800px; }
+.al { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.al li { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 0 var(--sp-5); align-items: start; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.al h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .al .mild h2, .al .side h2 { font-size: var(--fs-16); line-height: 24px; }
+.sev { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 2px 10px; border-radius: var(--r-sm); font-weight: var(--fw-strong); font-size: var(--fs-13); border: 1px solid var(--line-press); } .sev .ui-icon { width: 16px; height: 16px; }
+.severe .sev { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.side .sev { border-color: transparent; padding-left: 0; font-weight: var(--fw-regular); color: var(--text-muted); }
+.now { margin: 4px 0 0; font-weight: var(--fw-medium); display: flex; gap: 6px; } .now .ui-icon { flex: none; margin-top: 1px; }
+.checked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.state { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .state h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); display: flex; gap: 10px; } .state h2 .ui-icon { flex: none; margin-top: 6px; } .state .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-top: var(--sp-2); }
+.state.is-none .ui-icon { color: var(--good); } .state.is-unknown { border-style: dashed; border-color: var(--line-field); } .state.is-unknown h2 .ui-icon { color: var(--warn); }
+.pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .pick label { position: relative; } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pick span { display: flex; align-items: center; min-height: 34px; padding: 4px 12px; border: 1px solid var(--line-press); border-radius: 99px; } .pick label:hover span { background: var(--wash-1); } .pick :checked + span { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .pick :focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .al li { grid-template-columns: minmax(0, 1fr) auto; } .al li > :nth-child(1) { grid-column: 1; } .al li > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; padding-top: var(--sp-2); } .al li > :nth-child(3) { grid-column: 2; grid-row: 1; } .pick span { min-height: 44px; } .state { padding: var(--sp-5) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Allergies</h1><p class="quiet">Mia Okafor, born 14 Aug 2022</p></div><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Add allergy</button></header>
+  <div id="main" style="display:grid;gap:var(--sp-6)"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item" data-do="past"><i data-ui-icon="history"></i><span>No longer allergic</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="wrong"><i data-ui-icon="trash"></i><span>Entered by mistake</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button"></button><form id="ef" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t">Add allergy</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body form">
+    <div class="ui-field"><label class="ui-label" for="e-s">Allergic to</label><div class="ui-combo" data-ui-combo data-ui-create="Use “{}”" id="e-c"><div class="ui-control"><input class="ui-input" id="e-s" placeholder="Food, medicine or material" autofocus aria-describedby="e-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show common ones"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Common allergies" id="e-l"></div></div><p class="ui-error" id="e-e" hidden><i data-ui-icon="alert sm"></i><span>Say what she is allergic to</span></p></div>
+    <fieldset class="ui-choices"><legend>What happened</legend><div class="pick" id="e-r"></div></fieldset>
+    <fieldset class="ui-choices"><legend>How bad</legend><div id="e-v" class="ui-stack ui-stack--sm"></div><p class="ui-error" id="e-e2" hidden><i data-ui-icon="alert sm"></i><span>Choose one, “Not known” is fine</span></p></fieldset>
+    <p class="quiet" id="e-hint" role="status"></p>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const say = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const CLINIC = 'Harbour Family Practice', NURSE = 'Tomas Reyes, nurse';
+const CHILD = { name: 'Mia Okafor', first: 'Mia', born: '2022-08-14', age: '4 years old' };
+/* An invented schedule, close to what many countries do. A real product takes the one of its country. */
+const AGES = [
+  { id: 'birth', name: 'Birth', due: '2022-08-14', given: '2022-08-14', by: 'Northside Hospital', arm: 'Left leg' },
+  { id: 'm2', name: '2 months', due: '2022-10-14', given: '2022-10-17' }, { id: 'm4', name: '4 months', due: '2022-12-14', given: '2022-12-19' },
+  { id: 'm6', name: '6 months', due: '2023-02-14', given: '2023-02-20' }, { id: 'm12', name: '12 months', due: '2023-08-14', given: '2023-08-21' },
+  { id: 'm18', name: '18 months', due: '2024-02-14', given: '2024-02-26' }, { id: 'y4', name: '4 years', due: '2026-08-14' },
+  { id: 'y12', name: '12 years', due: '2034-08-14' }, { id: 'y14', name: '14 years', due: '2036-08-14' }];
+const AGE = Object.fromEntries(AGES.map((a) => [a.id, a]));
+const VACCINES = [
+  { id: 'boost', name: 'Booster', guards: 'Diphtheria, tetanus, whooping cough, polio', at: ['m18', 'y4', 'y12'] },
+  { id: 'six', name: '6-in-1', guards: 'Diphtheria, tetanus, whooping cough, polio, hepatitis B, Hib', at: ['m2', 'm4', 'm6'] },
+  { id: 'mmr', name: 'MMR', guards: 'Measles, mumps, rubella', at: ['m12', 'm18'] },
+  { id: 'pneu', name: 'Pneumococcal', guards: 'Pneumonia, blood infection', at: ['m2', 'm4', 'm12'] },
+  { id: 'rota', name: 'Rotavirus', guards: 'Severe diarrhoea in babies', at: ['m2', 'm4'] },
+  { id: 'hepb', name: 'Hepatitis B', guards: 'Hepatitis B, first dose', at: ['birth'] },
+  { id: 'chick', name: 'Chickenpox', guards: 'Chickenpox', at: ['m18'] },
+  { id: 'men', name: 'Meningococcal', guards: 'Meningitis, blood infection', at: ['m12', 'y14'] },
+  { id: 'hpv', name: 'HPV', guards: 'Cancers caused by HPV', at: ['y12'] }];
+const batch = (v, age) => (v.id.slice(0, 2) + (AGES.findIndex((a) => a.id === age) * 1373 + v.name.length * 217 + 4021)).toUpperCase();
+/* Book a time: the same small dialog wherever something is due. */
+const TIMES = [['2027-01-05', '4:40 pm'], ['2027-01-06', '9:20 am'], ['2027-01-09', '10:00 am']];
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+function bookDialog(what, done) {
+  $('book')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="bk-t"><button class="ui-sheet__grip" type="button"></button>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-t">Book ${esc(what)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time">${TIMES.map(([d, t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="bk" value="${i}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${day(d)}, ${t}</span><span class="ui-small ui-muted">${NURSE}. 15 minutes</span></span></label>`).join('')}</div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bk-go">Book this time</button></div></dialog>`);
+  $('bk-go').onclick = () => { const [d, t] = TIMES[document.querySelector('[name=bk]:checked').value]; ui.close('book'); done(`${day(d)}, ${t}`); };
+  ui.open('book');
+}
+
+/* ---- this option ---- */
+const S = ui.state, SEV = { severe: ['Severe', 'Trouble breathing, swollen face or collapse'], moderate: ['Moderate', 'Rash all over, or vomiting again and again'], mild: ['Mild', 'Itching or redness in one place'], unknown: ['Not known', ''], side: ['Side effect', ''] }, ORDER = Object.keys(SEV);
+const SIGNS = ['Trouble breathing', 'Swollen face or throat', 'Rash or hives', 'Vomiting', 'Itching', 'Upset stomach'];
+const COMMON = [['Peanut', 'Food'], ['Egg', 'Food'], ['Cow’s milk', 'Food'], ['Tree nuts', 'Food'], ['Penicillin', 'Medicine'], ['Ibuprofen', 'Medicine'], ['Latex', 'Material'], ['Sticking plaster', 'Material'], ['Bee sting', 'Insect']];
+let items = S === 'none-known' || S === 'not-asked' ? [] : [
+  { id: 1, what: 'Penicillin', signs: ['Rash or hives'], sev: 'moderate', when: 'Feb 2025', also: 'Also amoxicillin' },
+  { id: 2, what: 'Peanut', signs: ['Trouble breathing', 'Swollen face or throat'], sev: 'severe', when: 'Jun 2024', act: 'Give the adrenaline pen, then call 000' },
+  { id: 3, what: 'Sticking plaster', signs: ['Itching'], sev: 'mild', when: '2023' }];
+if (S === 'many') items.push(...[['Egg', 'Vomiting', 'moderate'], ['Cashew and pistachio', 'Swollen face or throat', 'severe'], ['Latex gloves and balloons', 'Itching', 'mild'], ['Ibuprofen', 'Upset stomach', 'side'], ['Kiwi fruit', 'Itching', 'unknown']].map(([what, s, sev], i) => ({ id: 10 + i, what, signs: [s], sev, when: '2025' })));
+let past = items.length ? [{ id: 9, what: 'Cow’s milk', when: 'Ended Aug 2024, passed a food test' }] : [], checked = S === 'none-known' ? '18 Aug 2026' : S === 'not-asked' ? '' : '27 Apr 2026', editing = null, target = null, uid = 50;
+function draw() {
+  $('new').hidden = !items.length && !checked;
+  const li = [...items].sort((a, b) => ORDER.indexOf(a.sev) - ORDER.indexOf(b.sev)).map((x) => `<li class="${x.sev}"><span><span class="sev">${x.sev === 'severe' ? icon('alert') : ''}${SEV[x.sev][0]}</span></span><div><h2>${esc(x.what)}</h2><p class="p">${x.signs.length ? esc(list(x.signs.map((s, i) => i ? s.toLowerCase() : s))) : 'Reaction not known'}</p>${x.act ? `<p class="now">${icon('info')}${x.act}</p>` : ''}<p class="quiet">${[x.also, x.when && `Since ${x.when}`].filter(Boolean).join('. ')}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-id="${x.id}" aria-label="More for ${esc(x.what)}">${icon('more')}</button></li>`).join('');
+  $('main').innerHTML = (items.length ? `<ul class="al">${li}</ul>`
+    : checked ? `<section class="state is-none"><h2>${icon('check-circle')}No known allergies</h2><p class="p ui-muted">Her mother was asked on ${checked} by ${NURSE}.</p><div class="acts"><button class="ui-btn" data-ok>Asked again today, still none</button></div></section>`
+    : `<section class="state is-unknown"><h2>${icon('help')}Nobody has asked yet</h2><p class="p ui-muted">Ask before giving a vaccine or a medicine.</p><div class="acts"><button class="ui-btn ui-btn--primary" data-add>Add allergy</button><button class="ui-btn" data-none>Asked, she has none</button></div></section>`)
+    + (items.length ? `<div class="checked"><p class="quiet">Last checked with the family on ${checked}</p><button class="ui-btn ui-btn--sm" data-ok>${checked === '28 Dec 2026' ? 'Checked today' : 'Still right today'}</button></div>` : '')
+    + (past.length ? `<div class="ui-accordion"><details ${S === 'past-shown' ? 'open' : ''}><summary>No longer allergic (${past.length})</summary><ul class="ui-list ui-list--flush">${past.map((x) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(x.what)}</span><small>${x.when}</small></span></li>`).join('')}</ul></details></div>` : '');
+  const ok = $('main').querySelector('[data-ok]'); if (ok && checked === '28 Dec 2026') { ok.className = 'ui-btn ui-btn--sm ui-btn--done'; ok.setAttribute('aria-disabled', 'true'); ok.innerHTML = icon('check') + 'Checked today'; }
+}
+draw();
+const snap = () => { const a = items.map((x) => ({ ...x })), p = past.slice(), c = checked; return () => { items = a; past = p; checked = c; draw(); }; };
+$('e-l').innerHTML = COMMON.map(([n, k]) => `<div class="ui-option" role="option" data-value="${n}"><span class="ui-option__text">${n}</span><span class="ui-option__end">${k}</span></div>`).join('');
+$('e-r').innerHTML = SIGNS.map((s) => `<label><input type="checkbox" value="${s}"><span>${s}</span></label>`).join('');
+$('e-v').innerHTML = ['severe', 'moderate', 'mild', 'unknown'].map((k) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="sev" value="${k}"><span class="ui-choice__text"><span>${SEV[k][0]}</span>${SEV[k][1] ? `<span class="ui-small ui-muted">${SEV[k][1]}</span>` : ''}</span></label>`).join('');
+const signs = () => [...$('e-r').querySelectorAll(':checked')].map((x) => x.value), sev = () => document.querySelector('[name=sev]:checked');
+let own = false;
+const suggest = () => { const s = signs(); if (!own) { const k = s.some((x) => x === SIGNS[0] || x === SIGNS[1]) ? 'severe' : s.includes('Rash or hives') || s.includes('Vomiting') ? 'moderate' : s.includes('Itching') ? 'mild' : ''; document.querySelectorAll('[name=sev]').forEach((r) => { r.checked = r.value === k; }); }
+  $('e-hint').textContent = s.length === 1 && s[0] === 'Upset stomach' ? 'An upset stomach alone is a side effect. It is listed last, not as an allergy.' : ''; };
+$('e-r').onchange = suggest; $('e-v').onchange = () => { own = true; $('e-e2').hidden = true; };
+/* free words count as they stand: leaving the box must not empty it */
+let typed = '';
+$('e-s').addEventListener('input', () => { typed = $('e-s').value; $('e-e').hidden = true; $('e-s').removeAttribute('aria-invalid'); });
+$('e-c').addEventListener('focusout', () => setTimeout(() => { if (typed && !$('e-s').value) $('e-s').value = typed; }));
+$('e-c').addEventListener('ui:change', (e) => { if (e.detail.value) typed = e.detail.chosen?.[0]?.label || e.detail.value; $('e-e').hidden = true; $('e-s').removeAttribute('aria-invalid'); });
+function edit(x) { editing = x; own = !!x; $('ed-t').textContent = x ? `Edit ${x.what}` : 'Add allergy'; $('e-c').uiSet(''); typed = x ? x.what : ''; $('e-s').value = typed; $('e-r').querySelectorAll('input').forEach((i) => { i.checked = !!x && x.signs.includes(i.value); }); document.querySelectorAll('[name=sev]').forEach((r) => { r.checked = !!x && r.value === x.sev; }); $('e-e').hidden = $('e-e2').hidden = true; $('e-hint').textContent = ''; $('e-s').removeAttribute('aria-invalid'); ui.open('ed'); }
+$('new').onclick = () => edit(null);
+$('ef').onsubmit = (e) => { e.preventDefault(); const what = $('e-s').value.trim(), s = signs(), side = s.length === 1 && s[0] === 'Upset stomach' && !own, v = side ? 'side' : sev()?.value;
+  $('e-e').hidden = !!what; if (!what) $('e-s').setAttribute('aria-invalid', 'true'); $('e-e2').hidden = !!v; if (!what) return $('e-s').focus(); if (!v) return document.querySelector('[name=sev]').focus();
+  const back = snap(); if (editing) Object.assign(items.find((x) => x.id === editing.id), { what, signs: s, sev: v }); else items.push({ id: ++uid, what, signs: s, sev: v, when: 'Dec 2026' }); checked = '28 Dec 2026'; ui.close('ed'); draw();
+  ui.toast(editing ? 'Changes saved' : `${what} added`, { action: 'Undo', onAction: back }); };
+$('main').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) target = items.find((x) => x.id === +b.dataset.id);
+  if ('add' in b.dataset) edit(null);
+  if (('ok' in b.dataset || 'none' in b.dataset) && b.getAttribute('aria-disabled') !== 'true') { const back = snap(); checked = '28 Dec 2026'; draw(); ui.toast(items.length ? 'Marked as checked today' : 'Recorded: no known allergies', { action: 'Undo', onAction: back }); } });
+$('more').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || !target) return; const x = target; if (b.dataset.do === 'edit') return setTimeout(() => edit(x)); const back = snap(); items = items.filter((y) => y.id !== x.id); if (b.dataset.do === 'past') past.unshift({ id: x.id, what: x.what, when: 'Ended Dec 2026' }); if (!items.length) checked = ''; draw(); ui.toast(b.dataset.do === 'past' ? `${x.what} moved to “No longer allergic”` : `${x.what} removed`, { action: 'Undo', onAction: back, ms: 10000 }); });
+if (S === 'adding') addEventListener('load', () => { edit(null); });
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen to your reading list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--w, 800px) + 2 * var(--sp-6)); margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+  :where(.wrap) :where(h1, h2, h3, p, ul, ol) { margin: 0; } :where(.wrap) :where(ul, ol) { padding: 0; list-style: none; }
+  h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .quiet { color: var(--text-muted); } .meta { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .row:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .t { color: inherit; font-size: 18px; line-height: 26px; font-weight: var(--fw-medium); text-decoration: none; text-wrap: pretty; } .row .t::after { content: ""; position: absolute; inset: 0; } .row .do { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--sp-1); }
+  #reader { --w: 640px; } #reader header { display: flex; justify-content: space-between; gap: var(--sp-3); margin: 0 -12px var(--sp-8); } #reader h1 { font-family: var(--font-display); font-size: 32px; line-height: 40px; text-wrap: balance; outline: 0; } #reader .text p { margin-top: var(--sp-5); font-size: 19px; line-height: 31px; text-wrap: pretty; } #reader .end { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .t { font-size: 17px; line-height: 24px; } #reader h1 { font-size: 26px; line-height: 34px; } #reader .text p { font-size: 18px; line-height: 29px; } #reader header { margin-bottom: var(--sp-5); } }
+
+  .player { padding: var(--sp-8); border-radius: var(--r-lg); background: var(--surface-2); text-align: center; } .player h1 { font-size: 26px; line-height: 34px; text-wrap: balance; overflow-wrap: anywhere; } .player .meta { color: var(--text); font-size: var(--fs-14); margin-top: var(--sp-1); }
+  .time { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: var(--sp-3); max-width: 560px; margin: var(--sp-6) auto 0; font-variant-numeric: tabular-nums; font-size: var(--fs-13); }
+  .keys { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); margin-top: var(--sp-4); } .keys .ui-btn { min-width: 48px; min-height: 48px; } .keys #play { width: 72px; height: 72px; border-radius: 50%; } #play .ui-icon { width: 30px; height: 30px; }
+  .set { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .q { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-8); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); } .q h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .row { padding: var(--sp-3) 0; } .row .t { font-size: var(--fs-16); line-height: 24px; padding: 0; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; } .foot { margin-top: var(--sp-5); }
+  @media (max-width: 760px) { .player { margin: calc(-1 * var(--sp-5)) calc(-1 * var(--sp-4)) 0; padding: var(--sp-6) var(--sp-4); border-radius: 0; } .player h1 { font-size: 22px; line-height: 30px; } .keys { gap: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="wrap" id="main" style="--w:720px">
+  <section class="player" id="player" aria-label="Player"><h1 id="now"></h1><p class="meta" id="src"></p>
+    <div class="time"><span id="t0"></span><input class="ui-range" type="range" id="pos" min="0" aria-label="Position"><span id="t1"></span></div>
+    <div class="keys"><button class="ui-btn ui-btn--ghost" id="b15" aria-label="Back 15 seconds"><i data-ui-icon="undo"></i>15</button><button class="ui-btn ui-btn--primary ui-btn--icon" id="play"></button><button class="ui-btn ui-btn--ghost" id="f15" aria-label="Forward 15 seconds">15<i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="nx" data-ui-tip="Next article"><i data-ui-icon="chevrons-right"></i></button></div>
+    <div class="set"><span class="ui-select"><select id="speed" aria-label="Speed"><option value="0.8">Slower, 0.8×</option><option value="1" selected>Normal speed</option><option value="1.25">Faster, 1.25×</option><option value="1.5">Faster, 1.5×</option></select></span><span class="ui-select"><select id="sleep" aria-label="Stop playing"><option value="">Play all</option><option value="end">Stop after this one</option><option value="15">Stop in 15 minutes</option><option value="30">Stop in 30 minutes</option></select></span></div></section>
+  <div id="over" hidden></div>
+  <div class="q"><h2>Up next</h2><p class="quiet" id="sum"></p></div>
+  <ol id="rows"></ol><p class="foot"><button class="ui-btn" id="add" data-ui-popover="more"><i data-ui-icon="plus"></i>Add from your reading list</button></p>
+  <p class="meta foot">This demo makes no sound. Only the clock runs.</p>
+</main>
+<article class="wrap" id="reader" hidden></article>
+<div class="ui-popover ui-popover--sheet" id="more" popover><div id="rest" class="ui-stack ui-stack--sm" role="group" aria-label="Not in the queue"></div></div>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const day = (iso) => { const [, m, d] = iso.split('-').map(Number); return d + ' ' + ui.date.MONTHS[m - 1]; };
+// What Imogen saved: title, site, minutes, day saved, tags, text
+const list = [
+  ['What schools want from a supplier', 'tradeweekly.example', 9, '2026-12-28', ['Selling'], ['Schools buy twice a year, and they decide long before they order. A supplier who writes in October is early. One who writes in January is a stranger.', 'Most schools ask for the same three things: a price that holds until the end of term, one person to call, and an invoice that quotes their order number.', 'Deliveries matter more than discounts. The office closes at four and nobody can sign after that.', 'Send a list the business manager can put in front of the principal. One page, prices with GST, and the date the offer ends.']],
+  ['New packaging rules from 1 March', 'packagingcouncil.example', 4, '2026-12-27', ['Rules'], ['From 1 March every box sold to a business has to say what it is made of. A small mark near the base is enough.', 'Stock that was packed before that day may still be sold until the end of August.', 'Ask your supplier for boxes that already carry the mark. Printing it yourself costs more than the box.']],
+  ['When a good customer pays late', 'harrowjournal.example', 6, '2026-12-21', ['Money'], ['Call on day three. Nobody is angry yet, and most late payments are an invoice that never reached the right desk.', 'Write on day ten. Put the amount and the new date in the first line, and leave out the history.', 'Stop supplying on day thirty, and say so a week before. A good customer will understand it.', 'Keep a note of what was promised. The second call goes better when you can read out the first.']],
+  ['How three wholesalers cut delivery costs', 'tradeweekly.example', 11, '2026-12-18', ['Deliveries', 'Money'], ['The first moved its cut-off from four to two and filled every van. The second asked customers to choose a day. The third stopped free delivery under $150.', 'None of them lost a customer over it. All three told people a month ahead.', 'The savings came from fewer half-empty trips, and very little from cheaper carriers.', 'Start by counting how many of last month’s deliveries went to the same street on two different days.']],
+  ['Choosing a label printer', 'workshoptools.example', 8, '2026-12-14', ['Equipment'], ['Print twenty labels in the shop before you pay. The speed on the box is measured with empty labels.', 'Look at the price of a roll and how many rolls you use in a month. After a year the printer itself was the cheap part.', 'Choose one that takes labels from any maker.']],
+  ['Fair rosters for a small team', 'peopleatwork.example', 7, '2026-12-09', ['Team'], ['People accept a hard shift when they can see that everybody gets one.', 'Publish the roster two weeks ahead and change it only by asking. A swap that two people agree on needs no meeting.', 'Count the closing shifts each month and show the count to everyone.']],
+  ['Photograph products beside a window', 'shopnotes.example', 5, '2026-12-02', ['Selling'], ['Put a table beside a window that gets no direct sun, and a sheet of white card behind the product.', 'Turn off the lamps. Mixed light makes white look yellow.', 'Take one picture with a hand in it. People ask about size more than anything else.']],
+  ['GST on deposits, with three examples', 'harrowjournal.example', 8, '2026-11-24', ['Money', 'Rules'], ['A deposit counts for GST once it becomes part of the price. Until then it does not.', 'If a customer pays $500 to hold the chairs, you owe nothing yet. When the chairs are delivered, the $500 is part of the sale.', 'If the customer walks away and you keep the money, GST is due on that day.']],
+].map(([title, site, min, saved, tags, text], i) => ({ id: 'a' + i, title, site, min, saved, tags, text, at: i === 3 ? .45 : 0, done: false }));
+const left = (a) => a.at > .05 && a.at < .95 ? Math.max(1, Math.round(a.min * (1 - a.at))) + ' min left' : a.min + ' min';
+/** The saved text without the page around it */
+let items = [], from = 0, opener = '';
+function openReader(a, { archive, next }) {
+  from = scrollY; opener = a.id; $('main').hidden = true; const r = $('reader'); r.hidden = false;
+  r.innerHTML = '<header><button class="ui-btn ui-btn--ghost" id="back">' + ui.icon('arrow-left') + 'Reading list</button></header><h1 tabindex="-1">' + esc(a.title) + '</h1><p class="meta" style="margin-top:8px">' + a.site + ', ' + a.min + ' min</p><div class="text">' + a.text.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div><div class="end">' + (archive ? '<button class="ui-btn ui-btn--primary" id="fin">' + ui.icon('check') + (a.done ? 'Back to unread' : 'Done, move to archive') + '</button>' : '') + (next ? '<button class="ui-btn" id="nx">Next: ' + esc(next.title) + '</button>' : '') + '</div>';
+  r.querySelector('#nx')?.classList.add('ui-btn--wrap'); const room = r.offsetHeight - innerHeight; scrollTo(0, a.at > .05 && a.at < .95 && room > 60 ? room * a.at : 0); r.querySelector('h1').focus({ preventScroll: true });
+  $('back').onclick = () => close(a); if ($('fin')) $('fin').onclick = () => { close(a); archive(a); }; if (next) $('nx').onclick = () => { keep(a); go(next); };
+}
+const keep = (a) => { const room = $('reader').offsetHeight - innerHeight; if (room > 60) a.at = Math.min(1, scrollY / room); };
+function close(a) { keep(a); $('reader').hidden = true; $('main').hidden = false; draw(); scrollTo(0, from); document.querySelector('[data-open="' + opener + '"]')?.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l) return; e.preventDefault(); if (l.dataset.open) go(items.find((a) => a.id === l.dataset.open)); });
+
+const go = () => {}, draw = () => {}; let queue = [], cur = null, at = 0, on = false, stopIn = null, last = 0;
+const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), len = (a) => a.min * 60, sp = () => +$('speed').value;
+function paint() {
+  $('player').hidden = !cur; $('over').hidden = !!cur;
+  if (cur) { $('now').textContent = cur.title; $('src').textContent = cur.site; $('pos').max = len(cur); $('pos').value = Math.floor(at); $('pos').setAttribute('aria-valuetext', mmss(at) + ' of ' + mmss(len(cur))); $('pos').dispatchEvent(new Event('input-paint')); $('t0').textContent = mmss(at); $('t1').textContent = mmss(len(cur)); $('pos').style.setProperty('--v', at / len(cur) * 100 + '%'); }
+  else $('over').innerHTML = '<div class="ui-empty"><i data-ui-art="done"></i><h1>That was everything</h1><p>What you heard is in the archive.</p></div>';
+}
+const btn = () => { $('play').innerHTML = ui.icon(on ? 'pause' : 'play'); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+function rows() {
+  $('sum').textContent = queue.length ? queue.length + (queue.length === 1 ? ' article, ' : ' articles, ') + Math.round(queue.reduce((s, a) => s + a.min, 0) / sp()) + ' min' : 'Nothing';
+  $('rows').innerHTML = queue.map((a, i) => '<li class="row"><div><button class="t" type="button" data-play="' + i + '" aria-label="Play ' + esc(a.title) + '">' + esc(a.title) + '</button><p class="meta">' + a.min + ' min · ' + a.site + '</p></div><div class="do"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up="' + i + '" aria-label="Move up: ' + esc(a.title) + '"' + (i ? '' : ' disabled') + '>' + ui.icon('arrow-up') + '</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-down="' + i + '" aria-label="Move down: ' + esc(a.title) + '"' + (i < queue.length - 1 ? '' : ' disabled') + '>' + ui.icon('arrow-down') + '</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="' + i + '" aria-label="Take off the queue: ' + esc(a.title) + '">' + ui.icon('x') + '</button></div></li>').join('');
+  const rest = list.filter((a) => a !== cur && !queue.includes(a)); $('add').hidden = !rest.length; $('rest').innerHTML = rest.map((a) => '<button class="ui-btn ui-btn--ghost ui-btn--wrap" style="justify-content:flex-start;text-align:left" data-add="' + a.id + '">' + ui.icon('plus') + esc(a.title) + ', ' + a.min + ' min</button>').join('');
+}
+function play(a, from = 0) { cur = a; at = from; on = !!a; btn(); paint(); rows(); if (a) ui.say('Playing ' + a.title); }
+function next() { const was = cur; if ($('sleep').value === 'end') { on = false; $('sleep').value = ''; at = 0; cur = queue.shift() ?? null; btn(); paint(); rows(); ui.toast('Stopped after “' + was.title + '”'); return; } play(queue.shift() ?? null); }
+setInterval(() => { const now = performance.now(), dt = (now - last) / 1000; last = now; if (!on || !cur || hf?.paused) return; at += dt * sp(); if (stopIn !== null && (stopIn -= dt) <= 0) { on = false; stopIn = null; $('sleep').value = ''; btn(); } if (at >= len(cur)) next(); else paint(); }, 250);
+$('play').onclick = () => { on = !on; btn(); }; $('b15').onclick = () => { at = Math.max(0, at - 15); paint(); }; $('f15').onclick = () => { at = Math.min(len(cur) - 1, at + 15); paint(); }; $('nx').onclick = () => { const a = cur; $('sleep').value === 'end' && ($('sleep').value = ''); next(); ui.toast('Skipped. “' + a.title + '” stays on your list'); };
+$('pos').oninput = (e) => { at = +e.target.value; $('t0').textContent = mmss(at); }; $('speed').onchange = rows; $('sleep').onchange = (e) => { stopIn = +e.target.value ? +e.target.value * 60 : null; };
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, swap = (i, j, k) => { [queue[i], queue[j]] = [queue[j], queue[i]]; rows(); const f = $('rows').querySelector('[data-' + k + '="' + j + '"]'); (f.disabled ? f.parentElement.querySelector('button:not(:disabled)') : f).focus(); };
+  if (d.play) { const [a] = queue.splice(+d.play, 1); if (cur) queue.unshift(cur); play(a); $('play').focus({ preventScroll: true }); } if (d.up) swap(+d.up, d.up - 1, 'up'); if (d.down) swap(+d.down, +d.down + 1, 'down');
+  if (d.off) { const i = +d.off, [a] = queue.splice(i, 1); rows(); ($('rows').querySelectorAll('[data-off]')[Math.min(i, queue.length - 1)] ?? $('add')).focus(); ui.toast('Off the queue, still on your list', { action: 'Undo', onAction() { queue.splice(i, 0, a); rows(); } }); } });
+$('rest').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; const a = list.find((x) => x.id === b.dataset.add); ui.hide($('more')); if (cur) { queue.push(a); rows(); ui.toast('Added at the end'); } else play(a); });
+document.addEventListener('ui:state', () => { const s = ui.state; last = performance.now(); queue = s === 'finished' ? [] : list.slice(1, 5); cur = s === 'finished' ? null : list[0]; at = 134; on = s === 'playing'; $('speed').value = '1'; $('sleep').value = ''; btn(); paint(); rows(); });
+</script>
+</body>
+</html>

@@ -215,7 +215,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | My downloads `downloads-page` | page | 37 | reviewed | `order-confirmation-pages` | 1 of 3 | Get files you bought, again if needed |
 | Fare class comparison `fare-families` | component | 37 | mapped |  | 0 of 4 | What each ticket level includes |
 | All-in price switch `fee-breakdown` | component | 37 | mapped |  | 0 of 3 | Show the total with every fee from the start |
-| Food delivery home `food-delivery-home` | page | 37 | mapped |  | 0 of 4 | Places open now that bring food to you |
+| Food delivery home `food-delivery-home` | page | 37 | built | `food-delivery` | 4 of 4 | Places open now that bring food to you |
 | Free gift or buy one get one `free-gift-offer` | component | 37 | mapped |  | 0 of 3 | Gives something extra when the cart qualifies |
 | Redeem or check a gift card `gift-card-balance` | component | 37 | built | `gift-vouchers` | 3 of 3 | See what is left and use it |
 | Gift registry `gift-registry` | page | 37 | built | `gift-registries` | 5 of 5 | A list others buy from, with what is taken already |
@@ -241,7 +241,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Duties and import taxes at checkout `duties-at-checkout` | component | 36 | mapped |  | 0 of 3 | Shows and collects import charges before a buyer abroad pays |
 | Nightly price and availability calendar `host-calendar` | screen | 36 | mapped |  | 0 of 5 | Open, close and price each night of a rented place |
 | Price drop alert `price-alert` | component | 36 | reviewed | `saved-items-pages` | 1 of 7 | Get told when it is cheaper |
-| Recipe page `recipe-page` | page | 36 | mapped |  | 0 of 10 | Cook from it: amounts, steps and times |
+| Recipe page `recipe-page` | page | 36 | built | `recipe-pages` | 5 of 10 | Cook from it: amounts, steps and times |
 | Regions we sell to `selling-regions-setup` | screen | 36 | mapped |  | 0 of 2 | Sets currency, prices, language and duties for each group of countries |
 | Car hire results and page `car-hire-results` | page | 35 | reviewed | `availability-results-pages` | 0 of 3 | Compare cars by size, price and what cover includes |
 | Company buyers and approval `company-buyers` | screen | 35 | mapped |  | 1 of 3 | Who may buy for a firm, up to how much, and who says yes |

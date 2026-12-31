@@ -91,6 +91,7 @@ The years become a row across the full width. The bar stays, and its parts stand
 - [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
 - Alternative to [Sponsors list with what each pays for](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages/sponsors-list.md) in Partner, sponsor and referral pages: A sentence for each sponsor: what it pays for, who it is, and a link.
+- Alternative to [Where the money goes](https://mj1618.github.io/handfeel-ux-atlas/index/types/charity-websites/where-the-money-goes.md) in Charity websites: Choose an amount and see it split into food, vans, people and admin, with the bills.
 
 ## Tested by agents, not by people
 

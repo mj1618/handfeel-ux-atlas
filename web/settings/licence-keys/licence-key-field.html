@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licence key field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.stage { max-width: 1120px; margin-inline: auto; padding: var(--sp-10) var(--sp-8); display: grid; gap: var(--sp-6); justify-items: center; }
+.win { width: 100%; max-width: 520px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 4px var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.win__body { padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.win__body > * { min-width: 0; }
+.win h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; text-wrap: balance; }
+.lead { color: var(--text-muted); margin-top: 6px; text-wrap: pretty; }
+.ok { display: flex; align-items: center; gap: var(--sp-2); }
+.ok > .ui-icon { color: var(--good); flex: none; }
+.links { margin-left: -2px; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+@media (max-width: 640px) { body { background: var(--surface); } .stage { padding: var(--sp-4); } .win__body { padding: var(--sp-5) var(--sp-4); } }
+.key { font-family: var(--font-mono); letter-spacing: .02em; text-transform: uppercase; }
+.key::placeholder { text-transform: none; }
+.try { width: 100%; max-width: 520px; display: grid; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 400px) { .key { font-size: 15px; letter-spacing: 0; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="win" aria-label="Activate Invoice Desk"><div class="win__body" id="v"></div></section>
+  <aside class="try" id="try"><span>Keys to try in this demo</span><div class="links" id="keys"></div></aside>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// 5 groups of 5. No 0, O, 1, I or L. The fifth letter of each group is worked out from the first four, so a slip is found in its own group.
+const AB = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const last = g => AB[[...g.slice(0, 4)].reduce((t, c, i) => t + AB.indexOf(c) * (2 * i + 3), 0) % AB.length];
+const make = s => s.split(' ').map(g => g + last(g)).join('-');
+const K = { good: make('7QHM XR94 KP6W 3VNC HD58'), full: make('9TBD 4KXA WM7E R26P FJ3S'), old: make('4AAC 8GHN QT5Y B7KD 2WEX'), ended: make('6PRE NV3J 5CZK TA8M XB49') };
+K.typo = K.good.slice(0, 13) + (K.good[13] === '8' ? 'B' : '8') + K.good.slice(14);
+const LABEL = { good: 'A good key', typo: 'One wrong letter', full: 'Used on 3 computers', old: 'For version 4', ended: 'Ended last month' };
+let online = true, field = '', mail = 'imogen@harrow.example';
+const v = $('#v'), strip = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const group = s => strip(s).slice(0, 25).replace(/(.{5})(?=.)/g, '$1-');
+$('#keys').innerHTML = Object.keys(LABEL).map(k => '<button class="ui-btn ui-btn--link" data-try="' + k + '">' + LABEL[k] + '</button>').join('') + '<button class="ui-btn ui-btn--link" data-try="net" aria-pressed="false">No internet</button>';
+
+function form() {
+  $('#try').hidden = false;
+  v.innerHTML = '<div><h1 id="h" tabindex="-1">Activate Invoice Desk</h1><p class="lead">Your licence key is in the email with your receipt.</p></div>' +
+    '<form class="ui-stack" id="f" novalidate><div class="ui-field"><label class="ui-label" for="k">Licence key</label><input class="ui-input ui-input--xl key" id="k" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste it here" aria-describedby="k-e"><div id="k-e"></div></div>' +
+    '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Activate</button></form>' +
+    '<div class="links"><button class="ui-btn ui-btn--link" data-a="find">I cannot find my key</button><button class="ui-btn ui-btn--link" data-a="trial">Not now, 12 trial days left</button></div>';
+  const k = $('#k'); k.value = field;
+  k.addEventListener('input', e => {
+    if (e.inputType && e.inputType.startsWith('history')) return;
+    say(''); const at = strip(k.value.slice(0, k.selectionStart)).length, next = group(k.value);
+    if (next !== k.value) { ui.write(k, next); const p = Math.min(next.length, at + Math.floor(Math.max(0, at - 1) / 5)); k.setSelectionRange(p, p); }
+  });
+  // The whole email may be pasted: the key is picked out of it.
+  k.addEventListener('paste', e => {
+    const t = e.clipboardData.getData('text').toUpperCase(), m = t.match(/\b[A-Z0-9]{5}(?:[-\s][A-Z0-9]{5}){4}\b/);
+    if (m && t.trim() !== m[0]) { e.preventDefault(); ui.write(k, group(m[0])); say('<p class="ui-help">Found the key in what you pasted.</p>'); }
+  });
+  $('#f').addEventListener('submit', e => { e.preventDefault(); check(); });
+}
+function say(html, bad) { const b = $('#k-e'); if (!b) return; b.innerHTML = html; $('#k').toggleAttribute('aria-invalid', false); if (bad) $('#k').setAttribute('aria-invalid', 'true'); }
+const err = (t, more) => '<p class="ui-error">' + ui.icon('alert', 'sm') + '<span>' + t + '</span></p>' + (more ? '<div class="links" style="margin:6px 0 0">' + more + '</div>' : '');
+const link = (a, t) => '<button type="button" class="ui-btn ui-btn--link" data-a="' + a + '">' + t + '</button>';
+const act = (a, t) => '<button type="button" class="ui-btn" data-a="' + a + '">' + t + '</button>';
+const NTH = ['first', 'second', 'third', 'fourth', 'last'];
+function check(now) {
+  const k = $('#k'), raw = strip(k.value), g = group(raw).split('-'); field = k.value;
+  const stop = (t, more) => { say(err(t, more), true); k.focus(); ui.say(t); };
+  if (!raw) return stop('Paste the key from your receipt email.');
+  if (raw.length < 25) return stop('A key has 25 letters and numbers. ' + (25 - raw.length) + (raw.length === 24 ? ' is' : ' are') + ' missing.');
+  const wrong = g.findIndex(x => /[01OIL]/.test(x) || last(x) !== x[4]);
+  if (wrong >= 0) { stop('Check the ' + NTH[wrong] + ' group, ' + g[wrong] + '. One letter is wrong there.' + (/[01OIL]/.test(g[wrong]) ? ' Keys never have 0, O, 1, I or L.' : '')); const p = wrong * 6; k.setSelectionRange(p, p + 5); return; }
+  const run = () => {
+    if (!online) return stop('No internet, so we could not check the key. It is kept here.', act('retry', 'Try again') + link('file', 'Activate without internet'));
+    const id = Object.keys(K).find(x => K[x] === g.join('-'));
+    if (id === 'good') return done();
+    if (id === 'full') return stop('This key is already on 3 computers, and that is its limit.', act('move', 'Choose one to sign out'));
+    if (id === 'old') return stop('This key is for Invoice Desk 4. You have version 5.', act('up', 'Upgrade for $79') + link('get4', 'Get version 4'));
+    if (id === 'ended') return stop('This licence ended on 30 November 2026.', act('renew', 'Renew for $149 a year'));
+    stop('We do not know this key. Is it for Invoice Desk?', act('find', 'Find my key'));
+  };
+  if (now) return run();
+  const b = $('#go'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!b.isConnected) return; b.removeAttribute('aria-busy'); run(); }, 700);
+}
+function done() {
+  $('#try').hidden = true;
+  v.innerHTML = '<div><h1 id="h" class="ok" tabindex="-1">' + ui.icon('check-circle') + 'Invoice Desk is activated</h1><p class="lead">This computer is the second of the 3 you can use.</p></div>' +
+    '<dl class="ui-dl ui-dl--rows"><div><dt>Licence</dt><dd>Team, for Harrow Studio</dd></div><div><dt>Key</dt><dd class="ui-mono">Ends in ' + K.good.slice(-5) + '</dd></div><div><dt>Updates until</dt><dd>14 March 2027</dd></div></dl>' +
+    '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="open">Open Invoice Desk</button><div class="links">' + link('off', 'Remove from this computer') + '</div>';
+  ui.settle(v); $('#h').focus();
+}
+function find(sent) {
+  v.innerHTML = sent ? '<div><h1 id="h" tabindex="-1">Check your email</h1><p class="lead">If ' + ui.escape(mail) + ' has a licence, every key bought with it arrives in a minute or two.</p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="back">Enter the key</button><div class="links">' + link('find', 'Use another address') + '</div>'
+    : '<div><h1 id="h" tabindex="-1">Find your key</h1><p class="lead">We email it to the address you bought it with.</p></div><form class="ui-stack" id="ff" novalidate><div class="ui-field"><label class="ui-label" for="m">Email</label><input class="ui-input ui-input--xl" id="m" type="email" autocomplete="email"><div id="m-e"></div></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Email my key</button></form><div class="links">' + link('back', 'Back') + '</div>';
+  ui.settle(v);
+  if (sent) return $('#h').focus();
+  const m = $('#m'); m.value = mail; m.focus();
+  $('#ff').addEventListener('submit', e => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test(m.value.trim())) { m.setAttribute('aria-invalid', 'true'); $('#m-e').innerHTML = err('Write the whole address, such as name@company.example'); return m.focus(); } mail = m.value.trim(); find(true); });
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-try]'), a = e.target.closest('[data-a]')?.dataset.a;
+  if (t) {
+    if (t.dataset.try === 'net') { online = !online; t.setAttribute('aria-pressed', !online); t.textContent = online ? 'No internet' : 'Internet back on'; return; }
+    if (!$('#k')) form(); ui.write($('#k'), K[t.dataset.try]); say(''); $('#k').focus(); return;
+  }
+  if (!a) return;
+  if (a === 'find') find(); else if (a === 'back' || a === 'off') { form(); $('#k').focus(); if (a === 'off') { field = ''; $('#k').value = ''; ui.toast('Removed from this computer. The key is free to use on another one.', { action: 'Undo', onAction: done }); } }
+  else if (a === 'retry') check();
+  else ui.toast({ trial: 'The trial goes on until 9 January', file: 'Opens activation with a file', move: 'Opens the list of computers', up: 'Opens the upgrade page', get4: 'Opens the download page', renew: 'Opens the renewal page', open: 'Invoice Desk opens' }[a]);
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; online = s !== 'no-internet'; $('[data-try="net"]').textContent = online ? 'No internet' : 'Internet back on'; field = { 'wrong-letter': K.typo, 'all-used': K.full, 'other-version': K.old, ended: K.ended, 'no-internet': K.good }[s] || '';
+  if (s === 'activated') return done(); if (s === 'find-key') return find();
+  form(); if (field) check(true);
+});
+</script>
+</body>
+</html>

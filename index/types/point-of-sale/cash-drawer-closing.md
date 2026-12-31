@@ -90,6 +90,8 @@ One column: notes, then coins, with the sum and Compare fixed at the bottom. The
 - [Stock difference finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/find-the-difference.md) in Stock and receiving: For each count that differs it names the likely cause, and one press repairs it.
 - [Statement tick-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/statement-tick-off.md) in Bank reconciliation: Tick every entry that is on the statement until the difference is 0.00, then close.
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
+- Alternative to [End-of-day report (Z report)](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/end-of-day-report.md) in Subscription and sales figures: One slip like a receipt: sales, refunds, tax, tips, cash. Count the drawer and close the day.
+- Alternative to [Daily sales by payment type](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-metrics/daily-sales-by-payment.md) in Subscription and sales figures: Card, cash, online and gift card in rows; each is compared with what the machine says.
 
 ## Tested by agents, not by people
 

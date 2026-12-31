@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading list with tags</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--w, 800px) + 2 * var(--sp-6)); margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+  :where(.wrap) :where(h1, h2, h3, p, ul, ol) { margin: 0; } :where(.wrap) :where(ul, ol) { padding: 0; list-style: none; }
+  h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .quiet { color: var(--text-muted); } .meta { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .row:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .t { color: inherit; font-size: 18px; line-height: 26px; font-weight: var(--fw-medium); text-decoration: none; text-wrap: pretty; } .row .t::after { content: ""; position: absolute; inset: 0; } .row .do { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--sp-1); }
+  #reader { --w: 640px; } #reader header { display: flex; justify-content: space-between; gap: var(--sp-3); margin: 0 -12px var(--sp-8); } #reader h1 { font-family: var(--font-display); font-size: 32px; line-height: 40px; text-wrap: balance; outline: 0; } #reader .text p { margin-top: var(--sp-5); font-size: 19px; line-height: 31px; text-wrap: pretty; } #reader .end { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .t { font-size: 17px; line-height: 24px; } #reader h1 { font-size: 26px; line-height: 34px; } #reader .text p { font-size: 18px; line-height: 29px; } #reader header { margin-bottom: var(--sp-5); } }
+
+  .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 var(--sp-12); align-items: start; }
+  .side { position: sticky; top: var(--sp-8); } .side h1 { padding: 0 var(--sp-3) var(--sp-4); }
+  .tags { display: grid; gap: 2px; } .tags button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 36px; padding: 0 var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .tags button span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .tags button:hover { background: var(--wash-1); } .tags button[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+  .tags .gap { height: 1px; margin: var(--sp-2) var(--sp-3); background: var(--line); }
+  .head { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); } .head h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .head #save { margin-left: auto; }
+  .has { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-2); width: fit-content; } .has button { min-height: 28px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); cursor: pointer; } .has button:hover { background: var(--wash-2); } .has .ed { border-color: transparent; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
+  .pills { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-1); } .pills button { min-height: 32px; padding: 0 var(--sp-3); border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .pills button[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-medium); }
+  .pick { display: grid; gap: var(--sp-1); min-width: 220px; } .pick form { margin-top: var(--sp-2); }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .side { position: static; } .side h1 { padding: 0 0 var(--sp-3); } .tags { display: flex; gap: var(--sp-2); margin-inline: calc(-1 * var(--sp-4)); padding: 2px var(--sp-4) !important; overflow-x: auto; scrollbar-width: none; } .tags li { flex: none; } .tags button { min-height: 44px; border: 1px solid var(--line-press); border-radius: 99px; } .tags button[aria-pressed=true] { border-color: var(--accent); } .tags .gap { display: none; } .has button, .pills button { min-height: 44px; padding: 0 14px; } .row { padding: var(--sp-3) 0; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="main" style="--w:960px"><div class="cols">
+  <nav class="side" aria-label="Tags"><h1>Reading list</h1><ul class="tags" id="tags"></ul></nav>
+  <section aria-labelledby="hd"><div class="head"><h2 id="hd" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="tagmore" data-ui-menu="tagmenu" aria-label="Change this tag"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--primary" id="save"><i data-ui-icon="plus"></i>Save a link</button></div><ul id="rows"></ul><div id="none" hidden></div></section>
+</div></main>
+<article class="wrap" id="reader" hidden></article>
+<div class="ui-menu" id="tagmenu" popover><button class="ui-menu__item" id="ren"><i data-ui-icon="edit"></i><span>Rename tag</span></button><button class="ui-menu__item ui-menu__item--danger" id="del"><i data-ui-icon="trash"></i><span>Delete tag, keep articles</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="edit" popover><div class="pick"><b id="et">Tags</b><div id="boxes" role="group" aria-labelledby="et"></div><form id="newtag"><div class="ui-control"><input class="ui-input" id="nt" aria-label="New tag" placeholder="New tag" maxlength="30" autocomplete="off"><button class="ui-btn ui-btn--sm">Add</button></div></form></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><form id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save a link</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="url">Link</label><input class="ui-input" id="url" type="url" autofocus autocomplete="off" aria-describedby="url-e"><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span>Paste a whole address, such as tradeweekly.example/prices</span></p></div><div class="ui-field" role="group" aria-labelledby="tgl"><span class="ui-label" id="tgl">Tags <span class="ui-label__hint">Optional</span></span><div class="pills" id="pills"></div><div class="ui-control"><input class="ui-input" id="tg" aria-label="New tag" placeholder="New tag" maxlength="30" autocomplete="off"><button class="ui-btn ui-btn--sm" type="button" id="tga">Add</button></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="rdlg"><form id="rform"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Rename tag</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="rn">Name</label><input class="ui-input" id="rn" maxlength="30" autofocus aria-describedby="rh"><p class="ui-help" id="rh"></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="rb">Rename</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const day = (iso) => { const [, m, d] = iso.split('-').map(Number); return d + ' ' + ui.date.MONTHS[m - 1]; };
+// What Imogen saved: title, site, minutes, day saved, tags, text
+const list = [
+  ['What schools want from a supplier', 'tradeweekly.example', 9, '2026-12-28', ['Selling'], ['Schools buy twice a year, and they decide long before they order. A supplier who writes in October is early. One who writes in January is a stranger.', 'Most schools ask for the same three things: a price that holds until the end of term, one person to call, and an invoice that quotes their order number.', 'Deliveries matter more than discounts. The office closes at four and nobody can sign after that.', 'Send a list the business manager can put in front of the principal. One page, prices with GST, and the date the offer ends.']],
+  ['New packaging rules from 1 March', 'packagingcouncil.example', 4, '2026-12-27', ['Rules'], ['From 1 March every box sold to a business has to say what it is made of. A small mark near the base is enough.', 'Stock that was packed before that day may still be sold until the end of August.', 'Ask your supplier for boxes that already carry the mark. Printing it yourself costs more than the box.']],
+  ['When a good customer pays late', 'harrowjournal.example', 6, '2026-12-21', ['Money'], ['Call on day three. Nobody is angry yet, and most late payments are an invoice that never reached the right desk.', 'Write on day ten. Put the amount and the new date in the first line, and leave out the history.', 'Stop supplying on day thirty, and say so a week before. A good customer will understand it.', 'Keep a note of what was promised. The second call goes better when you can read out the first.']],
+  ['How three wholesalers cut delivery costs', 'tradeweekly.example', 11, '2026-12-18', ['Deliveries', 'Money'], ['The first moved its cut-off from four to two and filled every van. The second asked customers to choose a day. The third stopped free delivery under $150.', 'None of them lost a customer over it. All three told people a month ahead.', 'The savings came from fewer half-empty trips, and very little from cheaper carriers.', 'Start by counting how many of last month’s deliveries went to the same street on two different days.']],
+  ['Choosing a label printer', 'workshoptools.example', 8, '2026-12-14', ['Equipment'], ['Print twenty labels in the shop before you pay. The speed on the box is measured with empty labels.', 'Look at the price of a roll and how many rolls you use in a month. After a year the printer itself was the cheap part.', 'Choose one that takes labels from any maker.']],
+  ['Fair rosters for a small team', 'peopleatwork.example', 7, '2026-12-09', ['Team'], ['People accept a hard shift when they can see that everybody gets one.', 'Publish the roster two weeks ahead and change it only by asking. A swap that two people agree on needs no meeting.', 'Count the closing shifts each month and show the count to everyone.']],
+  ['Photograph products beside a window', 'shopnotes.example', 5, '2026-12-02', ['Selling'], ['Put a table beside a window that gets no direct sun, and a sheet of white card behind the product.', 'Turn off the lamps. Mixed light makes white look yellow.', 'Take one picture with a hand in it. People ask about size more than anything else.']],
+  ['GST on deposits, with three examples', 'harrowjournal.example', 8, '2026-11-24', ['Money', 'Rules'], ['A deposit counts for GST once it becomes part of the price. Until then it does not.', 'If a customer pays $500 to hold the chairs, you owe nothing yet. When the chairs are delivered, the $500 is part of the sale.', 'If the customer walks away and you keep the money, GST is due on that day.']],
+].map(([title, site, min, saved, tags, text], i) => ({ id: 'a' + i, title, site, min, saved, tags, text, at: i === 3 ? .45 : 0, done: false }));
+const left = (a) => a.at > .05 && a.at < .95 ? Math.max(1, Math.round(a.min * (1 - a.at))) + ' min left' : a.min + ' min';
+/** The saved text without the page around it */
+let items = [], from = 0, opener = '';
+function openReader(a, { archive, next }) {
+  from = scrollY; opener = a.id; $('main').hidden = true; const r = $('reader'); r.hidden = false;
+  r.innerHTML = '<header><button class="ui-btn ui-btn--ghost" id="back">' + ui.icon('arrow-left') + 'Reading list</button></header><h1 tabindex="-1">' + esc(a.title) + '</h1><p class="meta" style="margin-top:8px">' + a.site + ', ' + a.min + ' min</p><div class="text">' + a.text.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div><div class="end">' + (archive ? '<button class="ui-btn ui-btn--primary" id="fin">' + ui.icon('check') + (a.done ? 'Back to unread' : 'Done, move to archive') + '</button>' : '') + (next ? '<button class="ui-btn" id="nx">Next: ' + esc(next.title) + '</button>' : '') + '</div>';
+  r.querySelector('#nx')?.classList.add('ui-btn--wrap'); const room = r.offsetHeight - innerHeight; scrollTo(0, a.at > .05 && a.at < .95 && room > 60 ? room * a.at : 0); r.querySelector('h1').focus({ preventScroll: true });
+  $('back').onclick = () => close(a); if ($('fin')) $('fin').onclick = () => { close(a); archive(a); }; if (next) $('nx').onclick = () => { keep(a); go(next); };
+}
+const keep = (a) => { const room = $('reader').offsetHeight - innerHeight; if (room > 60) a.at = Math.min(1, scrollY / room); };
+function close(a) { keep(a); $('reader').hidden = true; $('main').hidden = false; draw(); scrollTo(0, from); document.querySelector('[data-open="' + opener + '"]')?.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l) return; e.preventDefault(); if (l.dataset.open) go(items.find((a) => a.id === l.dataset.open)); });
+
+const start = list.map((a) => ({ ...a, tags: [...a.tags] })); let tag = null, cur = null; // null: all, '': without a tag
+const names = () => [...new Set(items.flatMap((a) => a.tags))].sort((a, b) => a.localeCompare(b)), of = (t) => items.filter((a) => t === null ? true : t === '' ? !a.tags.length : a.tags.includes(t));
+function draw() {
+  if (tag && !names().includes(tag)) tag = null;
+  const b = (t, label) => '<li><button type="button" aria-pressed="' + (tag === t) + '" data-tag="' + (t === null ? '*' : esc(t)) + '"><span class="ui-truncate">' + esc(label) + '</span><span>' + of(t).length + '</span></button></li>', none = of('').length;
+  $('tags').innerHTML = b(null, 'All') + names().map((t) => b(t, t)).join('') + (none ? '<li class="gap" role="presentation"></li>' + b('', 'No tag yet') : '');
+  $('hd').textContent = tag === null ? 'All articles' : tag || 'No tag yet'; $('tagmore').hidden = !tag; const l = of(tag);
+  $('rows').innerHTML = l.map((a) => '<li class="row"><div><a class="t" href="#read" data-open="' + a.id + '">' + esc(a.title) + '</a><p class="meta">' + a.site + ' · ' + left(a) + '</p><div class="has">' + a.tags.map((t) => '<button type="button" data-tag="' + esc(t) + '" aria-label="Show ' + esc(t) + '">' + esc(t) + '</button>').join('') + '<button type="button" class="ed" data-ui-popover="edit" data-ed="' + a.id + '" aria-label="Tags of ' + esc(a.title) + '">' + ui.icon(a.tags.length ? 'edit' : 'tag', 'sm') + (a.tags.length ? '' : 'Add a tag') + '</button></div></div></li>').join('');
+  $('none').hidden = !!l.length; $('none').innerHTML = l.length ? '' : '<div class="ui-empty"><h3>Save something to read later</h3><p>Give it a tag, and you find it by subject.</p></div>';
+}
+function go(a) { openReader(a, {}); }
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-tag]'); if (t) { tag = t.dataset.tag === '*' ? null : t.dataset.tag; const inside = t.closest('#tags'); draw(); if (inside) [...$('tags').querySelectorAll('button')].find((x) => x.getAttribute('aria-pressed') === 'true')?.focus({ preventScroll: true }); else $('hd').focus(); } });
+document.addEventListener('click', (e) => { const x = e.target.closest('[data-ed]'); if (x) { cur = items.find((a) => a.id === x.dataset.ed); boxes(); } }, true);
+function boxes() { $('boxes').innerHTML = names().map((t) => '<label class="ui-choice"><input class="ui-check" type="checkbox" value="' + esc(t) + '"' + (cur.tags.includes(t) ? ' checked' : '') + '><span>' + esc(t) + '</span></label>').join(''); }
+$('boxes').addEventListener('change', (e) => { const t = e.target.value; e.target.checked ? cur.tags.push(t) : cur.tags = cur.tags.filter((x) => x !== t); });
+$('newtag').onsubmit = (e) => { e.preventDefault(); const t = $('nt').value.trim(); if (!t) return; const had = names().find((x) => x.toLowerCase() === t.toLowerCase()) ?? t; if (!cur.tags.includes(had)) cur.tags.push(had); $('nt').value = ''; boxes(); };
+$('edit').addEventListener('toggle', (e) => { if (e.newState === 'closed' && cur) { const id = cur.id; cur = null; const y = scrollY; draw(); scrollTo(0, y); document.querySelector('[data-ed="' + id + '"]')?.focus({ preventScroll: true }); } });
+$('save').onclick = (e) => { $('url').value = ''; $('url-e').hidden = true; $('url').removeAttribute('aria-invalid'); $('tg').value = ''; chosen = tag ? [tag] : []; extra = []; pills(); ui.open('dlg', e.currentTarget); };
+let chosen = [], extra = [];
+const pills = () => { $('pills').innerHTML = [...names(), ...extra].map((t) => '<button type="button" aria-pressed="' + chosen.includes(t) + '" data-pill="' + esc(t) + '">' + esc(t) + '</button>').join(''); };
+$('pills').onclick = (e) => { const b = e.target.closest('[data-pill]'); if (!b) return; const t = b.dataset.pill; chosen = chosen.includes(t) ? chosen.filter((x) => x !== t) : [...chosen, t]; b.setAttribute('aria-pressed', chosen.includes(t)); };
+const addTag = () => { const v = $('tg').value.trim(); if (!v) return; const had = [...names(), ...extra].find((t) => t.toLowerCase() === v.toLowerCase()); if (!had) extra.push(v); if (!chosen.includes(had ?? v)) chosen.push(had ?? v); $('tg').value = ''; pills(); };
+$('tga').onclick = () => { addTag(); $('tg').focus(); }; $('tg').onkeydown = (e) => { if (e.key === 'Enter' && $('tg').value.trim()) { e.preventDefault(); addTag(); } };
+$('form').onsubmit = (e) => { e.preventDefault(); const v = $('url').value.trim(); let u; try { u = new URL(v.includes('://') ? v : 'https://' + v); if (!u.hostname.includes('.')) throw 0; } catch { $('url-e').hidden = false; $('url').setAttribute('aria-invalid', 'true'); return $('url').focus(); }
+  addTag(); const tags = [...chosen]; items.unshift({ id: 'n' + Date.now(), title: decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() ?? u.hostname).replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase()), site: u.hostname, min: 5, saved: '2026-12-28', tags, at: 0, text: ['The text of this page stands here once it has been fetched.'] }); if (tag !== null && !tags.includes(tag)) tag = null; ui.close('dlg'); draw(); ui.toast(tags.length ? 'Saved with ' + tags.join(' and ') : 'Saved without a tag'); };
+$('ren').onclick = () => { $('rn').value = tag; $('rh').textContent = of(tag).length + ' articles have it. A name that exists already joins the two.'; $('rn').oninput = () => { $('rb').textContent = names().some((t) => t !== tag && t.toLowerCase() === $('rn').value.trim().toLowerCase()) ? 'Join the two tags' : 'Rename'; }; $('rb').textContent = 'Rename'; ui.open('rdlg', $('tagmore')); };
+$('rform').onsubmit = (e) => { e.preventDefault(); const v = $('rn').value.trim(); if (!v) return; const to = names().find((t) => t !== tag && t.toLowerCase() === v.toLowerCase()) ?? v, was = tag; items.forEach((a) => { if (a.tags.includes(was)) a.tags = [...new Set(a.tags.map((t) => t === was ? to : t))]; }); tag = to; ui.close('rdlg'); draw(); };
+$('del').onclick = () => { const was = tag, had = of(was).map((a) => [a, a.tags]); had.forEach(([a]) => { a.tags = a.tags.filter((t) => t !== was); }); tag = null; draw(); $('hd').focus(); ui.toast('Tag deleted, ' + had.length + ' articles kept', { action: 'Undo', onAction() { had.forEach(([a, t]) => { a.tags = t; }); tag = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; items = s === 'empty' ? [] : start.map((a, i) => ({ ...a, tags: i === 4 ? [] : [...a.tags] })); tag = s === 'one-tag' ? 'Money' : s === 'no-tag-yet' ? '' : null; draw(); if (s === 'saving-a-link') queueMicrotask(() => { $('save').click(); $('url').value = 'https://tradeweekly.example/pallets-or-parcels'; }); });
+</script>
+</body>
+</html>

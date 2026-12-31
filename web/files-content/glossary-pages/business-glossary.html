@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business glossary with owners</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; }
+.shell { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100vh; height: 100dvh; background: var(--surface); }
+.left { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; } .left header { padding: var(--sp-5) var(--sp-4) var(--sp-3); display: grid; gap: var(--sp-3); }
+.left h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; }
+.scroll { overflow: auto; flex: 1; padding: 0 var(--sp-2) var(--sp-4); }
+.grp { margin: var(--sp-3) 0 4px; padding: 0 var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); }
+.it { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 9px var(--sp-2); border-radius: var(--r-md); cursor: pointer; min-height: 40px; }
+.it:hover { background: var(--wash-1); } .it[aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); } .it:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .it .ui-badge { font-weight: var(--fw-medium); }
+.right { overflow: auto; min-height: 0; } .in { max-width: 700px; padding: var(--sp-8) var(--sp-10) var(--sp-12); }
+.in h2 { font-size: 28px; line-height: 34px; margin: 0; outline: none; overflow-wrap: anywhere; } .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-4); }
+.mean { font-size: var(--fs-20); line-height: 30px; margin: var(--sp-4) 0 0; text-wrap: pretty; }
+.agreed { display: flex; gap: 10px; align-items: center; margin: var(--sp-4) 0 0; } .agreed p { margin: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); margin-top: var(--sp-8); } .cols h3, .in h3 { font-size: var(--fs-14); line-height: var(--lh-14); margin: 0 0 var(--sp-2); } .cols ul { list-style: none; margin: 0; padding: 0; } .cols li { display: grid; grid-template-columns: 24px 1fr; padding: 4px 0; line-height: 22px; } .cols .ui-icon { margin-top: 3px; } .yes .ui-icon { color: var(--good); } .no .ui-icon { color: var(--text-muted); }
+.part { margin-top: var(--sp-8); } .part ul { margin: 0; padding: 0; list-style: none; } .part li { padding: 2px 0; } .part a { display: inline-block; padding: 6px 0; }
+.ask { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); margin-top: var(--sp-5); } .ask h3 { font-size: var(--fs-16); line-height: 24px; margin: 0; } .ask .ui-muted { margin: 2px 0 var(--sp-4); } .ask .txt { font-size: var(--fs-16); line-height: 26px; margin: 0; } .ask del { color: var(--text-muted); } .ask ins { background: color-mix(in oklab, var(--good) 16%, var(--surface)); text-decoration: none; padding: 1px 3px; border-radius: 3px; } .ask .why { margin: var(--sp-3) 0 var(--sp-4); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-top: var(--sp-4); } .split > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); } .split p { margin: 0 0 var(--sp-3); line-height: 23px; font-size: var(--fs-16); } .split h3 { margin-bottom: 4px; }
+.back { display: none; }
+@media (max-width: 859px) {
+  .shell { display: block; height: auto; min-height: 100vh; } .left { border: 0; } .shell.is-open .left, .shell:not(.is-open) .right { display: none; } .left header { padding-top: var(--sp-4); } .it { min-height: 48px; font-size: var(--fs-16); }
+  .in { padding: var(--sp-3) var(--sp-4) var(--sp-12); } .back { display: inline-flex; margin: 0 0 var(--sp-3) -10px; } .in h2 { font-size: var(--fs-24); line-height: 30px; } .mean { font-size: 18px; line-height: 28px; }
+}
+@media (max-width: 639px) { .cols, .split { grid-template-columns: 1fr; gap: var(--sp-5); } }
+</style>
+</head>
+<body>
+<main class="shell" id="shell">
+  <div class="left"><header><h1>What our words mean</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a word" placeholder="Find a word" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header><nav class="scroll" id="list" aria-label="Words"></nav></div>
+  <div class="right" id="right"><div class="in" id="in"></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg"><button class="ui-sheet__grip" type="button"></button><form method="dialog" id="form" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field" id="f0"><label class="ui-label" for="i0">Word</label><input class="ui-input" id="i0"><p class="ui-error" id="e0" hidden></p></div><div class="ui-field"><label class="ui-label" for="i1">What it should mean</label><textarea class="ui-textarea" id="i1" rows="4" aria-describedby="e1"></textarea><p class="ui-error" id="e1" hidden></p></div><div class="ui-field"><label class="ui-label" for="i2">Why</label><input class="ui-input" id="i2" placeholder="For example: gift cards were counted twice"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send</button></div></form></dialog>
+<script>
+(() => {
+/* the same accounting words, as one company has agreed to use them. You are Imogen, who owns some of them */
+const P = { imogen: ['Imogen Kerr', 'IK', 1, 'Finance'], priya: ['Priya Raghunathan', 'PR', 5, 'Sales'], malik: ['Malik Osei', 'MO', 2, 'Operations'], tom: ['Tom Whitlock', 'TW', 3, 'Marketing'] };
+const START = [
+  { id: 'revenue', n: 'Revenue', aka: 'sales, turnover', d: 'What customers paid for goods, without GST, after discounts and refunds.', yes: ['Shop and online sales', 'Delivery fees'], no: ['GST', 'Gift cards, until somebody uses them'], o: 'imogen', on: '3 Nov 2026', used: ['Monthly report', 'Shop dashboard', 'Bonus plan'], ask: { by: 'priya', on: '22 Dec', to: 'What customers paid for goods and repairs, without GST, after discounts and refunds.', why: 'We earned $6,240 with repairs in November, and it shows nowhere.' } },
+  { id: 'active-customer', n: 'Active customer', aka: 'buyer', two: [['Sales', 'priya', 'Somebody who bought at least once in the last 12 months.', '4,120'], ['Marketing', 'tom', 'Somebody who bought or opened an email in the last 90 days.', '6,870']], used: ['Shop dashboard', 'Newsletter report'] },
+  { id: 'average-order', n: 'Average order', aka: 'AOV, basket size', d: 'Revenue divided by the number of orders, over the same days.', yes: ['Orders with a discount'], no: ['Cancelled orders'], o: 'priya', on: '12 Aug 2026', used: ['Shop dashboard'] },
+  { id: 'bad-debt', n: 'Bad debt', aka: '', d: 'An invoice that is 120 days late, after two reminders and one call.', yes: ['Invoices to shops and schools'], no: ['Invoices a customer disputes'], o: 'imogen', on: '3 Nov 2026', used: ['Monthly report'] },
+  { id: 'gross-profit', n: 'Gross profit', aka: 'GP', d: 'Revenue less what the sold goods cost us, freight to our warehouse included.', yes: ['Freight from suppliers'], no: ['Delivery to customers', 'Wages'], o: 'imogen', on: '3 Nov 2026', used: ['Monthly report', 'Price list'] },
+  { id: 'late-order', n: 'Late order', aka: '', d: 'An order that left the warehouse after the day we promised.', yes: ['Orders sent in parts, by the last part'], no: ['Delays on the courier’s side'], o: 'malik', on: '18 Sep 2026', used: ['Warehouse screen'] },
+  { id: 'margin', n: 'Margin', aka: 'gross margin', d: 'Gross profit as a share of revenue, in per cent.', yes: ['Discounts'], no: ['Markup, which compares with the cost'], o: 'imogen', on: '3 Nov 2026', used: ['Price list', 'Bonus plan'] },
+  { id: 'net-profit', n: 'Net profit', aka: 'bottom line', d: 'What is left of revenue after all costs, before tax.', yes: ['Interest on the loan'], no: ['Company tax'], o: 'imogen', on: '3 Nov 2026', used: ['Monthly report'] },
+  { id: 'overheads', n: 'Overheads', aka: 'fixed costs', d: 'Costs we have even when we sell nothing.', yes: ['Rent', 'Wages of permanent staff'], no: ['Casual staff in December'], o: 'imogen', on: '14 Jul 2026', used: ['Monthly report'] },
+  { id: 'return', n: 'Return', aka: 'refund', d: 'Goods that came back within 30 days and were paid back.', yes: ['Exchanges for something cheaper'], no: ['Repairs'], o: 'malik', on: '18 Sep 2026', used: ['Warehouse screen', 'Monthly report'] },
+  { id: 'stock-value', n: 'Stock value', aka: 'inventory', d: 'What the goods in our shops and warehouse cost us.', yes: ['Goods on the way to a shop'], no: ['Goods we have not received yet'], o: 'malik', on: '18 Sep 2026', used: ['Monthly report'] }];
+const $ = (id) => document.getElementById(id), e = ui.escape; let W, now, me = 'imogen', mode;
+const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const state = (w) => (w.two ? 'two' : w.ask ? 'ask' : w.d ? '' : 'new');
+const LABEL = { two: ['warn', '2 meanings'], ask: ['info', 'Change asked'], new: ['', 'Not agreed'] };
+function list() {
+  const q = $('q').value.trim(), hit = W.filter((w) => ui.matches(`${w.n} ${w.aka}`, q)), wait = hit.filter((w) => w.ask && w.o === me), rest = hit.filter((w) => !wait.includes(w));
+  const row = (w) => { const l = LABEL[state(w)]; return `<button class="it" type="button" data-w="${w.id}"${w === now ? ' aria-current="true"' : ''}><span>${ui.mark(w.n, q)}</span>${l ? `<span class="ui-badge${l[0] ? ` ui-badge--${l[0]}` : ''}">${l[1]}</span>` : ''}</button>`; };
+  $('q').closest('.ui-control').hidden = !W.length;
+  $('list').innerHTML = !W.length ? '' : !hit.length ? `<p class="grp" style="font-weight:400">No word like “${e(q)}”.</p><button class="ui-btn" type="button" id="add" style="margin:4px 8px">Ask for a meaning</button>` : (wait.length ? `<p class="grp">Waiting for you</p>${wait.map(row).join('')}<p class="grp">All words</p>` : '') + rest.map(row).join('');
+}
+/* old and new wording in one line: what goes is struck out, what comes is marked */
+function diff(a, b) { const x = a.split(' '), y = b.split(' '), L = Array.from({ length: x.length + 1 }, () => Array(y.length + 1).fill(0)); for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); let i = 0, j = 0; const out = []; const put = (k, w) => { const l = out.at(-1); if (l && l[0] === k) l[1].push(w); else out.push([k, [w]]); }; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { put('', x[i]); i++; j++; } else if (j >= y.length || (i < x.length && L[i + 1][j] >= L[i][j + 1])) put('del', x[i++]); else put('ins', y[j++]); } return out.map(([k, w]) => (k ? `<${k}>${e(w.join(' '))}</${k}>` : e(w.join(' ')))).join(' '); }
+const face = (id, cls = '') => `<span class="ui-avatar ui-avatar--sm ui-avatar--${P[id][2]}${cls}">${P[id][1]}</span>`;
+const items = (l, icon) => `<ul>${l.map((x) => `<li>${ui.icon(icon, 'sm')}<span>${e(x)}</span></li>`).join('')}</ul>`;
+function show(focus) {
+  const w = now, box = $('in');
+  if (!w) { box.innerHTML = W.length ? '' : `<div class="ui-empty"><i data-ui-art="files"></i><h3>No words yet</h3><p>Start with one that people argue about, such as “revenue”.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add a word</button></div></div>`; return; }
+  const used = w.used?.length ? `<section class="part"><h3>Used in</h3><ul>${w.used.map((u) => `<li><a class="ui-link" href="#${w.id}">${e(u)}</a></li>`).join('')}</ul></section>` : '';
+  const back = `<button class="ui-btn ui-btn--ghost back" id="back" type="button">${ui.icon('chevron-left', 'sm')}All words</button>`;
+  const head = `<div class="hd"><div><h2 tabindex="-1">${e(w.n)}</h2>${w.aka ? `<p class="ui-muted" style="margin:2px 0 0">Also called ${e(w.aka)}</p>` : ''}</div>${w.two || !w.d || w.ask ? '' : `<button class="ui-btn" id="edit" type="button">${w.o === me ? 'Change' : 'Suggest a change'}</button>`}</div>`;
+  if (w.two) box.innerHTML = `${back}${head}<p class="mean">Two teams use this word differently.</p><div class="split">${w.two.map(([team, o, d, n], i) => `<div><h3>${team}</h3><p>${e(d)}</p><p class="ui-muted ui-small">Counts <b class="ui-num">${n}</b> people today</p><button class="ui-btn ui-btn--sm" type="button" data-pick="${i}">Use this for everybody</button></div>`).join('')}</div>${used}`;
+  else if (!w.d) box.innerHTML = `${back}${head}<p class="mean">Nobody has agreed on a meaning yet.</p><div class="ask"><h3>${e(P[w.ask.by][0])} suggests</h3><p class="ui-muted">${e(w.ask.on)}</p><p class="txt">${e(w.ask.to)}</p>${w.ask.why ? `<p class="why ui-muted">${e(w.ask.why)}</p>` : '<div style="height:16px"></div>'}<div class="ui-row"><button class="ui-btn ui-btn--primary" id="yes" type="button">Agree</button></div></div>`;
+  else {
+    const own = w.o === me, a = w.ask;
+    box.innerHTML = `${back}${head}<p class="mean">${e(w.d)}</p><div class="agreed">${face(w.o)}<p><b>${e(P[w.o][0])}</b>, ${P[w.o][3]} <span class="ui-muted">agreed this on ${w.on}</span></p></div>
+    ${a ? `<section class="ask" aria-label="Suggested change"><h3>${a.by === me ? 'Your suggestion' : `${e(P[a.by][0])} suggests a change`}</h3><p class="ui-muted">${a.on}${own ? '' : `. ${e(P[w.o][0])} decides`}</p><p class="txt">${diff(w.d, a.to)}</p>${a.why ? `<p class="why">“${e(a.why)}”</p>` : '<div style="height:16px"></div>'}<div class="ui-row">${own ? '<button class="ui-btn ui-btn--primary" id="yes" type="button">Accept change</button><button class="ui-btn" id="no" type="button">Keep as it is</button>' : '<button class="ui-btn" id="no" type="button">Take back</button>'}</div></section>` : ''}
+    ${w.yes?.length || w.no?.length ? `<div class="cols"><div class="yes"><h3>Counts</h3>${items(w.yes, 'check')}</div><div class="no"><h3>Does not count</h3>${items(w.no, 'x')}</div></div>` : ''}${used}`;
+  }
+  if (focus) { box.querySelector('h2').focus({ preventScroll: true }); $('right').scrollTop = 0; if (innerWidth < 860) scrollTo(0, 0); }
+}
+const pick = (id, focus) => { now = W.find((w) => w.id === id); $('shell').classList.toggle('is-open', !!now); list(); show(focus); };
+const undoable = (text, change) => { const old = structuredClone(W), id = now?.id; change(); list(); show(true); ui.settle($('in')); ui.toast(text, { kind: 'good', action: 'Undo', onAction: () => { W = old; pick(W.some((w) => w.id === id) ? id : W[0]?.id, true); } }); };
+function ask(kind) { mode = kind; const add = kind === 'add'; $('f0').hidden = !add; $('dt').textContent = add ? 'Ask for a meaning' : now.o === me ? `Change “${now.n}”` : `Suggest a change to “${now.n}”`; $('i0').value = add ? $('q').value.trim() : ''; $('i1').value = add ? '' : now.d; $('i2').value = ''; $('send').textContent = add ? 'Add word' : now.o === me ? 'Save new meaning' : `Send to ${P[now.o][0].split(' ')[0]}`; ['e0', 'e1'].forEach((x) => ($(x).hidden = true)); ['i0', 'i1'].forEach((x) => $(x).removeAttribute('aria-invalid')); ui.open('dlg'); (add && !$('i0').value ? $('i0') : $('i1')).focus(); }
+const bad = (n, text) => { $('e' + n).textContent = text; $('e' + n).hidden = false; $('i' + n).setAttribute('aria-invalid', 'true'); $('i' + n).focus(); };
+$('form').addEventListener('submit', (ev) => {
+  ev.preventDefault(); const name = $('i0').value.trim(), d = $('i1').value.trim(), why = $('i2').value.trim();
+  if (mode === 'add' && !name) return bad(0, 'Write the word'); if (!d) return bad(1, 'Write what it should mean');
+  if (mode === 'add' && W.some((w) => w.n.toLowerCase() === name.toLowerCase())) return bad(0, `“${name}” is already in the list`);
+  if (mode === 'edit' && d === now.d) return bad(1, 'This is the same as now. Change the words, or cancel');
+  ui.close('dlg');
+  if (mode === 'add') { $('q').value = ''; undoable(`“${name}” added. Not agreed yet`, () => { now = { id: 'w' + Date.now(), n: name, aka: '', o: me, ask: { by: me, on: 'Today', to: d, why } }; W.push(now); W.sort((a, b) => a.n.localeCompare(b.n)); $('shell').classList.add('is-open'); }); }
+  else if (now.o === me) undoable(`New meaning of “${now.n}” saved`, () => { now.d = d; now.on = '28 Dec 2026'; });
+  else undoable(`Sent to ${P[now.o][0]}`, () => { now.ask = { by: me, on: 'Today', to: d, why }; });
+});
+$('q').addEventListener('input', list);
+$('q').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === 'ArrowDown') { const b = $('list').querySelector('button'); if (b) { ev.preventDefault(); ev.key === 'Enter' ? b.click() : b.focus(); } } });
+$('list').addEventListener('keydown', (ev) => { const all = [...$('list').querySelectorAll('.it')], i = all.indexOf(ev.target); if (i < 0) return; const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[ev.key]; if (to === undefined) return; ev.preventDefault(); to < 0 ? $('q').focus() : all[Math.min(to, all.length - 1)].focus(); });
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button, a'); if (!b) return;
+  if (b.dataset.w) return pick(b.dataset.w, true);
+  if (b.dataset.pick) { const [team, o, d] = now.two[+b.dataset.pick]; return undoable(`The ${team} meaning now counts for everybody`, () => { delete now.two; Object.assign(now, { d, o, on: '28 Dec 2026' }); }); }
+  if (b.id === 'edit') ask('edit'); if (b.id === 'add' || b.id === 'first') ask('add');
+  if (b.id === 'back') { const id = now.id; $('shell').classList.remove('is-open'); now = null; list(); $('list').querySelector(`[data-w="${id}"]`)?.focus(); }
+  if (b.id === 'yes') undoable(`New meaning of “${now.n}” agreed`, () => { now.d = now.ask.to; now.on = '28 Dec 2026'; if (!P[now.o]) now.o = me; delete now.ask; });
+  if (b.id === 'no') undoable(now.o === me ? 'Meaning kept as it is' : 'Suggestion taken back', () => { delete now.ask; });
+  if (b.closest('.part') && b.tagName === 'A') { ev.preventDefault(); ui.toast(`Opens “${b.textContent}”`); }
+});
+document.addEventListener('ui:state', () => { W = structuredClone(START); $('q').value = ''; now = null; const s = ui.state; if (s === 'no-words') { W = []; pick(null); $('shell').classList.add('is-open'); return; } const id = { 'change-suggested': 'revenue', 'two-meanings': 'active-customer' }[s] || 'gross-profit'; if (s === 'default' && innerWidth < 860) { pick(null); return; } pick(id); });
+})();
+</script>
+</body>
+</html>

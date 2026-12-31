@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview panel scheduler</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+/* a CV on paper */
+.cv { padding: var(--sp-8); display: grid; gap: var(--sp-5); } .cv h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .cv h3 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.cv p { margin: 0; } .cv ul { margin: 4px 0 0; padding-left: 18px; } .cv li { line-height: 21px; } .cv__job { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-weight: var(--fw-medium); } .cv__job span:last-child { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; } .cv__jobs { display: grid; gap: var(--sp-3); }
+@media (max-width: 640px) { .cv { padding: var(--sp-5) var(--sp-4); } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1200px; gap: var(--sp-6); }
+.cols { display: grid; grid-template-columns: 344px minmax(0, 1fr); gap: var(--sp-8) var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.stk { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.setup { display: grid; gap: var(--sp-5); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .setup .ui-row { justify-content: space-between; } .setup .ui-select { width: 160px; }
+.times { display: grid; gap: var(--sp-2); } .times .ui-choice { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .times .ui-choice:hover { background: var(--wash-1); } .times .ui-choice:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .times b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); }
+.day { border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; } .gr { display: grid; grid-template-columns: 168px repeat(16, minmax(34px, 1fr)); min-width: 740px; position: relative; }
+.gr > * { border-bottom: 1px solid var(--line); min-width: 0; } .nm { position: sticky; left: 0; z-index: 3; background: var(--surface); padding: 6px var(--sp-3); display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; border-right: 1px solid var(--line); } .nm .ui-two { min-width: 0; }
+.st { border: 0; border-bottom: 1px solid var(--line); border-left: 1px solid transparent; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-12); text-align: left; padding: 0 0 0 4px; min-height: 40px; cursor: pointer; white-space: nowrap; overflow: visible; } .st:nth-child(even) { border-left-color: var(--line); } .st:hover { background: var(--wash-2); } .st:focus-visible { outline-offset: -2px; z-index: 2; }
+.cell { border-left: 1px solid transparent; } .cell.h { border-left-color: var(--line); } .busy { margin: 6px 2px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line-press); font-size: var(--fs-12); line-height: 26px; padding: 3px 6px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; align-self: stretch; z-index: 1; } .busy.clash { border-color: var(--warn); color: var(--text); box-shadow: inset 0 0 0 1px var(--warn); }
+.pick { border: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 14%, transparent); border-radius: 6px; z-index: 2; pointer-events: none; }
+.last { border-bottom: 0; }
+.daysw { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
+.say { display: grid; gap: var(--sp-3); } .mail { white-space: pre-line; margin: 0; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); line-height: 21px; } .send { display: grid; gap: var(--sp-2); }
+.done { max-width: 640px; display: grid; gap: var(--sp-6); } .done .big { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .day { margin: 0 calc(var(--sp-4) * -1); border-radius: 0; border-inline: 0; } .gr { grid-template-columns: 112px repeat(16, 44px); min-width: 0; width: max-content; } .nm small, .nm .ui-avatar { display: none; } .st { min-height: 44px; } .send { position: fixed; inset: auto 0 0; z-index: 5; padding: 10px var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .send .quiet { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Interview with Hannah Lindqvist</h1><p class="quiet">Customer support specialist, second interview</p></div></header>
+  <div id="main"></div>
+</main>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const COMPANY = 'Harrow Street Homewares', JOB = 'Customer support specialist';
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3), DAY = (d) => D.DAYS[d.getDay()];
+const say = (s) => { const d = D.fromIso(s); return `${DAY(d).slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+const sayLong = (s) => { const d = D.fromIso(s); return `${DAY(d)} ${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const initials = (n) => { const w = n.split(' '); return w[0][0] + w[w.length - 1][0].toUpperCase(); };
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+const STAFF = { grace: { name: 'Grace Nakamura', av: 6, job: 'Head of support' }, tom: { name: 'Tom Abernathy', av: 2, job: 'Support specialist' }, aisha: { name: 'Aisha Bello', av: 3, job: 'Warehouse lead' }, luca: { name: 'Luca Ferrante', av: 1, job: 'Managing director' } };
+
+/* ---- this option ---- */
+const S = ui.state, HANNAH = { name: 'Hannah Lindqvist', av: 5 };
+/* half hours from 9 am: 0 is 9:00, 16 is 5:00 pm. [from, to, what] */
+const DAYS = ['2027-01-06', '2027-01-07', '2027-01-08'], ROOM = { id: 'room', name: 'Meeting room 2' };
+const BUSY = {
+  hannah: [[[6, 16, 'Not free']], [[0, 8, 'Not free']], [[14, 16, 'Not free']]],
+  grace: [[[0, 2, 'Weekly plan'], [5, 7, 'Supplier call']], [[8, 10, 'One-on-one'], [14, 16, 'Budget']], [[2, 4, 'Training'], [10, 11, 'Call']]],
+  tom: [[[0, 1, 'Stand-up']], [[11, 13, 'Chat shift']], [[0, 2, 'Chat shift'], [5, 7, 'Lunch cover']]],
+  aisha: [[[4, 6, 'Delivery']], [[13, 16, 'Stocktake']], [[0, 1, 'Delivery'], [8, 10, 'Safety walk']]],
+  room: [[], [[8, 9, 'Sales']], [[14, 16, 'Board']]] };
+if (S === 'nobody-free') { BUSY.aisha = [[[0, 16, 'On leave']], [[0, 16, 'On leave']], [[0, 16, 'On leave']]]; }
+let len = 2, must = { grace: true, tom: true, aisha: true }, pick = null, sent = S === 'sent' || S === 'someone-declined', declined = S === 'someone-declined', view = 0;
+const clock = (h) => { const m = 540 + h * 30, H = Math.floor(m / 60); return `${H > 12 ? H - 12 : H}:${m % 60 ? '30' : '00'} ${H < 12 ? 'am' : 'pm'}`; };
+const clash = (who, d, a) => BUSY[who][d].find(([x, y]) => x < a + len && y > a);
+const lens = { 1: '30 minutes', 2: '1 hour', 3: '1½ hours' };
+const TEAM = ['grace', 'tom', 'aisha'], first = (w) => w === 'hannah' ? 'Hannah' : w === 'room' ? 'the room' : STAFF[w].name.split(' ')[0];
+const missing = (d, a) => ['hannah', ...TEAM, 'room'].filter((w) => clash(w, d, a));
+function ideas() { const all = []; DAYS.forEach((_, d) => { for (let a = 0; a + len <= 16; a++) { const m = missing(d, a); if (!m.includes('hannah') && !m.includes('room')) all.push({ d, a, m, hard: m.filter((w) => must[w]) }); } });
+  const good = all.filter((x) => !x.hard.length).sort((x, y) => x.m.length - y.m.length || x.d - y.d || x.a - y.a), out = []; for (const x of good) if (!out.some((o) => o.d === x.d) && out.length < 3) out.push(x);
+  if (out.length < 3) for (const x of all.filter((x) => x.hard.length === 1).sort((x, y) => x.m.length - y.m.length || x.d - y.d || x.a - y.a)) if (!out.some((o) => o.d === x.d) && out.length < 3) out.push(x); return out; }
+const label = (p) => `${say(DAYS[p.d])}, ${clock(p.a)}`, range = (p) => `${clock(p.a).replace(p.a < 6 === p.a + len < 6 ? / [ap]m/ : /$^/, '')} to ${clock(p.a + len)}`;
+const state = (m) => !m.length ? 'Everybody is free, and the room' : m.includes('hannah') ? 'Hannah cannot come' : `Without ${list(m.map(first))}`;
+const goers = () => TEAM.filter((w) => !clash(w, pick.d, pick.a));
+function grid() { const cells = (w, r, last) => { const b = BUSY[w][view]; let h = ''; for (let i = 0; i < 16; i++) h += `<span class="cell ${i % 2 ? '' : 'h'} ${last ? 'last' : ''}" style="grid-area:${r}/${i + 2}"></span>`; return h + b.map(([x, y, t]) => `<span class="busy ${pick?.d === view && x < pick.a + len && y > pick.a ? 'clash' : ''}" style="grid-area:${r}/${x + 2}/auto/${y + 2}" title="${t}">${y - x > 1 ? t : `<span class="ui-sr">${t}</span>`}</span>`).join(''); };
+  const rows = [['hannah', HANNAH, 'Times she sent'], ...TEAM.map((w) => [w, STAFF[w], STAFF[w].job]), ['room', ROOM, '6 seats']];
+  return `<div class="day" tabindex="0" role="region" aria-label="${say(DAYS[view])}, everybody’s day"><div class="gr"><span class="nm quiet" style="grid-area:1/1;min-height:40px">Press a start</span>${Array.from({ length: 16 }, (_, i) => { const ok = i + len <= 16, m = ok ? missing(view, i) : []; return `<button class="st" style="grid-area:1/${i + 2}" data-a="${i}" ${ok ? '' : 'disabled'} aria-label="${clock(i)}. ${ok ? state(m) : 'Too late'}" ${pick?.d === view && pick.a === i ? 'aria-pressed="true"' : ''}>${i % 2 ? '' : clock(i).replace(':00', '')}</button>`; }).join('')}
+    ${rows.map(([w, p, s], i) => `<span class="nm ${i === 4 ? 'last' : ''}" style="grid-area:${i + 2}/1">${p.av ? face(p, 'xs') : icon('building', 'sm')}<span class="ui-two"><span>${w === 'room' ? p.name : p.name.split(' ')[0]}</span><small>${s}</small></span></span>${cells(w, i + 2, i === 4)}`).join('')}
+    ${pick?.d === view ? `<span class="pick" style="grid-area:2/${pick.a + 2}/7/${pick.a + len + 2}"></span>` : ''}</div></div>`; }
+const mail = () => `Hi Hannah,\n\nWe would like to see you again: ${sayLong(DAYS[pick.d])}, ${range(pick)}, at 12 Harrow Street, Fitzroy. You will meet ${list(goers().map(first))}.\n\nBring nothing. We will talk through two real customer emails. If the time does not suit, choose another one with the link below.\n\nGrace`;
+function draw() {
+  if (sent) return drawSent(); const I = ideas(); if (!pick && I[0]) { pick = I[0]; view = pick.d; }
+  const own = pick && !I.some((x) => x.d === pick.d && x.a === pick.a) ? [{ ...pick, m: missing(pick.d, pick.a) }] : [], full = I.some((x) => !x.hard.length);
+  $('main').innerHTML = `<div class="cols"><div class="stk"><section><h2 class="h2" style="margin-bottom:var(--sp-3)">${full ? 'Best times' : 'No time suits everybody'}</h2><div class="times" role="radiogroup" aria-label="Times">${[...I, ...own].map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${x.d}-${x.a}" ${pick.d === x.d && pick.a === x.a ? 'checked' : ''}><span class="ui-choice__text"><b>${label(x)}</b><span class="ui-small ${x.m.length ? '' : 'ui-muted'}">${state(x.m)}</span></span></label>`).join('')}</div></section>
+    <div class="send" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Invite Hannah and ${count(goers().length, 'colleague')}</button><p class="quiet">Colleagues get a calendar entry with her CV. The room is booked.</p></div>
+    <section class="setup"><label class="ui-row">Length <span class="ui-select"><select id="len">${Object.entries(lens).map(([k, v]) => `<option value="${k}" ${+k === len ? 'selected' : ''}>${v}</option>`).join('')}</select></span></label>
+    <fieldset class="ui-choices"><legend>Must be there</legend>${TEAM.map((w) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-must="${w}" ${must[w] ? 'checked' : ''}><span>${STAFF[w].name}</span></label>`).join('')}</fieldset></section></div>
+    <div class="stk"><section><div class="daysw"><h2 class="h2">Everybody’s day</h2><span class="ui-segment" role="group" aria-label="Day" id="ds">${DAYS.map((d, i) => `<button data-value="${i}" aria-pressed="${i === view}">${say(d)}</button>`).join('')}</span></div><div id="gd">${grid()}</div></section>
+    <section class="say"><h2 class="h2">What Hannah gets</h2><p class="mail">${mail()}</p></section></div></div>`;
+  const g = $('main').querySelector('.day'); if (g.scrollWidth > g.clientWidth && pick?.d === view) g.scrollLeft = Math.max(0, pick.a * 44 - 60);
+}
+function drawSent() { if (!pick) { const I = ideas(); pick = I[0]; }
+  const who = [['Hannah Lindqvist', HANNAH, declined ? 'Accepted' : 'Waiting for an answer', declined], ...TEAM.map((w) => [STAFF[w].name, STAFF[w], declined && w === 'tom' ? 'Cannot come: dentist' : w === 'aisha' && !declined ? 'Waiting for an answer' : 'Accepted', !(w === 'aisha' && !declined), declined && w === 'tom'])];
+  $('main').innerHTML = `<div class="done"><p class="big" id="big" tabindex="-1">${sayLong(DAYS[pick.d])}<br>${range(pick)}</p>${declined ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Tom cannot come</p><p>Hannah does not know yet. Nothing changes until you choose.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="swap">Ask Luca instead</button><button class="ui-btn" id="without">Go on without Tom</button><button class="ui-btn" id="again">Find another time</button></div>` : ''}
+    <ul class="ui-list ui-list--flush">${who.map(([n, p, t, ok, bad]) => `<li class="ui-list__row">${face(p)}<span class="ui-list__main">${n}</span><span class="ui-list__end ${bad ? '' : 'ui-muted'}">${t}</span></li>`).join('')}<li class="ui-list__row"><span class="ui-avatar ui-avatar--sm ui-avatar--square">${icon('building', 'sm')}</span><span class="ui-list__main">Meeting room 2</span><span class="ui-list__end ui-muted">Booked</span></li></ul>
+    ${declined ? '' : '<div class="ui-row ui-row--wrap"><button class="ui-btn" id="again">Change the time</button><button class="ui-btn ui-btn--danger-quiet" id="cancel">Cancel the interview</button></div>'}</div>`; }
+draw();
+const main = $('main');
+main.addEventListener('change', (e) => { const t = e.target; if (t.name === 't') { const [d, a] = t.value.split('-').map(Number); pick = { d, a }; view = d; draw(); main.querySelector('[name=t]:checked').focus(); }
+  if (t.id === 'len') { len = +t.value; pick = null; draw(); $('len').focus(); } if (t.dataset.must) { must[t.dataset.must] = t.checked; pick = null; draw(); main.querySelector(`[data-must=${t.dataset.must}]`).focus(); } });
+main.addEventListener('ui:change', (e) => { if (e.target.closest('#ds')) { view = +e.detail.value; $('gd').innerHTML = grid(); } });
+main.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) { pick = { d: view, a: +b.dataset.a }; draw(); main.querySelector(`.st[data-a="${pick.a}"]`).focus({ preventScroll: true }); ui.say(`${label(pick)}. ${state(missing(pick.d, pick.a))}`); }
+  if (b.id === 'go') { sent = true; draw(); scrollTo(0, 0); $('big').focus(); ui.toast('Invitations sent', { ms: 10000, action: 'Undo', onAction() { sent = false; draw(); } }); }
+  if (b.id === 'again') { sent = declined = false; draw(); main.querySelector('[name=t]:checked').focus(); }
+  if (b.id === 'cancel') { const p = pick; main.innerHTML = `<div class="done"><p class="big" id="big" tabindex="-1">Interview cancelled</p><p class="p">Everybody has been told, and the room is free again.</p><div><button class="ui-btn ui-btn--primary" id="again">Plan a new one</button></div></div>`; $('big').focus(); ui.toast('Cancelled', { ms: 10000, action: 'Undo', onAction() { pick = p; sent = true; draw(); } }); }
+  if (b.id === 'swap' || b.id === 'without') { const a = main.querySelector('.ui-alert'), row = [...main.querySelectorAll('.ui-list__row')][2]; a.nextElementSibling.remove(); a.className = 'ui-alert ui-alert--good'; a.innerHTML = `${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${b.id === 'swap' ? 'Luca is asked, Tom is off' : 'Tom is off the interview'}</p><p>The time stays. Hannah was told whom she will meet.</p></div>`; b.id === 'swap' ? row.innerHTML = `${face(STAFF.luca)}<span class="ui-list__main">Luca Ferrante</span><span class="ui-list__end ui-muted">Waiting for an answer</span>` : row.remove(); $('big').focus(); } });
+</script>
+</body>
+</html>

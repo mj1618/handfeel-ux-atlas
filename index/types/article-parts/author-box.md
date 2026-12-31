@@ -78,3 +78,5 @@ Picture 64 px with name and role beside it, the sentences below at full width, p
 
 - [Contact card](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars/person-card.md) in People and avatars: Picture, name, role and every way to reach one person, always in view.
 - [Byline and details line](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles/byline-and-details-line.md) in Text styles and lists: Who, when, how long and how big in one quiet line that drops its last facts first.
+- Alternative to [Author page, newest first](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-page-newest-first.md) in Author pages: Who they are in one sentence, a Follow button, then everything they wrote, newest first.
+- Alternative to [Author background page](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages/author-background-page.md) in Author pages: What they write about, how they know it, who pays them and how to reach them, before the articles.

@@ -79,6 +79,7 @@ The page is shown whole, with the check below it and print at the bottom. For th
 - phone: The ticket on the screen with a large code, one per person. See [Ticket wallet](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - watch: Only the code, full screen and bright, when you are near the place.
 - kiosk: A gate that reads the code and shows a tick or a cross with one reason.
+- Equivalent to [Vaccine card with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies/vaccine-card-with-code.md) in Vaccinations and allergies: A card to show at the door. The code proves it, and you choose how much it tells.
 
 ## Also consider
 

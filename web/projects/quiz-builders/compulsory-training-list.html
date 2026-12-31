@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compulsory training list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .late { color: var(--bad); font-weight: var(--fw-medium); } td .ui-btn { white-space: nowrap; } .who { display: grid; gap: 12px; }
+  @media (max-width: 640px) { .ui-pagehead__title { flex-basis: 100%; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Compulsory training</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="assign"><i data-ui-icon="plus"></i>Assign training</button><button class="ui-btn ui-btn--primary" id="all"></button></div></header>
+  <div id="full" class="ui-stack"><div class="ui-figs" role="tablist" aria-label="Training" id="figs"></div>
+    <div id="panel" role="tabpanel" aria-label="People"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Person</th><th>Training</th><th>Do it by</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div class="ui-empty" id="clear" hidden><h2 class="ui-title" id="ch"></h2><p id="cp"></p></div></div></div>
+  <div class="ui-empty" id="none" hidden><h2 class="ui-title">No compulsory training yet</h2><p>Choose a training, who must do it and until when. Reminders go out by themselves.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="assign2">Assign training</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-m="done"><i data-ui-icon="check"></i><span>Mark as done</span></button><button class="ui-menu__item" data-m="week"><i data-ui-icon="calendar"></i><span>Give 7 more days</span></button><button class="ui-menu__item" data-m="off"><i data-ui-icon="x"></i><span>Not needed for this person</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="as" data-ui-strict><form id="af" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Assign training</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="ac">Training</label><span class="ui-select"><select id="ac"></select></span></div><fieldset class="ui-choices"><legend>Who must do it</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="" checked><span>Everybody</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="Shop"><span>Shop</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="Warehouse"><span>Warehouse</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="Office"><span>Office</span></label></fieldset>
+  <div class="ui-field"><label class="ui-label" for="ad">Do it by</label><div class="ui-control" data-ui-date id="adb"><input class="ui-input" id="ad" data-value="2027-01-31" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p class="ui-small ui-muted" id="ah" role="status"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ago">Assign</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const TODAY = ui.date.today(), iso = ui.date.iso, day = (s) => ui.date.fromIso(s), gap = (s) => Math.round((day(s) - day(iso(TODAY))) / 864e5);
+const date = (s) => { const d = day(s); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === TODAY.getFullYear() ? '' : ` ${d.getFullYear()}`}`; };
+const COURSES = [{ id: 'priv', name: 'Customer privacy basics', short: 'Privacy' }, { id: 'fire', name: 'Fire safety', short: 'Fire safety' }, { id: 'card', name: 'Card payments', short: 'Card payments' }, { id: 'lift', name: 'Lifting safely', short: 'Lifting' }, { id: 'resp', name: 'Respect at work', short: 'Respect' }];
+const STAFF = [['Imogen Keane', 'Office', 1], ['Malik Osei', 'Office', 2], ['Tom Halvorsen', 'Warehouse', 3], ['Priya Raghunathan', 'Shop', 5], ['Daniel Whitlock', 'Warehouse', 4], ['Sofia Lindqvist-Barrington', 'Shop', 6], ['Jae Park', 'Warehouse', 1], ['Rosa Delgado', 'Shop', 2], ['Ahmed Farouk', 'Office', 3], ['Ella Novak', 'Shop', 4]].map(([name, team, tone], id) => ({ id, name, team, tone }));
+/* d = passed on, repeats after a year; o = to do until; - = not needed */
+const REC = `d2026-03-12 d2026-09-02 - - d2026-10-05|o2026-12-14 d2026-09-02 d2026-06-18 - o2027-01-29|d2026-05-20 o2026-12-21 - d2026-08-11 d2026-10-05|d2026-03-12 d2026-09-02 d2026-06-18 - d2026-10-06|d2026-04-01 d2026-09-03 - o2027-01-05 d2026-10-05|d2026-01-08 d2026-09-02 o2027-01-08 - o2027-01-29|o2026-12-07 d2026-09-02 - d2026-08-11 d2026-10-07|d2026-03-15 d2026-09-04 d2026-06-20 - d2026-10-05|d2026-07-07 o2027-01-22 - - d2026-10-05|o2027-01-11 o2027-01-22 o2027-01-11 - o2027-01-29`.split('|').map((r) => r.split(' ').map((c) => (c === '-' ? null : { done: c[0] === 'd' ? c.slice(1) : '', due: c[0] === 'o' ? c.slice(1) : '' })));
+const nextYear = (s) => iso(ui.date.addMonths(day(s), 12));
+/* over, soon (14 days), open, done. A pass that runs out within 30 days is to do again */
+function state(r) { const due = r.due || nextYear(r.done), g = gap(due); if (r.done && !r.due && g > 30) return { k: 'done', due, g }; return { k: g < 0 ? 'over' : g <= 14 ? 'soon' : 'open', due, g, again: !!r.done }; }
+const when = (s) => s.k === 'done' ? `Valid to ${date(s.due)}` : s.g < 0 ? `${-s.g} ${s.g === -1 ? 'day' : 'days'} late` : s.g === 0 ? 'Due today' : `Due in ${s.g} ${s.g === 1 ? 'day' : 'days'}`;
+const face = (p, z = '--sm') => `<span class="ui-avatar ui-avatar${z} ui-avatar--${p.tone}" aria-hidden="true">${p.name.split(/[ -]/).slice(0, 2).map((w) => w[0]).join('')}</span>`;
+let tab = 'over', at = null; const sent = {}, key = (p, c) => p + '-' + c;
+if (ui.state === 'nobody-late') REC.forEach((r) => r.forEach((x) => { if (x && state(x).k === 'over') { x.done = '2026-12-22'; x.due = ''; } })); if (ui.state === 'empty') REC.forEach((r) => r.fill(null)); if (ui.state === 'done') tab = 'done';
+const list = () => REC.flatMap((r, p) => r.map((x, c) => x && { p, c, x, s: state(x) }).filter(Boolean)).sort((a, b) => a.s.g - b.s.g);
+const TABS = [['over', 'Overdue'], ['soon', 'Due in 14 days'], ['open', 'Due later'], ['done', 'Done']];
+function draw(focus) { const L = list(), by = (k) => L.filter((x) => x.s.k === k); $('#none').hidden = !!L.length; $('#full').hidden = !L.length; $('#assign').hidden = !L.length;
+  const figs = $('#figs'); if (!figs.children.length) figs.innerHTML = TABS.map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${k === tab}"><b></b><span>${t}</span></button>`).join(''); TABS.forEach(([k], i) => { const f = figs.children[i], n = by(k).length; $('b', f).textContent = n; if (k === 'over') f.classList.toggle('ui-fig--bad', !!n); });
+  const R = by(tab), rem = by('over').filter((x) => !sent[key(x.p, x.c)]), b = $('#all'); b.hidden = !by('over').length; b.disabled = !rem.length; b.textContent = rem.length ? `Remind ${rem.length} overdue` : 'All reminded';
+  $('#rows').innerHTML = R.map(({ p, c, s }) => { const P = STAFF[p], k = key(p, c); return `<tr><td data-m="title"><span class="ui-person">${face(P)}<span class="ui-two"><span>${P.name}</span><small>${P.team}</small></span></span></td><td data-m="meta">${COURSES[c].name}</td><td data-m="status"><span class="ui-two"><span class="${s.k === 'over' ? 'late' : ''}">${when(s)}</span><small>${s.k === 'done' ? `Passed ${date(REC[p][c].done)}` : date(s.due) + (s.again ? ', yearly repeat' : '')}</small></span></td><td class="is-num" data-m="end"><span class="ui-row" style="justify-content:flex-end">${s.k === 'done' ? '' : sent[k] ? `<span class="ui-small ui-muted">Reminded today</span>` : `<button class="ui-btn ui-btn--sm" data-rem="${k}" aria-label="Remind ${P.name} about ${COURSES[c].name}">Remind</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${k}" data-ui-menu="more" data-ui-align="end" aria-label="More for ${P.name}, ${COURSES[c].name}" ${s.k === 'done' ? 'hidden' : ''}>${icon('more')}</button></span></td></tr>`; }).join('');
+  $('.ui-tablewrap').hidden = !R.length; $('#clear').hidden = !!R.length; $('#ch').textContent = tab === 'over' ? 'Nobody is late' : 'Nothing here'; const nx = L.find((x) => x.s.k === 'soon' || x.s.k === 'open'); $('#cp').textContent = nx ? `Next: ${STAFF[nx.p].name}, ${COURSES[nx.c].name}, by ${date(nx.s.due)}.` : ''; if (focus) ($(focus) || $('#rows button') || $('#figs [aria-selected=true]'))?.focus(); }
+$('#figs').addEventListener('ui:change', (e) => { tab = e.detail.value; draw(); });
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.rem) { const k = b.dataset.rem; sent[k] = 1; draw(`[data-more="${k}"]`); ui.toast(`Reminder sent to ${STAFF[k.split('-')[0]].name}`); } if (b.dataset.more) at = b.dataset.more.split('-').map(Number); }, true);
+$('#all').onclick = () => { const L = list().filter((x) => x.s.k === 'over' && !sent[key(x.p, x.c)]); L.forEach((x) => { sent[key(x.p, x.c)] = 1; }); tab = 'over'; $('#figs').children[0].click(); draw(); ui.toast(`${L.length} reminders sent`, { kind: 'good' }); };
+$$('#more [data-m]').forEach((b) => b.onclick = () => { ui.hide($('#more')); const [p, c] = at, was = REC[p][c] && { ...REC[p][c] }, s = state(was); let t; if (b.dataset.m === 'done') { REC[p][c] = { done: iso(TODAY), due: '' }; t = `${STAFF[p].name}: done today`; } if (b.dataset.m === 'week') { const from = s.g < 0 ? TODAY : day(s.due), d = iso(ui.date.addDays(from, 7)); REC[p][c] = { ...was, due: d }; t = `New date: ${date(d)}`; } if (b.dataset.m === 'off') { REC[p][c] = null; t = `${STAFF[p].name} no longer needs it`; } draw(true); ui.toast(t, { action: 'Undo', onAction() { REC[p][c] = was; draw(); } }); });
+const pick = () => { const c = +$('#ac').value, w = $('[name=w]:checked').value; return STAFF.filter((p) => (!w || p.team === w) && (!REC[p.id][c] || state(REC[p.id][c]).again)); };
+function hint() { const w = $('[name=w]:checked').value, all = STAFF.filter((p) => !w || p.team === w).length, n = pick().length; $('#ago').textContent = n ? `Assign to ${n} ${n === 1 ? 'person' : 'people'}` : 'Assign'; $('#ago').disabled = !n; $('#ah').textContent = !n ? 'All of them have it already.' : n < all ? `${all - n} have it already and keep their date.` : 'Repeats every year. Reminders go out 14 days, 3 days and 1 day before.'; }
+$('#ac').innerHTML = COURSES.map((c, i) => `<option value="${i}">${c.name}</option>`).join(''); $('#ac').value = '3'; const ask = () => { hint(); ui.open('as'); }; $('#assign').onclick = $('#assign2').onclick = ask; $('#af').addEventListener('change', hint);
+$('#af').onsubmit = (e) => { e.preventDefault(); const d = $('#adb').uiValue; if (!d || $('#ad').getAttribute('aria-invalid') === 'true') return $('#ad').focus(); const P = pick(), c = +$('#ac').value; if (!P.length) return; P.forEach((p) => { REC[p.id][c] = { done: '', due: d }; delete sent[key(p.id, c)]; }); ui.close('as'); draw(); const k = state({ done: '', due: d }).k; $(`#figs [data-value="${k}"]`).click(); ui.toast(`${COURSES[c].name} assigned to ${P.length} ${P.length === 1 ? 'person' : 'people'}, by ${date(d)}`, { kind: 'good' }); };
+draw(); if (ui.state === 'assign') addEventListener('load', ask);
+</script>
+</body>
+</html>

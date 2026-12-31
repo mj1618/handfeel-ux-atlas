@@ -84,6 +84,7 @@ One column at a time, chosen with tabs that show the counts. Tickets fill the wi
 - [Packing queue with cut-off line](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
+- Alternative to [Picking and packing today](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-dashboards/warehouse-day.md) in Stock dashboards: Each van with its time and what is packed, then the orders to pick, pack and load.
 
 ## Tested by agents, not by people
 

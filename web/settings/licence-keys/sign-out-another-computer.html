@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign out another computer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.stage { max-width: 1120px; margin-inline: auto; padding: var(--sp-10) var(--sp-8); display: grid; gap: var(--sp-6); justify-items: center; }
+.win { width: 100%; max-width: 520px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.win__bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 4px var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.win__body { padding: var(--sp-8); display: grid; gap: var(--sp-5); }
+.win__body > * { min-width: 0; }
+.win h1 { font-size: var(--fs-24); line-height: 30px; letter-spacing: -.012em; text-wrap: balance; }
+.lead { color: var(--text-muted); margin-top: 6px; text-wrap: pretty; }
+.ok { display: flex; align-items: center; gap: var(--sp-2); }
+.ok > .ui-icon { color: var(--good); flex: none; }
+.links { margin-left: -2px; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+@media (max-width: 640px) { body { background: var(--surface); } .stage { padding: var(--sp-4); } .win__body { padding: var(--sp-5) var(--sp-4); } }
+.pcs .ui-choice__text > span:first-child { overflow-wrap: anywhere; }
+.now { color: var(--text); }
+</style>
+</head>
+<body>
+<main class="stage"><section class="win" aria-label="Activate Invoice Desk"><div class="win__body" id="v"></div></section></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// 5 groups of 5. No 0, O, 1, I or L. The fifth letter of each group is worked out from the first four, so a slip is found in its own group.
+const AB = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const last = g => AB[[...g.slice(0, 4)].reduce((t, c, i) => t + AB.indexOf(c) * (2 * i + 3), 0) % AB.length];
+const make = s => s.split(' ').map(g => g + last(g)).join('-');
+const v = $('#v');
+let PC, sel, state;
+const link = (a, t) => '<button type="button" class="ui-btn ui-btn--link" data-a="' + a + '">' + t + '</button>';
+const base = () => [
+  { id: 'old', n: 'Old laptop', by: 'Imogen Kaur', at: '4 August', d: 146 },
+  { id: 'rec', n: 'Reception PC', by: 'Oluwaseun Adebayo-Fitzgerald', at: '19 December', d: 9 },
+  { id: 'front', n: 'Front desk PC', by: 'Malik Osei', at: '', d: 0, open: 1 }];
+const used = p => p.open ? 'Open right now' : 'Last used ' + p.at + (p.d > 60 ? ', ' + Math.round(p.d / 30) + ' months ago' : ', ' + p.d + ' days ago');
+function pick() {
+  const none = state === 'no-moves-left', mine = state !== 'not-the-owner';
+  const p = PC.find(x => x.id === sel);
+  v.innerHTML = '<div><h1 id="h" tabindex="-1">' + (none || !mine ? 'All 3 computers are taken' : 'Which computer do you no longer need?') + '</h1><p class="lead">' + (none ? 'You have moved this licence 3 times this year. The next move is free on 14 March.' : mine ? 'Your licence works on 3 computers and all 3 are taken. Sign one out to use Invoice Desk here.' : 'Imogen Kaur looks after this licence. She can sign one out for you.') + '</p></div>' +
+    (none || !mine ? '<ul class="ui-list ui-list--flush pcs">' + PC.map(x => '<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>' + x.n + '</span><small>' + x.by + '. ' + used(x) + '</small></span></li>').join('') + '</ul>'
+      : '<div class="ui-choices ui-choices--list pcs" role="radiogroup" aria-label="Computer to sign out">' + PC.map(x => '<label class="ui-choice"><input class="ui-radio" type="radio" name="pc" value="' + x.id + '"' + (x.id === sel ? ' checked' : '') + '><span class="ui-choice__text"><span>' + x.n + '</span><span class="ui-small ui-muted">' + used(x) + '. ' + x.by + '</span></span></label>').join('') + '</div>') +
+    (none ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="add">Add a computer for $60.00 a year</button><div class="links">' + link('help', 'Ask us to move it') + link('later', 'Not now') + '</div>'
+      : mine ? '<div class="ui-stack ui-stack--sm"><p class="ui-small" id="note" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go" data-a="go"></button></div><div class="links">' + link('add', 'Add a fourth for $60.00 a year') + link('later', 'Not now') + '</div>'
+        : '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="ask">Ask Imogen</button><div class="links">' + link('key', 'Use another key') + '</div>');
+  if (!none && mine) note();
+}
+function note() {
+  const p = PC.find(x => x.id === sel); $('#go').textContent = 'Sign out ' + p.n + ' and activate here';
+  $('#note').innerHTML = p.open ? '<b>' + p.by.split(' ')[0] + ' is working on it now.</b> The work is saved first, then Invoice Desk closes there.' : 'Nothing is deleted on it. It asks for a licence the next time somebody opens Invoice Desk there.';
+}
+function done() {
+  const p = PC.find(x => x.id === sel);
+  v.innerHTML = '<div><h1 id="h" class="ok" tabindex="-1">' + ui.icon('check-circle') + 'Invoice Desk is activated here</h1><p class="lead">' + p.n + ' is signed out. You can move the licence 2 more times before 14 March.</p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-a="open">Open Invoice Desk</button><div class="links">' + link('undo', 'Undo, keep ' + p.n) + '</div>';
+  ui.settle(v); $('#h').focus();
+}
+function asked() { v.innerHTML = '<div><h1 id="h" class="ok" tabindex="-1">' + ui.icon('check-circle') + 'We have asked Imogen</h1><p class="lead">She got an email with the three computers. This window goes on by itself when one is free.</p></div><div class="links">' + link('back', 'Take the request back') + '</div>'; ui.settle(v); $('#h').focus(); }
+v.addEventListener('change', e => { if (e.target.name === 'pc') { sel = e.target.value; note(); } });
+v.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'go') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (b.isConnected) done(); }, 700); }
+  else if (a === 'undo' || a === 'back') { pick(); ui.settle(v); $('#h').focus(); if (a === 'undo') ui.toast(PC.find(x => x.id === sel).n + ' has its licence again. This computer is not activated.'); }
+  else if (a === 'ask') asked();
+  else ui.toast({ add: 'Opens the payment page', help: 'Opens a message to support', later: 'Finished invoices can still be opened and read', key: 'Opens the licence key field', open: 'Invoice Desk opens' }[a]);
+});
+document.addEventListener('ui:state', () => { state = ui.state; PC = base(); sel = state === 'open-now' ? 'front' : 'old'; if (state === 'activated') done(); else pick(); });
+</script>
+</body>
+</html>

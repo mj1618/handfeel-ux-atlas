@@ -84,6 +84,7 @@ A bottom sheet almost as high as the screen, with a handle to pull it down. Pict
 - kiosk: One question per screen with large tiles, because people stand and others wait behind them. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
 - phone: The same sheet; each group is a list with thumb-sized rows. See [Select in a phone app](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/component.json): Press a row, slide to the choice and let go; long lists open a page with search and letters. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/selects-on-phone/)
 - voice: Asks only what is required: "Chips, salad or sweet potato chips with that?".
+- Equivalent to [Option groups used by many dishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-delivery/shared-option-groups.md) in Food delivery and menu editing: Write "Choose a side" once, tick the dishes that use it, and change them all together.
 
 ## Also consider
 

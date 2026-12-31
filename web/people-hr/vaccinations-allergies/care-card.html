@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-8); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.is-late { color: var(--bad); font-weight: var(--fw-medium); }
+.with-icon { display: inline-flex; align-items: flex-start; gap: 6px; } .with-icon .ui-icon { flex: none; margin-top: 2px; }
+.form { display: grid; gap: var(--sp-5); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-6); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1120px; gap: var(--sp-6); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--sp-5); align-items: stretch; }
+.care { display: grid; grid-template-rows: auto 1fr; border: 2px solid var(--tone); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); min-width: 0; }
+.care h2 { margin: 0; padding: var(--sp-3) var(--sp-5); background: var(--tone); color: var(--surface); font-size: var(--fs-20); line-height: 27px; font-weight: var(--fw-strong); text-wrap: balance; }
+.care__b { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5) var(--sp-5); } .care ul { margin: 0; padding-left: 18px; font-size: var(--fs-16); line-height: 24px; display: grid; gap: 4px; }
+.care .ui-btn { margin-top: auto; align-self: flex-start; } .care p { margin: 0; }
+.emergency { --tone: var(--bad); background: var(--strong); color: var(--on-strong); } .urgent { --tone: var(--bad); } .routine { --tone: var(--info); } .self { --tone: var(--good); }
+.emergency .ui-btn { background: var(--surface); color: var(--text); border-color: var(--surface); } .emergency .ui-btn:hover { background: var(--surface-2); }
+.art { max-width: 68ch; display: grid; gap: var(--sp-4); font-size: var(--fs-16); line-height: 26px; } .art p { margin: 0; }
+@media (max-width: 640px) { .care h2 { padding: var(--sp-3) var(--sp-4); font-size: 18px; line-height: 25px; } .care__b { padding: var(--sp-4); } .care .ui-btn { width: 100%; } .cards { gap: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1">Fever in children: when to get help</h1><p class="quiet" id="sub">Example advice. Your own clinicians write and check the wording.</p></header>
+  <div id="main" class="cards"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="call" aria-labelledby="c-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="c-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="h1 ui-num" id="c-n"></p><p class="p" id="c-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+/* ---- the same people and dates in every option of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, icon = ui.icon, TODAY = D.iso(D.today());
+const MON = (d) => D.MONTHS[d.getMonth()].slice(0, 3);
+const say = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON(d)} ${d.getFullYear()}`; };
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const CLINIC = 'Harbour Family Practice', NURSE = 'Tomas Reyes, nurse';
+const CHILD = { name: 'Mia Okafor', first: 'Mia', born: '2022-08-14', age: '4 years old' };
+/* An invented schedule, close to what many countries do. A real product takes the one of its country. */
+const AGES = [
+  { id: 'birth', name: 'Birth', due: '2022-08-14', given: '2022-08-14', by: 'Northside Hospital', arm: 'Left leg' },
+  { id: 'm2', name: '2 months', due: '2022-10-14', given: '2022-10-17' }, { id: 'm4', name: '4 months', due: '2022-12-14', given: '2022-12-19' },
+  { id: 'm6', name: '6 months', due: '2023-02-14', given: '2023-02-20' }, { id: 'm12', name: '12 months', due: '2023-08-14', given: '2023-08-21' },
+  { id: 'm18', name: '18 months', due: '2024-02-14', given: '2024-02-26' }, { id: 'y4', name: '4 years', due: '2026-08-14' },
+  { id: 'y12', name: '12 years', due: '2034-08-14' }, { id: 'y14', name: '14 years', due: '2036-08-14' }];
+const AGE = Object.fromEntries(AGES.map((a) => [a.id, a]));
+const VACCINES = [
+  { id: 'boost', name: 'Booster', guards: 'Diphtheria, tetanus, whooping cough, polio', at: ['m18', 'y4', 'y12'] },
+  { id: 'six', name: '6-in-1', guards: 'Diphtheria, tetanus, whooping cough, polio, hepatitis B, Hib', at: ['m2', 'm4', 'm6'] },
+  { id: 'mmr', name: 'MMR', guards: 'Measles, mumps, rubella', at: ['m12', 'm18'] },
+  { id: 'pneu', name: 'Pneumococcal', guards: 'Pneumonia, blood infection', at: ['m2', 'm4', 'm12'] },
+  { id: 'rota', name: 'Rotavirus', guards: 'Severe diarrhoea in babies', at: ['m2', 'm4'] },
+  { id: 'hepb', name: 'Hepatitis B', guards: 'Hepatitis B, first dose', at: ['birth'] },
+  { id: 'chick', name: 'Chickenpox', guards: 'Chickenpox', at: ['m18'] },
+  { id: 'men', name: 'Meningococcal', guards: 'Meningitis, blood infection', at: ['m12', 'y14'] },
+  { id: 'hpv', name: 'HPV', guards: 'Cancers caused by HPV', at: ['y12'] }];
+const batch = (v, age) => (v.id.slice(0, 2) + (AGES.findIndex((a) => a.id === age) * 1373 + v.name.length * 217 + 4021)).toUpperCase();
+/* Book a time: the same small dialog wherever something is due. */
+const TIMES = [['2027-01-05', '4:40 pm'], ['2027-01-06', '9:20 am'], ['2027-01-09', '10:00 am']];
+const day = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON(d)}`; };
+function bookDialog(what, done) {
+  $('book')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="book" aria-labelledby="bk-t"><button class="ui-sheet__grip" type="button"></button>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bk-t">Book ${esc(what)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time">${TIMES.map(([d, t], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="bk" value="${i}" ${i ? '' : 'checked autofocus'}><span class="ui-choice__text"><span>${day(d)}, ${t}</span><span class="ui-small ui-muted">${NURSE}. 15 minutes</span></span></label>`).join('')}</div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bk-go">Book this time</button></div></dialog>`);
+  $('bk-go').onclick = () => { const [d, t] = TIMES[document.querySelector('[name=bk]:checked').value]; ui.close('book'); done(`${day(d)}, ${t}`); };
+  ui.open('book');
+}
+
+/* ---- this option ---- */
+const S = ui.state, closed = S === 'clinic-closed';
+const CARE = {
+  emergency: { say: 'Emergency', h: 'Call 000 now if your child', li: ['is struggling to breathe', 'has blue, grey or blotchy skin or lips', 'is hard to wake, or confused', 'has a fit'], b: 'Call 000', n: '000', p: 'Say “ambulance”, then where you are.', note: 'Under 3 months old: go to hospital now, even if they seem well.' },
+  urgent: { say: 'Urgent', h: closed ? 'Call the night nurse now if your child' : 'See a doctor today if your child', li: ['drinks much less than usual', 'has had a fever for 5 days', 'has a new rash', 'seems more ill, or you are worried'], b: closed ? 'Call the night nurse' : 'Call the practice', n: closed ? '03 5550 0190' : '03 5550 0142', p: closed ? 'Free, all night. The practice opens again at 8:00 am.' : 'Open until 6:00 pm. Say that it is for today.'},
+  routine: { say: 'Not urgent', h: 'Book a visit this week if your child', li: ['has had several fevers this winter', 'still coughs after 3 weeks', 'has missed a vaccine'], b: 'Book a visit' },
+  self: { say: 'Look after them at home', h: 'Stay at home if your child', li: ['is drinking', 'plays or smiles at times', 'has wet nappies or goes to the toilet as usual'], b: 'How to make them comfortable' } };
+const card = (k) => { const c = CARE[k]; return `<section class="care ${k}" aria-labelledby="h-${k}"><h2 id="h-${k}"><span class="ui-sr">${c.say}: </span>${c.h}</h2><div class="care__b"><ul>${c.li.map((x) => `<li>${x}</li>`).join('')}</ul>${c.note ? `<p><b>${c.note}</b></p>` : ''}${k === 'self' ? `<div id="tips" hidden><ul><li>Offer small drinks often</li><li>Light clothes, a light sheet</li><li>Look in on them during the night</li></ul></div>` : ''}<button class="ui-btn ui-btn--lg" data-k="${k}" ${k === 'self' ? 'aria-expanded="false" aria-controls="tips"' : ''}>${k === 'self' ? '' : icon(k === 'routine' ? 'calendar' : 'phone')}${c.b}</button></div></section>`; };
+if (S === 'one-in-an-article') { document.querySelector('.h1').textContent = 'After a vaccination'; $('main').className = 'art'; CARE.urgent.h = 'Call us today if your child'; CARE.urgent.li = ['has a fever for more than 2 days', 'has a red, hot area that keeps growing', 'cries for more than 3 hours'];
+  $('main').innerHTML = `<p>A sore arm, a little fever and a sleepy day are common after a vaccination. They pass within two days. Offer plenty to drink and let your child rest.</p>${card('urgent')}<p>You can bathe your child as usual, and they can go to childcare as soon as they feel well.</p>`; }
+else $('main').innerHTML = ['emergency', 'urgent', 'routine', 'self'].map(card).join('');
+$('main').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, c = CARE[k];
+  if (k === 'self') { const t = $('tips'); t.hidden = !t.hidden; b.setAttribute('aria-expanded', !t.hidden); b.textContent = t.hidden ? c.b : 'Hide the tips'; return; }
+  if (k === 'routine') return bookDialog('a visit', (t) => { b.innerHTML = icon('calendar-check') + `Booked: ${t}`; ui.toast(`Booked for ${t}`); });
+  $('c-t').textContent = c.b; $('c-n').textContent = c.n; $('c-p').textContent = c.p; ui.open('call'); };
+</script>
+</body>
+</html>

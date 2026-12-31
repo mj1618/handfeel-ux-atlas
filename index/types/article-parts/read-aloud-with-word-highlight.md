@@ -77,3 +77,4 @@ Play, sentence before, next and speed in one row of 44 px, the voice below. The 
 
 - [Listen to this article (audio player)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/listen-player-bar.md): Press Listen and a player reads the article to you; a small bar stays while you scroll away.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Listen to your reading list](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/listen-to-reading-list.md) in Read later and saved things: Saved articles are read out one after another, with a player on top and the queue below.

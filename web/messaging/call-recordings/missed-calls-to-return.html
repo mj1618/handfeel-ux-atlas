@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed calls to call back</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { display: flex; flex-direction: column; min-height: 100dvh; } main { width: 100%; } .now { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line-press); background: var(--surface); } .now .ui-two { min-width: 120px; }
+  .todo { margin: 0; padding: 0; list-style: none; } .todo > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); } .todo h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .todo p { margin: 0; } .vm { margin-top: 6px !important; } .late { color: var(--bad); font-weight: var(--fw-medium); }
+  .act { display: flex; align-items: center; gap: 4px; } .how { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; } .how b { flex: 1 0 100%; font-weight: var(--fw-medium); }
+  .old summary { padding: 12px 0; cursor: pointer; font-weight: var(--fw-medium); } .old li { padding: 6px 0; } .old ul { margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 640px) { .todo > li { grid-template-columns: auto minmax(0, 1fr); } .act { grid-column: 1 / -1; margin-top: 8px; } .act .ui-btn:first-child { flex: 1; min-height: 44px; } .how { grid-column: 1 / -1; } }
+  [hidden] { display: none !important; } [tabindex="-1"]:focus-visible { outline: 0; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div></header><ul class="todo" id="todo"></ul><details class="old" id="old"><summary id="os"></summary><ul id="ol"></ul></details></main>
+<section class="now" id="now" aria-label="Call" hidden></section>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-m="done"><span>Already sorted out</span></button><button class="ui-menu__item" data-m="spam"><span>Unwanted call, block the number</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const CONTACTS = { colleen: ['Colleen Marchetti', 'Bellbird Primary School', '(03) 7010 0418', 4], daniel: ['Daniel Okafor', 'Okafor and Daughters', '(03) 7010 0733', 3], annel: ['Anneliese Pell-Rowe', 'Pellrowe Interiors', '(02) 5550 1190', 6], jae: ['Jae Park', 'Warehouse', '0491 570 156', 1], x1: ['(03) 7010 0552', 'Not in your contacts', '(03) 7010 0552', 0], sam: ['Sam Abara', 'Courier', '0491 570 157', 5] };
+/* who, kind (in, out, miss), day, time, seconds, note */
+const LOG = [['colleen', 'miss', '2026-12-28', '1:52 pm', 0], ['colleen', 'miss', '2026-12-28', '1:20 pm', 0], ['jae', 'out', '2026-12-28', '11:41 am', 96], ['x1', 'miss', '2026-12-28', '10:46 am', 0], ['colleen', 'in', '2026-12-28', '9:12 am', 402, 'The 24 chairs are late. New delivery on 7 January.'], ['daniel', 'in', '2026-12-24', '3:40 pm', 185, 'Pays INV-2046 in two parts.'], ['daniel', 'out', '2026-12-24', '3:15 pm', 0], ['sam', 'miss', '2026-12-24', '8:05 am', 0], ['annel', 'in', '2026-12-23', '11:00 am', 2480, 'Desks go up by 3% in January.'], ['x1', 'in', '2026-12-23', '9:05 am', 41], ['colleen', 'out', '2026-12-17', '11:05 am', 512, 'Ordered 24 chairs, order 4182.'], ['annel', 'out', '2026-12-10', '2:30 pm', 340]].map(([who, k, day, at, sec, note], id) => ({ id, who, k, day, at, sec, note }));
+const C = (w) => { const [name, co, num, tone] = CONTACTS[w]; return { w, name, co, num, tone }; };
+const face = (c, z = '') => `<span class="ui-avatar ${z} ${c.tone ? `ui-avatar--${c.tone}` : ''}" aria-hidden="true">${c.tone ? c.name.split(/[ -]/).slice(0, 2).map((x) => x[0]).join('') : icon('user', 'sm')}</span>`;
+const dayName = (s) => { const d = ui.date.fromIso(s), n = Math.round((ui.date.fromIso(ui.date.iso(ui.date.today())) - d) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const len = (s) => (s >= 60 ? `${Math.round(s / 60)} min` : `${s} sec`), clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const arrow = (k) => icon(k === 'out' ? 'external' : k === 'miss' ? 'x' : 'arrow-down', 'sm');
+const says = (l) => l.k === 'miss' ? 'Missed call' : l.k === 'out' ? (l.sec ? `You called, ${len(l.sec)}` : 'You called, no answer') : `Called you, ${len(l.sec)}`;
+/* the call itself: a bar at the bottom */
+const NOW = { w: null, t: 0, done() {} };
+function call(w) { if (NOW.w) return; NOW.w = w; NOW.t = -3; $('#now').hidden = false; $('#now').innerHTML = `${face(C(w), 'ui-avatar--sm')}<span class="ui-two"><span>${esc(C(w).name)}</span><small id="nt" role="status">Ringing</small></span><button class="ui-btn ui-btn--danger" id="hang">Hang up</button>`; document.documentElement.style.setProperty('--bar-bottom', '76px'); $('#hang').focus({ preventScroll: true }); }
+$('#now').addEventListener('click', (e) => { if (e.target.closest('#hang')) { const w = NOW.w, sec = Math.max(0, NOW.t); NOW.w = null; $('#now').hidden = true; document.documentElement.style.setProperty('--bar-bottom', '0px'); LOG.unshift({ id: LOG.length + 1, who: w, k: 'out', day: ui.date.iso(ui.date.today()), at: '2:15 pm', sec }); NOW.done(w, sec); } });
+setInterval(() => { if (!NOW.w || hf?.paused) return; NOW.t++; const n = $('#nt'); if (n && NOW.t >= 0) { if (NOW.t === 0) n.removeAttribute('role'); n.textContent = clock(NOW.t); } }, 1000);
+let L = [ { w: 'daniel', n: 1, at: '9:05 am', min: 310, vm: 'I have a question about the second payment. I am here until three.' }, { w: 'x1', n: 1, at: '10:46 am', min: 209 }, { w: 'colleen', n: 2, at: '1:52 pm', min: 143, vm: 'The seventh does not work after all. Please call me back today.' }, { w: 'annel', n: 1, at: '2:02 pm', min: 13 } ];
+let D = [{ w: 'sam', by: 'Tom', at: '12:10 pm' }], ask = null, at = null; if (ui.state === 'all-called-back') { D = [...L.map((x) => ({ w: x.w, by: 'You', at: '2:15 pm' })), ...D]; L = []; } if (ui.state === 'somebody-is-calling') L[0].by = 'Tom'; if (ui.state === 'no-answer') { L[0].tried = '2:15 pm'; L[0].min = -1; } if (ui.state === 'after-the-call') ask = 'daniel';
+const ago = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''}`.trim();
+function draw(focus) { L.sort((a, b) => !!a.tried - !!b.tried || b.min - a.min); $('#h').textContent = L.length ? `${L.length} ${L.length === 1 ? 'person is' : 'people are'} waiting for a call` : 'Everybody has been called back';
+  $('#todo').innerHTML = L.map((x) => { const c = C(x.w); return `<li>${face(c)}<div><h2>${esc(c.name)}</h2><p class="ui-small ui-muted">${esc(c.co)}</p><p>${x.tried ? `No answer at ${x.tried}. Try again after 3:15 pm` : `<span class="${x.min >= 240 ? 'late' : ''}">Waiting ${ago(x.min)}</span>${x.n > 1 ? `, called ${x.n} times` : ''}`}</p>${x.vm ? `<p class="vm">“${esc(x.vm)}”</p>` : ''}</div><div class="act">${x.by ? `<span class="ui-row"><span class="ui-spinner ui-spinner--sm"></span>${x.by} is calling</span>` : ask === x.w ? '' : `<button class="ui-btn" data-call="${x.w}" aria-label="Call back ${esc(c.name)}">${icon('phone')}Call back</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-more="${x.w}" data-ui-menu="more" data-ui-align="end" aria-label="More for ${esc(c.name)}">${icon('more')}</button>`}</div>${ask === x.w ? `<div class="how" role="group" aria-label="How did it go?"><b>Did you reach ${esc(c.name)}?</b><button class="ui-btn ui-btn--primary" data-r="yes">Yes, done</button><button class="ui-btn" data-r="no">No answer</button><button class="ui-btn" data-r="msg">Left a message</button></div>` : ''}</li>`; }).join('') || `<li style="display:block;border:0;padding:0"><p class="ui-muted">New missed calls on (03) 7010 0400 turn up here for the whole team.</p></li>`;
+  $('#old').hidden = !D.length; $('#os').textContent = `Called back today (${D.length})`; $('#ol').innerHTML = D.map((d) => `<li>${esc(C(d.w).name)} <span class="ui-muted">by ${d.by === 'You' ? 'you' : d.by}, ${d.at}</span></li>`).join(''); if (focus) ($(focus) || $('#h')).focus(); }
+const first = '[data-call]';
+function done(w, t) { const i = L.findIndex((x) => x.w === w), x = L[i], d = { w, by: 'You', at: '2:15 pm' }; L.splice(i, 1); D.unshift(d); ask = null; draw(first); ui.settle($('#todo')); ui.toast(t, { action: 'Undo', onAction() { L.push(x); D = D.filter((y) => y !== d); draw(); } }); }
+$('#todo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.more) at = b.dataset.more; if (b.dataset.call) { ask = null; call(b.dataset.call); } const r = b.dataset.r; if (r === 'yes') done(ask, `${C(ask).name} is done`); if (r === 'no') { L.find((x) => x.w === ask).tried = '2:15 pm'; ask = null; draw(first); ui.settle($('#todo')); ui.toast('It comes back at 3:15 pm'); } if (r === 'msg') done(ask, `Message left for ${C(ask).name}`); }, true);
+$$('#more [data-m]').forEach((b) => b.onclick = () => { ui.hide($('#more')); if (b.dataset.m === 'done') done(at, `${C(at).name} is done`); else { const x = L.find((y) => y.w === at); L = L.filter((y) => y !== x); draw(first); ui.toast(`${C(at).num} is blocked`, { action: 'Undo', onAction() { L.push(x); draw(); } }); } });
+NOW.done = (w) => { ask = w; draw('[data-r]'); };
+draw(); if (ui.state === 'somebody-is-calling') setTimeout(() => { if (!L.some((x) => x.by)) return; const x = L.find((y) => y.by); L = L.filter((y) => y !== x); D.unshift({ w: x.w, by: 'Tom', at: '2:15 pm' }); draw(); }, 20000);
+</script>
+</body>
+</html>

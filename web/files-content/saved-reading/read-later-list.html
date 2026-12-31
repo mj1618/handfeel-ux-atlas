@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read-later list with archive</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--w, 800px) + 2 * var(--sp-6)); margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); }
+  :where(.wrap) :where(h1, h2, h3, p, ul, ol) { margin: 0; } :where(.wrap) :where(ul, ol) { padding: 0; list-style: none; }
+  h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .quiet { color: var(--text-muted); } .meta { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .row:hover .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .t { color: inherit; font-size: 18px; line-height: 26px; font-weight: var(--fw-medium); text-decoration: none; text-wrap: pretty; } .row .t::after { content: ""; position: absolute; inset: 0; } .row .do { position: relative; z-index: 1; display: flex; align-items: center; gap: var(--sp-1); }
+  #reader { --w: 640px; } #reader header { display: flex; justify-content: space-between; gap: var(--sp-3); margin: 0 -12px var(--sp-8); } #reader h1 { font-family: var(--font-display); font-size: 32px; line-height: 40px; text-wrap: balance; outline: 0; } #reader .text p { margin-top: var(--sp-5); font-size: 19px; line-height: 31px; text-wrap: pretty; } #reader .end { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .t { font-size: 17px; line-height: 24px; } #reader h1 { font-size: 26px; line-height: 34px; } #reader .text p { font-size: 18px; line-height: 29px; } #reader header { margin-bottom: var(--sp-5); } }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .top form { flex: 0 1 380px; }
+  .tabs { display: flex; align-items: end; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-5); border-bottom: 1px solid var(--line); } .tabs .ui-tabs { border: 0; }
+  @media (max-width: 760px) { .sv { display: none; } }
+  .going { height: 4px; width: 120px; margin-top: var(--sp-2); }
+  @media (max-width: 760px) { .top form { flex: 1 1 100%; } .tabs .ui-select { flex: 0 1 auto; min-width: 0; margin-bottom: 2px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+  <div class="top"><h1>Reading list</h1><form id="add" novalidate><div class="ui-control"><i data-ui-icon="link"></i><input class="ui-input" id="url" type="url" aria-label="Link to save" placeholder="Paste a link to save it" autocomplete="off" aria-describedby="url-e"><button class="ui-btn ui-btn--sm" id="save">Save</button></div><p class="ui-error" id="url-e" hidden></p></form></div>
+  <div class="tabs"><div class="ui-tabs" role="tablist" aria-label="Reading list"><button class="ui-tab" role="tab" aria-controls="panel" data-value="unread">Unread <span class="ui-tab__n" id="nu"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="archive">Archive <span class="ui-tab__n" id="na"></span></button></div><span class="ui-select ui-select--sm"><select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="short">Shortest first</option><option value="old">Oldest first</option></select></span></div>
+  <div id="panel"><ul id="rows"></ul><div id="none" hidden></div></div>
+</main>
+<article class="wrap" id="reader" hidden></article>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><button class="ui-menu__item" data-do="original"><i data-ui-icon="external"></i><span>Open the original page</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Copy link</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="delete"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui;
+const day = (iso) => { const [, m, d] = iso.split('-').map(Number); return d + ' ' + ui.date.MONTHS[m - 1]; };
+// What Imogen saved: title, site, minutes, day saved, tags, text
+const list = [
+  ['What schools want from a supplier', 'tradeweekly.example', 9, '2026-12-28', ['Selling'], ['Schools buy twice a year, and they decide long before they order. A supplier who writes in October is early. One who writes in January is a stranger.', 'Most schools ask for the same three things: a price that holds until the end of term, one person to call, and an invoice that quotes their order number.', 'Deliveries matter more than discounts. The office closes at four and nobody can sign after that.', 'Send a list the business manager can put in front of the principal. One page, prices with GST, and the date the offer ends.']],
+  ['New packaging rules from 1 March', 'packagingcouncil.example', 4, '2026-12-27', ['Rules'], ['From 1 March every box sold to a business has to say what it is made of. A small mark near the base is enough.', 'Stock that was packed before that day may still be sold until the end of August.', 'Ask your supplier for boxes that already carry the mark. Printing it yourself costs more than the box.']],
+  ['When a good customer pays late', 'harrowjournal.example', 6, '2026-12-21', ['Money'], ['Call on day three. Nobody is angry yet, and most late payments are an invoice that never reached the right desk.', 'Write on day ten. Put the amount and the new date in the first line, and leave out the history.', 'Stop supplying on day thirty, and say so a week before. A good customer will understand it.', 'Keep a note of what was promised. The second call goes better when you can read out the first.']],
+  ['How three wholesalers cut delivery costs', 'tradeweekly.example', 11, '2026-12-18', ['Deliveries', 'Money'], ['The first moved its cut-off from four to two and filled every van. The second asked customers to choose a day. The third stopped free delivery under $150.', 'None of them lost a customer over it. All three told people a month ahead.', 'The savings came from fewer half-empty trips, and very little from cheaper carriers.', 'Start by counting how many of last month’s deliveries went to the same street on two different days.']],
+  ['Choosing a label printer', 'workshoptools.example', 8, '2026-12-14', ['Equipment'], ['Print twenty labels in the shop before you pay. The speed on the box is measured with empty labels.', 'Look at the price of a roll and how many rolls you use in a month. After a year the printer itself was the cheap part.', 'Choose one that takes labels from any maker.']],
+  ['Fair rosters for a small team', 'peopleatwork.example', 7, '2026-12-09', ['Team'], ['People accept a hard shift when they can see that everybody gets one.', 'Publish the roster two weeks ahead and change it only by asking. A swap that two people agree on needs no meeting.', 'Count the closing shifts each month and show the count to everyone.']],
+  ['Photograph products beside a window', 'shopnotes.example', 5, '2026-12-02', ['Selling'], ['Put a table beside a window that gets no direct sun, and a sheet of white card behind the product.', 'Turn off the lamps. Mixed light makes white look yellow.', 'Take one picture with a hand in it. People ask about size more than anything else.']],
+  ['GST on deposits, with three examples', 'harrowjournal.example', 8, '2026-11-24', ['Money', 'Rules'], ['A deposit counts for GST once it becomes part of the price. Until then it does not.', 'If a customer pays $500 to hold the chairs, you owe nothing yet. When the chairs are delivered, the $500 is part of the sale.', 'If the customer walks away and you keep the money, GST is due on that day.']],
+].map(([title, site, min, saved, tags, text], i) => ({ id: 'a' + i, title, site, min, saved, tags, text, at: i === 3 ? .45 : 0, done: false }));
+const left = (a) => a.at > .05 && a.at < .95 ? Math.max(1, Math.round(a.min * (1 - a.at))) + ' min left' : a.min + ' min';
+/** The saved text without the page around it */
+let items = [], from = 0, opener = '';
+function openReader(a, { archive, next }) {
+  from = scrollY; opener = a.id; $('main').hidden = true; const r = $('reader'); r.hidden = false;
+  r.innerHTML = '<header><button class="ui-btn ui-btn--ghost" id="back">' + ui.icon('arrow-left') + 'Reading list</button></header><h1 tabindex="-1">' + esc(a.title) + '</h1><p class="meta" style="margin-top:8px">' + a.site + ', ' + a.min + ' min</p><div class="text">' + a.text.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div><div class="end">' + (archive ? '<button class="ui-btn ui-btn--primary" id="fin">' + ui.icon('check') + (a.done ? 'Back to unread' : 'Done, move to archive') + '</button>' : '') + (next ? '<button class="ui-btn" id="nx">Next: ' + esc(next.title) + '</button>' : '') + '</div>';
+  r.querySelector('#nx')?.classList.add('ui-btn--wrap'); const room = r.offsetHeight - innerHeight; scrollTo(0, a.at > .05 && a.at < .95 && room > 60 ? room * a.at : 0); r.querySelector('h1').focus({ preventScroll: true });
+  $('back').onclick = () => close(a); if ($('fin')) $('fin').onclick = () => { close(a); archive(a); }; if (next) $('nx').onclick = () => { keep(a); go(next); };
+}
+const keep = (a) => { const room = $('reader').offsetHeight - innerHeight; if (room > 60) a.at = Math.min(1, scrollY / room); };
+function close(a) { keep(a); $('reader').hidden = true; $('main').hidden = false; draw(); scrollTo(0, from); document.querySelector('[data-open="' + opener + '"]')?.focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l) return; e.preventDefault(); if (l.dataset.open) go(items.find((a) => a.id === l.dataset.open)); });
+
+const start = list.map((a) => ({ ...a })); let tab = 'unread', about = null;
+const order = { new: (a, b) => b.saved.localeCompare(a.saved), old: (a, b) => a.saved.localeCompare(b.saved), short: (a, b) => a.min * (1 - a.at) - b.min * (1 - b.at) };
+const mine = () => items.filter((a) => a.done === (tab === 'archive')).sort(order[$('sort').value]);
+function draw() {
+  $('nu').textContent = items.filter((a) => !a.done).length; $('na').textContent = items.filter((a) => a.done).length; const l = mine();
+  $('rows').innerHTML = l.map((a) => '<li class="row" id="' + a.id + '"><div>' + (a.wait ? '<span class="t">' + esc(a.title) + '</span><p class="meta">Fetching the text</p>' : '<a class="t" href="#read" data-open="' + a.id + '">' + esc(a.title) + '</a><p class="meta">' + a.site + ' · ' + (a.only ? 'Only the link could be saved' : left(a)) + '<span class="sv"> · Saved ' + day(a.saved) + '</span></p>' + (a.at > .05 && a.at < .95 && !a.done ? '<progress class="ui-progress going" max="1" value="' + a.at + '" aria-label="Read so far"></progress>' : '')) + '</div><div class="do">' + (a.wait ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Loading"></span>' : '<button class="ui-btn ui-btn--ghost ui-btn--icon" data-done="' + a.id + '" data-ui-tip="' + (a.done ? 'Back to unread' : 'Move to archive') + '" aria-label="' + (a.done ? 'Back to unread: ' : 'Move to archive: ') + esc(a.title) + '">' + ui.icon(a.done ? 'undo' : 'check') + '</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="menu" data-more="' + a.id + '" aria-label="More for ' + esc(a.title) + '">' + ui.icon('more') + '</button>') + '</div></li>').join('');
+  $('none').hidden = !!l.length; $('none').innerHTML = l.length ? '' : tab === 'archive' ? '<div class="ui-empty"><h3>Nothing in the archive</h3><p>What you have read goes here, so you can find it again.</p></div>' : items.length ? '<div class="ui-empty"><i data-ui-art="done"></i><h3>You have read everything</h3><p>The archive keeps ' + items.length + ' articles.</p></div>' : '<div class="ui-empty"><i data-ui-art="files"></i><h3>Save something to read later</h3><p>Paste a link above, or use Share and then Reading list in your browser.</p></div>';
+}
+function archive(a) { const k = mine().indexOf(a); a.done = !a.done; draw(); ui.settle($('rows')); ($('rows').querySelectorAll('[data-done]')[Math.min(k, mine().length - 1)] ?? $('url')).focus({ preventScroll: true }); ui.toast(a.done ? 'Moved to the archive' : 'Back in unread', { action: 'Undo', onAction() { a.done = !a.done; draw(); } }); }
+function go(a) { if (a.only) return ui.toast('Opens ' + a.site + ' in a new tab'); const l = mine(); openReader(a, { archive, next: a.done ? null : l[l.indexOf(a) + 1] ?? null }); }
+$('rows').addEventListener('click', (e) => { const d = e.target.closest('[data-done]'), m = e.target.closest('[data-more]'); if (d) archive(items.find((a) => a.id === d.dataset.done)); if (m) about = items.find((a) => a.id === m.dataset.more); });
+$('menu').addEventListener('click', (e) => { const w = e.target.closest('[data-do]')?.dataset.do; if (!w || !about) return; const a = about; if (w === 'original') ui.toast('Opens ' + a.site + ' in a new tab'); if (w === 'copy') ui.toast('Link copied'); if (w === 'delete') { const k = items.indexOf(a); items.splice(k, 1); draw(); ui.toast('Deleted', { action: 'Undo', onAction() { items.splice(k, 0, a); draw(); } }); $('url').focus({ preventScroll: true }); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-tabs')) { tab = e.detail.value; draw(); } }); $('sort').onchange = draw; $('url').addEventListener('input', () => { $('url-e').hidden = true; $('url').removeAttribute('aria-invalid'); });
+$('add').onsubmit = (e) => {
+  e.preventDefault(); const v = $('url').value.trim(), say = (t) => { $('url-e').hidden = !t; $('url-e').innerHTML = t ? ui.icon('alert', 'sm') + '<span>' + t + '</span>' : ''; t ? $('url').setAttribute('aria-invalid', 'true') : $('url').removeAttribute('aria-invalid'); };
+  let u; try { u = new URL(v.includes('://') ? v : 'https://' + v); if (!u.hostname.includes('.')) throw 0; } catch { return say('Paste a whole address, such as tradeweekly.example/prices'); }
+  const site = u.hostname.replace('www.', ''), title = decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() ?? site).replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase()), had = items.find((a) => a.link === u.href);
+  if (had) { say('Already on your list, saved ' + day(had.saved)); return; }
+  say(''); $('url').value = ''; const a = { id: 'n' + Date.now(), link: u.href, title, site, min: 5, saved: '2026-12-28', tags: [], at: 0, done: false, wait: true, text: ['The text of this page stands here once it has been fetched.'] }; items.unshift(a); if (tab !== 'unread') document.querySelector('[data-value=unread]').click(); $('sort').value = 'new'; draw(); setTimeout(() => { a.wait = false; if (/pdf|login/.test(u.href)) a.only = true; draw(); ui.say('Saved'); }, 900);
+};
+document.addEventListener('ui:state', () => { const s = ui.state; items = s === 'empty' ? [] : start.map((a, i) => ({ ...a, done: s === 'all-read' || i === 6 || i === 7, only: s === 'only-the-link' && i === 1 })); tab = 'unread'; draw(); if (s === 'archive') queueMicrotask(() => document.querySelector('[data-value=archive]').click()); if (s === 'reading') queueMicrotask(() => go(items[2])); });
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily sales by payment type</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.k-new { --k: var(--c1); } .k-back { --k: color-mix(in oklab, var(--c1) 72%, var(--surface)); } .k-up { --k: color-mix(in oklab, var(--c1) 46%, var(--surface)); }
+.k-down { --k: color-mix(in oklab, var(--c2) 55%, var(--surface)); } .k-lost { --k: var(--c2); }
+.dot { width: 10px; height: 10px; border-radius: 3px; background: var(--k); flex: none; }
+.amt { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.chg { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.chg > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chg small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: end; justify-content: space-between; }
+.hero p { color: var(--text-muted); } .hero h1 { font-size: 40px; line-height: 48px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+#t td { height: 60px; } #t tfoot td { height: 52px; } #t .chev { width: 40px; }
+.chk { display: flex; align-items: center; gap: 8px; } .chk .ui-icon { flex: none; } .chk.good .ui-icon { color: var(--good); } .chk.bad { color: var(--bad); }
+.plist { list-style: none; padding: 0; } .plist li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-3); min-height: 36px; align-items: center; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .plist li:first-child { border: 0; }
+.plist .hit { font-weight: var(--fw-strong); }
+.sm { display: none; }
+@media (max-width: 760px) { #big { display: none; } .sm { display: block; } .cardk { border-top: 1px solid var(--line-press); padding: var(--sp-3) 0; display: grid; gap: 6px; } .cardk h2 { font-size: var(--fs-16); display: flex; justify-content: space-between; gap: var(--sp-3); } .cardk .ui-small { color: var(--text-muted); } .cardk .ui-row { justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div class="hero"><p id="d">Monday 28 December, money taken</p><h1 id="h"></h1><p id="p"></p></div></header>
+  <div id="big"><table class="ui-table" id="t"><thead><tr><th>Paid by</th><th class="is-num">Sales</th><th class="is-num">Refunds</th><th class="is-num">Tips</th><th class="is-num">Total</th><th>Does it match?</th><th class="chev"><span class="ui-sr">Payments</span></th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+  <div class="sm" id="sm"></div>
+  <p class="ui-muted ui-small" id="gst"></p>
+</main>
+<dialog class="ui-dialog" id="ck"><form id="cf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ct"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="ca" id="cl"></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ca" inputmode="decimal" autocomplete="off" autofocus aria-describedby="ce"></div><div id="ce"></div></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Compare</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="who"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="wp"></p><ul class="plist" id="wl"></ul></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, $$$ = n => ui.money(n);
+// ---- One day at a cafe counter, Monday 28 December 2026. Prices hold 10% GST. Same payments in both daily options.
+const KINDS = { card: 'Card', cash: 'Cash', online: 'Online orders', gift: 'Gift card' };
+const PAY = (() => {
+  let seed = 4127; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, cents = n => Math.round(n * 100) / 100, out = [];
+  for (let i = 0, t = 421; t < 976; i++, t += 2 + Math.floor(rnd() * 9)) {
+    const r = rnd(), k = r < .66 ? 'card' : r < .86 ? 'cash' : r < .96 ? 'online' : 'gift', a = cents((3 + Math.floor(rnd() * rnd() * 70)) + [0, .5, .8, .5][Math.floor(rnd() * 4)]);
+    const cash = k === 'cash' ? Math.round(a * 2) / 2 : a;
+    out.push({ no: 3108 + i, t, k, a: cash, tip: (k === 'card' || k === 'online') && rnd() < .22 ? cents(Math.max(1, Math.round(a * .1))) : 0, back: 0 });
+  }
+  [[14, 'card'], [47, 'card'], [30, 'cash']].forEach(([i, k]) => { const p = out.slice(i).find(p => p.k === k && p.a > 5 && !p.back); p.back = p.a; });
+  return out;
+})();
+const clock = t => (Math.floor(t / 60) % 12 || 12) + ':' + String(t % 60).padStart(2, '0') + (t < 720 ? ' am' : ' pm');
+const sum = (a, f) => Math.round(a.reduce((t, x) => t + f(x), 0) * 100) / 100;
+const of = (k, a = PAY) => { const p = a.filter(x => !k || x.k === k), sales = sum(p, x => x.a), tips = sum(p, x => x.tip), back = sum(p, x => x.back); return { p, sales, tips, back, total: Math.round((sales + tips - back) * 100) / 100 }; };
+const FLOAT = 200, PAIDOUT = 24.5;
+const EXPECT = Math.round((FLOAT + of('cash').total - PAIDOUT) * 100) / 100;
+const amount = s => { const t = s.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(t) ? +t : NaN; };
+let said, cur, P;
+const ASK = { card: ['Total on the card machine', 'the card machine says'], cash: ['Cash you counted, without the ' + $$$(FLOAT) + ' from the start', 'you counted'], online: ['', 'the website says'], gift: ['', 'the gift card list says'] };
+const want = k => { const r = of(k, P); return k === 'cash' ? Math.round((r.total - (P.length ? PAIDOUT : 0)) * 100) / 100 : r.total; };
+const off = k => said[k] === undefined ? null : Math.round((said[k] - want(k)) * 100) / 100;
+const hint = k => { const d = off(k); if (!d) return null; return of(k, P).p.find(x => Math.abs(x.a + x.tip - Math.abs(d)) < .005); };
+function status(k) {
+  const d = off(k); if (!of(k, P).p.length) return '<span class="ui-muted">Nothing to check</span>';
+  if (d === null) return '<button class="ui-btn ui-btn--sm" data-c="' + k + '">' + (k === 'card' ? 'Enter machine total' : 'Enter counted cash') + '</button>';
+  if (!d) return '<span class="chk good">' + ui.icon('check') + 'Matches' + (k === 'online' || k === 'gift' ? '' : ' <button class="ui-btn ui-btn--link" data-c="' + k + '" aria-label="Change the ' + KINDS[k] + ' total">Change</button>') + '</span>';
+  return '<span class="chk bad">' + ui.icon('alert') + '<b>' + $$$(Math.abs(d)) + (d < 0 ? ' missing' : ' too much') + '</b><button class="ui-btn ui-btn--sm" data-w="' + k + '">Find it</button></span>';
+}
+const less = n => n ? $$$(-n) : $$$(0);
+function draw() {
+  const A = of(null, P), ks = Object.keys(KINDS), bad = ks.filter(k => off(k)), wait = ks.filter(k => of(k, P).p.length && off(k) === null);
+  $('#h').textContent = $$$(A.total);
+  $('#p').textContent = !P.length ? 'No payments yet today.' : bad.length ? bad.map(k => KINDS[k] + ' does not match').join('. ') + '.' : wait.length ? 'Still to check: ' + wait.map(k => KINDS[k].toLowerCase()).join(' and ') + '.' : 'Everything matches.';
+  $('#tb').innerHTML = ks.map(k => { const r = of(k, P); return '<tr><td><b>' + KINDS[k] + '</b> <span class="ui-small ui-muted">' + r.p.length + '</span></td><td class="is-num">' + $$$(r.sales) + '</td><td class="is-num">' + less(r.back) + '</td><td class="is-num">' + $$$(r.tips) + '</td><td class="is-num"><b>' + $$$(r.total) + '</b></td><td>' + status(k) + '</td><td class="chev">' + (r.p.length ? '<button class="ui-btn ui-btn--ghost ui-btn--icon" data-w="' + k + '" aria-label="' + KINDS[k] + ' payments">' + ui.icon('chevron-right', 'sm') + '</button>' : '') + '</td></tr>'; }).join('');
+  $('#tf').innerHTML = '<tr><td>All</td><td class="is-num">' + $$$(A.sales) + '</td><td class="is-num">' + less(A.back) + '</td><td class="is-num">' + $$$(A.tips) + '</td><td class="is-num">' + $$$(A.total) + '</td><td></td><td></td></tr>';
+  $('#sm').innerHTML = ks.map(k => { const r = of(k, P), x = [r.back ? $$$(r.back) + ' refunded' : '', r.tips ? $$$(r.tips) + ' tips' : ''].filter(Boolean).join(', '); return '<section class="cardk"><h2><span>' + KINDS[k] + '</span><span class="ui-num">' + $$$(r.total) + '</span></h2>' + (x ? '<p class="ui-small">' + $$$(r.sales) + ' sales, ' + x + '</p>' : '') + '<div class="ui-row">' + status(k) + (r.p.length && !off(k) ? '<button class="ui-btn ui-btn--link" data-w="' + k + '">' + r.p.length + ' payments</button>' : '') + '</div></section>'; }).join('');
+  $('#gst').textContent = P.length ? 'GST in the sales: ' + $$$((A.sales - A.back) / 11) + '. Cash paid out for milk: ' + $$$(PAIDOUT) + '.' : '';
+}
+function enter(k, by) { cur = k; $('#ct').textContent = KINDS[k]; $('#cl').textContent = ASK[k][0]; $('#ca').value = said[k] === undefined ? '' : said[k].toFixed(2); $('#ca').removeAttribute('aria-invalid'); $('#ce').innerHTML = '<p class="ui-help">' + (k === 'cash' ? 'You compare after you have counted, so the expected amount is not shown.' : 'It is the last line of the end-of-day slip from the machine.') + '</p>'; ui.open('ck', by); }
+$('#cf').addEventListener('submit', e => { e.preventDefault(); const v = amount($('#ca').value); if (!$('#ca').value.trim() || isNaN(v)) { $('#ca').setAttribute('aria-invalid', 'true'); $('#ce').innerHTML = '<p class="ui-error">' + ui.icon('alert', 'sm') + '<span>Write an amount, such as 482.50</span></p>'; return $('#ca').focus(); } said[cur] = v; ui.close('ck'); draw(); const d = off(cur); ui.say(KINDS[cur] + (d ? ': ' + $$$(Math.abs(d)) + (d < 0 ? ' missing' : ' too much') : ' matches')); });
+function list(k, by) {
+  const r = of(k, P), d = off(k), h = hint(k); $('#wt').textContent = KINDS[k] + ': ' + $$$(r.total);
+  $('#wp').innerHTML = d ? '<b>We have ' + $$$(want(k)) + ', ' + ASK[k][1] + ' ' + $$$(said[k]) + '.</b> ' + (k === 'cash' ? 'That is ' + $$$(r.total) + ' taken, less ' + $$$(PAIDOUT) + ' paid out for milk. ' : '') + (h ? 'Payment ' + h.no + ' at ' + clock(h.t) + ' is exactly the difference. Look at it first.' : 'No single payment is the difference.') + ' <button class="ui-btn ui-btn--link" data-c="' + k + '">Change the total</button>' : r.p.length + ' payments, the latest first';
+  const all = [...r.p].reverse(); if (h) all.sort((a, b) => (b === h) - (a === h));
+  $('#wl').innerHTML = all.map(x => '<li' + (x === h ? ' class="hit"' : '') + '><span>' + clock(x.t) + '</span><span>' + x.no + (x.back ? ' <span class="ui-badge">Refunded</span>' : x.tip ? ' <span class="ui-small ui-muted">with ' + $$$(x.tip) + ' tip</span>' : '') + '</span><span>' + $$$(x.a + x.tip) + '</span></li>').join('');
+  ui.open('who', by);
+}
+document.addEventListener('click', e => { const c = e.target.closest('[data-c]'), w = e.target.closest('[data-w]'); if (c) { ui.close('who'); setTimeout(() => enter(c.dataset.c, c), 30); } else if (w) list(w.dataset.w, w); });
+document.addEventListener('ui:state', () => { const s = ui.state; P = s === 'no-sales' ? [] : PAY; said = P.length ? { online: want('online'), gift: want('gift') } : {}; if (s !== 'not-checked' && P.length) { const m = of('card', P).p.filter(x => !x.back && x.a > 20); said.card = s === 'all-match' ? want('card') : Math.round((want('card') - m[4].a - m[4].tip) * 100) / 100; if (s === 'all-match') said.cash = want('cash'); } draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings by age</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 900px; margin-inline: auto; width: 100%; }
+  .ages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); border: 0; padding: 0; margin: 0; }
+  .ages label { position: relative; display: grid; align-content: center; justify-items: center; text-align: center; min-height: 68px; padding: var(--sp-2) 4px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); cursor: pointer; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); }
+  .ages input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; } .ages small { font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .ages label:hover { background: var(--wash-1); } .ages label:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .ages label:has(:checked) small { color: inherit; } .ages label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .t { width: 100%; border-collapse: collapse; table-layout: fixed; } .t th, .t td { padding: 10px var(--sp-4) 10px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; overflow-wrap: anywhere; } .t thead th { border: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-medium); vertical-align: bottom; } .t tbody th { font-weight: var(--fw-medium); } .t th:first-child { width: 24%; } .t th:nth-child(2) { width: 42%; }
+  .t .ui-select { max-width: 250px; } .mine { display: flex; gap: var(--sp-2); align-items: center; font-size: var(--fs-13); color: var(--text-muted); margin-top: 4px; }
+  .next b { font-weight: var(--fw-strong); }
+  .grow { padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .ages { gap: 4px; } .ages label { font-size: var(--fs-13); line-height: 17px; min-height: 60px; padding-inline: 2px; } .ages small { font-size: var(--fs-12); } .t, .t tbody, .t tr, .t td, .t tbody th { display: block; width: auto; } .t thead { display: none; } .t th:first-child { width: auto; } .t tr { padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .t th, .t td { border: 0; padding: 0 0 4px; } .t .ui-select { max-width: none; } .next::before { content: attr(data-l) ": "; color: var(--text-muted); } .next { font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Limits for Leo</h1></div><p class="ui-pagehead__lead">Leo is 11. Choose an age, and every limit follows.</p></header>
+  <div id="soon"></div>
+  <form id="f" class="ui-stack ui-stack--lg">
+    <fieldset class="ages" id="ages"><legend class="ui-sr">Limits for this age</legend></fieldset>
+    <table class="t"><thead><tr><th scope="col">What</th><th scope="col" id="h1"></th><th scope="col" id="h2"></th></tr></thead><tbody id="b"></tbody></table>
+    <label class="ui-choice grow"><input class="ui-switch" type="checkbox" role="switch" id="grow" checked><span class="ui-choice__text"><span>Move up with Leo’s birthday</span><span class="ui-small ui-muted" id="growp"></span></span></label>
+    <div class="ui-savebar" id="bar" hidden><p id="barp"></p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+  </form>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state;
+const A = [['Under 6', 'under 6'], ['6 to 8', '6 to 8'], ['9 to 12', '9 to 12'], ['13 to 15', '13 to 15'], ['16, 17', '16 and 17']];
+const R = [['Time a day', ['1 h', '1 h 30 min', '2 h', '3 h', 'No limit']], ['Bedtime', ['7 pm', '8 pm', '9 pm', '10 pm', 'None']], ['Apps, films, games', ['Rated up to 6', 'Rated up to 8', 'Rated up to 12', 'Rated up to 15', 'Everything']], ['Websites', ['Only those you choose', 'Only those you choose', 'All but adult sites', 'All but adult sites', 'All']], ['Spending', ['Not possible', 'Not possible', 'You say yes each time', 'Up to $20 a month', 'Up to $50 a month']], ['Contacts', ['Family only', 'Family only', 'People you approve', 'Friends', 'Anyone']]];
+const TURN = { 2: ['13', '14 March 2028'], 3: ['16', '14 March 2031'] };
+const start = () => ({ age: S === 'nearly-13' ? 2 : 2, own: S === 'one-changed' ? { 1: '8 pm' } : {}, grow: S !== 'stays-as-it-is' });
+let saved = start(), now = S === 'younger-age' ? { age: 1, own: {}, grow: true } : start();
+$('ages').insertAdjacentHTML('beforeend', A.map((a, i) => `<label><input type="radio" name="age" value="${i}"><span>${a[0]}</span>${i === 2 ? '<small>Leo’s age</small>' : ''}</label>`).join(''));
+$('b').innerHTML = R.map((r, i) => `<tr><th scope="row">${r[0]}</th><td><span class="ui-select"><select data-r="${i}" aria-label="${r[0]}">${[...new Set(r[1])].map(v => `<option>${v}</option>`).join('')}</select></span><div class="mine" data-mine="${i}" hidden>Changed by you <button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-back="${i}"></button></div></td><td class="next" data-n="${i}"></td></tr>`).join('');
+function draw() {
+  $('ages').querySelectorAll('input').forEach(x => x.checked = +x.value === now.age); $('grow').checked = now.grow;
+  const up = now.grow && now.age === 2, nx = 3, soon = S === 'nearly-13' ? 'on 14 March, in 7 days' : 'on 14 March 2028';
+  $('h1').textContent = `Now, limits for ${A[now.age][1]}`; $('h2').textContent = up ? `From 13, ${soon}` : '';
+  R.forEach((r, i) => {
+    const v = now.own[i] ?? r[1][now.age]; document.querySelector(`[data-r="${i}"]`).value = v; const m = document.querySelector(`[data-mine="${i}"]`); m.hidden = !(i in now.own); m.querySelector('button').textContent = `Back to ${r[1][now.age]}`;
+    const n = document.querySelector(`[data-n="${i}"]`); n.dataset.l = 'From 13'; n.hidden = !up; n.innerHTML = i in now.own ? '<span class="ui-muted">Stays as you set it</span>' : r[1][nx] === v ? '<span class="ui-muted">The same</span>' : `<b>${r[1][nx]}</b>`;
+  });
+  $('growp').textContent = !now.grow ? 'Off: the limits stay as they are until you change them.' : now.age === 2 ? 'You hear from us a week before, and can say no.' : `From 14 March 2027, when Leo is 12, to the limits for 9 to 12. You hear from us a week before.`;
+  const same = JSON.stringify(now) === JSON.stringify(saved); $('bar').hidden = same; $('barp').textContent = now.age !== saved.age ? `Leo gets the limits for ${A[now.age][1]}` : 'Not saved yet';
+}
+$('ages').onchange = e => { now.age = +e.target.value; for (const i in now.own) if (R[i][1][now.age] === now.own[i]) delete now.own[i]; draw(); };
+$('b').onchange = e => { const i = e.target.dataset.r; if (e.target.value === R[i][1][now.age]) delete now.own[i]; else now.own[i] = e.target.value; draw(); };
+$('b').onclick = e => { const i = e.target.closest('[data-back]')?.dataset.back; if (i) { delete now.own[i]; draw(); document.querySelector(`[data-r="${i}"]`).focus(); } };
+$('grow').onchange = () => { now.grow = $('grow').checked; draw(); };
+const copy = o => JSON.parse(JSON.stringify(o));
+$('drop').onclick = () => { now = copy(saved); draw(); $('ages').querySelector(':checked').focus(); };
+$('f').onsubmit = e => { e.preventDefault(); const was = saved; saved = copy(now); draw(); $('ages').querySelector(':checked').focus(); ui.toast('Saved. Leo’s devices follow within a minute', { action: 'Undo', onAction() { saved = was; now = copy(was); draw(); } }); };
+if (S === 'nearly-13') {
+  document.querySelector('.ui-pagehead__lead').textContent = 'Leo is 12. Choose an age, and every limit follows.';
+  $('soon').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('gift')}<div class="ui-alert__body"><p class="ui-alert__title">Leo turns 13 in 7 days</p><p>He then moves to the limits for 13 to 15. The new ones are in bold below.</p></div><button class="ui-btn ui-btn--sm" id="not">Not yet</button></div>`;
+  $('not').onclick = () => { $('soon').innerHTML = ''; now.grow = false; saved = copy(now); draw(); $('grow').focus(); ui.toast('Leo stays on the limits for 9 to 12', { action: 'Undo', onAction() { now.grow = true; saved = copy(now); draw(); } }); };
+}
+draw();
+</script>
+</body>
+</html>

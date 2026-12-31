@@ -74,3 +74,4 @@ Same as on a desktop, and here it is at its best, because there is no room for a
 - [Glossary tooltip](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/glossary-tooltip.md): A dotted underline marks the word; point at it or press it and a small card explains it.
 - [Show more text](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
 - Alternative to [Small print and footnotes](https://mj1618.github.io/handfeel-ux-atlas/index/types/names-ids-in-text/small-print-and-footnotes.md): Conditions in small text under the button, behind a star, in numbered notes or at the foot.
+- Alternative to [Definitions in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/glossary-pages/definitions-in-text.md) in Glossary pages: Dotted words in an article; point at one or press it to read its meaning there.

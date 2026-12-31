@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starred messages</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } :where(.app) :where(h1, h2, h3, p, ul) { margin: 0; } :where(.app) :where(ul) { padding: 0; list-style: none; }
+  .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 100dvh; min-height: 480px; } .app.has-panel { grid-template-columns: 248px minmax(0, 1fr) 360px; }
+  .chats { padding: var(--sp-4) var(--sp-2); border-right: 1px solid var(--line); overflow-y: auto; } .chats h1 { padding: 0 var(--sp-2) var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .chats button { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 0 var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .chats button:hover { background: var(--wash-1); } .chats button[aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .chats .ui-count { margin-left: auto; } .chats .first { margin-bottom: var(--sp-3); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+  .talk, .panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .panel { border-left: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 56px; box-sizing: border-box; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); } .bar h2 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .bar .back { display: none; margin-left: -8px; }
+  .log { flex: 1; overflow-y: auto; padding: var(--sp-4) var(--sp-2) var(--sp-6); } .day { padding: var(--sp-3) var(--sp-3) var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); text-align: center; }
+  .m { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: 10px var(--sp-3); border-radius: var(--r-md); } .m:hover { background: var(--wash-1); } .m > .ui-avatar { width: 32px; height: 32px; } .m header { display: flex; align-items: baseline; gap: var(--sp-2); } .m b { font-weight: var(--fw-strong); } .m time, .meta { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .m p { line-height: 22px; overflow-wrap: anywhere; } .m.is-hit { background: var(--wash-accent); } .m .act { align-self: start; opacity: 0; } .m:hover .act, .m:focus-within .act, .m .act.is-on, .m .act:has([aria-expanded=true]) { opacity: 1; }
+  .send { display: flex; gap: var(--sp-2); align-items: end; padding: var(--sp-3) var(--sp-4) var(--sp-4); } .send textarea { flex: 1; min-width: 0; min-height: 40px; height: 40px; resize: none; }
+  .items { flex: 1; overflow-y: auto; } .item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); padding: var(--sp-4); border-bottom: 1px solid var(--line); } .item:hover { background: var(--wash-1); } .go { padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 22px; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .go::after { content: ""; position: absolute; inset: 0; } .item .ui-btn { position: relative; z-index: 1; } .item .meta { grid-column: 1; margin-top: var(--sp-1); }
+  .full .ui-icon { fill: currentColor; color: var(--accent); } .full .ui-btn:not(:hover) { background: none; }
+  @media (hover: none) { .m .act { opacity: 1; } }
+  @media (max-width: 1000px) { .app.has-panel { grid-template-columns: minmax(0, 1fr) 340px; } .has-panel .chats { display: none; } }
+  @media (max-width: 760px) { .app, .app.has-panel { grid-template-columns: minmax(0, 1fr); } .chats, .talk, .panel { display: none !important; } [data-view=chats] .chats { display: block !important; border: 0; } [data-view=talk] .talk, [data-view=panel] .panel { display: flex !important; border: 0; } .bar .back { display: inline-flex; } .m .act { opacity: 1; } .m { padding-inline: var(--sp-2); } }
+
+  .find { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main class="app has-panel" id="app" data-view="talk"><nav class="chats" aria-label="Chats"><h1>Chats</h1><ul id="chats"></ul></nav>
+<section class="talk" aria-labelledby="tt"><header class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon back" data-to="chats" aria-label="All chats"><i data-ui-icon="arrow-left"></i></button><h2 id="tt"></h2><button class="ui-btn ui-btn--toggle" id="tog" aria-pressed="true"><i data-ui-icon="star"></i>Starred <span id="n"></span></button></header><div class="log" id="log" tabindex="0" role="region" aria-label="Messages"></div><form class="send" id="send"><textarea class="ui-textarea" id="text" rows="1" aria-label="Message" placeholder="Write a message"></textarea><button class="ui-btn ui-btn--lg">Send</button></form></section>
+<aside class="panel" id="panel" aria-labelledby="ph"><header class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon back" data-to="talk" aria-label="Back to the chat"><i data-ui-icon="arrow-left"></i></button><h2 id="ph" tabindex="-1">Starred messages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="cl" aria-label="Close starred messages"><i data-ui-icon="x"></i></button></header><div class="find" id="find" hidden><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Search starred messages" placeholder="Search" autocomplete="off"></div></div><ul class="items" id="items"></ul></aside></main>
+<script>
+const $ = (id) => document.getElementById(id), { escape: esc } = ui, app = $('app');
+const people = { mo: ['Malik Osei', 'MO', 3], rd: ['Rosa Delgado', 'RD', 6], hs: ['Hana Sato', 'HS', 5], me: ['You', 'IK', 1] };
+const chats = { deliveries: ['Deliveries', 'users'], malik: ['Malik Osei', 'mo'], rosa: ['Rosa Delgado', 'rd'], hana: ['Hana Sato', 'hs'] };
+// id, chat, who, day, time, text
+const msgs = [
+  ['d1', 'deliveries', 'mo', 'Thu 24 Dec', '9:12 am', 'Bellbird Primary School wants the chairs before term starts on 27 January.'],
+  ['d2', 'deliveries', 'rd', 'Thu 24 Dec', '9:20 am', 'The carrier can do 14 or 19 January, both before noon.'],
+  ['d3', 'deliveries', 'me', 'Thu 24 Dec', '9:24 am', '14 January please. I will tell the school.'],
+  ['d4', 'deliveries', 'rd', 'Thu 24 Dec', '9:41 am', 'Booked. Use the side gate and ask for Mr Halloran at the office.'],
+  ['d5', 'deliveries', 'mo', 'Thu 24 Dec', '11:05 am', 'New freight prices from 1 January: up to 5 kg $9.80, up to 20 kg $16.40, a pallet $112.'],
+  ['d6', 'deliveries', 'hs', 'Today', '8:50 am', 'The label printer works again. It was only a paper jam.'],
+  ['d7', 'deliveries', 'mo', 'Today', '9:15 am', 'Imogen, can you send Pell Rowe the signed delivery note for INV-2046?'],
+  ['d8', 'deliveries', 'rd', 'Today', '9:31 am', 'We are closed on Friday 1 January. The last pick-up is on Thursday at 2 pm.'],
+  ['m1', 'malik', 'mo', 'Tue 22 Dec', '3:10 pm', 'The checklist for the year end: stock count, open invoices, wages. harrowstreet.example/year-end'],
+  ['m2', 'malik', 'me', 'Tue 22 Dec', '3:14 pm', 'Thanks. I will do the stock count on Wednesday.'],
+  ['r1', 'rosa', 'rd', 'Wed 23 Dec', '4:30 pm', 'While I am away from 4 to 15 January, call the depot on 03 5550 0142.'],
+  ['h1', 'hana', 'hs', 'Mon 21 Dec', '10:02 am', 'You have 11 days of leave left. They stay valid until June.'],
+].map(([id, chat, who, day, time, text]) => ({ id, chat, who, day, time, text }));
+let chat = 'deliveries';
+const face = (w, c = '') => '<span class="ui-avatar ' + c + ' ui-avatar--' + people[w][2] + '" aria-hidden="true">' + people[w][1] + '</span>';
+const view = (v) => { app.dataset.view = v; };
+const small = () => matchMedia('(max-width: 760px)').matches;
+/** The log of one chat. extra(m) gives the buttons, under(m) a line below the text */
+function log(extra, under = () => '') { let d = ''; const l = msgs.filter((m) => m.chat === chat); $('log').innerHTML = l.map((m) => { const h = m.day === d ? '' : '<p class="day">' + m.day + '</p>'; d = m.day; return h + '<article class="m" id="' + m.id + '" tabindex="-1">' + face(m.who) + '<div><header><b>' + people[m.who][0] + '</b><time>' + m.time + '</time></header><p>' + (m.gone ? '<i class="ui-muted">This message was deleted</i>' : esc(m.text)) + '</p>' + under(m) + '</div>' + (m.gone ? '' : extra(m)) + '</article>'; }).join(''); }
+const chatButtons = () => Object.entries(chats).map(([k, [n, i]]) => '<li><button type="button" data-chat="' + k + '"' + (k === chat ? ' aria-current="true"' : '') + '>' + (people[i] ? face(i, 'ui-avatar--sm') : '<span class="ui-avatar ui-avatar--sm ui-avatar--square" aria-hidden="true">' + ui.icon(i, 'sm') + '</span>') + '<span>' + n + '</span></button></li>').join('');
+function jump(id) { const m = msgs.find((x) => x.id === id); chat = m.chat; drawAll(); view('talk'); const el = $(id); el.scrollIntoView({ block: 'center' }); el.classList.add('is-hit'); el.focus({ preventScroll: true }); setTimeout(() => el.classList.remove('is-hit'), 2400); }
+function sendBox() { const f = $('send'), t = $('text'); f.onsubmit = (e) => { e.preventDefault(); const v = t.value.trim(); if (!v) return; t.value = ''; sent(v); $('log').scrollTop = 1e6; }; t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } }; }
+let sent = (v) => { msgs.push({ id: 'x' + Date.now(), chat, who: 'me', day: 'Today', time: '10:05 am', text: v }); drawAll(); };
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-chat]'); if (c) { chat = c.dataset.chat; drawAll(); view('talk'); $('log').scrollTop = 1e6; if (!small()) $('chats').querySelector('[aria-current]')?.focus({ preventScroll: true }); } const v = e.target.closest('[data-to]'); if (v) view(v.dataset.to); });
+
+let stars = []; // newest star first
+const star = (m) => { const on = stars.includes(m.id); return '<div class="act' + (on ? ' is-on full' : '') + '"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-star="' + m.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Take the star off' : 'Star') + '" data-ui-tip="' + (on ? 'Take the star off' : 'Star') + '">' + ui.icon('star') + '</button></div>'; };
+function panel() { const q = $('q').value.trim(), all = stars.map((i) => msgs.find((m) => m.id === i)), l = all.filter((m) => !q || ui.matches(m.text + ' ' + people[m.who][0] + ' ' + chats[m.chat][0], q)); $('find').hidden = all.length < 8; $('n').textContent = all.length || '';
+  $('items').innerHTML = l.map((m) => '<li class="item"><button class="go" type="button" data-jump="' + m.id + '">' + (m.gone ? '<i class="ui-muted">' + people[m.who][0].split(' ')[0] + ' deleted this message</i>' : ui.mark(m.text, q)) + '</button><span class="full"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-star="' + m.id + '" aria-label="Take the star off: ' + esc(m.text.slice(0, 40)) + '">' + ui.icon('star') + '</button></span><p class="meta">' + people[m.who][0] + (chats[m.chat][0] === people[m.who][0] ? '' : ' in ' + chats[m.chat][0]) + ', ' + m.day + '</p></li>').join('') || '<li><div class="ui-empty"><h3>' + (q ? 'Nothing starred with “' + esc(q) + '”' : 'No starred messages') + '</h3><p>' + (q ? 'Only starred messages are searched here.' : 'Press the star on a message to keep it here. Only you see it.') + '</p></div></li>'; }
+function drawAll() { $('tt').textContent = chats[chat][0]; $('chats').innerHTML = chatButtons(); const y = $('log').scrollTop; log(star); $('log').scrollTop = y; panel(); }
+const open = (on) => { app.classList.toggle('has-panel', on); $('panel').hidden = !on; $('tog').setAttribute('aria-pressed', on); };
+$('tog').onclick = () => { if (small()) { open(true); view('panel'); return $('ph').focus(); } open($('panel').hidden); }; $('cl').onclick = () => { if (small()) view('talk'); else open(false); $('tog').focus(); };
+$('q').addEventListener('input', panel);
+document.addEventListener('click', (e) => { const j = e.target.closest('[data-jump]'); if (j) return jump(j.dataset.jump); const b = e.target.closest('[data-star]'); if (!b) return; const id = b.dataset.star, k = stars.indexOf(id), inPanel = b.closest('.panel'); if (k < 0) stars.unshift(id); else stars.splice(k, 1); drawAll(); if (inPanel) { ui.settle($('items')); ($('items').querySelectorAll('[data-star]')[Math.min(k, stars.length - 1)] ?? $('ph')).focus({ preventScroll: true }); } else $(id).querySelector('[data-star]')?.focus({ preventScroll: true });
+  if (k >= 0) ui.toast('Star taken off', { action: 'Undo', onAction() { stars.splice(k, 0, id); drawAll(); } }); else ui.say('Starred'); });
+sendBox();
+document.addEventListener('ui:state', () => { const s = ui.state; chat = 'deliveries'; msgs.forEach((m) => { m.gone = s === 'message-deleted' && m.id === 'd4'; }); stars = s === 'empty' ? [] : s === 'many' ? msgs.filter((m) => m.who !== 'me').map((m) => m.id).reverse() : ['d5', 'r1', 'd4']; $('q').value = ''; $('panel').hidden = false; drawAll(); $('log').scrollTop = 1e6; view(s === 'default' ? 'talk' : 'panel'); });
+</script>
+</body>
+</html>
