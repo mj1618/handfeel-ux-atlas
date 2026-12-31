@@ -3,7 +3,7 @@
 
 One question per screen about your settings. Keep each answer or change it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Products with several privacy settings that people never open. Once a year, after a big change, or for new customers.
@@ -86,6 +86,7 @@ One question fills the screen, with Back and the main button at the bottom edge 
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Access review](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Privacy level with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/levels-with-exceptions.md): One choice from Off to Strict for everything, and single partners or sites can have their own level.
 - Alternative to [Security score with next step](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-score.md) in Company security settings: One figure for how safe the company is, and the most useful fix with its button.
 - Alternative to [Security check-up step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-check-up-steps.md) in Company security settings: Four short questions about your account, one per page, with a summary at the end.
 

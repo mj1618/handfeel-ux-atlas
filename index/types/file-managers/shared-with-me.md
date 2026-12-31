@@ -3,7 +3,7 @@
 
 What others gave you, newest first or by person, with a panel of facts about each file.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and clients who send each other files that stay with their owner: suppliers, freelancers, other departments
@@ -92,3 +92,4 @@ One row is name, message, then who and when. A press opens the properties as a s
 - [Recent files with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/recent-and-search.md): One search field and the files you are likely to want now, whatever folder they are in.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
+- Alternative to [Delete for me or for everybody](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/for-me-or-for-everybody.md): Deleting a shared file asks: only from your files, or for everybody who uses it?

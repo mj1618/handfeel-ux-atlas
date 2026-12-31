@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff message in the shop’s email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; } h1:focus, h2:focus { outline: 0; }
+  /* The mail itself: one column, 600 px, nothing a mail program would drop. */
+  .area { --o-text: var(--text); --o-surface: var(--surface); --o-accent: var(--accent); --o-primary: var(--primary); --o-on: var(--on-primary); --o-bad: var(--bad); --o-warn: var(--warn); --o-good: var(--good); border-top: 1px solid var(--line); }
+  .mail { padding: var(--sp-6) var(--sp-4); background: var(--bg); color: var(--text); font-size: 16px; line-height: 25px; }
+  .sheet { max-width: 600px; margin: 0 auto; padding: 28px 40px 32px; background: var(--surface); border-radius: var(--r-md); overflow-wrap: anywhere; }
+  .sheet > * + * { margin-top: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; font-size: 15px; line-height: 20px; font-weight: var(--fw-strong); }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 5px; background: var(--primary); color: var(--on-primary); }
+  .mail h2 { font-size: 24px; line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; }
+  .mail h3 { font-size: 16px; line-height: 24px; font-weight: var(--fw-strong); }
+  .mail p { text-wrap: pretty; } .mail b { font-weight: var(--fw-strong); }
+  .mail a:not(.mbtn) { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .mail p a:not(.mbtn) { padding-block: 3px; } .mail .soft { color: var(--text-muted); font-size: 14px; line-height: 21px; }
+  .mail .rule { padding-top: 16px; border-top: 1px solid var(--line); }
+  .mbtn { display: inline-block; padding: 12px 22px; border: 1px solid var(--primary); border-radius: 6px; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); line-height: 22px; text-align: center; text-decoration: none; }
+  .mbtn:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); }
+  .mbtn--plain { border-color: var(--line-press); background: var(--surface); color: var(--text); } .mbtn--plain:hover { background: var(--surface-2); }
+  .mbtns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px !important; }
+  .foot { max-width: 600px; margin: 0 auto; padding: 18px 40px 4px; color: var(--text-muted); font-size: 13px; line-height: 20px; } .foot p + p { margin-top: 6px; } .foot a { display: inline-block; padding-block: 3px; }
+  .facts { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; } .facts th, .facts td { padding: 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } .facts tr:last-child > * { border-bottom: 1px solid var(--line); }
+  .facts th { width: 34%; padding-right: 16px; color: var(--text-muted); font-weight: var(--fw-regular); }
+
+  /* Only this option: the order on the left, the email it becomes on the right */
+  .top { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-6); border-bottom: 1px solid var(--line); } .top h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); min-height: calc(100dvh - 60px); }
+  .work { display: grid; gap: var(--sp-5); align-content: start; padding: var(--sp-6); border-right: 1px solid var(--line); } .work > * { min-width: 0; }
+  .work h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .work .ui-textarea { min-height: 176px; } .lab { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .said { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); white-space: pre-line; overflow-wrap: anywhere; }
+  .log { border-top: 1px solid var(--line); padding-top: var(--sp-5); } .log h2 { margin-bottom: var(--sp-3); font-size: var(--fs-14); line-height: 20px; } .log .ui-timeline span, .log .ui-timeline b { overflow-wrap: anywhere; }
+  .see { min-width: 0; background: var(--bg); } .see__head { display: grid; gap: 2px; padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); } .see__head p { overflow-wrap: anywhere; } .see__head small { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .words { padding: 16px 20px; border-left: 0; border-radius: 6px; background: var(--wash-accent); } .words p { white-space: pre-line; } .words p + p { margin-top: 10px; } .words.is-blank { background: none; outline: 1px dashed var(--line-press); outline-offset: -1px; color: var(--text-muted); }
+  .facts th { width: 30%; } .text { max-width: 600px; margin: 0 auto; font-family: var(--font-mono); font-size: 14px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .views { display: none; }
+  @media (max-width: 860px) {
+    .top { padding: 6px var(--sp-4); } .views { display: flex; padding: var(--sp-3) var(--sp-4) 0; } .views button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); min-height: 0; } .work { padding: var(--sp-4); border: 0; } .see__head { padding: var(--sp-4); border-top: 0; }
+    .two[data-view="write"] .see, .two[data-view="email"] .work { display: none; } .acts .ui-btn { flex: 1; }
+    .mail { padding: 0 0 var(--sp-5); } .sheet { padding: 20px 20px 28px; border-radius: 0; } .foot { padding: 18px 20px 4px; } .mail h2 { font-size: 22px; line-height: 29px; } .mbtns { display: grid; } .mbtn { display: block; padding: 13px 16px; } .text { padding: var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#orders" id="back" aria-label="Back to orders"><i data-ui-icon="arrow-left"></i></a><h1>Order 20418, Merrin Dental Group</h1><span class="ui-status ui-status--part">On its way</span></header>
+<div class="views"><span class="ui-segment" style="width:100%" role="group" aria-label="Show" id="views"><button aria-pressed="true" data-value="write">Your words</button><button aria-pressed="false" data-value="email">The email</button></span></div>
+<main class="two" id="two" data-view="write">
+  <section class="work" aria-label="Write to the customer"><div id="write"></div><div class="log"><h2>On this order</h2><ol class="ui-timeline" id="log"></ol></div></section>
+  <section class="see" aria-label="The email Dana gets"><div class="see__head"><p class="ui-strong" id="subj"></p><small id="route"></small></div><div class="area" id="area"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ready" popover><button class="ui-menu__item" data-ready="second"><span>Part of it comes later</span></button><button class="ui-menu__item" data-ready="swap"><span>Something was replaced</span></button><button class="ui-menu__item" data-ready="door"><span>Question about the delivery</span></button></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), esc = ui.escape;
+const MARK = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V8l12 12V8"/></svg>';
+const BRAND = `<div class="brand">${MARK}<span>Northside Office Supplies</span></div>`;
+const foot = (why) => `<div class="foot"><p>${why}</p><p>Northside Office Supplies, 14 Ferrier Lane, Geelong VIC 3220. Reply to this email or call 03 5550 0142.</p></div>`;
+
+/* ---- This option: staff type a few lines on the order. The template around them is always the same. ---- */
+const READY = {
+  second: 'The hand towels come in a second box tomorrow morning. There is nothing to pay and nothing to do.\n\nEverything else arrives today as planned.',
+  swap: 'The black Harlow chair is sold out, so I put in the same chair in graphite, at the same price.\n\nIf you would rather wait for black, reply by 5 pm today. It is back on 11 January.',
+  door: 'Is there somebody at the front desk until 5 pm today? The driver needs a signature.\n\nIf not, reply with a day that suits you better.' };
+const FACTS = [['Order', '20418, placed Wed 23 Dec'], ['In it', '21 items, $1,387.65 paid'], ['Arrives', 'Today, 1 to 5 pm'], ['To', '3 Bellarine Street, Geelong VIC 3220']];
+const LIMIT = 500, paras = (t) => t.trim().split(/\n{2,}/).map((p) => `<p>${esc(p)}</p>`).join('');
+let words = '', sent = '', reply = '', plain = false, draft = null;
+const email = () => { const t = (sent || words).trim(); return `<div class="sheet">${BRAND}<h2>A message about your order</h2><p>Hello Dana,</p><div class="words${t ? '' : ' is-blank'}" id="words">${t ? paras(t) : '<p>Your words go here.</p>'}</div><p>Ngaire Tollis, customer care</p><table class="facts"><tbody>${FACTS.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table><div class="mbtns"><a class="mbtn" href="#order" data-order>See your order</a></div><p class="soft">Reply to this email and Ngaire gets it.</p></div>${foot('You get this because you placed this order.')}`; };
+const text = () => `A MESSAGE ABOUT YOUR ORDER\n\nHello Dana,\n\n${(sent || words).trim() || '[Your words go here.]'}\n\nNgaire Tollis, customer care\n\n${FACTS.map(([a, b]) => `${a}: ${b}`).join('\n')}\n\nSee your order:\nhttps://northside.example/orders/20418\n\nReply to this email and Ngaire gets it.\n\n--\nNorthside Office Supplies\n14 Ferrier Lane, Geelong VIC 3220\n03 5550 0142`;
+function preview() { $('#area').innerHTML = `<div class="mail">${plain ? `<div class="text">${esc(text())}</div>` : email()}</div>`; }
+/* While typing only the words in the email change, never the field */
+function typed() { const t = words.trim(), w = $('#words'), over = words.length > LIMIT; if (w) { w.classList.toggle('is-blank', !t); w.innerHTML = t ? paras(t) : '<p>Your words go here.</p>'; } else preview(); $('#n').textContent = words.length > LIMIT - 100 ? over ? `${words.length - LIMIT} too many` : `${LIMIT - words.length} left` : ''; if (t && !over) fault(''); }
+function fault(say) { const e = $('#w-e'); if (!e) return; e.hidden = !say; $('span', e).textContent = say; say ? $('#w').setAttribute('aria-invalid', 'true') : $('#w').removeAttribute('aria-invalid'); }
+function log() { $('#log').innerHTML = [reply && ['now', 'Dana replied', 'Today, 2:52 pm'], sent && [reply ? 'done' : 'now', 'You wrote to Dana', 'Today, 2:31 pm'], ['done', 'On its way with Coastal Freight', 'Today, 7:35 am'], ['done', 'Packed', 'Thu 24 Dec, 4:05 pm'], ['done', 'Ordered', 'Wed 23 Dec, 11:26 am']].filter(Boolean).map(([k, t, d]) => `<li class="is-${k}"><span>${t}</span><time>${d}</time></li>`).join(''); }
+function write() {
+  $('#write').innerHTML = sent ? `<div class="ui-stack">${reply ? `<h2 tabindex="-1">Dana replied</h2><p class="said">${esc(reply)}</p><p class="ui-small ui-muted">You wrote at 2:31 pm:</p>` : `<h2 tabindex="-1">Sent to Dana, 2:31 pm</h2>`}<p class="said">${esc(sent)}</p><div class="acts"><button class="ui-btn" type="button" id="more">Write again</button></div></div>`
+    : `<form class="ui-stack" novalidate><div class="ui-field"><div class="lab"><label class="ui-label" for="w">Write to Dana</label><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="ready" data-ui-align="end">Ready texts<i data-ui-icon="chevron-down sm"></i></button></div><textarea class="ui-textarea" id="w" aria-describedby="w-h w-e"></textarea><div class="lab"><p class="ui-help" id="w-h">Greeting, your name and the order are added.</p><span class="ui-small ui-muted ui-num" id="n" role="status"></span></div><p class="ui-error" id="w-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="send"><span>Send email</span></button></div></form>`;
+  const w = $('#w'); if (w) { w.value = words; w.oninput = () => { words = w.value; typed(); }; w.onkeydown = (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#send').click(); } }; $('form').onsubmit = submit; typed(); }
+}
+function heads() { $('#subj').textContent = 'A message about your order 20418'; $('#route').textContent = `From Northside Office Supplies to dana@merrindental.example${sent ? ', sent today at 2:31 pm' : ''}`; }
+const all = () => { heads(); write(); preview(); log(); }, view = (v) => { $('#two').dataset.view = v; document.querySelectorAll('#views button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+async function submit(e) {
+  e.preventDefault(); const b = $('#send'); if (b.getAttribute('aria-busy')) return; if (!words.trim() || words.length > LIMIT) { fault(words.trim() ? `Shorten it to ${LIMIT} characters, or call Dana.` : 'Write a line or two first.'); return $('#w').focus(); }
+  b.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 700)); sent = words.trim(); all(); $('#write h2').focus(); ui.settle($('#write'));
+  ui.toast('On its way to dana@merrindental.example', { ms: 10000, action: 'Undo', onAction() { words = sent; sent = ''; all(); view('write'); $('#w').focus(); } });
+}
+document.addEventListener('click', (e) => { const r = e.target.closest('[data-ready]'), a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); ui.toast(a.dataset.order === undefined ? 'The list of orders is not part of this example' : 'Opens order 20418 on the shop’s page', { kind: 'info', replace: 'away' }); }
+  if (r) { const w = $('#w'), old = w.value.trim(); ui.write(w, old ? `${old}\n\n${READY[r.dataset.ready]}` : READY[r.dataset.ready]); words = w.value; typed(); setTimeout(() => { w.focus(); w.setSelectionRange(w.value.length, w.value.length); }, 0); }
+  if (e.target.closest('#more')) { sent = reply = words = ''; all(); view('write'); $('#w').focus(); ui.toast.clear(); } });
+$('#views').addEventListener('ui:change', (e) => view(e.detail.value));
+document.addEventListener('ui:state', () => { const s = ui.state; plain = s === 'plain-text'; words = s === 'empty' ? '' : READY.second; sent = s === 'sent' || s === 'answered' ? READY.second : ''; reply = s === 'answered' ? 'Thanks Ngaire. Tomorrow morning is fine, we open at 8.' : ''; if (s === 'too-long') words = `${READY.swap}\n\n${READY.door}\n\n${READY.second}\n\nThe toner is the new version. It fits the same printers and prints about 200 pages more than the one you had before.`; all(); view(plain ? 'email' : 'write'); if (s === 'too-long') fault(`Shorten it to ${LIMIT} characters, or call Dana.`); });
+</script>
+</body>
+</html>

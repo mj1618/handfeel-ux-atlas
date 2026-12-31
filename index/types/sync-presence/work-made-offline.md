@@ -3,7 +3,7 @@
 
 Reports written without a signal wait in a list on the device; finish and send them later.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whole things made on the move and checked before they go: site reports, inspections, visit notes, orders, meter readings.
@@ -88,4 +88,5 @@ Made for it. New report is full width at the top, the buttons of a row stand und
 - [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md): A line at the top says you are offline, what still works, and when it tries again.
 - [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
 - [Blank draft that saves itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/blank-draft.md) in New button and create menu: No form at all: an empty page opens and saves itself as you write.
+- Alternative to [Work offline switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/go-offline-yourself.md): A switch “Work offline”: you decide when to leave the net and when your changes are sent.
 - Alternative to [Files kept offline](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/offline-files.md) in Digital goods and downloads: Switch on the files you want without internet, and see which ones are ready.

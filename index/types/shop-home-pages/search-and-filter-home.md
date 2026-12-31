@@ -3,7 +3,7 @@
 
 A large search box and a size finder take the place of the banner.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Parts, books, spares and anything that has to fit: large ranges where people arrive with a name or a measurement

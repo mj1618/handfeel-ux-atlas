@@ -3,7 +3,7 @@
   "name": "Loading states",
   "section": "feedback",
   "job": "Show that content or a change is on its way, and what to do when it is slow or fails.",
-  "summary": "Spinner, skeleton, optimistic update, stale content, progressive loading, long wait, pull to refresh.",
+  "summary": "Spinner, skeleton, optimistic update, old rows, part by part, long wait, cover over a table, pull to refresh.",
   "usefulness": 88,
   "aka": [
     "spinner",
@@ -42,7 +42,16 @@
     "refresher",
     "refresh control",
     "custom refresh",
-    "overscroll action"
+    "overscroll action",
+    "loading overlay",
+    "table overlay",
+    "busy overlay",
+    "blocking overlay",
+    "block UI",
+    "loading mask",
+    "cover over the table",
+    "locked while processing",
+    "grid loading dialog"
   ],
   "tags": [
     "performance",
@@ -84,6 +93,11 @@
       "if": "It often takes more than 5 seconds",
       "use": "slow-and-honest",
       "because": "It says how long it usually takes and gives a way out."
+    },
+    {
+      "if": "A job of 3 seconds to a minute works through the rows, and nobody may edit them meanwhile",
+      "use": "cover-over-the-table",
+      "because": "The rows are locked in plain sight, and the words say what runs and how far."
     },
     {
       "if": "A list on a phone changes while people look at it",
@@ -148,6 +162,13 @@
         "Yes",
         "Old rows stay, with Try again",
         "Touch handling, and a button"
+      ],
+      "cover-over-the-table": [
+        "Pale rows under a progress box",
+        "3 seconds to a minute",
+        "Yes, but locked",
+        "Rows stay unchanged, with Try again",
+        "Some: real count, a safe stop"
       ]
     }
   },
@@ -197,7 +218,8 @@
     "stat-tiles",
     "buttons",
     "content-freshness",
-    "stacked-lists"
+    "stacked-lists",
+    "bulk-actions"
   ],
   "sources": [
     {
@@ -317,6 +339,14 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior",
       "publisher": "MDN",
       "howUsed": "Turns off the browser's own pull to refresh, which loads the whole page",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Loading plugin",
+      "url": "https://handsontable.com/docs/javascript-data-grid/loading/",
+      "publisher": "Handsontable",
+      "howUsed": "A box over the grid with icon, title and description that can be changed while it runs.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -997,6 +1027,127 @@
         "any",
         "analytics",
         "accounting"
+      ]
+    },
+    {
+      "id": "cover-over-the-table",
+      "name": "Loading overlay on a table",
+      "usefulness": 55,
+      "idea": "A pale cover locks the rows, and a box on it says what runs and how far.",
+      "bestFor": "Jobs that change the rows themselves: matching payments, new prices, recalculating, an import into this table",
+      "avoidWhen": "The rows are only being read or filtered (keep them usable), or it takes minutes (run it in the background)",
+      "tradeoffs": {
+        "gains": [
+          "Nobody edits a row that is about to change",
+          "It is plain which part of the page is busy; everything else can be used",
+          "The words change with the work, so it never looks stuck",
+          "Stop leaves everything as it was"
+        ],
+        "costs": [
+          "The rows cannot be used, nor read well",
+          "The job needs a real count, and one moment in which all changes are saved",
+          "Annoying for short waits: under 3 seconds a spinner in the button is enough"
+        ]
+      },
+      "seenIn": [
+        "Handsontable (a box over the grid with icon, title and description)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The panel with its title and the button Match payments, which is off while it runs",
+          "One line below: \"Orders cannot be changed while payments are matched.\"",
+          "The table under a pale cover, from the column names to the last row. The rows shine through",
+          "In the middle of the cover a box, 360 px: what runs now, a progress bar, \"158 of 318 orders\", \"Nothing is changed until the end.\" and Stop"
+        ],
+        "flow": [
+          "Press Match payments. The rows are locked at once, the cover appears after 300 ms",
+          "\"Reading payments from the bank\", with a moving bar, because nothing can be counted yet",
+          "\"Matching payments to orders\", with a real bar and \"158 of 318 orders\"",
+          "\"Saving 12 paid orders\". Stop is gone: \"This part cannot be stopped.\"",
+          "The cover goes. The line says \"12 orders marked as paid, 2 of them in view.\" with Undo, and the changed rows are tinted"
+        ],
+        "behaviour": [
+          "Only the table is covered. Title, other panels and the navigation can be used",
+          "A job under 300 ms shows no cover, only its result",
+          "The bar moves only by what is really done. Parts without a count have a moving bar without a number",
+          "Nothing is written before the last part, so Stop and a failure leave every row as it was",
+          "The box keeps its place and width while its words change",
+          "The button takes no second press while it runs",
+          "In a real product other people with the same table open get the same cover, with the name of the one who started it",
+          "Over about a minute, run it in the background and lock only the rows it is working on: see long-jobs"
+        ],
+        "states": [
+          "working: matching, about half way",
+          "reading: the first part, nothing to count yet",
+          "saving: the last part, without Stop",
+          "stopped: \"You stopped it. No order was changed.\"",
+          "failed: how far it got, that nothing changed, and Try again",
+          "done: how many changed, with Undo",
+          "before: the table, ready to be used"
+        ],
+        "keyboard": [
+          "The rows cannot be reached while they are covered",
+          "Tab from the button goes to Stop, Enter stops",
+          "When Stop goes away or the job ends, the focus goes to the title of the panel"
+        ],
+        "phone": "The same cover over the cards. The box leaves 12 px at each side, and Stop is 44 px high.",
+        "a11y": [
+          "The table is inert and the panel has aria-busy",
+          "Each part is read out once when it starts, the count never",
+          "The bar is a real progress element, named by the words above it",
+          "With reduced motion the moving bar stands still"
+        ],
+        "copy": [
+          "Say what is being done to what: \"Matching payments to orders\", not \"Please wait\"",
+          "Say what is safe: \"Nothing is changed until the end.\"",
+          "The result counts: \"12 orders marked as paid\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The cover over the cards; if the app is left, a notification with the result"
+        },
+        {
+          "formFactor": "desktop app",
+          "ref": "",
+          "how": "The same, with the progress on the icon of the program"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A line that is written again: Matching 158 of 318"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"I am matching the payments, about half are done\""
+        }
+      ],
+      "alternatives": [
+        "loading/slow-and-honest",
+        "loading/keep-the-old",
+        "long-jobs/count-in-place",
+        "long-jobs/state-on-each-row",
+        "long-jobs/stages-with-names"
+      ],
+      "states": [
+        "working",
+        "reading",
+        "saving",
+        "stopped",
+        "failed",
+        "done",
+        "before"
+      ],
+      "height": 480,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "commerce",
+        "any"
       ]
     },
     {

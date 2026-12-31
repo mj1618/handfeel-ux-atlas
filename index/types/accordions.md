@@ -3,8 +3,8 @@
 
 Let people skim what there is and open only what they need.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-4 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: accordion, disclosure, collapse, collapsible, expander, expansion panel, FAQ, expandable section, show more, read more, see more, details summary, show details, toggle section.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: accordions/word-opens-the-page.
+5 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: accordion, disclosure, collapse, collapsible, expander, expansion panel, FAQ, expandable section, show more, read more, see more, details summary, show details, toggle section, split link and toggle, link with separate arrow, expand icon toggle, name opens page, arrow expands, status in the closed header, error count in section header, collapsed section with status.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,6 +13,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one small extra explanation belongs to one field, figure or button: **Show details link** (`details-link`). A quiet link at the spot costs one line. A whole accordion for one item looks like a page section.
 - If it is one piece of running text, such as a description, review or comment: **Show more text** (`show-the-rest`). People read the beginning and then decide. A heading would hide the part that tells them.
 - If each closed part holds a setting or an answer already given: **Accordion with value summary** (`heading-with-an-answer`). The value can be read without opening, so people only open what they want to change.
+- If each heading has a page of its own, and people often only want to see what is in it: **Link heading with a separate arrow** (`word-opens-the-page`). The name goes there and the arrow shows it here. Each press has one meaning
 - If most people need most of the text: **Sticky table of contents** (`wayfinding/sticky-table-of-contents`). Hide nothing: show everything under plain headings, with a list of contents beside it.
 - If people move back and forth between two or three long parts: **Horizontal tabs** (`tabs/in-one-row`). The parts keep one place on the page, and nothing moves up or down.
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Show details link | One short link | 1, at the spot | Each alone | Low: reads as help text | Same spot | Very low: a native element |
 | Show more text | The first 4 lines | 1 per text | Each alone | Medium: the text itself | At the end of the text | Medium: has to measure lines |
 | Accordion with value summary | Heading and current value | 3 to 8 rows | One at a time | High: a page section | Same row, which may have moved | High: save, undo, drafts |
+| Link heading with a separate arrow | Name and how many inside | 3 to 12 rows | Several at once | High: a list of places | Same arrow | Low |
 
 ## Options
 
@@ -47,6 +49,11 @@ The first lines are there to read; Show more opens the rest below them. Best for
 Each closed row shows its current value; open it to change that value. Best for: Settings, order details and reviews of given answers: three to eight parts, mostly right already. Avoid when: There is nothing to change (use a description list), or everything is filled in for the first time (use a form). In the test: Checking takes no press at all, and changing one thing is safe. The rows still shift when another one closes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/heading-with-an-answer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/heading-with-an-answer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/heading-with-an-answer.html)
 
+### 5. Link heading with a separate arrow (`word-opens-the-page`)
+
+Press the name to go to its page; press the arrow to see what is inside, right here. Best for: Lists of places with places inside them: help topics, categories, menus on a phone, folders of reports. Avoid when: The heading has no page of its own (use an accordion), or what is inside is text to read and not links.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/word-opens-the-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/word-opens-the-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/previews/word-opens-the-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/accordions/word-opens-the-page.html)
+
 ## Pitfalls
 
 - Hiding what everybody needs: prices, deadlines, conditions, the thing that went wrong.
@@ -56,9 +63,9 @@ Each closed row shows its current value; open it to change that value. Best for:
 - An error line that appears while somebody presses the button below it. The button moves away and the press is lost.
 - Closed text that the browser's own search cannot find, and that is missing on paper.
 - Show more that reveals half a line. Do not cut unless at least three lines are saved.
-- A link in the heading. A press then either opens or leaves, and nobody knows which.
+- A link in the heading, when the whole row also opens. A press then either opens or leaves, and nobody knows which. If both are needed, make the arrow a button of its own.
 - Accordions inside accordions. Split the page or use a side menu.
-- Only the small arrow can be pressed. The whole row has to work.
+- Only the small arrow can be pressed and the words do nothing. The whole row has to work.
 
 ## Test results
 
@@ -85,6 +92,6 @@ Goals:
 
 ## Often used with it
 
-[FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Section and card headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md)
+[FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Pricing and plan pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Section and card headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Text styles and lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-styles.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=accordions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.json

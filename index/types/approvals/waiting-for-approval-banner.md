@@ -3,7 +3,7 @@
 
 A box on top of the record says who must approve and since when, with Remind and Withdraw.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person who asked, and everybody else who opens a record that is waiting: orders, bills, quotes, contracts, leave.
@@ -91,3 +91,4 @@ The box stands first under the title. Its two buttons share a row below the word
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
 - [Default on no response](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/silence-means.md): The question says what happens, and when, if nobody answers in time.
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md): All requests in a list, the open one beside it. Answer, and the next one opens.
+- Alternative to [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.

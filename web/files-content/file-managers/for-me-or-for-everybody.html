@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete for me or for everybody</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .brand svg { width: 22px; height: 22px; color: var(--accent); } h1, h2, p { margin: 0; } html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
+  .ui-page { max-width: 1040px; margin-inline: auto; width: 100%; } h1:focus { outline: 0; }
+  .nm { display: flex; align-items: center; gap: 10px; min-width: 0; } .nm > .ui-icon { flex: none; color: var(--text-muted); } .nm > span { overflow-wrap: anywhere; font-weight: var(--fw-medium); }
+  #ask { width: min(560px, calc(100vw - 32px)); } #ask .ui-dialog__title { overflow-wrap: anywhere; } #ask .ui-dialog__body { gap: var(--sp-4); }
+  .ui-pagehead__actions { flex-wrap: wrap; } .use { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .use > span:last-child { flex: 1 1 220px; }
+  .ask-one { display: grid; gap: var(--sp-3); margin: 0; padding: 0; border: 0; min-width: 0; } .ask-one .ui-choice__text > span:first-child, .ask-one b { font-weight: var(--fw-strong); } .ask-one .ui-choice--card { align-items: flex-start; }
+  .owner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-left: 42px; margin-top: -4px; } .owner[hidden] { display: none; } .owner .ui-select { flex: 0 1 200px; }
+  .each { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .each li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .each .ui-segment { justify-self: start; max-width: 100%; } .each .ui-small { padding-left: 30px; } .each .ui-segment { margin-left: 30px; }
+  @media (max-width: 640px) { #ask { width: 100vw; } #ask .ui-dialog__foot .ui-btn { flex: 1; } .owner { padding-left: 0; } .owner .ui-select { flex: 1 1 100%; } .each .ui-small { padding-left: 0; } .each .ui-segment { margin-left: 0; width: 100%; } .each .ui-segment button { flex: 1; padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand brand" href="#x"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>Fern Lane</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Orders</a><a class="ui-tab" href="#x">Products</a><a class="ui-tab" href="#x">Customers</a><a class="ui-tab" href="#x" aria-current="page">Files</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Priya">PR</span></div></header>
+<header class="ui-topbar"><span class="ui-truncate">Files</span></header>
+<main class="ui-page">
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h1" tabindex="-1"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn" type="button" id="where"></button><button class="ui-btn ui-btn--danger-quiet" type="button" id="empty">Empty trash</button></div><p class="ui-pagehead__lead" id="lead"></p></div>
+  <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" type="button" id="many">Delete</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Name</th><th>Owner</th><th>Also used by</th><th><span class="ui-sr">Delete</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><h3>Nothing here</h3><p id="none-t"></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><form id="f" method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t" tabindex="-1" style="outline:0"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body" id="ask-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn" type="submit" id="yes"></button></div>
+</form></dialog>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, I = ui.icon, dlg = $('ask');
+  const WHO = { priya: ['You', 3], noor: ['Noor Haddad', 1], elliot: ['Elliot Vance', 5], malik: ['Malik Osei', 2], birch: ['Birchwell Ceramics', 6] }, first = (p) => (p === 'birch' ? WHO[p][0] : WHO[p][0].split(' ')[0]);
+  const face = (p, s = 'sm') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${WHO[p][1]}" aria-hidden="true">${WHO[p][0].split(' ').map((w) => w[0]).join('')}</span>`;
+  const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`), names = (ps) => list(ps.map(first)), n = (c) => `${c} ${c === 1 ? 'file' : 'files'}`;
+  const F = (id, name, icon, by, use, more = '') => ({ id, name, icon, by, use, more });
+  const FILES = () => [
+    F('plan', 'Winter sale plan.docx', 'file', 'priya', ['noor', 'elliot', 'malik']),
+    F('banner', 'winter-sale-banner.jpg', 'image', 'priya', ['noor'], 'The home page shows it.'),
+    F('notes', 'My notes for the photo day.txt', 'file', 'priya', []),
+    F('photos', 'Photos from Birchwell', 'folder', 'birch', ['priya', 'noor']),
+    F('poster', 'Shop window poster A2, final version for the printer.pdf', 'file', 'elliot', ['priya', 'noor', 'malik'])];
+  const TRASH = () => [F('prices', 'Discounts by product.xlsx', 'table', 'priya', ['noor', 'malik']), F('cat', 'Spring catalogue, first draft.docx', 'file', 'priya', ['elliot']), F('old', 'Old price tags.pdf', 'file', 'priya', []), F('shot', 'Screenshot 14 December.png', 'image', 'priya', [])];
+  let files, trash, inTrash, asking = [], how = {}, heir, emptying;
+  const rows = () => (inTrash ? trash : files);
+  function draw() {
+    const r = rows(); $('h1').textContent = inTrash ? 'Trash' : 'Winter sale 2026'; $('lead').textContent = inTrash ? 'Files you deleted wait here for 30 days. Only you see this trash.' : `${n(r.length)}, yours and shared ones`;
+    $('where').textContent = inTrash ? 'Back to files' : `Trash (${trash.length})`; $('empty').hidden = !inTrash || !r.length; $('bulk').hidden = true;
+    $('rows').innerHTML = r.map((f) => { const others = f.use.filter((p) => p !== 'priya'); return `<tr data-id="${f.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(f.name)}"></td><td data-m="title"><span class="nm">${I(f.icon)}<span>${esc(f.name)}</span></span></td><td data-m="meta">${f.by === 'priya' ? 'You' : WHO[f.by][0]}</td><td data-m="status">${others.length ? `<span class="ui-row"><span class="ui-avatars">${others.map((p) => face(p)).join('')}</span><span class="ui-sr">${names(others)}</span></span>` : '<span class="ui-muted">Nobody else</span>'}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del aria-label="${f.by === 'priya' ? 'Delete' : 'Take off my list:'} ${esc(f.name)}">${I(f.by === 'priya' ? 'trash' : 'x', 'sm')}</button></td></tr>`; }).join('');
+    document.querySelector('.ui-tablewrap').hidden = !r.length; $('none').hidden = !!r.length; $('none-t').textContent = inTrash ? 'The trash is empty.' : 'This folder has no files.';
+  }
+  const keep = () => { const was = [files, trash]; return () => { [files, trash] = was; draw(); $('h1').focus(); }; };
+  /* A question is only asked when a file is yours and somebody else uses it. */
+  function remove(ids, all = false) {
+    const fs = rows().filter((f) => ids.includes(f.id)); emptying = all; asking = fs.filter((f) => f.by === 'priya' && f.use.length); how = Object.fromEntries(asking.map((f) => [f.id, 'me'])); heir = asking[0]?.use[0]; dlg._all = fs;
+    if (!asking.length && !all) { finish(); return; } ask(); ui.open('ask'); $('ask-t').focus();
+  }
+  function ask() {
+    const one = asking.length === 1 && dlg._all.length === 1, f = asking[0], rest = dlg._all.filter((x) => !asking.includes(x)), mine = rest.filter((x) => x.by === 'priya').length, theirs = rest.length - mine;
+    $('ask-t').textContent = emptying ? `Empty the trash: ${n(dlg._all.length)}` : one ? `Delete “${f.name}”?` : `Delete ${n(dlg._all.length)}?`;
+    if (one) $('ask-b').innerHTML = `<div class="use"><span class="ui-avatars">${f.use.map((p) => face(p, 'sm')).join('')}</span><span>You own it, and ${names(f.use)} ${f.use.length === 1 ? 'uses' : 'use'} it too.</span></div>
+      <fieldset class="ask-one" id="one"><legend class="ui-sr">For whom</legend>
+      <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="how" value="me"><span class="ui-choice__text"><span>Only for me</span><span class="ui-small ui-muted">It leaves your files. ${names(f.use)} ${f.use.length === 1 ? 'keeps' : 'keep'} it.</span></span></label>
+      <div class="owner" id="owner"><label class="ui-small" for="heir">New owner</label><span class="ui-select ui-select--sm"><select id="heir">${f.use.map((p) => `<option value="${p}">${WHO[p][0]}</option>`).join('')}</select></span></div>
+      <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="how" value="all"><span class="ui-choice__text"><span>For everybody</span><span class="ui-small ui-muted">${names(f.use)} ${f.use.length === 1 ? 'loses' : 'lose'} it too. ${f.more ? `${f.more} ` : ''}You can put it back for 30 days.</span></span></label></fieldset>`;
+    else $('ask-b').innerHTML = `${asking.length ? `<p>${asking.length === 1 ? '1 of them is' : `${asking.length} of them are`} yours and used by others. Choose for each.</p><ul class="each">${asking.map((x) => `<li><span class="nm">${I(x.icon)}<span>${esc(x.name)}</span></span><span class="ui-segment" role="group" aria-label="${esc(x.name)}" data-each="${x.id}"><button type="button" data-value="me" aria-pressed="${how[x.id] === 'me'}">Only for me</button><button type="button" data-value="all" aria-pressed="${how[x.id] === 'all'}">For everybody</button></span><span class="ui-small ui-muted" data-t="${x.id}"></span></li>`).join('')}</ul>` : ''}
+      ${rest.length ? `<p class="ui-small ui-muted">${[mine && `${n(mine)} nobody else uses: ${emptying ? 'deleted for good' : 'to the trash'}.`, theirs && `${n(theirs)} of somebody else: only taken off your list.`].filter(Boolean).join(' ')}</p>` : ''}`;
+    paint();
+  }
+  function paint() {
+    const all = Object.values(how).filter((h) => h === 'all').length, one = $('one');
+    if (one) { one.querySelector(`[value="${how[asking[0].id]}"]`).checked = true; $('owner').hidden = !!all; $('heir').value = heir; }
+    asking.forEach((x) => { const t = dlg.querySelector(`[data-t="${x.id}"]`); if (t) t.textContent = how[x.id] === 'all' ? `${names(x.use)} ${x.use.length === 1 ? 'loses' : 'lose'} it too${emptying ? ', for good' : ''}. ${x.more}` : `${names(x.use)} ${x.use.length === 1 ? 'keeps' : 'keep'} it. ${first(x.use[0])} becomes the owner.`; });
+    const red = all || emptying; $('yes').className = `ui-btn ${red ? 'ui-btn--danger' : 'ui-btn--primary'}`; $('yes').textContent = emptying ? 'Empty trash' : one ? (all ? 'Delete for everybody' : 'Remove from my files') : `Delete ${n(dlg._all.length)}`;
+  }
+  function finish() {
+    const undo = keep(), gone = dlg._all, ids = gone.map((f) => f.id), all = gone.filter((f) => how[f.id] === 'all'), own = gone.filter((f) => f.by === 'priya' && !f.use.length), one = gone.length === 1 && gone[0];
+    if (inTrash) trash = trash.filter((f) => !ids.includes(f.id)); else { files = files.filter((f) => !ids.includes(f.id)); trash = [...all.map((f) => ({ ...f })), ...own, ...trash]; }
+    draw(); $('h1').focus();
+    const text = emptying ? `The trash is empty.${all.length < asking.length ? ` ${names([...new Set(asking.filter((f) => how[f.id] === 'me').flatMap((f) => f.use))])} keep what they use.` : ''}` : !one ? `${n(gone.length)} removed. ${all.length ? `${all.length} for everybody.` : 'Nobody else lost anything.'}` : one.by !== 'priya' ? `Taken off your list. ${WHO[one.by][0]} still has it.` : all.length ? 'Deleted for everybody. It is in the trash for 30 days.' : one.use.length ? `Removed from your files. ${first(heir)} owns it now.` : inTrash ? 'Deleted for good.' : 'In the trash for 30 days.';
+    if (emptying || inTrash) ui.toast.clear(); ui.toast(text, emptying || inTrash ? {} : { action: 'Undo', onAction: undo, ms: 10000 }); how = {}; asking = [];
+  }
+  dlg.addEventListener('change', (e) => { if (e.target.name === 'how') { how[asking[0].id] = e.target.value; paint(); } if (e.target.id === 'heir') heir = e.target.value; });
+  dlg.addEventListener('ui:change', (e) => { const g = e.target.closest('[data-each]'); if (g) { how[g.dataset.each] = e.detail.value; paint(); } });
+  $('f').onsubmit = (e) => { e.preventDefault(); dlg.close('yes'); finish(); };
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (b) remove([b.closest('tr').dataset.id]); });
+  $('many').onclick = () => remove([...document.querySelectorAll('#rows tr')].filter((r) => r.querySelector('.ui-check').checked).map((r) => r.dataset.id));
+  $('empty').onclick = () => remove(trash.map((f) => f.id), true); $('where').onclick = () => { inTrash = !inTrash; draw(); $('h1').focus(); };
+  const start = (fn, t = false) => () => { if (dlg.open) dlg.close(); ui.toast.clear(); files = FILES(); trash = TRASH(); inTrash = t; draw(); queueMicrotask(() => fn?.()); };
+  const STATES = {
+    'yours-and-shared': start(() => remove(['plan'])),
+    'for-everybody': start(() => { remove(['banner']); how.banner = 'all'; paint(); }),
+    several: start(() => { remove(['plan', 'banner', 'notes', 'photos']); how.banner = 'all'; ask(); }),
+    'somebody-elses': start(() => remove(['photos'])),
+    'empty-trash': start(() => { remove(trash.map((f) => f.id), true); }, true),
+    list: start(),
+  };
+  document.addEventListener('ui:state', () => (STATES[ui.state] ?? STATES['yours-and-shared'])());
+}
+</script>
+</body>
+</html>

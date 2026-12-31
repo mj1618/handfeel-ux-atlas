@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag a row to another group: data tables</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+/* The table sits in one frame with its own head and foot. On a phone the frame runs to the edges. */
+.frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; overflow: clip; }
+.frame .ui-table > thead th { border-bottom-color: var(--line-press); }
+.frame .ui-table > tbody:last-child > tr:last-child > * { border-bottom: 0; }
+.frame__foot { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frame__foot > :first-child { flex: 1; min-width: 0; }
+.ui-page { gap: var(--sp-4); }
+.phone { display: none; }
+@media (max-width: 640px) {
+  .phone { display: revert; } .desk { display: none !important; }
+  .frame { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
+  .frame__foot { padding-left: 16px; }
+}
+@media (max-width: 480px) { .ui-pagehead__actions { flex: none; } }
+input[type="search"]::-webkit-search-cancel-button { display: none; } /* the box has its own cross */
+/* On a phone each row is a short list item: name and figure, second line, state */
+@container ui-table (max-width: 640px) {
+  .frame .ui-table.ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+  .frame .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1; }
+  .frame .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; }
+  .frame .ui-table--reflow tbody [data-m="status"] { margin-top: 2px; }
+}
+
+.frame { overflow: visible; }
+.sets thead th { position: sticky; top: 0; z-index: 3; height: 40px; border-bottom: 0; box-shadow: inset 0 -1px var(--line-press); }
+.sets thead th:first-child { border-top-left-radius: var(--r-lg); } .sets thead th:last-child { border-top-right-radius: var(--r-lg); }
+/* A group's name stays under the head while its rows pass, and its sums stand in the same columns as the figures */
+.sets .set > * { position: sticky; top: 40px; z-index: 2; height: 44px; background: var(--bg); font-weight: var(--fw-strong); border-bottom: 0; box-shadow: inset 0 -1px var(--line); }
+.sets .set { cursor: pointer; } .sets .set.is-none { cursor: default; }
+.sets .set:not(.is-none):hover > * { background: color-mix(in srgb, var(--text) 4%, var(--bg)); }
+.sets .set .ui-btn, .sets .set .name { font-weight: var(--fw-strong); font-size: var(--fs-14); color: var(--text); }
+.fold { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.fold > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+.fold > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fold small { flex: none; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+.sets .is-none .fold { cursor: default; padding-left: 24px; } .sets .is-none .fold > span { font-weight: var(--fw-regular); color: var(--text-muted); }
+.sets tbody tr:not(.set) > :first-child { padding-left: 36px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sets [data-m="title"] { font-weight: var(--fw-medium); }
+.sets .rest > td { height: 40px; } .sets .rest:hover { background: none !important; }
+.sets .rest .ui-btn { margin-left: -2px; }
+.sets tfoot > tr > * { position: sticky; bottom: 0; z-index: 2; height: 48px; background: var(--surface); box-shadow: inset 0 1px var(--line-press); }
+.sets tfoot > tr > :first-child { padding-left: 36px; border-bottom-left-radius: var(--r-lg); } .sets tfoot > tr > :last-child { border-bottom-right-radius: var(--r-lg); }
+.sets tbody:last-of-type tr:last-child > * { border-bottom: 0; }
+@media (min-width: 641px) { .sets { table-layout: fixed; min-width: 640px; } .sets th:nth-child(1) { width: 32%; } .sets th:nth-child(3) { width: 140px; } .sets th:nth-child(4) { width: 104px; } .sets th:nth-child(5) { width: 128px; } .sets th:nth-child(6) { width: 112px; } }
+/* On a tablet the second column gives its room to the name; the product panel has it. It keeps its place because the headings span it */
+@media (min-width: 641px) and (max-width: 1023px) { .sets { min-width: 600px; } .sets th:nth-child(1) { width: auto; } .sets thead th:nth-child(2) { width: 0; padding: 0; font-size: 0; } .sets tr[data-n] > :nth-child(2) { padding: 0; font-size: 0; } .by > span:first-child { display: none; } .ui-toolbar .ui-control { width: 220px; } }
+.sets .nil td { height: 120px; } .sets .nil:hover { background: none !important; }
+.sets small.phone { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); } @media (max-width: 640px) { .sets small.phone { display: block; line-height: 18px; } }
+.by { display: flex; align-items: center; gap: var(--sp-2); } @media (min-width: 641px) { .by { margin-left: var(--sp-2); } }
+@container ui-table (max-width: 640px) {
+  .sets.ui-table--reflow tfoot, .sets.ui-table--reflow tfoot tr { display: block; }
+  .sets.ui-table--reflow tfoot tr { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; min-height: 48px; background: var(--surface); border-top: 1px solid var(--line-press); }
+  .sets.ui-table--reflow tfoot :is(th, td) { display: none; position: static; padding: 0 !important; height: auto; border: 0; box-shadow: none; } .sets.ui-table--reflow tfoot :is(th, td):is(:first-child, :last-child) { display: block; }
+  .frame .sets.ui-table.ui-table--reflow tbody tr.set { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 12px; padding: 0 16px; min-height: 48px; background: var(--bg); }
+  .sets.ui-table--reflow tbody tr.set > * { position: static; height: auto; background: none !important; box-shadow: none; } .sets.ui-table--reflow tbody tr.set > :first-child { flex: 1; min-width: 0; }
+  .sets.ui-table--reflow .fold { min-height: 48px; }
+  .sets.ui-table--reflow tbody tr:not(.set) > :first-child { padding-left: 0; }
+}
+@media (max-width: 640px) { #shut { margin-left: -12px; } .by { width: 100%; } .by > .ui-segment { flex: 1; } .by .ui-segment > button { flex: 1; padding: 0 4px; } .by > span:first-child { display: none; } .ui-toolbar__end { margin-left: 0; } }
+/* The name opens the product at the side; the table stays as it is behind it */
+.opens { display: inline-block; max-width: 100%; padding: 4px 0; margin: -4px 0; border: 0; background: none; font: inherit; font-weight: var(--fw-medium); color: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; cursor: pointer; border-radius: 2px; }
+tr[data-n] { cursor: pointer; } tr[data-n]:hover .opens { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+tr[data-n]:has(.opens:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .opens:focus-visible { outline: 0; }
+#product dl { font-variant-numeric: tabular-nums; } #product .ui-dl--rows > div { padding: 6px 0; grid-template-columns: 132px minmax(0, 1fr); gap: 0 var(--sp-3); } #product .ui-dl--rows dt { grid-column: auto; font-size: inherit; }
+/* This option: a grip in front of every row, a card that follows the pointer, and the group under it lit up */
+.sets tr[data-n] { user-select: none; -webkit-user-select: none; } .sets tr[data-n] > :first-child { position: relative; }
+.grip { position: absolute; left: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 28px; height: 32px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: grab; touch-action: none; } .grip:hover { background: var(--wash-2); color: var(--text); } .grip:focus-visible { outline-offset: -2px; }
+.is-fixed .grip { display: none; }
+.sets tr.is-lifted > * { background: var(--surface-2); color: var(--text-muted); } .sets tr.is-lifted > * > * { visibility: hidden; }
+.sets tbody.is-over { outline: 2px solid var(--accent); outline-offset: -2px; } .sets tbody.is-over tr > * { background: var(--wash-accent); }
+.sets tr.is-landed > * { animation: landed 1.6s var(--ease-out); } @keyframes landed { from { background: var(--wash-accent); } }
+.lift { position: fixed; z-index: 20; left: 0; top: 0; display: flex; align-items: center; gap: 8px; max-width: min(320px, calc(100vw - 32px)); padding: 8px 14px 8px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md, var(--r-lg)); background: var(--surface-float, var(--surface)); box-shadow: var(--shadow); pointer-events: none; }
+.lift > .ui-icon { flex: none; color: var(--text-muted); } .lift b { display: block; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lift div { min-width: 0; } .lift small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .lift.is-no small { color: var(--bad-text, var(--text)); }
+.is-dragging, .is-dragging * { cursor: grabbing !important; } .note { margin: 0; color: var(--text-muted); }
+#move { min-width: 248px; max-height: min(440px, calc(100dvh - 16px)); overflow: auto; } #move .ui-menu__item[aria-disabled="true"] small { white-space: normal; }
+@container ui-table (max-width: 640px) { .frame .sets.ui-table.ui-table--reflow tbody tr[data-n] { position: relative; padding-left: 48px; } .sets.ui-table--reflow tbody tr[data-n] > :first-child { position: static; } .sets tr.is-lifted { background: var(--surface-2); } .sets tbody.is-over tr[data-n] { background: var(--wash-accent); } .sets tbody.is-over tr[data-n] > * { background: none; } .sets tr.is-lifted > * { background: none; visibility: hidden; } .grip { left: 2px; width: 44px; height: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Products</h1></div></header>
+  <div class="ui-toolbar">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a product" placeholder="Product, SKU or supplier" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <div class="by"><span class="ui-muted" id="by-l">Group by</span><span class="ui-segment" role="group" aria-labelledby="by-l" id="by"><button type="button" data-value="category" aria-pressed="true">Category</button><button type="button" data-value="state" aria-pressed="false">Status</button><button type="button" data-value="supplier" aria-pressed="false">Supplier</button><button type="button" data-value="month" aria-pressed="false"><span>Month<span class="desk"> added</span></span></button></span></div>
+    <div class="ui-toolbar__end"><button class="ui-btn ui-btn--ghost" id="shut" data-ui-tip="Alt and a click on one group does the same"><span id="shut-l">Collapse all</span></button></div>
+  </div>
+  <p class="note" id="note"></p>
+  <section class="frame" aria-label="Products in groups">
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow sets" id="table">
+      <caption class="ui-sr">Products in groups. Move a product to another group by dragging it, or with the Move button in its row.</caption>
+      <thead><tr><th scope="col" data-k="name"><button class="ui-sort">Product<i data-ui-icon="arrow-down"></i></button></th><th scope="col" id="second">Supplier</th><th scope="col" id="third">Status</th><th scope="col" class="is-num" data-k="stock"><button class="ui-sort">In stock<i data-ui-icon="arrow-down"></i></button></th><th scope="col" class="is-num" data-k="sold"><button class="ui-sort">Sold, 30 days<i data-ui-icon="arrow-down"></i></button></th><th scope="col" class="is-num" data-k="sales"><button class="ui-sort">Sales $<i data-ui-icon="arrow-down"></i></button></th></tr></thead>
+    </table></div>
+  </section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="Move to"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="product"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="product-title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="product-facts"></dl></div></dialog>
+
+<script>
+/* The same 340 products in every option of this type: the product list of an invented online shop for the home. */
+const TODAY = ui.date.fromIso('2026-12-28');
+const day = (offset) => ui.date.addDays(TODAY, offset);
+const dayText = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const STATES = {
+  active: { text: 'Active', mark: ' ui-status--done ui-status--good' },
+  low: { text: 'Low stock', mark: ' ui-status--part ui-status--warn' },
+  out: { text: 'Out of stock', mark: ' ui-status--stopped ui-status--bad' },
+  draft: { text: 'Draft', mark: '' },
+  archived: { text: 'Archived', mark: ' ui-status--done' },
+};
+const SUPPLIERS = ['Harbour Textiles', 'Oak and Iron', 'Clayworks Studio', 'Brightside Lighting', 'Northgate Trading', 'Lindqvist and Daughters', 'Paper Lane'];
+const PRODUCTS = (() => {
+  let seed = 88340; // always the same numbers
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const between = (a, b, dp = 0) => +(a + rnd() * (b - a)).toFixed(dp);
+  const pick = (list) => list[Math.floor(rnd() * list.length)];
+  // category, suppliers, sizes, colours, then products with price and grams
+  const kinds = [
+    ['Clothing', [0, 5], ['S', 'M', 'L', 'XL'], ['white', 'navy', 'black', 'olive', 'grey', 'sand'], [['Cotton T-shirt', 29, 180], ['Linen shirt', 79, 240], ['Wool jumper', 119, 520], ['Fleece hoodie', 89, 610], ['Denim jacket', 139, 900], ['Rain jacket', 159, 480], ['Chino shorts', 59, 310], ['Pyjama set', 69, 420], ['Lounge pants', 55, 360], ['Bathrobe', 99, 1100]]],
+    ['Bedding', [0, 5], ['Single', 'Double', 'Queen', 'King'], ['white', 'grey', 'sage', 'blush', 'navy', 'natural'], [['Linen sheet set', 189, 1900], ['Quilt cover', 129, 1300], ['Cotton blanket', 89, 1500], ['Waffle bedspread', 109, 1700], ['Pillowcase pair', 39, 260], ['Mattress protector', 65, 1200]]],
+    ['Bathroom', [0, 4], ['Hand', 'Bath', 'Sheet'], ['white', 'grey', 'sage', 'navy', 'sand', 'rust'], [['Cotton towel', 25, 520], ['Bath mat', 35, 700], ['Waffle towel', 29, 380]]],
+    ['Kitchen', [2, 1, 4], null, ['white', 'black', 'speckled', 'blue', 'green', 'cream'], [['Ceramic mug', 16, 340], ['Dinner plate', 22, 620], ['Cereal bowl', 18, 410], ['Serving platter', 48, 1150], ['Cast-iron pan', 95, 2600], ['Salad bowl', 54, 980], ['Teapot', 62, 860], ['Salt and pepper set', 28, 300], ['Bread bin', 74, 1800], ['Oven dish', 45, 1400], ['Water jug', 42, 900], ['Tea towel pair', 19, 160], ['Apron', 36, 220]]],
+    ['Lighting', [3, 1], null, ['white', 'black', 'brass', 'green', 'grey', 'red'], [['Table lamp', 85, 1600], ['Desk lamp', 69, 1300], ['Floor lamp', 179, 5200], ['Pendant light', 129, 1900], ['Wall light', 95, 1100], ['Night light', 24, 210]]],
+    ['Furniture', [1, 4, 5], null, ['oak', 'walnut', 'black', 'white', 'grey', 'green'], [['Side table', 149, 6400], ['Dining chair', 189, 5800], ['Bar stool', 129, 5100], ['Bookshelf', 299, 21000], ['Coat rack', 89, 3900], ['Storage bench', 259, 16500], ['Desk', 399, 27000], ['Shoe rack', 79, 3600]]],
+    ['Decor', [2, 6, 4], null, ['white', 'black', 'natural', 'green', 'pink', 'blue'], [['Vase', 38, 780], ['Picture frame', 27, 450], ['Scented candle', 32, 380], ['Cushion cover', 34, 190], ['Wall mirror', 119, 4200], ['Plant pot', 26, 950], ['Wool rug', 249, 7400], ['Woven basket', 45, 700]]],
+    ['Stationery', [6], null, ['black', 'navy', 'red', 'green', 'grey', 'pink'], [['Notebook', 18, 260], ['Desk organiser', 39, 640], ['Weekly planner', 24, 310]]],
+  ];
+  const all = kinds.flatMap(([category, sup, sizes, colours, items]) => items.flatMap(([name, price, grams]) => { const cost = between(.34, .62, 3); return colours.map((c) => ({ name: `${name}, ${c}`, category, sup, sizes: name === 'Bath mat' ? ['Small', 'Medium', 'Large'] : sizes, price, costAt: cost, grams })); }));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const at = all.findIndex((p) => p.name === 'Rain jacket, navy'); [all[334], all[at]] = [all[at], all[334]]; all[334].name = 'Waterproof hooded rain jacket with taped seams and travel pouch, navy';
+  return all.slice(0, 340).map((k, i) => {
+    const n = i + 1, r = rnd(), late = n > 300;
+    let state = late ? (r < .56 ? 'active' : r < .7 ? 'low' : r < .8 ? 'out' : 'draft') : (r < .7 ? 'active' : r < .81 ? 'low' : r < .88 ? 'out' : r < .92 ? 'draft' : 'archived');
+    if (n === 339 || n === 338) state = 'active'; if (n === 335) state = 'active'; if (n === 337) state = 'low';
+    const names = k.sizes ?? ['One size'], per = Math.max(3, Math.round(420 / Math.sqrt(k.price) / names.length)); // cheap things are held in larger numbers
+    const stock = { active: () => names.map(() => between(per * .5, per * 2)), low: () => names.map((_, j) => (j ? between(0, 3) : between(1, 5))), out: () => names.map(() => 0), draft: () => names.map(() => (rnd() < .4 ? between(per * .5, per) : 0)), archived: () => names.map(() => 0) }[state]();
+    const p = { n, sku: 1000 + n, name: k.name, category: k.category, supplier: SUPPLIERS[pick(k.sup)], state, price: k.price, cost: +(k.price * k.costAt).toFixed(2), grams: k.grams, warehouse: pick(['Sydney', 'Sydney', 'Perth']), bay: `${pick(['A', 'B', 'C', 'D'])}${between(1, 24)}`, sizes: names.map((name, j) => ({ name, stock: stock[j] })), stock: stock.reduce((a, b) => a + b, 0), added: day(Math.round(-300 + n * .87)) };
+    p.margin = +((1 - p.cost / p.price) * 100).toFixed(1); p.worth = +(p.cost * p.stock).toFixed(2);
+    if (state === 'low' || state === 'out') Object.assign(p, { onOrder: Math.round(per * names.length / 10) * 10 + 10, due: day(between(3, 16)) });
+    if (state !== 'draft') {
+      const pace = state === 'archived' ? 0 : between(4, 900 / Math.sqrt(k.price)) * (rnd() < .15 ? 1.7 : .8);
+      p.weeks = Array.from({ length: 8 }, (_, w) => Math.round(pace / 4.3 * (1 + (w - 4) * .07) * (.7 + rnd() * .6)));
+      p.sold = p.weeks.slice(4).reduce((a, b) => a + b, 0); p.sales = p.sold * p.price; p.returns = between(.4, k.category === 'Clothing' ? 11 : 4.5, 1); p.rating = between(3.4, 4.9, 1); p.reviews = between(3, 460);
+      p.lastSold = day(state === 'archived' ? -between(40, 90) : -between(0, 3));
+    }
+    return p;
+  });
+})();
+const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))].sort();
+const esc = ui.escape;
+const num = (n, dp = 0) => (n == null ? '' : n.toLocaleString('en-AU', { minimumFractionDigits: dp, maximumFractionDigits: dp }));
+const money = (n) => (n == null ? '' : ui.money(n));
+const none = (why = 'Not known yet') => `<span class="ui-muted" aria-hidden="true">–</span><span class="ui-sr">${why}</span>`;
+const stateMark = (p) => `<span class="ui-status${STATES[p.state].mark}">${STATES[p.state].text}</span>`;
+const products = (n) => `${num(n)} ${n === 1 ? 'product' : 'products'}`;
+const words = (p) => `${p.name} ${p.sku} ${p.category} ${p.supplier}`; // what a search looks through
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const FIRST = 4; // rows a group shows before it offers the rest
+const monday = (d) => ui.date.addDays(d, -((d.getDay() + 6) % 7));
+const worth = (c) => PRODUCTS.reduce((t, p) => t + (p.category === c ? p.sales ?? 0 : 0), 0); // the order of the groups is set once: a drop must not move them
+/* How each grouping names a product's group, and in which order the groups come */
+const BY = {
+  category: { of: (l) => l.category, fixed: [...CATEGORIES].sort((a, b) => worth(b) - worth(a)), name: (k) => k, order: () => 0, none: 'no products', put: (l, k) => { l.category = k; } },
+  state: { of: (l) => l.state, fixed: ['active', 'low', 'out', 'draft', 'archived'], name: (k) => STATES[k].text, order: () => 0, none: 'no products', put: (l, k) => { l.state = k; },
+    why: (l, k) => (k === 'low' || k === 'out' ? 'Set by the stock count' : k === 'active' && (l.state === 'low' || l.state === 'out') ? 'Needs more stock first' : k === 'active' && !l.stock ? 'Nothing in stock yet' : '') },
+  supplier: { of: (l) => l.supplier, fixed: [...SUPPLIERS, 'Petrel Glass'], name: (k) => k, order: (a, b) => a.key.localeCompare(b.key), none: 'no products', put: (l, k) => { l.supplier = k; } },
+  month: { of: (l) => ui.date.iso(l.added).slice(0, 7), fixed: [], name: (k) => `${ui.date.MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`, order: (a, b) => b.key.localeCompare(a.key), none: '' },
+};
+let by = ui.state === 'refused' ? 'state' : ui.state === 'fixed' ? 'month' : ui.state === 'empty-group' ? 'supplier' : 'category';
+const shownToo = new Set(); // rows that were moved stay in sight, also below the first four
+let shut = new Set(); const full = new Set(); // remembered for each grouping: "category/Kitchen"
+let q = '', kept = null; // while something is searched every group with a match is open; what was collapsed before comes back after
+let sort = { k: 'sales', down: true }; // the order inside every group
+const compare = (a, b) => { const x = a[sort.k], y = b[sort.k]; if (x == null || y == null) return (x == null) - (y == null) || b.n - a.n; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * (sort.down ? -1 : 1) || a.name.localeCompare(b.name); };
+const found = () => PRODUCTS.filter((l) => ui.matches(words(l), q));
+const sum = (list, k) => list.reduce((a, l) => a + (l[k] ?? 0), 0);
+function groups() {
+  const g = BY[by], map = new Map(q ? [] : g.fixed.map((k) => [k, []]));
+  (q ? [...found()].sort((a, b) => g.fixed.indexOf(g.of(a)) - g.fixed.indexOf(g.of(b))) : PRODUCTS).forEach((l) => { const k = g.of(l); map.has(k) ? map.get(k).push(l) : map.set(k, [l]); });
+  return [...map].map(([key, list]) => { return { key, id: `${by}/${key}`, list: list.sort(compare), stock: sum(list, 'stock'), sold: sum(list, 'sold'), sales: sum(list, 'sales') }; }).sort(g.order);
+}
+if (ui.state === 'collapsed') groups().forEach((g) => shut.add(g.id));
+if (ui.state === 'empty-group') groups().forEach((g) => { shut.add(g.id); });
+
+function row(l) {
+  return `<tr data-n="${l.n}"><td data-m="title"><button class="grip" type="button" aria-haspopup="menu" aria-label="Move ${esc(l.name)}">${ui.icon('grip', 'sm')}</button><button class="opens" type="button">${ui.mark(l.name, q)}</button></td><td class="ui-truncate" data-m="meta">${ui.mark(by === 'supplier' ? l.category : l.supplier, q)}</td><td class="ui-truncate" data-m="status">${by === 'state' ? l.category : stateMark(l)}</td>
+    <td class="is-num" data-m="meta-end">${num(l.stock)}<span class="phone"> in stock</span></td><td class="is-num">${l.sold == null ? none('Not on sale yet') : num(l.sold)}</td><td class="is-num" data-m="end">${l.sales == null ? none('Not on sale yet') : `<span class="phone">$</span>${num(l.sales)}<span class="phone"> sales</span>`}</td></tr>`;
+}
+function draw() {
+  const all = groups(), list = q ? found() : PRODUCTS;
+  document.querySelectorAll('#table th[data-k]').forEach((th) => th.setAttribute('aria-sort', th.dataset.k !== sort.k ? 'none' : sort.down ? 'descending' : 'ascending'));
+  $('table').classList.toggle('is-fixed', !BY[by].put); $('note').textContent = BY[by].put ? 'Drag a row to another group to change it. Press its handle for a list of the groups.' : 'The month comes from the date a product was added, so rows cannot be moved here.';
+  $('second').textContent = by === 'supplier' ? 'Category' : 'Supplier';
+  $('third').textContent = by === 'state' ? 'Category' : 'Status';
+  document.querySelectorAll('#table > :is(tbody, tfoot)').forEach((x) => x.remove());
+  $('table').insertAdjacentHTML('beforeend', all.map((g, i) => {
+    const name = esc(BY[by].name(g.key)), open = !shut.has(g.id), some = full.has(g.id) || g.list.length <= FIRST + 2 ? g.list : g.list.filter((l, i) => i < FIRST || shownToo.has(l.n));
+    if (!g.list.length) return `<tbody data-id="${esc(g.id)}"><tr class="set is-none"><th scope="rowgroup" colspan="6" data-m="title"><span class="fold"><span>${name}, ${BY[by].none}</span></span></th></tr></tbody>`;
+    return `<tbody data-i="${i}" data-id="${esc(g.id)}"><tr class="set${open ? '' : ' is-shut'}"><th scope="rowgroup" colspan="3" data-m="title"><button class="fold" type="button" aria-expanded="${open}">${ui.icon('chevron-right', 'sm')}<span>${name}</span><small>${products(g.list.length)}</small></button></th>
+      <td class="is-num">${num(g.stock)}</td><td class="is-num">${num(g.sold)}</td><td class="is-num" data-m="end"><span class="phone">$</span>${num(g.sales)}<span class="phone"> sales</span><small class="phone">${num(g.stock)} in stock</small></td></tr>
+      ${open ? some.map(row).join('') + (some.length < g.list.length ? `<tr class="rest"><td colspan="6" data-m="title"><button class="ui-btn ui-btn--link ui-btn--sm" type="button">Show ${g.list.length - some.length} more<span class="ui-sr"> from ${name}</span></button></td></tr>` : '') : ''}</tbody>`;
+  }).join('') + (list.length ? `<tfoot><tr><th scope="row" colspan="3">${products(list.length)}</th><td class="is-num">${num(sum(list, 'stock'))}</td><td class="is-num">${num(sum(list, 'sold'))}</td><td class="is-num"><span class="phone">$</span>${num(sum(list, 'sales'))}<span class="phone"> sales</span><small class="phone">${num(sum(list, 'stock'))} in stock</small></td></tr></tfoot>`
+    : '<tbody><tr class="nil"><td colspan="6" data-m="title">No product matches. <button class="ui-btn ui-btn--sm" type="button" id="clear">Show every product</button></td></tr></tbody>'));
+  $('shut').disabled = !list.length;
+  $('shut-l').textContent = all.some((g) => g.list.length && !shut.has(g.id)) ? 'Collapse all' : 'Expand all';
+}
+const bodyOf = (id) => [...document.querySelectorAll('#table > tbody')].find((b) => b.dataset.id === id);
+const phone = matchMedia('(max-width: 640px)');
+/* After folding, the heading you pressed is still under the pointer, also when it was stuck at the top */
+function keep(id, change) {
+  const top = phone.matches ? 0 : 40, was = Math.max(top, bodyOf(id).getBoundingClientRect().top);
+  change(); draw();
+  scrollBy({ top: bodyOf(id).getBoundingClientRect().top - was, behavior: 'instant' }); bodyOf(id).querySelector('.fold').focus({ preventScroll: true });
+}
+function setAll(fold) { groups().forEach((g) => (fold ? shut.add(g.id) : shut.delete(g.id))); ui.say(fold ? 'All groups collapsed' : 'All groups expanded'); }
+$('table').addEventListener('click', (e) => {
+  if (e.target.id === 'clear') { $('q').value = ''; $('q').dispatchEvent(new Event('input', { bubbles: true })); return $('q').focus(); }
+  const th = e.target.closest('.ui-sort')?.closest('th');
+  if (th) { sort = { k: th.dataset.k, down: th.dataset.k === sort.k ? !sort.down : th.dataset.k !== 'name' }; draw(); return ui.say(`Inside each group: ${th.textContent}, ${sort.k === 'name' ? (sort.down ? 'Z to A' : 'A to Z') : sort.down ? 'high to low' : 'low to high'}`); }
+  const body = e.target.closest('tbody[data-id]'); if (!body) return; const id = body.dataset.id;
+  if (e.target.closest('.rest button')) {
+    full.add(id); draw(); const next = bodyOf(id).querySelectorAll('tr[data-n]')[FIRST]; next.querySelector('.opens').focus({ preventScroll: true, focusVisible: false });
+    ui.say(`${bodyOf(id).querySelectorAll('tr[data-n]').length} products shown`);
+  } else if (e.target.closest('.set') && !String(getSelection())) keep(id, () => { const fold = !shut.has(id); if (e.altKey) setAll(fold); else fold ? shut.add(id) : shut.delete(id); });
+});
+$('table').addEventListener('keydown', (e) => {
+  if (!e.target.matches('button.fold')) return;
+  const all = [...document.querySelectorAll('button.fold')], at = all.indexOf(e.target), id = e.target.closest('tbody').dataset.id;
+  const to = { ArrowDown: all[at + 1], ArrowUp: all[at - 1], Home: all[0], End: all.at(-1) }[e.key];
+  if (to) { e.preventDefault(); to.focus({ preventScroll: true }); to.closest('tbody').scrollIntoView({ block: 'nearest' }); if (to.getBoundingClientRect().bottom > innerHeight - 60) to.scrollIntoView({ block: 'center' }); }
+  if ((e.key === 'ArrowLeft' && !shut.has(id)) || (e.key === 'ArrowRight' && shut.has(id))) { e.preventDefault(); keep(id, () => (e.key === 'ArrowLeft' ? shut.add(id) : shut.delete(id))); }
+});
+$('shut').addEventListener('click', () => { setAll($('shut-l').textContent === 'Collapse all'); draw(); scrollTo(0, 0); });
+$('q').addEventListener('input', () => {
+  const next = $('q').value.trim(); if (next && !q) { kept = shut; shut = new Set(); } else if (!next && q) { shut = kept; }
+  q = next; draw(); scrollTo(0, 0); clearTimeout(draw.t); if (q) draw.t = setTimeout(() => ui.say(products(found().length)), 400);
+});
+$('by').addEventListener('click', (e) => { const to = e.target.closest('button')?.dataset.value; if (!to || to === by) return; by = to; draw(); scrollTo(0, 0); ui.say(`${groups().length} groups`); });
+document.querySelectorAll('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by));
+draw();
+/* A press on a row opens the product at the side, and closing it returns to that row. Marking text is not a press. */
+function openProduct(l, by) {
+  const fact = ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  $('product-title').textContent = l.name;
+  $('product-facts').innerHTML = [['Status', stateMark(l)], ['SKU', l.sku], ['Category', l.category], ['Supplier', esc(l.supplier)], ['Price', money(l.price)], ['Cost', money(l.cost)], ['Margin', `${num(l.margin, 1)}%`], ['In stock', num(l.stock)], ...(l.sizes.length > 1 ? [['By size', l.sizes.map((x) => `${x.name} ${x.stock}`).join(', ')]] : []), ...(l.onOrder ? [['On order', `${l.onOrder}, due ${dayText(l.due)}`]] : []), ...(l.sold == null ? [] : [['Sold, 30 days', num(l.sold)], ['Sales, 30 days', money(l.sales)], ['Returns', `${num(l.returns, 1)}%`], ['Rating', `${num(l.rating, 1)} (${l.reviews})`]])].map(fact).join('');
+  ui.open('product', by);
+}
+$('table').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr[data-n]'); if (!tr || e.target.closest('input, .is-check') || String(getSelection())) return;
+  openProduct(PRODUCTS.find((l) => l.n === +tr.dataset.n), tr.querySelector('.opens'));
+});
+</script>
+<script>
+/* ---- Moving a row: the drop is the edit ---- */
+const byN = (n) => PRODUCTS.find((l) => l.n === +n), keyOf = (id) => id.slice(by.length + 1), rowOf = (l) => document.querySelector(`#table tr[data-n="${l.n}"]`);
+const refuse = (l, k) => BY[by].why?.(l, k) ?? '';
+/* Changes the one fact the group stands for. The place inside the group comes from the sorting. The page does not jump: what was under the pointer stays there. */
+function moveTo(l, k, anchor = null) {
+  const from = BY[by].of(l), was = by; if (from === k) return;
+  const at = anchor && bodyOf(`${by}/${k}`)?.getBoundingClientRect().top;
+  const put = (key) => { BY[was].put(l, key); shownToo.add(l.n); draw(); };
+  put(k); if (at != null) scrollBy({ top: bodyOf(`${by}/${k}`).getBoundingClientRect().top - at, behavior: 'instant' });
+  rowOf(l)?.classList.add('is-landed');
+  ui.toast(`${l.name} moved to ${BY[was].name(k)}`, { action: 'Undo', ms: 10000, onAction() { put(from); rowOf(l)?.classList.add('is-landed'); ui.say(`Back in ${BY[was].name(from)}`); } });
+}
+/* Pointer: from anywhere in the row with a mouse, from the handle with a finger. */
+let d = null, swallow = false;
+const lift = document.createElement('div'); lift.className = 'lift'; lift.hidden = true; lift.setAttribute('aria-hidden', 'true'); document.body.append(lift);
+function paintLift(x, y) {
+  lift.classList.toggle('is-no', !!d.no);
+  lift.innerHTML = `${ui.icon('grip', 'sm')}<div><b>${esc(d.l.name)}</b><small>${d.no ? `${esc(BY[by].name(d.over))}: ${d.no}` : d.over && d.over !== d.from ? `Move to ${esc(BY[by].name(d.over))}` : `In ${esc(BY[by].name(d.from))}`}</small></div>`;
+  const w = lift.offsetWidth; lift.style.transform = `translate(${Math.max(8, Math.min(innerWidth - w - 8, x - (d.touch ? 24 : 16)))}px, ${y - (d.touch ? 72 : 20)}px)`;
+}
+function over(x, y) {
+  const body = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 2, x)), Math.max(1, Math.min(innerHeight - 2, y)))?.closest('#table > tbody[data-id]');
+  d.over = body ? keyOf(body.dataset.id) : null; d.no = d.over && d.over !== d.from ? refuse(d.l, d.over) : '';
+  document.querySelectorAll('.is-over').forEach((b) => b !== body && b.classList.remove('is-over')); body?.classList.toggle('is-over', d.over !== d.from && !d.no);
+}
+function start() { d.on = true; rowOf(d.l).classList.add('is-lifted'); document.documentElement.classList.add('is-dragging'); lift.hidden = false; tick(); }
+function tick() { // near the top or the bottom the page goes on by itself, faster closer to the edge
+  if (!d?.on || d.pose) return; const edge = 72, v = d.y < edge + 40 ? -(edge + 40 - d.y) / 7 : d.y > innerHeight - edge ? (d.y - innerHeight + edge) / 5 : 0;
+  if (v) { scrollBy({ top: Math.max(-16, Math.min(16, v)), behavior: 'instant' }); over(d.x, d.y); paintLift(d.x, d.y); } requestAnimationFrame(tick);
+}
+function end(drop) {
+  if (!d) return; const { l, over: k, no, on, from, pose } = d; d = null; lift.hidden = true; document.documentElement.classList.remove('is-dragging'); document.querySelectorAll('.is-over, .is-lifted').forEach((x) => x.classList.remove('is-over', 'is-lifted'));
+  if (!on || pose) return; swallow = true; setTimeout(() => { swallow = false; }, 60);
+  if (drop && k && k !== from) no ? ui.toast(`${l.name} stays in ${BY[by].name(from)}. ${BY[by].name(k)}: ${no.toLowerCase()}.`, { kind: 'warn' }) : moveTo(l, k, true);
+}
+$('table').addEventListener('pointerdown', (e) => {
+  const tr = e.target.closest('tr[data-n]'), grip = e.target.closest('.grip'); if (d?.pose) end(false); if (!tr || e.button || !BY[by].put || (e.pointerType !== 'mouse' && !grip)) return;
+  d = { l: byN(tr.dataset.n), from: BY[by].of(byN(tr.dataset.n)), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType !== 'mouse' };
+});
+addEventListener('pointermove', (e) => {
+  if (!d || d.pose || e.pointerId !== d.id) return; d.x = e.clientX; d.y = e.clientY;
+  if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 6) return; start(); $('table').setPointerCapture?.(d.id); }
+  over(d.x, d.y); paintLift(d.x, d.y);
+});
+addEventListener('pointerup', (e) => { if (d && !d.pose && e.pointerId === d.id) end(true); }); addEventListener('pointercancel', () => { if (!d?.pose) end(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && d) { e.preventDefault(); end(false); } }, true);
+addEventListener('click', (e) => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
+$('table').addEventListener('dragstart', (e) => e.preventDefault());
+/* The same without dragging: a press on the handle, or Enter, lists the groups. */
+let menuFor = null;
+$('table').addEventListener('click', (e) => {
+  const grip = e.target.closest('.grip'); if (!grip) return; e.stopImmediatePropagation(); const l = menuFor = byN(grip.closest('tr').dataset.n), now = BY[by].of(l), g = BY[by], keys = g.fixed.length ? [...g.fixed] : [];
+  if (by === 'supplier') keys.sort();
+  $('move').innerHTML = `<div class="ui-menu__label">Move to</div>${keys.map((k) => { const no = k === now ? '' : refuse(l, k); return `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${k === now}" data-k="${esc(k)}"${no ? ' aria-disabled="true"' : ''}><span class="ui-two"><span>${esc(g.name(k))}</span>${no ? `<small>${no}</small>` : ''}</span>${k === now ? `<span class="ui-menu__end">${ui.icon('check', 'sm')}</span>` : ''}</button>`; }).join('')}`;
+  ui.show($('move'), grip, { align: 'start' }); requestAnimationFrame(() => $('move').querySelector('[aria-checked="true"]').focus({ focusVisible: e.detail === 0 }));
+}, true);
+$('move').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-k]'); if (!b) return; if (b.getAttribute('aria-disabled')) { e.stopPropagation(); return ui.say(b.querySelector('small').textContent); }
+  const l = menuFor; ui.hide($('move')); moveTo(l, b.dataset.k); const tr = rowOf(l);
+  if (tr) { tr.scrollIntoView({ block: 'center', behavior: 'instant' }); requestAnimationFrame(() => tr.querySelector('.grip').focus({ focusVisible: e.detail === 0 })); } else bodyOf(`${by}/${b.dataset.k}`)?.querySelector('.fold').focus();
+});
+/* Pictures of a drag that is under way. The first press ends them. */
+if (ui.state === 'dragging' || ui.state === 'refused' || (hf.preview && ui.state === 'default')) addEventListener('load', () => setTimeout(() => {
+  const bodies = [...document.querySelectorAll('#table > tbody[data-id]')], l = byN(bodies[0].querySelectorAll('tr[data-n]')[1].dataset.n), below = bodies[1].getBoundingClientRect().top - innerHeight + 280; if (below > 0) scrollBy({ top: below, behavior: 'instant' }); const to = bodies[1].getBoundingClientRect();
+  d = { l, from: BY[by].of(l), pose: true }; start(); const x = Math.min(innerWidth * .34, 420), y = to.top + 108; over(x, y); paintLift(x, y);
+}, 60));
+if (ui.state === 'moved') addEventListener('load', () => moveTo(groups()[0].list[1], groups()[1].key));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 On a phone the actions slide up from the bottom, as large rows near the thumb.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Any menu that is opened with a thumb.

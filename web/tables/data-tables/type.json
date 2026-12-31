@@ -3,7 +3,7 @@
   "name": "Data tables",
   "section": "tables",
   "job": "Show many records of one kind so people can find, compare and act on them.",
-  "summary": "Sixteen tables: plain, with a caption, clickable, sortable, wide, grouped, nested, by month, coloured, live and more.",
+  "summary": "Seventeen tables: plain, with a caption, clickable, sortable, wide, grouped, drag to regroup, nested, coloured and more.",
   "usefulness": 97,
   "aka": [
     "datatable",
@@ -60,7 +60,14 @@
     "table note",
     "table footnote",
     "units and source",
-    "figure caption"
+    "figure caption",
+    "drag and drop rows",
+    "drag row between groups",
+    "move row to group",
+    "drag to change status",
+    "move to another group",
+    "row drag handle",
+    "regroup by dragging"
   ],
   "tags": [
     "rows",
@@ -110,6 +117,11 @@
       "if": "The first question is how much per category, status or month",
       "use": "grouped-rows",
       "because": "Each group shows its own count and sums. Collapsed, the table is a summary; search and sorting work inside the groups."
+    },
+    {
+      "if": "People sort records into categories, stages or owners, one after the other",
+      "use": "drag-a-row-to-another-group",
+      "because": "Moving the row is the edit, and the totals of both groups follow. The handle also opens a list of groups."
     },
     {
       "if": "People ask what it all adds up to, for a filter or for the rows they ticked",
@@ -272,6 +284,13 @@
         "Weak: fine for a few",
         "No",
         "Very good, becomes a list"
+      ],
+      "drag-a-row-to-another-group": [
+        "Opens beside; dragging moves it",
+        "About 13, or all groups",
+        "Good for totals per group",
+        "A little: the handle",
+        "Works by handle or list"
       ]
     }
   },
@@ -322,7 +341,9 @@
     "description-lists",
     "tree-tables",
     "sorting",
-    "table-cells"
+    "table-cells",
+    "kanban",
+    "trees-reordering"
   ],
   "sources": [
     {
@@ -576,6 +597,14 @@
       "url": "https://carbondesignsystem.com/components/data-table/usage/",
       "publisher": "IBM Carbon",
       "howUsed": "Anatomy with a table title and an optional description above the toolbar.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Group rows in Baserow",
+      "url": "https://baserow.io/user-docs/group-rows-in-baserow",
+      "publisher": "Baserow",
+      "howUsed": "Rows are dragged within a group or from one group to another.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1849,6 +1878,132 @@
         "logistics",
         "hr",
         "education"
+      ]
+    },
+    {
+      "id": "drag-a-row-to-another-group",
+      "name": "Drag rows between groups",
+      "usefulness": 60,
+      "idea": "Drag a row under another heading and its category changes. No field to open.",
+      "bestFor": "Sorting work in a list: products into categories, tasks into stages, leads to people",
+      "avoidWhen": "Many rows go to the same group (tick them and use one action), or the group is worked out and cannot be set",
+      "tradeoffs": {
+        "gains": [
+          "No form and no menu: put it where it belongs",
+          "Counts and sums of both groups change at once, so the effect is seen",
+          "The other columns stay in view, unlike on a board",
+          "The handle also opens a list of groups, for keys, fingers and far groups"
+        ],
+        "costs": [
+          "One row at a time",
+          "A group far down needs scrolling while the row is held",
+          "Easy to do by accident, so it needs Undo",
+          "People expect to choose the exact place, but the sorting decides it"
+        ]
+      },
+      "seenIn": [
+        "Baserow (rows move within a group or between groups by dragging)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, search, Group by: Category, Status, Supplier, Month added, and Collapse all",
+          "One line: \"Drag a row to another group to change it. Press its handle for a list of the groups.\"",
+          "The table: headings with name, count and sums, under each the first four rows and \"Show 44 more\", at the bottom the totals",
+          "A handle of six dots in front of every row",
+          "While dragging: a card at the pointer with the name and \"Move to Clothing\", an empty grey row where it came from, and a frame and tint around the whole group under the pointer"
+        ],
+        "flow": [
+          "Take the row \"Desk, grey\" anywhere with the mouse, or by its handle with a finger, and move it 6 px: the card appears",
+          "Move it over Clothing: the group lights up and the card says \"Move to Clothing\"",
+          "Let go. The row stands in Clothing at the place its sales give it, and glows for a moment",
+          "Furniture goes from 48 to 47 products and Clothing from 60 to 61. All sums follow",
+          "A message says \"Desk, grey moved to Clothing\" with Undo for 10 seconds"
+        ],
+        "behaviour": [
+          "The drop changes one fact: the one the table is grouped by. Grouped by supplier it changes the supplier",
+          "The whole group is the target, with its heading, also when it is collapsed or empty. A collapsed group stays collapsed",
+          "The place inside the group comes from the sorting, so no line shows a place between rows",
+          "A moved row stays in sight, also when it is not among the first four",
+          "The groups keep their order after a drop, even when their sums change. The group under the pointer stays where it is",
+          "Within 72 px of the edge the page scrolls, faster closer to the edge",
+          "Letting go outside, over the same group, or Escape: nothing changes",
+          "A group can refuse: \"Low stock: Set by the stock count\". It does not light up, and a drop there says why",
+          "Grouped by something worked out, such as the month, the handles are gone and the line says why",
+          "A press without moving still opens the product, and a drag never does"
+        ],
+        "states": [
+          "ready: the grouped table with handles",
+          "dragging: a row in the air over another group",
+          "moved: the row in its new group, with Undo",
+          "refused: over a group that cannot take it, with the reason",
+          "empty-group: all collapsed, the last one has no products and still takes a drop",
+          "fixed: grouped by month, no handles"
+        ],
+        "keyboard": [
+          "Tab: to the handle and the name of each row",
+          "Enter or Space on the handle: a list of the groups, the present one ticked. Up, Down and Enter move the row",
+          "After the move the focus is on the handle of the same row, in its new place",
+          "Escape: closes the list, or lets go of a dragged row",
+          "Up and Down on a heading: next group. Left and Right: collapse and expand"
+        ],
+        "phone": "Rows are cards with a handle of 44 px at the left. Only the handle drags, so that the page can still be scrolled. The card floats above the finger. A tap on the handle opens the groups as a sheet, which is quicker for far groups.",
+        "a11y": [
+          "Every handle is a button with a name: \"Move Desk, grey\". It does everything that dragging does",
+          "The message about the move and Undo is read out",
+          "Groups that refuse are in the list too, off, with the reason",
+          "The target is marked by a frame and by the words on the card, not by colour alone"
+        ],
+        "copy": [
+          "The card says what will happen: \"Move to Clothing\"",
+          "The message names both: \"Desk, grey moved to Clothing\"",
+          "A refusal gives the reason: \"Needs more stock first\", never \"Not allowed\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Drag by the handle, or tap it and choose the group from a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same as on a desktop, by the handle"
+        },
+        {
+          "formFactor": "desktop app",
+          "ref": "",
+          "how": "Drag, or Move to in the menu of the row"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Move the grey desk to Clothing\""
+        }
+      ],
+      "alternatives": [
+        "data-tables/grouped-rows",
+        "kanban",
+        "trees-reordering",
+        "bulk-actions/bar-over-the-list",
+        "data-tables/tick-and-act"
+      ],
+      "states": [
+        "ready",
+        "dragging",
+        "moved",
+        "refused",
+        "empty-group",
+        "fixed"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "crm",
+        "projects",
+        "any"
       ]
     },
     {

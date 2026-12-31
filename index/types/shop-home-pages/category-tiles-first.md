@@ -3,7 +3,7 @@
 
 A picture tile for each category, with links to its subcategories.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Wide ranges and first visits: people who know what kind of thing they want, but not which one

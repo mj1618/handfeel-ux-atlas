@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customizable menu: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  /* A shadow does not show on a dark page: there, a line marks the edge of what floats */
+  .ui-menu, .ui-popover { outline: 1px solid light-dark(transparent, var(--line-press)); outline-offset: -1px; }
+  body { background: var(--surface); }
+  main { width: min(960px, 100%); margin: 0 auto; padding: 32px 24px 88px; }
+  .dots { width: 1%; } .ui-table tbody tr { user-select: none; }
+  .for { display: none; } @media (max-width: 640px) { .for { display: block; padding-block: 8px 6px; } }
+  @media (min-width: 640.02px) { #act, #act .ui-menu { width: 224px; } }
+  /* ---- the editor ---- */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; height: 446px; }
+  .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .col h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .menu { flex: 0 1 auto; min-height: 60px; overflow-y: auto; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .menu:empty::before { content: 'Nothing in the menu yet. Add commands from the list.'; display: block; padding: 16px 12px; color: var(--text-muted); }
+  .e { position: relative; display: flex; align-items: center; gap: 8px; min-height: 36px; padding-right: 2px; border-radius: var(--r-md); } .e:hover { background: var(--wash-1); } .e.is-in { margin-left: 28px; } .e.is-moving { background: var(--wash-accent); }
+  .e > .ui-icon { flex: none; } .e .nm { flex: 1; min-width: 0; } .e hr { flex: 1; height: 0; border: 0; border-top: 1px solid var(--line-press); margin: 0; }
+  .e .ui-input { flex: 1; min-width: 0; font-weight: var(--fw-medium); }
+  .grip { flex: none; display: grid; place-items: center; width: 24px; height: 32px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: grab; touch-action: none; } .grip:focus-visible { outline: 2px solid var(--accent); }
+  .two { user-select: none; -webkit-user-select: none; } .two input { user-select: text; -webkit-user-select: text; }
+  .is-drag, .is-drag * { cursor: grabbing !important; }
+  .line { position: absolute; z-index: 2; left: 0; right: 0; height: 2px; border-radius: 1px; background: var(--accent); pointer-events: none; }
+  .ghost { position: fixed; z-index: 9; top: 0; left: 0; display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); pointer-events: none; margin: 0; border: 0; color: var(--text); }
+  .extra { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0 -8px; }
+  .cmds { flex: 1; min-height: 0; overflow-y: auto; margin: 8px 0 0; padding: 0; list-style: none; }
+  .c { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .c:hover { background: var(--wash-1); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .c > span:first-of-type { flex: 1; min-width: 0; } .c .ui-icon { flex: none; } .c[aria-pressed="true"] { color: var(--text-muted); } .c[aria-pressed="true"] > .ui-icon:last-child { color: var(--accent); }
+  @media (max-width: 640px) { main { padding: 8px 16px 88px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; height: auto; } .menu, .cmds { overflow: visible; } .e, .c { min-height: 48px; } .grip { width: 40px; height: 44px; } .e .ui-btn--icon { min-width: 44px; min-height: 44px; } #edit .ui-dialog__foot { flex-wrap: wrap; } #edit .ui-dialog__foot .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Invoices</h1>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow">
+    <thead><tr><th>Customer</th><th>Invoice</th><th>Due</th><th class="is-num">Amount</th><th>Status</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody></tbody>
+  </table></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="act" popover></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="edit" data-ui-strict aria-labelledby="edit-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edit-t" tabindex="-1" autofocus style="outline:0">Edit the invoice menu</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close without saving"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="two">
+    <section class="col"><h3 id="in-t">In your menu</h3><ul class="menu" id="list" aria-labelledby="in-t"></ul><div class="extra"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="folder"><i data-ui-icon="folder-plus sm"></i>New folder</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="divider"><i data-ui-icon="minus sm"></i>Divider</button></div><p class="ui-help" id="long" hidden>A long menu is slow to read. Put what you use less in a folder.</p></section>
+    <section class="col"><h3 id="all-t">All commands</h3><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a command" aria-label="Find a command"></div><ul class="cmds" id="cmds" aria-labelledby="all-t"></ul><p class="ui-muted" id="none" hidden></p></section>
+  </div></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--ghost is-start" id="reset">Restore default</button><button type="button" class="ui-btn" data-ui-close>Cancel</button><button type="button" class="ui-btn ui-btn--primary" data-ui-close="save">Save menu</button></div>
+</dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  /* ---- The same invoices in every option ---- */
+  const STATUS = { draft: 'Draft', sent: 'Sent', overdue: 'Overdue', paid: 'Paid', void: 'Void' };
+  const INVOICES = [
+    { no: 'INV-2046', who: 'Harbour Bakery', total: 1240, due: '14 Dec', status: 'overdue' }, { no: 'INV-2047', who: 'Bellbird Primary School', total: 3885.5, due: '8 Jan', status: 'sent' },
+    { no: 'INV-2048', who: 'Juniper Hotels, Western Region Head Office', total: 12460, due: '15 Jan', status: 'draft' }, { no: 'INV-2049', who: 'Cooper & Lane Architects', total: 640, due: '21 Dec', status: 'paid' },
+    { no: 'INV-2050', who: 'Meridian Health Clinic', total: 2118.75, due: '19 Dec', status: 'overdue' }, { no: 'INV-2051', who: 'Tilley Plumbing', total: 385, due: '22 Jan', status: 'sent' }];
+  /* id: [name, icon, what is said afterwards, other words for the search] */
+  const CMD = { remind: ['Send reminder', 'mail', 'Reminder emailed', 'email chase late'], paid: ['Mark as paid', 'check-circle', '', 'payment'], part: ['Record part payment', 'cash', 'A payment opens', 'deposit money'], edit: ['Edit', 'edit', 'The invoice opens to edit', 'change'], due: ['Change due date', 'calendar', 'The due date opens', 'later extend'], copy: ['Duplicate', 'copy', 'Copied as a draft', 'copy again'], pdf: ['Download PDF', 'download', 'The PDF is downloading', 'save file'], print: ['Print', 'printer', 'The print window opens', 'paper'], link: ['Copy link', 'link', 'Link copied', 'share url'], number: ['Copy invoice number', 'hash', 'Number copied', 'reference'], books: ['Email to accountant', 'send', 'Emailed to your accountant', 'bookkeeper'], note: ['Add a note', 'chat', 'A note opens', 'comment'], customer: ['Open customer', 'user', 'The customer opens', 'client contact'], csv: ['Export as CSV', 'table', 'The CSV is downloading', 'excel spreadsheet'], history: ['Show history', 'history', 'The history opens', 'log changes'], void: ['Void', 'x-circle', '', 'cancel delete'] };
+  let uid = 0; const cmd = (id) => ({ u: ++uid, id }), sep = () => ({ u: ++uid, sep: true }), fold = (name, ids) => ({ u: ++uid, name, items: ids.map(cmd) });
+  const standard = () => [cmd('remind'), cmd('paid'), cmd('edit'), cmd('copy'), cmd('pdf'), sep(), cmd('void')];
+  let saved = ui.state === 'empty' ? [] : [cmd('paid'), cmd('part'), cmd('number'), fold('Send', ['remind', 'books']), sep(), cmd('pdf'), cmd('print')], draft = [];
+  const clone = (l) => l.map((x) => ({ ...x, ...(x.items ? { items: clone(x.items) } : {}) })), shape = (l) => JSON.stringify(l, (k, v) => (k === 'u' ? undefined : v));
+
+  /* ---- The menu in use ---- */
+  const small = matchMedia('(max-width: 640px)'), act = $('#act'); let on = INVOICES[0];
+  const why = (k, s) => ({ paid: { remind: 'It is paid already', paid: 'It is paid already', part: 'It is paid already', edit: 'Paid invoices are locked', due: 'Paid invoices are locked', void: 'Refund the payment first' }, draft: { remind: 'It has not been sent', paid: 'It has not been sent' } })[s]?.[k];
+  const item = (x) => { const [name, icon] = CMD[x.id], off = why(x.id, on.status); return `<button type="button" class="ui-menu__item${x.id === 'void' && !off ? ' ui-menu__item--danger' : ''}" data-do="${x.id}"${off ? ' aria-disabled="true"' : ''}>${ui.icon(icon)}${off ? `<span class="ui-two ui-two--wrap"><span>${name}</span><small>${off}</small></span>` : `<span>${name}</span>`}</button>`; };
+  function fill() {
+    const line = '<div class="ui-menu__sep"></div>'; act.setAttribute('aria-label', `Actions for ${on.no}`);
+    const rows = saved.filter((x) => !x.items || x.items.length).map((x) => x.sep ? line : !x.items ? item(x) : small.matches ? `<div class="ui-menu__label">${esc(x.name)}</div>${x.items.map(item).join('')}${line}` : `<button type="button" class="ui-menu__item" data-ui-menu="f${x.u}">${ui.icon('folder')}<span>${esc(x.name)}</span></button><div class="ui-menu" id="f${x.u}" popover aria-label="${esc(x.name)}">${x.items.map(item).join('')}</div>`);
+    if (rows.length) rows.push(line); // a divider at the start, at the end or next to another one is not drawn
+    act.innerHTML = `<div class="ui-menu__label for">${on.no}, ${esc(on.who)}</div>` + rows.join('').replaceAll(line + line, line).replaceAll(line + line, line).replace(new RegExp('^' + line), '') + `<button type="button" class="ui-menu__item" id="change">${ui.icon('settings')}<span>Edit this menu</span></button>`;
+  }
+  const table = () => { $('tbody').innerHTML = INVOICES.map((i, n) => `<tr data-n="${n}" data-ui-context="act"><td data-m="title">${esc(i.who)}</td><td class="ui-num" data-m="meta">${i.no}</td><td class="ui-num">${i.due}</td><td class="is-num" data-m="end">${ui.money(i.total)}</td><td data-m="status"><span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span></td><td class="dots" data-m="meta-end"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="act" data-ui-align="end" aria-label="Actions for ${i.no}">${ui.icon('more')}</button></td></tr>`).join(''); };
+  table();
+  for (const t of ['click', 'contextmenu', 'keydown']) document.addEventListener(t, (e) => { const r = e.target.closest('tbody tr'); if (!r || (t !== 'contextmenu' && !e.target.closest('.dots button')) || act.matches(':popover-open')) return; on = INVOICES[r.dataset.n]; fill(); }, true);
+  const dots = () => $(`tr[data-n="${INVOICES.indexOf(on)}"] .dots button`);
+  act.addEventListener('click', (e) => {
+    if (e.target.closest('#change')) return setTimeout(() => edit());
+    const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled')) return; const k = b.dataset.do, i = on;
+    if (k !== 'paid' && k !== 'void') return ui.toast(`${CMD[k][2]}: ${i.no}`);
+    const was = i.status, set = (s) => { i.status = s; table(); on = i; dots().focus({ focusVisible: false }); };
+    setTimeout(() => { set(k); ui.toast(`${i.no} ${k === 'paid' ? 'marked as paid' : 'voided'}`, { action: 'Undo', onAction: () => set(was) }); });
+  });
+
+  /* ---- The editor. It works on a copy, so the menu changes only with Save. ---- */
+  const list = $('#list'), box = $('#edit');
+  const flat = () => draft.flatMap((x) => [{ x, home: null }, ...(x.items ?? []).map((y) => ({ x: y, home: x }))]), find = (u) => flat().find((r) => r.x.u === +u);
+  const title = (x) => (x.sep ? 'Divider' : x.items ? `Folder ${x.name}` : CMD[x.id][0]);
+  function draw(focus) {
+    const rows = flat(), had = new Set(rows.map((r) => r.x.id));
+    list.innerHTML = rows.map(({ x, home }) => `<li class="e${home ? ' is-in' : ''}" data-u="${x.u}"><button type="button" class="grip" aria-label="Move ${esc(title(x))}" aria-description="Up and down arrow keys move it">${ui.icon('grip', 'sm')}</button>${x.sep ? '<hr>' : x.items ? `${ui.icon('folder')}<input class="ui-input ui-input--sm" value="${esc(x.name)}" aria-label="Name of the folder" maxlength="30">` : `${ui.icon(CMD[x.id][1])}<span class="nm">${CMD[x.id][0]}</span>`}<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-out aria-label="Take out ${esc(title(x))}">${ui.icon('x', 'sm')}</button></li>`).join('');
+    $('#cmds').innerHTML = Object.entries(CMD).map(([id, c]) => `<li${ui.matches(`${c[0]} ${c[3]}`, $('#find').value) ? '' : ' hidden'}><button type="button" class="c" data-c="${id}" aria-pressed="${had.has(id)}">${ui.icon(c[1])}<span>${c[0]}</span>${had.has(id) ? '<span class="ui-small">In your menu</span>' : ''}${ui.icon(had.has(id) ? 'check' : 'plus', 'sm')}</button></li>`).join('');
+    const any = !!$('#cmds li:not([hidden])'); $('#none').hidden = any; $('#none').textContent = any ? '' : `No command for \u201c${$('#find').value.trim()}\u201d`;
+    $('#long').hidden = draft.filter((x) => !x.sep).length <= 9; $('#reset').setAttribute('aria-disabled', shape(draft) === shape(standard()));
+    if (focus) $(focus, box)?.focus();
+  }
+  const place = (x, home, before) => { const l = home ? home.items : draft, i = before ? l.indexOf(before) : l.length; l.splice(i < 0 ? l.length : i, 0, x); };
+  const take = ({ x, home }) => { const l = home ? home.items : draft; l.splice(l.indexOf(x), 1); };
+  const tell = (u) => { const { x, home } = find(u), l = home ? home.items : draft; ui.say(`${title(x)}, ${l.indexOf(x) + 1} of ${l.length}${home ? ` in ${home.name}` : ''}`); };
+  function step(r, d) { // one place up or down; a command goes into a folder that is in its way, and out at the other end
+    const { x, home } = r, l = home ? home.items : draft, i = l.indexOf(x), next = l[i + d];
+    if (!next && !home) return;
+    take(r);
+    if (!next) draft.splice(draft.indexOf(home) + (d > 0 ? 1 : 0), 0, x); else if (next.items && x.id) next.items.splice(d > 0 ? 0 : next.items.length, 0, x); else l.splice(i + d, 0, x);
+    draw(`[data-u="${x.u}"] .grip`); $(`[data-u="${x.u}"]`).scrollIntoView({ block: 'nearest' }); tell(x.u);
+  }
+  function out(r) { const l = $$('.e', list), i = l.findIndex((e) => +e.dataset.u === r.x.u), after = l[i + 1] ?? l[i - 1]; const at = draft.indexOf(r.x); take(r); if (r.x.items) draft.splice(at, 0, ...r.x.items); /* what was in a folder stays in the menu */ draw(after && r.x.u !== +after.dataset.u ? `[data-u="${after.dataset.u}"] [data-out]` : '#folder'); ui.say(`${title(r.x)} taken out`); }
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-out]'); if (b) out(find(b.closest('.e').dataset.u)); });
+  list.addEventListener('keydown', (e) => { const g = e.target.closest('.grip'), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (g && d) { e.preventDefault(); step(find(g.closest('.e').dataset.u), d); } if (g && /^(Delete|Backspace)$/.test(e.key)) { e.preventDefault(); out(find(g.closest('.e').dataset.u)); } if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); $('.grip', e.target.closest('.e')).focus(); } });
+  list.addEventListener('input', (e) => { find(e.target.closest('.e').dataset.u).x.name = e.target.value; });
+  list.addEventListener('focusout', (e) => { if (!e.target.matches('input') || e.target.value.trim()) return; const r = find(e.target.closest('.e')?.dataset.u); if (r) { r.x.name = 'Folder'; e.target.value = 'Folder'; } });
+  let dragged = false;
+  $('#cmds').addEventListener('click', (e) => { const b = e.target.closest('.c'); if (!b) return; if (dragged) { dragged = false; return; } const id = b.dataset.c, r = flat().find((y) => y.x.id === id); if (r) take(r); else draft.push(cmd(id)); draw(`[data-c="${id}"]`); if (!r) list.scrollTop = list.scrollHeight; ui.say(`${CMD[id][0]} ${r ? 'taken out' : 'added at the end'}`); });
+  $('#find').addEventListener('input', () => draw());
+  $('#folder').onclick = () => { const f = fold('New folder', []); draft.push(f); draw(`[data-u="${f.u}"] input`); $(`[data-u="${f.u}"] input`).select(); };
+  $('#divider').onclick = () => { draft.push(sep()); draw(); list.scrollTop = list.scrollHeight; ui.say('Divider added at the end'); };
+  $('#reset').onclick = () => { if ($('#reset').getAttribute('aria-disabled') === 'true') return; const was = draft; draft = standard(); draw(); ui.toast('This is the default menu again', { action: 'Undo', onAction: () => { draft = was; draw(); } }); };
+  function edit(from) { draft = from ?? clone(saved); $('#find').value = ''; draw(); box.returnValue = ''; ui.open(box, dots()); }
+  box.addEventListener('close', () => {
+    if (shape(draft) === shape(saved)) return; const was = saved, now = draft;
+    if (box.returnValue === 'save') { saved = clone(draft); ui.toast('Menu saved', { action: 'Undo', onAction: () => { saved = was; ui.say('The menu is as it was'); } }); }
+    else ui.toast('Your changes to the menu were not saved', { action: 'Go back', onAction: () => edit(now) });
+  });
+
+  /* ---- Dragging, inside the list and from the commands into it ---- */
+  const line = Object.assign(document.createElement('div'), { className: 'line' });
+  function target(x, y, what) { // where it would go: into which folder, and in front of what
+    const rows = $$('.e', list), r = flat(), i = rows.filter((e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2 < y; }).length, prev = r[i - 1], next = r[i], deep = x > list.getBoundingClientRect().left + 56;
+    let home = prev?.x.items ? prev.x : prev?.home ?? null; if (home && next?.home !== home && !deep && prev.x !== home) home = null; if (home && prev.x === home && !home.items.length && !deep) home = null;
+    let k = i; if (home && !what.id) { home = null; while (r[k]?.home) k++; } // a folder and a divider stay on the first level
+    return { home, before: home ? (next?.home === home ? next.x : null) : r[k]?.x ?? null, k, rows };
+  }
+  function drag(e, what, from) {
+    const x0 = e.clientX, y0 = e.clientY; let ghost, to, off;
+    const move = (m) => {
+      if (!ghost) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 5) return; ghost = Object.assign(document.createElement('div'), { className: 'ghost', innerHTML: `${ui.icon(what.sep ? 'minus' : what.items ? 'folder' : CMD[what.id][1])}<span>${esc(title(what))}</span>` }); box.append(ghost); off = ghost.getBoundingClientRect(); /* the dialog may be what fixed counts from */ box.classList.add('is-drag'); $(`[data-u="${what.u}"]`)?.classList.add('is-moving'); }
+      const b = list.getBoundingClientRect(), over = m.clientX > b.left - 24 && m.clientX < b.right + 24 && m.clientY > b.top - 40 && m.clientY < b.bottom + 40; ghost.style.translate = `${m.clientX + 12 - off.left}px ${m.clientY - 16 - off.top}px`;
+      if (m.clientY < b.top + 24) list.scrollTop -= 8; else if (m.clientY > b.bottom - 24) list.scrollTop += 8;
+      to = over ? target(m.clientX, m.clientY, what) : null; if (!to) return line.remove();
+      const row = to.rows[to.k], last = to.rows.at(-1); list.style.position = 'relative'; list.append(line); line.style.top = `${row ? row.offsetTop - 1 : last ? last.offsetTop + last.offsetHeight : 4}px`; line.style.left = to.home ? '32px' : '4px';
+    };
+    const end = (u) => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc_, true); line.remove(); ghost?.remove(); box.classList.remove('is-drag'); if (!ghost) return;
+      if (!from) { dragged = true; setTimeout(() => { dragged = false; }); }
+      if (u.type !== 'pointerup' || !to) return draw(); if (to.before === what || to.home === what) return draw();
+      if (from) take(find(what.u)); place(what, to.home, to.before); draw(`[data-u="${what.u}"] .grip`); tell(what.u);
+    };
+    const esc_ = (k) => { if (k.key === 'Escape') { k.preventDefault(); k.stopPropagation(); end(k); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc_, true);
+  }
+  list.addEventListener('pointerdown', (e) => { const row = e.target.closest('.e'); if (!row || e.button || e.target.closest('input, [data-out]') || (e.pointerType !== 'mouse' && !e.target.closest('.grip'))) return; if (e.pointerType === 'mouse' && !e.target.closest('.grip')) e.preventDefault(); drag(e, find(row.dataset.u).x, true); });
+  $('#cmds').addEventListener('pointerdown', (e) => { const b = e.target.closest('.c'); if (b && !e.button && e.pointerType === 'mouse' && b.getAttribute('aria-pressed') === 'false') drag(e, cmd(b.dataset.c), false); });
+  document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('.ui-menu[popover] .ui-menu__item'); if (i && i !== document.activeElement && i.closest('.ui-menu').matches(':popover-open')) i.focus({ preventScroll: true, focusVisible: false }); });
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    if (ui.state === 'in-use') { on = INVOICES[0]; dots().click(); if (!small.matches) setTimeout(() => $('#act [data-ui-menu]').click(), 60); }
+    else { edit(); if (ui.state === 'searching') { $('#find').value = 'copy'; draw(); $('#find').focus({ focusVisible: false }); } }
+  }));
+})();
+</script>
+</body>
+</html>

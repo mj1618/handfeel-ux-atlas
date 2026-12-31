@@ -3,7 +3,7 @@
 
 Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Bulk work on records that people have in a list: sending invoices, getting prices, filling a column, printing labels.
@@ -102,6 +102,7 @@ Each row is a card: name and amount, below it the state with its button. The hea
 - [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md): The result counts what worked, then lists what failed, by cause, to fix and resend.
 - [Order list with progress bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
+- Alternative to [Loading overlay on a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/cover-over-the-table.md) in Loading states: A pale cover locks the rows, and a box on it says what runs and how far.
 - Alternative to [Many files at once (batch converter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/batch-converter.md) in Free tool pages: Drop a pile of files; each has its own row, its own state and its own download.
 
 ## Tested by agents, not by people

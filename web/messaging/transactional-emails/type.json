@@ -3,7 +3,7 @@
   "name": "Transactional emails",
   "section": "messaging",
   "job": "Tell one person by email what happened to their thing, and let them act or stop worrying.",
-  "summary": "Resets, receipts, codes, order news, warnings, renewals, price changes, tasks, replies, approvals and digests.",
+  "summary": "Resets, receipts, codes, order news, staff notes, warnings, renewals, new prices, tasks, replies, approvals, digests.",
   "usefulness": 80,
   "aka": [
     "system emails",
@@ -52,7 +52,13 @@
     "price change email",
     "price change notice",
     "new prices email",
-    "price update email"
+    "price update email",
+    "order comment email",
+    "staff message email",
+    "custom message in email template",
+    "message to customer about order",
+    "order note to customer",
+    "email customer from order"
   ],
   "tags": [
     "email",
@@ -61,7 +67,9 @@
     "receipts",
     "reminders",
     "dark mode",
-    "plain text"
+    "plain text",
+    "staff",
+    "order"
   ],
   "decide": [
     {
@@ -123,6 +131,11 @@
       "if": "You want an answer, or you made a mistake",
       "use": "personal-email",
       "because": "People reply to people. It needs somebody who reads the replies."
+    },
+    {
+      "if": "Staff need to tell one customer something about one order",
+      "use": "your-words-in-the-template",
+      "because": "Two typed lines arrive in the shop's look, with the order's facts already there."
     }
   ],
   "compare": {
@@ -217,6 +230,13 @@
         "30 to 60 days before",
         "When the new price starts",
         "Medium: each person’s own sum"
+      ],
+      "your-words-in-the-template": [
+        "Read a note, perhaps reply",
+        "Yes",
+        "When staff press Send",
+        "Slowly",
+        "Medium: template, replies to orders"
       ]
     }
   },
@@ -268,7 +288,9 @@
     "extra-checks",
     "support-inboxes",
     "subscription-changes",
-    "price-displays"
+    "price-displays",
+    "order-handling",
+    "message-composers"
   ],
   "sources": [
     {
@@ -480,6 +502,15 @@
       "publisher": "Google",
       "howUsed": "30 or 60 days of notice by country; some rises need a yes, and without it the subscription ends",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Order comments",
+      "url": "https://docs.snipcart.com/v3/email-templates/order-comments",
+      "publisher": "Snipcart",
+      "product": "Snipcart",
+      "howUsed": "A comment typed on the order is put into the email template together with the order, and the customer can reply. Basis for your-words-in-the-template.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1737,6 +1768,114 @@
       "width": "container",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "your-words-in-the-template",
+      "name": "Your words in the shop's email",
+      "usefulness": 55,
+      "origin": "sourced",
+      "idea": "Staff type a few lines on the order, and they go out inside the shop's usual email.",
+      "bestFor": "A note about one order: a second box, a replaced item, a question about the delivery.",
+      "avoidWhen": "The same thing goes to many people: write a template. Or it is a long talk with one person: use the support inbox.",
+      "tradeoffs": {
+        "gains": [
+          "The customer sees at once which shop and which order it is about",
+          "Staff write two lines, not a whole email",
+          "What was written stays with the order, for whoever looks next"
+        ],
+        "costs": [
+          "Staff can write anything, mistakes too",
+          "Replies need somebody who reads them",
+          "A branded email looks less personal than a plain one"
+        ]
+      },
+      "seenIn": [
+        "Snipcart"
+      ],
+      "spec": {
+        "anatomy": [
+          "On the order: a text field, ready texts, Send email",
+          "Beside it: the email as the customer gets it, with subject, sender and address",
+          "In the email: logo, heading, greeting, the staff's words in a block of their own, the name of who wrote, facts of the order, one button, footer",
+          "Below the field: what happened on this order. The message joins it"
+        ],
+        "flow": [
+          "Open the order and type, or choose a ready text and change it",
+          "See the words appear in the email",
+          "Send. Ten seconds to undo",
+          "The answer comes back to the same order"
+        ],
+        "behaviour": [
+          "The words go into one place of the template. Nothing else can be changed here",
+          "Greeting, name of the writer and order facts are filled in, so staff do not type them",
+          "An empty line starts a new paragraph. Anything that looks like code is shown as text",
+          "A ready text is added below what is already typed, never over it",
+          "Sending with nothing written marks the field and sends nothing",
+          "Undo brings the words back into the field",
+          "Replies go to the person who wrote, and show on the order"
+        ],
+        "states": [
+          "Written, with the email beside it",
+          "Empty: a dashed place shows where the words go",
+          "Too long",
+          "Sent",
+          "Answered",
+          "Plain text"
+        ],
+        "keyboard": [
+          "Ctrl or Cmd + Enter in the field: send",
+          "Arrow keys and Enter: choose a ready text"
+        ],
+        "phone": "Two views, Your words and The email. Send sits right under the field. The email itself is one column with a wide button.",
+        "a11y": [
+          "The field has a label with the customer's name, and its help says what is added",
+          "After sending, focus goes to \"Sent to Dana\"",
+          "In the email the words are text, never a picture, and the reading order is the order on the page"
+        ],
+        "copy": [
+          "Under the field: \"Greeting, your name and the order are added.\"",
+          "Subject with the number: \"A message about your order 20418\"",
+          "At the end of the email: \"Reply to this email and Ngaire gets it.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "notification-centres-on-phone",
+          "how": "The shop's app shows the first line of the words, and opens the order"
+        },
+        {
+          "formFactor": "text message",
+          "ref": "",
+          "how": "The words alone, with the shop's name in front and a link to the order"
+        },
+        {
+          "formFactor": "web page",
+          "ref": "customer-account-pages",
+          "how": "The same words on the order's page, so they are found without the email"
+        }
+      ],
+      "alternatives": [
+        "personal-email",
+        "order-status-email",
+        "comment-email-with-reply",
+        "order-handling/order-detail-page"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "too-long",
+        "sent",
+        "answered",
+        "plain-text"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "booking",
+        "support"
       ]
     },
     {

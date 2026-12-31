@@ -3,8 +3,8 @@
 
 Take something back and return the right amount of money.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: refund form, refund dialog, partial refund, return request, returns portal, RMA, exchange, store credit, return label, returns processing, credit note, refund status, refund tracker, where is my refund.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: returns-refunds/return-without-an-account, returns-refunds/part-refund-the-buyer-accepts.
+9 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: refund form, refund dialog, partial refund, return request, returns portal, RMA, exchange, store credit, return label, returns processing, credit note, refund status, refund tracker, where is my refund, guest return, return without login, order lookup, withdrawal request, right of withdrawal form, partial refund offer, refund proposal, return by order number and email, settlement offer.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If some requests need a person to say yes or no: **Return request review** (`return-request-review`). Clear cases go through in one press, and only the exceptions are read.
 - If goods must be looked at before the money goes back: **Return inspection** (`return-inspection`). What was found decides the refund and the shelf, with a photo as proof.
 - If customers write to ask where their refund is: **Refund status tracker** (`refund-status-tracker`). The last day, the card and the next step are on one page, and after that day the bank reference.
+- If most people buy as guests, or the law asks for an easy way to withdraw: **Return without an account** (`return-without-an-account`). The order email is all they need, and they leave with a number.
+- If the buyer may keep a faulty thing for less, but has to agree: **Partial refund offer** (`part-refund-the-buyer-accepts`). The offer has an end date, and money moves only after a yes.
 
 ## Compare
 
@@ -24,10 +26,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Item-by-item refund | Shop staff | The items of one order | Yes, per item | Goods with quantities and discounts | Good, long page | Medium: tax and discounts |
 | Self-service return request | The customer | Their own order | Reserves the new item | Many ordinary returns | Made for it | High: rules, labels, tracking |
 | Refund by amount | Staff, finance | A sum of money | No | Goodwill, services, bookings | Very good, one screen | Low |
+| Return without an account | The customer, as a guest | Order number and email | No | Guests, legal withdrawal | Very good, two fields | Medium: lookup, emails |
 | Refund status tracker | The customer, and support | A refund that was decided | No | The wait for the money | Very good, steps stack | Medium: payment service events |
 | Refund, exchange or store credit | Staff with the customer | One item that goes back | Reserves the new item | Keeping the sale | Good, cards stack | Medium: live stock |
 | Return request review | One person, daily | A list of requests | No | Exceptions to the rules | Good, one at a time | Medium: rules and emails |
 | Return inspection | Returns desk | The parcel on the table | Yes: shelf, outlet, bin | Goods that can be worn or broken | Good, with the camera | Medium: photos, stock |
+| Partial refund offer | Seller, then the buyer | An amount both agree on | No | Small faults, late work | Very good, two buttons | Medium: two sides, end date |
 
 ## Options
 
@@ -46,25 +50,35 @@ The customer picks items, a reason and what they want, and gets a return code at
 Type an amount or pick a common one, give a reason, and see what you keep. Best for: Goodwill, price corrections, services, bookings and subscriptions: money goes back, goods do not. Avoid when: Goods come back. Then stock, tax and discounts have to be right per item. In the test: One calm box: a large number, what she gets and what you keep, and nothing else to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-by-amount.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-by-amount-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/refund-by-amount.html)
 
-### 4. Refund status tracker (`refund-status-tracker`)
+### 4. Return without an account (`return-without-an-account`)
+
+Order number and email open the return. No sign-in, and a return number at the end. Best for: Shops where most people buy as guests, and shops that must offer a simple way to withdraw from a sale. Avoid when: Everybody has an account and is signed in: start from the order, see self-service-return-request. That one also offers exchanges and credit, and prints the label at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-without-an-account.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-without-an-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-without-an-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/return-without-an-account.html)
+
+### 5. Refund status tracker (`refund-status-tracker`)
 
 Shows the amount, the card it goes to, the step it is at and the last day it should arrive. Best for: Shops, travel and bookings that refund to cards, where the money takes days and people write to ask. Avoid when: The money is there at once, such as store credit or a gift card. A receipt says enough. In the test: Calm. The first two lines answer the question, and a date says how long to wait.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-status-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-status-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-status-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/refund-status-tracker.html)
 
-### 5. Refund, exchange or store credit (`refund-exchange-or-store-credit`)
+### 6. Refund, exchange or store credit (`refund-exchange-or-store-credit`)
 
 Three cards side by side show what each way out gives, when, and what it costs. Best for: Staff on the phone, in chat or at a counter, who want to keep the sale without pushing. Avoid when: Only money is allowed, by law or by your terms, or nothing similar is in stock. In the test: Three fair offers on one table, and a sentence you can read aloud while you look at them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/refund-exchange-or-store-credit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/refund-exchange-or-store-credit.html)
 
-### 6. Return request review (`return-request-review`)
+### 7. Return request review (`return-request-review`)
 
 Requests that fit your rules are approved together; the rest you decide one by one. Best for: Shops where customers may ask for exceptions: late, final sale, faulty, or many returns. Avoid when: Every return inside the rules is accepted without a look. Then approve them by rule and skip the screen. In the test: A short pile that gets shorter: read, answer, and the next one is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-request-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-request-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-request-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/return-request-review.html)
 
-### 7. Return inspection (`return-inspection`)
+### 8. Return inspection (`return-inspection`)
 
 Check each item as it arrives. Its condition sets the refund and the shelf. Best for: A returns desk or stock room where parcels are opened and somebody decides what they are worth. Avoid when: The money goes back before the goods, or things are too cheap to be worth a look. In the test: Quick work at a bench: look at the thing, press one word, and the next one is waiting.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-inspection.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-inspection.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/return-inspection-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/return-inspection.html)
+
+### 9. Partial refund offer (`part-refund-the-buyer-accepts`)
+
+You offer part of the money. It is paid only when the buyer accepts. Best for: Small faults and late work, where the buyer might keep the goods for less: marketplaces, freelance jobs, furniture. Avoid when: You have decided to give the money anyway: refund-by-amount pays at once. To answer many requests a day, return-request-review has the same offer as one of its answers.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/part-refund-the-buyer-accepts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/part-refund-the-buyer-accepts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/previews/part-refund-the-buyer-accepts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/returns-refunds/part-refund-the-buyer-accepts.html)
 
 ## Pitfalls
 
@@ -79,6 +93,8 @@ Check each item as it arrives. Its condition sets the refund and the shelf. Best
 - Putting worn or broken goods back on sale because the restock box was ticked by default.
 - A refund to a closed card that fails silently. Say that no money has arrived and offer another way.
 - An empty field where the bank reference should be. It can come 7 working days later, so say when, and what to do until then.
+- Telling a stranger that the number is right but the email is wrong. Say only that the two do not belong together.
+- Paying a part refund before the customer agreed. Many see it as a first step, not as the end.
 
 ## Test results
 
@@ -114,6 +130,6 @@ Goals:
 
 ## Often used with it
 
-[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md)
+[Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=returns-refunds. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.json

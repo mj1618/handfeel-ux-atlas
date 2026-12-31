@@ -3,7 +3,7 @@
 
 Run 10 first, look at the results, then run the other 1,240 or change something.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns.

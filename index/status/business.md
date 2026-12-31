@@ -5,12 +5,12 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | Record header `record-header` | section | 76 | reviewed | `record-pages` `page-headers` | 2 of 2 | Name, state and actions of one item |
-| Invoice editor `invoice-editor` | screen | 74 | reviewed | `invoice-editors` | 6 of 7 | Lines, tax and terms to send |
+| Invoice editor `invoice-editor` | screen | 74 | reviewed | `invoice-editors` | 7 of 7 | Lines, tax and terms to send |
 | Help centre `help-centre` | page | 72 | reviewed | `help-centres` | 9 of 10 | The place to search and browse all answers |
 | Invoice `invoice` | component | 72 | reviewed | `printed-documents` | 1 of 5 | What is owed, for what, by when |
 | Customer profile `customer-profile` | page | 69 | reviewed | `customer-profiles` `crm-screen` | 8 of 8 | Facts, talks and deals of one person |
 | Pay an invoice online `pay-an-invoice-online` | page | 68 | reviewed | `pay-invoice-pages` | 7 of 7 | Client sees the bill and pays |
-| Invoice list `invoice-list` | page | 67 | reviewed | `accounting-screen` | 1 of 2 | Invoices with state, due date and total |
+| Invoice list `invoice-list` | page | 67 | reviewed | `accounting-screen` | 2 of 2 | Invoices with state, due date and total |
 | Payment reminders `payment-reminders` | component | 65 | reviewed | `getting-paid` | 2 of 4 | Messages before and after the due date |
 | Sales pipeline `sales-pipeline` | screen | 64 | reviewed | `pipelines` | 6 of 6 | Deals by stage |
 | Support inbox `support-inbox` | screen | 64 | reviewed | `support-inboxes` `help-desk-screen` | 7 of 7 | Requests from customers with their state |
@@ -22,7 +22,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Client portal `client-portal` | page | 60 | reviewed | `client-portal-pages` | 6 of 6 | Customers see their own cases and files |
 | Contacts list `contacts-list` | screen | 60 | reviewed | `people-directories` | 0 of 3 | People and companies |
 | Profit and loss report `profit-and-loss-report` | page | 60 | reviewed | `financial-reports` | 2 of 2 | Income and costs over time |
-| Ticket page `ticket-page` | page | 60 | reviewed | `help-desk-screen` | 1 of 2 | Talk with a customer plus facts |
+| Ticket page `ticket-page` | page | 60 | reviewed | `help-desk-screen` `support-inboxes` | 2 of 2 | Talk with a customer plus facts |
 | Leave request `leave-request` | flow | 58 | reviewed | `leave` | 6 of 6 | Ask for days, see what is left |
 | Notes and changes under a record `record-activity` | section | 58 | reviewed | `timelines` `record-pages` | 2 of 2 | Messages, calls and changes about one thing in order |
 | Staff directory `staff-directory` | page | 58 | reviewed | `people-directories` | 5 of 5 | Staff with job, team and state |
@@ -76,14 +76,14 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Budget worksheet `budget-worksheet` | screen | 48 | built | `budgets-forecasts` | 1 of 4 | Accounts by month grid with spread and copy tools |
 | Chart of accounts `chart-of-accounts` | screen | 48 | built | `chart-of-accounts` | 4 of 4 | Every ledger account in a numbered tree with balances and types |
 | Collections worklist `collections-worklist` | screen | 48 | reviewed | `getting-paid` | 1 of 4 | Overdue customers in the order to chase them |
-| Credit note `credit-note` | page | 48 | reviewed | `invoice-editors` `returns-refunds` | 0 of 0 | Lowers or cancels an invoice |
+| Credit note `credit-note` | page | 48 | built | `invoice-editors` `returns-refunds` | 0 of 0 | Lowers or cancels an invoice |
 | Detail sheet of a contact `detail-sheet-of-a-contact` | screen | 48 | reviewed | `customer-profiles` | 2 of 2 | Person's details with call, message and mail |
 | Follow-up reminder `follow-up-reminder` | component | 48 | reviewed | `crm-screen` | 1 of 1 | Next step with a date |
 | Job advert page `job-advert-page` | page | 48 | built | `job-board-pages` | 1 of 1 | What the job is and how to apply |
 | Journey builder `journey-builder` | screen | 48 | built | `journey-builders` | 2 of 2 | Triggers, waits, splits on a canvas |
 | Statement of account `statement-of-account` | screen | 48 | reviewed | `printed-documents` `pay-invoice-pages` | 2 of 2 | Open and paid items with running balance to send |
 | Tax return preparation `tax-return-preparation` | screen | 48 | built | `tax-returns` | 5 of 5 | Official boxes filled from the books, drill in, lodge |
-| Team absence calendar `team-absence-calendar` | screen | 48 | reviewed | `leave` | 2 of 3 | Absences of a team |
+| Team absence calendar `team-absence-calendar` | screen | 48 | reviewed | `leave` | 3 of 3 | Absences of a team |
 | Test result explained `test-result-explained` | page | 48 | reviewed | `health-record-pages` | 1 of 1 | One result, what is normal and what next |
 | Medicine reminder and schedule `medicine-reminder-and-schedule` | component | 47 | built | `medicine-reminder` | 0 of 6 | Tells which medicine now, and records taken, skipped or later |
 | Notes on a record `notes-on-a-record` | component | 47 | reviewed | `timelines` | 1 of 3 | Adds and tags notes on a record |
@@ -372,7 +372,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Bed board `bed-board` | screen | 31 | mapped |  | 0 of 6 | All beds with who is in them, cleaning state and expected discharge |
 | Car value estimate `car-value-estimate` | flow | 31 | mapped |  | 0 of 0 | What your car is worth, from plate and state |
 | Carrier rate comparison `carrier-rate-comparison` | component | 31 | mapped |  | 0 of 1 | Carriers by price, time and score |
-| Case list page `case-list-page` | screen | 31 | reviewed | `triage-queues` | 0 of 0 | My cases, filters, due badge |
+| Case list page `case-list-page` | screen | 31 | built | `triage-queues` | 0 of 0 | My cases, filters, due badge |
 | Case page for caseworkers `case-page-for-caseworkers` | layout | 31 | mapped |  | 0 of 0 | Summary, tabs, timeline, actions |
 | Cash out a balance `cash-out-a-balance` | flow | 31 | built | `payouts` | 1 of 3 | Moves app money to a bank account |
 | Citizen account home `citizen-account-home` | page | 31 | mapped |  | 0 of 0 | Letters, claims, payments, details |
@@ -1205,7 +1205,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Gains and losses for tax `realised-gains-report` | screen | 20 | mapped |  | 0 of 3 | What was sold in a tax year, cost, gain, short or long held |
 | Get a sent transfer back `recall-bank-transfer` | flow | 20 | mapped |  | 0 of 4 | Money went to the wrong place: cancel if still possible, else ask for its return |
 | Recurring investment `recurring-investment` | flow | 20 | mapped |  | 0 of 2 | Sum, day, mix |
-| Refund tracker `refund-tracker` | screen | 20 | reviewed | `returns-refunds` | 0 of 0 | Three steps with date |
+| Refund tracker `refund-tracker` | screen | 20 | built | `returns-refunds` | 0 of 0 | Three steps with date |
 | Report an outage `report-an-outage` | flow | 20 | mapped |  | 0 of 4 | Address, whole street or only you, updates |
 | Deposit a work in a repository `repository-deposit` | flow | 20 | mapped |  | 0 of 2 | Files, version, authors, licence and embargo, then a lasting address |
 | Retirement saving choice `retirement-saving-choice` | screen | 20 | mapped |  | 0 of 0 | Percent, match, end sum |

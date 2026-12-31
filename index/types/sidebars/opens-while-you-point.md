@@ -83,3 +83,4 @@ No strip and no resting: a Menu button in the top bar opens a drawer with all wo
 - [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/folds-to-icons.md): One click shrinks the menu to icons. Hover an icon to see its name.
 - [Grouped sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/grouped-list.md): Every page in a few named groups, always open.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/rail-and-panel.md): A narrow strip picks the area, and a second column lists its pages.
+- Alternative to [Auto-hide panel at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/comes-out-at-the-edge.md) in Properties and side panels: Hidden until the pointer touches the edge of the window. Back on the page, it goes away.

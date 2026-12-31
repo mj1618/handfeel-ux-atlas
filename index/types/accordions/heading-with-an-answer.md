@@ -3,7 +3,7 @@
 
 Each closed row shows its current value; open it to change that value.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: Settings, order details and reviews of given answers: three to eight parts, mostly right already.

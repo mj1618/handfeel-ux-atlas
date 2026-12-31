@@ -3,7 +3,7 @@
  "name": "Subscribe, offer, bid and ask on a product",
  "section": "storefront",
  "job": "Buy in another way than once at the full price, and ask before buying.",
- "summary": "Subscribe or buy once, make an offer, bid in an auction, and questions and answers on a product.",
+ "summary": "Subscribe or buy once, make or send an offer, bid in an auction, and ask questions about a product.",
  "usefulness": 49,
  "aka": [
   "subscribe and save",
@@ -23,7 +23,12 @@
   "clock auction",
   "product q&a",
   "ask a question",
-  "ask the seller"
+  "ask the seller",
+  "offer to likers",
+  "offer to watchers",
+  "send offer to buyers",
+  "private discount",
+  "price drop for people who saved it"
  ],
  "tags": [
   "product page",
@@ -73,6 +78,11 @@
    "if": "Several equal things have to be sold within minutes",
    "use": "falling-price",
    "because": "The first press ends it, so a sale takes seconds."
+  },
+  {
+   "if": "Many people saved a thing and nobody buys it",
+   "use": "lower-price-to-those-who-saved-it",
+   "because": "The seller starts the talk with a price, instead of waiting for an offer."
   }
  ],
  "compare": {
@@ -139,6 +149,13 @@
     "1",
     "No, or set a limit",
     "Fresh goods, many lots"
+   ],
+   "lower-price-to-those-who-saved-it": [
+    "The seller, for a few",
+    "1 to 4 days",
+    "1",
+    "No, the message comes",
+    "Saved often, not sold"
    ]
   }
  },
@@ -161,7 +178,8 @@
   "A running clock with no date and time beside it.",
   "A question field that does not say who answers and when.",
   "Old questions about an earlier version of the thing, still on top.",
-  "A search that finds nothing and leaves people there. Turn the words into a question."
+  "A search that finds nothing and leaves people there. Turn the words into a question.",
+  "A \"private\" lower price sent again every few days. People learn to save and wait."
  ],
  "usedIn": [
   "product-pages",
@@ -176,7 +194,8 @@
   "baskets",
   "countdowns",
   "seller-shop-pages",
-  "related-products"
+  "related-products",
+  "saved-items-pages"
  ],
  "sources": [
   {
@@ -241,6 +260,30 @@
    "publisher": "Wikipedia",
    "howUsed": "The price starts high and falls until somebody takes it. Basis for falling-price.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Offers to buyers",
+   "url": "https://export.ebay.com/en/marketing/promote-listings/offer-buyers",
+   "publisher": "eBay",
+   "howUsed": "People who watch a thing or have it in the basket get a lower price and a message, once per listing, and can answer for a limited time. Basis for lower-price-to-those-who-saved-it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Offers to Buyers and Best Offer",
+   "url": "https://www.ebay.com/sellercenter/growth/seller-hub-discounts/offers-to-buyers-best-offer",
+   "publisher": "eBay",
+   "howUsed": "The same offer can go to future interested buyers by itself, and one page lists, changes and ends offers.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Automatic offers: Poshmark",
+   "url": "https://docs.nifty.ai/automation/automatic-offers/automatic-offers-poshmark",
+   "publisher": "Nifty",
+   "howUsed": "Offers to people who liked a thing need at least 10% off, a cheaper delivery is optional, and they can go out some time after the like.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -591,6 +634,14 @@
     "commerce"
    ],
    "linkedFrom": [
+    {
+     "ref": "returns-refunds/part-refund-the-buyer-accepts",
+     "as": "alternative"
+    },
+    {
+     "ref": "buying-choices/lower-price-to-those-who-saved-it",
+     "as": "alternative"
+    },
     {
      "ref": "buying-choices/sealed-bid",
      "as": "alternative"
@@ -948,7 +999,12 @@
    "apps": [
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "buying-choices/lower-price-to-those-who-saved-it",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/buying-choices/offers-inbox.html",
    "preview": "web/storefront/buying-choices/previews/offers-inbox.jpg",
    "previewSize": [
@@ -956,6 +1012,123 @@
     683
    ],
    "previewPhone": "web/storefront/buying-choices/previews/offers-inbox-phone.jpg"
+  },
+  {
+   "id": "lower-price-to-those-who-saved-it",
+   "name": "Offer to people who saved it",
+   "usefulness": 33,
+   "idea": "The seller sends everyone who saved a thing a lower price, for a few days.",
+   "bestFor": "Single and used things that many people saved and nobody bought",
+   "avoidWhen": "The price is simply too high for everybody: lower it. When buyers already write with their price, take make-an-offer or offers-inbox",
+   "tradeoffs": {
+    "gains": [
+     "Reaches people who already want it",
+     "The public price stays",
+     "Can run by itself"
+    ],
+    "costs": [
+     "People learn to save and wait",
+     "Needs enough people who saved it",
+     "One more message in the inbox of buyers"
+    ]
+   },
+   "seenIn": [
+    "eBay",
+    "Poshmark"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Thing with price and stock, and \"14 people saved it\"",
+     "Your price for them: three ready amounts with percent, and Other",
+     "Stands for 1, 2 or 4 days, with the day and hour it ends",
+     "Switch: send it by itself to people who save it later",
+     "Button with price and number of people, \"Send $576.00 to 11 people\"",
+     "Under it, folded: who gets it, and who does not and why",
+     "Beside it, what the buyer gets: picture, the lower price with the old one crossed out, until when, Buy, No thanks"
+    ],
+    "flow": [
+     "Open the thing and read how many people saved it",
+     "Choose a price. The buyer's side and the button follow",
+     "Press the button. Undo stands for 10 seconds, then the messages leave",
+     "The page counts who got it, looked, said no and bought",
+     "The first to buy gets it, and the others hear that it is sold"
+    ],
+    "behaviour": [
+     "10% less is chosen. Under 5% it cannot be sent",
+     "Everybody else still sees the full price",
+     "It goes to people who saved it or have it in the basket. Left out: who had an offer for it in the last 30 days, and who does not want offers",
+     "Names are shown to the seller only as far as the shop allows it. Buyers never see each other",
+     "The switch sends the same price one hour after somebody saves it, until it is sold or switched off",
+     "One open offer per thing. End the offer takes the price back for those who have not bought",
+     "\"No thanks\" stops offers for this thing to this person",
+     "The private price also stands on the product page and in the basket while the person is signed in"
+    ],
+    "states": [
+     "Choosing a price",
+     "Other price, with a mistake",
+     "Sent, with the counts",
+     "Sold",
+     "Nobody saved it yet: only the switch"
+    ],
+    "keyboard": [
+     "Arrows go through the prices, Tab goes on to the time, switch and button",
+     "Enter in the price field sends the offer",
+     "After sending the focus is on the new title"
+    ],
+    "phone": "One column: the seller's part first, what the buyer gets under it. The prices stand two by two.",
+    "a11y": [
+     "Prices are radio buttons named with amount and percent",
+     "The old price is read as \"instead of $640.00\""
+    ],
+    "copy": [
+     "\"11 people get it, 3 do not\", with the reason for each",
+     "\"There is one, and the first to buy gets it\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The buyer gets a message with the price and the end, and Buy opens the payment"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "Picture, both prices, until when, one button"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The seller hears \"Sold for $576\""
+    }
+   ],
+   "alternatives": [
+    "buying-choices/make-an-offer",
+    "buying-choices/offers-inbox",
+    "saved-items-pages",
+    "price-displays"
+   ],
+   "states": [
+    "default",
+    "other-price",
+    "sent",
+    "sold",
+    "nobody-saved-it"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/buying-choices/lower-price-to-those-who-saved-it.html",
+   "preview": "web/storefront/buying-choices/previews/lower-price-to-those-who-saved-it.jpg",
+   "previewSize": [
+    1160,
+    597
+   ],
+   "previewPhone": "web/storefront/buying-choices/previews/lower-price-to-those-who-saved-it-phone.jpg"
   },
   {
    "id": "sealed-bid",

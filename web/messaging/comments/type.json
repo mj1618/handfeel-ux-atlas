@@ -3,7 +3,7 @@
   "name": "Comments and mentions",
   "section": "messaging",
   "job": "Say something about one thing, get an answer, and close the matter.",
-  "summary": "A comment box, a thread, remarks beside text or on a picture, edits, jobs, private talks opened by a name.",
+  "summary": "A comment box, a thread, remarks beside text or on a picture, edits, jobs, private talks, separate test readers.",
   "usefulness": 67,
   "aka": [
     "comment thread",
@@ -33,7 +33,13 @@
     "private discussion",
     "tag a colleague",
     "add people by mention",
-    "group mention"
+    "group mention",
+    "beta reader feedback",
+    "test readers",
+    "blind comments",
+    "independent feedback",
+    "comments only the author sees",
+    "private annotations"
   ],
   "tags": [
     "comments",
@@ -97,6 +103,11 @@
       "if": "Talks are private, and a third person joins now and then",
       "use": "naming-somebody-lets-them-in",
       "because": "The name is the invitation, and the box says what they will read. For open pages use under-the-record."
+    },
+    {
+      "if": "You ask several people for their own opinion of a text",
+      "use": "only-your-own-remarks",
+      "because": "Nobody follows the first comment, and three remarks on the same words mean something."
     }
   ],
   "compare": {
@@ -180,6 +191,14 @@
         "Newcomers read all, or none",
         "Same list and box",
         "A wrong name reads all"
+      ],
+      "only-your-own-remarks": [
+        "Words in a text",
+        "Yes, to the word",
+        "The author presses Done",
+        "Same words, one card",
+        "Under each paragraph",
+        "The same remark many times"
       ]
     }
   },
@@ -197,7 +216,8 @@
     "The box above the comments instead of below: for public pages with many",
     "Bold, links and lists in the box",
     "Name and email side by side or below each other",
-    "A newcomer reads everything, or only from the comment that names them"
+    "A newcomer reads everything, or only from the comment that names them",
+    "Test readers with their name, a name of their choice, or none"
   ],
   "pitfalls": [
     "Naming somebody who cannot open the page, without a word about it. Say it in the box, and offer to let them in.",
@@ -212,7 +232,8 @@
     "Mixing notes for the team with comments a customer can read. If both exist, say at the box who will see it.",
     "Asking guests for a name and an email before they can write. Text first, then the name, and the email is optional.",
     "A guest’s comment that vanishes because it waits for approval. Show it to them, and say that it waits.",
-    "Letting somebody from outside in because their name was typed. Ask for one more tick."
+    "Letting somebody from outside in because their name was typed. Ask for one more tick.",
+    "Showing private remarks to everybody later. They were written for one person: ask first, or start a new round."
   ],
   "usedIn": [
     "record-pages",
@@ -393,6 +414,14 @@
       "url": "https://missiveapp.com/docs/core-features/conversations/collaboration",
       "publisher": "Missive",
       "howUsed": "A mention of a person, team or group shares a private conversation with them. Basis for naming-somebody-lets-them-in.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Collaboration options",
+      "url": "https://docs.sudowrite.com/using-sudowrite/1ow1qkGqof9rtcyGnrWUBS/collaboration-options/4dqKfy8aTHoaefw151arNW",
+      "publisher": "Sudowrite",
+      "howUsed": "Each reader gets a clean copy, never sees the comments of others, but does see the author’s answers to their own. Basis for only-your-own-remarks.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1499,6 +1528,119 @@
         "projects",
         "property",
         "education"
+      ]
+    },
+    {
+      "id": "only-your-own-remarks",
+      "name": "Private comments from each reader",
+      "usefulness": 40,
+      "idea": "Each reader sees only their own comments. The author sees them all, beside the same words.",
+      "bestFor": "Test readers, course work, tenders and drafts where you want to know what each person thinks alone",
+      "avoidWhen": "A team that works on the text together. They repeat each other and cannot agree",
+      "tradeoffs": {
+        "gains": [
+          "Nobody is led by the first comment",
+          "Three people who stop at the same words prove something",
+          "Readers from outside do not learn who else reads"
+        ],
+        "costs": [
+          "The author reads the same remark several times",
+          "No talk between readers, so no agreement",
+          "Every answer goes to one person, not to all"
+        ]
+      },
+      "seenIn": [
+        "Sudowrite (a clean copy for each reader)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The text, 620 px wide, with the commented words underlined and tinted. Comments in the margin, 312 px, level with their words.",
+          "Reader, on top of the text: “Only Imogen sees your comments. Five others read this too. You do not see what they write.” At the right “I have finished reading”.",
+          "Reader, comment: “You”, time, text, Edit, Delete. The answer of the author below it: “Imogen, only to you”.",
+          "Author, on top: one button for each reader with the number of comments, All first, and who has not opened it yet.",
+          "Author, comment: name, time, text, Answer, Done. Comments on the same words share one card: “3 readers stopped at the same words”.",
+          "In this demo a switch on top changes between the page of Tom, a reader, and the page of Imogen, the author. In a product each person has only one of them."
+        ],
+        "flow": [
+          "Reader: select words, press Comment, write. Under the box: “Only Imogen will see it.”",
+          "Reader: “I have finished reading” tells the author. More comments are still possible.",
+          "Author: read all, or press a name to read one person from start to end.",
+          "Author: Answer writes to that one reader; the box says “Only Tom will see it.”",
+          "Author: Done takes a comment away, with Undo. The reader is not told."
+        ],
+        "behaviour": [
+          "The server sends a reader only their own comments. Hiding them on the page is not enough.",
+          "Comments whose words overlap are put into one card for the author, first in the text first.",
+          "The number of other readers is shown, their names and comments are not.",
+          "A half-written comment stays when you try to start another: finish or cancel it first.",
+          "An edited comment keeps its time.",
+          "A round is for one version of the text. A new version is a new round with an empty margin."
+        ],
+        "states": [
+          "default: the page of Tom, with two comments and one answer",
+          "writing: a new comment",
+          "finished: Imogen knows that Tom is done",
+          "author: all seven comments",
+          "one-reader: only those of Priya",
+          "answering: an answer to Tom",
+          "no-comments: nobody has written yet"
+        ],
+        "keyboard": [
+          "Tab to a paragraph button: comment on the whole paragraph",
+          "Ctrl or Cmd + Enter: send",
+          "Escape: closes an empty box; with text it only leaves the box"
+        ],
+        "phone": "Comments stand under their paragraph instead of in the margin. A button beside each paragraph starts one; after selecting words, Comment is at the bottom of the screen.",
+        "a11y": [
+          "Each comment is a section named after its words",
+          "After sending: “Comment added. Only Imogen sees it”",
+          "After an action the focus is on the comment it was about"
+        ],
+        "copy": [
+          "Say at the box who will read it, by name",
+          "“You do not see what they write” is said once, on top",
+          "“3 readers stopped at the same words”, not “3 duplicates”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The text with a button at each paragraph, comments below it"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same page; select with the pen and write"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Each reader answers alone to the author, never to all"
+        }
+      ],
+      "alternatives": [
+        "margin-comments",
+        "hiring/blind-interview-scorecards",
+        "ai-screen/marks-hidden-until-yours"
+      ],
+      "states": [
+        "default",
+        "writing",
+        "finished",
+        "author",
+        "one-reader",
+        "answering",
+        "no-comments"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "content",
+        "education",
+        "hr",
+        "projects"
       ]
     }
   ],

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop window without a checkout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, fieldset { margin: 0; } ul { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.wrap { max-width: 1312px; margin-inline: auto; padding-inline: 32px; }
+.skip { position: fixed; left: 8px; top: -60px; z-index: 30; } .skip:focus { top: 8px; }
+main:focus, h1:focus { outline: none; }
+.linkish { min-height: 24px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 28px; height: 64px; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.bar__brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 18px; line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; } .mark { width: 24px; height: 24px; }
+.bar nav { flex: 1; min-width: 0; } .bar nav ul { display: flex; gap: 2px; }
+.bar__link { display: block; padding: 8px 9px; border-radius: var(--r-md); color: var(--text); text-decoration: none; white-space: nowrap; } .bar__link:hover { background: var(--wash-1); } .bar__link[aria-current] { font-weight: var(--fw-strong); }
+.bar__end { display: flex; align-items: center; gap: 4px; margin-left: auto; } .bar__menu, .bar__search { display: none; }
+.card { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: 2px; min-width: 0; }
+.card__pic { position: relative; aspect-ratio: 1; margin-bottom: 10px; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; }
+.card__pic .art { transition: transform var(--dur-3) var(--ease-out); } @media (hover: hover) { .card:hover .art { transform: scale(1.03); } }
+.card__name { color: var(--text); font-weight: var(--fw-medium); text-decoration: none; } .card__name::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .card__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.card__name:focus-visible { outline: none; } .card__name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; } .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; text-decoration: none; cursor: pointer; white-space: nowrap; } .pill:hover { background: var(--wash-1); }
+.pill:is([aria-current="page"], [aria-pressed="true"]) { border-color: var(--strong); background: var(--strong); color: var(--on-strong); }
+.bar nav { display: none; } .bar__end { margin-left: auto; }
+/* ==== This front page: goods to look at, a shop to visit, a list to ask about ==== */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px 48px; align-items: end; padding-block: 32px 28px; } .intro h1 { font-size: 32px; line-height: 40px; letter-spacing: -.018em; text-wrap: balance; } .intro .say { margin-top: 8px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.visit { display: grid; gap: 4px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .visit p { overflow-wrap: anywhere; } .visit .ui-row { margin-top: 8px; }
+.sift { position: sticky; top: 64px; z-index: 4; background: var(--surface); border-block: 1px solid var(--line); } .sift .pills { padding-block: 12px; }
+.goods { padding-block: 24px 120px; } .card .price { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; } .card .keep { position: relative; z-index: 1; } .card__sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.keepbar { position: fixed; inset: auto 0 0; z-index: 7; display: flex; align-items: center; justify-content: center; gap: 12px 20px; padding: 12px 24px; border-top: 1px solid var(--line-press); background: var(--surface); } .keepbar[hidden] { display: none; } .keepbar .mini { display: flex; gap: 6px; } .mini span { width: 40px; height: 40px; border-radius: var(--r-md); background: var(--tile); overflow: hidden; }
+.inner { display: grid; gap: 20px; padding-block: 20px 120px; } .inner h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; overflow-wrap: anywhere; } .inner > .back { justify-self: start; margin-left: -12px; }
+.thing { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; } .thing__pic { aspect-ratio: 1; max-height: 560px; width: 100%; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; } .thing__say { display: grid; gap: 20px; } .thing__say > p { text-wrap: pretty; } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.cmp { border-collapse: collapse; min-width: 100%; } .cmp :is(th, td) { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); min-width: 168px; } .cmp tbody th { min-width: 96px; color: var(--text-muted); } .cmp__pic { display: block; width: 132px; aspect-ratio: 1; margin-bottom: 8px; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; } .cmp b { font-weight: var(--fw-strong); }
+.wide { overflow-x: auto; } .askrow { display: flex; flex-wrap: wrap; gap: 8px; } .about { display: flex; flex-wrap: wrap; gap: 6px; }
+.foot { border-top: 1px solid var(--line); background: var(--bg); } .foot .wrap { padding-block: 32px 40px; display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--text-muted); }
+.asked .ui-dl { margin-top: 4px; }
+@media (max-width: 960px) { .bar { height: 56px; padding: 0 16px; } .sift { top: 56px; } }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .intro { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px; } .intro h1 { font-size: 26px; line-height: 32px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .pill { min-height: 44px; } .sift .pills { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 8px 16px; scrollbar-width: none; } .pill { flex: none; } .thing { grid-template-columns: minmax(0, 1fr); gap: 20px; } .keepbar { justify-content: space-between; padding: 10px 16px; } .keepbar .mini { display: none; } .bar__end .ui-btn--ghost { display: none; } .cmp :is(th, td) { min-width: 136px; padding-right: 12px; } .cmp tbody th, .cmp thead td:first-child { min-width: 76px; } .cmp__pic { width: 112px; } .askrow .ui-btn { flex: 1 1 100%; } .inner h1 { font-size: 24px; line-height: 32px; } }
+/* ---- Pictures: flat drawings, coloured from the theme. --ink and --paper stay dark and light in every theme. ---- */
+:root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 9%, var(--surface-2)); --shade: color-mix(in oklab, var(--ink) 14%, var(--tile)); }
+:root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 88%, var(--bg)); }
+.art { display: block; width: 100%; height: 100%; --p: var(--moss);
+  --d: color-mix(in oklab, var(--p) 78%, var(--ink)); --dd: color-mix(in oklab, var(--p) 58%, var(--ink)); --l: color-mix(in oklab, var(--p) 78%, var(--paper));
+  --metal: color-mix(in oklab, var(--ink) 42%, var(--paper)); --metal-l: color-mix(in oklab, var(--ink) 20%, var(--paper));
+  --fur: color-mix(in oklab, color-mix(in oklab, var(--c4) 45%, var(--c2)) 30%, var(--metal-l)); --fur-d: color-mix(in oklab, var(--fur) 80%, var(--ink)); --fur-dd: color-mix(in oklab, var(--fur) 58%, var(--ink)); }
+:root {
+  --moss: color-mix(in oklab, color-mix(in oklab, var(--c6) 55%, var(--c4)) 62%, var(--ink));
+  --navy: color-mix(in oklab, var(--c1) 48%, var(--ink));
+  --rust: color-mix(in oklab, var(--c2) 84%, var(--ink));
+  --mustard: color-mix(in oklab, var(--c4) 86%, var(--paper));
+  --charcoal: color-mix(in oklab, var(--ink) 76%, var(--paper));
+  --oat: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 24%, color-mix(in oklab, var(--paper) 90%, var(--ink)));
+  --plum: color-mix(in oklab, var(--c5) 52%, var(--ink));
+  --sea: color-mix(in oklab, var(--c1) 58%, var(--paper));
+  --brick: color-mix(in oklab, color-mix(in oklab, var(--c2) 60%, var(--c5)) 68%, var(--ink));
+  --chestnut: color-mix(in oklab, color-mix(in oklab, var(--c2) 60%, var(--c4)) 62%, var(--ink));
+}
+.art .p { fill: var(--p); } .art .d { fill: var(--d); } .art .dd { fill: var(--dd); } .art .l { fill: var(--l); }
+.art .m { fill: var(--metal); } .art .ml { fill: var(--metal-l); } .art .pa { fill: var(--paper); } .art .i { fill: var(--ink); }
+.art .f { fill: var(--fur); } .art .fd { fill: var(--fur-d); } .art .fdd { fill: var(--fur-dd); }
+.art .w { fill: var(--sea); } .art .g { fill: var(--shade); } .art .n { fill: none; }
+.art [data-s] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.art [data-s="p"] { stroke: var(--p); } .art [data-s="d"] { stroke: var(--d); } .art [data-s="dd"] { stroke: var(--dd); } .art [data-s="l"] { stroke: var(--l); }
+.art [data-s="m"] { stroke: var(--metal); } .art [data-s="ml"] { stroke: var(--metal-l); } .art [data-s="pa"] { stroke: var(--paper); } .art [data-s="i"] { stroke: var(--ink); }
+.art [data-s="f"] { stroke: var(--fur); } .art [data-s="fd"] { stroke: var(--fur-d); } .art [data-s="fdd"] { stroke: var(--fur-dd); }
+.fur-1 { --fur: color-mix(in oklab, var(--ink) 48%, var(--paper)) !important; }
+</style>
+</head>
+<body>
+<header class="bar"><a class="bar__brand" href="#/"><svg class="ui-icon mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 9.4a2.9 2.9 0 1 1-3.9-3.6A2.9 2.9 0 1 1 8.9 5.2l9.6 9.4a2.9 2.9 0 1 1 2.2 4.2 2.9 2.9 0 1 1-5.6-.1L7.2 9.4z" fill="currentColor" stroke="none"/></svg>Marrowbone</a><div class="bar__end"><button class="ui-btn ui-btn--ghost" type="button" data-ui-dialog="shop">Find our shop</button><a class="ui-btn" href="#/list" id="listlink"><i data-ui-icon="bookmark"></i>Your list<span class="ui-count" id="listn" hidden></span></a></div></header>
+<main id="main"></main>
+<div class="keepbar" id="keepbar" data-ui-foot hidden></div>
+<footer class="foot"><div class="wrap"><p>Marrowbone, 14 Highgate, Kendal. Made here since 1998.</p><p>01539 555 014</p><p>hello@marrowbone.example</p></div></footer>
+<dialog class="ui-dialog ui-dialog--sheet" id="shop" aria-labelledby="shop-t"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="shop-t">Our shop in Kendal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>14 Highgate, Kendal LA9 4SX. Bring your dog: we measure and fit for free.</p><dl class="ui-dl ui-dl--rows"><div><dt>Today, bank holiday</dt><dd>Closed</dd></div><div><dt>Tue 29 to Thu 31 December</dt><dd>9 am to 5 pm</dd></div><div><dt>Fri 1 January</dt><dd>Closed</dd></div><div><dt>Monday to Saturday</dt><dd>9 am to 5 pm</dd></div></dl></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-copy="14 Highgate, Kendal LA9 4SX">Copy address</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t" data-ui-strict><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><form class="ui-stack" id="ask-f" novalidate><div class="about" id="ask-a"></div>
+    <div class="ui-field"><label class="ui-label" for="ask-m">Your question</label><textarea class="ui-textarea" id="ask-m" rows="4" aria-describedby="ask-me"></textarea><p class="ui-error" id="ask-me" hidden><i data-ui-icon="alert sm"></i><span>Write what you would like to know.</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ask-w">Email or phone</label><input class="ui-input" id="ask-w" autocomplete="email" aria-describedby="ask-wh ask-we"><p class="ui-help" id="ask-wh">Only to answer you.</p><p class="ui-error" id="ask-we" hidden><i data-ui-icon="alert sm"></i><span>Add an email address or a phone number, so we can answer.</span></p></div></form></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="submit" form="ask-f" id="ask-go"><span>Send question</span></button></div></dialog>
+<script>
+/* ==== The same pictures and goods as in every option of this type ==== */
+/* ---- Pictures ---- */
+var ART = (function () {
+  var made = 0;
+  function s(c, w, d, more) { return '<path data-s="' + c + '" stroke-width="' + w + '" d="' + d + '"' + (more || '') + '/>'; }
+  function f(c, d) { return '<path class="' + c + '" d="' + d + '"/>'; }
+  function el(c, x, y, rx, ry) { return '<ellipse class="' + c + '" cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (ry || rx) + '"/>'; }
+  function shadow(x, y, rx) { return el('g', x, y, rx, 5); }
+
+  /* Three bodies: lean, long, sturdy. `coat` is the kind of coat. All stand on y=204, facing right. */
+  function trim(kind, hem, shape, o) {
+    var out = '', id = 'cut' + (++made);
+    var inside = function (lines) { return '<clipPath id="' + id + '"><path d="' + shape + '"/></clipPath><g clip-path="url(#' + id + ')">' + lines + '</g>'; };
+    if (kind === 'quilt') out = inside(o.quilt);
+    if (kind === 'puffer') out = inside(o.puff);
+    if (kind === 'rain') out = s('pa', 2.5, o.tape);
+    if (kind === 'wax') out = s('dd', 1.5, hem, ' stroke-dasharray="4 3"') + o.pocket;
+    if (kind === 'fleece') out = s('l', 5, hem);
+    if (kind === 'knit') out = inside(o.knit);
+    if (kind === 'towel') out = s('l', 4, hem) + o.belt;
+    if (kind === 'hiviz') out = s('pa', 7, o.tape) + s('m', 1, o.tape);
+    return out;
+  }
+  function lean(kind) {
+    var shape = 'M160 86C130 86 84 85 60 101C56 109 58 119 62 125C90 118 112 130 134 141C152 149 172 146 182 126C188 112 190 102 192 94C180 94 168 92 160 86Z';
+    var hem = 'M62 125C90 118 112 130 134 141C152 149 172 146 182 126';
+    var o = { tape: 'M59 113C90 102 140 110 187 109',
+      pocket: f('d', 'M128 108h26v18a5 5 0 0 1-5 5h-16a5 5 0 0 1-5-5z') + s('dd', 1.5, 'M128 114h26'),
+      quilt: s('d', 1.6, 'M82 91l-8 32M100 87l-8 34M120 86l-10 42M140 86l-10 54M160 87l-10 59M174 93l-8 53M70 96l24 26M88 89l34 42M108 86l46 60M130 86l42 58M152 86l32 38'),
+      puff: s('d', 2.2, 'M82 92C76 102 76 112 80 121M104 86C98 98 98 114 104 126M128 85C122 100 122 124 130 139M152 86C146 104 148 132 154 146'),
+      knit: s('d', 1.6, 'M70 97v25M80 93v28M90 90v29M100 88v34M110 87v40M120 86v47M130 86v53M140 86v58M150 86v60M160 87v59M170 91v54M180 94v34'),
+      belt: s('d', 7, 'M112 88C108 104 110 120 116 131') };
+    var c = kind ? f('p', shape)
+      + trim(kind, hem, shape, o)
+      + s('dd', 7, 'M108 126L112 134') : '';
+    var neck = kind === 'fleece' || kind === 'puffer' || kind === 'knit' || kind === 'towel'
+      ? f(kind === 'knit' || kind === 'puffer' ? 'l' : 'd', 'M158 88C162 78 167 68 171 58C180 66 192 72 199 74C197 82 195 90 193 97C180 98 168 95 158 88Z')
+      : kind ? f('d', 'M158 88C161 83 164 77 166 72C175 81 186 85 196 86C195 90 194 94 193 97C180 98 168 95 158 88Z') : '';
+    return shadow(126, 204, 88)
+      + s('fdd', 5, 'M64 106C44 118 38 142 46 164')
+      + s('fdd', 9, 'M84 130L74 164L80 198') + s('fdd', 9, 'M160 132L156 198') + s('fdd', 8, 'M80 200h6M156 200h7')
+      + f('f', 'M62 104C80 90 130 90 158 91C168 82 172 66 177 50C181 40 194 37 203 45C211 51 219 55 227 59C232 63 230 70 224 71C216 73 210 73 205 74C199 80 193 86 189 97C187 110 185 122 177 132C166 147 146 147 132 138C116 128 102 121 90 126C78 136 54 128 62 104Z')
+      + f('f', 'M60 108C52 126 58 142 74 148C86 146 94 134 92 118Z')
+      + s('f', 9.5, 'M68 140L56 168L63 198') + s('f', 10, 'M170 128L170 198') + s('f', 8, 'M63 200h7M170 200h8')
+      + f('fd', 'M186 43C175 44 168 54 170 66C181 66 190 58 193 47Z')
+      + el('i', 206, 54, 2.2) + f('i', 'M223 58C229 58 232 62 230 66C226 67 222 63 223 58Z')
+      + c + neck;
+  }
+  function long(kind) {
+    var shape = 'M170 110C130 109 74 108 48 126C42 134 42 144 44 150C80 146 130 152 164 160C182 164 192 156 196 142C200 134 202 126 203 119C192 120 180 117 170 110Z';
+    var hem = 'M44 150C80 146 130 152 164 160C182 164 192 156 196 142';
+    var o = { tape: 'M42 138C90 128 150 134 200 132',
+      pocket: f('d', 'M136 130h26v16a5 5 0 0 1-5 5h-16a5 5 0 0 1-5-5z') + s('dd', 1.5, 'M136 136h26'),
+      quilt: s('d', 1.6, 'M64 116l-10 34M86 112l-10 35M108 111l-10 37M130 111l-10 40M152 111l-10 44M174 113l-10 46M190 122l-8 38M54 124l22 24M72 114l30 34M94 111l36 42M116 111l40 46M138 111l40 48M160 111l32 38'),
+      puff: s('d', 2.2, 'M66 116C60 128 60 138 64 148M90 112C84 124 84 138 90 148M116 111C110 124 110 142 116 152M142 111C136 126 138 146 144 156M168 112C162 128 164 150 170 160'),
+      knit: s('d', 1.6, 'M54 124v25M64 118v29M74 115v32M84 113v34M94 112v36M104 111v38M114 111v40M124 111v41M134 111v43M144 111v45M154 111v47M164 111v49M174 113v49M184 117v43'),
+      belt: s('d', 7, 'M104 112C98 126 100 138 104 149') };
+    var c = kind ? f('p', shape)
+      + trim(kind, hem, shape, o) + s('dd', 7, 'M96 150L98 158') : '';
+    var neck = kind ? f('d', 'M168 112C172 105 175 98 177 92C186 101 197 106 208 107C206 113 205 118 204 122C190 123 178 120 168 112Z') : '';
+    return shadow(126, 204, 98)
+      + s('fdd', 6, 'M50 128C34 134 22 146 16 160')
+      + s('fdd', 11, 'M76 156L70 180L76 197') + s('fdd', 11, 'M168 160L164 197') + s('fdd', 9, 'M76 199h6M164 199h8')
+      + f('f', 'M46 130C66 112 130 112 168 114C178 104 182 90 188 78C194 66 208 64 216 72C223 79 230 84 236 88C241 92 239 99 232 100C224 101 218 101 214 102C208 108 204 116 202 126C202 142 198 156 184 164C164 170 130 160 90 160C62 162 34 156 46 130Z')
+      + f('f', 'M44 132C36 152 46 168 64 168C80 166 86 152 82 138Z')
+      + s('f', 11.5, 'M58 160L52 182L58 197') + s('f', 12, 'M182 156L180 197') + s('f', 9, 'M58 199h8M180 199h9')
+      + f('fd', 'M196 72C184 74 178 92 184 108C196 108 204 94 204 76Z')
+      + el('i', 217, 83, 2.3) + f('i', 'M232 87C238 87 241 91 239 95C235 96 231 92 232 87Z')
+      + c + neck;
+  }
+  function sturdy(kind) {
+    var shape = 'M160 86C130 85 82 84 58 101C53 112 54 126 58 134C90 130 116 142 138 150C158 156 176 150 184 134C190 120 193 108 195 97C182 97 169 93 160 86Z';
+    var hem = 'M58 134C90 130 116 142 138 150C158 156 176 150 184 134';
+    var o = { tape: 'M56 118C90 108 150 116 191 114',
+      pocket: f('d', 'M126 112h28v20a5 5 0 0 1-5 5h-18a5 5 0 0 1-5-5z') + s('dd', 1.5, 'M126 119h28'),
+      quilt: s('d', 1.6, 'M78 91l-10 41M98 87l-10 45M118 86l-10 52M138 86l-10 60M158 87l-10 66M176 94l-10 58M64 98l30 34M84 89l42 57M106 86l48 66M128 86l48 62M150 86l36 46'),
+      puff: s('d', 2.2, 'M80 91C74 104 74 120 78 132M104 86C98 102 98 122 104 137M128 85C122 102 122 130 130 147M152 86C146 106 148 138 154 154'),
+      knit: s('d', 1.6, 'M68 95v38M78 91v41M88 89v43M98 87v46M108 86v51M118 86v56M128 86v61M138 86v65M148 86v67M158 87v66M168 91v61M178 95v50'),
+      belt: s('d', 7, 'M108 88C102 106 104 124 110 138') };
+    var c = kind ? f('p', shape)
+      + trim(kind, hem, shape, o) + s('dd', 7, 'M104 137L107 145') : '';
+    var neck = kind ? f('d', 'M157 89C161 82 164 75 166 69C176 80 188 85 200 86C198 91 197 96 196 100C182 101 168 97 157 89Z') : '';
+    return shadow(126, 204, 90)
+      + s('fdd', 9, 'M62 104C52 90 50 76 54 62')
+      + s('fdd', 13, 'M84 140L78 170L82 196') + s('fdd', 13, 'M160 140L157 196') + s('fdd', 10, 'M82 198h7M157 198h8')
+      + f('f', 'M60 104C82 88 130 90 158 90C164 80 164 66 170 54C176 42 196 38 208 46C216 50 224 52 230 56C238 62 238 74 230 80C222 86 212 86 204 86C200 92 198 98 196 106C194 122 190 138 180 146C164 158 140 154 120 148C104 144 94 142 84 146C62 150 46 128 60 104Z')
+      + f('f', 'M58 106C48 128 56 152 78 154C92 150 98 136 94 118Z')
+      + s('f', 13.5, 'M68 144L60 172L66 195') + s('f', 14, 'M172 138L172 195') + s('f', 10, 'M66 198h8M172 198h9')
+      + f('fd', 'M206 78C214 76 226 78 234 74C236 84 226 94 214 92C208 90 205 84 206 78Z')
+      + f('fd', 'M180 44C170 48 166 60 172 70C182 70 192 60 194 48Z')
+      + el('i', 209, 57, 2.4) + f('i', 'M228 55C236 55 240 60 237 66C231 67 227 61 228 55Z')
+      + c + neck;
+  }
+
+  function clip(x, y, a) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (a || 0) + ')">' + s('m', 5, 'M0 0v8') + el('ml', 0, 0, 5) + s('m', 4.5, 'M-7 12C-10 22 -8 32 0 34C8 32 10 24 7 12Z') + s('ml', 2, 'M7 14v14') + '</g>'; }
+  function rope(d, w) { return s('d', w, d) + s('p', w - 3, d) + s('l', w - 5, d, ' stroke-dasharray="1 9"'); }
+  function flat(d, w) { return s('d', w, d) + s('p', w - 3, d) + s('l', 1.2, d, ' stroke-dasharray="4 4"'); }
+
+  var things = {
+    rope: function () { return shadow(120, 196, 66) + rope('M120 44C70 44 52 84 60 128C68 176 172 178 180 128C188 82 150 62 118 76C84 92 82 150 122 152C156 152 160 112 138 104', 13) + rope('M120 44C140 42 158 36 172 26', 13) + s('dd', 15, 'M108 45L122 44') + clip(178, 22, -58); },
+    leather: function () { return shadow(120, 200, 60) + flat('M96 40C60 70 62 176 100 186C140 194 150 150 136 104C128 74 108 60 96 40Z', 11) + flat('M118 160C150 176 186 150 178 92', 11) + s('dd', 13, 'M100 170L112 184') + clip(177, 82, 176) + el('ml', 106, 178, 2.5); },
+    slip: function () { return shadow(120, 200, 56) + rope('M120 150C76 150 62 92 92 66C118 46 160 58 164 96C166 128 146 146 120 150', 12) + rope('M120 150C124 168 144 186 176 182', 12) + '<circle data-s="m" cx="121" cy="151" r="9" stroke-width="5"/>' + s('dd', 15, 'M98 141L107 146'); },
+    longline: function () { return shadow(120, 190, 78) + [0, 1, 2, 3, 4].map(function (i) { return flat('M' + (56 + i * 3) + ' ' + (166 - i * 20) + 'C' + (56 + i * 3) + ' ' + (192 - i * 20) + ' ' + (184 - i * 3) + ' ' + (192 - i * 20) + ' ' + (184 - i * 3) + ' ' + (166 - i * 20) + 'C' + (184 - i * 3) + ' ' + (142 - i * 20) + ' ' + (56 + i * 3) + ' ' + (142 - i * 20) + ' ' + (56 + i * 3) + ' ' + (166 - i * 20) + 'Z', 13); }).join('') + flat('M172 80C190 74 200 62 204 48', 11) + clip(205, 44, 200); },
+    hands: function () { return shadow(120, 200, 70) + flat('M46 92C46 58 194 58 194 92C194 126 46 126 46 92Z', 14) + '<rect class="ml" x="106" y="106" width="28" height="22" rx="4"/><rect class="d" x="112" y="111" width="16" height="12" rx="2"/>' + rope('M172 112C182 140 160 158 142 150C122 142 112 164 128 178', 10) + clip(130, 178, -40); },
+    collar: function () { return shadow(120, 204, 58) + s('dd', 20, 'M52 112C52 74 188 74 188 112') + s('p', 24, 'M52 116C52 162 188 162 188 116') + s('l', 1.6, 'M56 122C62 160 178 160 184 122', ' stroke-dasharray="5 4"') + '<rect class="m" x="142" y="130" width="26" height="30" rx="4" transform="rotate(-18 155 145)"/><rect class="p" x="148" y="136" width="14" height="18" rx="2" transform="rotate(-18 155 145)"/>' + '<circle data-s="m" cx="108" cy="166" r="7" stroke-width="3.5"/>' + el('ml', 108, 186, 13) + s('m', 1.6, 'M102 184h12M104 189h8'); },
+    harness: function () { return shadow(120, 206, 58) + flat('M76 60C52 92 58 128 88 140', 15) + flat('M164 60C188 92 182 128 152 140', 15) + f('p', 'M92 96C104 84 136 84 148 96C156 118 142 150 120 160C98 150 84 118 92 96Z') + f('d', 'M104 102C112 96 128 96 136 102C140 118 132 136 120 142C108 136 100 118 104 102Z') + flat('M94 98C74 84 78 46 120 44C162 46 166 84 146 98', 14) + flat('M120 156C104 176 88 184 70 186M120 156C136 176 152 184 170 186', 14) + '<circle data-s="m" cx="120" cy="124" r="8" stroke-width="4"/>' + '<rect class="ml" x="58" y="176" width="22" height="18" rx="4"/><rect class="ml" x="160" y="176" width="22" height="18" rx="4"/>'; },
+    bolster: function () { return shadow(120, 190, 96) + '<rect class="d" x="28" y="92" width="184" height="96" rx="34"/><rect class="p" x="28" y="84" width="184" height="86" rx="34"/><rect class="dd" x="54" y="98" width="132" height="58" rx="24"/><path class="pa" d="M58 142C58 118 78 108 120 108C162 108 182 118 182 142C182 152 172 156 160 156H80C68 156 58 152 58 142Z"/>' + s('ml', 1.6, 'M84 128C108 122 134 122 156 128M92 140C110 136 130 136 148 140') + s('l', 2, 'M40 112C44 98 56 92 68 91') + f('d', 'M28 128C28 116 212 116 212 128V146C212 172 196 180 178 180H62C44 180 28 172 28 146Z') + f('p', 'M28 136C30 126 210 126 212 136V148C212 172 196 180 178 180H62C44 180 28 172 28 148Z') + s('dd', 1.4, 'M34 142C60 136 180 136 206 142', ' stroke-dasharray="5 4"') + '<rect class="pa" x="176" y="152" width="20" height="12" rx="2"/>'; },
+    donut: function () { return shadow(120, 186, 92) + el('d', 120, 142, 94, 46) + el('p', 120, 132, 94, 46) + el('d', 120, 126, 60, 25) + el('l', 120, 132, 54, 20) + s('d', 2, 'M36 122C44 104 64 94 82 90M204 122C196 104 176 94 158 90M40 150C56 166 80 172 98 174M200 150C184 166 160 172 142 174'); },
+    mat: function () { return shadow(120, 190, 88) + f('d', 'M34 166L74 104H206L190 170Z') + f('p', 'M34 160L74 98H206L190 164Z') + s('d', 2, 'M66 160L100 98M98 161L126 98M130 162L152 98M160 163L178 98M54 130H198') + '<ellipse class="d" cx="198" cy="132" rx="14" ry="36" transform="rotate(16 198 132)"/><ellipse class="p" cx="196" cy="131" rx="10" ry="30" transform="rotate(16 196 131)"/><ellipse class="d" cx="196" cy="131" rx="4" ry="14" transform="rotate(16 196 131)"/>'; },
+    blanket: function () { return shadow(120, 190, 74) + [0, 1, 2].map(function (i) { return '<rect class="' + (i % 2 ? 'l' : 'p') + '" x="' + (52 + i * 4) + '" y="' + (152 - i * 30) + '" width="' + (136 - i * 8) + '" height="34" rx="15"/>' + s('d', 1.8, 'M' + (72 + i * 4) + ' ' + (178 - i * 30) + 'H' + (182 - i * 4)); }).join('') + s('d', 2.5, 'M70 97h100M74 104h92'); },
+    bowl: function () { return shadow(120, 178, 84) + f('d', 'M58 122H182L204 168C206 174 202 178 196 178H44C38 178 34 174 36 168Z') + f('p', 'M58 122H182L196 152H44Z') + el('p', 120, 122, 62, 17) + el('dd', 120, 123, 50, 11.5) + el('w', 120, 126, 42, 7.5) + s('l', 1.6, 'M44 164C90 170 150 170 196 164', ' stroke-dasharray="5 4"') + '<rect class="pa" x="106" y="146" width="28" height="13" rx="2"/>'; },
+    bottle: function () { return shadow(120, 200, 40) + '<rect class="ml" x="92" y="70" width="56" height="128" rx="12"/><rect class="d" x="104" y="40" width="32" height="30" rx="5"/><rect class="p" x="92" y="104" width="56" height="62"/>' + s('pa', 4, 'M104 122h32') + s('pa', 2, 'M104 134h26M104 142h30M104 150h18') + s('pa', 3, 'M102 80v14'); },
+    pouch: function () { return shadow(120, 198, 58) + f('d', 'M78 76C66 104 62 140 68 180C70 192 78 196 90 196H150C162 196 170 192 172 180C178 140 174 104 162 76Z') + f('p', 'M74 86C64 112 62 142 68 176C70 188 78 190 90 190H150C162 190 170 188 172 176C178 142 176 112 166 86Z') + s('dd', 7, 'M72 78H168') + s('l', 2, 'M84 112H156V164H84Z', ' stroke-dasharray="5 4"') + s('m', 4, 'M158 74C166 66 168 60 166 54'); },
+    tin: function () { return shadow(120, 176, 62) + f('m', 'M60 126V152C60 176 180 176 180 152V126Z') + el('ml', 120, 126, 60, 24) + el('p', 120, 124, 52, 19) + s('pa', 3.5, 'M96 121h48') + s('pa', 2, 'M106 130h28'); },
+    bag: function () { return shadow(120, 204, 54) + f('ml', 'M72 48H168L172 200H68Z') + f('p', 'M71 86H169L171 160H69Z') + s('m', 2, 'M74 60H166') + s('pa', 5, 'M90 108h60') + s('pa', 2.2, 'M90 122h44M90 132h52') + s('pa', 3, 'M126 148C134 140 146 140 152 146C146 154 134 154 126 148L120 142V154Z') + s('m', 2.5, 'M72 48L76 40H164L168 48'); },
+    meal: function () { return shadow(120, 204, 54) + f('ml', 'M72 48H168L172 200H68Z') + f('p', 'M71 86H169L171 160H69Z') + s('m', 2, 'M74 60H166') + s('pa', 5, 'M90 108h60') + s('pa', 2.2, 'M90 122h44M90 132h52') + '<circle class="pa" cx="140" cy="147" r="4"/><circle class="pa" cx="128" cy="149" r="3"/><circle class="pa" cx="150" cy="143" r="3"/>' + s('m', 2.5, 'M72 48L76 40H164L168 48'); },
+    chews: function () { return shadow(120, 200, 50) + '<rect class="p" x="74" y="92" width="92" height="106" rx="6"/><rect class="d" x="74" y="92" width="92" height="22"/>' + s('pa', 5, 'M90 134h52') + s('pa', 2.2, 'M90 148h38M90 158h46') + [84, 104, 124, 144].map(function (x, i) { return '<rect class="' + (i % 2 ? 'fd' : 'f') + '" x="' + x + '" y="' + (52 + (i * 7) % 12) + '" width="13" height="60" rx="6" transform="rotate(' + (i * 5 - 8) + ' ' + x + ' 92)"/>'; }).join('') + '<rect class="d" x="74" y="100" width="92" height="14"/>'; },
+    towel: function () { return shadow(120, 200, 60) + s('m', 5, 'M56 50H184') + f('d', 'M80 50H164V170H80Z') + f('p', 'M72 50H148V186H72Z') + s('l', 6, 'M74 160H146') + s('l', 2.5, 'M74 150H146M74 170H146') + s('d', 1.6, 'M82 186v7M92 186v7M102 186v7M112 186v7M122 186v7M132 186v7M142 186v7'); },
+    light: function () { return shadow(120, 196, 46) + '<rect class="d" x="82" y="86" width="76" height="102" rx="26"/><rect class="p" x="82" y="80" width="76" height="102" rx="26"/>' + el('pa', 120, 122, 23) + el('ml', 120, 122, 14) + s('m', 6, 'M102 80C102 52 138 52 138 80') + s('dd', 4, 'M112 164h16'); }
+  };
+  var dogs = { lean: lean, long: long, sturdy: sturdy };
+
+  /* draw('coat:lean:wax', 'moss') */
+  function draw(what, colour, label) {
+    var w = what.split(':');
+    var inner = w[0] === 'coat' ? '<g transform="translate(2 6) scale(.965)">' + dogs[w[1]](w[2]) + '</g>' : (things[w[0]] || things.rope)();
+    return '<svg class="art' + (w[3] ? ' fur-' + w[3] : '') + '" viewBox="0 0 240 240" style="--p:var(--' + colour + ')" ' + (label ? 'role="img" aria-label="' + ui.escape(label) + '"' : 'aria-hidden="true"') + '>' + inner + '</svg>';
+  }
+  return { draw: draw, dogs: dogs, s: s, f: f, el: el, things: things };
+})();
+var $ = function (q, el) { return (el || document).querySelector(q); };
+var TEN = ['moss', 'chestnut', 'navy', 'rust', 'charcoal', 'mustard', 'plum', 'sea', 'brick', 'oat'];
+var CATS = [
+  { id: 'coats', name: 'Coats', pic: ['coat:lean:wax', 'moss'], subs: [['Rain coats', 'rain'], ['Warm coats', 'warm'], ['Drying robes', 'robe']] },
+  { id: 'leads', name: 'Leads', pic: ['rope', 'rust'], subs: [['Rope leads', 'rope', 'Rope'], ['Leather leads', 'leather', 'Leather'], ['Long lines', 'long']] },
+  { id: 'collars', name: 'Collars', pic: ['collar', 'mustard'], subs: [['Leather collars', 'leather', 'Leather'], ['Webbing collars', 'webbing', 'Webbing'], ['Night collars', 'night', 'Night']] },
+  { id: 'harnesses', name: 'Harnesses', pic: ['harness', 'brick'], subs: [['No-pull harnesses', 'nopull', 'No-pull'], ['Padded harnesses', 'padded', 'Padded'], ['Puppy harnesses', 'puppy', 'Puppy']] },
+  { id: 'beds', name: 'Beds', pic: ['bolster', 'oat'], subs: [['Bolster beds', 'bolster', 'Bolster'], ['Round beds', 'round', 'Round'], ['Mats and blankets', 'mat']] },
+  { id: 'travel', name: 'Travel', pic: ['bowl', 'navy'], subs: [['Bowls', 'bowl'], ['Treat pouches', 'pouch'], ['In the car', 'car']] },
+  { id: 'care', name: 'Care', pic: ['bottle', 'sea'], subs: [['Shampoo', 'shampoo'], ['Paws and nose', 'balm'], ['Towels', 'towel']] },
+  { id: 'treats', name: 'Treats', pic: ['bag', 'mustard'], subs: [['Fish treats', 'fish', 'Fish'], ['Chews', 'chew'], ['Training treats', 'training']] }];
+/* id | name | price | picture | tags | one line. Every line is made in the colours of its aisle. */
+var MODELS = {
+  coats: { sizes: ['S, back 30 to 38 cm', 'M, back 39 to 50 cm', 'L, back 51 to 62 cm'], colours: ['moss', 'navy', 'chestnut', 'charcoal', 'brick', 'mustard'], list: [
+    'drover|Waxed coat|96|coat:lean:wax|rain waxed waterproof lean sturdy|Waxed cotton with a wool lining. Keeps a morning of rain out.',
+    'beck|Rain jacket|58|coat:sturdy:rain|rain coat waterproof light lean long sturdy|Light and fully taped. Folds into its own pocket.',
+    'fell|Quilted jacket|64|coat:long:quilt|warm winter lean long|Quilted, with a high collar for cold mornings.',
+    'scree|Padded winter jacket|88|coat:lean:puffer:1|warm winter lean|The warmest one we make, for thin coats and thin dogs.',
+    'hearth|Fleece jumper|38|coat:long:fleece|warm winter long sturdy|A soft layer for the house, the car and under a shell.',
+    'purl|Knitted wool jumper|46|coat:sturdy:knit|warm winter wool lean sturdy|Lambswool, knitted in the round.',
+    'lantern|Reflective coat|49|coat:sturdy:hiviz:1|rain night waterproof reflective hi-vis lean long sturdy|A wide reflective band that shows from 150 metres.',
+    'harbour|Drying robe|42|coat:lean:towel|robe towel swim lean long sturdy|Towelling that dries a wet dog on the drive home.'] },
+  leads: { colours: TEN, list: [
+    'rope12|Rope lead, 1.2 m|24|rope|rope everyday|Soft in the hand, with a solid brass clip.', 'leather11|Bridle leather lead, 1.1 m|48|leather|leather everyday|Bridle leather that darkens with use.',
+    'web10|Webbing long line, 10 m|29|longline|long webbing training recall|For recall practice in open ground.', 'ropeslip|Rope slip lead|22|slip|rope slip|Goes on over the head. No collar needed.',
+    'hands|Webbing hands-free lead|26|hands|webbing running|Worn round the waist, for running or a pram.', 'night|Reflective night lead|28|rope|night rope reflective|A reflective thread that lights up in headlamps.',
+    'web12|Webbing lead, 1.2 m|14|leather|webbing everyday|Light, plain and quick to dry.', 'wax|Waxed cotton lead|29|leather|waxed everyday|Goes with the waxed coat.',
+    'rope18|Rope lead, 1.8 m|27|rope|rope everyday|Longer, for pavements with room.', 'rope5|Rope long line, 5 m|34|longline|rope long training recall|A first step to walking loose.',
+    'rope10|Rope long line, 10 m|46|longline|rope long training recall|Room to roam, still in hand.', 'ropehands|Rope hands-free lead|42|hands|rope running|Rope with a stretch, worn round the waist.',
+    'ropetraffic|Rope traffic lead, 45 cm|16|slip|rope town|Keeps a big dog close beside a road.', 'plait|Plaited leather lead|62|leather|leather everyday|Plaited by hand in one length.',
+    'leatherslip|Leather slip lead|44|slip|leather slip|For dogs that only wear a lead on the walk.', 'leathertraffic|Leather traffic lead, 40 cm|32|leather|leather town|Short and strong.',
+    'leather2|Leather training lead, 2 m|66|leather|leather training|Three lengths in one lead.', 'rolled|Rolled leather lead|54|leather|leather everyday|Rolled, so it does not cut into the hand.',
+    'wax2|Waxed cotton training lead, 2 m|36|leather|waxed training|Two metres with a ring half way.', 'wax5|Waxed cotton long line, 5 m|39|longline|waxed long training recall|Does not soak up water.',
+    'web2|Webbing training lead, 2 m|18|leather|webbing training puppy|The one puppy classes ask for.', 'web5|Webbing long line, 5 m|22|longline|webbing long training recall puppy|A light first long line.',
+    'webpup|Webbing puppy lead|12|leather|webbing puppy|Narrow and light, for up to 6 kg.', 'double|Webbing double lead|24|hands|webbing two dogs|One hand, two dogs, no knots.',
+    'wipe|Wipe-clean lead, 1.2 m|26|leather|waterproof everyday|Rinse it under a tap.', 'wipe10|Wipe-clean long line, 10 m|38|longline|waterproof long training recall|Mud slides off.'] },
+  collars: { sizes: ['S, neck 24 to 32 cm', 'M, neck 32 to 42 cm', 'L, neck 42 to 54 cm'], colours: TEN.slice(0, 8), list: [
+    'bridle|Bridle leather collar|34|collar|leather everyday|Matches the bridle leather lead.', 'webcollar|Webbing collar|12|collar|webbing everyday|Quick to dry, easy to adjust.',
+    'nightcollar|Night collar with light|29|collar|night reflective|Charges by cable, lasts six walks.', 'ropecollar|Rope collar|22|collar|rope everyday|Matches the rope lead.',
+    'hound|Wide hound collar|38|collar|leather sighthound|Wide and lined, for long thin necks.', 'soft|Padded leather collar|42|collar|leather padded|Lined with soft hide.',
+    'martin|Half-check collar|18|collar|webbing training|Closes a little when a dog backs out.', 'pupcollar|Puppy collar|9|collar|webbing puppy|Grows with them for four months.', 'wipecollar|Wipe-clean collar|19|collar|waterproof|For dogs that swim daily.'] },
+  harnesses: { sizes: ['S, chest 40 to 54 cm', 'M, chest 54 to 70 cm', 'L, chest 70 to 90 cm'], colours: TEN.slice(0, 6), list: [
+    'everyday|Everyday harness|36|harness|everyday padded|Goes on in two clicks.', 'front|Front-clip harness|42|harness|nopull training|The lead clips at the chest, so pulling turns them round.',
+    'padded|Padded walking harness|54|harness|padded|Padded where it lies on the breastbone.', 'puppy|Puppy harness|24|harness|puppy|Soft, light, and we swap the size for free.', 'nightharness|Night harness|48|harness|night reflective|Reflective on three sides.'] },
+  beds: { sizes: ['Small, 60 by 45 cm', 'Medium, 80 by 60 cm', 'Large, 105 by 75 cm'], colours: ['oat', 'moss', 'plum', 'navy', 'charcoal', 'rust'], list: [
+    'bolster|Bolster bed|118|bolster|bolster|A firm edge to rest a chin on.', 'hollow|Round bed|84|donut|round|For dogs that sleep in a curl.',
+    'camp|Roll-up travel mat|46|mat|mat away camping|Rolls up with one strap.', 'blanket|Wool blanket|52|blanket|mat warm wool|Lambswool, washes at 30.',
+    'foam|Memory foam bed|164|bolster|bolster older|Eight centimetres of foam for old joints.', 'den|Crate cushion|38|mat|mat puppy away|Fits the four usual crate sizes.'] },
+  travel: { colours: ['navy', 'moss', 'rust', 'charcoal', 'mustard', 'brick'], list: [
+    'fold|Folding water bowl|18|bowl|bowl away|Holds 700 ml and folds flat.', 'pouch|Treat pouch|22|pouch|pouch training away|Opens with one hand, closes by itself.',
+    'boot|Car boot blanket|49|blanket|car away|Covers the sill as well.', 'clip|Clip-on night light|15|light|night car away|Seen from 300 metres.'] },
+  care: { list: [
+    'oatwash|Oat shampoo, 250 ml|14|bottle|shampoo|For itchy skin. No scent.|sea', 'balm|Paw balm, 60 ml|12|tin|balm winter|For salt and frost.|navy', 'cedar|Cedar shampoo, 250 ml|14|bottle|shampoo|For dogs that roll in things.|moss',
+    'pupwash|Puppy shampoo, 250 ml|13|bottle|shampoo puppy|Mild enough for ten weeks old.|mustard', 'nose|Nose balm, 30 ml|9|tin|balm|For dry, cracked noses.|rust', 'towel|Drying towel|26|towel|towel swim|Takes up six times its weight.|oat',
+    'bigtowel|Drying towel, large|34|towel|towel swim|For Labradors and larger.|sea', 'mitts|Drying mitts, pair|19|towel|towel|One for each hand.|moss', 'coatwax|Coat wax, 150 g|11|tin|waxed coat repair|Rewaxes one coat.|chestnut', 'detangle|Detangling spray|12|bottle|shampoo|For long ears.|plum'] },
+  treats: { list: [
+    'sprats|Dried sprats, 300 g|9.5|bag|fish|One ingredient.|navy', 'chews|Dental chews, 28|11|chews|chew|One a day, for four weeks.|brick', 'liver|Liver training treats, 200 g|7|meal|training puppy|The size of a pea.|rust',
+    'cod|Cod skin twists, 150 g|8.5|chews|fish chew|Crunchy, and they float.|sea', 'cheese|Cheese training treats, 200 g|7|meal|training puppy|For the difficult days.|mustard', 'venison|Venison strips, 100 g|8|chews|chew|From wild deer.|chestnut',
+    'pumpkin|Pumpkin biscuits, 250 g|6.5|meal|training|No meat, no wheat.|rust', 'salmon|Salmon bites, 200 g|9|bag|fish training|Soft, for old teeth.|brick', 'antler|Antler chew|13|chews|chew|Lasts for weeks.|oat', 'puptreat|Puppy biscuits, 250 g|6|meal|puppy training|From eight weeks.|moss'] }
+};
+/* ---- This option: every kind of thing once, with its price, and no way to pay ---- */
+const GOODS = CATS.flatMap((c, ci) => MODELS[c.id].list.map((row, i) => { const r = row.split('|'), m = MODELS[c.id]; return { id: r[0], cat: c.id, name: r[1], price: +r[2], pic: r[3], line: r[5], colour: m.colours ? m.colours[(i + ci) % m.colours.length] : r[6], colours: m.colours?.length ?? 0, sizes: m.sizes, rank: i * 10 + ci }; })).sort((a, b) => a.rank - b.rank);
+const by = (id) => GOODS.find((g) => g.id === id), esc = ui.escape, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, gbp = (n) => `£${n % 1 ? n.toFixed(2) : n}`, art = (g, label) => ART.draw(g.pic, g.colour, label), CARE = { coats: 'Bring your dog to try it on', beds: 'On show, lie-down test allowed', collars: 'Fitted while you wait', harnesses: 'Fitted while you wait' };
+const SOON = { hearth: 'Back in the shop on 11 January' }, MAX = 4; let keep = [], cat = '', shown = 12, prices = true, asked = [], at = 0;
+const price = (g) => prices ? `<span class="ui-num">${gbp(g.price)}</span>` : '<span>Price on request</span>', here = (g) => SOON[g.id] ?? 'In the shop now';
+const keepBtn = (g, big) => { const on = keep.includes(g.id); return `<button class="ui-btn ui-btn--toggle keep${big ? ' ui-btn--lg' : ' ui-btn--sm'}" type="button" data-keep="${g.id}" aria-pressed="${on}" aria-label="${on ? 'On your list' : 'Keep'}: ${esc(g.name)}">${on ? `${ui.icon('check', 'sm')}Kept` : 'Keep'}</button>`; };
+const card = (g) => `<li class="card"><div class="card__pic">${art(g)}</div><a class="card__name" href="#/p/${g.id}">${esc(g.name)}</a><span class="card__sub">${here(g)}</span><div class="price">${price(g)}${keepBtn(g)}</div></li>`;
+function home() {
+  const all = GOODS.filter((g) => !cat || g.cat === cat), some = all.slice(0, shown);
+  $('#main').innerHTML = `<div class="wrap"><header class="intro"><div><h1 tabindex="-1">Coats, leads and beds for dogs</h1><p class="say">Look around here, then buy in our shop in Kendal. We do not sell online.</p></div><section class="visit" aria-label="Visit us"><p><b>Closed today</b>, open tomorrow 9 am to 5 pm</p><p class="ui-muted">14 Highgate, Kendal. 01539 555 014</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" type="button" data-ask>Ask a question</button><button class="ui-btn" type="button" data-ui-dialog="shop">Hours and address</button></div></section></header></div>
+  <div class="sift"><div class="wrap"><ul class="pills" id="cats" aria-label="Show">${[{ id: '', name: 'All' }, ...CATS].map((c) => `<li><button class="pill" type="button" data-cat="${c.id}" aria-pressed="${c.id === cat}">${c.name} <span class="ui-num">${c.id ? GOODS.filter((g) => g.cat === c.id).length : GOODS.length}</span></button></li>`).join('')}</ul></div></div>
+  <div class="wrap goods"><ul class="grid" id="grid">${some.map(card).join('')}</ul>${all.length > some.length ? `<p style="text-align:center;margin-top:32px"><button class="ui-btn ui-btn--lg" type="button" id="more">Show ${Math.min(12, all.length - some.length)} more of ${all.length}</button></p>` : ''}</div>`;
+}
+function thing(g) { $('#main').innerHTML = `<div class="wrap inner"><a class="ui-btn ui-btn--ghost back" href="#/">${ui.icon('arrow-left')}All goods</a><div class="thing"><div class="thing__pic">${art(g, `${g.name}, ${g.colour}`)}</div><div class="thing__say"><div><h1 tabindex="-1">${esc(g.name)}</h1><p class="big">${price(g)}</p></div><p>${esc(g.line)}</p><dl class="ui-dl ui-dl--rows"><div><dt>Stock</dt><dd>${here(g)}</dd></div>${g.colours ? `<div><dt>Colours</dt><dd>${g.colours}, shown in ${g.colour}</dd></div>` : ''}${g.sizes ? `<div><dt>Sizes</dt><dd>${g.sizes.map((s) => s.split(',')[0]).join(', ')}</dd></div>` : ''}${CARE[g.cat] ? `<div><dt>Good to know</dt><dd>${CARE[g.cat]}</dd></div>` : ''}</dl><div class="askrow"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-ask="${g.id}">Ask about this</button>${keepBtn(g, 1)}</div><p class="ui-small ui-muted">Sold in our shop at 14 Highgate, Kendal. <button class="ui-link" style="border:0;background:none;padding:3px 0;font:inherit;cursor:pointer" type="button" data-ui-dialog="shop">Hours and address</button></p></div></div></div>`; }
+function list() {
+  const gs = keep.map(by), row = (t, f) => `<tr><th scope="row">${t}</th>${gs.map((g) => `<td>${f(g)}</td>`).join('')}</tr>`;
+  $('#main').innerHTML = `<div class="wrap inner"><a class="ui-btn ui-btn--ghost back" href="#/">${ui.icon('arrow-left')}All goods</a><h1 tabindex="-1">Your list</h1>${gs.length ? `<div class="askrow"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-ask="list">Ask about ${gs.length === 1 ? 'it' : `all ${gs.length}`}</button><button class="ui-btn ui-btn--lg" type="button" data-ui-dialog="shop">See them in the shop</button></div><div class="wide" tabindex="0" role="region" aria-label="Side by side"><table class="cmp"><thead><tr><td><span class="ui-sr">Thing</span></td>${gs.map((g) => `<th scope="col"><span class="cmp__pic">${art(g)}</span><a class="ui-link" href="#/p/${g.id}">${esc(g.name)}</a></th>`).join('')}</tr></thead><tbody>${row('Price', price)}${row('What it is', (g) => esc(g.line))}${row('Sizes', (g) => g.sizes ? g.sizes.map((s) => s.split(',')[0]).join(', ') : 'One size')}${row('Colours', (g) => g.colours || 'One')}${row('Stock', here)}<tr><th scope="row"><span class="ui-sr">Take off</span></th>${gs.map((g) => `<td><button class="ui-btn ui-btn--sm" type="button" data-off="${g.id}" aria-label="Take ${esc(g.name)} off the list">Take off</button></td>`).join('')}</tr></tbody></table></div>` : '<div class="ui-empty"><h3>Nothing kept yet</h3><p>Press Keep on up to four things to see them side by side, then ask about all of them at once.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#/">Look around</a></div></div>'}${asked.length ? `<section class="asked"><h2 class="ui-heading">You asked</h2><dl class="ui-dl ui-dl--rows">${asked.map((a) => `<div><dt>Today, about ${esc(a.about)}</dt><dd>We answer tomorrow by 5 pm</dd></div>`).join('')}</dl></section>` : ''}</div>`;
+}
+function bar() { const n = keep.length, onList = location.hash === '#/list'; $('#listn').textContent = n; $('#listn').hidden = !n; $('#listlink').setAttribute('aria-label', n ? `Your list, ${plural(n, 'thing')}` : 'Your list, empty'); $('#keepbar').hidden = !n || onList; $('#keepbar').innerHTML = `<span class="mini">${keep.map((id) => `<span>${art(by(id))}</span>`).join('')}</span><span>${plural(n, 'thing')} on your list</span><a class="ui-btn" href="#/list">${n > 1 ? 'Compare' : 'Open the list'}</a>`; }
+function route(focus = true) { const h = location.hash.split('/'), g = h[1] === 'p' && by(h[2]); if (g) thing(g); else if (h[1] === 'list') list(); else home(); bar(); if (focus) { scrollTo(0, g || h[1] === 'list' ? 0 : at); $('#main h1').focus({ preventScroll: true }); } }
+let last = location.hash; const go = (h) => { if (!/^#\/(p|list)/.test(last)) at = scrollY; last = h; if (location.hash === h) route(); else location.hash = h; }; addEventListener('hashchange', () => { last = location.hash; route(); });
+/* ---- asking: about one thing, about the whole list, or about anything ---- */
+let about = []; function ask(what, btn) { about = what === 'list' ? keep.map(by) : what ? [by(what)] : []; $('#ask-t').textContent = about.length > 1 ? `Ask about ${about.length} things` : about.length ? `Ask about the ${about[0].name.toLowerCase()}` : 'Ask a question'; $('#ask-a').innerHTML = about.length > 1 ? about.map((g) => `<span class="ui-badge">${esc(g.name)}</span>`).join('') : ''; $('#ask-a').hidden = about.length < 2; bad('m', false); bad('w', false); ui.open('ask', btn); $('#ask-m').focus(); }
+const bad = (k, on) => { $(`#ask-${k}e`).hidden = !on; on ? $(`#ask-${k}`).setAttribute('aria-invalid', 'true') : $(`#ask-${k}`).removeAttribute('aria-invalid'); };
+$('#ask-f').onsubmit = async (e) => { e.preventDefault(); const b = $('#ask-go'), m = $('#ask-m').value.trim(), w = $('#ask-w').value.trim(), okw = /^\S+@\S+\.\S+$/.test(w) || w.replace(/\D/g, '').length >= 9; bad('m', !m); bad('w', !okw); if (!m || !okw) return $(m ? '#ask-w' : '#ask-m').focus(); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r, 700)); b.removeAttribute('aria-busy'); asked.unshift({ about: about.length > 1 ? plural(about.length, 'thing') : about[0]?.name.toLowerCase() ?? 'something else' }); $('#ask-m').value = ''; ui.close('ask'); if (location.hash === '#/list') list(); ui.toast(`Question sent. We answer ${okw && w.includes('@') ? `to ${w}` : `on ${w}`} tomorrow by 5 pm`, { kind: 'good' }); };
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-keep], [data-off], [data-cat], [data-ask], #more, a[href^="#"]'); if (!t) return;
+  if (t.matches('a')) { e.preventDefault(); return go(t.getAttribute('href')); }
+  if (t.id === 'more') { const n = shown; shown += 12; home(); $(`#grid li:nth-child(${n + 1}) a`).focus({ preventScroll: true }); return; }
+  if (t.dataset.cat !== undefined) { cat = t.dataset.cat; shown = 12; const y = scrollY; home(); scrollTo(0, Math.min(y, $('.sift').offsetTop)); $(`[data-cat="${cat}"]`).focus({ preventScroll: true }); ui.say(plural(GOODS.filter((g) => !cat || g.cat === cat).length, 'thing')); return; }
+  if (t.dataset.ask !== undefined) return ask(t.dataset.ask, t);
+  if (t.dataset.off) { const i = keep.indexOf(t.dataset.off), was = [...keep]; keep.splice(i, 1); list(); bar(); ($(`[data-off="${keep[Math.min(i, keep.length - 1)]}"]`) ?? $('#main h1')).focus(); ui.toast(`${by(t.dataset.off).name} is off your list`, { action: 'Undo', onAction() { keep = was; route(false); } }); return; }
+  const id = t.dataset.keep, on = keep.includes(id); if (!on && keep.length >= MAX) return ui.toast(`Your list holds ${MAX} things. Take one off first`, { kind: 'info', replace: 'full', action: 'Open the list', onAction() { go('#/list'); } });
+  keep = on ? keep.filter((x) => x !== id) : [...keep, id]; const big = t.classList.contains('ui-btn--lg'); t.outerHTML = keepBtn(by(id), big); $(`[data-keep="${id}"]`).focus({ preventScroll: true }); bar(); ui.say(`${plural(keep.length, 'thing')} on your list`);
+});
+document.addEventListener('ui:state', () => { const s = ui.state; keep = { 'things-kept': ['drover', 'beck', 'scree'], 'side-by-side': ['drover', 'beck', 'scree'], asking: ['drover', 'beck', 'scree'] }[s] ?? []; prices = s !== 'price-on-request'; cat = ''; shown = 12; asked = []; const h = { 'side-by-side': '#/list', asking: '#/list', product: '#/p/drover' }[s] ?? '#/'; history.replaceState(null, '', location.pathname + location.search + h); last = h; route(false); if (s === 'asking') setTimeout(() => { ask('list', $('[data-ask="list"]')); ui.write($('#ask-m'), 'Which of these would you take for a whippet, back 48 cm?'); }, 60); });
+</script>
+</body>
+</html>

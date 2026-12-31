@@ -3,7 +3,7 @@
 
 Press a button, and a short list of actions opens under it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to eight actions for a record, a card or a page.

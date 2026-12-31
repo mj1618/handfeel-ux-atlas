@@ -3,7 +3,7 @@
 
 A small month at the side: dots show busy days, and a press takes the calendar there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calendars with a side column, where people jump weeks ahead or look for a free day.

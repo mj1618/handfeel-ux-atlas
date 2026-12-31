@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levels that start again each season</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; }
+  .ui-pagehead__title { flex-wrap: wrap; } .ui-pagehead__lead, .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section)[tabindex="-1"]:focus { outline: 0; }
+  .big { font-size: 44px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+  .lead { display: grid; gap: var(--sp-5); } .lead h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .lead h1:focus { outline: 0; }
+  .season { display: grid; gap: var(--sp-2); } .season .ui-progress { width: 100%; } .ends { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 var(--sp-4); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .ends b { color: var(--text); font-weight: var(--fw-strong); }
+  .levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+  .lv { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; min-width: 0; height: 100%; } .lv.is-next { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .lv.is-later { background: var(--bg); }
+  .lv__head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); min-height: 24px; } .lv h2 { font-size: var(--fs-20); line-height: 28px; } .lv h3 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .tasks { display: grid; gap: var(--sp-3); } .tasks li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; } .tasks .ui-progress { grid-column: 2 / -1; width: 100%; } .tasks .n { font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; } .tasks .is-done { color: var(--text-muted); } .tasks .ring { width: 16px; height: 16px; margin: 0 2px; border: 1.5px solid var(--line-field); border-radius: 50%; }
+  .gift { display: grid; gap: 6px; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .gift p { text-wrap: pretty; } .gift .ui-btn { justify-self: start; margin-top: 4px; } .gift .code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .gift .ui-mono { font-weight: var(--fw-strong); }
+  .past { width: 100%; border-collapse: collapse; } .past :is(th, td) { padding: 12px var(--sp-4) 12px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .past thead th { color: var(--text-muted); font-size: var(--fs-13); padding-block: 6px; } .past :is(th, td):last-child { padding-right: 0; text-align: right; }
+  .clubs .ui-list__row { min-height: 72px; } .clubs .ui-progress { width: 120px; } .clubs .far { display: grid; gap: 4px; justify-items: end; }
+  @media (max-width: 860px) { .levels { grid-template-columns: minmax(0, 1fr); } .lv { height: auto; } .lv.is-next { order: -1; } }
+  @media (max-width: 640px) { .lead h1 { font-size: 26px; line-height: 32px; } .clubs .ui-progress { width: 72px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM19 12h2a3 3 0 0 1 0 6h-2M9.500 3.500c-1.200 1.500 1.200 2 0 3.500M14.500 3.500c-1.200 1.500 1.200 2 0 3.500"/></svg><span>Fernlea Coffee</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#shop">Shop</a><a href="#subscriptions">Subscriptions</a><a href="#cafes">Cafes</a></nav>
+  <span class="ui-avatar ui-avatar--4" id="me" role="img" aria-label="Signed in as Nadia Rahman">NR</span>
+</header>
+<main class="ui-page" id="club">
+  <header class="lead" id="lead"></header>
+  <section class="levels" id="levels" aria-label="Levels this season"></section>
+  <section class="ui-stack ui-stack--sm" id="past-s" aria-labelledby="past-t"><h2 id="past-t">Earlier seasons</h2><table class="past" id="past"></table></section>
+  <section class="ui-accordion"><details><summary>What happens when a season ends?</summary><p>All tasks go back to zero and everybody starts at Member. There are four seasons a year, from 1 March, 1 June, 1 September and 1 December. We write to you two weeks before the end.</p></details><details><summary>Do my rewards end too?</summary><p>A reward you have not used ends with the season it was earned in. Orders you already used it on stay as they are.</p></details><details><summary>When does an order count?</summary><p>As soon as it is paid. If you send it back, it is taken off again. An order paid on the last day still counts for that season.</p></details></section>
+</main>
+<main class="ui-page" id="clubs" hidden><header class="lead"><h1 tabindex="-1">Your clubs this summer</h1><p class="ui-muted">Each seller has levels of its own. All of them start again on 1 March.</p></header><ul class="ui-list ui-list--flush clubs" id="list"></ul></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, { today, fromIso, MONTHS } = ui.date;
+const say = (iso) => { const d = fromIso(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; }, days = (a, b) => Math.round((fromIso(b) - fromIso(a)) / 864e5), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function redraw(el, html) { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus({ preventScroll: true }); }
+/* A season lasts three months. A level is reached when all its tasks are done, and only until the season ends. */
+const S = { summer: { name: 'summer', from: '2026-12-01', to: '2027-02-28', next: '1 March', then: 'autumn' } };
+const LEVELS = [
+  { n: 'Silver', gift: 'Free delivery on every order', kind: 'auto', tasks: [['Order twice', 'orders', 2], ['Spend $40', 'spent', 40, '$']] },
+  { n: 'Gold', gift: 'One free bag of coffee, up to $28', kind: 'code', code: 'SUMMER-GOLD-4182', tasks: [['Order 4 times', 'orders', 4], ['Try 2 coffees you never had', 'fresh', 2], ['Spend $120', 'spent', 120, '$']] },
+  { n: 'Platinum', gift: '15% off everything', kind: 'code', code: 'SUMMER-PLAT-4182', tasks: [['Order 6 times', 'orders', 6], ['Try 4 coffees you never had', 'fresh', 4], ['Bring a friend who orders', 'friend', 1]] }];
+const WHO = { default: { orders: 3, spent: 84, fresh: 1, friend: 0 }, 'new-season': { on: '2026-12-01', orders: 0, spent: 0, fresh: 0, friend: 0 }, 'level-reached': { orders: 4, spent: 126, fresh: 2, friend: 0 }, 'last-days': { on: '2027-02-24', orders: 4, spent: 112, fresh: 2, friend: 0, }, 'top-level': { on: '2027-01-30', orders: 7, spent: 214, fresh: 4, friend: 1 } };
+let me, used = {}; const done = (l) => l.tasks.every(([, k, n]) => me[k] >= n), level = () => { let i = 0; while (i < 3 && done(LEVELS[i])) i++; return i; }, name = (i) => i ? LEVELS[i - 1].n : 'Member';
+const left = () => days(me.on, S.summer.to);
+const task = ([t, k, n, u = '']) => { const v = Math.min(me[k], n), ok = me[k] >= n; return `<li class="${ok ? 'is-done' : ''}">${ok ? ui.icon('check-circle') : '<span class="ring" aria-hidden="true"></span>'}<span>${t}</span><span class="n">${ok ? '<span class="ui-sr">Done, </span>' : ''}${u}${v} of ${u}${n}</span>${ok ? '' : `<progress class="ui-progress" max="${n}" value="${v}" aria-label="${t}"></progress>`}</li>`; };
+function gift(l, i) {
+  const have = level() > i, u = used[l.n]; return `<div class="gift"><h3>${have ? 'Yours until 28 February' : 'You get, until 28 February'}</h3><p class="ui-strong">${l.gift}</p>${!have ? '' : l.kind === 'auto' ? '<p class="ui-small ui-muted">Taken off by itself at the checkout.</p>' : u ? `<p class="code"><span class="ui-mono">${l.code}</span><button class="ui-btn ui-btn--sm" id="copy-${i}" type="button" data-ui-copy="${l.code}">Copy code</button></p>` : `<button class="ui-btn${i === level() - 1 ? ' ui-btn--primary' : ''}" type="button" id="use-${i}" data-use="${i}">${i === 1 ? 'Get your free bag' : 'Get your discount'}</button>`}</div>`; }
+function draw() {
+  const lv = level(), n = left(), next = LEVELS[lv], open = next ? next.tasks.filter(([, k, x]) => me[k] < x) : [], len = days(S.summer.from, S.summer.to) + 1, end = n <= 7;
+  const s = ui.state, head = s === 'new-season' ? 'A new season: everybody starts at Member' : `You are ${name(lv)} this summer`;
+  const line = s === 'new-season' ? 'Your spring level, Gold, ended yesterday. The tasks are back at zero.' : !next ? 'You have reached the top level. Every task is done.' : end ? `${plural(open.length, 'task')} left for ${next.n}: ${open.map(([t, k, x, u = '']) => u ? `spend ${u}${x - me[k]} more` : t.toLowerCase()).join(', ')}.` : `${plural(open.length, 'task')} left for ${next.n}.`;
+  redraw($('#lead'), `${s === 'several-sellers' ? '<p><button class="ui-btn ui-btn--ghost" type="button" id="up" style="margin-left:-12px"><i data-ui-icon="arrow-left"></i>All your clubs</button></p>' : ''}<div class="ui-stack ui-stack--sm"><h1 tabindex="-1">${head}</h1><p class="ui-muted">${line}</p></div>
+    <div class="season"><progress class="ui-progress${end ? ' ui-progress--warn' : ''}" max="${len}" value="${len - n}" aria-label="Summer season"></progress><p class="ends"><span>Summer season, from 1 December</span><span><b>${n === 0 ? 'Last day' : `${plural(n, 'day')} left`}</b>, ends 28 February, then all levels start again</span></p></div>`);
+  redraw($('#levels'), LEVELS.map((l, i) => { const st = i < lv ? 'have' : i === lv ? 'next' : 'later'; return `<article class="lv is-${st}" aria-labelledby="lv-${i}"><div class="lv__head"><h2 id="lv-${i}">${l.n}</h2>${st === 'have' ? '<span class="ui-status ui-status--done">Reached</span>' : st === 'next' ? '<span class="ui-badge ui-badge--accent">Next</span>' : ''}</div><ul class="tasks">${l.tasks.map(task).join('')}</ul>${gift(l, i)}</article>`; }).join(''));
+  $('#past').innerHTML = `<caption class="ui-sr">Earlier seasons</caption><thead><tr><th scope="col">Season</th><th scope="col">Level</th><th scope="col">Reward</th></tr></thead><tbody><tr><th scope="row">Spring, to 30 November</th><td>Gold</td><td>Free bag, used 14 Nov</td></tr><tr><th scope="row">Winter, to 31 August</th><td>Silver</td><td>Free delivery, 3 times</td></tr></tbody>`;
+}
+const CLUBS = [['Fernlea Coffee', 'FC', 1, 'Silver', 'Next: Gold, 3 tasks left', 1, 3], ['Oakhill Ceramics', 'OC', 2, 'Member', 'Next: Silver, order once more', 1, 2], ['Second Street Bakery', 'SB', 4, 'Gold', 'A reward is waiting', 3, 3], ['Tern Paper Goods', 'TP', 5, 'Member', 'No task done yet', 0, 2]];
+function clubs() { $('#list').innerHTML = CLUBS.map(([n, a, c, l, t], i) => `<li><a class="ui-list__row" href="#${i ? 'x' : 'club'}" data-club="${i}"><span class="ui-avatar ui-avatar--square ui-avatar--${c}">${a}</span><span class="ui-two ui-two--wrap"><span>${n}</span><small>${t}</small></span><span class="ui-list__end"><span>${l}</span><i data-ui-icon="chevron-right sm"></i></span></a></li>`).join(''); }
+const list = (on) => { $('#clubs').hidden = !on; $('#club').hidden = on; };
+$('#levels').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (!b) return; const l = LEVELS[+b.dataset.use]; used[l.n] = true; draw(); $(`#copy-${b.dataset.use}`).focus(); ui.settle($(`#copy-${b.dataset.use}`)); ui.say(`Your code is ${l.code}. It works until 28 February.`); });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (e.target.closest('#up')) { list(true); $('[data-club="0"]').focus(); scrollTo(0, 0); } if (!a) return; e.preventDefault(); if (a.dataset.club === '0') { list(false); $('#lead h1').focus(); scrollTo(0, 0); ui.settle($('#club')); } else ui.toast('Not part of this example', { kind: 'info', replace: 'away' }); });
+document.addEventListener('ui:state', () => { me = { on: ui.date.iso(today()), ...(WHO[ui.state] ?? WHO.default) }; used = {}; draw(); clubs(); list(ui.state === 'several-sellers'); });
+</script>
+</body>
+</html>

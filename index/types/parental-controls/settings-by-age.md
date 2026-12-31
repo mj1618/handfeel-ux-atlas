@@ -3,7 +3,7 @@
 
 Choose an age and every limit follows; the next age group’s limits are shown beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with many limits, and parents who want a good start instead of twenty decisions.

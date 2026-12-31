@@ -3,8 +3,8 @@
 
 Let someone fill in or change a record, however long the form is.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: form-layouts/why-we-ask.
-11 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: form page, create form, edit form, new record page, stacked form, two column form, quick create, side panel form, prefilled form, data entry screen, back-office form, two-column edit page, form with side navigation, form sections, record type picker, request type form, issue template chooser, choose a type first, type chooser, why we ask, privacy note on a form, trust note, reason for asking, data use hint, just-in-time privacy notice, establish trust, form with privacy panel.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: form-layouts/why-we-ask, form-layouts/form-below-the-table.
+12 options, most useful first. Usefulness 94 of 100, which is how likely a normal product needs this. Also called: form page, create form, edit form, new record page, stacked form, two column form, quick create, side panel form, prefilled form, data entry screen, back-office form, two-column edit page, form with side navigation, form sections, record type picker, request type form, issue template chooser, choose a type first, type chooser, why we ask, privacy note on a form, trust note, reason for asking, data use hint, just-in-time privacy notice, establish trust, form with privacy panel, form below the grid, master detail form, bottom panel form, edit form under the table, crud bottom editor, split view form.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an email, a file or an earlier record already holds most of the answers: **Prefilled form to check** (`already-filled-in`). People judge the few doubtful answers and do not type the rest.
 - If trained people type in dozens of records a day on a computer: **Dense data entry** (`dense-entry`). Enter goes through every field and saves, and the next record is ready.
 - If strangers are asked for a phone number, a budget or another private thing: **Form that says why it asks** (`why-we-ask`). One honest line under the field answers the doubt before they leave or invent a number.
+- If somebody corrects records in a wide table and compares columns while doing it: **Form below the table** (`form-below-the-table`). All columns stay in view, and the form is wide enough for most fields in two rows. With few columns, put the form beside the list.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Long form with section navigation | 30 to 100 | A lot at once | Slow | Sections and their state | Section menu in a sheet |
 | Prefilled form to check | Any, few are doubtful | Very easy | Good | Where each answer came from | Same layout |
 | Form that says why it asks | 3 to 10 | Very easy, answers their doubts | Slow | What happens with the answers | Panel moves below the form |
+| Form below the table | 6 to 20 short ones | Easy | Best for wide tables | The table with all columns | Form covers the table |
 | Dense data entry | 10 to 25 short ones | Hard, needs training | Best for typing in | The whole record | Works, but slow |
 
 ## Options
@@ -89,7 +91,12 @@ The form is already filled in. You only check the few doubtful answers. Best for
 A line under a field says why you ask. More shows who sees it and how long it is kept. Best for: Public forms that ask for a phone number, a budget, a birth date or an ID: enquiries, checkouts, applications. Avoid when: Staff fill in records they know, or no field raises a question. A reason under every field is noise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/why-we-ask.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/why-we-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/why-we-ask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/why-we-ask.html)
 
-### 11. Dense data entry (`dense-entry`)
+### 11. Form below the table (`form-below-the-table`)
+
+Press a row and its form opens under the table, at full width. All columns stay in view. Best for: Wide tables with short fields, where people compare columns while they correct: stock, prices, bookings, ledgers. Avoid when: The screen is low, as on a small laptop, or the form has long texts. Then a panel at the side shows more of both.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/form-below-the-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/form-below-the-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/form-below-the-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/form-below-the-table.html)
+
+### 12. Dense data entry (`dense-entry`)
 
 The whole record on one screen, filled with the keyboard only. Enter moves on. Best for: Back offices that key in dozens of records a day from paper or by phone. Avoid when: Anybody uses it less than daily, or on a phone. In the test: A wall of boxes at first. After one record the hands stay on the keys.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/dense-entry.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/previews/dense-entry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/form-layouts/dense-entry.html)
@@ -151,6 +158,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Saving changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Field labels, help text and required marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-labels.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=form-layouts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.json

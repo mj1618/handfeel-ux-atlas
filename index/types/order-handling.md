@@ -3,8 +3,8 @@
 
 Get every order packed, sent and settled on time, and notice the few that need a decision.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue, order fulfilment queue, pick list, cut-off time, packing slip.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: order-handling/change-the-state-in-the-list, order-handling/look-in-without-leaving-the-list, order-handling/change-goods-after-the-sale.
+10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: order management, OMS, fulfilment, fulfillment, order fulfilment, orders admin, order dashboard, pick and pack, pick, pack and ship, dispatch, shipping labels, packing station, picking list, wave picking, click and collect, warehouse packing, order queue, order fulfilment queue, pick list, cut-off time, packing slip, expandable order row, order preview, quick view of an order, change order status, bulk status change, order status dropdown, edit order, add product to an order, change an order after payment, row details, mark as shipped in bulk, supplementary invoice, order amendment.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If twenty or more parcels a day go with one courier: **Bulk shipping labels** (`bulk-labels`). Labels are bought in one go, and the orders with a problem stand on top with the way to fix them.
 - If most of the time goes into walking between shelves: **Batch picking list** (`batch-picking`). One walk serves up to 30 orders.
 - If the courier comes at one fixed time, and busy days bring more orders than you can pack: **Packing queue with cut-off line** (`courier-cut-off-line`). It alone answers "will we finish before the van?", early enough to tell customers. The line is an estimate.
+- If people look into many orders just to answer a question: **Order list with expandable rows** (`look-in-without-leaving-the-list`). Items, address and payment open under the row, and the list stays where it was.
+- If orders go back and forth between your own statuses: **Order list with a status menu** (`change-the-state-in-the-list`). Every status is in the menu of the row, and ticked orders change together.
+- If customers add or drop items after paying, and each sale has an invoice: **Edit order with invoice choice** (`change-goods-after-the-sale`). It shows which papers and which sum come out before you save.
 
 ## Compare
 
@@ -23,6 +26,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Order list by next action | All orders, by step | Seeing what to do now | 5 to 200 | Clear rules for each step | Good, one step at a time | Medium |
 | Order detail page | One order | Changes, refunds, part shipments | Any number, one by one | Payments, parcels and history | Good, long page | High: many states |
+| Order list with a status menu | One order, or all ticked | Any status, also backwards | 5 to 200 | A fixed list of statuses | Good, menu from the bottom | Medium: rules and emails |
+| Order list with expandable rows | All orders, newest first | A quick look inside | Any number | Only the order itself | Good, cards open | Low |
+| Edit order with invoice choice | One order | Changing goods and invoice | Any number, one by one | Invoices, stock, payment link | Good, one column | High: tax and papers |
 | Scan-to-pack station | One order after another | Catching wrong items | 30 to 500 per table | Barcodes, scanner, label printer | Works with the camera | Medium, plus devices |
 | Live order board | All open orders, as tickets | Several people packing together | 10 to 100 | Live updates on every screen | Good, one column | High: live and shared |
 | Bulk shipping labels | A chosen batch | Buying labels in one go | 20 to 250 per batch | Product weights, courier account | Works, better at a desk | High: courier errors |
@@ -41,27 +47,42 @@ Orders are sorted by what they need next, with one button per row for that step.
 One order on one page, with the next step in a box on top. Best for: Every shop: it is where questions, changes, refunds and part shipments end up. Avoid when: Hundreds of plain orders have to go out: nobody should open each one. Use a list, bulk labels or a scan station for those. In the test: Calm and complete. The box on top always names the next step, so the long page rarely needs reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/order-detail-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/order-detail-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/order-detail-page.html)
 
-### 3. Scan-to-pack station (`scan-to-pack`)
+### 3. Order list with a status menu (`change-the-state-in-the-list`)
+
+Change the status in the row, or tick several orders and change them together. Best for: Shops with their own steps, where orders move back and forth and staff know which status comes next. Avoid when: There is one clear next step for nearly every order: one button per row is faster and safer, see by-next-step. For columns to drag through, see live-order-board.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/change-the-state-in-the-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/change-the-state-in-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/change-the-state-in-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/change-the-state-in-the-list.html)
+
+### 4. Order list with expandable rows (`look-in-without-leaving-the-list`)
+
+Press a row and the items, address and payment open under it, in the list. Best for: Answering short questions about many orders: what is in it, where does it go, is it paid. Avoid when: Each order needs work and not only a look: open the order page, or a panel beside the list (shop-orders-screen/order-table-with-detail-panel). For one press per order take by-next-step.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/look-in-without-leaving-the-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/look-in-without-leaving-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/look-in-without-leaving-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/look-in-without-leaving-the-list.html)
+
+### 5. Edit order with invoice choice (`change-goods-after-the-sale`)
+
+Add or take off items after the sale, and choose the old invoice or a new one. Best for: Customers who ring to add or drop something, above all where every sale has a numbered invoice. Avoid when: No invoices are kept, or changes are rare: "Change items" on order-detail-page does it with less to decide. When goods come back after delivery, take a return (returns-refunds).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/change-goods-after-the-sale.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/change-goods-after-the-sale.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/change-goods-after-the-sale-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/change-goods-after-the-sale.html)
+
+### 6. Scan-to-pack station (`scan-to-pack`)
 
 Scan each item as it goes in the box; a wrong or extra item is caught at once. Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike. Avoid when: Products have no barcodes, or one person packs a few orders: ticking a printed list is quicker. Take shop-orders-screen/full-screen-packing-mode when there is no scanner: each item is pressed on a tablet; this one when products have barcodes and items look alike. In the test: Fast and reassuring at a table. A wrong size is named at once, in words you can act on.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/scan-to-pack.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/scan-to-pack-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/scan-to-pack.html)
 
-### 4. Live order board (`live-order-board`)
+### 7. Live order board (`live-order-board`)
 
 Orders move across four columns as the team packs them, live on every screen. Best for: Two to eight people packing side by side, shop counters with collection, kitchens and same-day delivery. Avoid when: One person packs alone, or hundreds of orders wait: the first column becomes an endless list. In the test: Good to look at from a distance: who has what, and what waits for the van. Less good for problems.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/live-order-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/live-order-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/live-order-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/live-order-board.html)
 
-### 5. Bulk shipping labels (`bulk-labels`)
+### 8. Bulk shipping labels (`bulk-labels`)
 
 Buy and print all labels at once; only orders with a problem ask you something. Best for: Shops that send 20 or more parcels a day with the same courier and mostly the same boxes. Avoid when: Each parcel is weighed and measured by hand, or the label should prove that the right items are inside. Then print it at the scan station. In the test: A big job becomes a few questions and one button with the number and the price on it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/bulk-labels.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/bulk-labels-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/bulk-labels.html)
 
-### 6. Batch picking list (`batch-picking`)
+### 9. Batch picking list (`batch-picking`)
 
 Fetch items for 20 orders in one walk; the screen says which box gets how many. Best for: Stock rooms with numbered shelves where most orders share a few popular products. Avoid when: Fewer than ten orders wait, items are large, or every order has different products: then the walk saves nothing. In the test: One shelf, one number, one button. Easy to use while walking, and easy to go back.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/batch-picking.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/batch-picking.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/batch-picking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/batch-picking.html)
 
-### 7. Packing queue with cut-off line (`courier-cut-off-line`)
+### 10. Packing queue with cut-off line (`courier-cut-off-line`)
 
 New idea, not seen in a product yet. A line in the packing queue shows which orders will still make today's van. Best for: Small teams with a fixed collection time and more orders on busy days than they can always pack. Avoid when: The courier comes several times a day, or orders take very different times to pack: the line would jump about. In the test: The only one that answers the question everybody has at noon. The line needs no explanation.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/courier-cut-off-line.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/courier-cut-off-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/previews/courier-cut-off-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/order-handling/courier-cut-off-line.html)
@@ -79,6 +100,7 @@ New idea, not seen in a product yet. A line in the packing queue shows which ord
 - A scan that fails with only a red flash. Say what was scanned and what is needed.
 - An email to the customer that nobody knew would go out. Say it beside the button.
 - Undo that is gone after a few seconds and nothing behind it. A parcel ticked off by mistake is noticed minutes later, so a sent order needs its own way back.
+- A changed order without a word about the invoice. Say which paper changes, before saving.
 
 ## Test results
 
@@ -111,6 +133,6 @@ Goals:
 
 ## Often used with it
 
-[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md)
+[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Cards and containers](https://mj1618.github.io/handfeel-ux-atlas/index/types/cards.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=order-handling. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.json

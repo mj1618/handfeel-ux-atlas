@@ -3,7 +3,7 @@
 
 One small link in the page; press it and a short explanation opens right below.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: One extra piece at one spot: where to find a number, how a price is made up, a rarely used field.

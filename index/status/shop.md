@@ -14,7 +14,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | My account page `customer-account-pages` | page | 70 | reviewed | `customer-account-pages` | 4 of 6 | Orders, addresses, payment and settings of a shopper in one place |
 | Order page for the buyer `order-detail-pages` | page | 70 | built | `order-detail-pages` | 5 of 5 | Where one order is, what is in it and what you can do about it |
 | Price display `price-display` | element | 70 | built | `price-displays` | 8 of 8 | Show what it costs now, before and per unit |
-| Orders list for staff `order-handling` | screen | 68 | reviewed | `order-handling` `shop-orders-screen` | 2 of 5 | See new orders and move them to packed and sent |
+| Orders list for staff `order-handling` | screen | 68 | reviewed | `order-handling` `shop-orders-screen` | 4 of 5 | See new orders and move them to packed and sent |
 | Product picture gallery `product-gallery` | component | 68 | built | `product-galleries` | 5 of 5 | See a product from all sides |
 | Order confirmation page `order-confirmation-pages` | page | 67 | reviewed | `order-confirmation-pages` | 5 of 6 | Shows the order went through and what comes next |
 | Buy box `buy-box` | section | 66 | reviewed | `product-pages` `shop-promises` | 2 of 3 | Price, options, delivery and buy button in one panel |
@@ -32,14 +32,14 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Order tracking page `order-tracking` | page | 64 | reviewed | `status-trackers` `order-detail-pages` | 4 of 5 | Follow a parcel from shop to door |
 | Product reviews section `product-reviews` | section | 64 | reviewed | `ratings` | 3 of 7 | See the spread of scores and read what buyers say |
 | Stock and availability message `stock-message` | element | 64 | built | `stock-delivery-messages` | 4 of 5 | In stock, low, sold out or when it comes back |
-| Returns and refunds `returns-refunds` | flow | 63 | reviewed | `returns-refunds` | 3 of 5 | Send something back or give money back, from both sides |
+| Returns and refunds `returns-refunds` | flow | 63 | reviewed | `returns-refunds` | 4 of 5 | Send something back or give money back, from both sides |
 | Shop search with pictures `product-search` | component | 62 | reviewed | `search-boxes` | 1 of 5 | Typing shows products with picture and price |
 | Promotion and sale section `promotion-sections` | section | 62 | built | `promotion-sections` | 5 of 5 | Tell shoppers about an offer where they will see it |
 | Trust strip and shop promises `shop-promises` | section | 62 | built | `shop-promises` | 5 of 5 | Answer worries about delivery, returns and payment |
 | Shop by category tiles `category-tiles` | section | 61 | reviewed | `shop-home-pages` | 1 of 4 | Picture tiles that lead into the range |
 | Checkout contact and address step `checkout-contact` | component | 61 | reviewed | `address-fields` `checkouts` | 3 of 3 | Who and where to send, with as little typing as can be |
 | Size, colour and option picker `option-pickers` | component | 61 | built | `product-option-pickers` | 6 of 7 | Choose the exact version of a product and see which can be had |
-| Order page for staff `order-admin-page` | screen | 61 | reviewed | `order-handling` | 1 of 4 | Everything about one order and what to do next |
+| Order page for staff `order-admin-page` | screen | 61 | reviewed | `order-handling` | 2 of 4 | Everything about one order and what to do next |
 | Product description and details `product-description` | section | 61 | built | `product-pages` | 2 of 4 | Tell what it is, in short and in full |
 | Category menu of a shop `category-menu` | component | 60 | built | `shop-category-pages` | 2 of 2 | All groups of a shop from one button or bar |
 | Shop category landing page `shop-category-page` | page | 60 | built | `shop-category-pages` | 4 of 4 | A department front page that leads to subcategories |
@@ -81,10 +81,10 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Pay button with amount `pay-button` | element | 52 | built | `cart-pay-buttons` | 2 of 4 | Says how much and with what before the press |
 | Payment failed page `payment-failed-page` | page | 52 | reviewed | `billing-pages` `order-confirmation-pages` | 2 of 3 | Says what went wrong, that nothing was taken, and how to go on |
 | Product option builder `product-option-builder` | component | 52 | reviewed | `product-editors` | 0 of 0 | Define sizes and colours a product has |
-| Refund an order `refund-dialog` | component | 52 | reviewed | `returns-refunds` | 2 of 4 | Choose items or an amount and give money back |
+| Refund an order `refund-dialog` | component | 52 | reviewed | `returns-refunds` | 3 of 4 | Choose items or an amount and give money back |
 | Returns and shipping policy page `returns-policy` | page | 52 | reviewed | `policy-pages` `shop-promises` | 2 of 3 | The rules on returns and delivery, before and after buying |
 | Ticket type and quantity picker `ticket-type-picker` | component | 52 | built | `ticket-pickers` | 6 of 6 | Choose which tickets and how many for an event or museum |
-| Loyalty programme page `rewards-referrals` | page | 51 | built | `rewards-referrals` | 3 of 4 | See points, level and what they buy |
+| Loyalty programme page `rewards-referrals` | page | 51 | built | `rewards-referrals` | 4 of 4 | See points, level and what they buy |
 | Stock overview `stock-overview` | page | 51 | reviewed | `stock-control` | 1 of 1 | What is held, where and worth |
 | Quick view `quick-view` | component | 50 | reviewed | `product-pages` `product-listings` | 1 of 6 | Look at a product and add it without leaving the list |
 | Country and currency choice `region-currency-choice` | component | 50 | reviewed | `language-region-pickers` | 3 of 3 | Shop in your own currency, language and delivery country |
@@ -144,7 +144,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Size and fit finder `fit-finder` | flow | 42 | built | `product-option-pickers` | 1 of 4 | A few questions or a brand you own, then your size |
 | Gift wrap and gift options `gift-options` | component | 42 | built | `basket-extras` | 2 of 4 | Send it as a gift: wrap, note, no price, other address |
 | Hotel booking `hotel-booking` | flow | 42 | reviewed | `availability-results-pages` | 0 of 3 | Dates, room, extras, details, pay on the hotel's own site |
-| Make an offer `make-an-offer` | flow | 42 | built | `buying-choices` | 2 of 5 | Offer less, answer, counter and agree |
+| Make an offer `make-an-offer` | flow | 42 | built | `buying-choices` | 3 of 5 | Offer less, answer, counter and agree |
 | Marketplace home `marketplace-home` | page | 42 | built | `selling-forms` | 2 of 3 | Front of a shop with many sellers, new and used |
 | Report a problem with an order `order-problem` | flow | 42 | built | `order-detail-pages` | 2 of 4 | Missing, wrong or broken: point at the item and get it put right |
 | Packing slip `packing-slip` | component | 42 | reviewed | `printed-documents` | 2 of 4 | Paper in the box with what is in it |

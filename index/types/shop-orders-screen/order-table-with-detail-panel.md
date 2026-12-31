@@ -99,6 +99,7 @@ The list is the page and nothing is open. Each row is a card: tick box, name and
 - [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
 - [Table with side preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Order cards by ship-by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/order-cards-by-ship-by-date.md): Each order is a card with pictures, address and label button, sorted by its ship-by date.
+- Alternative to [Order list with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/look-in-without-leaving-the-list.md) in Orders and dispatch: Press a row and the items, address and payment open under it, in the list.
 - Alternative to [Shop overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen/shop-overview-dashboard.md): First what is stuck, then sales and stock; each line opens the orders behind it.
 
 ## Tested by agents, not by people

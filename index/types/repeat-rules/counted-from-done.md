@@ -3,7 +3,7 @@
 
 Finish the task and it sets its own next date, counted from the day it was done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tasks that need a pause between them: calls to customers, checks, cleaning, password changes, care.
@@ -80,3 +80,4 @@ The setting opens under the task at full width. The line keeps its four dates.
 - [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Repeat rule as a sentence](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/rule-as-a-sentence.md): Read the rule as one sentence and change any part of it.
+- Alternative to [This person or everyone](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/this-person-or-everyone.md): Several people have the same repeating task: on saving, choose one of them or all.

@@ -3,7 +3,7 @@
 
 A box on top ticks the whole group, and shows a dash when only some are ticked.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md
 Rebuild it with the product's own components. 
 
 - Best for: Lists of about 6 to 40 choices where people take most or all, sent with one button
@@ -87,6 +87,7 @@ Groups stack, with full-width rows of at least 44 px. The foot with Save sticks 
 - [Permission matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
 - Alternative to [Multi-select toggle group](https://mj1618.github.io/handfeel-ux-atlas/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+- Alternative to [Checkbox list with select all by type](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/tick-all-of-one-kind.md): A count per type stands under the list; press “5 New” and all five new ones are ticked.
 
 ## Tested by agents, not by people
 

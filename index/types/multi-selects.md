@@ -4,7 +4,7 @@
 Let someone pick several things from a list, and see what they picked.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: multi select, multiselect dropdown, checkbox dropdown, tag input, token field, chips input, label picker, recipients field, transfer list, dual list box.
+6 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: multi select, multiselect dropdown, checkbox dropdown, tag input, token field, chips input, label picker, recipients field, transfer list, dual list box, select all matches, select filtered, select all results, tick everything that matches, select all search results.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose

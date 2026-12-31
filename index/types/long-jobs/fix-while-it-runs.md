@@ -3,7 +3,7 @@
 
 Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Import and bulk tools report failures at the end, and some block retrying until then. Here the minutes of waiting are used for fixing, so there is no second round. The closest things found are a mailing library that can take failed emails back into a running queue, but has no screen, and upload lists with a retry per file. It fails if new rows push the one being edited, if the job is too short, or if nobody is watching: then it must turn into the partial success result.
@@ -89,6 +89,7 @@ The bar stays at the top while the list scrolls. Each row has the name with Skip
 - [Background upload queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/background-upload-queue.md) in File uploads: Uploads run in a small corner panel while you keep working on other pages.
 - [Alert on the row](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
 - Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
+- Alternative to [One bar for this file, one for all](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/one-bar-for-this-one-for-all.md): Two bars: a thick one for all 24 files, a thin one for the file it is on, with Skip this file.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The request drawn on the team's calendar, with how many people are in each day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers of teams that need a minimum number of people: support, shops, care, warehouses.

@@ -3,7 +3,7 @@
 
 Type “every last friday” and see what was understood, with the next dates.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task apps and quick-add fields where hands are on the keyboard.

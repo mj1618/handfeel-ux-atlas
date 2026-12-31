@@ -12,7 +12,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Task detail `task-page` | page | 69 | reviewed | `task-lists` `projects-screen` | 3 of 3 | One piece of work: text, people, dates, steps, files and talk |
 | Agenda list `agenda-list` | component | 68 | reviewed | `calendars` | 2 of 4 | Coming events or tasks in order under day headings |
 | Event form `event-form` | component | 68 | reviewed | `event-editors` | 4 of 5 | Put an event in the calendar with time, place, people and repeat, and change it later |
-| Approval step `approval-flow` | flow | 66 | built | `approvals` | 0 of 2 | Someone must say yes first, with a reason if not |
+| Approval step `approval-flow` | flow | 66 | built | `approvals` | 2 of 2 | Someone must say yes first, with a reason if not |
 | Project home page `project-home` | page | 66 | reviewed | `project-home-pages` | 6 of 6 | What it is for, how it goes and where everything is |
 | Quick add task `quick-add-task` | component | 65 | reviewed | `task-lists` | 2 of 4 | One line that becomes a task with date, person and label |
 | Booking confirmation `booking-confirmation` | page | 64 | reviewed | `order-confirmation-pages` | 2 of 3 | When, where, how to get there and how to change it |
@@ -24,7 +24,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Add to calendar button `add-to-calendar` | element | 60 | built | `event-pages` | 3 of 4 | Puts an event or booking in the person's own calendar; now one line in booking and event pages |
 | Approvals inbox `approval-inbox` | screen | 60 | reviewed | `approvals` | 7 of 9 | See what needs my yes, decide, and say why |
 | Reschedule or cancel a booking `change-booking` | flow | 60 | reviewed | `event-editors` `my-bookings-pages` | 3 of 9 | Move or end a booking and know the cost first |
-| Event details popover `event-details` | component | 60 | built | `calendar-parts` | 2 of 4 | Quick facts of one event with join, edit and answer, without leaving the calendar |
+| Event details popover `event-details` | component | 60 | built | `calendar-parts` | 3 of 4 | Quick facts of one event with join, edit and answer, without leaving the calendar |
 | My work `my-work` | page | 60 | reviewed | `app-home-pages` `projects-screen` | 2 of 3 | Everything waiting for me across projects, with meetings and news |
 | Task card `task-card` | component | 60 | built | `task-cards` | 2 of 3 | A task as a card: title, owner, date and state at a glance |
 | Subtasks `subtasks` | component | 59 | reviewed | `task-lists` | 1 of 4 | Small steps inside a task, with how many are done |
@@ -72,7 +72,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Repeating task `repeating-tasks` | component | 50 | built | `repeat-rules` | 2 of 3 | Finishing it brings the next one with a new date |
 | Roadmap `roadmap` | screen | 50 | reviewed | `gantt` `changelog-pages` | 4 of 7 | What comes when, in broad terms |
 | Task checklist `task-checklist` | component | 50 | built | `task-lists` | 0 of 3 | Things to tick off |
-| Change this one, later ones or all `this-or-all-repeats` | component | 50 | built | `repeat-rules` | 1 of 3 | Asks how far a change to a repeating item reaches |
+| Change this one, later ones or all `this-or-all-repeats` | component | 50 | built | `repeat-rules` | 2 of 3 | Asks how far a change to a repeating item reaches |
 | Automation run history `automation-history` | page | 49 | reviewed | `automation-runs` `automation-builders` | 5 of 6 | Each run with its steps, and why one failed |
 | Front desk day list `arrivals-board` | screen | 48 | reviewed | `booking-screen` `team-schedulers` | 3 of 3 | Who is expected, here, being seen and gone |
 | Project calendar `project-calendar` | screen | 48 | reviewed | `calendars` `index-pages` | 2 of 3 | Deadlines and work of a project on a month, moved by dragging |

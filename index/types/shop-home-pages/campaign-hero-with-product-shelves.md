@@ -3,7 +3,7 @@
 
 One big offer on top, then rows of products you can add straight away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops with seasons, launches and sales, where many visitors arrive without a plan

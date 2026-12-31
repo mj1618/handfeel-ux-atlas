@@ -3,7 +3,7 @@
   "name": "Invoice editors",
   "section": "accounting",
   "job": "Let someone make a correct invoice and send it to the customer.",
-  "summary": "Write, repeat or batch invoices with lines, tax and a deposit, and send them now or later.",
+  "summary": "Write, repeat or batch invoices, put several jobs on one bill, and send them now or later.",
   "usefulness": 74,
   "aka": [
     "create invoice",
@@ -29,7 +29,14 @@
     "send invoice dialog",
     "schedule invoice",
     "invoice email",
-    "send later"
+    "send later",
+    "consolidated invoice",
+    "combined invoice",
+    "one invoice for several jobs",
+    "one invoice for multiple projects",
+    "project invoice",
+    "invoice grouped by job",
+    "collective invoice"
   ],
   "tags": [
     "invoice",
@@ -44,7 +51,9 @@
     "batch",
     "credit note",
     "email",
-    "schedule"
+    "schedule",
+    "jobs",
+    "projects"
   ],
   "decide": [
     {
@@ -81,6 +90,11 @@
       "if": "Invoices are short, rare and thought of as a document",
       "use": "write-on-the-invoice",
       "because": "One page to understand and few presses, but it costs more to build."
+    },
+    {
+      "if": "One customer has several jobs open and wants one bill",
+      "use": "one-bill-for-several-jobs",
+      "because": "Each job keeps its heading and sum, and one can come off without starting again."
     }
   ],
   "compare": {
@@ -148,6 +162,14 @@
         "Fastest for dozens",
         "Corrected one cancels it",
         "High: queue, failures, checks"
+      ],
+      "one-bill-for-several-jobs": [
+        "A customer's open jobs",
+        "Always, beside the jobs",
+        "None, only ticks",
+        "Very fast for one customer",
+        "Not here: only the draft",
+        "Medium, needs work by job"
       ]
     }
   },
@@ -175,7 +197,8 @@
     "Cancelling the sent invoice as soon as somebody presses Correct. Let them write the new one first, and cancel the old one when the new one is sent.",
     "Putting the cursor inside a figure on a press, so that 1080 is typed into 1,180.00. Mark the whole figure.",
     "Sending later without looking at the due date. An invoice that waits a week has a week less to be paid, unless the date moves with it.",
-    "Showing “Sent” when the email came back. Say “Not delivered” and open the address."
+    "Showing “Sent” when the email came back. Say “Not delivered” and open the address.",
+    "One bill for several jobs without a heading and a sum for each. The customer cannot tell what to approve, and holds back all of it."
   ],
   "usedIn": [
     "accounting-screen",
@@ -320,6 +343,24 @@
       "publisher": "Google",
       "howUsed": "Send later as a second choice beside Send, with ready times and a picker, and how to change or cancel it before it goes.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Creating invoices for projects",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1233909.html",
+      "publisher": "Oracle",
+      "product": "NetSuite",
+      "howUsed": "Charges of several projects of one customer on one invoice, with the project named for each item. Basis for one-bill-for-several-jobs.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How do I create and manage a consolidated invoice for one client?",
+      "url": "https://intercom.help/trovahealth/en/articles/12504987-how-do-i-create-and-manage-a-consolidated-invoice-for-one-client",
+      "publisher": "Trova",
+      "product": "Trova",
+      "howUsed": "Choose the client, tick what goes on the bill, the rest stays open, no mixed currencies, keep as draft or send. Informed the ticks and Take off in one-bill-for-several-jobs.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -927,6 +968,120 @@
         "accounting",
         "projects",
         "health",
+        "support"
+      ]
+    },
+    {
+      "id": "one-bill-for-several-jobs",
+      "name": "One bill for several jobs",
+      "usefulness": 52,
+      "origin": "sourced",
+      "idea": "Tick a customer's open jobs and get one invoice, with a heading and a sum for each job.",
+      "bestFor": "Trades, agencies, IT support and lawyers who do several jobs a month for the same customer.",
+      "avoidWhen": "Each job has its own order number and payer at the customer, or its own payment terms: bill them one by one.",
+      "tradeoffs": {
+        "gains": [
+          "The customer pays once and still sees what each job cost",
+          "Half a job can go on this bill and the rest on the next",
+          "A disputed job comes off without starting again"
+        ],
+        "costs": [
+          "One question about one job can hold up the whole payment",
+          "Work has to be logged on a job",
+          "All jobs share one due date and one currency"
+        ]
+      },
+      "seenIn": [
+        "NetSuite",
+        "Trova"
+      ],
+      "spec": {
+        "anatomy": [
+          "Customer, with how many jobs are open and what they come to",
+          "One block for each job: tick, name, number, the customer's own order number, sum. It folds open to its items, each with a tick",
+          "How the bill shows it: Every item, or Job totals",
+          "Beside it: the bill so far, with a section and a sum for each job, tax, deposits and the amount due",
+          "After Create one bill: the draft on paper, and beside it Jobs on this bill, each with Take off"
+        ],
+        "flow": [
+          "Choose the customer. Jobs with finished work are ticked",
+          "Untick a whole job, or open it and untick single items",
+          "Choose between every item and one line for each job",
+          "Press Create one bill, look at the paper, take a job off if needed",
+          "Review and send"
+        ],
+        "behaviour": [
+          "The tick of a job is mixed when only some of its items are on the bill",
+          "A job that is not finished starts unticked and says so",
+          "Every item or Job totals changes the lines only, never the total",
+          "A deposit is taken off with its own job's number next to it, and goes when that job comes off",
+          "Take off puts the job's items back to open, for the next bill, with Undo",
+          "Tax is worked out on the whole bill, not for each job, so the cents agree",
+          "Items count as billed when the draft is made, so nobody bills them twice"
+        ],
+        "states": [
+          "Several jobs, one not finished",
+          "Job totals: one line for each job",
+          "Many jobs",
+          "One open job: an ordinary invoice with one heading",
+          "Nothing open",
+          "Draft made",
+          "Sent"
+        ],
+        "keyboard": [
+          "Tab and Space: tick a job or an item",
+          "Enter on the job's name: fold it open or closed",
+          "Enter on Create one bill: make the draft"
+        ],
+        "phone": "Jobs take the whole width, folded to name and sum. The bill comes below them, with the amount due and Create one bill at the end.",
+        "a11y": [
+          "Each job is a group with its name, and its tick has the mixed state",
+          "The new number of jobs and the total are announced after each tick",
+          "Job headings on the paper are headings of table sections, so a reader hears which job a line belongs to"
+        ],
+        "copy": [
+          "Under the job's lines: \"JOB-118 in all\"",
+          "After taking one off: \"Staff laptops is off this bill and open again\"",
+          "On the bill, the customer's order number: \"JOB-118, your order PO 7731\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same jobs folded to one line each. The usual case is one job, right after the visit"
+        },
+        {
+          "formFactor": "web page",
+          "ref": "client-portal-pages",
+          "how": "The customer opens one invoice and folds each job open"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Put everything open for Bellbird on one bill.\" It reads jobs and total back and keeps a draft"
+        }
+      ],
+      "alternatives": [
+        "from-work-done",
+        "many-in-one-go",
+        "time-tracking/fill-in-the-week",
+        "bulk-actions/some-cannot"
+      ],
+      "states": [
+        "default",
+        "job-totals",
+        "many-jobs",
+        "one-job",
+        "nothing-open",
+        "draft-made",
+        "sent"
+      ],
+      "height": 960,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "projects",
         "support"
       ]
     },

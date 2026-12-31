@@ -3,7 +3,7 @@
   "name": "Form layouts",
   "section": "forms",
   "job": "Let someone fill in or change a record, however long the form is.",
-  "summary": "How a form is arranged and where it opens: page, dialog, side panel, prefilled, or with reasons beside its fields.",
+  "summary": "How a form is arranged and where it opens: page, dialog, beside or below the list, prefilled, or with reasons.",
   "usefulness": 94,
   "aka": [
     "form page",
@@ -32,7 +32,13 @@
     "data use hint",
     "just-in-time privacy notice",
     "establish trust",
-    "form with privacy panel"
+    "form with privacy panel",
+    "form below the grid",
+    "master detail form",
+    "bottom panel form",
+    "edit form under the table",
+    "crud bottom editor",
+    "split view form"
   ],
   "tags": [
     "create",
@@ -95,6 +101,11 @@
       "if": "Strangers are asked for a phone number, a budget or another private thing",
       "use": "why-we-ask",
       "because": "One honest line under the field answers the doubt before they leave or invent a number."
+    },
+    {
+      "if": "Somebody corrects records in a wide table and compares columns while doing it",
+      "use": "form-below-the-table",
+      "because": "All columns stay in view, and the form is wide enough for most fields in two rows. With few columns, put the form beside the list."
     }
   ],
   "compare": {
@@ -182,6 +193,13 @@
         "Slow",
         "What happens with the answers",
         "Panel moves below the form"
+      ],
+      "form-below-the-table": [
+        "6 to 20 short ones",
+        "Easy",
+        "Best for wide tables",
+        "The table with all columns",
+        "Form covers the table"
       ]
     }
   },
@@ -225,7 +243,8 @@
     "text-fields",
     "page-headers",
     "field-labels",
-    "privacy-choices"
+    "privacy-choices",
+    "data-tables"
   ],
   "sources": [
     {
@@ -374,6 +393,14 @@
       "publisher": "Baymard Institute",
       "howUsed": "People hold back or invent a phone number when no reason stands beside it.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "CRUD",
+      "url": "https://vaadin.com/docs/latest/components/crud",
+      "publisher": "Vaadin",
+      "howUsed": "The editor can stand in an overlay, on the side or at the bottom of the table.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1559,6 +1586,124 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "form-below-the-table",
+      "name": "Form below the table",
+      "usefulness": 46,
+      "idea": "Press a row and its form opens under the table, at full width. All columns stay in view.",
+      "bestFor": "Wide tables with short fields, where people compare columns while they correct: stock, prices, bookings, ledgers",
+      "avoidWhen": "The screen is low, as on a small laptop, or the form has long texts. Then a panel at the side shows more of both",
+      "tradeoffs": {
+        "gains": [
+          "The table loses no column",
+          "Many short fields fit in two rows",
+          "Next record in one press, with saving included"
+        ],
+        "costs": [
+          "Half of the rows are hidden while a form is open",
+          "Little height for long texts and errors",
+          "The eyes go down and up between row and form"
+        ]
+      },
+      "seenIn": [
+        "Vaadin CRUD (editor at the bottom)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top: heading with the number of projects and New project. Below it the table with every column: number, project, customer, type, owner, due, progress, price. Rows of 36 px, the head stays while scrolling",
+          "A gap in a record is named in amber: No type, Nobody, No date, No price",
+          "Line between table and form, with a grip in the middle",
+          "Form over the whole width. Head: project number, \"Juniper Café, 3 of 9\", previous, next, close",
+          "Fields in a grid of twelve columns. First row: name (4), type, owner, due, price (2 each). Second row: progress (2), note (10)",
+          "Foot: status, Save and the main button at the right"
+        ],
+        "flow": [
+          "Press a row. The form opens under the table, the row is marked and scrolls into view above the line",
+          "The cursor stands in the first empty field of that record",
+          "Change something. The foot says \"Not saved yet\" and the main button turns from \"Next\" into \"Save and next\"",
+          "Press it. The row shows the new values and a tick, and the form shows the next record",
+          "At the last record the button says \"Finish\". The form closes, the table has the whole height again, and a message sums up: \"9 looked at, 3 changed\"",
+          "New project adds an empty row on top of the table and an empty form with a customer field. \"Create project\" gives it its number"
+        ],
+        "behaviour": [
+          "The form is as high as its fields need. Pull the line for more or less, between 180 px and all but about four rows. The height stays for the next record, and a double press on the line goes back",
+          "The table keeps its own scrolling. The marked row is always in view, never behind the form",
+          "Next and previous save by themselves. They do not move on while something is wrong",
+          "Closing, or pressing another row, with changes asks once in the foot: \"Save your changes to P-1060?\" with Keep editing, Throw away and Save",
+          "A corrected record keeps its place until the list is loaded again",
+          "A day without its year is the next one coming. Words in the price stay as typed and get \"Use numbers only\"",
+          "Under 1100 px the fields take three rows and the table scrolls sideways. It drops no column",
+          "A new project that was not touched disappears when its form is closed"
+        ],
+        "states": [
+          "open: third record, two gaps",
+          "unsaved: changed, \"Not saved yet\"",
+          "asks: the question in place of the foot",
+          "next: the record after, with a tick on the one before",
+          "closed: only the table, at full height",
+          "new: an empty form, its row on top of the table"
+        ],
+        "keyboard": [
+          "N: new project, when no field has the cursor",
+          "Up and down arrow in the table: move between records. Enter opens one",
+          "Enter in a one-line field, or Ctrl or Cmd + Enter: save and next",
+          "Ctrl or Cmd + Shift + Enter: save and previous",
+          "Up and down arrow on the line: a higher or lower form",
+          "Esc: closes the form, or the question. Focus returns to the row"
+        ],
+        "phone": "There is no room for both. The table becomes a list of cards, and the form covers the screen, with \"3 of 9\", previous and next in its head and a wide main button at the bottom.",
+        "a11y": [
+          "The form is a named region after the table, not a dialog: the table can still be used",
+          "The line is a separator with its height as value, and works with the arrow keys",
+          "The marked row has aria-selected, and the tick has the word \"Saved\"",
+          "Saved is a status and is read out. The question takes focus on its Save button"
+        ],
+        "copy": [
+          "Name the record in the question: \"Save your changes to P-1060?\"",
+          "Button: \"Save and next\" says both things it does"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "form-layouts/beside-the-list",
+          "how": "The same full-screen form with \"3 of 9\" and a wide Save and next."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Upright: table above, form below. Sideways the form goes beside the list."
+        },
+        {
+          "formFactor": "foldable",
+          "ref": "",
+          "how": "Half folded on a table: the list on the upper half, the form on the lower one."
+        }
+      ],
+      "alternatives": [
+        "form-layouts/beside-the-list",
+        "drawers/docked-below",
+        "editable-grids/one-row-at-a-time",
+        "form-layouts/dense-entry"
+      ],
+      "states": [
+        "open",
+        "unsaved",
+        "asks",
+        "next",
+        "closed",
+        "new"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting",
+        "projects",
+        "crm"
       ]
     },
     {

@@ -3,7 +3,7 @@
  "name": "Properties and side panels",
  "section": "app-shells",
  "job": "Change the details of what is selected while you see the result.",
- "summary": "Properties panel, collapsible groups, tabs, a panel that folds to a thin bar, settings search and mixed values.",
+ "summary": "Properties panel, groups, tabs, a thin bar, a panel that hides at the edge, settings search and mixed values.",
  "usefulness": 58,
  "aka": [
   "inspector",
@@ -18,7 +18,14 @@
   "attributes panel",
   "style panel",
   "block settings",
-  "object properties"
+  "object properties",
+  "auto-hide panel",
+  "auto-hide sidebar",
+  "edge reveal",
+  "hover panel",
+  "peek panel",
+  "hidden sidebar",
+  "full screen mode panel"
  ],
  "tags": [
   "editor",
@@ -57,6 +64,11 @@
    "if": "There are 40 settings or more, or people know the name but not the place",
    "use": "search-the-settings",
    "because": "A word finds it, also a word of their own such as \"rounded\"."
+  },
+  {
+   "if": "The page needs the whole width, and people work with a mouse",
+   "use": "comes-out-at-the-edge",
+   "because": "It takes no width at all, and comes and goes with one movement of the mouse. Needs a button as well."
   }
  ],
  "compare": {
@@ -116,6 +128,14 @@
     "Less by 320 px",
     "High, if words match",
     "Medium: synonyms"
+   ],
+   "comes-out-at-the-edge": [
+    "Up to about 25",
+    "None, move to the edge",
+    "While it is out",
+    "All of it",
+    "Low: nothing shows it",
+    "Medium: timing"
    ]
   }
  },
@@ -139,7 +159,9 @@
   "No sign of what was changed from the standard, and no way back for one setting.",
   "The selected thing hidden behind the panel on a phone.",
   "A fault on a closed tab or in a closed group that nobody sees.",
-  "Showing 0 or an empty field when several things differ. Say Mixed."
+  "Showing 0 or an empty field when several things differ. Say Mixed.",
+  "A panel that comes out at the edge and has no button. Nobody finds it, and with keys or a finger it does not exist.",
+  "A panel that hides while somebody types in it, because the mouse was pushed aside."
  ],
  "usedIn": [
   "page-builders",
@@ -214,6 +236,22 @@
    "publisher": "Unity",
    "howUsed": "A dash where selected objects differ, the value where they agree, and \"Set to value of\" one of them. Also the lock. Basis for several-things-selected.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Auto-hide browser toolbars",
+   "url": "https://help.vivaldi.com/desktop/appearance-customization/auto-hide-interface/",
+   "publisher": "Vivaldi",
+   "howUsed": "Toolbars and the panel come out when the pointer touches the edge of the window, and go when it is back over the page.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Customize window layouts",
+   "url": "https://learn.microsoft.com/en-us/visualstudio/ide/customizing-window-layouts-in-visual-studio",
+   "publisher": "Microsoft",
+   "howUsed": "Auto Hide slides a tool window out of the way and leaves its name on a tab at the edge.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -683,6 +721,10 @@
     {
      "ref": "side-panels/tabs-in-the-panel",
      "as": "alternative"
+    },
+    {
+     "ref": "side-panels/comes-out-at-the-edge",
+     "as": "equivalent"
     }
    ],
    "path": "web/app-shells/side-panels/folds-to-a-thin-bar.html",
@@ -916,6 +958,119 @@
     760
    ],
    "previewPhone": "web/app-shells/side-panels/previews/search-the-settings-phone.jpg"
+  },
+  {
+   "id": "comes-out-at-the-edge",
+   "name": "Auto-hide panel at the edge",
+   "usefulness": 36,
+   "idea": "Hidden until the pointer touches the edge of the window. Back on the page, it goes away.",
+   "bestFor": "Full-screen work with a mouse, where every pixel counts: drawing, maps, reading, slides, video.",
+   "avoidWhen": "People come rarely, or on touch screens. Nothing on the screen tells them that the panel exists.",
+   "tradeoffs": {
+    "gains": [
+     "The page has the whole width",
+     "Out and away again without a press",
+     "The page never moves or gets narrower"
+    ],
+    "costs": [
+     "Hard to discover",
+     "Lies over the right third of the page while it is out",
+     "Comes out by accident near a scroll bar or another window",
+     "Does nothing for touch or keys without a button"
+    ]
+   },
+   "seenIn": [
+    "Vivaldi browser (auto-hide)",
+    "Visual Studio (Auto Hide, with a tab at the edge)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The page over the whole width. At the right edge, half way down, a grey line of 4 by 56 px marks that something is there.",
+     "In the top bar a Settings button.",
+     "The panel, 320 px, full height below the top bar, over the page with a shadow. Head with the kind and name of the selected thing and a pin. Below it all settings in groups."
+    ],
+    "flow": [
+     "Select a part of the page.",
+     "Move the pointer to the right edge. The panel slides out over the page.",
+     "Change something. The page shows it at once.",
+     "Move the pointer back to the page. The panel slides away.",
+     "For a longer job press the pin, or the Settings button: the panel stays, and the page gets narrower beside it."
+    ],
+    "behaviour": [
+     "Comes out after the pointer has been within 8 px of the edge for 120 ms with no button pressed. So brushing the edge or dragging a scroll bar does not open it.",
+     "A pointer that flies past the edge and out of the window counts as touching it.",
+     "Goes away 350 ms after the pointer has left the panel by more than 24 px. Coming back in that time keeps it.",
+     "While the cursor is in a text field of the panel, it stays wherever the pointer is. A press on the page closes it.",
+     "Leaving the window from the panel does not close it.",
+     "Two ways of being open: out, over the page, and kept, beside the page. The pin changes from one to the other. Which of the two is remembered.",
+     "Slides in 180 ms. With reduced motion it is simply there.",
+     "Every change shows at once, and changes of one setting within a second are one step of undo."
+    ],
+    "states": [
+     "default: hidden, only the line at the edge",
+     "out: over the page",
+     "kept-open: beside the page, the pin is on"
+    ],
+    "keyboard": [
+     "Cmd or Ctrl + \\: keep the panel open, or hide it",
+     "Enter on a part of the page: the panel comes out with the cursor in its first field",
+     "Escape: the panel goes away, focus back on the part",
+     "Tab out of the panel: it goes away"
+    ],
+    "phone": "There is no pointer and no edge: a swipe from the edge already means back. The Settings button opens the panel in the lower half of the screen and the page stays visible above it.",
+    "a11y": [
+     "The Settings button has aria-expanded and is the way in for keys, touch and screen readers.",
+     "While hidden the panel is out of the tab order.",
+     "When the panel goes and the focus was inside, it returns to the selected part.",
+     "Content that comes with the pointer can be dismissed with Escape, reached with the pointer, and stays while it is used."
+    ],
+    "copy": [
+     "Tooltip of the pin: Keep open, then Let it hide again."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "side-panels/folds-to-a-thin-bar",
+     "how": "A button opens the settings in the lower half. Nothing at the edge."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "With a mouse or a pen that hovers as on a computer, with a finger the button."
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same in full screen, where the edge of the window is the edge of the screen and cannot be missed."
+    }
+   ],
+   "alternatives": [
+    "folds-to-a-thin-bar",
+    "sidebars/opens-while-you-point",
+    "properties-panel",
+    "drawers/beside-the-page"
+   ],
+   "states": [
+    "default",
+    "out",
+    "kept-open"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "content",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/app-shells/side-panels/comes-out-at-the-edge.html",
+   "preview": "web/app-shells/side-panels/previews/comes-out-at-the-edge.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/app-shells/side-panels/previews/comes-out-at-the-edge-phone.jpg"
   }
  ],
  "created": "2026-12-29",

@@ -3,7 +3,7 @@
 
 Some rows open a second menu to the side, such as Move to or Export as.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Desktop tools with ten to twenty-five actions in clear groups.

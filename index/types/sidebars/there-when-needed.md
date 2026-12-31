@@ -88,6 +88,7 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 - [Mute until threshold](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
 - Alternative to [Sidebar with a card](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars/card-in-the-menu.md): One small card above your name shows plan use, trial days, set-up steps or news.
 - Alternative to [Saved views sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views/views-in-the-sidebar.md) in Saved views and columns: All views are listed on the left with live counts: favourites, mine and shared.
+- Alternative to [One bell per kind of news](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/bell-per-kind.md) in Notification centres: Messages, tasks and calendar each have their own button, number and list.
 
 ## Tested by agents, not by people
 

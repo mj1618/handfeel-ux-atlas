@@ -3,7 +3,7 @@
 
 A line at the top says you are offline, what still works, and when it tries again.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every web app that cannot save without a connection. The first thing to build.
@@ -87,4 +87,4 @@ The sentence wraps to two or three lines. The countdown and Try now stand in a r
 - [500 page with retry and saved work](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
 - Alternative to [Reconnect prompt](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/connection-expired.md) in Integrations, API keys and webhooks: A notice where the data is missing: sign in again, the set-up stays, and what waited is sent.
 - Alternative to [Offline drafts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/work-made-offline.md): Reports written without a signal wait in a list on the device; finish and send them later.
-- Alternative to [Files kept offline](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/offline-files.md) in Digital goods and downloads: Switch on the files you want without internet, and see which ones are ready.
+- Alternative to [Work offline switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/go-offline-yourself.md): A switch “Work offline”: you decide when to leave the net and when your changes are sent.

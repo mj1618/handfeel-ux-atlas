@@ -77,3 +77,4 @@ The main fact goes to a second line under the title, so the row is about 56 px h
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - [Show more text](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/show-the-rest.md) in Accordions and show more: The first lines are there to read; Show more opens the rest below them.
 - [Section heading with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings/heading-with-tabs.md): Tabs stand beside the title and switch what the section below shows.
+- Alternative to [Link heading with a separate arrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/word-opens-the-page.md) in Accordions and show more: Press the name to go to its page; press the arrow to see what is inside, right here.

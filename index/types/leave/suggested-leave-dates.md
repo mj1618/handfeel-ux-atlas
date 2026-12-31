@@ -3,7 +3,7 @@
 
 Say how long you want to be away; get dates that use the fewest leave days and fit the team.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: "I need ten days off some time this spring." People with free dates, and teams where requests are often turned down.

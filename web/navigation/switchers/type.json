@@ -3,7 +3,7 @@
   "name": "Account and workspace switchers",
   "section": "navigation",
   "job": "Show people which account or company they are in, and let them change it safely.",
-  "summary": "Your account menu, a list of companies, all of them together, and clear marks for test mode.",
+  "summary": "Your account menu, also with recent records, a list of companies, all together, and marks for test mode.",
   "usefulness": 83,
   "aka": [
     "account menu",
@@ -28,7 +28,12 @@
     "location switcher",
     "scope switcher",
     "organization picker",
-    "switch account"
+    "switch account",
+    "recently viewed",
+    "recent items menu",
+    "recent records",
+    "history in the user menu",
+    "last viewed"
   ],
   "tags": [
     "account",
@@ -78,6 +83,11 @@
       "if": "People arrive with several companies and no last one to open",
       "use": "picker-page",
       "because": "One press on a large row at sign-in. Pair it with a dropdown for changes later."
+    },
+    {
+      "if": "People go back and forth between the same few records all day",
+      "use": "what-you-looked-at-last",
+      "because": "Two presses lead back to any of the last five, from every page. It does not change company either."
     }
   ],
   "compare": {
@@ -153,6 +163,14 @@
         "Yes, always",
         "Weak: two letters until hover",
         "Drawer with names and counts"
+      ],
+      "what-you-looked-at-last": [
+        "Your picture",
+        "One account",
+        "None, it opens records",
+        "No",
+        "Email in the menu, not outside",
+        "Sheet from the bottom"
       ]
     }
   },
@@ -192,7 +210,8 @@
     "avatars",
     "launchers",
     "team-members",
-    "dashboards"
+    "dashboards",
+    "record-pages"
   ],
   "sources": [
     {
@@ -353,6 +372,14 @@
       "publisher": "Sage Intacct",
       "howUsed": "Working above all entities gives a better view of transactions, but some features exist only inside one entity, and access can be limited per person.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "User Menu & Profile Settings",
+      "url": "https://user-docs.zammad.org/en/latest/extras/user-menu-profile-settings.html",
+      "publisher": "Zammad",
+      "howUsed": "The user menu lists the tickets, users and organisations viewed before; the list is limited and old items disappear.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1109,6 +1136,119 @@
         "accounting",
         "commerce",
         "analytics"
+      ]
+    },
+    {
+      "id": "what-you-looked-at-last",
+      "name": "Account menu with recently viewed",
+      "usefulness": 46,
+      "idea": "Press your picture for the last five records you opened, above settings and Sign out.",
+      "bestFor": "Support, CRM and accounting, where people go back and forth between a few records.",
+      "avoidWhen": "There is a search or launcher that everybody uses. Show the recent records there, where people look for them first.",
+      "tradeoffs": {
+        "gains": [
+          "Back to a record in two presses, from every page",
+          "Needs no room on the page",
+          "Gives a rarely used menu a daily use"
+        ],
+        "costs": [
+          "Nobody expects records behind their picture",
+          "Pushes settings and Sign out further down",
+          "On a shared screen others can see what was opened"
+        ]
+      },
+      "seenIn": [
+        "Zammad (Recently viewed in the user menu)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Button: a round 32 px picture or initials, top right.",
+          "Head: larger picture, name and email. It cannot be pressed.",
+          "Recently viewed: up to five rows. Icon for the kind, name, and a second line with kind, number and overdue if it is.",
+          "Show all 10, only when there are more than five.",
+          "After a line: Your profile and settings, Dark theme. After another line: Sign out.",
+          "The page behind Show all: the last 20 under day headings, and Clear list."
+        ],
+        "flow": [
+          "Open an invoice, then another record.",
+          "Press the picture. The invoice is on top of the list.",
+          "Press it. The menu closes and the invoice opens.",
+          "Press the picture again: now the other record is on top. So picture, Enter goes back and forth between two."
+        ],
+        "behaviour": [
+          "A record enters the list when its page opens. Lists, reports and settings do not.",
+          "Newest first, one row per record. Opening it again moves it to the top.",
+          "The record that is open now is left out. It is no place to go back to.",
+          "Five in the menu, 20 on the page. Older ones fall out by themselves.",
+          "Kept per person and per company, on every computer, also after signing out.",
+          "A record that was deleted stays in the list and says so. It leads to a page that names who deleted it, when, and what is there instead.",
+          "A record the person may no longer see is taken out without a word.",
+          "Clear list empties it, with Undo.",
+          "Names are always the ones of today, also when the record was renamed."
+        ],
+        "states": [
+          "Open on a list page: the last five.",
+          "On a record: the one before is first.",
+          "All: the page with day headings.",
+          "Deleted: the row says deleted.",
+          "Nothing yet: one sentence on what turns up here."
+        ],
+        "keyboard": [
+          "Enter, Space or Down on the picture: open, with the first recent record marked",
+          "Enter: open it",
+          "Up on the picture: open on Sign out",
+          "Up, Down, Home, End, first letter: move",
+          "Escape: close, focus back on the picture"
+        ],
+        "phone": "The same menu as a sheet from the bottom, with rows of 44 px. In a native app the recent records belong on the home page or in search.",
+        "a11y": [
+          "The button is called Your account and recently viewed, Priya Nair, because nobody would look for records there.",
+          "The recent rows are a group with its heading as name.",
+          "Each row says name, kind and number, so that a customer and an invoice of the same name can be told apart."
+        ],
+        "copy": [
+          "Recently viewed, not History: that would be what was changed.",
+          "Second line: kind first, then the number."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Recent records on the home page or under the empty search field, not behind the picture"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "action-panel-launcher",
+          "how": "The launcher opens with the recent records before anything is typed"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same menu with rows of 44 px"
+        }
+      ],
+      "alternatives": [
+        "your-menu",
+        "launchers/jump-box",
+        "app-home-pages",
+        "launchers/command-palette"
+      ],
+      "states": [
+        "default",
+        "on-a-record",
+        "all",
+        "deleted",
+        "nothing-yet"
+      ],
+      "height": 660,
+      "width": "container",
+      "apps": [
+        "support",
+        "crm",
+        "accounting",
+        "any"
       ]
     },
     {

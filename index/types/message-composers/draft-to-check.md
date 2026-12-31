@@ -3,7 +3,7 @@
 
 The reply is already written. You read it, say what to change, and send it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Many written answers that follow from your own records: orders, bookings, invoices

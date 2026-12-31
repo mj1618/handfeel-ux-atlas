@@ -3,7 +3,7 @@
 
 Says what renews or ends, on which day and for how much, with one button to change it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Yearly plans and rentals that renew, price rises, cancellations, and contracts that end by themselves.

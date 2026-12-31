@@ -5,7 +5,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | Inbox page `email-inbox` | page | 79 | reviewed | `mail-inbox` `mail-inbox-on-home` | 10 of 13 | Read, answer and clear incoming messages in one place |
-| Transactional email `transactional-email` | page | 78 | reviewed | `transactional-emails` | 3 of 4 | Tell one person what happened and what to do next |
+| Transactional email `transactional-email` | page | 78 | reviewed | `transactional-emails` | 4 of 4 | Tell one person what happened and what to do next |
 | File upload `file-upload` | component | 74 | reviewed | `uploads` | 8 of 13 | Give files to a page and see that they arrived |
 | Chat message box `message-composer` | component | 74 | reviewed | `message-composers` | 2 of 4 | Write and send a short message, with extras close by |
 | Article page `article-page` | page | 72 | reviewed | `article-pages` | 4 of 4 | Read one text in comfort from title to end |
@@ -64,7 +64,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Delivery and read receipts `delivery-read-receipts` | element | 54 | built | `message-actions` | 3 of 3 | Show whether a message was sent, arrived and was read |
 | Document list `document-list` | component | 54 | built | `file-lists` | 2 of 3 | List of files or pages with type and date |
 | Group chat `group-chat` | screen | 54 | built | `message-threads` | 0 of 3 | Talk with several people, see who is in and what the group is for |
-| Comments on a passage `inline-comments` | component | 54 | reviewed | `comments` | 1 of 4 | Comment on marked words, with the talk beside them |
+| Comments on a passage `inline-comments` | component | 54 | reviewed | `comments` | 2 of 4 | Comment on marked words, with the talk beside them |
 | Promotion email `promotion-email` | page | 54 | built | `marketing-emails` | 0 of 0 | Offer with an end |
 | Publish and schedule `publish-panel` | component | 54 | built | `page-builders` | 1 of 3 | Put something live now or later, or take it down |
 | Related articles `related-articles` | section | 54 | built | `article-cards` | 5 of 7 | Offer the next thing to read |
@@ -103,7 +103,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Undo send `undo-send` | component | 50 | reviewed | `message-composers` | 1 of 2 | A few seconds to stop a message after pressing Send |
 | Voice message `voice-message` | component | 50 | reviewed | `voice-input-fields` `hold-slide-lock-voice-note` | 1 of 3 | Speak instead of typing; the other person plays it when it suits |
 | Design template picker `design-template-picker` | page | 49 | reviewed | `template-gallery-pages` | 2 of 3 | Choose a ready design to start from |
-| Restore a draft `draft-restore` | component | 49 | reviewed | `saving-changes` | 0 of 5 | Offer back what was typed before a crash, a reload or a break |
+| Restore a draft `draft-restore` | component | 49 | built | `saving-changes` | 0 of 5 | Offer back what was typed before a crash, a reload or a break |
 | Edit or unsend a message `edit-sent-message` | component | 49 | built | `message-actions` | 2 of 3 | Correct or take back what was sent, honestly marked |
 | Forum topic page `forum-thread` | page | 49 | reviewed | `discussion-pages` | 3 of 4 | A question or topic with all its replies |
 | Product update email `product-update-email` | page | 49 | built | `marketing-emails` | 3 of 3 | What is new |
@@ -179,7 +179,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Forward a message `forward-message` | flow | 44 | built | `message-kinds` | 1 of 4 | Send a message on to another person or room |
 | Learner home `learner-home` | page | 44 | reviewed | `education-screen` `course-home-pages` | 3 of 4 | My courses, what is due and where I stopped |
 | Live captions `live-captions` | component | 44 | built | `call-screens` | 2 of 3 | Read what is being said, as it is said |
-| Message requests `message-requests` | screen | 44 | reviewed | `message-threads` | 1 of 3 | Strangers wait until you accept, decline or block |
+| Message requests `message-requests` | screen | 44 | reviewed | `message-threads` | 2 of 3 | Strangers wait until you accept, decline or block |
 | Mini player bar `mini-player` | component | 44 | reviewed | `app-shells-on-phone` | 0 of 5 | Keep sound going while you browse |
 | Notes list and editor `notes-app` | screen | 44 | built | `notes-apps` | 7 of 7 | Keep short notes and find them |
 | Old or replaced page notice `outdated-content-notice` | component | 44 | built | `content-freshness` | 2 of 3 | Warn that a page is old or replaced |
@@ -209,7 +209,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Listen to this page `read-aloud` | component | 42 | built | `article-parts` | 2 of 3 | Hear a text while doing something else |
 | Formatted text on a page `rich-text-view` | component | 42 | built | `content-sections` `text-styles` | 0 of 0 | Show text people wrote, safely and readable |
 | Screen sharing picker `screen-share-picker` | component | 42 | built | `call-set-up` | 1 of 3 | Choose what others will see: screen, window or area |
-| Check before sending `send-check` | component | 42 | reviewed | `message-composers` | 1 of 4 | Catch a missing file, a wrong recipient or harsh words |
+| Check before sending `send-check` | component | 42 | reviewed | `message-composers` | 2 of 4 | Catch a missing file, a wrong recipient or harsh words |
 | Table inside a text `table-in-text` | component | 42 | built | `text-editors` | 1 of 3 | Add rows and columns within a document |
 | Image description prompt `alt-text-prompt` | component | 41 | built | `text-editors` | 1 of 4 | Ask for a text for people who cannot see it |
 | Channel directory `channel-browser` | screen | 41 | built | `conversation-tools` | 1 of 3 | Find and join rooms you are not in yet |
@@ -225,7 +225,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Guide in several pages `multi-page-guide` | page | 41 | reviewed | `wayfinding` | 1 of 4 | A long subject in parts with a list of them |
 | Start a topic `new-topic-form` | flow | 41 | built | `post-composers` | 1 of 3 | Ask or open a subject without repeating an old one |
 | Most read list `popular-posts` | component | 41 | built | `article-cards` | 2 of 2 | Show what others read most |
-| Presentation editor `presentation-editor` | screen | 41 | built | `presentation-editors` | 4 of 5 | Make slides |
+| Presentation editor `presentation-editor` | screen | 41 | built | `presentation-editors` | 5 of 5 | Make slides |
 | Reading time `reading-time` | element | 41 | built | `article-parts` | 1 of 1 | How long a text takes |
 | Secure message box `secure-message-box` | screen | 41 | built | `mail-inbox` | 1 of 3 | Official letters and messages behind a sign-in |
 | Short video feed `short-video-feed` | screen | 41 | reviewed | `social-feeds` | 1 of 2 | One upright clip fills the screen; swipe for the next |
@@ -367,7 +367,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Clear formatting button `clear-formatting` | element | 33 | mapped |  | 0 of 2 | Turns marked text back to the plain style of the document |
 | Close a thread `close-a-thread` | component | 33 | mapped |  | 0 of 3 | Stops new replies while the thread stays readable, now or at a set time |
 | Post by several people `collaboration-post` | flow | 33 | mapped |  | 0 of 3 | One post published under two or more names after each has agreed |
-| Fold-away part in a text `collapsible-block` | component | 33 | reviewed | `accordions` | 0 of 2 | Hide details in a document until opened |
+| Fold-away part in a text `collapsible-block` | component | 33 | built | `accordions` | 0 of 2 | Hide details in a document until opened |
 | Points, ranks and roles in a community `community-reputation` | component | 33 | mapped |  | 0 of 3 | Show who is trusted and what they may do |
 | Fields at the top of a page `document-properties-block` | component | 33 | reviewed | `team-wiki-pages` | 1 of 2 | Owner, state and date of a page, usable in lists |
 | Who opened my document `document-tracking` | screen | 33 | reviewed | `share-dialogs` | 1 of 3 | See if and how long a sent paper was read |

@@ -3,8 +3,8 @@
 
 Get visitors quickly to a product they want, or show new ones what the shop sells.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: storefront home, store homepage, ecommerce home page, shop front, online store landing page, featured products page, shop by category, buy it again home, product finder home, single product store, marketplace home, marketplace website, multi-vendor website, multi-vendor marketplace.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: shop-home-pages/goods-without-a-checkout.
+7 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: storefront home, store homepage, ecommerce home page, shop front, online store landing page, featured products page, shop by category, buy it again home, product finder home, single product store, marketplace home, marketplace website, multi-vendor website, multi-vendor marketplace, catalogue mode, catalog mode, online catalogue, product catalogue without cart, shop without checkout, showroom website, enquiry only shop, price on request.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most orders repeat an earlier one, and people are signed in: **Personalised home with Buy again** (`personal-home-for-returning-customers`). The usual order is one press, whatever it is. Keep one of the other pages for everybody who is signed out.
 - If people arrive with a name, a part number or a measurement, or the thing has to fit: **Search and product finder** (`search-and-filter-home`). It shows only what fits, with the size already set. Take it only if your search copes with synonyms and typing mistakes.
 - If many sellers offer their goods on your site, not only you: **Marketplace home** (`selling-forms/marketplace-home`). It leads with search and categories, names the seller on each card, and shows top sellers and who holds the money.
+- If you show goods online, but sell in the shop or by agreement: **Shop window without a checkout** (`goods-without-a-checkout`). People see range, price and stock, and the next step is a visit or one question about all they kept.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | All products grid | What is there, for how much? | First screen | Swipe the filter row | 2 | 1, if it sells well | None, best sellers rise | 10 to 100 products |
 | Single-product home page | Is this product worth it? | First screen, one product | 5 screens down | 3, phone 4 | 2, phone 3 | None until the product changes | 1 to 5 products |
 | Personalised home with Buy again | What do I need again? | First screen, your items | 2 to 3 screens down | 3, phone 4 | 1 | Rules and data, no design work | Anything bought again and again |
+| Shop window without a checkout | What do they have, and where? | Price at once, no button | Swipe the filter row | Not here: ask or visit | Not here: ask or visit | Stock and opening hours | 10 to 300 products |
 | Search and product finder | Do you have what fits? | 1 to 2 screens down | 1 to 2 screens down | 3, and typing | 3, and typing | Synonyms and failed searches, weekly | 500 to millions of products |
 
 ## Options
@@ -55,7 +57,12 @@ One product you can buy at the top, then the reasons to buy it below. Best for: 
 Signed-in customers see what is running low, their order and past buys. Best for: Food, supplies, pet, office and trade shops, where most orders repeat an earlier one. Avoid when: People buy once, or buy gifts and share a computer. In the test: Like a shopkeeper who remembers you. Little help with anything new.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/personal-home-for-returning-customers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/personal-home-for-returning-customers.html)
 
-### 6. Search and product finder (`search-and-filter-home`)
+### 6. Shop window without a checkout (`goods-without-a-checkout`)
+
+All goods with prices, but no basket: keep a few, compare them, ask or come by. Best for: Shops that sell in person, goods made to measure, trade prices, or a shop that is not ready to sell online. Avoid when: People expect to pay now, and you can deliver: a missing basket sends them elsewhere.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/goods-without-a-checkout.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/goods-without-a-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/goods-without-a-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/goods-without-a-checkout.html)
+
+### 7. Search and product finder (`search-and-filter-home`)
 
 A large search box and a size finder take the place of the banner. Best for: Parts, books, spares and anything that has to fit: large ranges where people arrive with a name or a measurement. Avoid when: Goods are chosen by looking, or the search is weak. A poor search in this place empties the shop. In the test: Fast in the head, more work for the hands: you type, then press through.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/search-and-filter-home.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/search-and-filter-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/previews/search-and-filter-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/shop-home-pages/search-and-filter-home.html)
@@ -76,6 +83,7 @@ A large search box and a size finder take the place of the banner. Best for: Par
 - A list with one card per colour that starts with six colours of the same coat. The visitor sees two products where there are three. Show every kind once first.
 - A search that needs every word to match. People type warm coat for my dachshund: skip the small words and offer the rest.
 - Two ways to the same category that give different lists and different counts.
+- A shop window that looks like a shop. Say in the first screen that nothing is sold online, or people hunt for the basket.
 
 ## Test results
 
@@ -107,6 +115,6 @@ Goals:
 
 ## Often used with it
 
-[Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md), [Shop home page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs.md)
+[Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md), [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Selling something](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-forms.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md), [Shop home page designs](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-designs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=shop-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.json

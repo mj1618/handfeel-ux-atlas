@@ -3,7 +3,7 @@
  "name": "AI product pages",
  "section": "page-examples",
  "job": "Get work done with an AI, and stay sure of the result.",
- "summary": "Six whole pages: document canvas, assistant builder, agent tasks, ask your files, answer review, image generator.",
+ "summary": "Seven whole pages: document canvas, assistant builder, agent tasks, ask files, answer review, blind marks, images.",
  "usefulness": 51,
  "aka": [
   "AI app UI",
@@ -17,7 +17,13 @@
   "chat with PDF",
   "RAG interface",
   "chatbot analytics",
-  "text to image"
+  "text to image",
+  "human review queue",
+  "annotation queue",
+  "blind review",
+  "AI evaluation",
+  "inter-annotator agreement",
+  "data labelling"
  ],
  "tags": [
   "ai",
@@ -66,6 +72,11 @@
    "if": "You need a plain assistant for all kinds of questions",
    "use": "chat-with-document-canvas",
    "because": "Start with the chat alone and open the document when there is one. Simpler chats are under AI assistant pages."
+  },
+  {
+   "if": "Several people judge the same AI answers",
+   "use": "marks-hidden-until-yours",
+   "because": "Nobody is led by the others, and the differences show which rule is unclear."
   }
  ],
  "compare": {
@@ -132,6 +143,15 @@
     "In words, step by step",
     "Good: form, then pictures",
     "Medium: model does the work"
+   ],
+   "marks-hidden-until-yours": [
+    "Marks you can trust",
+    "Two to five checkers",
+    "Nothing while you mark",
+    "Three people, each alone",
+    "Settle what counts",
+    "Good: answer, then marks",
+    "Medium: hiding on the server"
    ]
   }
  },
@@ -158,7 +178,8 @@
   "Publishing a changed prompt without asking the old questions again. Mending one answer breaks another.",
   "Reporting \"79% settled\" as success. Show what the others asked.",
   "Counting failed or refused tries against the monthly limit.",
-  "Redrawing the input or the text while somebody types. Cursor and undo are lost."
+  "Redrawing the input or the text while somebody types. Cursor and undo are lost.",
+  "Showing the marks of others, or their average, before a person has marked. They follow it, and the agreement means nothing."
  ],
  "usedIn": [],
  "goesWith": [
@@ -280,6 +301,14 @@
    "publisher": "Shopify",
    "howUsed": "A new background for a product photo, described in words and saved as a new picture, with an invisible mark that AI made it. Basis for ai-image-generator.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Review with multiple reviewers",
+   "url": "https://www.braintrust.dev/docs/annotate/human-review/multiple-reviewers",
+   "publisher": "Braintrust",
+   "howUsed": "A blank form for each person, marks and averages of others hidden until the own ones are complete, then counts of who agrees and who does not. Basis for marks-hidden-until-yours.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -935,6 +964,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "ai-screen/marks-hidden-until-yours",
+     "as": "alternative"
+    },
+    {
      "ref": "health-screen/ai-visit-note-review",
      "as": "alternative"
     }
@@ -1071,6 +1104,128 @@
     697
    ],
    "previewPhone": "web/page-examples/ai-screen/previews/ai-image-generator-phone.jpg"
+  },
+  {
+   "id": "marks-hidden-until-yours",
+   "name": "Blind review of AI answers",
+   "usefulness": 38,
+   "idea": "Mark an AI answer first. Then the marks of the others open beside yours, with the differences counted.",
+   "bestFor": "Two to five people who check the same AI answers, to agree on what good means or to test a new version",
+   "avoidWhen": "One person checks, or there are hundreds a day. Then share them out and check only a sample twice",
+   "tradeoffs": {
+    "gains": [
+     "Nobody follows the first or the loudest person",
+     "Differences show which rule is unclear",
+     "The share of same marks says how far you can trust them"
+    ],
+    "costs": [
+     "Every answer is read two or three times",
+     "Differences have to be settled by somebody",
+     "You cannot ask a colleague before you hand in"
+    ]
+   },
+   "seenIn": [
+    "Braintrust (marks of others hidden until your own are complete)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: title, “Three people mark each answer, each on their own”, and three figures: marked by you, to settle, same marks in per cent.",
+     "List at the left, 288 px, in three groups with counts: To mark, Marks differ, Done.",
+     "Middle: what the visitor asked, what the chatbot answered, the passage of the page it read.",
+     "Right, 392 px, before: three questions with fixed answers (Is the answer right? Is it in the page it read? Would you send it?), a note, and a dashed box with a lock: “Nina and Sam have marked this. You see their marks when yours are in.”",
+     "Right, after: a table with a column for each person. Rows that differ say Differs, the odd mark is tinted, and below stands “What counts?” with the same answers. Then the notes.",
+     "Foot of the right side: Hand in my marks; afterwards Next answer and Change my marks."
+    ],
+    "flow": [
+     "Read the answer and the passage, choose one answer for each question, hand in.",
+     "The panel turns into the table: “1 of 3 marks are the same”.",
+     "Where marks differ, choose what counts, now or after talking. When all are settled the answer moves to Done.",
+     "Next answer opens the next one you have not marked.",
+     "Change my marks: the new mark counts, the first stays beside it, struck through."
+    ],
+    "behaviour": [
+     "The server sends the marks of the others only after yours are in. Until then the page says that they exist, not what they are.",
+     "Handing in with a gap names the open questions and goes to the first one.",
+     "The share of same marks is counted with the first marks, before anybody saw the others.",
+     "Started marks are kept when you look at another answer, and the list says Started.",
+     "If somebody has not marked yet, the table has a column less and says who is missing.",
+     "Every question has at most three answers. No scale of ten: people use it differently.",
+     "What counts is chosen by a person, never by majority alone."
+    ],
+    "states": [
+     "default: nothing marked, the others locked",
+     "started: one of three questions answered",
+     "handed-in: two marks differ, with a note",
+     "the-same: all three agree",
+     "changed: a mark changed after seeing the others",
+     "one-missing: Sam has not marked yet",
+     "all-marked: only differences are left"
+    ],
+    "keyboard": [
+     "Tab and Enter: choose the answers",
+     "Ctrl or Cmd + Enter: hand in",
+     "Arrow up and down in the list"
+    ],
+    "phone": "List first. Then the answer, and the marks below it on one page; Hand in stays at the bottom. After handing in the page goes to the table.",
+    "a11y": [
+     "The table has a header for each person and each question",
+     "Differs and Same are words, the tint is extra",
+     "After handing in: “Your marks are in. 2 differences”"
+    ],
+    "copy": [
+     "Questions a colleague would ask: “Would you send it?”",
+     "“1 of 3 marks are the same”, not a coefficient",
+     "Say when the others open: “when yours are in”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "phone/list-and-detail-on-phone",
+     "how": "The list, then answer and marks on one page"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "tablet/list-and-detail-on-tablet",
+     "how": "Answer at the left, marks at the right, the list slides in"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "One answer a day with three buttons; the marks of the others follow as a reply"
+    }
+   ],
+   "alternatives": [
+    "ai-answer-review",
+    "hiring/blind-interview-scorecards",
+    "help-desk-screen/ai-draft-approval-queue",
+    "comments/only-your-own-remarks"
+   ],
+   "states": [
+    "default",
+    "started",
+    "handed-in",
+    "the-same",
+    "changed",
+    "one-missing",
+    "all-marked"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any",
+    "support",
+    "content"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/ai-screen/marks-hidden-until-yours.html",
+   "preview": "web/page-examples/ai-screen/previews/marks-hidden-until-yours.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/page-examples/ai-screen/previews/marks-hidden-until-yours-phone.jpg"
   }
  ],
  "created": "2026-12-28",

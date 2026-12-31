@@ -3,7 +3,7 @@
  "name": "Usage and limits",
  "section": "billing",
  "job": "See how much of a plan is used, and act before a limit or a high bill hits.",
- "summary": "Usage meters, upload warnings, locked features, a spending limit, prepaid credit, priorities, and the cost before a run.",
+ "summary": "Usage meters, warnings in time, locked features, spending limits, job budgets, prepaid credit, and what waits first.",
  "usefulness": 57,
  "aka": [
   "usage meter",
@@ -25,7 +25,15 @@
   "top-up",
   "cost estimate",
   "credit estimate",
-  "price before running"
+  "price before running",
+  "job budget",
+  "task budget",
+  "token budget",
+  "budget per run",
+  "AI cost cap",
+  "pause low-priority tasks",
+  "standby until the limit resets",
+  "priority levels"
  ],
  "tags": [
   "quota",
@@ -54,6 +62,11 @@
    "because": "The figure beside the button follows every setting, so nobody has to press to find out."
   },
   {
+   "if": "An AI job runs long, and nobody knows beforehand what it will cost",
+   "use": "asked-to-finish-up",
+   "because": "Near the end it sums up what it found, and you decide on more with that in hand."
+  },
+  {
    "if": "A higher plan has a feature this person could use",
    "use": "locked-but-visible",
    "because": "A preview with their own data shows the value. A lock icon alone shows nothing."
@@ -69,9 +82,14 @@
    "because": "Nobody gets a surprise bill, and auto top-up keeps work from stopping."
   },
   {
-   "if": "Many jobs share one allowance and only some of them matter",
+   "if": "A few fixed automations share one allowance, and every place in the order counts",
    "use": "priority-at-the-limit",
-   "because": "The important ones keep their share when the rest has to wait, and it costs nothing."
+   "because": "You see on a line how far the runs reach, and it costs nothing."
+  },
+  {
+   "if": "Many jobs come and go on one allowance, and only some are urgent",
+   "use": "less-urgent-work-waits",
+   "because": "Three levels are chosen in a second. The rest pauses by itself and comes back at the reset."
   }
  ],
  "compare": {
@@ -139,6 +157,22 @@
     "The bottom of the list waits",
     "Admin sets, members read",
     "High: runs kept per job"
+   ],
+   "asked-to-finish-up": [
+    "Is it worth more money?",
+    "While a long job runs",
+    "Add a portion, or finish",
+    "It reports, then waits",
+    "Whoever started the job",
+    "High: cost per step, early report"
+   ],
+   "less-urgent-work-waits": [
+    "What can wait?",
+    "In the list of jobs",
+    "Mark as Urgent or Can wait",
+    "Least urgent pauses, then catches up",
+    "Admin marks, members read",
+    "High: forecast per job, clean pause"
    ]
   }
  },
@@ -187,7 +221,8 @@
   "stat-tiles",
   "empty-states",
   "ai-permissions",
-  "automation-builders"
+  "automation-builders",
+  "agent-work"
  ],
  "sources": [
   {
@@ -356,6 +391,22 @@
    "publisher": "SaaSFrame",
    "howUsed": "A question before a run on 10 rows with this run, the balance and what is left, and the note that only rows with a result are charged.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Agent Accounts and Usage",
+   "url": "https://help.gitkraken.com/kepler/kepler-agent-accounts/",
+   "publisher": "GitKraken",
+   "howUsed": "Usage Saver: lower-priority tasks go on standby when a limit is on pace to run out, only as many as needed, and come back by themselves; Resume now; High, Automatic, Low. Basis for \"Less urgent work waits\".",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Task Budgets",
+   "url": "https://help.gitkraken.com/kepler/kepler-task-budgets/",
+   "publisher": "GitKraken",
+   "howUsed": "Budget sizes per task, the request to finish up near the end, the report card, add another size or finish here, messages that wait, and the alert for fast spending. Basis for the job budget.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -782,6 +833,10 @@
    "linkedFrom": [
     {
      "ref": "trial-status/counted-in-uses",
+     "as": "alternative"
+    },
+    {
+     "ref": "usage-limits/asked-to-finish-up",
      "as": "alternative"
     }
    ],
@@ -1212,6 +1267,253 @@
    "previewPhone": "web/billing/usage-limits/previews/prepaid-credits-phone.jpg"
   },
   {
+   "id": "asked-to-finish-up",
+   "name": "AI job budget with a report",
+   "usefulness": 39,
+   "idea": "Near its budget the job finishes its step and reports. You add another portion or end it there.",
+   "bestFor": "AI jobs that run for minutes or hours by themselves and whose cost nobody can know beforehand: research, analysis, clean-up.",
+   "avoidWhen": "The cost is known before the start, or a job takes seconds. Then show the estimate beside the button.",
+   "tradeoffs": {
+    "gains": [
+     "A stopped job still gives you something: what it found, what is missing, what comes next",
+     "You decide on more money with the first results in front of you",
+     "No job can cost more than its budget"
+    ],
+    "costs": [
+     "The AI must be able to stop early and sum up, which also costs a little",
+     "Long jobs stop while nobody is looking, and wait",
+     "People have to guess a size at the start"
+    ]
+   },
+   "seenIn": [
+    "GitKraken Kepler (task budgets with a Stopped to report card)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title of the job, who started it and when, and what it does now",
+     "Budget: \"$4.75 spent of $5.00\", Change budget, and a bar",
+     "What it did, a line per step with its cost. The moment it was asked to finish up is a line too",
+     "Report card: Stopped to report, why, Found so far, Not done, Would do next with a rough cost",
+     "In its foot: Add $5.00 and go on (an arrow has $2.00, $10.00 and no budget) and Finish here",
+     "Message box"
+    ],
+    "flow": [
+     "Start a job with a size: Small $2.00, Medium $5.00, Large $15.00",
+     "It works. The bar and the cost of each step grow",
+     "At 90% of the budget it is asked to finish its step and report. A line says so",
+     "It stops with the report. Nothing runs and nothing is spent until you choose",
+     "Add another portion: it goes on from there, up to the new total. Or Finish here: the report is saved with the job"
+    ],
+    "behaviour": [
+     "The request to finish comes at 90%, so that there is something left for the report",
+     "It never goes past the budget. The last step ends sooner if it has to",
+     "Adding gives the same amount again unless another is chosen. The total becomes old budget plus new amount",
+     "Messages written while it is stopped are kept, shown under the report, and sent when it goes on",
+     "The budget can be changed at any time. A higher one while it is stopped lets it go on",
+     "A job that spends far faster than others like it raises a warning before the budget is reached: what is unusual, the usual figure, and Finish up and report, Keep going, Stop now",
+     "If at least a fifth of the budget is left after a stop by hand, the button says Go on with what is left",
+     "Finish here can be undone",
+     "Whoever started the job gets a notification when it stops to report"
+    ],
+    "states": [
+     "Stopped to report: the card with the choice",
+     "Working: steps, cost, bar",
+     "Finishing up: the line that it was asked, and the step it still ends",
+     "Spends fast: warning above the steps",
+     "Finished here: the same report without the choice",
+     "Done after going on: full result and what it took of the larger budget",
+     "New job: text and three sizes, with what happens near the end"
+    ],
+    "keyboard": [
+     "Tab: Change budget, Add, other amounts, Finish here, message",
+     "Arrow keys in the menu of amounts",
+     "Enter in the message box sends"
+    ],
+    "phone": "One column. Add and Finish here take the full width under the report.",
+    "a11y": [
+     "\"Nearly spent\" and \"Stopped to report\" are read out",
+     "The focus goes to the report when the job stops, unless somebody is typing",
+     "The amount stands in words beside the bar, which is hidden from screen readers"
+    ],
+    "copy": [
+     "\"Stopped to report\", not \"Budget exceeded\"",
+     "\"Nearly spent, so it was asked to finish up and report\"",
+     "\"Would do next: Read those comments. About $3.40 more\"",
+     "Costs in money, not in tokens"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notification with the first finding and two answers: Add $5.00, Finish here"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The question alone: 5 dollars more, or finish"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A flag with the most it may cost. At the end the report is printed and it asks for more"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"I am nearly through the five dollars. I found three reasons. Shall I go on?\""
+    }
+   ],
+   "alternatives": [
+    "estimate-before-run",
+    "your-own-ceiling",
+    "agent-work/plan-first",
+    "agent-work/done-with-proof",
+    "long-jobs/partly-done"
+   ],
+   "states": [
+    "default",
+    "working",
+    "finishing-up",
+    "spends-fast",
+    "finished-here",
+    "went-on-and-done",
+    "new-job"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "any",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/billing/usage-limits/asked-to-finish-up.html",
+   "preview": "web/billing/usage-limits/previews/asked-to-finish-up.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/billing/usage-limits/previews/asked-to-finish-up-phone.jpg"
+  },
+  {
+   "id": "less-urgent-work-waits",
+   "name": "Less urgent work waits",
+   "usefulness": 35,
+   "idea": "Mark each job as Urgent, Normal or Can wait. When runs get short, the last kind pauses until the reset.",
+   "bestFor": "Many jobs, automations or agents that share an allowance and come and go, so that nobody wants to keep them in order.",
+   "avoidWhen": "There are five fixed jobs whose exact order matters. Then put them in order. Or nothing can wait: then sell more.",
+   "tradeoffs": {
+    "gains": [
+     "Important work goes on, and nobody has to hunt for something to switch off",
+     "Three words are chosen in a second, and new jobs start as Normal",
+     "What waits comes back by itself and catches up"
+    ],
+    "costs": [
+     "When people mark everything as Urgent it does nothing",
+     "It needs a forecast: how much each job uses until the reset",
+     "Something stops without a person having decided it that day. It has to be said clearly"
+    ]
+   },
+   "seenIn": [
+    "GitKraken Kepler (Usage Saver: lower-priority tasks go on standby until the limit resets)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Box on top: \"2 less urgent ones wait until 9 January\", runs left, one sentence on what happens next",
+     "In it the switch: When runs get short, less urgent ones wait",
+     "List of all jobs: name with runs a day, how urgent (Urgent, Normal, Can wait), what it does now",
+     "On a job that waits: Waits until 9 January, Then it catches up, and Run anyway"
+    ],
+    "flow": [
+     "Mark what matters most and what can wait. Everything else stays Normal",
+     "Use is on the way to run out before the reset: the least urgent jobs pause, and the box says how many and until when",
+     "Run anyway lets one through. The message says which one waits instead, with Undo",
+     "On the day of the reset all go on by themselves and work through what they missed"
+    ],
+    "behaviour": [
+     "Every day: needed until the reset = runs a day x days left, for each job. If the sum is more than what is left, jobs pause",
+     "Can wait goes first, then Normal. Within one kind the job that uses most goes first, and only as many as needed. A smaller one that still fits comes back",
+     "Urgent never pauses. If even the urgent ones are too much, the box says on which day all runs are used up",
+     "A job that is running finishes its step before it pauses",
+     "Run anyway counts until the reset. Afterwards the level decides again",
+     "If room comes back sooner, because somebody adds runs or use drops, jobs go on at once",
+     "Rows never change their place. Only their state changes",
+     "New jobs are Normal",
+     "With the switch off nothing pauses, and all stop together on the day the runs are used up"
+    ],
+    "states": [
+     "Some wait",
+     "Enough: Everything runs, and what would wait first",
+     "Switched off: the day on which everything stops",
+     "Run anyway: which one was let through, and what it costs the others",
+     "After the reset: Everything runs again, two are catching up",
+     "Member: reads all of it and who decides, without controls"
+    ],
+    "keyboard": [
+     "Tab: switch, then level and Run anyway of each row",
+     "Up and down in the level: changes it"
+    ],
+    "phone": "Each job is a block: name, state on the left and level on the right, Run anyway below.",
+    "a11y": [
+     "State has words and a sign, not only a colour",
+     "Every control carries the name of its job",
+     "What a change does to other jobs is read out"
+    ],
+    "copy": [
+     "\"Waits until 9 January. Then it catches up\", not \"Suspended\"",
+     "\"Can wait\", not \"Low priority\"",
+     "\"Too much is urgent. Mark something as Can wait, or add runs\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notification: two jobs wait until 9 January, with Run anyway"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A flag with the level for each job, and a list with state and time of return"
+    },
+    {
+     "formFactor": "home",
+     "ref": "",
+     "how": "The battery is low: dishwasher and car charger wait until the cheap hours"
+    }
+   ],
+   "alternatives": [
+    "priority-at-the-limit",
+    "meters-with-a-date",
+    "agent-work/all-that-is-running",
+    "automation-runs/automation-list"
+   ],
+   "states": [
+    "waiting",
+    "enough",
+    "off",
+    "run-anyway",
+    "back",
+    "member"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/billing/usage-limits/less-urgent-work-waits.html",
+   "preview": "web/billing/usage-limits/previews/less-urgent-work-waits.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/billing/usage-limits/previews/less-urgent-work-waits-phone.jpg"
+  },
+  {
    "id": "priority-at-the-limit",
    "name": "Priority order at the limit",
    "usefulness": 28,
@@ -1326,7 +1628,12 @@
     "any",
     "analytics"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "usage-limits/less-urgent-work-waits",
+     "as": "alternative"
+    }
+   ],
    "path": "web/billing/usage-limits/priority-at-the-limit.html",
    "preview": "web/billing/usage-limits/previews/priority-at-the-limit.jpg",
    "previewSize": [

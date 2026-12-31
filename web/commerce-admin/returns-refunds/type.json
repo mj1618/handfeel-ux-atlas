@@ -3,7 +3,7 @@
   "name": "Returns and refunds",
   "section": "commerce-admin",
   "job": "Take something back and return the right amount of money.",
-  "summary": "Refund by item or amount, handle return requests and exchanges, check what comes back, and track the money.",
+  "summary": "Refund by item, amount or agreement, handle returns and exchanges, check what comes back, and track the money.",
   "usefulness": 63,
   "aka": [
     "refund form",
@@ -19,7 +19,16 @@
     "credit note",
     "refund status",
     "refund tracker",
-    "where is my refund"
+    "where is my refund",
+    "guest return",
+    "return without login",
+    "order lookup",
+    "withdrawal request",
+    "right of withdrawal form",
+    "partial refund offer",
+    "refund proposal",
+    "return by order number and email",
+    "settlement offer"
   ],
   "tags": [
     "orders",
@@ -63,6 +72,16 @@
       "if": "Customers write to ask where their refund is",
       "use": "refund-status-tracker",
       "because": "The last day, the card and the next step are on one page, and after that day the bank reference."
+    },
+    {
+      "if": "Most people buy as guests, or the law asks for an easy way to withdraw",
+      "use": "return-without-an-account",
+      "because": "The order email is all they need, and they leave with a number."
+    },
+    {
+      "if": "The buyer may keep a faulty thing for less, but has to agree",
+      "use": "part-refund-the-buyer-accepts",
+      "because": "The offer has an end date, and money moves only after a yes."
     }
   ],
   "compare": {
@@ -130,6 +149,22 @@
         "The wait for the money",
         "Very good, steps stack",
         "Medium: payment service events"
+      ],
+      "return-without-an-account": [
+        "The customer, as a guest",
+        "Order number and email",
+        "No",
+        "Guests, legal withdrawal",
+        "Very good, two fields",
+        "Medium: lookup, emails"
+      ],
+      "part-refund-the-buyer-accepts": [
+        "Seller, then the buyer",
+        "An amount both agree on",
+        "No",
+        "Small faults, late work",
+        "Very good, two buttons",
+        "Medium: two sides, end date"
       ]
     }
   },
@@ -154,7 +189,9 @@
     "Promising that the money is there when the shop has only sent it. Say \"refunded\" and \"on the card by\".",
     "Putting worn or broken goods back on sale because the restock box was ticked by default.",
     "A refund to a closed card that fails silently. Say that no money has arrived and offer another way.",
-    "An empty field where the bank reference should be. It can come 7 working days later, so say when, and what to do until then."
+    "An empty field where the bank reference should be. It can come 7 working days later, so say when, and what to do until then.",
+    "Telling a stranger that the number is right but the email is wrong. Say only that the two do not belong together.",
+    "Paying a part refund before the customer agreed. Many see it as a first step, not as the end."
   ],
   "usedIn": [
     "shop-orders-screen",
@@ -171,7 +208,8 @@
     "support-inboxes",
     "customer-profiles",
     "policy-pages",
-    "multi-step-forms"
+    "multi-step-forms",
+    "order-detail-pages"
   ],
   "sources": [
     {
@@ -308,6 +346,30 @@
       "publisher": "IRS",
       "howUsed": "The same problem in another field: three stages, received, approved and sent, with a date for this one refund.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "EU Right to Withdrawal",
+      "url": "https://docs.snipcart.com/v3/setup/withdrawal-request",
+      "publisher": "Snipcart",
+      "howUsed": "A footer link opens a form with order number, email and name, then all or some items. The buyer gets an email with a confirmation number. Basis for return-without-an-account.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customer portal",
+      "url": "https://developer.shipbob.com/labs/returns/customer-portal.md",
+      "publisher": "ShipBob",
+      "howUsed": "Order number, with or without the #, and email open the return. A return that is already open is shown instead of a second one. Informed return-without-an-account.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How do I accept or deny a partial refund?",
+      "url": "https://www.paypal.com/sb/cshelp/article/how-do-i-accept-or-deny-a-partial-refund-help179",
+      "publisher": "PayPal",
+      "howUsed": "The seller offers a part, the buyer accepts or names another amount, and the offer ends after 10 days. Basis for part-refund-the-buyer-accepts.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1145,6 +1207,225 @@
       "apps": [
         "commerce",
         "logistics"
+      ]
+    },
+    {
+      "id": "return-without-an-account",
+      "name": "Return without an account",
+      "usefulness": 60,
+      "idea": "Order number and email open the return. No sign-in, and a return number at the end.",
+      "bestFor": "Shops where most people buy as guests, and shops that must offer a simple way to withdraw from a sale.",
+      "avoidWhen": "Everybody has an account and is signed in: start from the order, see self-service-return-request. That one also offers exchanges and credit, and prints the label at once.",
+      "tradeoffs": {
+        "gains": [
+          "Works for everyone who has the order email",
+          "Two fields instead of a password",
+          "A number that people can quote"
+        ],
+        "costs": [
+          "Order numbers get lost, so a second way in is needed",
+          "Anybody with both facts can open it, so show little",
+          "The shop still has to answer"
+        ]
+      },
+      "seenIn": [
+        "Snipcart",
+        "ShipBob",
+        "AfterShip"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "A link \"Return something\" in the footer of every page",
+          "Three steps, named at the top: Find your order, Choose items, Done",
+          "Find: order number, email, one button, and \"I do not have the number\". Beside it a small copy of the order email with both facts marked",
+          "Choose: \"Everything that can come back\", then a card per product with picture, version and price paid. A stepper when several were bought. An optional reason. The sum that comes back",
+          "Done: the return number with Copy, what happens next with dates, and the items"
+        ],
+        "flow": [
+          "Press the link in the footer",
+          "Type the number and the email from the order email, press Enter",
+          "Tick everything or some items. Giving a reason is optional",
+          "Press Request the return",
+          "The page shows the number, and the same goes out by email",
+          "Coming back later with the same two facts shows the return, and lets people cancel it"
+        ],
+        "behaviour": [
+          "Number with or without #, spaces are ignored. Capital letters in the email do not matter",
+          "When the two do not belong together there is one message for all cases. It never says which one is wrong or if the order exists",
+          "After five wrong tries from one place it waits 15 minutes (not in the demo)",
+          "Name, address and card are never shown, because the visitor is not signed in",
+          "\"I do not have the number\": a list of the orders of the last 90 days goes to the address. The page says the same whether the address is known or not",
+          "Links in the order email open the second step at once",
+          "Final sale items are shown with the reason and a way to report a fault",
+          "Ticking an item with several pieces starts with all of them",
+          "One open return per order. A second request shows the first",
+          "No account is offered before the request is sent"
+        ],
+        "states": [
+          "Empty form",
+          "Not found: a message above the fields, what was typed stays",
+          "Items, with some ticked",
+          "Request sent, with the number",
+          "Already asked",
+          "No number",
+          "Too late: the last day, and the way for faulty items"
+        ],
+        "keyboard": [
+          "Enter in either field finds the order",
+          "A mistake puts the focus on the field that needs it",
+          "After each step the focus is on its title"
+        ],
+        "phone": "One column. The copy of the email stands under the form. The sum and the button stay at the bottom while choosing.",
+        "a11y": [
+          "The not-found message is an alert",
+          "Each tick box is named after product, version and price",
+          "Steps are a list with the present one marked"
+        ],
+        "copy": [
+          "\"No order has this number and this email together\"",
+          "\"You do not have to say\" as the empty choice of the reason"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The link in the order email opens the second step at once"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the counter or parcel point: scan the code from the email, tick the items, take the slip"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The request comes back as an email with the number and the items"
+        }
+      ],
+      "alternatives": [
+        "self-service-return-request",
+        "order-detail-pages",
+        "refund-status-tracker"
+      ],
+      "states": [
+        "default",
+        "not-found",
+        "items",
+        "request-sent",
+        "already-asked",
+        "no-number",
+        "too-late"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce"
+      ]
+    },
+    {
+      "id": "part-refund-the-buyer-accepts",
+      "name": "Partial refund offer",
+      "usefulness": 43,
+      "idea": "You offer part of the money. It is paid only when the buyer accepts.",
+      "bestFor": "Small faults and late work, where the buyer might keep the goods for less: marketplaces, freelance jobs, furniture.",
+      "avoidWhen": "You have decided to give the money anyway: refund-by-amount pays at once. To answer many requests a day, return-request-review has the same offer as one of its answers.",
+      "tradeoffs": {
+        "gains": [
+          "Nothing is paid until both agree",
+          "Ends the case, in writing",
+          "Often cheaper than a parcel back"
+        ],
+        "costs": [
+          "Takes days, and some never answer",
+          "Can feel like bargaining over a fault",
+          "The right to send faulty goods back stays, whatever the offer says"
+        ]
+      },
+      "seenIn": [
+        "PayPal",
+        "eBay"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Seller, writing: item and what was paid, amount, three common parts (20, 30, 50%), a note, how long it stands, the button with the amount",
+          "Seller, waiting: \"Nothing is paid yet\", the amount, the note, the last day, Change the offer, Withdraw it",
+          "Buyer: what is offered and what they keep, the note, Accept with the amount, No, and what accepting means"
+        ],
+        "flow": [
+          "Open the order and press Offer part of the money",
+          "Choose a part or type an amount, read the note, press \"Offer $40.23\"",
+          "The buyer gets an email and a page with the same words",
+          "Accept: the money goes out by itself, and both sides see when it arrives",
+          "No: the seller is told, with Send a return label and Make another offer",
+          "No answer: the offer ends on its last day, and nothing was paid"
+        ],
+        "behaviour": [
+          "One open offer per item. Changing it replaces the old one, which counts until the new one is sent",
+          "The seller can withdraw until the buyer accepts, with Undo for 10 seconds",
+          "The offer is never higher than what was paid for the item",
+          "It stands for 3, 7 or 14 days. 7 is chosen. The buyer is reminded one day before the end (not in the demo)",
+          "Accepting pays at once and cannot be undone, and the text above the choice says so",
+          "The way to a return stays open until the buyer accepts",
+          "The amount is refunded the way it was paid",
+          "After sending, the page ignores presses for half a second, so a double press does not withdraw the offer"
+        ],
+        "states": [
+          "Waiting, writing, too much",
+          "Accepted, turned down, withdrawn, ended"
+        ],
+        "keyboard": [
+          "Tab: amount, parts, note, days, button",
+          "After each step the focus is on the new title"
+        ],
+        "phone": "One side at a time. The demo has a switch between You and Elena; in a product each person sees only their own page.",
+        "a11y": [
+          "The parts are buttons that say if they are pressed",
+          "A wrong amount is announced and tied to its field"
+        ],
+        "copy": [
+          "\"Nothing is paid until she accepts\"",
+          "\"No, I will send them back\" says what No leads to"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "confirmations-on-phone",
+          "how": "The buyer gets a message and answers with two large buttons"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The offer itself, with Accept and No as buttons that open the page"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The seller only hears the answer: accepted, or no"
+        }
+      ],
+      "alternatives": [
+        "refund-by-amount",
+        "return-request-review",
+        "buying-choices/make-an-offer",
+        "approvals"
+      ],
+      "states": [
+        "default",
+        "writing",
+        "too-much",
+        "accepted",
+        "turned-down",
+        "withdrawn",
+        "ended"
+      ],
+      "height": 680,
+      "width": "container",
+      "apps": [
+        "commerce"
       ]
     }
   ],

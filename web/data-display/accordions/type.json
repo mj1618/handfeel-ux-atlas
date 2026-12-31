@@ -3,7 +3,7 @@
   "name": "Accordions and show more",
   "section": "data-display",
   "job": "Let people skim what there is and open only what they need.",
-  "summary": "Headings that open, small details links, text cut short, and closed rows that show their value.",
+  "summary": "Headings that open, links with an arrow, small details links, cut text, and closed rows that show their value.",
   "usefulness": 78,
   "aka": [
     "accordion",
@@ -19,7 +19,14 @@
     "see more",
     "details summary",
     "show details",
-    "toggle section"
+    "toggle section",
+    "split link and toggle",
+    "link with separate arrow",
+    "expand icon toggle",
+    "name opens page, arrow expands",
+    "status in the closed header",
+    "error count in section header",
+    "collapsed section with status"
   ],
   "tags": [
     "expand",
@@ -50,6 +57,11 @@
       "if": "Each closed part holds a setting or an answer already given",
       "use": "heading-with-an-answer",
       "because": "The value can be read without opening, so people only open what they want to change."
+    },
+    {
+      "if": "Each heading has a page of its own, and people often only want to see what is in it",
+      "use": "word-opens-the-page",
+      "because": "The name goes there and the arrow shows it here. Each press has one meaning"
     },
     {
       "if": "Most people need most of the text",
@@ -103,6 +115,14 @@
         "High: a page section",
         "Same row, which may have moved",
         "High: save, undo, drafts"
+      ],
+      "word-opens-the-page": [
+        "Name and how many inside",
+        "3 to 12 rows",
+        "Several at once",
+        "High: a list of places",
+        "Same arrow",
+        "Low"
       ]
     }
   },
@@ -111,7 +131,7 @@
     "Hairlines between items, or one box around them",
     "Only one open at a time: shorter page, but nobody can compare two answers, and the page jumps",
     "First item open at the start, to show that they open",
-    "A count, icon or status label at the end of the heading",
+    "A count, icon or status label at the end of the heading, such as 2 errors or 3 of 5 done. The full version is Collapsible section heading, in Section headings",
     "One short line under each heading that says what is inside",
     "Show more at the end of the last line instead of below it",
     "Three, four or six lines before the cut"
@@ -124,9 +144,9 @@
     "An error line that appears while somebody presses the button below it. The button moves away and the press is lost.",
     "Closed text that the browser's own search cannot find, and that is missing on paper.",
     "Show more that reveals half a line. Do not cut unless at least three lines are saved.",
-    "A link in the heading. A press then either opens or leaves, and nobody knows which.",
+    "A link in the heading, when the whole row also opens. A press then either opens or leaves, and nobody knows which. If both are needed, make the arrow a button of its own.",
     "Accordions inside accordions. Split the page or use a side menu.",
-    "Only the small arrow can be pressed. The whole row has to work."
+    "Only the small arrow can be pressed and the words do nothing. The whole row has to work."
   ],
   "usedIn": [
     "faq-pages",
@@ -143,7 +163,8 @@
     "description-lists",
     "settings-pages",
     "form-layouts",
-    "inline-messages"
+    "inline-messages",
+    "section-headings"
   ],
   "sources": [
     {
@@ -240,6 +261,22 @@
       "publisher": "GitHub Primer",
       "howUsed": "Prefer showing text whole, never hide something that can take the focus, and let the cut depend on the width.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Expansion Item",
+      "url": "https://quasar.dev/vue-components/expansion-item",
+      "publisher": "Quasar",
+      "howUsed": "Opening only by the arrow, for a heading that is itself a link; link and arrow are then separate stops for the keyboard.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Details",
+      "url": "https://vaadin.com/docs/latest/components/details",
+      "publisher": "Vaadin",
+      "howUsed": "The closed line can hold more than a title, for example the status of what is inside, such as a count of errors.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -748,6 +785,112 @@
         "no-permission"
       ],
       "height": 760,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "word-opens-the-page",
+      "name": "Link heading with a separate arrow",
+      "usefulness": 56,
+      "idea": "Press the name to go to its page; press the arrow to see what is inside, right here.",
+      "bestFor": "Lists of places with places inside them: help topics, categories, menus on a phone, folders of reports.",
+      "avoidWhen": "The heading has no page of its own (use an accordion), or what is inside is text to read and not links.",
+      "tradeoffs": {
+        "gains": [
+          "Going there and only looking are each one press",
+          "Somebody who knows the name of the answer skips a whole page",
+          "Links stay links: new tab, copy the address, back"
+        ],
+        "costs": [
+          "Two targets in one line: people who press the name to open it leave the page",
+          "Needs a clear gap, an underlined name and a boxed arrow, or it looks like an accordion",
+          "Two stops per row for the keyboard"
+        ]
+      },
+      "seenIn": [
+        "Quasar: an expansion item that opens only by its arrow while its heading is a link"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title of the list",
+          "Row, 56 px, hairline between rows. Left: the name as an underlined link, and how many are inside in grey. Right: an arrow in a button of its own, 44 px square",
+          "Opened: the links inside, one per line, set in a little",
+          "A row with nothing inside has no arrow, only its link"
+        ],
+        "flow": [
+          "Press the name: its page opens",
+          "Press the arrow: the links open below, and nothing else moves but the rows underneath",
+          "Press one of the links: straight to that page",
+          "Go back: the list is as it was left, same rows open, same place, focus on the link that was used"
+        ],
+        "behaviour": [
+          "The link fills the row up to the arrow, so there is no dead space, and only the half under the pointer is tinted",
+          "Several can be open. Opening one never closes another",
+          "Opens in 180 ms, at once with reduced motion",
+          "Every name and every inner link is a real link with its own address, also for a new tab",
+          "The browser’s own search finds the links in closed rows and opens the row",
+          "The page of the name holds everything the arrow shows, so nobody has to know about the arrow"
+        ],
+        "states": [
+          "Default: the first one open, so that the arrow explains itself",
+          "All closed: names and counts",
+          "All open",
+          "Nothing inside: link without an arrow",
+          "The page itself, with a way back"
+        ],
+        "keyboard": [
+          "Tab: name, arrow, then the links inside if open",
+          "Enter on the name: go to its page",
+          "Enter or Space on the arrow: open or close"
+        ],
+        "phone": "The same row. Name and count may wrap, the arrow stays 44 px at the right edge, under the thumb. Inner links are 44 px high.",
+        "a11y": [
+          "A link inside the heading, and a button beside it, never one inside the other",
+          "The button is named with its row: Show what is in Delivery, and has aria-expanded",
+          "On the new page the focus is on its title"
+        ],
+        "copy": [
+          "Names are places: Returns and refunds, not Click to see returns",
+          "Say what the count counts: 4 answers, not (4)"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same row in a full-screen menu, or a list that goes one level deeper on a new screen"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "list-and-detail",
+          "how": "Names at the left, with the page of the chosen one beside them"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Select goes there; moving right on the row opens what is inside"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Open Delivery”, or “What is in Delivery?”"
+        }
+      ],
+      "alternatives": [
+        "questions-that-open",
+        "trees-reordering/folders-that-open",
+        "section-headings/collapsible-section"
+      ],
+      "states": [
+        "default",
+        "closed",
+        "all-open",
+        "page"
+      ],
+      "height": 560,
       "width": "container",
       "apps": [
         "any"

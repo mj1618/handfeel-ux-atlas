@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy level with exceptions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  .page { width: 100%; max-width: 1080px; margin-inline: auto; padding: 32px 32px 56px; } .page[hidden] { display: none; } .page .ui-crumbs { margin-bottom: 8px; } .lead { margin-top: 4px; color: var(--text-muted); max-width: 64ch; text-wrap: pretty; }
+  /* The choice stands on top of the columns it switches on */
+  .lv { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); margin: var(--sp-5) 0 0; padding: 0; border: 0; min-width: 0; }
+  .lv label { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px 12px; border: 1px solid var(--line-press); border-left-width: 0; cursor: pointer; min-width: 0; } .lv label:first-of-type { border-left-width: 1px; border-radius: var(--r-lg) 0 0 0; } .lv label:last-of-type { border-radius: 0 var(--r-lg) 0 0; } .lv label:hover { background: var(--wash-1); }
+  .lv label > span:first-child { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .lv small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; } .lv .is-on { background: var(--wash-accent) !important; } .lv label.is-on { box-shadow: inset 0 0 0 1px var(--accent); }
+  .lv .what { align-self: end; padding: 0 12px 10px 0; color: var(--text-muted); font-size: var(--fs-13); } .lv .n { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); } .lv .c { display: flex; align-items: center; justify-content: center; gap: 6px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: var(--fs-13); } .lv .c.is-first { border-left: 1px solid var(--line); } .lv .c.is-no { color: var(--text-muted); }
+  .always { margin-top: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ex { margin-top: var(--sp-8); } .ex ul { margin: var(--sp-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .ex li { display: grid; grid-template-columns: minmax(0, 1fr) 150px 36px; align-items: center; gap: 4px var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .ex li p { overflow-wrap: anywhere; } .ex li b { font-weight: var(--fw-strong); } .ex .none { display: block; padding: 14px 0; color: var(--text-muted); }
+  .add { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto auto; gap: var(--sp-3); align-items: end; margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .add[hidden] { display: none; }
+  /* The page of a partner, with the level for this page only */
+  .parcel { max-width: 720px; } .parcel__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); } .here { margin-top: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-3); } .here[hidden] { display: none; } .here h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .here .ui-segment { justify-self: start; }
+  .map { position: relative; display: grid; place-items: center; margin-top: var(--sp-4); height: 260px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; text-align: center; } .map svg.streets { position: absolute; inset: 0; width: 100%; height: 100%; } .map .ui-empty { position: relative; }
+  @media (max-width: 760px) {
+    .page { padding: 16px 16px 120px; } h1 { font-size: 22px; line-height: 28px; }
+    .lv { grid-template-columns: minmax(0, 1fr); } .lv label { order: 1; border: 1px solid var(--line-press) !important; border-top-width: 0 !important; border-radius: 0 !important; padding: 12px; } .lv label:first-of-type { border-top-width: 1px !important; border-radius: var(--r-lg) var(--r-lg) 0 0 !important; } .lv label:last-of-type { border-radius: 0 0 var(--r-lg) var(--r-lg) !important; }
+    .lv .what { order: 2; padding: var(--sp-5) 0 6px; } .lv .pair { order: 3; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); } .lv .pair .n { flex: 1; border: 0; min-width: 0; } .lv .pair .c { display: none; } .lv .pair .c.is-on { display: flex; flex: none; border: 0; background: none !important; }
+    .ex li { grid-template-columns: minmax(0, 1fr) 44px; } .ex li p { grid-column: 1 / -1; } .add { grid-template-columns: minmax(0, 1fr); } .here .ui-segment { width: 100%; } .here .ui-segment button { flex: 1; padding-inline: 4px; } }
+  @media (min-width: 761px) { .lv .pair { display: contents; } }
+</style>
+</head>
+<body>
+<main class="page" id="main">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">My account</a></li><li><a href="#x">Privacy</a></li></ol></nav>
+  <h1 tabindex="-1" id="h1">Privacy level</h1>
+  <p class="lead">One choice for the whole Northfield Pharmacy app. It counts at once, on all your devices.</p>
+  <fieldset class="lv" id="lv"><legend class="ui-sr">Privacy level</legend></fieldset>
+  <p class="always">What an order needs, your products and your address, goes through at every level.</p>
+  <section class="ex" aria-labelledby="ex-h"><div class="ui-heading"><h2 id="ex-h" tabindex="-1" style="outline:0">Exceptions for partners</h2><button class="ui-btn ui-btn--sm" type="button" id="new"><i data-ui-icon="plus sm"></i>Add an exception</button></div>
+    <form class="add" id="add" hidden><div class="ui-field"><label class="ui-label" for="a-who">Partner</label><span class="ui-select"><select id="a-who"></select></span></div><div class="ui-field"><label class="ui-label" for="a-lv">Level there</label><span class="ui-select"><select id="a-lv"></select></span></div><button class="ui-btn ui-btn--primary ui-btn--lg">Add</button><button class="ui-btn ui-btn--lg" type="button" id="a-no">Cancel</button></form>
+    <ul id="ex"></ul><p class="always">Or set it on the partner’s page itself, with the shield at the top. <a class="ui-link" href="#x" id="to-page">Open the parcel page</a></p></section>
+</main>
+<main class="page parcel" id="parcel" hidden>
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" id="to-main">Privacy level</a></li></ol></nav>
+  <div class="parcel__head"><div><h1 tabindex="-1" id="p-h">Track your parcel</h1><p class="lead">A page of Kestrel Couriers inside the app</p></div><button class="ui-btn" type="button" id="shield" aria-expanded="false" aria-controls="here"></button></div>
+  <section class="here" id="here" aria-labelledby="here-h" hidden><h2 id="here-h">Level for Kestrel Couriers only</h2><span class="ui-segment" role="group" aria-labelledby="here-h" id="seg"></span><p class="ui-small ui-muted" id="here-t"></p></section>
+  <div class="map" id="map"></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), I = ui.icon;
+  /* From open to strict. Every level blocks what the one before blocks, and more. */
+  const LV = [['off', 'Off', 'Everything is allowed'], ['light', 'Light', 'No ads that follow you'], ['balanced', 'Balanced', 'Only what keeps the app working well'], ['strict', 'Strict', 'Only what an order needs']], ids = LV.map((l) => l[0]), name = (id) => LV[ids.indexOf(id)][1];
+  const USE = [['Crash reports', 2], ['Visit statistics', 2], ['Rough location', 1], ['What you looked at, for suggestions', 1], ['Ads on other websites', 0]]; // the strictest level that still allows it
+  const allows = (id) => USE.filter(([, max]) => ids.indexOf(id) <= max).map(([n]) => n), low = (s) => s[0].toLowerCase() + s.slice(1);
+  const PARTNERS = ['Kestrel Couriers', 'Harbour Street Clinic', 'Healthwell Insurance', 'Tallow Software', 'Women’s and Children’s Health Advice Line'];
+  let level, ex, here;
+  const effect = (id) => { const mine = allows(level), theirs = allows(id), more = theirs.filter((x) => !mine.includes(x)), less = mine.filter((x) => !theirs.includes(x)); return id === level ? 'The same as your level now' : more.length ? `Also allows: ${more.map(low).join(', ')}` : `Also blocks: ${less.map(low).join(', ')}`; };
+  function build() {
+    $('lv').insertAdjacentHTML('beforeend', `<span class="what" id="what"></span>${LV.map(([id, n, t]) => `<label data-c="${id}"><span><input class="ui-radio" type="radio" name="lv" value="${id}">${n}</span><small>${t}</small></label>`).join('')}${USE.map(([n, max]) => `<div class="pair"><span class="n">${n}</span>${ids.map((id, i) => `<span class="c${i ? '' : ' is-first'}${i <= max ? '' : ' is-no'}" data-c="${id}"><span class="ui-sr">${name(id)}: </span>${i <= max ? `${I('check', 'sm')}Allowed` : 'Blocked'}</span>`).join('')}</div>`).join('')}`);
+    $('a-lv').innerHTML = LV.map(([id, n]) => `<option value="${id}">${n}</option>`).join(''); $('seg').innerHTML = LV.map(([id, n]) => `<button type="button" data-value="${id}" aria-pressed="false">${n}</button>`).join('');
+  }
+  const head = () => { if (level) $('what').textContent = innerWidth > 760 ? 'May be collected' : `What ${name(level)} does`; };
+  function draw() {
+    $('lv').querySelectorAll('[data-c]').forEach((c) => c.classList.toggle('is-on', c.dataset.c === level)); $('lv').querySelector(`[value="${level}"]`).checked = true; head();
+    $('ex').innerHTML = ex.length ? ex.map(([p, id]) => `<li data-p="${p}"><p><b>${p}</b><br><span class="ui-small ui-muted">${effect(id)}</span></p><span class="ui-select"><select aria-label="Level for ${p}">${LV.map(([v, n]) => `<option value="${v}" ${v === id ? 'selected' : ''}>${n}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off data-ui-tip="Remove: use ${name(level)} here too" aria-label="Remove the exception for ${p}">${I('x', 'sm')}</button></li>`).join('') : '<li class="none">None. Your level counts everywhere. Add one when a partner’s page needs more, or should get less.</li>';
+    const left = PARTNERS.filter((p) => !ex.some(([q]) => q === p)); $('a-who').innerHTML = left.map((p) => `<option>${p}</option>`).join(''); $('new').hidden = !left.length || !$('add').hidden;
+    const k = ex.find(([p]) => p === PARTNERS[0])?.[1], now = k ?? level, ok = allows(now).includes('Rough location');
+    $('shield').innerHTML = `${I('shield')}${name(now)}${k && k !== level ? ' here' : ''}${I('chevron-down', 'sm')}`; $('shield').setAttribute('aria-expanded', String(here)); $('here').hidden = !here; $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === now)));
+    $('here-t').textContent = now === level ? `The same as everywhere else.` : `${effect(now)}. Everywhere else it stays ${name(level)}.`;
+    const kind = ok ? 'on' : 'off'; if ($('map').dataset.k !== kind + level + here) { $('map').dataset.k = kind + level + here; $('map').innerHTML = ok ? `<svg class="streets" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: the parcel is 2 km from you"><g fill="none" stroke="var(--line-press)" stroke-width="8"><path d="M0 70H720M0 190H720M150 0V260M390 0V260M600 0V260M0 250L330 0"/></g><path d="M150 190H390V70H600" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="150" cy="190" r="9" fill="var(--accent)"/><circle cx="600" cy="70" r="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/></svg><span class="ui-badge" style="position:absolute;left:12px;bottom:12px">2 km away, at your door by 3:10 pm</span>` : `<div class="ui-empty">${I('map-pin')}<h3>The map is off</h3><p>It needs your rough location, and ${name(now)} blocks that.</p>${here ? '' : '<div class="ui-empty__actions"><button class="ui-btn" type="button" id="change">Change it for this page</button></div>'}</div>`; }
+  }
+  const back = () => { const was = [level, ex.map((e) => [...e])]; return () => { [level, ex] = was; draw(); }; };
+  function put(p, id) { const e = ex.find(([q]) => q === p); if (e) e[1] = id; else ex.push([p, id]); }
+  $('lv').onchange = (e) => { const undo = back(); level = e.target.value; draw(); const kept = ex.filter(([, id]) => id !== level).length; ui.toast(`${name(level)} counts from now on.${kept ? ` ${kept} ${kept === 1 ? 'partner keeps its' : 'partners keep their'} own level.` : ''}`, { action: 'Undo', onAction: undo }); };
+  $('ex').onchange = (e) => { const p = e.target.closest('li').dataset.p; put(p, e.target.value); draw(); $('ex').querySelector(`[data-p="${p}"] select`).focus(); ui.say(`${p}: ${name(ex.find(([q]) => q === p)[1])}`); };
+  $('ex').onclick = (e) => { const b = e.target.closest('[data-off]'); if (!b) return; const undo = back(), p = b.closest('li').dataset.p; ex = ex.filter(([q]) => q !== p); draw(); $('ex-h').focus(); ui.toast(`${p} follows your level again: ${name(level)}.`, { action: 'Undo', onAction: undo }); };
+  const adding = (on) => { $('add').hidden = !on; draw(); if (on) { $('a-lv').value = level === 'strict' ? 'light' : 'strict'; } };
+  $('new').onclick = () => { adding(true); $('a-who').focus(); }; $('a-no').onclick = () => { adding(false); $('new').focus(); };
+  $('add').onsubmit = (e) => { e.preventDefault(); const p = $('a-who').value; put(p, $('a-lv').value); adding(false); $('ex').querySelector(`[data-p="${p}"] select`).focus(); ui.say(`Exception added for ${p}`); };
+  $('add').onkeydown = (e) => { if (e.key === 'Escape') $('a-no').click(); };
+  const page = (p) => { $('main').hidden = p; $('parcel').hidden = !p; };
+  $('to-main').onclick = (e) => { e.preventDefault(); page(false); here = false; draw(); $('h1').focus(); };
+  $('to-page').onclick = (e) => { e.preventDefault(); page(true); draw(); $('p-h').focus(); };
+  $('shield').onclick = () => { here = !here; draw(); };
+  $('map').onclick = (e) => { if (e.target.closest('#change')) { here = true; draw(); $('seg').querySelector('[aria-pressed="true"]').focus(); } };
+  $('seg').addEventListener('ui:change', (e) => { const id = e.detail.value; if (id === level) ex = ex.filter(([p]) => p !== PARTNERS[0]); else put(PARTNERS[0], id); draw(); ui.say($('here-t').textContent); });
+  addEventListener('resize', head);
+  build();
+  const set = (l, x, p = false, h = false, a = false) => () => { level = l; ex = x.map((e) => [...e]); here = h; page(p); $('add').hidden = !a; draw(); if (a) $('a-lv').value = 'light'; };
+  const TWO = [[PARTNERS[0], 'light'], [PARTNERS[1], 'strict']];
+  const STATES = { default: set('balanced', TWO), strict: set('strict', TWO), 'no-exceptions': set('balanced', []), adding: set('strict', [TWO[0]], false, false, true), 'blocked-on-a-page': set('strict', [], true), 'level-for-this-page': set('strict', [TWO[0]], true, true) };
+  document.addEventListener('ui:state', () => (STATES[ui.state] ?? STATES.default)());
+}
+</script>
+</body>
+</html>

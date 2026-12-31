@@ -3,7 +3,7 @@
 
 The finished work beside its source, with the doubtful ones first and a list of what was left out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every finished job that somebody signs, sends or builds on. Most useful with 10 to a few hundred records.

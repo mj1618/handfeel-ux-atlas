@@ -3,7 +3,7 @@
 
 A short form; beside it the days it costs, what is left, and who else is away.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Everybody who already knows roughly when they want to go. The standard form in any HR, rota or payroll product.
@@ -97,8 +97,8 @@ One column: form, then the sum, then the team. A bar at the bottom always shows 
 - [Year calendar leave planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/year-calendar-leave-planner.md): The whole year on one page: drag over days, add several leaves, request them together.
 - [Start and end date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
 - Alternative to [Employee self-service home](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/employee-self-service-home.md) in HR screens: Your next shift, what you still have to do, days of leave left and your last pay, on one page.
+- Alternative to [Mark many days and people at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/mark-many-days-and-people.md): Pick days along the top and people down the side. Where they cross, leave is recorded in one go.
 - Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
-- Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
 ## Tested by agents, not by people
 

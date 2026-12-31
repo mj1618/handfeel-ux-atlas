@@ -3,7 +3,7 @@
 
 The whole shop as one grid with prices; pressing a category filters it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Small and medium ranges, up to about 100 kinds of thing, and people who like to look through everything
@@ -95,6 +95,7 @@ Two cards across. The filter row stays under the header and scrolls sideways, cu
 - [Single-product home page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/few-products-brand-story.md): One product you can buy at the top, then the reasons to buy it below.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
 - Alternative to [Storefront with product grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
+- Alternative to [Shop window without a checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/goods-without-a-checkout.md): All goods with prices, but no basket: keep a few, compare them, ask or come by.
 
 ## Tested by agents, not by people
 

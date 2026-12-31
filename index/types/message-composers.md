@@ -3,8 +3,8 @@
 
 Let someone write a message to the right person and send it without regret.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-composers/with-attachments, message-composers/start-a-conversation, message-composers/to-cc-and-bcc.
-10 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: chat input, message box, reply box, compose window, email composer, message input, reply editor, canned responses, macros, saved replies, internal notes, schedule send, undo send, smart reply, recipient field, To Cc Bcc, email address chips, attach files to a message, chat attachments, send photos, new message, new chat, start a chat, group chat.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-composers/with-attachments, message-composers/start-a-conversation, message-composers/to-cc-and-bcc, message-composers/held-for-a-while.
+11 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: chat input, message box, reply box, compose window, email composer, message input, reply editor, canned responses, macros, saved replies, internal notes, schedule send, undo send, smart reply, recipient field, To Cc Bcc, email address chips, attach files to a message, chat attachments, send photos, new message, new chat, start a chat, group chat, held email, email on hold, outbound hold, release a held email, misdirected email, wrong recipient warning, data loss prevention notice, moderation email.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If answers follow from your records, and there are too many to write: **AI-drafted reply** (`draft-to-check`). Reading takes less than writing. Only with sources shown and a person who sends.
 - If customers are in other time zones, or mistakes are seen right after sending: **Send later and undo send** (`when-and-how`). It changes only the Send button. Undo alone is worth it for every email.
 - If a wrong date or amount in a reply costs money: **Reply with pre-send checks** (`checks-before-you-send`). It compares the text with the order while you write. A newer idea: try it on real replies first.
+- If a wrong address or file would be a serious leak, and people write from many mail programs: **Email held before it goes, with a notice** (`held-for-a-while`). The mail server stops it, whatever it was written in, and the sender decides with the reason in view.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI-drafted reply | Many answers from records | AI, then you correct | Unnoticed gaps in the answer | Undo for 10 seconds | Fine, but tall | High: sources, refusals, running cost |
 | Send later and undo send | Other time zones, late hours | You type | Sent too early or too late | Waits 10 seconds or until later | Works well, as a sheet | Medium: queue on the server |
 | Reply with pre-send checks | Replies with dates and amounts | You type | Wrong facts, forgotten questions | Asks once, then Undo | List under the box, long | High: reading text reliably |
+| Email held before it goes, with a notice | Emails with sensitive files | You type, before the hold | Wrong address, wrong file | Held until you decide | Works well, buttons stacked | High: rules on mail server |
 
 ## Options
 
@@ -87,6 +89,11 @@ An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds. 
 New idea, not seen in a product yet. Beside your text: what does not match the order, and which questions are still open. Best for: Answers with dates, amounts and order numbers in them, to messages that ask several things. Avoid when: Chat of one sentence, or no records to compare with: the list would be empty or wrong. In the test: Like a colleague reading along: points at the wrong day, says what is right, and lets you decide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/checks-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/checks-before-you-send-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/checks-before-you-send.html)
 
+### 11. Email held before it goes, with a notice (`held-for-a-while`)
+
+A risky email is stopped after Send. A notice comes back: change it, send it as it is, or do not send. Best for: Companies where one wrong address or file does real harm: health, law, finance, staff records. Avoid when: Chat and quick support replies. A hold there is a delay; use an undo of ten seconds.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/held-for-a-while.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/held-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/previews/held-for-a-while-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-composers/held-for-a-while.html)
+
 ## Pitfalls
 
 - Text that is gone after a reload, a failed send or a switch between reply and note
@@ -105,6 +112,8 @@ New idea, not seen in a product yet. Beside your text: what does not match the o
 - Throwing away a wrong address from a pasted list without a word: show it in red and let people correct it
 - Starting to upload only after Send is pressed: people wait, and learn too late that a file is too big
 - A second group with the same people, because nobody was told that one exists
+- Holding an email without telling the sender. They believe it has arrived. Write at once, and say in the first line that it was not sent.
+- Letting a held email go out by itself when nobody answers. When the time is up it goes back to the drafts.
 
 ## Test results
 
@@ -137,6 +146,6 @@ Goals:
 
 ## Often used with it
 
-[Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md), [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md)
+[Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Chat widgets and live chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Message and email templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-templates.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=message-composers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.json

@@ -3,7 +3,7 @@
 
 Type / in the chat box to put in a saved prompt; fill its blanks and send.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who chat with the AI many times a day and know what they want.
@@ -84,3 +84,4 @@ The Prompts button opens the menu over the keyboard. Blanks stand below each oth
 - [Slash menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Saved replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
+- Alternative to [AI action button on an item](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/jobs-that-suit-the-item.md): Each item has a button with the AI job that suits its kind. The arrow beside it lists the others.

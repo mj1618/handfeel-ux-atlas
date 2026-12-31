@@ -3,7 +3,7 @@
 
 After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md
 Rebuild it with the product's own components. 
 
 - Best for: Reports, searches, imports and other systems that take 5 seconds to 2 minutes
@@ -91,8 +91,8 @@ The same order in one column, with the two buttons side by side. Cancel stays wh
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Notify when ready](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - Alternative to [Thinking indicator](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/thinking-indicator.md) in AI answers and sources: While you wait, one moving line says what it is doing, with Stop beside it.
+- Alternative to [Loading overlay on a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/cover-over-the-table.md): A pale cover locks the rows, and a box on it says what runs and how far.
 - Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
-- Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
 
 ## Tested by agents, not by people
 

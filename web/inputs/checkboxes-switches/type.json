@@ -3,7 +3,7 @@
   "name": "Checkboxes and switches",
   "section": "inputs",
   "job": "Let someone turn things on or off, or tick any number of choices.",
-  "summary": "Checkboxes that wait for Save, switches that work at once, and five useful variations of the two.",
+  "summary": "Checkboxes that wait for Save, switches that work at once, and six useful variations of the two.",
   "usefulness": 92,
   "aka": [
     "checkbox",
@@ -35,7 +35,13 @@
     "use default",
     "yes no not set",
     "allow ask block",
-    "override"
+    "override",
+    "select all by type",
+    "select by status",
+    "tick all of one kind",
+    "select by category",
+    "count button that selects",
+    "select only new"
   ],
   "tags": [
     "settings",
@@ -78,6 +84,11 @@
       "if": "You need to know that somebody really said no",
       "use": "none-of-these",
       "because": "An empty list could also mean that they skipped the question"
+    },
+    {
+      "if": "The list mixes a few types, and people often want all of one type: new, changed or removed",
+      "use": "tick-all-of-one-kind",
+      "because": "One press on the count ticks them all, wherever they stand in the list"
     }
   ],
   "compare": {
@@ -137,6 +148,13 @@
         "Any, one row each",
         "All to default, with undo",
         "Default on, default off, not answered"
+      ],
+      "tick-all-of-one-kind": [
+        "On Apply",
+        "Yes, named Apply",
+        "10 to a few hundred",
+        "One press per type",
+        "Some of a type, blocked line"
       ]
     }
   },
@@ -270,6 +288,14 @@
       "publisher": "Google",
       "howUsed": "A setting per site beside the setting for all sites, and permissions that are allowed, asked for or blocked.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "Synchronization Checklist Window",
+      "url": "https://winscp.net/eng/docs/ui_synchronize_checklist",
+      "publisher": "WinSCP",
+      "howUsed": "Pressing a section of the status bar selects all actions of that type; Ctrl and a press adds them to the selection.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1065,6 +1091,114 @@
       ],
       "height": 640,
       "width": "small",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "tick-all-of-one-kind",
+      "name": "Checkbox list with select all by type",
+      "usefulness": 44,
+      "idea": "A count per type stands under the list; press “5 New” and all five new ones are ticked.",
+      "bestFor": "Reviewing changes before they are applied: a price list, an import, a sync, a bulk clean-up with two to four types of line.",
+      "avoidWhen": "All lines are of one type (use select all), or there are more than about five types (use a filter and then select all).",
+      "tradeoffs": {
+        "gains": [
+          "Only the new ones, or everything but the removed ones, takes one or two presses",
+          "The list keeps its own order, so nothing has to be grouped or filtered first",
+          "The counts say what is in the list before anybody reads it"
+        ],
+        "costs": [
+          "Lines that get ticked may be out of sight, so the button has to say how many",
+          "Every line needs exactly one type",
+          "The bar takes room at the foot of the screen, most of all on a phone"
+        ]
+      },
+      "seenIn": [
+        "WinSCP: pressing a part of the status bar selects all actions of that type"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the total: 12 changes in the new price list",
+          "The list, sorted by name with the types mixed. A line: checkbox, name, price (the old one struck through before the new one), type as a quiet word",
+          "A line that cannot be ticked: grey, checkbox disabled, the reason under the name",
+          "Bar at the foot, always in view: one box per type with a checkbox, a large count and the name of the type, then the main button with the number that is ticked"
+        ],
+        "flow": [
+          "Read the counts: 5 New, 4 Changed, 2 Removed",
+          "Press 5 New: all five are ticked at once and the button says Apply 5 changes",
+          "Press 4 Changed as well: they are added, and the button says Apply 9 changes",
+          "Untick one by hand: its box shows a dash and 3 of 4",
+          "Press Apply. The lines that were applied leave the list, the counts follow, and a message offers Undo"
+        ],
+        "behaviour": [
+          "Nothing is ticked at the start, so nothing is applied by accident",
+          "A press on a type adds or takes away only that type. Other ticks stay",
+          "From some of a type a press goes to all, then to none, then back to what was ticked by hand. A press on a single line forgets that memory for its type",
+          "The count holds only lines that can be ticked, so all can always be reached",
+          "A type with nothing left to tick is left out of the bar",
+          "Shift and a press ticks everything between the last line and this one",
+          "The types are always in the same order: new, changed, removed",
+          "The button counts everything that is ticked, also what is scrolled out of view"
+        ],
+        "states": [
+          "Nothing ticked: only counts, the button says Apply changes and cannot be pressed",
+          "All of one type: a tick in its box, which is tinted",
+          "Some of a type: a dash and 2 of 5",
+          "Blocked line: grey with its reason, such as Still in 2 open orders",
+          "Applying: the button is busy and keeps its width",
+          "Applied: fewer lines, new counts, Undo",
+          "Nothing left: No changes left. The price list is up to date"
+        ],
+        "keyboard": [
+          "Tab: through the lines, then the types, then the button",
+          "Space: tick a line, or all of a type",
+          "Enter: apply"
+        ],
+        "phone": "The type stands under the name, the old price above the new one. The types share one row in the bar at the foot, with the button below them over the full width.",
+        "a11y": [
+          "The types are real checkboxes in a group named Tick all of one type, and are mixed when only some are ticked",
+          "Each is named with its count: All changed, 3 of 4 ticked",
+          "A press is announced with the count of the type and of the whole list",
+          "A line is named by product and type, and a blocked one is described by its reason",
+          "The bar never hides a focused line"
+        ],
+        "copy": [
+          "Name the types by what happened to the line: New, Changed, Removed",
+          "The button says how many: Apply 9 changes",
+          "Say why a line is blocked, never only grey it out"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list with the types in a bar at the thumb"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same, with the bar under the list"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Apply only the new ones.” “That is 5 products. Shall I?”"
+        }
+      ],
+      "alternatives": [
+        "ticks-with-select-all",
+        "bulk-actions/bar-over-the-list"
+      ],
+      "states": [
+        "default",
+        "one-type",
+        "some",
+        "applied"
+      ],
+      "height": 720,
+      "width": "container",
       "apps": [
         "any"
       ]

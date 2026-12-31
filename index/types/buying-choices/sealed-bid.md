@@ -3,7 +3,7 @@
 
 You hand in one secret bid. All are opened together, and the highest wins.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Property, tenders, whole lots and buyers who know the value

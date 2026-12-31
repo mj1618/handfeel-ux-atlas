@@ -3,7 +3,7 @@
   "name": "Sharing and access",
   "section": "overlays",
   "job": "Let the right people see or change something, and be sure nobody else can.",
-  "summary": "Invite people, choose who can open it, share a link or a dashboard, see what changed, or ask for access.",
+  "summary": "Invite people, choose who can open or even find it, share a link or a dashboard, or ask for access.",
   "usefulness": 68,
   "aka": [
     "share modal",
@@ -33,7 +33,14 @@
     "collaboration popover",
     "who is here",
     "shared item activity",
-    "recent changes popover"
+    "recent changes popover",
+    "sealed record",
+    "confidential item",
+    "hidden from search",
+    "masked record",
+    "restricted visibility",
+    "hide that it exists",
+    "break the glass"
   ],
   "tags": [
     "sharing",
@@ -107,6 +114,11 @@
       "if": "Several people work in it and ask what happened since they last looked",
       "use": "people-and-recent-changes",
       "because": "It answers who is here and what changed in one look, and leads to each place. Access is one press further."
+    },
+    {
+      "if": "Even the name, or that it exists, tells too much: salaries, complaints, protected people",
+      "use": "sealed-item",
+      "because": "It takes the item out of lists, search and counts, and shows you what is left. Not tested yet."
     }
   ],
   "compare": {
@@ -227,6 +239,15 @@
         "Yes, one level deeper",
         "The faces in the page head",
         "High: presence and change texts"
+      ],
+      "sealed-item": [
+        "Only people added; others find nothing",
+        "Yes",
+        "Yes, every opening is logged",
+        "Nobody knows it exists",
+        "Yes, and hides it too",
+        "The document",
+        "High: every list and count"
       ]
     }
   },
@@ -256,7 +277,8 @@
     "A row of ten brand icons in a share menu. Name three or four ways and put Copy first.",
     "Writing Ana opened it when you only know that her link was used. Write Opened with Ana's link, or confirm the email address.",
     "Embedding a dashboard without saying that it makes the figures public.",
-    "A list of changes that reads “edited, edited, edited”. Say what is different, and lead to the place."
+    "A list of changes that reads “edited, edited, edited”. Say what is different, and lead to the place.",
+    "A sealed item that still counts: “4 documents” above a list of three tells everybody that something is hidden."
   ],
   "usedIn": [
     "file-managers",
@@ -274,7 +296,8 @@
     "dialogs",
     "article-pages",
     "dashboards",
-    "change-history"
+    "change-history",
+    "privacy-choices"
   ],
   "sources": [
     {
@@ -466,6 +489,22 @@
       "url": "https://support.google.com/docs/answer/190843?hl=en",
       "publisher": "Google Docs Editors Help",
       "howUsed": "A dot marks that somebody changed the file since you last looked at it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Sealed records",
+      "url": "https://documentation.opencrvs.org/functional/markdown/records/sealed-records",
+      "publisher": "OpenCRVS",
+      "howUsed": "Sealed records are missing from search, lists and counts; finding and reading are two rights, with a masked version between; every view is audited. Basis for sealed-item.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Confidential issues",
+      "url": "https://docs.gitlab.com/user/project/issues/confidential_issues/",
+      "publisher": "GitLab",
+      "howUsed": "Hidden in search for people without permission, and marked for those who see them. Basis for the mark in sealed-item.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1992,6 +2031,128 @@
         "content",
         "analytics",
         "education"
+      ]
+    },
+    {
+      "id": "sealed-item",
+      "name": "Sealed or masked item",
+      "usefulness": 36,
+      "origin": "sourced",
+      "idea": "Others do not find it in lists, search or counts, or see only a line without a name.",
+      "bestFor": "Records whose mere existence tells something: salary reviews, complaints, takeovers, adoption, protected patients.",
+      "avoidWhen": "It is only private. Then a closed list of people is enough, and others should be able to find it and ask.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody learns from a list, a search or a number that it exists",
+          "You see what others see before you do it",
+          "Every opening is written down"
+        ],
+        "costs": [
+          "Colleagues cannot ask for what they do not know. Work is done twice",
+          "Every list, count, search, export and notification has to respect it",
+          "If the last person leaves, nobody finds it: an administrator needs a way in that is logged"
+        ]
+      },
+      "seenIn": [
+        "OpenCRVS: sealed records, missing from search, lists and counts, or masked",
+        "GitLab: confidential issues, hidden in search for those without permission"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title: Who can find “Salary review 2027”",
+          "Left: three levels as radio buttons, each with what others see. Normal, Masked, Sealed",
+          "Below them: the people who can open it, as faces and names",
+          "Right: “What they see”, a small live picture of three places where a document gives itself away: the folder with its count, the search, the link",
+          "Above the picture: see it as Malik, not added, or as Hana, added",
+          "Foot: how many people lose sight of it, Cancel, and a button that names the level: Seal it",
+          "On the document: a mark “Sealed” beside the name, and the list “Who opened it”"
+        ],
+        "flow": [
+          "Open “Who can find it” on the document",
+          "Choose a level. The picture at the right changes at once, nothing is saved yet",
+          "Press Seal it. The window closes, the mark stands beside the name, and links stop working for everybody else",
+          "Taking the seal off is the same window: choose Normal, press Take the seal off"
+        ],
+        "behaviour": [
+          "Sealed: gone from folders, search, suggestions, recent files, counts, sums, reports, exports, notifications and mentions, for everybody who was not added",
+          "Counts leave it out without a hint: “3 documents”, never “3 of 4”",
+          "The link gives the same words as an address that does not exist, and answers as fast",
+          "Masked: a line with a bar in place of the name, no owner, no date, no way to ask a named person. It counts, and it is never a hit in search",
+          "Finding and opening are two rights. Somebody may find it to do their work and still get the masked version",
+          "The people who can open it stay the same. Sealing takes nobody in and adds nobody",
+          "Access through a folder, a team or the company does not count for a sealed item",
+          "Notes, tasks and messages that quote its name have to be masked too, or name them before sealing",
+          "At least two people must be able to open it, so that it is not lost",
+          "Sealing, unsealing and every opening are written down, and only those who can open it see that list"
+        ],
+        "states": [
+          "Sealed chosen, not saved yet",
+          "Masked chosen",
+          "Normal: found by everybody, who can ask",
+          "Seen as somebody who was added",
+          "Sealed: mark, message and list of openings",
+          "The link opened by somebody else"
+        ],
+        "keyboard": [
+          "The window starts on its title",
+          "Arrow keys: change the level, the picture follows",
+          "Escape: close, nothing saved"
+        ],
+        "phone": "A sheet from the bottom: levels, people, then what they see. The buttons stay at the bottom, with the number of people above them.",
+        "a11y": [
+          "The levels are a radio group. After a change the number of documents and the answer of the link are read out",
+          "The bar of a masked line has the words “Masked document”",
+          "The mark is a lock and the word Sealed"
+        ],
+        "copy": [
+          "“Others see nothing: not in lists, search or counts”",
+          "“There is nothing here you can open. The address is wrong, the page was deleted, or it is not for you.” The same for all three",
+          "“60 people lose sight of it at once”",
+          "Seal it, Mask it, Take the seal off. Not Apply"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same sheet. Lock screen messages about a sealed item say only “Something new for you”."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "File search and recent lists of the system must leave it out as well."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“I found nothing” for everybody else, and never “you may not open that”."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A message about it names no title: “A sealed document was changed”, with a link that asks for the sign-in."
+        }
+      ],
+      "alternatives": [
+        "ask-to-get-in",
+        "audience-first",
+        "where-access-comes-from",
+        "privacy-choices/access-log"
+      ],
+      "states": [
+        "seal",
+        "masked",
+        "normal",
+        "as-somebody-added",
+        "sealed-now",
+        "link-of-somebody-else"
+      ],
+      "height": 640,
+      "width": "full",
+      "apps": [
+        "hr",
+        "health",
+        "content"
       ]
     }
   ],

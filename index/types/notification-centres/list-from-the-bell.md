@@ -3,7 +3,7 @@
 
 A list opens under the bell, new ones first. Press one to go there.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: Most products: a few notifications a day, and work that happens on other pages

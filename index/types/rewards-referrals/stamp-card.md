@@ -3,7 +3,7 @@
 
 Ten circles that fill up; when all are stamped, the next one is free.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafes, car washes, hairdressers, lunch places: often, in person, nearly the same price.
@@ -76,3 +76,4 @@ This is a phone screen first. The card fills the width, the code opens as a shee
 
 - [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
 - [Bulk code generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/bulk-codes.md) in Discounts and gift cards: Make hundreds of codes that work once each, then see who used which.
+- Alternative to [Levels that start again each season](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/levels-by-season.md): A few tasks lift you a level with its own reward, and every season starts at zero.

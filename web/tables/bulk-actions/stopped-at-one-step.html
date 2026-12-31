@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk action in steps that stopped at one step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .list { position: relative; } .list .ui-table thead th { height: 44px; }
+  .dock { position: sticky; top: 0; z-index: 4; height: 0; }
+  .bar { gap: 4px; padding-right: 4px; } .bar > b { margin: 0 4px 0 10px; font-weight: var(--fw-strong); white-space: nowrap; } .bar__end { margin-left: auto; }
+  .bar small { font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .is-date { white-space: nowrap; }
+  .pageall, .only-phone { display: none; }
+  #run { width: 560px; max-width: calc(100vw - 32px); } #lead { margin: 0; }
+  .steps { list-style: none; margin: 16px 0 0; padding: 0; } .steps > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .steps > li > .ui-icon, .steps .ui-spinner, .steps .dot { grid-row: 1; width: 20px; height: 20px; margin: 0 2px; } .steps .dot { display: grid; place-items: center; border: 1px solid var(--line-field); border-radius: 50%; font-size: var(--fs-12); color: var(--text-muted); }
+  .steps p { margin: 0; grid-column: 2; min-width: 0; } .steps .name { grid-row: 1; font-weight: var(--fw-medium); } .steps .is-later .name { font-weight: var(--fw-regular); color: var(--text-muted); } .steps small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .steps .is-done > .ui-icon { color: var(--good); } .steps .is-stopped > .ui-icon { color: var(--bad); } .steps .is-stopped .name { font-weight: var(--fw-strong); }
+  .mend { grid-column: 2; margin-top: 10px; } .mend .ui-select { max-width: 320px; }
+  #left:not([hidden]) { display: grid; gap: 8px; } .left { display: flex; } .left__act { display: flex; flex-wrap: wrap; gap: 8px; flex: none; }
+  #run .ui-dialog__foot p { margin: 0 auto 0 0; }
+  @media (max-width: 672px) {
+    .list { margin-inline: -16px; } .hide-phone { display: none; }
+    .pageall { display: flex; align-items: center; gap: 14px; padding: 0 16px; min-height: 44px; border-block: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+    .dock { position: fixed; inset: auto 0 0; height: auto; padding: 8px; }
+    .bar { height: auto; flex-wrap: wrap; padding: 4px; gap: 0; box-shadow: var(--shadow); border-radius: var(--r-lg); } .bar > .ui-check { display: none; } .bar > b { margin-left: 12px; }
+    .bar .ui-bulk__sep { width: 100%; height: 1px; margin: 4px 0; } .bar__act { flex: 1; } .only-phone { display: flex; }
+    .ui-toasts { bottom: 128px; } main.ui-page { padding-bottom: 140px; }
+    #run { width: auto; max-width: none; } #run .ui-dialog__foot { flex-wrap: wrap; } #run .ui-dialog__foot p { flex: 1 1 100%; } #run .ui-dialog__foot .ui-btn { flex: 1; } .left { flex-wrap: wrap; } .left__act { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div></header>
+  <div id="left" hidden></div>
+  <div class="list">
+    <div class="dock"><div class="ui-bulk bar" id="bar" role="region" aria-label="Actions for the selected orders" hidden></div></div>
+    <label class="pageall"><input class="ui-check" type="checkbox" data-page><span>Select all of these</span></label>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-label="Orders">
+      <thead id="head"><tr><th class="is-check"><input class="ui-check" type="checkbox" data-page aria-label="Select all"></th><th>Order</th><th>Placed</th><th>Warehouse</th><th>Status</th><th class="is-num">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="run" aria-labelledby="rt"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt" tabindex="-1" autofocus style="outline: 0"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="lead"></p><ol class="steps" id="steps"></ol></div>
+  <div class="ui-dialog__foot"><p class="ui-small ui-muted" id="stay"></p><button class="ui-btn" data-ui-close id="no">Not now</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</dialog>
+<script>
+  // An online shop: 318 orders, the same in every option. 230 are open, 88 have been shipped.
+  const COMPANIES = ['Harbour Cafe', 'Northside Dental', 'Green Street Bakery', 'St Mary’s Primary School Parents and Friends Association', 'Riverside Property Management', 'Lake Road Medical Centre', 'Brightside Childcare', 'City Gym'];
+  const PEOPLE = ['Sarah Mitchell', 'Daniel Wong', 'Emma O’Connor', 'Tom Baker', 'Olivia Brown', 'Ahmed Hassan', 'Grace Taylor', 'Lucas Martin'];
+  const STAFF = ['Mia Chen', 'Jack Wilson', 'Priya Patel', 'Tom Harris', 'Ella Nguyen', 'Sam Carter'], WAREHOUSES = ['Sydney', 'Melbourne'];
+  const TODAY = ui.date.today();
+  const ORDERS = (() => {
+    let s = 20261228; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), pick = (a) => a[Math.floor(rnd() * a.length)], out = [];
+    for (let i = 0; i < 318; i++) {
+      const sent = i < 88, day = sent ? -28 + Math.floor(i * 20 / 88) : -7 + Math.floor((i - 88) * 8 / 230), firm = sent || rnd() < .45, items = 1 + Math.floor(rnd() * 6);
+      out.push({ day, date: ui.date.addDays(TODAY, day), mins: day ? 420 + Math.floor(rnd() * 840) : 420 + Math.floor(rnd() * 420), customer: firm ? COMPANIES[(i * 3 + Math.floor(rnd() * 3)) % 8] : PEOPLE[(i * 5 + Math.floor(rnd() * 3)) % 8], firm, items,
+        total: Math.round(items * (18 + rnd() * 74) * 20) / 20, wh: rnd() < .58 ? 'Sydney' : 'Melbourne', who: sent || rnd() < .75 ? pick(STAFF) : null, email: rnd() > .06,
+        state: sent ? (i < 61 ? 'Invoiced' : 'Shipped') : rnd() < .72 + day / 12 ? 'To pack' : 'Packed', tags: [firm ? 'Wholesale' : 'Retail'], note: '' });
+    }
+    return out.sort((a, b) => a.day - b.day || a.mins - b.mins).map((t, i) => ({ ...t, id: 4101 + i, ship: ui.date.addDays(t.date, t.items > 3 ? 9 : 8), inv: t.state === 'Invoiced' ? `INV-${2170 + i}` : null,
+      hold: i === 64 || i === 73 ? 'Refund still open' : i === 69 ? 'No billing address' : null })).reverse();   // newest first
+  })();
+  const esc = ui.escape, by = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+  const dayText = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+  const orders = (n) => `${n.toLocaleString('en-AU')} order${n === 1 ? '' : 's'}`, pieces = (t) => `${t.items} item${t.items === 1 ? '' : 's'}`;
+  const STATUS = { 'To pack': '', Packed: ' ui-status--part', Shipped: ' ui-status--done', Invoiced: ' ui-status--done', Cancelled: ' ui-status--stopped' };
+  const statusOf = (t) => `<span class="ui-status${STATUS[t.state]}">${t.state}</span>`;
+
+const LIST = ORDERS.filter((t) => t.state === 'Packed').slice(0, 14); LIST[1].customer = 'St Mary’s Primary School Parents and Friends Association';
+let sel = new Set(), last = null;
+/* One press on Ship does four things, one after the other. A step works for all the orders or stops the run. */
+const TIMES = ['Tue 29 Dec, 9 am to 12 pm', 'Tue 29 Dec, 1 to 5 pm', 'Wed 30 Dec, 9 am to 12 pm', 'Today, 3 to 5 pm (try again)'];
+const each = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const STEPS = [
+  { name: 'Print the labels', doing: 'Printing the labels', done: (n) => `${each(n, 'label')} printed` },
+  { name: 'Book the courier', doing: 'Booking the courier', done: (n) => `Pick-up ${TIMES[run.time]}` },
+  { name: 'Mark as shipped', doing: 'Marking as shipped', done: (n) => `${orders(n)} marked as shipped` },
+  { name: 'Email the customers', doing: 'Emailing the customers', done: (n) => `${each(n, 'email')} sent` }];
+let run = null, stopped = []; // run: { ids, at: the step it is at, mode: 'ask' | 'going' | 'stopped' | 'done', tries, time: the pick-up, when: [] }. stopped: the runs that wait to be carried on
+const picked = () => LIST.filter((t) => sel.has(t.id)), waits = (t) => stopped.find((x) => x.ids.includes(t.id)), free = () => picked().filter((t) => t.state === 'Packed' && !waits(t)), NOW = 14 * 60 + 41;
+function rows() {
+  by('rows').innerHTML = LIST.map((t) => `<tr data-id="${t.id}" aria-selected="${sel.has(t.id)}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox"${sel.has(t.id) ? ' checked' : ''} aria-label="Select order ${t.id}, ${esc(t.customer)}"></td>
+    <td data-m="title"><span class="ui-two"><span title="${esc(t.customer)}">${esc(t.customer)}</span><small>#${t.id}, ${pieces(t)}</small></span></td><td class="is-date" data-m="meta">${dayText(t.date)}, ${clock(t.mins)}</td><td>${t.wh}</td>
+    <td data-m="status">${statusOf(t)}</td><td class="is-num" data-m="end">${ui.money(t.total)}</td></tr>`).join('');
+  bar();
+}
+function bar() {
+  const n = sel.size, el = by('bar'), had = el.contains(document.activeElement) ? document.activeElement.id : null; el.hidden = !n; by('head').style.visibility = n ? 'hidden' : '';
+  LIST.forEach((t) => { const r = by('rows').querySelector(`[data-id="${t.id}"]`); r.setAttribute('aria-selected', sel.has(t.id)); r.querySelector('.ui-check').checked = sel.has(t.id); });
+  const going = run?.mode === 'going', old = !free().length && picked().some(waits);
+  if (n) el.innerHTML = `<input class="ui-check" type="checkbox" data-page aria-label="Select all"><b>${n} selected</b><button class="ui-btn ui-btn--sm bar__end only-phone" data-clear>Clear</button><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm bar__act" id="b-ship"${going || old || free().length ? '' : ' disabled'}>${going ? 'Show progress' : old ? 'Carry on shipping' : 'Ship'}</button><button class="ui-btn ui-btn--sm bar__act" id="b-export">Export</button><button class="ui-btn ui-btn--sm bar__end hide-phone" data-clear>Clear</button>`;
+  document.querySelectorAll('[data-page]').forEach((c) => { c.checked = n === LIST.length; c.indeterminate = n > 0 && n < LIST.length; });
+  if (had) by(had)?.focus();
+}
+const wide = () => !matchMedia('(max-width: 672px)').matches, page = () => document.querySelector(wide() ? 'thead [data-page]' : '.pageall input');
+function step(s, i) {
+  const n = run.ids.length, m = run.mode, state = i < run.at || m === 'done' ? 'done' : i > run.at || m === 'ask' ? 'later' : m === 'going' ? 'now' : 'stopped';
+  const sign = { done: ui.icon('check-circle'), later: `<span class="dot" aria-hidden="true">${i + 1}</span>`, now: '<span class="ui-spinner" role="img" aria-label="Running"></span>', stopped: ui.icon('x-circle') }[state];
+  const text = { done: `${s.done(n)}, ${clock(run.when[i] ?? NOW)}`, later: m === 'ask' ? '' : 'Not started', now: '', stopped: `The courier has no pick-up left today for ${each(n, 'parcel')}${run.tries > 1 ? `. Tried ${run.tries} times` : ''}.` }[state];
+  return `<li class="is-${state}"${state === 'now' || state === 'stopped' ? ' aria-current="step"' : ''}>${sign}<p class="name">${state === 'now' ? s.doing : s.name}<span class="ui-sr">${{ done: ', done', later: ', not started', now: '', stopped: ', failed' }[state]}</span></p>${text ? `<small>${text}</small>` : ''}${state === 'stopped' ? `<div class="ui-field mend"><label class="ui-label" for="time">Pick-up</label><span class="ui-select"><select id="time">${TIMES.map((x, k) => `<option value="${k}"${k === run.time ? ' selected' : ''}>${x}</option>`).join('')}</select></span></div>` : ''}</li>`;
+}
+function draw() {
+  const { ids, at, mode } = run, n = ids.length, halted = mode === 'stopped', out = picked().filter(waits).length;
+  by('rt').textContent = { ask: `Ship ${orders(n)}`, going: `Shipping ${orders(n)}`, stopped: `Stopped at step ${at + 1} of 4: ${STEPS[at].name.toLowerCase()}`, done: `${orders(n)} shipped` }[mode];
+  by('lead').textContent = { ask: `This does four things, one after the other.${out ? ` ${orders(out)} of a stopped run ${out === 1 ? 'is' : 'are'} left out.` : ''}`, going: `Step ${at + 1} of 4`, stopped: `What is done stays done. Carry on starts again at step ${at + 1}.`, done: 'All four steps are done.' }[mode];
+  by('steps').innerHTML = STEPS.map(step).join('');
+  by('go').hidden = mode === 'going' || mode === 'done'; by('go').textContent = halted ? `Carry on from step ${at + 1}` : `Ship ${orders(n)}`; by('no').textContent = mode === 'done' ? 'Close' : mode === 'going' ? 'Hide' : 'Not now';
+  strip();
+}
+/* A run that has stopped is not lost when the box is closed: it stands above the list until it is carried on or ended. */
+function strip() {
+  const l = stopped.filter((x) => !(x === run && by('run').open)); by('left').hidden = !l.length;
+  by('left').innerHTML = l.map((x) => `<div class="ui-alert ui-alert--bad left">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Shipping ${orders(x.ids.length)} stopped at step ${x.at + 1} of 4: ${STEPS[x.at].name.toLowerCase()}</p><p>${each(x.ids.length, 'label')} printed. Not booked, not marked as shipped, no emails sent.</p></div><div class="left__act"><button class="ui-btn ui-btn--sm" data-again="${stopped.indexOf(x)}">Carry on</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-drop="${stopped.indexOf(x)}">End the run</button></div></div>`).join('');
+}
+function next() {
+  draw(); ui.say(`${STEPS[run.at].doing}, step ${run.at + 1} of 4`);
+  setTimeout(() => {
+    if (run.at === 1 && run.time === 3) { run.mode = 'stopped'; run.tries += 1; run.time = 0; stopped.push(run); draw(); bar(); ui.settle(by('run')); if (by('run').open) by('time').focus({ focusVisible: false }); return ui.say(`${by('rt').textContent}. The courier has no pick-up left today.`); }
+    run.when[run.at] = NOW + run.at; if (run.at === 2) { LIST.forEach((t) => { if (run.ids.includes(t.id)) t.state = 'Shipped'; }); rows(); }
+    if (run.at === 3) { run.mode = 'done'; sel = new Set([...sel].filter((id) => !run.ids.includes(id))); draw(); rows(); if (by('run').open) by('no').focus({ focusVisible: false }); else ui.toast(`${orders(run.ids.length)} shipped`, { kind: 'good' }); return ui.say(`${orders(run.ids.length)} shipped, all four steps are done`); }
+    run.at += 1; next();
+  }, 1100);
+}
+const fresh = () => ({ ids: free().map((t) => t.id), at: 0, mode: 'ask', tries: 0, time: 3, when: [] });
+const press = (old) => { if (run?.mode !== 'going') run = old ?? (free().length ? fresh() : waits(picked().find(waits))); ui.open('run', by('b-ship')); draw(); };
+document.addEventListener('DOMContentLoaded', () => {
+  const say = () => ui.say(sel.size ? `${orders(sel.size)} selected` : 'Nothing selected');
+  const clear = () => { sel = new Set(); bar(); say(); page().focus(); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, input'); if (!b) return;
+    if (b.matches('#rows .ui-check')) {
+      const id = +b.closest('tr').dataset.id, ids = LIST.map((t) => t.id), i = ids.indexOf(id), k = ids.indexOf(last);
+      (e.shiftKey && k >= 0 ? ids.slice(Math.min(i, k), Math.max(i, k) + 1) : [id]).forEach((x) => (b.checked ? sel.add(x) : sel.delete(x))); last = id; bar(); say();
+    } else if (b.matches('[data-page]')) { sel = sel.size === LIST.length ? new Set() : new Set(LIST.map((t) => t.id)); bar(); say(); (wide() && sel.size ? document.querySelector('.bar [data-page]') : page()).focus({ focusVisible: false }); }
+    else if (b.matches('[data-clear]')) clear();
+    else if (b.id === 'b-ship') press();
+    else if (b.dataset.again) press(stopped[b.dataset.again]);
+    else if (b.id === 'b-export') ui.toast(`${orders(sel.size)} saved as orders.csv`, { kind: 'good' });
+    else if (b.id === 'go') { run.mode = 'going'; stopped = stopped.filter((x) => x !== run); next(); bar(); by('rt').focus({ focusVisible: false }); }
+    else if (b.dataset.drop) { const was = stopped[b.dataset.drop]; stopped = stopped.filter((x) => x !== was); strip(); bar(); page().focus({ focusVisible: false }); ui.toast(`Run ended. ${each(was.ids.length, 'label')} printed, nothing else was done.`, { action: 'Undo', ms: 10000, onAction() { stopped.push(was); strip(); bar(); } }); }
+  });
+  document.addEventListener('change', (e) => { if (e.target.id === 'time') run.time = +e.target.value; });
+  by('run').addEventListener('close', () => { if (run?.mode === 'ask') run = null; strip(); bar(); requestAnimationFrame(() => { if (document.activeElement === document.body) (document.querySelector('[data-again]') ?? by('b-ship') ?? page()).focus({ focusVisible: false }); }); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && sel.size && !document.querySelector('dialog[open], :popover-open:not(.ui-toasts)')) clear(); });
+  LIST.slice(0, 8).forEach((t) => sel.add(t.id)); rows();
+  const st = ui.state === 'default' ? 'stopped' : ui.state; if (st === 'before') return;
+  run = { ids: [...sel], at: { ask: 0, running: 0, done: 3 }[st] ?? 1, mode: { ask: 'ask', running: 'going', done: 'done' }[st] ?? 'stopped', tries: 1, time: st === 'running' ? 3 : 0, when: [NOW - 1] }; if (run.mode === 'stopped') stopped.push(run);
+  if (st === 'done') { run.when = [NOW - 1, NOW + 1, NOW + 2, NOW + 3]; LIST.forEach((t) => { if (run.ids.includes(t.id)) t.state = 'Shipped'; }); sel = new Set(); } if (st === 'ask') run.time = 3;
+  rows(); if (st === 'closed') { run = null; return strip(); } requestAnimationFrame(() => { ui.open('run', by('b-ship') ?? page()); if (st === 'running') next(); else draw(); });
+});
+</script>
+</body>
+</html>

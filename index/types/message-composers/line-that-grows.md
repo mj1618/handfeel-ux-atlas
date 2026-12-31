@@ -3,7 +3,7 @@
 
 One line that grows as you type. Enter sends, Shift+Enter starts a new line.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Team chat, order chat and customer chat: short messages, many a day

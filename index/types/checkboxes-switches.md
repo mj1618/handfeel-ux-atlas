@@ -3,8 +3,8 @@
 
 Let someone turn things on or off, or tick any number of choices.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkboxes-switches/yes-no-or-inherited.
-7 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: checkbox, toggle, toggle switch, tick box, check list, checkbox group, checkbox list, checkbox card, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, do not disturb, none of the above, exclusive checkbox, three-state switch, three-state toggle, tri-state toggle, triple switch, inherited setting, use default, yes no not set, allow ask block, override.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkboxes-switches/yes-no-or-inherited, checkboxes-switches/tick-all-of-one-kind.
+8 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: checkbox, toggle, toggle switch, tick box, check list, checkbox group, checkbox list, checkbox card, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, do not disturb, none of the above, exclusive checkbox, three-state switch, three-state toggle, tri-state toggle, triple switch, inherited setting, use default, yes no not set, allow ask block, override, select all by type, select by status, tick all of one kind, select by category, count button that selects, select only new.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a company, team or parent already has a setting, and this place may follow it or differ: **Three-state switch** (`yes-no-or-inherited`). On, off and default are three different answers. A plain switch can show only two.
 - If it is meant to be temporary, and leaving it on would do harm: **Timed switch** (`on-for-a-while`). The end is chosen at the start, so nobody has to remember it
 - If you need to know that somebody really said no: **Checkbox group with None of these** (`none-of-these`). An empty list could also mean that they skipped the question
+- If the list mixes a few types, and people often want all of one type: new, changed or removed: **Checkbox list with select all by type** (`tick-all-of-one-kind`). One press on the count ticks them all, wherever they stand in the list
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Switch that reveals settings | At once | No | A few features | One press each | Open, kept values, field error |
 | Three-state switch | At once | No | Any, one row each | All to default, with undo | Default on, default off, not answered |
 | Timed switch | When an end is chosen | No | One or two | Not needed | On until, ended by itself |
+| Checkbox list with select all by type | On Apply | Yes, named Apply | 10 to a few hundred | One press per type | Some of a type, blocked line |
 | Checkbox group with None of these | On Continue | Yes | 3 to 7, plus None | One each, none in one | Not answered, None |
 
 ## Options
@@ -61,7 +63,12 @@ Three positions: On, Off, or Default, which follows the company’s setting. Bes
 Choose for how long when you turn it on; it turns itself off again. Best for: Out of office, paused notifications, maintenance mode, temporary access. Avoid when: It is normally left on for good. In the test: One press more than a switch, repaid by a line that says exactly when it ends.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/on-for-a-while.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/on-for-a-while.html)
 
-### 7. Checkbox group with None of these (`none-of-these`)
+### 7. Checkbox list with select all by type (`tick-all-of-one-kind`)
+
+A count per type stands under the list; press “5 New” and all five new ones are ticked. Best for: Reviewing changes before they are applied: a price list, an import, a sync, a bulk clean-up with two to four types of line. Avoid when: All lines are of one type (use select all), or there are more than about five types (use a filter and then select all).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/tick-all-of-one-kind.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/tick-all-of-one-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/tick-all-of-one-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/tick-all-of-one-kind.html)
+
+### 8. Checkbox group with None of these (`none-of-these`)
 
 A separate last box says no to all of them, and unticks the rest. Best for: Safety, health, legal and insurance questions where a no has to be on record. Avoid when: Leaving it blank does no harm. In the test: A clear no in two presses, and it reads as an answer afterwards instead of a gap.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches/none-of-these.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/checkboxes-switches/none-of-these.html)

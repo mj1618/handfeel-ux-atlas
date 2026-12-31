@@ -3,7 +3,7 @@
 
 Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Prices, rates, pay, opening hours and rules that other records use, and one date in a repeating series of bookings, shifts or deliveries.

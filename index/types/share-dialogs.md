@@ -3,8 +3,8 @@
 
 Let the right people see or change something, and be sure nobody else can.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: share-dialogs/share-a-dashboard, share-dialogs/people-and-recent-changes.
-12 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: share modal, share dialog, permissions dialog, invite dialog, link sharing, general access, access request, manage access, publish to web, access checker, share menu, share button, share panel, share sheet, embed code, QR code sharing, unique link per recipient, tracked link, inactive access, access expiry, share dashboard dialog, publish dashboard, embed dashboard, public dashboard link, collaboration popover, who is here, shared item activity, recent changes popover.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: share-dialogs/share-a-dashboard, share-dialogs/people-and-recent-changes, share-dialogs/sealed-item.
+13 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: share modal, share dialog, permissions dialog, invite dialog, link sharing, general access, access request, manage access, publish to web, access checker, share menu, share button, share panel, share sheet, embed code, QR code sharing, unique link per recipient, tracked link, inactive access, access expiry, share dashboard dialog, publish dashboard, embed dashboard, public dashboard link, collaboration popover, who is here, shared item activity, recent changes popover, sealed record, confidential item, hidden from search, masked record, restricted visibility, hide that it exists, break the glass.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If everybody may read it, like a help page or a job advert: **Publish to the web** (`publish-to-web`). It shows the public page before it is public, and later edits stay private.
 - If what you share is a dashboard or report with live figures: **Share a dashboard** (`share-a-dashboard`). People, link, embed and PDF differ in one thing that matters: whether figures stay new. It shows that, and lets you leave tiles out.
 - If several people work in it and ask what happened since they last looked: **People and recent changes** (`people-and-recent-changes`). It answers who is here and what changed in one look, and leads to each place. Access is one press further.
+- If even the name, or that it exists, tells too much: salaries, complaints, protected people: **Sealed or masked item** (`sealed-item`). It takes the item out of lists, search and counts, and shows you what is left. Not tested yet.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | People and recent changes | Shows who is in already | Yes, or a guest account | Yes, by name and time | People feel watched while reading | Yes, one level deeper | The faces in the page head | High: presence and change texts |
 | Access by source | Shows who is in already | Does not matter | Yes, by name | More detail than most need | Yes, closes every way in | Manage access | High: must work out rights |
 | Access that pauses when unused | People you name who use it | Yes, or a guest account | Yes, with the last day | Rare visitors get paused | Yes, unless a project lets them in | The Share button | Medium: needs last opened |
+| Sealed or masked item | Only people added; others find nothing | Yes | Yes, every opening is logged | Nobody knows it exists | Yes, and hides it too | The document | High: every list and count |
 
 ## Options
 
@@ -101,6 +103,11 @@ Shows how each person gets in: added, through the project, or by working here. B
 New idea, not seen in a product yet. Shows when each person last opened it. After 90 days without use, access pauses. Best for: Shared folders, projects, client spaces and reports that live for years and collect people. Avoid when: Access must end on a fixed day, as in a contract: use link-with-limits. Or people open it once a year and it has to work at once. In the test: The familiar list, but it tidies itself. The two headings answer who gets in without any thought.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/pauses-when-unused.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/pauses-when-unused.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/pauses-when-unused-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/pauses-when-unused.html)
 
+### 13. Sealed or masked item (`sealed-item`)
+
+Others do not find it in lists, search or counts, or see only a line without a name. Best for: Records whose mere existence tells something: salary reviews, complaints, takeovers, adoption, protected patients. Avoid when: It is only private. Then a closed list of people is enough, and others should be able to find it and ask.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/sealed-item.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/sealed-item.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/previews/sealed-item-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/share-dialogs/sealed-item.html)
+
 ## Pitfalls
 
 - A Copy link button that does not say who the link works for. People send it, and nobody can open it.
@@ -117,6 +124,7 @@ New idea, not seen in a product yet. Shows when each person last opened it. Afte
 - Writing Ana opened it when you only know that her link was used. Write Opened with Ana's link, or confirm the email address.
 - Embedding a dashboard without saying that it makes the figures public.
 - A list of changes that reads “edited, edited, edited”. Say what is different, and lead to the place.
+- A sealed item that still counts: “4 documents” above a list of three tells everybody that something is hidden.
 
 ## Test results
 
@@ -158,6 +166,6 @@ Goals:
 
 ## Often used with it
 
-[File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md)
+[File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Media library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Article and blog post pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Form and field builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=share-dialogs. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.json

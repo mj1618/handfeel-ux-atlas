@@ -3,8 +3,8 @@
 
 Let people see what they can do with something, and do it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: dropdown menu, context menu, overflow menu, kebab menu, three dots menu, more menu, action sheet, row actions, right-click menu, pull-down menu, submenu, flyout menu, checkbox menu, view options, dropdown, actions menu, multi-select menu, filterable menu, select panel, cascading menu, bottom sheet menu.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: menus/fills-as-space-runs-out, menus/you-choose-what-is-in-it.
+9 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: dropdown menu, context menu, overflow menu, kebab menu, three dots menu, more menu, action sheet, row actions, right-click menu, pull-down menu, submenu, flyout menu, checkbox menu, view options, dropdown, actions menu, multi-select menu, filterable menu, select panel, cascading menu, bottom sheet menu, priority plus menu, responsive action bar, more actions, collapsing buttons, customizable menu, custom context menu, edit menu.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the list has more than about ten projects, people or labels: **Searchable menu** (`with-search-inside`). Seven typed letters and Enter picked one of 140. A plain menu needed a scroll for ten.
 - If people select several files or rows at a desk, all day: **Right-click context menu** (`right-click-where-you-are`). The menu opens where the hand is. Keep the same menu behind a visible button.
 - If a desktop tool has ten to twenty-five actions in clear groups: **Nested submenus** (`submenus-you-can-reach`). The first level stays short, and with a mouse a grouped row took two presses. Not for phones, where seeing everything and leaving took seven.
+- If a record or page has four to eight buttons, and its width changes: **More menu that fills itself** (`fills-as-space-runs-out`). People see as many buttons as there is room for, and the rest are in More instead of on a second line.
+- If experts use one menu all day, and each of them needs other commands: **Customizable menu** (`you-choose-what-is-in-it`). They put their own commands on top and take out the rest. Start with a good default, because most people never change it.
 
 ## Compare
 
@@ -25,9 +27,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Row action with overflow menu | 1, or 2 in the menu | 1 outside, 3 to 6 inside | Yes, on every row | Closes | Short button, menu as sheet |
 | Checkbox menu | 2, then 1 each | Up to 12 settings | Yes, shows a count | Stays open | Half-height sheet, page stays visible |
 | Bottom action sheet | 2 | 5 to 8, or scroll | Yes, three dots | Closes | Made for it |
+| More menu that fills itself | 1, or 2 in More | 4 to 8 buttons, plus More | Yes, until it gets narrow | Closes | One button, the rest in More |
 | Searchable menu | 2 and some typing | Hundreds | Yes, labelled button | Closes | Panel at the top, above keyboard |
 | Nested submenus | 2, or 3 in a group | 10 to 25 actions | Groups hide their rows | Closes | Groups slide in, more presses |
 | Right-click context menu | 2 | 3 to 8 actions | No, needs a visible button | Closes, selection stays | Long press, or Actions button |
+| Customizable menu | 2, or 3 in a folder | What each person chooses | As a normal menu | Closes | Folders become headings, editor full screen |
 
 ## Options
 
@@ -51,20 +55,30 @@ Tick several options in a row. The page updates at once and the menu stays open.
 On a phone the actions slide up from the bottom, as large rows near the thumb. Best for: Any menu that is opened with a thumb. Avoid when: On wide screens. The rows would be far from the button and far too long. In the test: Roomy and calm. The bill is named on top and Cancel is always in the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/sheet-from-below.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/sheet-from-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/sheet-from-below-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/sheet-from-below.html)
 
-### 5. Searchable menu (`with-search-inside`)
+### 5. More menu that fills itself (`fills-as-space-runs-out`)
+
+Buttons stand in a row. When it gets narrow, the last ones move into the More menu. Best for: The actions of one record or page, where the width changes: side panels, split views, tablets, long translations. Avoid when: There are only two or three actions, which always fit, or ten and more, which need a toolbar.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/fills-as-space-runs-out.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/fills-as-space-runs-out.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/fills-as-space-runs-out-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/fills-as-space-runs-out.html)
+
+### 6. Searchable menu (`with-search-inside`)
 
 A search field on top of the menu. Type a few letters, press Enter. Best for: Move to, assign to and add label: picking one out of many. Avoid when: There are fewer than about ten rows. The field is then only in the way. In the test: Fast as soon as part of a name is known. Without one it is a long list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/with-search-inside.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/with-search-inside.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/with-search-inside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/with-search-inside.html)
 
-### 6. Nested submenus (`submenus-you-can-reach`)
+### 7. Nested submenus (`submenus-you-can-reach`)
 
 Some rows open a second menu to the side, such as Move to or Export as. Best for: Desktop tools with ten to twenty-five actions in clear groups. Avoid when: Most people are on touch, or a third level is needed. Use a dialog or a search instead. In the test: Short and tidy at first sight, but half of it stays unseen until every group has been opened.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/submenus-you-can-reach.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/submenus-you-can-reach.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/submenus-you-can-reach-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/submenus-you-can-reach.html)
 
-### 7. Right-click context menu (`right-click-where-you-are`)
+### 8. Right-click context menu (`right-click-where-you-are`)
 
 Right-click a row, or several selected rows, and the menu opens at the pointer. Best for: File lists, tables, boards and canvases that people work in for hours. Avoid when: It would be the only way to an action. Nothing on the screen says that it exists. In the test: Very quick once known, and one menu for several rows. Until then only the grey Actions button hints at it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/right-click-where-you-are.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/right-click-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/right-click-where-you-are-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/right-click-where-you-are.html)
+
+### 9. Customizable menu (`you-choose-what-is-in-it`)
+
+People edit the menu: add commands, take some out, sort them and put them in folders. Best for: Tools that experts use for hours, with many commands and very different habits: browsers, editors, accounting, support. Avoid when: Most people come now and then, or work in turns at one screen. Then a menu that is the same for all is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/you-choose-what-is-in-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/you-choose-what-is-in-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/previews/you-choose-what-is-in-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/overlays/menus/you-choose-what-is-in-it.html)
 
 ## Pitfalls
 
@@ -83,6 +97,7 @@ Right-click a row, or several selected rows, and the menu opens at the pointer. 
 - Enter creates a new entry because nothing matched the typing slip.
 - In a dark theme the menu has the colour of the page and no edge. Give it a thin line.
 - Two entries with the same name look alike after the choice. Show what tells them apart.
+- Buttons that wrap onto a second line when the window gets narrow. Let the last ones move into More.
 
 ## Test results
 
@@ -115,6 +130,6 @@ Goals:
 
 ## Often used with it
 
-[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Section and card headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings.md)
+[Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Page headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-headers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Status badges and tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Section and card headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/section-headings.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=menus. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.json

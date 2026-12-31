@@ -4,7 +4,7 @@
 Get work done with an AI, and stay sure of the result.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 51 of 100, which is how likely a normal product needs this. Also called: AI app UI, AI product UI, LLM app, AI workspace, artifacts, chatbot builder, custom GPT builder, agent dashboard, chat with PDF, RAG interface, chatbot analytics, text to image.
+7 options, most useful first. Usefulness 51 of 100, which is how likely a normal product needs this. Also called: AI app UI, AI product UI, LLM app, AI workspace, artifacts, chatbot builder, custom GPT builder, agent dashboard, chat with PDF, RAG interface, chatbot analytics, text to image, human review queue, annotation queue, blind review, AI evaluation, inter-annotator agreement, data labelling.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a chatbot is live and should get better: **AI answer review** (`ai-answer-review`). It starts with what most people asked in vain, and tries the new answer on them first.
 - If a shop needs many pictures of its own products: **AI image generator** (`ai-image-generator`). The product is the fixed part and only the scene is made.
 - If you need a plain assistant for all kinds of questions: **Chat with document canvas** (`chat-with-document-canvas`). Start with the chat alone and open the document when there is one. Simpler chats are under AI assistant pages.
+- If several people judge the same AI answers: **Blind review of AI answers** (`marks-hidden-until-yours`). Nobody is led by the others, and the differences show which rule is unclear.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Chat with your documents | Answers with their sentence | Readers of long files | Seconds | The page, highlighted | Ask again, untick files | Good: page opens in full | High: exact places in files |
 | AI answer review | A chatbot that knows more | Support lead, weekly | Nothing while you look | Trial on last week's questions | Edit the answer | Good: topics, then one | Medium: grouping, trial run |
 | AI image generator | Pictures of a product | Shop and marketing | About 10 seconds | By eye, wrong products flagged | In words, step by step | Good: form, then pictures | Medium: model does the work |
+| Blind review of AI answers | Marks you can trust | Two to five checkers | Nothing while you mark | Three people, each alone | Settle what counts | Good: answer, then marks | Medium: hiding on the server |
 
 ## Options
 
@@ -60,6 +62,11 @@ What the chatbot could not answer last week, by topic; write the answer once and
 Your product stays as it is; say where it stands, get four pictures, and change one of them in words. Best for: Shops, listings and marketing that need many pictures of the same real thing. Avoid when: Pictures must prove a real condition, as in insurance or used goods, or a brand forbids made ones.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-image-generator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/ai-image-generator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/ai-image-generator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/ai-image-generator.html)
 
+### 7. Blind review of AI answers (`marks-hidden-until-yours`)
+
+Mark an AI answer first. Then the marks of the others open beside yours, with the differences counted. Best for: Two to five people who check the same AI answers, to agree on what good means or to test a new version. Avoid when: One person checks, or there are hundreds a day. Then share them out and check only a sample twice.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/marks-hidden-until-yours.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/marks-hidden-until-yours.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/previews/marks-hidden-until-yours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/ai-screen/marks-hidden-until-yours.html)
+
 ## Pitfalls
 
 - Rewriting the whole document for one small request. Change only what was asked, and mark it.
@@ -74,6 +81,7 @@ Your product stays as it is; say where it stands, get four pictures, and change 
 - Reporting "79% settled" as success. Show what the others asked.
 - Counting failed or refused tries against the monthly limit.
 - Redrawing the input or the text while somebody types. Cursor and undo are lost.
+- Showing the marks of others, or their average, before a person has marked. They follow it, and the agreement means nothing.
 
 ## Often used with it
 

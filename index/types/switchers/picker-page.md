@@ -3,7 +3,7 @@
 
 After sign-in, a full page asks which company to open.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: The first page after sign-in for people with several workspaces, and for links that do not say which one.

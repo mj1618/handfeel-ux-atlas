@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit order with invoice choice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .pic { flex: none; width: 40px; height: 40px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); color: color-mix(in oklab, var(--text) 62%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .lab { fill: var(--surface); stroke-width: 1; }
+  .pic--white { --tone: var(--surface); } .pic--oat { --tone: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .pic--slate { --tone: color-mix(in oklab, var(--text) 42%, var(--surface)); } .pic--rust { --tone: color-mix(in oklab, var(--bad) 48%, var(--surface)); }
+  .pic--fig { --tone: color-mix(in oklab, var(--c5) 40%, var(--surface)); } .pic--olive { --tone: color-mix(in oklab, var(--good) 36%, var(--surface)); } .pic--brass { --tone: color-mix(in oklab, var(--warn) 52%, var(--surface)); } .pic--wood { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); }
+
+  main { padding-bottom: 64px; } h2, h3, p, ul, dl, dd, fieldset { margin: 0; } ul { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; }
+  .ui-pagehead > nav { flex: 1 0 100%; grid-column: 1 / -1; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px 48px; align-items: start; } .two > * { min-width: 0; display: grid; gap: 20px; }
+  .goods li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 124px 84px 36px; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .goods .sum { text-align: right; } .goods .is-off .name { text-decoration: line-through; color: var(--text-muted); }
+  .goods .name { display: inline; } .goods .ui-badge { margin-left: 8px; } .goods small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .paper { display: grid; border-top: 1px solid var(--line); } .paper li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .paper small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .res { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .res b { font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .side { padding: 20px 24px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .side h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .acts { display: flex; gap: 8px; } .acts .ui-btn--primary { flex: 1; }
+  @media (max-width: 1020px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { main { padding-bottom: 120px; } .goods li { grid-template-columns: 40px minmax(0, 1fr) auto; } .goods .qty { grid-column: 2; max-width: 156px; } .goods .sum { grid-row: 1; grid-column: 3; } .goods .out { grid-column: 3; justify-self: end; } .side { padding: 0; border: 0; background: none; }
+    .acts { position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page"></main>
+<script>
+  // code: name, version, price, grams, shelf, drawing, tone
+  const PRODUCTS = {
+    'TWL-B': ['Linen bath towel', 'White', 58, 620, 'A1', 'towel', 'white'], 'TWL-H': ['Linen hand towel', 'White', 29, 240, 'A1', 'towel', 'white'],
+    'APR-N': ['Linen apron', 'Navy', 48, 350, 'A2', 'apron', 'slate'], 'TEA-3': ['Tea towels', 'Set of 3', 36, 300, 'A2', 'tea', 'rust'], 'CSH-R': ['Cushion cover', 'Rust', 42, 260, 'A4', 'cushion', 'rust'], 'THR-G': ['Wool throw', 'Grey', 128, 1200, 'A4', 'throw', 'slate'],
+    'MUG-O': ['Stoneware mug', 'Oat', 24, 380, 'B2', 'mug', 'oat'], 'MUG-S': ['Stoneware mug', 'Slate', 24, 380, 'B2', 'mug', 'slate'], 'JUG-O': ['Stoneware jug', 'Oat', 54, 900, 'B3', 'jug', 'oat'], 'BWL-S': ['Serving bowl', 'Slate', 72, 1150, 'B4', 'bowl', 'slate'],
+    'VAS-T': ['Ribbed vase', 'Tall', 64, 980, 'C1', 'vase', 'oat'], 'CND-L': ['Fig candle', 'Large', 46, 540, 'C3', 'candle', 'fig'], 'CND-S': ['Fig candle', 'Small', 26, 230, 'C3', 'candle-s', 'fig'], 'SOP-O': ['Olive hand soap', '500 ml', 19, 560, 'C4', 'soap', 'olive'],
+    'LMP-B': ['Desk lamp', 'Brass', 139, 2100, 'D1', 'lamp', 'brass'], 'TRY-O': ['Oak tray', 'Medium', 68, 900, 'D2', 'tray', 'wood'], 'BRD-O': ['Chopping board', 'Oak', 59, 1100, 'D2', 'board', 'wood'] };
+  const DRAW = {
+    towel: '<rect x="8" y="12" width="32" height="8" rx="4"/><rect x="8" y="21" width="32" height="8" rx="4"/><rect x="8" y="30" width="32" height="8" rx="4"/><path d="M12 16h16M12 25h16M12 34h16"/>',
+    tea: '<rect x="8" y="9" width="14" height="30" rx="1"/><rect x="17" y="9" width="14" height="30" rx="1"/><rect x="26" y="9" width="14" height="30" rx="1"/><path d="M26 31h14M26 34h14"/>',
+    apron: '<path d="M18 8h12l2 9 7 3v20H9V20l7-3z"/><path d="M18 8a6 5 0 0 1 12 0" fill="none"/><rect x="17" y="26" width="14" height="8" rx="1"/>',
+    cushion: '<path d="M8 8q16 5 32 0q-5 16 0 32q-16-5-32 0q5-16 0-32z"/><path d="M15 15l18 18M33 15l-18 18"/>',
+    throw: '<rect x="8" y="12" width="32" height="22" rx="4"/><path d="M8 23h32M11 34v5M16 34v5M21 34v5M27 34v5M32 34v5M37 34v5"/>',
+    mug: '<path d="M32 18h4a5 5 0 0 1 0 12h-4" fill="none"/><path d="M10 12h22v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/>',
+    jug: '<path d="M31 15h4a4 4 0 0 1 4 4v4a8 8 0 0 1-8 8" fill="none"/><path d="M9 9l5 5v6c-4 4-5 8-4 13a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6c1-5-1-9-2-13V9z"/>',
+    bowl: '<path d="M6 17h36c0 10-7 18-14 18h-8C13 35 6 27 6 17z"/><path d="M18 35h12v3H18z"/>',
+    vase: '<path d="M19 7h10v7c6 4 8 9 8 14 0 6-3 10-6 13H17c-3-3-6-7-6-13 0-5 2-10 8-14z"/><path d="M20 15c-3 8-3 17-1 26M28 15c3 8 3 17 1 26M24 14v27"/>',
+    candle: '<rect x="11" y="13" width="26" height="28" rx="3"/><path d="M24 13V7"/><rect x="16" y="22" width="16" height="11" rx="1" class="lab"/>',
+    'candle-s': '<rect x="16" y="24" width="16" height="17" rx="2"/><path d="M24 24v-5"/><rect x="19" y="29" width="10" height="7" rx="1" class="lab"/>',
+    soap: '<path d="M21 7h9M24 7v7" fill="none"/><path d="M20 14h8v4h-8z"/><path d="M18 18h12a4 4 0 0 1 4 4v19H14V22a4 4 0 0 1 4-4z"/><rect x="18" y="26" width="12" height="9" rx="1" class="lab"/>',
+    lamp: '<path d="M24 22v18" fill="none"/><path d="M17 7h14l6 15H11z"/><path d="M15 40h18" fill="none"/>',
+    tray: '<rect x="5" y="13" width="38" height="22" rx="4"/><path d="M9 21v6M39 21v6" fill="none"/><rect x="13" y="17" width="22" height="14" rx="2"/>',
+    board: '<rect x="12" y="15" width="24" height="27" rx="4"/><path d="M20 15V9a4 4 0 0 1 8 0v6"/><circle cx="24" cy="10" r="1"/>' };
+  const pic = (code, cls = '') => `<svg class="pic pic--${PRODUCTS[code][6]} ${cls}" viewBox="0 0 48 48" aria-hidden="true">${DRAW[PRODUCTS[code][5]]}</svg>`;
+  const nameOf = (code) => `${PRODUCTS[code][0]}, ${PRODUCTS[code][1]}`, shelfOf = (code) => PRODUCTS[code][4];
+  const esc = ui.escape, by = (id) => document.getElementById(id), $ = ui.money;
+
+// ==== This option ====
+// Fernway Home, Monday 28 December 2026. Grace Okonkwo rang: one large candle more, please. Order 4846, paid, invoice sent on 26 December.
+const SOLD = { 'TWL-H': 2, 'MUG-O': 2, 'CND-S': 1 }, STOCK = { 'TWL-H': 14, 'MUG-O': 9, 'CND-S': 3, 'CND-L': 6, 'LMP-B': 0, 'JUG-O': 2 }, stock = (c) => STOCK[c] ?? 8, TOTAL = 132;
+let s, saved;
+const price = (c) => PRODUCTS[c][2], was = (c) => SOLD[c] ?? 0, gone = (c) => s.gone[c] ?? 0, most = (c) => was(c) + stock(c);
+const codes = () => [...Object.keys(SOLD), ...s.added];
+function sums() { let add = 0, off = 0; codes().forEach((c) => { const d = s.qty[c] - was(c); if (d > 0) add += d * price(c); else off -= d * price(c); }); return { add, off, net: add - off, changed: !!(add || off), left: codes().some((c) => s.qty[c]) }; }
+const papers = () => { const t = sums(); if (s.inv === 'first') return [['INV-4846', t.changed ? (s.out ? 'Written again. The one from 26 December no longer counts' : 'With the change in it') : 'As it is', TOTAL + t.net]];
+  return [['INV-4846', 'Stays as it is, paid', TOTAL], ...(t.add ? [['INV-4846-2', 'New: only what was added', t.add]] : []), ...(t.off ? [['CN-4846', 'Credit note: only what was taken off', -t.off]] : [])]; };
+const go = (t) => !t.changed ? 'Save the change' : t.net > 0 ? `Save and ask for ${$(t.net)}` : t.net < 0 ? `Save and refund ${$(-t.net)}` : 'Save the change';
+const note = (c) => { const n = s.qty[c], w = was(c), left = most(c) - n; return `${$(price(c))} each${w && n !== w ? `, was ${w}` : ''}${gone(c) ? `, ${gone(c)} already sent` : ''}${n > w && left < 3 ? left ? `, ${left} left in stock` : ', the last in stock' : ''}`; };
+const line = (c) => `<li data-c="${c}" class="${s.qty[c] ? '' : 'is-off'}">${pic(c)}<div><span class="name">${nameOf(c)}</span>${was(c) ? '' : '<span class="ui-badge ui-badge--accent">New</span>'}<small data-note>${note(c)}</small></div><span class="ui-stepper qty"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer ${nameOf(c)}">${ui.icon('minus', 'sm')}</button><input class="ui-input" type="number" min="${gone(c)}" max="${most(c)}" value="${s.qty[c]}" data-q="${c}" aria-label="Quantity of ${nameOf(c)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more ${nameOf(c)}">${ui.icon('plus', 'sm')}</button></span><span class="ui-num sum" data-sum>${$(s.qty[c] * price(c))}</span><button class="ui-btn ui-btn--ghost ui-btn--icon out" data-out="${c}" aria-label="${s.qty[c] ? 'Take off' : 'Put back'} ${nameOf(c)}" ${gone(c) ? 'disabled' : ''}>${ui.icon(s.qty[c] ? 'trash' : 'undo')}</button></li>`;
+const paperList = () => papers().map(([n, t, a]) => `<li>${ui.icon('receipt')}<span><b class="ui-num">${n}</b><small>${t}</small></span><span class="ui-num">${$(a)}</span></li>`).join('');
+const head = (t, l) => `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders">Orders</a></li><li><a href="#4846">#4846</a></li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">${t}</h1></div><p class="ui-pagehead__lead">${l}</p></header>`;
+function draw() {
+  if (saved) { const t = sums(); by('page').innerHTML = `${head('Order 4846 is changed', t.net > 0 ? `Grace gets a link to pay ${$(t.net)}. Packing waits until it is paid.` : t.net < 0 ? `${$(-t.net)} goes back to her card within 5 working days.` : 'The total is the same.')}<div class="two"><div><ul class="paper" aria-label="Invoices">${paperList()}</ul><div><button class="ui-btn" data-back>Back to the order</button></div></div></div>`; ui.enhance(by('page')); return; }
+  by('page').innerHTML = `${head('Change order 4846', `Grace Okonkwo paid ${$(TOTAL)} on 26 December.${s.gone['TWL-H'] ? ' One parcel has left.' : ''}`)}<div class="two"><div><ul class="goods" id="goods" aria-label="Items">${codes().map(line).join('')}</ul>
+    <div class="ui-field" style="max-width:440px"><label class="ui-label" for="add">Add a product</label><div class="ui-combo" data-ui-combo id="addc"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="add" placeholder="Name or code"></div><div class="ui-listbox" role="listbox" aria-label="Products">${Object.keys(PRODUCTS).map((c) => `<div class="ui-option" role="option" data-value="${c}" ${stock(c) ? '' : 'aria-disabled="true"'}><span class="ui-two"><span>${nameOf(c)}</span><small>${c}, ${stock(c) ? `${stock(c)} in stock` : 'sold out'}</small></span><span class="ui-option__end">${$(price(c))}</span></div>`).join('')}</div></div><p class="ui-help">Items she already has keep their old price. Postage stays as it was.</p></div></div>
+    <div class="side"><div><h2 id="wh" style="margin-bottom:10px">Which invoice does the change go on?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="wh">${[['new', 'A new invoice', s.out ? 'Best here: Grace already has the first one' : 'The first one stays as it is'], ['first', 'The first invoice', s.out ? 'It is written again, and she has to swap her copy' : 'Best here: it has not been sent yet']].map(([v, t, d]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="inv" value="${v}" ${s.inv === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${d}</span></span></label>`).join('')}</div></div>
+      <div><h2 style="margin-bottom:8px">After saving</h2><ul class="paper" id="paper"></ul></div><div class="res" aria-live="polite"><span id="say"></span><b id="amt"></b></div><p class="ui-error" id="err" hidden></p>
+      <div class="acts" data-ui-foot><button class="ui-btn ui-btn--lg" data-cancel>Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="save"></button></div></div></div>`;
+  ui.enhance(by('page')); update();
+}
+// Quantities change words and sums only: the fields themselves are never drawn again while somebody types
+function update() { const t = sums(); by('paper').innerHTML = paperList(); by('say').textContent = !t.left ? 'Nothing is left' : !t.changed ? 'No change yet' : t.net > 0 ? 'Grace pays' : t.net < 0 ? 'Grace gets back' : 'Same total'; by('amt').textContent = t.net ? $(Math.abs(t.net)) : ''; by('save').textContent = go(t); by('err').hidden = true;
+  codes().forEach((c) => { const li = document.querySelector(`[data-c="${c}"]`), n = s.qty[c]; li.classList.toggle('is-off', !n); li.querySelector('[data-note]').textContent = note(c); li.querySelector('[data-sum]').textContent = $(n * price(c)); const b = li.querySelector('.out'), l = `${n ? 'Take off' : 'Put back'} ${nameOf(c)}`; if (b.getAttribute('aria-label') !== l) { b.setAttribute('aria-label', l); b.innerHTML = ui.icon(n ? 'trash' : 'undo'); } }); }
+const setQ = (c, n) => { s.qty[c] = n; const i = document.querySelector(`[data-q="${c}"]`); i.value = n; i.dispatchEvent(new Event('input', { bubbles: true })); };
+by('page').addEventListener('input', (e) => { const c = e.target.dataset.q; if (!c || e.target.value === '') return; s.qty[c] = Math.max(gone(c), Math.min(most(c), Math.round(+e.target.value) || 0)); update(); });
+by('page').addEventListener('change', (e) => { const c = e.target.dataset.q; if (c) { s.qty[c] = Math.max(gone(c), Math.min(most(c), Math.round(+e.target.value) || 0)); if (+e.target.value !== s.qty[c] || e.target.value === '') e.target.value = s.qty[c]; update(); } if (e.target.name === 'inv') { s.inv = e.target.value; update(); } });
+by('page').addEventListener('ui:change', (e) => { if (e.target.id !== 'addc' || !e.detail.value) return; const c = e.detail.value, box = by('addc'); queueMicrotask(() => box.uiSet('')); if (!stock(c)) return;
+  if (codes().includes(c)) setQ(c, Math.min(most(c), s.qty[c] + 1)); else { s.added.push(c); s.qty[c] = 1; by('goods').insertAdjacentHTML('beforeend', line(c)); ui.enhance(by('goods')); update(); } ui.say(`${nameOf(c)} added`); });
+by('page').addEventListener('click', (e) => { const on = (q) => e.target.closest(q); let b;
+  if ((b = on('[data-out]'))) { const c = b.dataset.out; if (!was(c)) { s.added = s.added.filter((x) => x !== c); delete s.qty[c]; b.closest('li').remove(); update(); by('add').focus(); } else setQ(c, s.qty[c] ? 0 : was(c)); }
+  else if (on('#save')) { const t = sums(), bad = !t.left ? 'Nothing is left. Cancel the order instead.' : !t.changed ? 'Change a quantity or add a product first.' : ''; if (bad) { by('err').hidden = false; by('err').innerHTML = `${ui.icon('alert', 'sm')}<span>${bad}</span>`; by('add').focus(); return; } saved = true; draw(); by('h').focus(); scrollTo(0, 0); ui.toast('Order changed. The email to Grace leaves in 10 seconds', { action: 'Undo', ms: 10000, onAction() { saved = false; draw(); by('save').focus(); } }); }
+  else if (on('[data-cancel]')) { make('nothing-changed'); draw(); by('h').focus(); ui.toast('Nothing was changed'); } else if (on('[data-back]')) ui.toast('Opens the page of order 4846'); });
+function make(k) { saved = k === 'saved'; s = { qty: { ...SOLD }, added: [], inv: 'new', out: true, gone: {} }; if (!['nothing-changed', 'taken-off'].includes(k)) { s.added = ['CND-L']; s.qty['CND-L'] = 1; } if (k === 'taken-off') s.qty['MUG-O'] = 1; if (k === 'swapped') s.qty['CND-S'] = 0; if (k === 'invoice-not-sent') { s.out = false; s.inv = 'first'; } if (k === 'first-invoice') s.inv = 'first'; if (k === 'part-sent') s.gone = { 'TWL-H': 2 }; }
+const show = () => { make(ui.state); draw(); }; show(); document.addEventListener('ui:state', show);
+</script>
+</body>
+</html>

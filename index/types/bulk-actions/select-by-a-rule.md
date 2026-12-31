@@ -3,7 +3,7 @@
 
 Type a condition, such as total at least $200, and all matching rows get ticked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long tables where the wanted rows share something and the others must stay in view: ledgers, stock, files, contacts

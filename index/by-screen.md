@@ -124,7 +124,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - draft-previews (preview page; secret link): text-editors, versions-suggestions, segmented-controls, share-dialogs
 - live-stream-pages (livestream; webinar page): media-players, message-threads, polls, countdowns
 - presentation-editors (slide editor; slides viewer): versions-suggestions, share-dialogs
-- code-reviews (pull request; change review): versions-suggestions, code-editors, comments
+- code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
@@ -151,7 +151,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - order-detail-pages (single order view; purchase details): status-trackers, returns-refunds, transactional-emails, timelines, extra-checks
 - order-confirmation-pages (thank you; success page): status-trackers, timelines, getting-paid, returns-refunds, inline-messages
 - order-history-pages (my orders; past purchases): status-trackers, returns-refunds, data-tables, table-filters, pagination, search-boxes, drawers
-- shop-home-pages (store homepage; online store landing): navbars, search-boxes, heroes, selling-forms, footers
+- shop-home-pages (store homepage; online store landing): navbars, search-boxes, heroes, selling-forms, enquiry-forms, comparisons, footers
 - storefront-screen (Storefront: finding and buying; ecommerce page): navbars, product-listings, product-pages, baskets, checkouts, order-confirmation-pages, search-boxes, table-filters
 - shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs

@@ -32,7 +32,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Appearance settings `appearance-settings` | page | 65 | reviewed | `profile-security` `display-density` | 2 of 2 | Theme, density, text size and colours of the product for me |
 | Integrations directory `integrations-directory` | page | 65 | reviewed | `integrations` | 2 of 5 | Find another product and connect it |
 | Usage and costs page `usage-page` | page | 65 | reviewed | `billing-pages` | 1 of 4 | What was used, by day, person and kind, and what it will cost |
-| Privacy settings `privacy-settings` | page | 64 | reviewed | `privacy-choices` | 3 of 4 | Decide who sees what about me and what the company may use |
+| Privacy settings `privacy-settings` | page | 64 | reviewed | `privacy-choices` | 4 of 4 | Decide who sees what about me and what the company may use |
 | Export dialog with preview `export-dialog-with-preview` | component | 63 | reviewed | `imports-exports` | 4 of 6 | Choose format, size and quality and see the result and file size |
 | Role editor `role-editor` | screen | 63 | reviewed | `permissions` | 2 of 4 | Make a role and choose its rights |
 | Trial status and trial end `trial-status` | component | 63 | built | `trial-status` | 6 of 6 | How long the trial lasts and what comes after |
@@ -43,7 +43,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Connected service status `connection-status` | component | 60 | reviewed | `integrations` | 1 of 2 | Is the link working, when did it last sync, and how to repair it |
 | Download my data `data-export-request` | flow | 60 | reviewed | `privacy-choices` | 1 of 2 | Ask for a copy of everything held about me and collect it later |
 | Approve new members `member-approval` | flow | 60 | built | `team-members` | 1 of 3 | Let people in one by one |
-| Paywall `paywall` | screen | 60 | reviewed | `plan-pickers` `usage-limits` | 0 of 18 | Ask for payment before going on, with a clear way back |
+| Paywall `paywall` | screen | 60 | built | `plan-pickers` `usage-limits` | 0 of 18 | Ask for payment before going on, with a clear way back |
 | Seats and licences `seats` | component | 60 | built | `seats-licences` | 5 of 5 | Buy, give out and take back paid places |
 | Settings dialog `settings-dialog` | component | 60 | reviewed | `settings-pages` | 1 of 3 | Change settings without leaving the page |
 | API keys `api-keys` | page | 59 | reviewed | `integrations` | 1 of 9 | Give a program access with few rights, and replace or stop it |
@@ -172,7 +172,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Import text wizard `import-text-wizard` | flow | 38 | mapped |  | 0 of 2 | Set separator and kinds of column, see result |
 | Licence activation `licence-key` | flow | 38 | built | `licence-keys` | 5 of 5 | Enter a key or sign in to unlock bought software |
 | Reduce motion switch `motion-setting` | component | 38 | built | `settings-pages` | 1 of 2 | Stop or lessen movement |
-| Parental controls `parental-controls` | page | 38 | built | `parental-controls` | 6 of 10 | Limits for a child on time, content, spending and contacts |
+| Parental controls `parental-controls` | page | 38 | built | `parental-controls` | 7 of 10 | Limits for a child on time, content, spending and contacts |
 | Payout schedule settings `payout-settings` | component | 38 | built | `payouts` | 1 of 1 | How often money goes to my bank, and to which account |
 | Price tier editor `tier-pricing-editor` | component | 38 | built | `price-setup` | 2 of 3 | Prices that change with the amount, without gaps |
 | Widget configurator `widget-configurator` | screen | 38 | mapped |  | 0 of 4 | Set the look and behaviour of a chat, form or booking widget, then copy it |

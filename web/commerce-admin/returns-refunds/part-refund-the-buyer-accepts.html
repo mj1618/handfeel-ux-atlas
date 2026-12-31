@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial refund offer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p { color: var(--text-muted); text-wrap: pretty; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--bg), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; } .pic--s { width: 44px; height: 44px; } .pic--l { width: 72px; height: 72px; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; }
+.pic .b { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 58%, var(--ink)); } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; } .pic .tl { fill: none; stroke: color-mix(in oklab, var(--ink) 45%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; } .pic .hit { fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linecap: round; } .pic .hole { fill: color-mix(in oklab, var(--ink) 88%, var(--paper)); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+
+/* ==== This option ==== */
+body { background: var(--bg); } main { max-width: 1120px; margin-inline: auto; padding: 28px 24px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; }
+.cap { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .col { display: grid; gap: 12px; min-width: 0; align-content: start; } .card { display: grid; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+.card h1, .card h2 { font-size: var(--fs-20); line-height: var(--lh-20); text-wrap: balance; } .sum { font: var(--fw-strong) 32px/40px var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.it { display: flex; gap: 14px; align-items: center; } .it > :last-child { min-width: 0; } .quote { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); white-space: pre-line; overflow-wrap: anywhere; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tiles .ui-btn { height: auto; min-height: 52px; display: grid; justify-items: center; gap: 0; padding: 6px; } .tiles small { color: var(--text-muted); font-variant-numeric: tabular-nums; } .tiles [aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .grow { flex: 1 1 180px; } .who { display: none; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px; } .who { display: flex; } .who button { flex: 1; } main[data-side="you"] .col.her, main[data-side="her"] .col.you { display: none; } .card { padding: 18px 16px; } .cap { display: none; } }
+</style>
+</head>
+<body>
+<main id="m" data-side="you"><div class="ui-segment who" role="group" aria-label="Whose screen" id="who"><button aria-pressed="true" data-value="you">You</button><button aria-pressed="false" data-value="her">Elena</button></div>
+<div class="col you"><p class="cap">You, in order 6214</p><section class="card" id="you" aria-label="Your side"></section></div><div class="col her"><p class="cap">What Elena sees</p><section class="card" id="her" aria-label="What Elena sees"></section></div></main>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same order in every option:
+// 6214 by Elena Marsh, placed 14 December, delivered 17 December, 10% code on everything but the scarf.
+const ITEMS = {
+  boots: { name: 'Leather ankle boots', ver: 'Black, size 39', price: 149, paid: 134.10, n: 1, shelf: 'F2' },
+  jumper: { name: 'Merino jumper', ver: 'Navy, size M', price: 89, paid: 80.10, n: 1, shelf: 'B4' },
+  tee: { name: 'Cotton T-shirt', ver: 'White, size M', price: 30, paid: 27, n: 3, shelf: 'A1' },
+  scarf: { name: 'Wool scarf', ver: 'Grey', price: 24, paid: 24, n: 1, shelf: 'C3', final: true } };
+const PAID = 331.20, CARD = 281.20, GIFT = 50, POSTAGE = 12, LABEL = 8;
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19zM6.700 45l8 3-.7 3-8-3zM57.300 45l-8 3 .7 3 8-3z"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="tl" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M34 47v5M37.500 47v5M41 47v5M44 47v5"/>',
+  chelsea: '<path class="b" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="k" d="M27 13h8l-1 15h-6z"/><path class="k" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  trainers: '<path class="w" d="M6 30l12-5c3 6 9 6 12 2l14 12 10 3c4 1 6 4 6 8H6z"/><path class="g" d="M5 49h56v5H5z"/><path class="t" d="M31 32l5-3M35 36l5-3M39 40l5-3"/>' };
+const pic = (id, cls = '', mark = '') => `<span class="pic ${cls}"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}${mark}</svg></span>`;
+const by = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round(n * 100) / 100, money = (n) => ui.money(r2(n));
+const low = (id) => ITEMS[id].name.replace(/^./, (c) => c.toLowerCase());
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+// Back to where it came from: the card first, the gift card only for what the card did not pay
+const split = (sum, card = CARD) => { const c = Math.min(r2(sum), card); return [['Visa ending 4417', c], ['Gift card ending 8830', r2(sum - c)]].filter(([, n]) => n > 0); };
+const land = (id) => { const h = by(id); if (h) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } };
+
+// ==== This option ====
+// The left boot has a scratch. Elena may keep the pair and get a part of the money, if she agrees.
+const BOOT = ITEMS.boots.paid, END = { 3: 'Thursday 31 December', 7: 'Monday 4 January', 14: 'Monday 11 January' }, TEXT = 'Sorry about the scratch. Keep the boots, and we give you part of the money back.'; let s;
+const val = () => { const t = s.text.replace(/[\s$]/g, '').replace(/^(\d+),(\d\d?)$/, '$1.$2').replace(/,/g, ''); return /^\d+(\.\d*)?$|^\.\d+$/.test(t) ? r2(parseFloat(t)) : NaN; };
+const item = (t) => `<div class="it">${pic('boots')}<span class="ui-two ui-two--wrap"><span>Leather ankle boots</span><small>${t}</small></span></div>`;
+const YOU = {
+  write: () => `<h1 id="h" tabindex="-1">Offer Elena part of the money</h1>${item(`Black, size 39. She paid ${money(BOOT)}`)}<div class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="amt">Amount <span class="ui-label__hint">Up to ${money(BOOT)}</span></label><div class="ui-control ui-control--xl"><span class="ui-control__affix">$</span><input class="ui-input" id="amt" inputmode="decimal" autocomplete="off" value="${esc(s.text)}" aria-describedby="amt-e"></div><p class="ui-error" id="amt-e" role="alert" hidden></p></div>
+    <div class="tiles" role="group" aria-label="Common parts">${[20, 30, 50].map((p) => `<button class="ui-btn" type="button" data-p="${r2(BOOT * p / 100).toFixed(2)}" aria-pressed="false"><b>${p}%</b><small>${money(BOOT * p / 100)}</small></button>`).join('')}</div></div>
+    <div class="ui-field"><label class="ui-label" for="note">Note to Elena</label><textarea class="ui-textarea" id="note" rows="3">${esc(s.note)}</textarea></div><div class="ui-field"><label class="ui-label" for="days">She can answer for</label><span class="ui-select"><select id="days">${Object.entries(END).map(([d, t]) => `<option value="${d}" ${+d === s.days ? 'selected' : ''}>${d} days, until ${t}</option>`).join('')}</select></span></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg grow" id="send"></button>${s.old ? '<button class="ui-btn ui-btn--lg" data-keep>Keep the old offer</button>' : ''}</div><p class="small mute">Nothing is paid until she accepts.</p>`,
+  wait: () => `<div class="head"><h1 id="h" tabindex="-1">Waiting for Elena to answer</h1><p>Nothing is paid yet. The offer ends on ${END[s.days]}.</p></div><div><p class="sum">${money(s.sum)}</p><p class="mute">for the ${low('boots')}, which she keeps</p></div><p class="quote">${esc(s.note)}</p><div class="acts"><button class="ui-btn ui-btn--lg" data-edit>Change the offer</button><button class="ui-btn ui-btn--lg" data-back>Withdraw it</button></div>`,
+  yes: () => `<div class="head"><h1 id="h" tabindex="-1">Elena accepted, ${money(s.sum)} is refunded</h1><p>Paid by itself today at 11:24 am.</p></div><dl class="ui-dl ui-dl--rows"><div><dt>To Visa ending 4417</dt><dd class="ui-num">${money(s.sum)}</dd></div><div><dt>On her card by</dt><dd>Tuesday 5 January</dd></div><div><dt>You keep of this order</dt><dd class="ui-num">${money(PAID - s.sum)}</dd></div></dl>`,
+  no: () => `<div class="head"><h1 id="h" tabindex="-1">Elena said no to ${money(s.sum)}</h1><p>Nothing was paid. She would rather send the boots back.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-label>Send her a return label</button><button class="ui-btn ui-btn--lg" data-new>Make another offer</button></div>`,
+  off: () => `<div class="head"><h1 id="h" tabindex="-1">You withdrew the offer of ${money(s.sum)}</h1><p>Nothing was paid. Elena was told.</p></div><div class="acts"><button class="ui-btn ui-btn--lg" data-new>Make another offer</button></div>`,
+  end: () => `<div class="head"><h1 id="h" tabindex="-1">The offer of ${money(s.sum)} has ended</h1><p>Elena did not answer by Sunday 27 December. Nothing was paid, and she can still send the boots back.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-new>Offer it again</button></div>` };
+const HER = {
+  write: () => s.old ? HER.wait() : `<h2>No offer yet</h2><p class="mute">She gets an email and a page like this one as soon as you send it.</p>`,
+  wait: () => { const a = s.old ?? s; return `<h2>Larkfield offers you ${money(a.sum)} back, and you keep the boots</h2>${item('Order 6214, scratch on the left boot')}<p class="quote">${esc(a.note)}</p><div class="acts"><button class="ui-btn ui-btn--lg grow ${s.old ? '' : 'ui-btn--primary'}" data-yes>Accept ${money(a.sum)}</button><button class="ui-btn ui-btn--lg" data-no>No, I will send them back</button></div><p class="small mute">Answer by ${END[a.days]}. If you accept, the money goes to your Visa ending 4417 and this is settled for good.</p>`; },
+  yes: () => `<h2>${money(s.sum)} is on its way to you</h2><p>On your Visa ending 4417 by Tuesday 5 January. The boots are yours to keep.</p>`,
+  no: () => `<h2>You said no to ${money(s.sum)}</h2><p>We have told Larkfield. They send you a return label for the boots.</p>`,
+  off: () => `<h2>Larkfield has withdrawn this offer</h2><p>You can still send the boots back until Saturday 16 January.</p>`,
+  end: () => `<h2>This offer ended on Sunday 27 December</h2><p>You can still send the boots back until Saturday 16 January.</p>` };
+function draw() { by('you').innerHTML = YOU[s.at](); by('her').innerHTML = HER[s.at](); ui.enhance(by('m')); if (s.at === 'write') update(); }
+function update() { const n = val(), over = n > BOOT, e = by('amt-e'), t = over ? `She paid ${money(BOOT)} for the boots. Offer less, or refund them whole` : ''; if (e.dataset.t !== t) { e.dataset.t = t; e.innerHTML = t ? `${ui.icon('alert', 'sm')}<span>${t}</span>` : ''; e.hidden = !t; } t ? by('amt').setAttribute('aria-invalid', 'true') : by('amt').removeAttribute('aria-invalid');
+  document.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.p === n))); by('send').textContent = n > 0 && !over ? `Offer ${money(n)}` : 'Send the offer'; }
+const go = (at, side = 'you') => { s.at = at; draw(); const t = side === 'her' ? by('her').querySelector('h2') : by('h'); t.tabIndex = -1; t.focus({ preventScroll: true }); t.style.outline = 'none'; ui.settle(by(side)); };
+document.addEventListener('input', (e) => { if (e.target.id === 'amt') { s.text = e.target.value; update(); } if (e.target.id === 'note') s.note = e.target.value; });
+document.addEventListener('change', (e) => { if (e.target.id === 'amt' && val() > 0) { s.text = val().toFixed(2); ui.write(e.target, s.text); } if (e.target.id === 'days') s.days = +e.target.value; });
+by('who').addEventListener('ui:change', (e) => { by('m').dataset.side = e.detail.value; });
+document.addEventListener('click', (e) => { const on = (q) => e.target.closest(q); let b;
+  if ((b = on('[data-p]'))) { s.text = b.dataset.p; ui.write(by('amt'), s.text); update(); }
+  else if (on('#send')) { const n = val(); if (!(n > 0) || n > BOOT) { if (!(n > 0)) { const x = by('amt-e'); x.dataset.t = 'x'; x.innerHTML = `${ui.icon('alert', 'sm')}<span>Write an amount, such as 40.23</span>`; x.hidden = false; by('amt').setAttribute('aria-invalid', 'true'); } by('amt').focus(); return; } s.sum = n; const had = s.old; s.old = null; go('wait'); ui.toast(had ? 'Elena gets the new offer. The old one no longer counts' : 'Offer sent to Elena'); }
+  else if (on('[data-edit]')) { s.old = { sum: s.sum, note: s.note, days: s.days }; s.text = s.sum.toFixed(2); go('write'); by('amt').focus(); }
+  else if (on('[data-keep]')) { Object.assign(s, s.old); s.old = null; go('wait'); } else if (on('[data-back]')) { go('off'); ui.toast('Offer withdrawn', { action: 'Undo', ms: 10000, onAction() { go('wait'); } }); }
+  else if (on('[data-new]')) { s.old = null; s.text = s.sum.toFixed(2); go('write'); by('amt').focus(); }
+  else if (on('[data-yes]')) { if (s.old) { Object.assign(s, s.old); s.old = null; } go('yes', 'her'); } else if (on('[data-no]')) { if (s.old) { Object.assign(s, s.old); s.old = null; } go('no', 'her'); } else if (on('[data-label]')) ui.toast('Return label sent to Elena'); });
+function make(k) { s = { at: 'wait', sum: 40.23, text: '40.23', note: TEXT, days: 7, old: null }; s.at = { writing: 'write', 'too-much': 'write', accepted: 'yes', 'turned-down': 'no', withdrawn: 'off', ended: 'end' }[k] ?? 'wait'; if (k === 'too-much') s.text = '150.00'; }
+const show = () => { make(ui.state); draw(); }; show(); document.addEventListener('ui:state', show);
+</script>
+</body>
+</html>

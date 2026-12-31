@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work offline switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { width: 100%; max-width: 880px; margin: 0 auto; padding: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .win { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  .win__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-4) var(--sp-5) var(--sp-3); } .win__head h1 { flex: 1 1 220px; min-width: 0; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+  .tasks .ui-list__row { padding-inline: var(--sp-5); } .tasks .ui-list__end { font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-3); gap: var(--sp-4); } .win__head { padding: var(--sp-3) var(--sp-4); } .tasks .ui-list__row { padding-inline: var(--sp-4); } .tasks .ui-list__end .on-wide { display: none; } }
+  .demo { max-width: 760px; }
+  .offline { display: flex; align-items: center; gap: 10px; min-height: 40px; font-weight: var(--fw-medium); cursor: pointer; }
+  .strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 72px; padding: 12px var(--sp-5); border-block: 1px solid var(--line); background: color-mix(in oklab, var(--_c) 8%, var(--surface)); outline: 0; --_c: var(--accent); }
+  .strip.is-quiet { background: var(--surface); } .strip.is-warn { --_c: var(--warn); } .strip.is-good { --_c: var(--good); }
+  .strip > .ui-icon, .strip > .ui-spinner { flex: none; } .strip > .ui-icon { color: var(--_c); } .strip.is-quiet > .ui-icon { color: var(--text-muted); }
+  .strip > div { flex: 1 1 260px; min-width: 0; } .strip p { margin: 0; text-wrap: pretty; } .strip b { font-weight: var(--fw-strong); } .strip .ui-progress { width: 100%; margin-top: 8px; }
+  .wait { display: inline-flex; align-items: center; gap: 4px; color: var(--text); font-size: var(--fs-13); } .wait .ui-icon { color: var(--text-muted); }
+  .sub { margin: 0; padding: var(--sp-4) var(--sp-5) 6px; border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .tasks button.ui-list__row { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .tasks .ui-list__row > .ui-icon { flex: none; color: var(--text-muted); } .tasks .is-far { color: var(--text-muted); } .tasks .why { display: block; padding: 0 var(--sp-5) 12px 52px; font-size: var(--fs-13); }
+  @media (max-width: 640px) { .strip, .sub { padding-inline: var(--sp-4); } .strip > div { flex-basis: calc(100% - 40px); } .strip > .ui-btn { flex: 1 1 100%; } .tasks .why { padding-inline: 48px var(--sp-4); } .offline { flex: 1 0 100%; justify-content: space-between; flex-direction: row-reverse; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="win">
+    <div class="win__head"><h1>Geelong store opening</h1><label class="offline"><input class="ui-switch" type="checkbox" role="switch" id="sw"><span>Work offline</span></label></div>
+    <section class="strip" id="strip" aria-label="Connection" tabindex="-1"></section>
+    <ul class="ui-list tasks" id="list"></ul>
+    <h2 class="sub">Files</h2>
+    <ul class="ui-list tasks" id="files"></ul>
+  </div>
+  <div class="try"><span id="try-l">Try it. Internet connection:</span><span class="ui-segment" role="group" aria-labelledby="try-l" id="net"><button type="button" aria-pressed="true" data-value="on">There</button><button type="button" aria-pressed="false" data-value="off">Gone</button></span><span>Tick a task to make a change.</span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape;
+/* One team opens a shop. You are Sam. Colours belong to people and never change. */
+const PEOPLE = { sam: ['Sam Taylor', 6], priya: ['Priya Raghunathan', 5], malik: ['Malik Osei', 2], emma: ['Emma Clarke', 4], will: ['Wilhelmina Featherstonehaugh', 1], jonas: ['Jonas Lind', 3], aiko: ['Aiko Mori', 6], tom: ['Tom Baker', 2], rosa: ['Rosa Marino', 1], omar: ['Omar Haddad', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0], initials = (id) => full(id).split(' ').map((w) => w[0]).join('');
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][1]}" aria-hidden="true">${initials(id)}</span>`;
+const TASKS = [['electrician', 'Confirm the electrician for the lighting', 'malik', 'Tue 5 Jan'], ['shelving', 'Order shelving for the back wall', 'priya', 'Wed 6 Jan'], ['lease', 'Send back the signed lease', 'emma', 'Thu 7 Jan', true], ['hire', 'Hire two weekend sales assistants', 'priya', 'Fri 15 Jan'], ['reader', 'Set up the card reader and test a refund', 'sam', 'Mon 18 Jan'], ['sign', 'Book the sign writer', 'malik', 'Wed 20 Jan'], ['offers', 'Print the opening offers', 'emma', 'Fri 22 Jan']].map(([id, title, who, due, done]) => ({ id, title, who, due, done: !!done }));
+/* The clock starts at 2:41 pm and runs on. */
+const born = performance.now(), clock = (add = 0) => { const m = 881 + Math.floor((performance.now() - born) / 60000) + add; return `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+/* Everything that waits is dropped when another state is opened. */
+let waits = []; const later = (fn, ms) => { const t = setTimeout(fn, ms); waits.push(t); return t; }, calm = () => { waits.forEach(clearTimeout); waits = []; };
+const run = (states) => document.addEventListener('ui:state', () => { calm(); (states[ui.state] ?? Object.values(states)[0])(); });
+const ROWS = ['electrician', 'shelving', 'reader', 'sign'].map((id) => TASKS.find((t) => t.id === id));
+const FILES = [['Floor plan, second draft.pdf', '6 MB', true], ['Walk through the shop.mov', '412 MB', false]];
+const SIZE = 38, many = (n) => `${n} ${n === 1 ? 'change' : 'changes'}`;
+/* chosen: the person asked for offline. net: is there a connection. The two are never mixed up. */
+let chosen, net, phase, since, asOf, got, sent, total, changed, done, open, news;
+const VIEW = {
+  ready: () => ['', 'spin', 'Getting this project ready', `${got} of ${SIZE} MB is on this device. You can go on working.<progress class="ui-progress" max="${SIZE}" value="${got}" aria-label="Copying to this device"></progress>`],
+  offline: () => ['', 'laptop', `You chose to work offline at ${since}`, `${net ? 'There is a connection, but it is not used.' : 'There is no connection right now either.'} ${changed.size ? `${many(changed.size)} ${changed.size === 1 ? 'waits' : 'wait'} here until you switch back.` : `You see this project as it was at ${asOf}.`}`, changed.size && net && ['once', 'Send now, stay offline']],
+  forgotten: () => ['is-warn', 'clock', 'You have been offline since Saturday', `${many(changed.size)} ${changed.size === 1 ? 'is' : 'are'} only on this device. Nobody else can see them.`, ['back', 'Go online and send']],
+  held: () => ['is-warn', 'offline', 'No connection', `${changed.size ? `${many(changed.size)} ${changed.size === 1 ? 'goes by itself' : 'go by themselves'}` : 'New changes go by themselves'} as soon as there is a connection.`],
+  sending: () => ['', 'spin', `Sending ${Math.min(sent + 1, total)} of ${total}`, chosen ? 'You stay offline afterwards.' : 'You are online again.'],
+  sent: () => (chosen ? ['is-good', 'check-circle', `${many(total)} sent at ${asOf}. You are still offline`, 'What others changed is here now, too.'] : ['is-good', 'check-circle', 'You are online again', `${total ? `${many(total)} sent at ${asOf}. ` : ''}${news ? 'Priya finished 1 task while you were away.' : 'This page is up to date.'}`]),
+  online: () => ['is-quiet', 'cloud', 'Online', `Every change is sent at once. Last saved ${asOf}.`],
+};
+function draw() {
+  const s = $('#strip'), had = s.contains(document.activeElement), [cls, pic, title, text, act] = VIEW[phase](), old = s.dataset.t;
+  s.className = `strip ${cls}`; s.innerHTML = `${pic === 'spin' ? '<span class="ui-spinner" aria-hidden="true"></span>' : ui.icon(pic)}<div><p><b>${title}</b></p><p class="ui-small ui-muted">${text}</p></div>${act ? `<button class="ui-btn" type="button" data-do="${act[0]}">${act[1]}</button>` : ''}`;
+  if (had && !s.contains(document.activeElement)) (s.querySelector('button') ?? s).focus();
+  s.dataset.t = title; if (old && old !== title && !/^Sending [^1]/.test(title)) ui.say(`${title}. ${s.querySelector('.ui-small').textContent}`);
+  $('#sw').checked = chosen; $$('#net button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.value === 'on') === net)));
+  ROWS.forEach((t) => { const row = $(`[data-task="${t.id}"]`); $('input', row).checked = done.has(t.id); $('.end', row).innerHTML = changed.has(t.id) ? `<span class="wait">${ui.icon('clock', 'sm')}Not sent yet</span>` : ''; });
+  const far = chosen || !net; $$('[data-file]').forEach((b) => { const here = FILES[b.dataset.file][2]; b.classList.toggle('is-far', !here && far); $('.end', b).textContent = here ? (chosen ? 'On this device' : FILES[b.dataset.file][1]) : far ? 'Only online' : FILES[b.dataset.file][1]; });
+  $('#far').hidden = !(far && open);
+}
+$('#list').innerHTML = ROWS.map((t) => `<li><label class="ui-list__row" data-task="${t.id}"><input class="ui-check" type="checkbox"><span class="ui-two ui-two--wrap ui-list__main"><span>${esc(t.title)}</span><small>Due ${t.due}</small></span><span class="ui-list__end"><span class="end"></span>${face(t.who)}</span></label></li>`).join('');
+$('#files').innerHTML = FILES.map(([n, mb, here], i) => `<li><button class="ui-list__row ui-list__row--link" type="button" data-file="${i}">${ui.icon(here ? 'file' : 'video')}<span class="ui-list__main">${n}</span><span class="ui-list__end"><span class="end"></span></span></button>${here ? '' : '<p class="why" id="far" role="status" style="margin:0" hidden>This film is too large to be copied by itself, so it opens only while you are online.</p>'}</li>`).join('');
+
+function goOffline() {
+  chosen = true; calm(); if (!net) { since = clock(); phase = 'offline'; draw(); return; }
+  got = 0; phase = 'ready'; draw(); copy(350);
+}
+function copy(first) {
+  const step = () => { got = Math.min(SIZE, got + 6); if (got === SIZE) { since = asOf = clock(); phase = 'offline'; draw(); } else { draw(); later(step, 350); } }; later(step, first);
+}
+function send() {
+  calm(); total = changed.size; sent = 0; if (!total) { phase = 'sent'; asOf = clock(); draw(); rest(); return; }
+  phase = 'sending'; const step = () => { changed.delete([...changed][0]); sent += 1; if (!changed.size) { asOf = clock(); phase = 'sent'; draw(); rest(); } else { draw(); later(step, 700); } }; draw(); later(step, 700);
+}
+/* The good news leaves by itself, and not while somebody is reading it with the pointer on it. */
+const rest = () => later(function go() { if ($('#strip').matches(':hover, :focus-within')) { later(go, 1000); return; } phase = chosen ? 'offline' : 'online'; draw(); }, 6000);
+/* Online again: what others did meanwhile comes in with the first answer. */
+const fetchNews = () => { news = !done.has('shelving'); if (news) done.add('shelving'); };
+const goOnline = () => { chosen = false; open = false; calm(); if (net) { fetchNews(); send(); } else { phase = 'held'; draw(); } };
+$('#sw').onchange = (e) => { if (e.target.checked) goOffline(); else if (phase === 'ready') { calm(); chosen = false; phase = 'online'; draw(); } else goOnline(); };
+$('#strip').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'once') send(); if (d === 'back') { goOnline(); $('#strip').focus(); } };
+$('#list').onchange = (e) => { const id = e.target.closest('[data-task]').dataset.task; if (e.target.checked) done.add(id); else done.delete(id); if (phase === 'online' || (phase === 'sent' && !chosen)) { asOf = clock(); } else if (changed.has(id)) changed.delete(id); else changed.add(id); if (phase === 'sending') total = sent + changed.size; draw(); };
+$('#files').onclick = (e) => { const b = e.target.closest('[data-file]'); if (!b) return; if (FILES[b.dataset.file][2] || (!chosen && net)) ui.toast(`${FILES[b.dataset.file][0]} opens here`); else { open = !open; draw(); } };
+$('#net').addEventListener('ui:change', (e) => {
+  net = e.detail.value === 'on';
+  if (!net && phase === 'ready') { calm(); chosen = false; phase = 'held'; } else if (!net && phase === 'sending') { calm(); phase = chosen ? 'offline' : 'held'; } else if (!net && !chosen) { calm(); phase = 'held'; } else if (net && phase === 'held') { fetchNews(); send(); return; }
+  draw();
+});
+const start = (o) => () => { chosen = net = true; news = false; phase = 'offline'; since = '2:20 pm'; asOf = '2:20 pm'; got = 0; sent = 0; total = 0; open = false; changed = new Set(['electrician', 'sign']); done = new Set(['electrician', 'sign']); if (o) o(); delete $('#strip').dataset.t; draw(); };
+run({
+  'working-offline': start(),
+  online: start(() => { chosen = false; phase = 'online'; asOf = '2:41 pm'; changed.clear(); done.clear(); }),
+  'getting-ready': start(() => { phase = 'ready'; got = 24; changed.clear(); done.clear(); copy(4000); }),
+  'no-connection-yet': start(() => { chosen = net = false; phase = 'held'; }),
+  'back-online': start(() => { chosen = false; phase = 'sent'; total = 2; asOf = '2:41 pm'; changed.clear(); done.add('shelving'); news = true; }),
+  forgotten: start(() => { phase = 'forgotten'; }),
+});
+</script>
+</body>
+</html>

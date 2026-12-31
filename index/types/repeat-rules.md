@@ -4,7 +4,7 @@
 Say how often something happens, when it stops, and which dates a change touches.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: recurrence, recurring event, recurrence rule, rrule, repeat picker, weekday picker, day of week picker, recurring task, repeating task, schedule picker, edit series, this event or all events, cron expression, custom recurrence, natural language date.
+8 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: recurrence, recurring event, recurrence rule, rrule, repeat picker, weekday picker, day of week picker, recurring task, repeating task, schedule picker, edit series, this event or all events, cron expression, custom recurrence, natural language date, linked tasks, edit for all assignees, this person or all, change task for everyone, shared recurring task, task for several people.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people type tasks fast, all day: **Repeat typed in words** (`type-it-in-words`). “every last friday” is quicker than any menu.
 - If the rule is the main thing on the page, such as a report or an invoice: **Repeat rule as a sentence** (`rule-as-a-sentence`). It reads as what will happen, and every part can be changed.
 - If your users are developers who schedule jobs: **Cron schedule editor** (`cron-editor`). They know cron; the words and next runs catch mistakes.
+- If several people each have the same repeating task, and somebody changes it: **This person or everyone** (`this-person-or-everyone`). It asks for whom, and shows each person's old and new day before anything moves.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Weekday picker | Press the days | Days of the week only | One press a day | Very high | Very good | Low |
 | This one, later ones or all | Not a rule: a question on saving | Changes to a series | One press | High: dates are listed | Good, long list | High: series must split |
 | Repeating task, counted from done | A number, a unit, counted from | Every so many days, weeks, months | Two presses | High | Good | Medium |
+| This person or everyone | No rule: asked on saving | Changes for one or all people | One press | High: people are listed | Very good | High: linked copies that differ |
 | Repeat typed in words | Typing | Nearly all | Very fast for typists | Medium: needs examples | Fair, needs the keyboard | High: reading words |
 | Repeat rule as a sentence | Change parts of a sentence | Most | Two to four presses | High | Good, sentence wraps | Medium |
 | Cron schedule editor | Five codes | Times and dates, no every second week | Fast if you know it | Low | Fair | Medium |
@@ -51,17 +53,22 @@ On saving, choose how far the change reaches and see the dates it changes. Best 
 Finish the task and it sets its own next date, counted from the day it was done. Best for: Tasks that need a pause between them: calls to customers, checks, cleaning, password changes, care. Avoid when: A date is fixed from outside: tax, rent, pay day, a weekly meeting.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/counted-from-done.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/counted-from-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/counted-from-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/counted-from-done.html)
 
-### 5. Repeat typed in words (`type-it-in-words`)
+### 5. This person or everyone (`this-person-or-everyone`)
+
+Several people have the same repeating task: on saving, choose one of them or all. Best for: Duties and routines given to several people, where each does their own: reports, checks, chores, medicine. Avoid when: It is one task that the people do together: then a change is for everybody and there is nothing to ask.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/this-person-or-everyone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/this-person-or-everyone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/this-person-or-everyone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/this-person-or-everyone.html)
+
+### 6. Repeat typed in words (`type-it-in-words`)
 
 Type “every last friday” and see what was understood, with the next dates. Best for: Task apps and quick-add fields where hands are on the keyboard. Avoid when: People repeat something once a year and do not know what can be typed.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/type-it-in-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/type-it-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/type-it-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/type-it-in-words.html)
 
-### 6. Repeat rule as a sentence (`rule-as-a-sentence`)
+### 7. Repeat rule as a sentence (`rule-as-a-sentence`)
 
 Read the rule as one sentence and change any part of it. Best for: Pages where the rule is the point: scheduled reports, standing orders, invoices that repeat. Avoid when: A small field inside a longer form.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/rule-as-a-sentence.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/rule-as-a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/rule-as-a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/rule-as-a-sentence.html)
 
-### 7. Cron schedule editor (`cron-editor`)
+### 8. Cron schedule editor (`cron-editor`)
 
 Type the five parts of a cron schedule and read what it does in words. Best for: Developer tools, hosting, data pipelines: people who know cron or paste it from elsewhere. Avoid when: Anybody else. Use the repeat menu.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/cron-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/cron-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/previews/cron-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/repeat-rules/cron-editor.html)
@@ -79,6 +86,7 @@ Type the five parts of a cron schedule and read what it does in words. Best for:
 - T and T, S and S: single letters need the full name for a screen reader, and words underneath for everybody.
 - A rule stored in UTC. A meeting at 10:00 stays at 10:00 when the clocks change.
 - Making people work out “until” when they know “10 times”, or the other way round. Offer both.
+- Changing the task on everybody's list when somebody opened it from one list. Ask for whom, and start on that one person.
 
 ## Often used with it
 

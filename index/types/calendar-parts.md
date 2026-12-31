@@ -4,7 +4,7 @@
 Move through a calendar, and see, open and change what is in it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: calendar toolbar, calendar header, calendar navigation, mini calendar, date navigator, event block, event chip, appointment block, event popover, event details, event drawer, event inspector, drag and drop calendar, resize event, today button, day week month switch, all-day row, all-day section, multi-day events, spanning events, now line, now indicator, current time indicator, today marker, closed hours, business hours shading, weekend shading, public holidays, blocked hours, calendar sync, calendar subscription, subscribe to calendar, iCal feed, ICS link, webcal link, connected calendars.
+9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: calendar toolbar, calendar header, calendar navigation, mini calendar, date navigator, event block, event chip, appointment block, event popover, event details, event drawer, event inspector, drag and drop calendar, resize event, today button, day week month switch, all-day row, all-day section, multi-day events, spanning events, now line, now indicator, current time indicator, today marker, closed hours, business hours shading, weekend shading, public holidays, blocked hours, calendar sync, calendar subscription, subscribe to calendar, iCal feed, ICS link, webcal link, connected calendars, floating event window, movable event window, event info panel, event inspector window, pinned event details, compare two events.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people go from event to event, or events carry people, files and notes: **Event details drawer** (`event-details-drawer`). It stays open while they press through the day, and it has room.
 - If people plan with the calendar and times change often: **Drag to create, move and stretch** (`drag-to-create-and-move`). The new time is seen among the others, with no form.
 - If people keep another calendar as well, at work or on the phone: **Calendar sync and feed address** (`subscribe-to-a-calendar`). Busy times from there stop double bookings, and a feed address shows this calendar anywhere.
+- If people compare events, or need one event in view while they look at other days: **Floating event window** (`event-window-that-stays`). It stays where they put it, and a pinned one keeps its event.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Drag to create, move and stretch | Create and change times | Hours on a grid | Medium: must be tried once | Hold, then drag, or buttons | High: touch, keys, undo |
 | Calendar sync and feed address | Keep two calendars in step | A page in the settings | Medium: two directions | One column, copy button wide | High: accounts, errors, conflicts |
 | Event details drawer | Read and work through several | 380 px at the side | High | A full page with Back | Medium |
+| Floating event window | Keep and compare events | Free space over the calendar | Medium: pin and move | Docked at the bottom | High: moving, focus, several windows |
 
 ## Options
 
@@ -73,6 +75,11 @@ Connect another calendar so it blocks your time, or copy a private address that 
 Details stay open at the side with people, files and notes, while you press through events. Best for: Preparing a day, visits with notes and files, and going through events one by one. Avoid when: The screen is under about 1100 px, or people only check the time and place.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-details-drawer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/event-details-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/event-details-drawer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/event-details-drawer.html)
 
+### 9. Floating event window (`event-window-that-stays`)
+
+Details stand in a small window you can move. It stays open while you press other events. Best for: Desktop calendars used all day, and comparing two or three events before you move something. Avoid when: A quick look at one fact, or small screens. Use the popover; for files and long notes the drawer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-window-that-stays.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/event-window-that-stays.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/previews/event-window-that-stays-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/calendar-parts/event-window-that-stays.html)
+
 ## Pitfalls
 
 - A title that names only the month while the week shown runs into the next one. Name both ends.
@@ -89,6 +96,7 @@ Details stay open at the side with people, files and notes, while you press thro
 - An all-day row without a limit: five people on leave push the hours off the screen. Show three lines, then “+2 more”.
 - Leaving out nights or weekends and the events in them without a word. Say how many are hidden and offer to show them.
 - A calendar feed address with no warning. Whoever has it reads the calendar, so call it private and let people replace it.
+- A window that can only be moved by dragging, or that opens over the event it is about.
 
 ## Often used with it
 

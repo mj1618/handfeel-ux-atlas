@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI job budget with a report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .bar > i { display: block; height: 100%; min-width: 0; transition: width var(--dur-3) var(--ease-out); }
+  .bar .is-used { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .bar .is-warn { background: var(--warn); } .bar .is-bad { background: var(--bad); } .bar .is-new { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  @media (forced-colors: active) { .bar { border: 1px solid; } .bar > i { background: Highlight; } }
+  /* ---- this option ---- */
+  .ui-page { max-width: 808px; } .gauge { display: grid; gap: 6px; } .gauge__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); font-variant-numeric: tabular-nums; } .gauge__line b { font-weight: var(--fw-strong); } .gauge .bar i.is-used { transition: width 300ms linear; }
+  .log { list-style: none; padding: 0; display: grid; gap: 10px; } .log li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: start; } .log li > :first-child { margin-top: 2px; color: var(--text-muted); } .log .c { color: var(--text-muted); font-variant-numeric: tabular-nums; } .log .is-asked { font-weight: var(--fw-medium); }
+  .rep { border: 1px solid var(--line-press); border-radius: var(--r-lg); } .rep__in { padding: 20px 24px; display: grid; gap: var(--sp-5); } .rep h2 { font-size: var(--fs-20); line-height: 28px; } .rep h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 4px; } .rep ul { padding-left: 18px; display: grid; gap: 4px; } .rep__two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp-5) var(--sp-8); }
+  .rep__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 16px 24px; border-top: 1px solid var(--line); } .say { display: flex; gap: var(--sp-2); } .say .ui-input { flex: 1; min-width: 0; } .held { display: flex; gap: var(--sp-2); align-items: baseline; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .rep__in { padding: 16px; } .rep__foot { padding: 12px 16px 16px; } .rep__foot > .ui-btn, .rep__foot > .ui-btn-group { flex: 1 1 100%; } .rep__foot .ui-btn-group > :first-child { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#assistant">Assistant</a></li><li aria-current="page">Job</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="head" tabindex="-1">Why were tasks late this year?</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <section class="gauge" id="gauge" aria-label="Budget of this job"><div class="gauge__line"><span><b id="spent"></b> <span id="of"></span></span><button class="ui-btn ui-btn--sm" id="chg" data-ui-menu="sizes" data-ui-align="end">Change budget</button></div><div class="bar" aria-hidden="true"><i class="is-used" id="fill"></i></div></section>
+  <div id="note"></div>
+  <ol class="log" id="log" aria-label="What it did"></ol>
+  <div id="card"></div>
+  <form class="say" id="say"><input class="ui-input ui-input--lg" id="msg" aria-label="Message to the assistant" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form>
+  <p class="try" id="try">Try it: <button class="ui-btn ui-btn--sm" data-go="working">Watch it reach the budget</button><button class="ui-btn ui-btn--sm" data-go="spends-fast">Make it spend fast</button><button class="ui-btn ui-btn--sm" data-go="new-job">New job</button></p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="sizes" popover aria-label="Budget"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Other amounts"><button class="ui-menu__item" data-add="2"><span>Add $2.00</span></button><button class="ui-menu__item" data-add="10"><span>Add $10.00</span></button><button class="ui-menu__item" data-add="none"><span>Go on without a budget</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), { icon, money } = ui, el = (id) => document.getElementById(id);
+/* One job, step by step: what it says and what it costs. The first four fit into $5.00, the last two need more. */
+const STEPS = [['Read 1,240 finished tasks', 1.9, 'Reading 1,240 finished tasks'], ['Compared due dates with the day they were done', 1.35, 'Comparing due dates with the day they were done'], ['Sorted the 310 late ones by reason', 1.5, 'Sorting the 310 late ones by reason'], ['Read the comments of the late tasks', 2.6, 'Reading the comments of the late tasks'], ['Checked the reasons with the four project leads’ notes', .75, 'Checking the reasons with the four project leads’ notes']];
+const ASK = .9; // from 90% of the budget it is asked to finish up
+let S, budget, spent, at, part, mode, asked, held, timer, fast; // mode: work, wrap, stop, here, done, new
+/* What each finished step found, and what a report says when the job stops after it */
+const FOUND = ['310 of 1,240 tasks were late, one in four', 'They were 6 days late on average', 'Half of them waited for somebody else, and tasks without an owner were late twice as often', 'The comments name one cause most: approvals that took over a week', 'Three of the four project leads say the same'];
+const NOT = ['It had only begun to read the tasks.', 'The late tasks are not sorted by reason yet, so there is no answer to why.', 'The late tasks are not sorted by reason yet, so there is no answer to why.', 'The comments of the 310 late tasks are not read, so the reasons come from the task fields only.', 'The reasons are not checked with the project leads’ notes.'];
+const NEXT = ['Read all 1,240 tasks, then look for the reasons.', 'Compare the due dates, then sort the late tasks by reason.', 'Sort them by reason, then read the comments.', 'Read those comments and check them with the project leads’ notes.', 'Check them.'];
+let paid = [], byYou = 0; const cost = () => paid.slice(0, at).reduce((n, c) => n + c, 0), rest = () => Math.ceil(STEPS.slice(at).reduce((n, s) => n + s[1], 0) * 10) / 10, room = () => budget && budget - spent >= budget * .2;
+function report() {
+  const all = mode === 'done', title = all ? 'Finished' : mode === 'here' ? 'Finished here, with this report' : 'Stopped to report';
+  return `<section class="rep" id="rep" tabindex="-1" aria-label="${title}"><div class="rep__in"><div><h2>${title}</h2><p class="ui-muted">${all ? `It took ${money(spent)}${budget ? ` of ${money(budget)}` : ''}.` : mode === 'here' ? `${money(spent)} spent. The report is saved with the job.` : `${byYou ? 'You stopped it.' : 'The next step does not fit into the budget.'} Nothing runs until you choose.`}</p></div>
+    <div><h3>Found${all ? '' : ' so far'}</h3>${at ? `<ul>${FOUND.slice(0, at).map((t) => `<li>${t}</li>`).join('')}</ul>` : '<p>Nothing yet.</p>'}</div>
+    ${all ? '' : `<div class="rep__two"><div><h3>Not done</h3><p>${NOT[at]}</p></div><div><h3>Would do next</h3><p>${NEXT[at]} About ${money(rest())} more.</p></div></div>`}</div>
+    ${mode === 'stop' ? `<div class="rep__foot"><span class="ui-btn-group" id="split"><button class="ui-btn ui-btn--primary" data-add="${room() ? 0 : 5}">${room() ? `Go on, ${money(budget - spent)} left` : 'Add $5.00 and go on'}</button><button class="ui-btn ui-btn--primary ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-ui-anchor="split" aria-label="Other amounts">${icon('chevron-down', 'sm')}</button></span><button class="ui-btn" data-here>Finish here</button></div>` : ''}</section>`;
+}
+const composer = () => `<form class="rep" id="newf"><div class="rep__in"><div class="ui-field"><label class="ui-label" for="what">What should it find out or do?</label><textarea class="ui-textarea" id="what" rows="3">Why were tasks late this year? Look at all finished tasks and tell me the main reasons.</textarea></div>
+  <fieldset class="ui-choices" style="border:0;padding:0;margin:0"><legend class="ui-label">Budget</legend><div class="ui-cards" role="radiogroup" aria-label="Budget">${[[2, 'Small', 'A question'], [5, 'Medium', 'Reading a year of tasks'], [15, 'Large', 'A long investigation']].map(([n, a, b]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="b" value="${n}"${n === 5 ? ' checked' : ''}><span class="ui-choice__text"><b>${a}, ${money(n)}</b><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div></fieldset>
+  <p class="ui-muted">Shortly before the budget is spent it finishes its step, tells you what it found, and waits.</p></div><div class="rep__foot"><button class="ui-btn ui-btn--primary">Start</button></div></form>`;
+function meter() {
+  el('spent').textContent = `${money(spent)} spent`; el('of').textContent = budget ? `of ${money(budget)}` : 'without a budget'; const f = el('fill'); f.style.width = `${budget ? Math.min(100, spent / budget * 100) : 0}%`; f.className = budget && spent >= budget * ASK && mode !== 'done' ? 'is-warn' : 'is-used'; f.parentNode.hidden = !budget;
+}
+function draw(focus) {
+  const live = mode === 'work' || mode === 'wrap', fresh = mode === 'new'; for (const id of ['gauge', 'log', 'say', 'try']) el(id).hidden = fresh || (id === 'say' && (mode === 'here' || mode === 'done')); el('say').style.display = el('say').hidden ? 'none' : ''; el('log').style.display = el('gauge').style.display = el('try').style.display = fresh ? 'none' : '';
+  el('head').textContent = fresh ? 'New job for the assistant' : 'Why were tasks late this year?'; el('lead').textContent = fresh ? '' : `Started by you at 9:02 am. ${{ work: 'Working. You can leave this page.', wrap: 'Finishing its step.', stop: 'Waiting for you.', here: 'Ended by you.', done: 'Done at 9:31 am.' }[mode]}`;
+  el('chg').hidden = !live && mode !== 'stop'; meter();
+  el('note').innerHTML = fast ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This job spends unusually fast</p><p>$1.80 in the last minute. Jobs like this take about $0.40. It is opening the files attached to each task.</p><div class="ui-row ui-row--wrap" style="margin-top:12px"><button class="ui-btn" data-wrap>Finish up and report</button><button class="ui-btn" data-keep>Keep going</button><button class="ui-btn ui-btn--ghost" data-stop>Stop now</button></div></div></div>` : ''; el('note').hidden = !fast;
+  const li = (ic, t, c = '', k = '') => `<li class="${k}">${ic}<span>${t}</span><span class="c">${c}</span></li>`;
+  const rows = STEPS.slice(0, at).map(([t], i) => li(icon('check', 'sm'), t, money(paid[i]))); if (asked) rows.splice(Math.max(0, asked - 1), 0, li(icon('flag', 'sm'), byYou ? 'You asked it to finish up and report' : 'Nearly spent, so it was asked to finish up and report', '', 'is-asked'));
+  if (live) rows.push(li('<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>', mode === 'wrap' ? `${STEPS[at][2]}, then it reports` : STEPS[at]?.[2] || 'Writing it up'));
+  el('log').innerHTML = rows.join(''); el('card').innerHTML = fresh ? composer() : ['stop', 'here', 'done'].includes(mode) ? report() : ''; el('card').hidden = !el('card').innerHTML; el('msg').placeholder = mode === 'stop' ? 'Say something for when it goes on' : 'Tell it something';
+  if (held && mode === 'stop') el('card').insertAdjacentHTML('beforeend', `<p class="held ui-muted" style="margin-top:12px">${icon('clock', 'sm')}<span>Sent when it goes on: “${ui.escape(held)}”</span></p>`);
+  if (focus) (el(focus) || el('head')).focus({ preventScroll: true });
+}
+const halt = () => { clearInterval(timer); };
+/* Runs far faster than real life */
+function tick() {
+  if (window.hf?.paused) return; const s = STEPS[at]; if (!s) return end('done'); const c = mode === 'wrap' && budget ? Math.min(s[1], budget - cost()) : s[1]; part += s[1] / 9; spent = Math.round((cost() + Math.min(part, c)) * 100) / 100;
+  if (part >= c - .001) { paid[at] = c; at++; part = 0; spent = cost(); if (mode === 'wrap') return end('stop'); if (at === STEPS.length) return end('done'); draw(); return; }
+  if (mode === 'work' && budget && spent >= budget * ASK) { mode = 'wrap'; asked = at + 1; ui.say('Nearly spent. It was asked to finish up and report.'); draw(); return; }
+  meter();
+}
+function end(m) { halt(); mode = m; fast = null; draw(m === 'stop' && document.activeElement !== el('msg') ? 'rep' : null); ui.say(m === 'stop' ? 'Stopped to report. Nothing runs until you choose.' : 'Finished'); }
+const run = () => { halt(); timer = setInterval(tick, 420); };
+function add(n) { const was = budget; budget = n === 'none' ? 0 : budget + +n; mode = 'work'; asked = byYou = 0; fast = null; part = 0; spent = cost(); held = ''; draw('head'); run(); ui.toast(n === 'none' ? 'It goes on without a budget' : +n === 0 ? 'It goes on' : `${money(+n)} added. It goes on.`); }
+function begin(s) {
+  halt(); S = s; budget = 5; spent = 0; at = 0; part = 0; asked = 0; held = ''; fast = null; byYou = 0; paid = STEPS.map((s) => s[1]); mode = 'work';
+  if (s === 'default') { at = 3; spent = 4.75; asked = 3; mode = 'stop'; } if (s === 'working') { at = 1; spent = cost(); } if (s === 'finishing-up') { at = 2; part = 1.35; spent = 4.6; mode = 'wrap'; asked = 3; }
+  if (s === 'spends-fast') { at = 1; part = .4; spent = 2.3; fast = 1; } if (s === 'finished-here') { at = 3; spent = 4.75; asked = 3; mode = 'here'; } if (s === 'went-on-and-done') { at = 5; spent = cost(); budget = 10; mode = 'done'; } if (s === 'new-job') mode = 'new';
+  draw(); if (s === 'working') run();
+}
+document.addEventListener('ui:state', () => begin(ui.state));
+document.addEventListener('click', (e) => {
+  const h = (a) => e.target.closest(`[data-${a}]`), b = h('add'); if (b) { ui.hide(el('more')); return add(b.dataset.add); }
+  if (h('go')) { begin(h('go').dataset.go); scrollTo(0, 0); el('head').focus({ preventScroll: true }); }
+  if (h('here')) { mode = 'here'; draw('rep'); ui.toast('Finished. The report is saved.', { action: 'Undo', onAction() { mode = 'stop'; draw('rep'); } }); }
+  if (h('keep')) { fast = null; draw('head'); run(); } if (h('wrap')) { fast = null; byYou = 1; mode = 'wrap'; asked = at + 1; draw('head'); run(); } if (h('stop')) { byYou = 1; end('stop'); }
+  const z = h('size'); if (z) { const was = budget; budget = +z.dataset.size; ui.hide(el('sizes')); if (mode === 'stop') { if (budget > spent + .25) { mode = 'work'; asked = byYou = 0; part = 0; run(); } } draw(); ui.toast(budget ? `The budget is ${money(budget)} now` : 'No budget now'); }
+});
+el('sizes').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') el('sizes').innerHTML = [5, 10, 15, 25].filter((n) => n === budget || n > spent).map((n) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${n === budget}" data-size="${n}">${icon('check')}<span>${money(n)}</span></button>`).join('') + `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!budget}" data-size="0">${icon('check')}<span>No budget</span></button>`; });
+el('say').onsubmit = (e) => { e.preventDefault(); const v = el('msg').value.trim(); if (!v) return el('msg').focus(); el('msg').value = ''; if (mode === 'stop') { held = v; draw(); ui.say('It is sent when the job goes on'); } else ui.toast('Told. It uses this from the next step on'); el('msg').focus(); };
+el('card').addEventListener('submit', (e) => { e.preventDefault(); const b = +new FormData(e.target).get('b'); if (!el('what').value.trim()) return el('what').focus(); begin('working'); at = 0; spent = 0; budget = b; draw('head'); });
+</script>
+</body>
+</html>

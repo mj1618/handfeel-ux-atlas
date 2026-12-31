@@ -3,8 +3,8 @@
 
 Let someone say yes, no or ask a question, and know what happens next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: approvals/waiting-for-approval-banner.
-9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: approval workflow, request approval, sign-off, approval inbox, review request, approve or reject, approval chain, approval matrix, proofing, deemed approval, delegation of authority, recurring approvals, approve by exception, variance review, access review, pending approval banner, waiting for sign-off, awaiting approval, pending approval, remind approver, withdraw request.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: approvals/in-a-set-order, approvals/waiting-for-approval-banner, approvals/any-order-together.
+11 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: approval workflow, request approval, sign-off, approval inbox, review request, approve or reject, approval chain, approval matrix, proofing, deemed approval, delegation of authority, recurring approvals, approve by exception, variance review, access review, pending approval banner, waiting for sign-off, awaiting approval, pending approval, remind approver, withdraw request, sequential approval, serial approval, multi-step approval, approval order, approval sequence, parallel approval, approve in any order, all must approve, any one can approve, approval quorum, approval step.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one request needs one careful answer: **Approve, reject or ask** (`yes-no-or-ask`). The proof, the answer and the questions are on one page. Start here.
 - If the person who asked opens the record and wants to know where it is stuck: **Waiting for approval banner** (`waiting-for-approval-banner`). It names who has it and since when, and explains the locked fields. Combine it with any option here.
 - If the same person gets several requests a day: **Approvals inbox** (`approvals-inbox`). The next request opens by itself, and nothing gets lost in email.
+- If several people must say yes, and a later one needs the answer of an earlier one: **Approvals one after another** (`in-a-set-order`). Whose turn it is is always clear, and nobody is asked about something that was already rejected.
+- If several people must say yes, and each looks at a different part: **Approvals side by side** (`any-order-together`). All are asked at once, so it takes as long as the slowest one, and all objections come together.
 - If the same request comes back every month: **Changes since last approval** (`changes-since-last-approval`). Only what is different needs reading, and that is where mistakes and fraud sit.
 - If the thing to approve is a drawing, page or document: **Review with pinned comments** (`review-with-pinned-comments`). A comment on the exact place says more than a paragraph.
 - If who must approve depends on the amount: **Approval thresholds** (`limits-decide-who`). Small purchases go straight through, and nobody has to know the rules by heart.
@@ -25,7 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Approve, reject or ask | One request at a time | The approver | About a minute | Waits until somebody opens it | Very good | Low |
 | Approvals inbox | Many mixed requests | The approver | Seconds | Quick yes without reading | Good, one at a time | Medium |
+| Approvals one after another | Budget, then director, then finance | One person at a time | A minute, but waits add up | One absent person stops everything | Very good, steps stacked | Medium: turns, messages, deputies |
 | Waiting for approval banner | A record that is waiting | The person who asked | None: one look | Nobody reminds, so it waits | Very good, on top | Low |
+| Approvals side by side | Budget, safety, legal, finance | Several, whenever it suits them | A minute each, no queue | Each one relies on the others | Good, your row first | Medium: rule, count, partial re-ask |
 | Review with pinned comments | Drawings, pages, documents | Several reviewers | Several minutes | Endless rounds of changes | Fair, small targets | High: pins and versions |
 | Changes since last approval | Repeats: bills, subscriptions, access | The approver | Seconds; longer if something changed | Slow rise over many months | Good, one card at a time | High: keeps and compares every yes |
 | Approval thresholds | Rules by amount | An administrator, rarely | None below the limit | Purchases split to stay under | Works, example below the fold | Medium |
@@ -45,37 +49,47 @@ One request on one page, with the proof beside three buttons: Approve, Ask, Reje
 All requests in a list, the open one beside it. Answer, and the next one opens. Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents. Avoid when: People get one request a week: a link to the request page is enough. For hundreds of alike ones use grouped approval. In the test: Quick and steady: answer, and the next request is there. The speed invites a yes without reading.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approvals-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approvals-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/approvals-inbox.html)
 
-### 3. Waiting for approval banner (`waiting-for-approval-banner`)
+### 3. Approvals one after another (`in-a-set-order`)
+
+Numbered steps, one person each. The next one can answer only when the one before has said yes. Best for: Requests where a later yes depends on an earlier one: budget first, then the director, then finance. Also where the most expensive time should come last. Avoid when: The answers do not depend on each other. Then ask everybody at once: it takes as long as the slowest person, not all of them added up.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/in-a-set-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/in-a-set-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/in-a-set-order.html)
+
+### 4. Waiting for approval banner (`waiting-for-approval-banner`)
 
 A box on top of the record says who must approve and since when, with Remind and Withdraw. Best for: The person who asked, and everybody else who opens a record that is waiting: orders, bills, quotes, contracts, leave. Avoid when: The reader is the one who decides and has many requests: give them an inbox. Or nothing is locked and nobody waits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/waiting-for-approval-banner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/waiting-for-approval-banner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/waiting-for-approval-banner.html)
 
-### 4. Review with pinned comments (`review-with-pinned-comments`)
+### 5. Approvals side by side (`any-order-together`)
+
+Everybody is asked at once and answers in any order. It goes on when enough of them said yes. Best for: Checks that do not depend on each other: budget, safety, legal and finance each look at their own part. Avoid when: One answer decides whether the others are needed at all, or a later person must see what an earlier one said.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/any-order-together.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/any-order-together.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/any-order-together-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/any-order-together.html)
+
+### 6. Review with pinned comments (`review-with-pinned-comments`)
 
 Press a place on the drawing to comment there, then approve that version or request changes. Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions. Avoid when: The question is about money or dates and there is nothing to look at. In the test: The comment sits where the problem is, so few words are needed. Heavier than a form for a simple yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/review-with-pinned-comments.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/review-with-pinned-comments.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/review-with-pinned-comments-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/review-with-pinned-comments.html)
 
-### 5. Changes since last approval (`changes-since-last-approval`)
+### 7. Changes since last approval (`changes-since-last-approval`)
 
 A repeat request shows only what differs from the last yes. If nothing does, it is one line. Best for: Requests that come back: supplier bills, subscriptions, rent, payroll, access that is checked every quarter. Avoid when: Most requests happen once, or earlier answers are not stored line by line. In the test: The one line that changed is the largest thing on the card, and routine requests shrink to one line.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/changes-since-last-approval.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/changes-since-last-approval.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/changes-since-last-approval-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/changes-since-last-approval.html)
 
-### 6. Approval thresholds (`limits-decide-who`)
+### 8. Approval thresholds (`limits-decide-who`)
 
 Set who must approve up to which amount, and try the limits on an example. Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts. Avoid when: You need the page where somebody answers: this one only sets the rules. Also not if the approver depends on department and supplier: use a decision table. In the test: Clear for a page of rules: an example shows at once who would be asked. It needs an answer page beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/limits-decide-who.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/limits-decide-who.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/limits-decide-who-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/limits-decide-who.html)
 
-### 7. Approve with conditions (`approve-with-conditions`)
+### 9. Approve with conditions (`approve-with-conditions`)
 
 New idea, not seen in a product yet. Say “Yes, if”: tick what must be true, and the order goes out by itself once it is. Best for: Requests where the price, a date or a second yes is still open when the approver looks at them. Avoid when: All facts are known, so a plain yes will do, or nothing can be checked by the product. In the test: It says what people mean by "fine, as long as". Afterwards each condition shows whether it is true.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approve-with-conditions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approve-with-conditions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/approve-with-conditions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/approve-with-conditions.html)
 
-### 8. Default on no response (`silence-means`)
+### 10. Default on no response (`silence-means`)
 
 The question says what happens, and when, if nobody answers in time. Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording. Avoid when: Money above a small limit, anything final, access rights, or where law wants a person’s yes. In the test: Relaxed for small choices: doing nothing is fine, and the page says exactly what that means.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/silence-means.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/silence-means.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/silence-means-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/silence-means.html)
 
-### 9. Approve a whole plan (`yes-to-the-whole-plan`)
+### 11. Approve a whole plan (`yes-to-the-whole-plan`)
 
 A list of steps gets one yes. Untick what you do not want; final steps are marked. Best for: Work of many linked steps that a person or an assistant prepares: moves, onboarding, campaigns, clean-ups, AI agents. Avoid when: Later steps depend on what earlier ones find out, or a single step needs real thought. In the test: One look, one yes, and the two steps that are final still ask again. Long on a phone, but easy to follow.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-to-the-whole-plan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-to-the-whole-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/previews/yes-to-the-whole-plan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/approvals/yes-to-the-whole-plan.html)

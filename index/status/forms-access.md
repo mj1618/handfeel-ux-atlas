@@ -29,7 +29,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Conditional fields `conditional-fields` | component | 70 | reviewed | `choice-lists` `read-only-forms` | 5 of 5 | Show a question only when an earlier answer makes it needed |
 | Error summary `error-summary` | component | 70 | reviewed | `form-validation` `banners` | 3 of 5 | List all mistakes at the top of a form, with links to the fields |
 | First-run questions and set-up `first-run` | flow | 70 | reviewed | `first-run` | 7 of 9 | Ask a few things at the start and shape the product to the answers |
-| Form in a side panel `form-in-side-panel` | component | 70 | reviewed | `form-layouts` `drawers` | 1 of 5 | Edit one item while the list behind stays in view |
+| Form in a side panel `form-in-side-panel` | component | 70 | reviewed | `form-layouts` `drawers` | 2 of 5 | Edit one item while the list behind stays in view |
 | Form section or fieldset `form-section` | section | 70 | reviewed | `form-layouts` | 2 of 4 | Group related fields under one title inside a longer form |
 | Sign out `sign-out` | flow | 70 | reviewed | `switchers` | 2 of 5 | Leave the account here or on every device, without losing work |
 | Account switcher `account-switcher` | component | 68 | reviewed | `switchers` | 3 of 6 | Change to another signed-in account without signing out |

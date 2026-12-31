@@ -3,7 +3,7 @@
 
 Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms.
@@ -90,6 +90,7 @@ The list takes the whole width, with date and quantity under the name. The invoi
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Batch invoicing](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
+- Alternative to [One bill for several jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/one-bill-for-several-jobs.md): Tick a customer's open jobs and get one invoice, with a heading and a sum for each job.
 
 ## Tested by agents, not by people
 

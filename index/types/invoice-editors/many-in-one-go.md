@@ -3,7 +3,7 @@
 
 Bill all customers together: look at the few odd ones first, then send the rest.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: A monthly run for dozens or hundreds of customers with plans, fees or rents, checked by one person.
@@ -91,6 +91,7 @@ Odd ones become cards with their buttons across the full width. The table become
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/exceptions-only-review.md) in Bank reconciliation: Sure lines are done for you; you only see the few that need a decision.
 - [Invoice from unbilled work](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
 - Alternative to [Send invoice panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/send-invoice-panel.md): The finished invoice stays in view while a panel beside it asks who gets it, what to say and when.
+- Alternative to [One bill for several jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/one-bill-for-several-jobs.md): Tick a customer's open jobs and get one invoice, with a heading and a sum for each job.
 - Alternative to [Batch print](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/batch-print.md) in Printed documents and PDFs: Tick orders and documents, see every page in the order it leaves the printer, then print all at once.
 
 ## Tested by agents, not by people

@@ -3,7 +3,7 @@
 
 Tick rows, and the header turns into a bar of actions for everything you selected.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. 
 
 - Best for: Orders to ship, invoices to send, products to discount: the same step for many records
@@ -96,8 +96,8 @@ Checkboxes stay on every row and a line 'All 25 on this page' stands above the l
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - Alternative to [Full-width list](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/full-width-list.md) in Inbox pages: One line per message across the page; a message opens as its own page.
+- Alternative to [Drag rows between groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/drag-a-row-to-another-group.md): Drag a row under another heading and its category changes. No field to open.
 - Alternative to [Selectable cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
-- Alternative to [Orders table for business buyers](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
 
 ## Tested by agents, not by people
 

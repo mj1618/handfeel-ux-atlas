@@ -3,7 +3,7 @@
 
 Each kind of data has a row: it stays on this device, or it goes to someone, and when.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone and desktop apps, health, notes, voice, AI and children’s products: wherever people fear that something is sent
@@ -89,3 +89,4 @@ No column heads. Each kind is a block: name, example, where it goes, when. Chang
 - [Consent settings page](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/consent-settings-page.md): Each use of your data has a Yes and a No, with what is stored and for how long.
 - [Layered policy page](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- Alternative to [Privacy level with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices/levels-with-exceptions.md): One choice from Off to Strict for everything, and single partners or sites can have their own level.

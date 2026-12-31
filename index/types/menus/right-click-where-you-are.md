@@ -3,7 +3,7 @@
 
 Right-click a row, or several selected rows, and the menu opens at the pointer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: File lists, tables, boards and canvases that people work in for hours.
@@ -87,6 +87,7 @@ A tap selects, a second tap deselects. Holding a row for half a second opens the
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - Alternative to [Floating selection toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars/appears-at-the-selection.md) in Toolbars and menu bars: Select words or a picture and a small bar of tools appears right above.
+- Alternative to [Customizable menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/you-choose-what-is-in-it.md): People edit the menu: add commands, take some out, sort them and put them in folders.
 
 ## Tested by agents, not by people
 

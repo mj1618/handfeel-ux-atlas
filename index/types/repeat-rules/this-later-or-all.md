@@ -3,7 +3,7 @@
 
 On saving, choose how far the change reaches and see the dates it changes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calendars, rosters, bookings and bills where single dates of a series are edited or deleted.
@@ -84,3 +84,4 @@ A sheet from the bottom: the three choices first, the dates below, and the butto
 - [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
 - [Recurrence editor with date preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/repeats-as-dates.md) in Event forms and repeats: Set how often it repeats and see every real date beside it. Fix the odd one right there.
 - [Repeat menu with a custom rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/common-then-custom.md): Pick a common repeat made from the date, such as every Tuesday, or open Custom.
+- Alternative to [This person or everyone](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules/this-person-or-everyone.md): Several people have the same repeating task: on saving, choose one of them or all.

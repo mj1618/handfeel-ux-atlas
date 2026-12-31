@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account menu with recently viewed: switchers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stagebox { padding: 24px; }
+  .frame { max-width: 960px; min-height: 600px; margin: 0 auto; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 12px 0 24px; border-bottom: 1px solid var(--line); } .bar b { flex: 1; min-width: 0; font-weight: var(--fw-strong); }
+  .face { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .face:hover, .face[aria-expanded="true"] { background: var(--wash-2); }
+  .pg { display: grid; align-content: start; gap: 20px; padding: 12px 24px 40px; } .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pg h1:focus { outline: 0; } .pg p { margin: 0; max-width: 60ch; }
+  .is-late { color: var(--bad); } .rec { max-width: 520px; } .grp { margin: 0 0 4px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .go { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 3px; } .go:hover > span > span { text-decoration: underline; text-underline-offset: 3px; }
+  .me { display: flex; align-items: center; gap: 12px; padding: 10px 8px 12px; } .me .ui-two > :first-child { font-weight: var(--fw-strong); }
+  @media (min-width: 640.02px) { #mine { width: 312px; max-height: none; } }
+  #mine .ui-menu__item[data-to] { min-height: 46px; } #mine .none { margin: 0; padding: 4px 8px 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .ui-menu, .ui-popover { outline: 1px solid light-dark(transparent, var(--line-press)); outline-offset: -1px; }
+  @media (max-width: 640px) { .stagebox { padding: 0; } .frame { border: 0; border-radius: 0; min-height: 100dvh; } .bar { padding: 0 8px 0 16px; } .pg { padding: 8px 16px 40px; } .pg .ui-table--reflow tbody tr { padding-inline: 0; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame"><header class="bar"><b class="ui-truncate">Northside Cafe</b><span id="who"></span></header><main class="pg" id="pg"></main></div></div>
+<div class="ui-menu ui-menu--sheet" id="mine" popover aria-label="Your account"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), esc = ui.escape;
+  /* The books of one company, as in the other switcher demos. Priya Nair keeps them. */
+  const KIND = { invoice: ['Invoice', 'file', 'invoices'], bill: ['Bill', 'receipt', 'bills'], customer: ['Customer', 'user', 'customers'], run: ['Pay run', 'users', 'invoices'] };
+  const inv = (name, no, due, sum, st) => ({ kind: 'invoice', name, no: `INV-${no}`, due, sum, st }), bill = (name, no, due, sum, st) => ({ kind: 'bill', name, no: `Bill ${no}`, due, sum, st }), cust = (name, mail, owes) => ({ kind: 'customer', name, mail, owes });
+  const R = {
+    i1: inv('Olivia Grant', 2823, '4 Dec', 1792.55, 'Overdue'), i2: inv('Ana Ferreira', 2820, '11 Dec', 1042, 'Overdue'), i3: inv('Callum Reid', 2817, '11 Jan', 1450.85, 'Not due yet'), i4: inv('Eastern Property Group', 2814, '15 Jan', 732.6, 'Not due yet'), i5: inv('Sofia Marin', 2811, '19 Jan', 811.3, 'Not due yet'), i6: inv('Ingrid Solberg', 2808, '2 Dec', 991.45, 'Paid'),
+    b1: bill('Coast Coffee Roasters', 3020, '29 Dec', 684.2, 'Pay this week'), b2: bill('City Water', 3019, '30 Dec', 212.75, 'Pay this week'), b3: bill('Clean Linen Service', 3018, '14 Jan', 148, 'Not due yet'), b4: { ...bill('Metro Courier', 3017, '18 Jan', 96.4, 'Not due yet'), gone: 'Tom Becker deleted it on Thursday 24 December. It was entered twice, and Bill 3016 stays.' },
+    c1: cust('Eastern Property Group', 'accounts@easternproperty.example', 732.6), c2: cust('Olivia Grant', 'olivia.grant@mail.example', 1792.55), c3: cust('Wattle Primary School and After School Care', 'office@wattleprimary.example', 0),
+    p1: { kind: 'run', name: 'Pay run to 17 December', no: '8 people', due: '17 Dec', sum: 8746.1, st: 'Paid' } };
+  const line = (r) => `${KIND[r.kind][0]}${r.kind === 'invoice' ? ` ${r.no}` : r.kind === 'bill' ? r.no.slice(4) : r.kind === 'run' ? `, ${r.no}` : ''}`;
+  const status = (s) => `<span class="${s === 'Overdue' ? 'is-late' : s === 'Paid' ? 'ui-muted' : ''}">${s}</span>`;
+
+  /* Newest first: [record, day]. One row per record; lists and settings are not in it. */
+  const EMPTY = ui.state === 'nothing-yet', SHOW = 5, KEEP = 20;
+  let seen = EMPTY ? [] : [['i1', 'Today'], ['b1', 'Today'], ['c1', 'Today'], ['i2', 'Today'], ['p1', 'Yesterday'], ['b4', 'Yesterday'], ['i6', 'Yesterday'], ['c3', 'Thu 24 Dec'], ['b2', 'Thu 24 Dec'], ['i5', 'Wed 23 Dec']];
+  if (ui.state === 'deleted') seen = [seen[0], seen[5], ...seen.slice(1, 5), ...seen.slice(6)];
+  let route = 'invoices', signedIn = true;
+  const others = () => seen.filter(([id]) => id !== route); // where you are is not a place to go back to
+  const row = (id) => { const r = R[id]; return `${ui.icon(KIND[r.kind][1])}<span class="ui-two"><span>${esc(r.name)}</span><small>${line(r)}${r.gone ? ', deleted' : r.st === 'Overdue' ? ', overdue' : ''}</small></span>`; };
+  const isDark = () => getComputedStyle(document.documentElement).colorScheme.includes('dark');
+
+  function menu() {
+    const list = others();
+    $('#mine').innerHTML = `<div class="me" role="presentation"><span class="ui-avatar ui-avatar--lg ui-avatar--5" aria-hidden="true">PN</span><span class="ui-two"><span>Priya Nair</span><small>priya@ravelin.example</small></span></div><div class="ui-menu__sep"></div>
+      <div role="group" aria-labelledby="rv"><div class="ui-menu__label" id="rv">Recently viewed</div>${list.slice(0, SHOW).map(([id]) => `<button type="button" class="ui-menu__item" data-to="${id}">${row(id)}</button>`).join('') || '<p class="none">Nothing yet. Invoices, bills and customers you open turn up here.</p>'}${list.length > SHOW ? `<button type="button" class="ui-menu__item" data-to="recent">${ui.icon('history')}<span>Show all ${seen.length}</span></button>` : ''}</div>
+      <div class="ui-menu__sep"></div><button type="button" class="ui-menu__item" data-to="profile">${ui.icon('settings')}<span>Your profile and settings</span></button><button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="${isDark()}" data-dark>${ui.icon('check')}<span>Dark theme</span></button><div class="ui-menu__sep"></div><button type="button" class="ui-menu__item" data-out>${ui.icon('logout')}<span>Sign out</span></button>`;
+  }
+  const who = () => { $('#who').innerHTML = signedIn ? '<button type="button" class="face" id="face" data-ui-menu="mine" data-ui-align="end" aria-label="Your account and recently viewed, Priya Nair"><span class="ui-avatar ui-avatar--5" aria-hidden="true">PN</span></button>' : '<button type="button" class="ui-btn" id="in">Sign in</button>'; };
+
+  const tabs = (at) => `<nav class="ui-tabs" aria-label="Main">${[['invoices', 'Invoices'], ['bills', 'Bills'], ['customers', 'Customers']].map(([k, t]) => `<a class="ui-tab" href="#${k}" data-to="${k}"${k === at ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+  const table = (kind) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>${kind === 'bill' ? 'Supplier' : 'Customer'}</th>${kind === 'customer' ? '<th>Email</th><th class="is-num">Owes</th>' : '<th>Due</th><th class="is-num">Amount</th><th>Status</th>'}</tr></thead><tbody>${Object.entries(R).filter(([, r]) => r.kind === kind && !r.gone).map(([id, r]) => `<tr><td data-m="title"><button type="button" class="go" data-to="${id}"><span class="ui-two"><span>${esc(r.name)}</span>${r.no ? `<small>${r.no}</small>` : ''}</span></button></td>${kind === 'customer' ? `<td data-m="meta">${r.mail}</td><td class="is-num" data-m="end">${ui.money(r.owes)}</td>` : `<td data-m="meta">${r.due}</td><td class="is-num" data-m="end">${ui.money(r.sum)}</td><td data-m="status">${status(r.st)}</td>`}</tr>`).join('')}</tbody></table></div>`;
+  const PAGE = {
+    invoices: () => `${tabs('invoices')}<h1 tabindex="-1">Invoices</h1>${table('invoice')}`, bills: () => `${tabs('bills')}<h1 tabindex="-1">Bills</h1>${table('bill')}`, customers: () => `${tabs('customers')}<h1 tabindex="-1">Customers</h1>${table('customer')}`,
+    profile: () => `${tabs()}<h1 tabindex="-1">Your profile</h1><dl class="ui-dl ui-dl--rows rec"><div><dt>Name</dt><dd>Priya Nair</dd></div><div><dt>Email</dt><dd>priya@ravelin.example</dd></div></dl>`,
+    recent: () => `${tabs()}<div class="ui-spread"><h1 tabindex="-1">Recently viewed</h1>${seen.length ? '<button type="button" class="ui-btn" id="clear">Clear list</button>' : ''}</div>${seen.length ? `<p class="ui-muted">The last ${KEEP} records you opened. Only you can see them.</p>${[...new Set(seen.map((x) => x[1]))].map((d) => `<section><h2 class="grp">${d}</h2><ul class="ui-list ui-list--flush">${seen.filter((x) => x[1] === d).map(([id]) => `<li><button type="button" class="ui-list__row" data-to="${id}">${row(id)}</button></li>`).join('')}</ul></section>`).join('')}` : '<p class="ui-muted">Nothing here. Invoices, bills and customers you open turn up again.</p>'}`,
+    out: () => '<h1 tabindex="-1" style="padding-top:20px">You are signed out</h1><p class="ui-muted">What you looked at is kept for the next time you sign in.</p>' };
+  function record(id) {
+    const r = R[id], head = tabs(KIND[r.kind][2]) + `<div><p class="ui-small ui-muted">${line(r)}</p>`;
+    if (r.gone) return `${head}<h1 tabindex="-1">This ${KIND[r.kind][0].toLowerCase()} is no longer there</h1></div><p>${esc(r.name)}, ${ui.money(r.sum)}. ${r.gone}</p>`;
+    const facts = r.kind === 'customer' ? [['Email', r.mail], ['Owes now', ui.money(r.owes)]] : [['Amount', ui.money(r.sum)], [r.kind === 'run' ? 'Pay day' : 'Due', r.due], ['Status', status(r.st)]];
+    return `${head}<h1 tabindex="-1">${esc(r.name)}</h1></div><dl class="ui-dl ui-dl--rows rec">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd></div>`).join('')}</dl>`;
+  }
+  function go(to, focus = true) {
+    route = to; $('#pg').innerHTML = R[to] ? record(to) : PAGE[to]();
+    if (R[to]) seen = [[to, 'Today'], ...seen.filter(([id]) => id !== to)].slice(0, KEEP);
+    if (focus) $('#pg h1').focus({ preventScroll: true });
+  }
+  for (const t of ['click', 'keydown']) document.addEventListener(t, (e) => { if (e.target.closest?.('#face') && !$('#mine').matches(':popover-open')) menu(); }, true);
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-to]'); if (t) { e.preventDefault(); const to = t.dataset.to; return t.closest('#mine') ? setTimeout(() => go(to)) : go(to); }
+    if (e.target.closest('[data-dark]')) return setTimeout(() => hf.setTheme($('[data-dark]').getAttribute('aria-checked') === 'true' ? 'plain-dark' : 'plain'));
+    if (e.target.closest('[data-out]')) return setTimeout(() => { signedIn = false; who(); go('out'); });
+    if (e.target.closest('#in')) { signedIn = true; who(); go('invoices'); }
+    if (e.target.closest('#clear')) { const was = seen; seen = []; go('recent'); ui.toast('List cleared', { action: 'Undo', onAction: () => { seen = was; go('recent'); } }); }
+  });
+  document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('.ui-menu[popover] .ui-menu__item'); if (i && i !== document.activeElement) i.focus({ preventScroll: true, focusVisible: false }); });
+  who(); go('invoices', false);
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    if (ui.state === 'on-a-record') go('b1', false); if (ui.state === 'all') return go('recent', false);
+    $('#face').click();
+  }));
+})();
+</script>
+</body>
+</html>

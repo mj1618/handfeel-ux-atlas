@@ -3,8 +3,8 @@
 
 Ask for time off, answer requests, and see who is away.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: time off request, PTO, annual leave, vacation request, holiday booking, leave management, absence calendar, holiday planner, wallchart, who's away, leave balance, vacation tracker, sick leave.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: leave/mark-many-days-and-people.
+7 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: time off request, PTO, annual leave, vacation request, holiday booking, leave management, absence calendar, holiday planner, wallchart, who's away, leave balance, vacation tracker, sick leave, bulk leave entry, batch leave, office closure, company shutdown days, record leave for several employees, time-off calendar.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you build one screen for time off, and people know their dates: **Leave request with balance** (`leave-request-with-balance`). Two dates give the cost, what is left and any clash. Every leave product needs this first.
 - If people ask "who is away tomorrow?" or plan around each other: **Team absence calendar** (`team-absence-calendar`). One sentence answers it and the bars show the rest. Show it to everybody, without reasons.
 - If somebody has to say yes, and a minimum of people must stay: **Leave approval with team calendar** (`leave-approval-with-team-calendar`). It says in words whether enough people are in, and offers other dates instead of a bare no.
+- If the office enters leave for others, such as a closed week or a training day: **Mark many days and people at once** (`mark-many-days-and-people`). Days and people are chosen once, and it shows who is already away or short of leave before saving.
 - If people plan most of the year in one sitting: **Year calendar leave planner** (`year-calendar-leave-planner`). Several leaves go in at once, each with what is left after it. Too much for a single day off.
 - If leave is earned monthly or ends with the leave year: **Leave balance over time** (`leave-balance-over-time`). It shows any future day and what would be lost. With a flat yearly allowance a number is enough.
 - If dates are free and requests are often declined: **Suggested leave dates** (`suggested-leave-dates`). It only shows dates with enough leave and enough people. Offer it as a way into the request form.
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Leave request with balance | Everybody | Dates you know | Who is away then | On the last day, as a sum | One | Good: answer stays in view |
 | Team absence calendar | Everybody | Today | Everybody, four weeks | No | All, to look at | As a list by day |
 | Leave approval with team calendar | The manager | A request that waits | Day by day, with a minimum | One number | One, others in view | Good: weekdays only |
+| Mark many days and people at once | Office staff, for others | Days and people | Everybody, four weeks | After saving, for each person | Many, for many people | Two lists instead of the grid |
 | Year calendar leave planner | Everybody, once or twice a year | The whole year | Only which days are full | After each leave | Several | Works, with much scrolling |
 | Leave balance over time | People who save up days | Your balance | No | For any day, as a line | Several, to try | Good: drag the line |
 | Suggested leave dates | People with free dates | How long you want | Leaves out thin days | After each suggestion | One | Good: short rows |
@@ -44,17 +46,22 @@ A row per person across four weeks, with a bar when they are away. Or a list by 
 The request drawn on the team's calendar, with how many people are in each day. Best for: Managers of teams that need a minimum number of people: support, shops, care, warehouses. Avoid when: Nobody has to cover for anybody. Then approve by rule, and only tell the manager. In the test: The decision is made by the first sentence. The calendar below is there to believe it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-approval-with-team-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-approval-with-team-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-approval-with-team-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/leave-approval-with-team-calendar.html)
 
-### 4. Year calendar leave planner (`year-calendar-leave-planner`)
+### 4. Mark many days and people at once (`mark-many-days-and-people`)
+
+Pick days along the top and people down the side. Where they cross, leave is recorded in one go. Best for: Office staff who enter leave for others: a closed week at Christmas, a training day, leave written on a paper list. Avoid when: People ask for their own leave. Then one request with its balance is clearer, and somebody answers it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/mark-many-days-and-people.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/mark-many-days-and-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/mark-many-days-and-people-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/mark-many-days-and-people.html)
+
+### 5. Year calendar leave planner (`year-calendar-leave-planner`)
 
 The whole year on one page: drag over days, add several leaves, request them together. Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once. Avoid when: Most requests are a single day next week. The form is faster. Take calendars/year-planner when everybody looks at one year of projects, terms or seasons; this one when somebody plans their own days off and must see what is left. In the test: Satisfying for a whole year at once: you see the year fill up. Heavy for four days in May.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/year-calendar-leave-planner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/year-calendar-leave-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/year-calendar-leave-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/year-calendar-leave-planner.html)
 
-### 5. Leave balance over time (`leave-balance-over-time`)
+### 6. Leave balance over time (`leave-balance-over-time`)
 
 A line shows the balance day by day: earned, taken, and what ends with the leave year. Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip. Avoid when: Everybody gets a flat 25 days on 1 January. Then "18 left" is enough. In the test: One clear answer to one question. The red drop in March is what makes people act.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-balance-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-balance-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-balance-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/leave-balance-over-time.html)
 
-### 6. Suggested leave dates (`suggested-leave-dates`)
+### 7. Suggested leave dates (`suggested-leave-dates`)
 
 Say how long you want to be away; get dates that use the fewest leave days and fit the team. Best for: "I need ten days off some time this spring." People with free dates, and teams where requests are often turned down. Avoid when: The dates are fixed by a wedding, a flight or school holidays. In the test: Feels like a favour: the hard sum is done and the answer is a short list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/suggested-leave-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/suggested-leave-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/suggested-leave-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/suggested-leave-dates.html)
@@ -72,6 +79,7 @@ Say how long you want to be away; get dates that use the fewest leave days and f
 - Not holding requested days, so the same days are planned twice.
 - Sick days during leave that still use up annual leave. Whether they come back depends on the country: make it a rule you can set.
 - First come, first served at Christmas. Collect wishes until a date, then answer them together.
+- Entering a closed week for everybody without leaving out people who are away or do not work then. They lose the days twice.
 
 ## Test results
 
@@ -102,6 +110,6 @@ Goals:
 
 ## Often used with it
 
-[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md)
+[HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md), [Offboarding](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding.md), [Team check-ins](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-check-ins.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=leave. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.json

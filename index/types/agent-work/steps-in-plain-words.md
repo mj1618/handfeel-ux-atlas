@@ -3,7 +3,7 @@
 
 A list of steps in plain words: done, running now and still to come. Open one to see the work.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One job of about 1 to 20 minutes, started by the person who will use the result.

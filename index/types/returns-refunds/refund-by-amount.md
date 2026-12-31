@@ -3,7 +3,7 @@
 
 Type an amount or pick a common one, give a reason, and see what you keep.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Goodwill, price corrections, services, bookings and subscriptions: money goes back, goods do not.
@@ -88,6 +88,7 @@ Fills the screen. Common amounts stand two by two, the number keypad opens, and 
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md) in Payments in and reminders: A list of all payments with their status. Open one to see its history, the reason and what to do.
 - Alternative to [Cancel dialog with reason and refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/cancel-and-settle.md) in Confirmations and undo: One dialog asks why, and what happens to the money, the booked time and the customer.
+- Alternative to [Partial refund offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/part-refund-the-buyer-accepts.md): You offer part of the money. It is paid only when the buyer accepts.
 
 ## Tested by agents, not by people
 

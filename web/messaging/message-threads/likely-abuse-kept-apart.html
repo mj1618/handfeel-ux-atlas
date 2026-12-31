@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likely abuse in its own folder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every conversation option ---- */
+  .talk { display: flex; flex-direction: column; height: 100dvh; min-width: 0; background: var(--surface); overflow: hidden; }
+  .talk__head { display: flex; align-items: center; gap: 10px; flex: none; min-height: 60px; padding: 8px var(--sp-5); border-bottom: 1px solid var(--line); }
+  .talk__head h1, .talk__head h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .talk__name { flex: 1; min-width: 0; } .talk__name p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .grow { flex: 1; min-width: 0; }
+  .plain { margin: 0; padding: 0; list-style: none; }
+  .linky { min-height: 24px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .linky:hover { text-decoration: underline; }
+  .filecard { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 12px 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .filecard:hover { background: var(--wash-1); } .filecard > .ui-icon { color: var(--text-muted); flex: none; } .filecard .ui-two > span { white-space: normal; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .talk__head { padding: 8px var(--sp-4); } .linky { min-height: 36px; } }
+  .ui-toasts { inset: 68px var(--sp-5) auto auto; } @media (max-width: 860px) { .ui-toasts { inset: 68px var(--sp-4) auto; } } /* never over the box people write in */
+  /* ---- this option ---- */
+  .two { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: 100dvh; background: var(--surface); } .two > * { min-width: 0; min-height: 0; }
+  .list { display: flex; flex-direction: column; border-right: 1px solid var(--line); } .list__in { flex: 1; overflow-y: auto; } .list .ui-tabs { margin: 0 var(--sp-4); } @media (min-width: 861px) { .ui-toasts { inset: auto auto var(--sp-5) var(--sp-5); } .ui-toasts .ui-toast { max-width: 300px; } }
+  .rowb { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; min-height: 68px; padding: 10px var(--sp-4); border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .rowb:hover { background: var(--wash-1); } .rowb[aria-current="true"] { background: var(--wash-accent); } .rowb:focus-visible { outline-offset: -2px; } .rowb b { display: block; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rowb small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rowb time { align-self: start; color: var(--text-muted); font-size: var(--fs-13); padding-top: 2px; }
+  .note { margin: 0; padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .ask { flex: 1; overflow-y: auto; } .ask__in { max-width: 680px; margin: 0 auto; padding: var(--sp-6) var(--sp-5); } .ask__who { display: flex; align-items: center; gap: 14px; margin-bottom: var(--sp-4); } .ask__who h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ask__who p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+  .facts { display: grid; gap: 8px; margin: 0 0 var(--sp-6); padding: 0; list-style: none; } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .facts .ui-icon { color: var(--text-muted); } .facts .is-warn .ui-icon { color: var(--warn); }
+  .talkin { display: flex; flex-direction: column; gap: 4px; } .talkin .ui-bubble { max-width: min(88%, 60ch); padding: 10px 14px; line-height: 22px; border-radius: 18px 18px 18px 5px; } .talkin .ui-bubble--me { border-radius: 18px 18px 5px 18px; } .talkin .ui-bubble p + p { margin-top: 8px; } .meta { margin: 2px 6px 10px; color: var(--text-muted); font-size: var(--fs-12); } .meta--me { align-self: flex-end; }
+  .held { display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; min-height: 40px; margin: 2px 0; padding: 6px 14px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); color: var(--text-muted); font-size: var(--fs-13); } .dead { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .93em; } .talkin .filecard { width: fit-content; }
+  .choose { flex: none; border-top: 1px solid var(--line); background: var(--surface); padding: var(--sp-4) var(--sp-5); } .choose > * { max-width: 640px; margin-inline: auto; } .choose h3 { margin: 0 auto; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .choose p { margin-block: 2px 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .choose__b { display: flex; flex-wrap: wrap; gap: 8px; } .choose__b .is-end { margin-left: auto; }
+  .say { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .only-phone { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .list { border: 0; } .two[data-show="list"] > .talk, .two[data-show="one"] > .list { display: none; } .only-phone { display: inline-flex; } .rowb[aria-current="true"] { background: none; } .two > .talk .talk__head { padding-left: var(--sp-2); } body:has(.two[data-show="list"]) .ui-toasts { inset: auto var(--sp-4) var(--sp-4); } .ask__in { padding: var(--sp-4); } .choose { padding: var(--sp-3) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom)); } .choose__b .ui-btn { flex: 1; } .choose__b .is-end { flex: 1 0 100%; margin: 0; } }
+  @media (min-width: 861px) { .two > .talk .talk__head { display: none; } }
+  .cover { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); } .cover h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .cover h3 .ui-icon { flex: none; color: var(--text-muted); } .cover p { margin: 0; line-height: 22px; } .cover .ui-btn { justify-self: start; } .about { margin: 0; } .about dt { color: color-mix(in oklab, var(--text) 78%, var(--surface)); font-size: var(--fs-13); } .about dd { margin: 0 0 8px; line-height: 22px; } .about dd:last-child { margin: 0; }
+  .word { padding: 0 6px; border-radius: 4px; background: var(--text-muted); color: var(--surface); font-size: var(--fs-13); white-space: nowrap; } .word.is-read { background: none; color: inherit; font-size: inherit; padding: 0; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .shown { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 12px; } .shown .ui-btn { margin-left: -8px; } .gap { flex: 1; } .ask h2:focus { outline: 0; } .rowb small .ui-icon { vertical-align: -3px; margin-right: 4px; } .list .note b { color: var(--text); font-weight: var(--fw-medium); }
+  .ask__who .cm__more { margin-left: auto; } .say p { grid-column: 1 / -1; margin: 0; }
+</style>
+</head>
+<body>
+<div class="two" id="two" data-show="list">
+<section class="list" aria-label="Messages">
+  <header class="talk__head" style="border:0;padding-inline:var(--sp-4)"><div class="talk__name"><h1>Messages</h1></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Messages" id="tabs"><button class="ui-tab" role="tab" data-value="chats">Chats <span class="ui-tab__n" id="n-chats"></span></button><button class="ui-tab" role="tab" data-value="apart" aria-selected="true">Likely abuse <span class="ui-tab__n" id="n-apart"></span></button></div>
+  <div class="list__in" id="rows"></div>
+</section>
+<main class="talk"><header class="talk__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to the list"><i data-ui-icon="arrow-left"></i></button><div class="talk__name"><h2 id="top"></h2></div></header><div id="one" style="display:contents"></div></main>
+</div>
+<div class="ui-menu" id="more" popover aria-label="This chat"><button class="ui-menu__item" data-go="in"><i data-ui-icon="folder"></i><span>Move to likely abuse</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="block" aria-labelledby="block-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="block-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="ui-muted" style="margin:0" id="block-p"></p><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Report as abuse, with these messages</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="block">Block</button></div></dialog>
+<script>
+/* ---- Fairlane Furniture, Monday 28 December 2026, 2:45 pm. The same order in every option. You are Imogen Kerr. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const started = Date.now(), now = () => new Date(new Date(2026, 11, 28, 14, 45).getTime() + Date.now() - started);
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day0 = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()), ago = (d) => Math.round((day0(now()) - day0(d)) / 864e5);
+const dayName = (d) => ['Today', 'Yesterday'][ago(d)] ?? `${WEEK[d.getDay()]} ${d.getDate()} ${MONTH[d.getMonth()]}`;
+const when = (d) => (ago(d) === 0 ? clock(d) : ago(d) < 7 ? `${WEEK[d.getDay()]}, ${clock(d)}` : `${d.getDate()} ${MONTH[d.getMonth()].slice(0, 3)}, ${clock(d)}`);
+const PEOPLE = {
+  me: ['Imogen Kerr', 'Customer service', 1], malik: ['Malik Osei', 'Warehouse', 2], priya: ['Priya Raghunathan', 'Sales', 5], tom: ['Tom Halvorsen', 'Driver', 3],
+  dele: ['Dele Ogunbanjo-Whitfield', 'Operations', 4], yuki: ['Yuki Tanabe', 'Accounts', 6], rosa: ['Rosa Almeida', 'Warehouse', 3], sam: ['Sam Whitlock', 'Left the company', 0],
+  colleen: ['Colleen Marchetti', 'Bellbird Primary School', 4],
+};
+const full = (id) => PEOPLE[id][0], first = (id) => full(id).split(' ')[0];
+const face = (id, size = '') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(/[ -]/).map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const fileCard = (f) => `<button type="button" class="filecard" data-do="file" data-name="${esc(f.n)}">${icon(/jpg|png/.test(f.n) ? 'image' : 'file')}<span class="ui-two"><span>${esc(f.n)}</span><small>${f.s}</small></span></button>`;
+
+/* ---- this option ---- */
+const at = (d, h, m) => new Date(2026, 11, d, h, m);
+/* [word] is a word the program found hurtful. It stays covered after the messages are shown, until it is asked for. */
+const T = [
+  { id: 'gary', name: 'Gary Pruitt', addr: 'gary@pruittcatering.example', c: 5, at: at(28, 13, 58), apart: true, why: 'Insults', about: 'His order #4176 is six days late. He wants his money back.', fact: 'Customer since 2023, 4 orders', open: 0, msgs: ['Six days. SIX. Are you all [idiots] over there or just the one who answers the mail?', 'I want my money back for #4176 today, you [lying] [clowns].'] },
+  { id: 'number', name: '0491 570 110', addr: 'No name, a mobile number', c: 0, at: at(27, 22, 41), apart: true, why: 'A threat', about: 'No order and no question.', fact: 'Never wrote or called before', told: true, open: 0, msgs: ['I know where your [stupid] van parks at night. You will be sorry.'] },
+  { id: 'harriet', name: 'Harriet Bloom', addr: 'harriet@bloomphysio.example', c: 4, at: at(28, 10, 20), apart: true, why: 'Strong words', about: 'Her stool is too low. She wants to swap it for the higher one.', fact: 'Customer since 2021, 9 orders', open: 0, msgs: ['This [bloody] stool is killing my back! Can I swap it for the higher one before we open again on Monday?'] },
+  { id: 'colleen', name: full('colleen'), addr: 'Bellbird Primary School', c: 4, at: at(28, 11, 12), msgs: ['Can we move the delivery to Monday 11 January, 7:30 am?'] },
+  { id: 'malik', name: full('malik'), addr: 'Warehouse', c: 2, at: at(28, 14, 32), msgs: ['Their gate is 2.6 m high. Shall I plan the small truck?'] },
+  { id: 'tom', name: full('tom'), addr: 'Driver', c: 3, at: at(28, 14, 10), msgs: ['I plan the route at 4 pm today.'] },
+];
+let tab = 'apart', cur = 'gary', asked = null; const L = (t = tab) => T.filter((p) => !p.gone && !!p.apart === (t === 'apart')).sort((a, b) => b.at - a.at), find = (id) => T.find((p) => p.id === id);
+const isNo = (p) => /^\d/.test(p.name), call = (p) => (isNo(p) ? 'this number' : p.name.split(' ')[0]), Call = (p) => call(p).replace(/^t/, 'T');
+const pic = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${p.c}" aria-hidden="true">${isNo(p) ? icon('phone', 'sm') : p.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+const words = (p) => p.msgs.join(' ').split('[').length - 1, last = (p) => { const m = p.msgs.at(-1); return m.me ? `You: ${m.me}` : m.replace(/\[(.+?)\]/g, (x, w) => (p.seen ? w : '***')); };
+const say = (p, m) => (m.me ? `<div class="ui-bubble ui-bubble--me"><p>${esc(m.me)}</p></div>` : `<div class="ui-bubble"><p>${esc(m).replace(/\[(.+?)\]/g, (x, w) => (!p.apart ? w : p.open === 2 ? `<span class="word is-read">${w}</span>` : '<span class="word">covered</span>'))}</p></div>`);
+function rows() {
+  $('#n-chats').textContent = L('chats').length; $('#n-apart').textContent = L('apart').length || ''; const l = L();
+  $('#rows').innerHTML = (tab === 'apart' && l.length ? '<p class="note">Sorted by a program, which is wrong now and then. You get no alerts from here. Kept for 30 days.</p>' : '') + (l.map((p) => `<button type="button" class="rowb" data-p="${p.id}"${p.id === cur ? ' aria-current="true"' : ''}>${pic(p)}<span class="grow"><b>${esc(p.name)}</b><small>${p.apart ? `${esc(p.why)}, ${many(p.msgs.length, 'message')}` : esc(last(p))}</small></span><time>${ago(p.at) ? (ago(p.at) === 1 ? 'Yesterday' : `${p.at.getDate()} Dec`) : clock(p.at)}</time></button>`).join('') || '<div class="ui-empty"><h3>Nothing here</h3><p>Messages that are probably meant to hurt come here and not to your chats.</p></div>');
+}
+function one(focus) {
+  const p = find(cur), box = $('#one'); $('#top').textContent = p?.name ?? '';
+  if (!p) { box.innerHTML = '<div class="ui-empty" style="margin:auto"><i data-ui-art="done"></i><h3 tabindex="-1">Nothing was kept apart</h3><p>Your chats are up to date.</p></div>'; ui.enhance(box); if (focus) $('h3', box).focus({ focusVisible: false }); return; }
+  const n = words(p), hid = p.apart && !p.open;
+  const cover = () => `<div class="cover"><h3>${icon('eye-off')}Covered: ${p.why.toLowerCase()}</h3><dl class="about"><dt>What it is about</dt><dd>${esc(p.about ?? '')}</dd><dt>Who it is from</dt><dd>${esc(p.fact ?? '')}</dd>${p.told ? '<dt>Who else knows</dt><dd>Dele Ogunbanjo-Whitfield, because it has a threat</dd>' : ''}</dl><button class="ui-btn" type="button" data-go="show">Show ${many(p.msgs.length, 'message')}</button></div>`;
+  const shown = p.apart ? `<div class="shown"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="hide">${icon('eye-off', 'sm')}Cover again</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-go="words" style="margin:0">${icon(p.open === 2 ? 'eye-off' : 'eye', 'sm')}${p.open === 2 ? 'Cover' : 'Show'} the ${n === 1 ? 'word' : `${n} words`}</button></div>` : '';
+  box.innerHTML = `<div class="ask" tabindex="0" role="region" aria-label="Messages from ${esc(p.name)}"><div class="ask__in"><div class="ask__who">${pic(p, 'ui-avatar--lg')}<div><h2 tabindex="-1">${esc(p.name)}</h2><p>${esc(p.addr)}</p></div>${p.apart ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon cm__more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="More for this chat">${icon('more')}</button>`}</div>
+    ${hid ? cover() : `${shown}<div class="talkin">${p.msgs.map((m) => say(p, m)).join('')}<span class="meta${p.msgs.at(-1).me ? ' meta--me' : ''}">${when(p.at)}</span></div>`}</div></div>
+    <div class="choose">${p.apart ? `<h3>What should happen to it?</h3><p>${esc(Call(p))} does not know that it was kept apart, or that you read it.</p><div class="choose__b"><button class="ui-btn" data-go="out">Not abuse, move to chats</button><button class="ui-btn" data-go="give">${p.given ? 'Take it back from Dele' : 'Let Dele answer'}</button><button class="ui-btn ui-btn--danger-quiet is-end" data-go="block">Block and report</button></div>${p.given ? '<p style="margin-bottom:0;margin-top:10px" role="status">Dele has it now. You do not have to read it.</p>' : ''}`
+      : `<form class="say"><input class="ui-input" aria-label="Write to ${esc(call(p))}" placeholder="Write to ${esc(call(p))}" autocomplete="off"><button class="ui-btn ui-btn--primary">Send</button></form>`}</div>`;
+  ui.enhance(box); if (focus) $('h2', box).focus({ focusVisible: false, preventScroll: true });
+  const f = $('.say', box); if (f) { const i = $('input', f); i.value = p.draft ?? ''; i.oninput = () => { p.draft = i.value; }; f.onsubmit = (e) => { e.preventDefault(); const t = i.value.trim(); if (!t) return; p.draft = ''; p.msgs.push({ me: t }); p.at = now(); rows(); one(); $('.say input').focus(); $('.ask').scrollTop = 1e5; }; }
+}
+const phone = () => matchMedia('(max-width: 860px)').matches, pick = () => $$('#tabs [role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.value === tab)));
+/* Moving takes the talk out of the list you are in; the next one is chosen, still covered. */
+function move(p, what) {
+  const l = L(), i = l.indexOf(p), was = { ...p }, from = tab; if (what === 'block') p.gone = true; else { p.apart = what === 'in'; p.why = what === 'in' ? 'Put here by you' : p.why; p.about ??= 'You moved this chat yourself.'; p.fact ??= p.addr; if (what === 'in') { p.open = 0; p.told = false; } if (what === 'out') p.seen = true; }
+  const rest = L(); cur = (rest[i] ?? rest[i - 1])?.id ?? null; rows(); one(!phone()); if (phone()) { $('#two').dataset.show = 'list'; ($('#rows .rowb') ?? $('#tabs button')).focus(); }
+  ui.toast({ out: `${p.name} is in your chats. Later messages go there too`, in: `${p.name} was moved to likely abuse. Later messages go there too`, block: `${p.name} was blocked and reported` }[what], { action: 'Undo', ms: 10000, onAction() { delete p.gone; Object.assign(p, was); tab = from; cur = p.id; pick(); rows(); one(!phone()); } });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go], [data-p]'); if (!b) return;
+  if (b.dataset.p) { cur = b.dataset.p; rows(); $('#two').dataset.show = 'one'; one(phone()); if (!phone()) $(`[data-p="${cur}"]`).focus(); return; }
+  const p = find(cur), g = b.dataset.go; if (!p) return;
+  if (g === 'show' || g === 'hide' || g === 'words') { p.open = g === 'show' ? 1 : g === 'hide' ? 0 : p.open === 2 ? 1 : 2; one(); const to = $(`[data-go="${g === 'hide' ? 'show' : g === 'show' ? 'hide' : 'words'}"]`); to.focus({ preventScroll: true }); if (g === 'show') { ui.settle($('.shown')); ui.say(`Shown, with ${many(words(p), 'word')} covered`); } }
+  else if (g === 'give') { p.given = !p.given; one(); $('[data-go="give"]').focus(); }
+  else if (g === 'block') { asked = p; $('#block-t').textContent = `Block ${call(p)}?`; $('#block-p').textContent = `New messages from this ${isNo(p) ? 'number' : 'address'} are thrown away. ${Call(p)} is not told.`; ui.open('block', b); }
+  else { if (g === 'in') ui.hide($('#more')); move(p, g); }
+});
+$('#block').addEventListener('close', (e) => { if (e.target.returnValue === 'block') move(asked, 'block'); });
+$('#back').onclick = () => { $('#two').dataset.show = 'list'; ($(`[data-p="${cur}"]`) ?? $('#rows .rowb') ?? $('#tabs button')).focus(); };
+$('#tabs').addEventListener('ui:change', (e) => { const v = e.detail?.value; if (!v || v === tab) return; tab = v; cur = L()[0]?.id ?? null; rows(); one(); });
+if (ui.state !== 'default' && ui.state !== 'none') $('#two').dataset.show = 'one';
+if (ui.state === 'shown') find('gary').open = 1; if (ui.state === 'words-shown') find('gary').open = 2; if (ui.state === 'threat') cur = 'number';
+if (ui.state === 'moved-to-chats') { const p = find('harriet'); p.apart = false; p.seen = true; p.open = 2; p.at = at(28, 14, 40); cur = 'harriet'; tab = 'chats'; }
+if (ui.state === 'none') { T.splice(0, 3); cur = null; }
+pick(); rows(); one();
+</script>
+</body>
+</html>

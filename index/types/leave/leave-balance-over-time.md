@@ -3,7 +3,7 @@
 
 A line shows the balance day by day: earned, taken, and what ends with the leave year.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip.

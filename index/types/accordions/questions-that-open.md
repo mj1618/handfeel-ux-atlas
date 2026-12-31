@@ -3,7 +3,7 @@
 
 A stack of headings. Press one to open its text below it; several can be open.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: Four to ten separate topics of which each person needs one or two: common questions, product details, help.
@@ -101,8 +101,8 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 - [FAQ with all answers open](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/open-question-list.md) in FAQ pages: Every answer is open on one page, with a list of links to jump from on top.
 - [FAQ accordion](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
 - Alternative to [Show more text](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/show-the-rest.md): The first lines are there to read; Show more opens the rest below them.
+- Alternative to [Link heading with a separate arrow](https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions/word-opens-the-page.md): Press the name to go to its page; press the arrow to see what is inside, right here.
 - Alternative to [Footer with quick answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers/quick-answers.md) in Footers: Shows delivery cost, return time and phone as answers. Press one for the details.
-- Alternative to [Hero with common questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes/answers-beside-the-button.md) in Hero sections: Beside the offer and its button, five common questions that open their answer in place.
 
 ## Tested by agents, not by people
 

@@ -3,8 +3,8 @@
 
 Know what is owed both ways, settle the bank, and get the invoices paid.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: accounting dashboard, bookkeeping screen, bank reconciliation page, invoice page, finance dashboard, small business finance home, accounts receivable page, cash flow forecast page, month-end checklist, accounting software UI.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: accounting-screen/many-invoices-in-one-pdf.
+6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: accounting dashboard, bookkeeping screen, bank reconciliation page, invoice page, finance dashboard, small business finance home, accounts receivable page, cash flow forecast page, month-end checklist, accounting software UI, download all invoices, invoices in one PDF, combined invoice PDF, bulk invoice download, print many invoices, export invoices as PDF, invoices for the accountant.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a trained person clears dozens of bank lines in one sitting: **Bank reconciliation workspace** (`bank-reconciliation-workspace`). Dense rows and keys: most lines take one press of Enter, and the difference is always in view.
 - If the question is which bill to pay when: **Cash flow planner** (`cash-flow-planner`). It is the only one where you change a date and see at once whether the money lasts.
 - If two people keep the books together, or work comes in small mixed pieces: **Bookkeeping to-do list** (`bookkeeping-to-do-list`). Each thing has one owner, one button and its proof, and a question goes back and forth without email.
+- If somebody asks for all invoices of a month or a quarter in one file: **Many invoices in one PDF** (`many-invoices-in-one-pdf`). Dates and state find them, and the pages can be checked before the file is made.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Business owner dashboard | What is left on Friday | Owners, no training | 2 presses, message ready | No | This week only | Good: made to be read | Medium: sums must agree |
 | Invoice list with detail | Who has not paid | Whoever sends invoices | 3 presses, with its history | No | No | Good: list, then one invoice | High: list, paper, editor |
 | Bank reconciliation workspace | What is still unmatched | Trained bookkeepers | No | Best: keys and bulk | No | Fair: a long list | High: matching, keys, undo |
+| Many invoices in one PDF | Which invoices, in which file | Whoever hands over the books | Prints them, sends nothing | No | No | Good: choose, then share | Medium: making long PDFs |
 | Cash flow planner | Which day runs short | Owners who plan payments | Only gives it a date | No | Best: six weeks, by day | Fair: dates, no dragging | High: forecast and dragging |
 | Bookkeeping to-do list | What to do next | Owner and bookkeeper together | 2 presses, if it is yours | Sends you to the bank | No | Best: one column | Medium: many kinds of task |
 
@@ -42,12 +44,17 @@ Invoices on the left; the chosen one beside it, with what is owed and what happe
 Bank lines and books in one dense table; Enter accepts, and the difference is always in view. Best for: Bookkeepers who clear a month of bank lines in one sitting. Avoid when: An owner does it now and then: use suggested pairs, or ask one plain question at a time. In the test: Dense but orderly. With the keys it has a rhythm: read, Enter, read, Enter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bank-reconciliation-workspace.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bank-reconciliation-workspace-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/bank-reconciliation-workspace.html)
 
-### 4. Cash flow planner (`cash-flow-planner`)
+### 4. Many invoices in one PDF (`many-invoices-in-one-pdf`)
+
+Choose dates or a state, look through the pages, and download or print one PDF. Best for: The accountant's quarter, a tax check, or a month of paper invoices to post. Avoid when: Each customer should get their own invoice: send them by email. Or somebody needs a file for each invoice: offer a folder of files.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/many-invoices-in-one-pdf.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/many-invoices-in-one-pdf.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/many-invoices-in-one-pdf-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/many-invoices-in-one-pdf.html)
+
+### 5. Cash flow planner (`cash-flow-planner`)
 
 Six weeks side by side; drag a bill to a later week and see if the money lasts. Best for: Owners who decide each week which bill to pay when, with little money to spare. Avoid when: There is always plenty in the bank, or dates and amounts are not kept up: the plan would be wrong. In the test: You move one bill and the whole month answers. The old line stays as dots, so you see what you gained.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/cash-flow-planner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/cash-flow-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/cash-flow-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/cash-flow-planner.html)
 
-### 5. Bookkeeping to-do list (`bookkeeping-to-do-list`)
+### 6. Bookkeeping to-do list (`bookkeeping-to-do-list`)
 
 Everything open in the books as one list, each with proof, a button, or "Ask Ruth". Best for: An owner and a visiting bookkeeper who close each month together. Avoid when: One person does it all day, or most work is of one kind: a page for that kind is faster. In the test: Restful. One thing is open with its proof, and it is always clear whose turn it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/bookkeeping-to-do-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/previews/bookkeeping-to-do-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/accounting-screen/bookkeeping-to-do-list.html)
@@ -63,7 +70,7 @@ Everything open in the books as one list, each with proof, a button, or "Ask Rut
 - Rows that close up after OK, so that the second press of a double-click accepts the next line. The same with a held Enter key.
 - Changing a planned pay date silently changes the due date on the bill. Keep both, and show how many days it is late.
 - Red for every minus. Money going out is normal. Keep red for late and for below zero.
-- All five on one page. Pick the page people live in as home, and link the others from the figures.
+- All six on one page. Pick the page people live in as home, and link the others from the figures.
 - "Reminder sent" while Undo is still offered. Say when it goes out, and "sent" only after that.
 
 ## Test results
@@ -93,6 +100,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [List pages (index pages)](https://mj1618.github.io/handfeel-ux-atlas/index/types/index-pages.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=accounting-screen. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.json

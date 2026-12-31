@@ -3,7 +3,7 @@
 
 A row per person across four weeks, with a bar when they are away. Or a list by day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Seeing who is away tomorrow and next week, before planning a meeting, a shift or your own leave.
@@ -90,7 +90,7 @@ Opens as the list, by day. The calendar is one press away and shows two weeks wi
 - [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md): Decide who, or which room or vehicle, takes each piece of work and when, without booking anybody twice
 - Alternative to [Week capacity grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/week-capacity.md) in Team and resource planners: People by days, and each cell says how many hours are left. No start times, only what still fits.
 - Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
-- Alternative to [Workload heatmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
+- Alternative to [Mark many days and people at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/mark-many-days-and-people.md): Pick days along the top and people down the side. Where they cross, leave is recorded in one go.
 
 ## Tested by agents, not by people
 

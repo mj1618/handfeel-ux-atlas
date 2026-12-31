@@ -3,7 +3,7 @@
 
 Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookkeepers who clear a month of bank lines in one sitting

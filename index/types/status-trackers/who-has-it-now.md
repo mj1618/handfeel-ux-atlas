@@ -94,7 +94,7 @@ The header comes first with both buttons under it at full width. In the chain, w
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Request page with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/request-page.md) in Form sent and thank-you pages: You land on the page of your new request, where the status and all messages will stand.
 - Alternative to [Approve, reject or ask](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
-- Alternative to [Waiting for approval banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md) in Approvals: A box on top of the record says who must approve and since when, with Remind and Withdraw.
+- Alternative to [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md) in Approvals: Numbered steps, one person each. The next one can answer only when the one before has said yes.
 
 ## Tested by agents, not by people
 

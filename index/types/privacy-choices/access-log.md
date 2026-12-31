@@ -3,7 +3,7 @@
 
 A list of people and apps that opened your record, when and why. Ask, or stop them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md
 Rebuild it with the product's own components. 
 
 - Best for: Health, schools, banks, insurance, HR and government: records that many people may open and few should.
@@ -87,6 +87,7 @@ A block per opening: name and role with the time at the right, then â€œOpened: â
 - [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
 - [Access review](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
 - [Connection status list](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- Alternative to [Sealed or masked item](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/sealed-item.md) in Sharing and access: Others do not find it in lists, search or counts, or see only a line without a name.
 
 ## Tested by agents, not by people
 

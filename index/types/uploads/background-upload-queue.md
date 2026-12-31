@@ -93,9 +93,9 @@ A bar along the bottom edge with title, bar and time. A tap anywhere on it opens
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Progress toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Background task tray](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
+- Alternative to [Run in background](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/send-it-to-the-background.md) in Progress and long jobs: A progress window with a “Run in background” button. Press it and the job moves to a list below.
 - Alternative to [Full-page drop target](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/full-page-drop-target.md): Drag files anywhere over the page; a frame and one line say where they will go.
 - Alternative to [Download page](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages/download-page.md) in Shared link and password pages: A list of files with their sizes, and one button that takes them all.
-- Alternative to [Ongoing activity bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells/ongoing-activity-bar.md) in App shells: A slim bar keeps a call, timer or upload in reach on every page.
 
 ## Tested by agents, not by people
 

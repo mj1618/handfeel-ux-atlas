@@ -3,7 +3,7 @@
 
 A list of what it assumed instead of asking. Correct one, and all records based on it change.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Agents either stop for each doubt or mention what they assumed in a text, where a correction means asking again. Here each assumption is a row with the records that rest on it, and one correction changes exactly those. Closest: correcting one matched bank line in Xero, and bulk edit, where people must find the records themselves. It fails if the agent does not notice that it assumed something, or nobody opens the list: link to it from the result.

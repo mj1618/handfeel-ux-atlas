@@ -3,7 +3,7 @@
 
 This year as a strong line, last year in grey; pointing gives both and the difference.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Figures with seasons: sales, bookings, visits, energy, donations.
@@ -86,8 +86,8 @@ The two switches share a line, the legend and the menu follow, then the chart at
 - [Period comparison picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/against-another-period.md) in Date ranges and periods: Two pickers side by side: the period, and the one it is compared with.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - Alternative to [Big number with chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-cards/figure-over-the-chart.md) in Chart cards: The total and its change stand large on top, with buttons for the period.
+- Alternative to [Line chart with range buttons and dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/range-with-from-and-to.md): Buttons for 1 month to all, and two boxes beside them for any other dates.
 - Alternative to [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
-- Alternative to [Combo chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/bars-and-line.md): Bars for one number, a line for another, on the same months, each with its own named scale.
 
 ## Tested by agents, not by people
 

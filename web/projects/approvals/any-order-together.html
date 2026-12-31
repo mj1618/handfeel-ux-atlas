@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } [hidden] { display: none !important; }
+  .top { display: grid; gap: var(--sp-3); } .top__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .by { display: flex; align-items: center; gap: 10px; min-width: 0; } .by > span:last-child { min-width: 0; }
+  .facts { display: grid; margin: 0; } .facts > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 4px var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .say { display: grid; gap: var(--sp-3); } .say .ui-row { flex-wrap: wrap; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+
+/* This option */
+  .page { max-width: 1120px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: start; } .head__sum { text-align: right; } .head__sum b { display: block; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; }
+  .count { display: grid; gap: 10px; } .count h2 { outline: 0; font-size: var(--fs-20); line-height: 28px; } .parts { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; } .parts i { height: 6px; border-radius: 3px; background: var(--line); } .parts .is-yes { background: var(--primary); } .parts .is-no { background: var(--bad); }
+  .side { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .side > li { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; padding: var(--sp-5); border-left: 1px solid var(--line); } .side > li:first-child { border-left: 0; } .side > li.is-me { box-shadow: 0 0 0 2px var(--primary); border-radius: var(--r-lg); border-left-color: transparent; } .side > li.is-me + li { border-left-color: transparent; }
+  .side h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .side .end { display: grid; gap: 8px; margin-top: auto; padding-top: var(--sp-2); } .side .end .ui-btn { justify-content: center; } .ver { display: flex; gap: 8px; align-items: flex-start; line-height: 20px; } .ver .ui-icon { flex: none; } .side q { display: block; quotes: "“" "”"; line-height: 20px; overflow-wrap: anywhere; }
+  .set { display: grid; gap: var(--sp-6); max-width: 640px; } .set ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .set li { padding: 6px 0; border-bottom: 1px solid var(--line); } .set .ui-btn { justify-self: start; }
+  @media (max-width: 860px) { .side { grid-template-columns: minmax(0, 1fr); } .side > li { padding: var(--sp-4); border-left: 0; border-top: 1px solid var(--line); } .side > li:first-child { border-top: 0; } .side > li.is-me { order: -1; } .side .end { margin-top: 0; padding-top: 0; } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } h1 { font-size: 22px; line-height: 28px; } .head { grid-template-columns: minmax(0, 1fr); } .head__sum { display: flex; gap: 8px; align-items: baseline; text-align: left; } .head__sum b { font-size: var(--fs-16); line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="head"><div class="top"><div class="top__title"><h1 id="title"></h1><span id="badge"></span></div><div class="by"><span class="ui-avatar ui-avatar--2" aria-hidden="true">MB</span><span class="ui-two ui-two--wrap"><span>Marcus Bell</span><small id="asked">Office manager, asked everybody today at 9:12 am</small></span></div></div><div class="head__sum"><b id="sum"></b><span class="fine" id="what"></span></div></header>
+  <section class="count" id="count" aria-labelledby="ct"><h2 id="ct" tabindex="-1"></h2><div class="parts" id="parts" aria-hidden="true"></div><p class="ui-muted" id="rule"></p></section>
+  <ul class="side" id="side" aria-label="Who is asked"></ul>
+  <form class="set" id="set" hidden onsubmit="return false"><section><h2 style="margin-bottom:4px">Who is asked</h2><p class="fine" style="margin-bottom:var(--sp-3)">Everybody gets it at the same moment.</p><ul id="people"></ul><p class="ui-error" id="few" hidden><i data-ui-icon="alert sm"></i><span>Choose at least one person</span></p></section>
+    <fieldset class="ui-choices"><legend>It is approved when</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="all" checked><span id="ra"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="most"><span id="rm"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="one"><span>Any one of them says yes</span></label></fieldset><button class="ui-btn ui-btn--primary" type="button" id="send"></button></form>
+  <div class="try" id="try"></div>
+</main>
+<script>
+/* The same request in every option of this type: 10 office chairs, asked for by Marcus Bell */
+const $ = (id) => document.getElementById(id), I = ui.icon, esc = ui.escape;
+const btn = (act, text, kind = '', more = '') => `<button type="button" class="ui-btn ${kind}" data-act="${act}" ${more}>${text}</button>`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.av}" aria-hidden="true">${p.ini}</span>`, first = (p) => p.name.split(' ')[0];
+const P = { dana: { name: 'Dana Brooks', ini: 'DB', av: 3, role: 'Budget', q: 'Is there money for it on the second floor?' }, helen: { name: 'Helen Marchetti', ini: 'HM', av: 6, role: 'Purchases over $3,000.00', q: 'Is the price right, and do we need it?' }, tom: { name: 'Tom Eriksen', ini: 'TE', av: 1, role: 'Finance', q: 'Can we pay it in January?' }, aiko: { name: 'Aiko Lindgren', ini: 'AL', av: 4, role: 'Building and safety', q: 'Do the chairs suit the floor and the desks?' } };
+const ME = 'helen', NUM = ['none', 'one', 'two', 'three', 'four']; let asked = Object.keys(P), said = {}, rule = 'all', form = false, words = '', at = 'ask', seats = 10, sent = '', reminded = new Set();
+const need = () => (rule === 'all' ? asked.length : rule === 'one' ? 1 : asked.length - 1), count = (k) => asked.filter((id) => said[id]?.kind === k).length, open = () => asked.filter((id) => !said[id]);
+const won = () => count('yes') >= need(), lost = () => !won() && asked.length - count('no') < need(), over = () => won() || !open().length;      // a no does not end it: the others still say what they think
+const money = () => ui.money(seats * 349), both = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`, who = (id) => id === ME ? 'you' : P[id].name;
+
+function end(id) {
+  const s = said[id], p = P[id], me = id === ME;
+  if (s) return `<p class="ver">${s.kind === 'yes' ? I('check-circle') : `<span class="bad">${I('x-circle')}</span>`}<span><b>${s.kind === 'yes' ? 'Yes' : 'No'}</b> <span class="fine">${s.when}</span></span></p>${s.note ? `<q>${esc(s.note)}</q>` : ''}${s.kept ? `<p class="fine">${s.kept}</p>` : ''}${me && !over() ? btn('back', 'Change my answer', 'ui-btn--ghost ui-btn--sm') : ''}`;
+  if (over()) return `<p class="fine">Not needed any more</p>`;
+  if (!me) return `<p class="ver ui-muted">${I('clock')}<span>No answer yet</span></p>${reminded.has(id) ? `<span class="ui-btn ui-btn--done">${I('check')}Reminded</span>` : btn('remind', `Remind ${first(p)}`, '', `data-id="${id}"`)}`;
+  if (form) return `<div class="ui-field"><label class="ui-label" for="w">Why not?</label><textarea class="ui-textarea" id="w" rows="3" aria-describedby="wh">${esc(words)}</textarea><p class="ui-help" id="wh">Marcus and the others will read this.</p><p class="ui-error" id="we" hidden>${I('alert', 'sm')}<span>Write a reason</span></p></div>${btn('sendno', 'Say no', 'ui-btn--danger')}${btn('cancel', 'Cancel')}`;
+  return btn('yes', 'Approve', 'ui-btn--primary') + btn('no', 'Say no');
+}
+function draw(focus) {
+  const n = asked.length, a = n - open().length, o = open(); $('title').textContent = `${seats} office chairs`; $('sum').textContent = money(); $('what').textContent = `${seats} at $349.00, Corliss Office Furniture`;
+  const set = at === 'set'; $('set').hidden = !set; $('count').hidden = $('side').hidden = set; $('asked').textContent = set ? 'Office manager, not sent yet' : sent || 'Office manager, asked everybody today at 9:12 am';
+  if (set) { $('badge').innerHTML = '<span class="ui-status">Draft</span>'; $('try').hidden = true; return choose(); }
+  $('badge').innerHTML = won() ? '<span class="ui-status ui-status--done">Approved</span>' : over() ? '<span class="ui-status ui-status--stopped ui-status--bad">Not approved</span>' : `<span class="ui-status ui-status--part">${asked.includes(ME) && !said[ME] ? 'Waiting for you' : 'Waiting'}</span>`;
+  $('ct').textContent = won() ? (rule === 'all' ? `All ${NUM[n]} said yes` : `${count('yes')} of ${n} said yes`) : over() ? `${count('yes')} yes, ${count('no')} no` : `${a} of ${n} have answered`;
+  $('parts').style.setProperty('--n', n); $('parts').innerHTML = [...asked].sort((x, y) => (said[y] ? 1 : 0) - (said[x] ? 1 : 0)).map((id) => `<i class="${said[id] ? `is-${said[id].kind}` : ''}"></i>`).join('');
+  $('rule').textContent = won() ? 'The order goes to Corliss today at 5:00 pm.' : over() ? 'Marcus has all the answers. He can change the request and ask again.' : lost() ? `${both(asked.filter((id) => said[id]?.kind === 'no').map((id) => id === ME ? 'You' : P[id].name))} said no, so it will go back to Marcus. ${o.length === 1 && o[0] === ME ? 'You can still answer' : `${both(o.map((id) => id === ME ? 'you' : first(P[id]))).replace(/^./, (c) => c.toUpperCase())} can still answer`}, and he gets everything at once.` : `Answer in any order. The order goes out when ${rule === 'all' ? `all ${NUM[n]} have` : rule === 'one' ? 'one of them has' : `${NUM[need()]} of them have`} said yes.`;
+  $('side').style.setProperty('--n', n); $('side').innerHTML = asked.map((id) => `<li class="${id === ME && !over() ? 'is-me' : ''}"><div class="ui-row">${face(P[id])}<h3>${id === ME ? 'You' : P[id].name}</h3></div><div><p>${P[id].role}</p><p class="fine">${P[id].q}</p></div><div class="end">${end(id)}</div></li>`).join('');
+  const t = o.find((id) => id !== ME); $('try').hidden = !t || over(); if (t) $('try').innerHTML = `<span>Try it:</span>${btn('playyes', `${first(P[t])} says yes`, 'ui-btn--sm', `data-id="${t}"`)}${btn('playno', `${first(P[t])} says no`, 'ui-btn--sm', `data-id="${t}"`)}`;
+  if (focus) { ($(focus) ?? $('ct')).focus({ preventScroll: true }); if (focus === 'ct') ui.settle($('side')); }
+}
+/* Choosing the people and the rule, before it is sent */
+function choose() { const n = asked.length;
+  if (!$('people').children.length) $('people').innerHTML = Object.entries(P).map(([id, p]) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}" ${asked.includes(id) ? 'checked' : ''}><span class="ui-choice__text"><span>${p.name}</span><span class="ui-small ui-muted">${p.role}</span></span></label></li>`).join('');
+  $('ra').textContent = n > 1 ? `All ${NUM[n]} say yes` : 'All of them say yes'; $('rm').textContent = n > 2 ? `At least ${NUM[n - 1]} of ${NUM[n]} say yes` : 'All but one say yes'; const most = document.querySelector('[name=r][value=most]'); most.disabled = n < 3; if (n < 3 && most.checked) { document.querySelector('[name=r]').checked = true; rule = 'all'; }
+  $('few').hidden = n > 0; $('send').textContent = n > 1 ? `Ask ${NUM[n]} people` : 'Ask one person'; $('send').setAttribute('aria-disabled', n < 1); }
+$('set').addEventListener('change', (e) => { if (e.target.name === 'r') rule = e.target.value; else asked = [...document.querySelectorAll('#people input:checked')].map((i) => i.value); choose(); });
+$('send').onclick = () => { if (!asked.length) return; at = 'ask'; said = {}; draw('ct'); ui.say(`Sent to ${asked.length} people`); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'), act = b?.dataset.act; if (!act) return;
+  if (act === 'yes') { said[ME] = { kind: 'yes', when: 'just now' }; draw('ct'); ui.say(`You said yes. ${$('ct').textContent}`); }
+  if (act === 'no') { form = true; words = ''; draw('w'); }
+  if (act === 'cancel') { form = false; draw(); document.querySelector('[data-act="no"]').focus(); }
+  if (act === 'sendno') { if (!words.trim()) { $('we').hidden = false; $('w').setAttribute('aria-invalid', 'true'); $('w').focus(); return; } said[ME] = { kind: 'no', when: 'just now', note: words.trim() }; form = false; draw('ct'); ui.say(`You said no. ${$('ct').textContent}`); }
+  if (act === 'back') { delete said[ME]; draw('ct'); ui.say('Your answer is taken back'); }
+  if (act === 'remind') { reminded.add(b.dataset.id); draw('ct'); ui.toast(`${first(P[b.dataset.id])} got a message`); }
+  if (act === 'playyes' || act === 'playno') { said[b.dataset.id] = act === 'playyes' ? { kind: 'yes', when: 'just now' } : { kind: 'no', when: 'just now', note: 'Please wait until February.' }; draw('ct'); } });
+$('side').addEventListener('input', (e) => { if (e.target.id === 'w') { words = e.target.value; $('we').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+const yes = (when, note) => ({ kind: 'yes', when, note }), S = ui.state;
+said = { dana: yes('today, 11:20 am', 'Fits the budget.'), aiko: yes('today, 9:40 am') };
+if (S === 'waiting-for-others') said.helen = yes('today, 1:40 pm');
+if (S === 'one-said-no') said.aiko = { kind: 'no', when: 'today, 9:40 am', note: 'The castors scratch the new wooden floor. Order the soft ones.' };
+if (S === 'approved') said = { ...said, helen: yes('today, 1:40 pm'), tom: yes('today, 2:15 pm') };
+if (S === 'changed-afterwards') { seats = 12; sent = 'Office manager, changed 10 to 12 chairs today at 2:30 pm'; said = { aiko: { ...yes('today, 9:40 am'), kept: 'Still counts. It is the same chair.' } }; }
+if (S === 'choose-people-and-rule') { at = 'set'; said = {}; }
+draw();
+</script>
+</body>
+</html>

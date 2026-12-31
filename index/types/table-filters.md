@@ -3,8 +3,8 @@
 
 Narrow a long list, and always see which filters are on.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: table-filters/press-a-value, table-filters/choose-before-loading, table-filters/pause-or-lock-a-filter, table-filters/compare-two-selections.
-14 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: filter bar, faceted search, facets, filter chips, advanced filter, query bar, refine, narrow results, filter sheet, quick filters, column filter, multi-select filter, advanced search, narrow down, facet panel, filter by, filter builder, clear filters, filter dropdown, filter list, narrow a list, hidden rows, filtered out, items hidden by filters, active filters, applied filters, selected filters, remove a filter, required filter, dashboard filter bar, global filters, page filters, filter by this value, disable a filter, click a cell to filter, filter by selected value, filter for value, exclude value, filter from the results table, turn a filter off without removing it, temporarily disable filter, toggle filter on and off, pin a filter, lock selection, mandatory filter, filter required before load, select a filter to see data, no data until filtered, prompt before running, comparative analysis, alternate states, compare segments, segment comparison, A versus B filter, side by side filters.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: table-filters/fill-in-then-search, table-filters/press-a-value, table-filters/choose-before-loading, table-filters/more-like-this-row, table-filters/pause-or-lock-a-filter, table-filters/compare-two-selections.
+16 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: filter bar, faceted search, facets, filter chips, advanced filter, query bar, refine, narrow results, filter sheet, quick filters, column filter, multi-select filter, advanced search, narrow down, facet panel, filter by, filter builder, clear filters, filter dropdown, filter list, narrow a list, hidden rows, filtered out, items hidden by filters, active filters, applied filters, selected filters, remove a filter, required filter, dashboard filter bar, global filters, page filters, filter by this value, disable a filter, click a cell to filter, filter by selected value, filter for value, exclude value, filter from the results table, turn a filter off without removing it, temporarily disable filter, toggle filter on and off, pin a filter, lock selection, mandatory filter, filter required before load, select a filter to see data, no data until filtered, prompt before running, comparative analysis, alternate states, compare segments, segment comparison, A versus B filter, side by side filters, search form, query form, filter form, advanced search form, apply filters button, search button for filters, fill in then search, batch filtering, more like this, show similar, find similar rows, only ones like this, filter by example, filter by this row, right-click filter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If everybody narrows the list by the same two to five fields: **Filter dropdown bar** (`row-of-dropdowns`). They can be seen without pressing anything, and the buttons say what is on.
 - If there are ten or more fields and each person needs a different few, or people must leave a value out: **Add-filter chips** (`add-a-filter`). It takes the same room for any number of fields, and "is not" is a word on the chip.
 - If it is a phone and there is more than one filter, or every change costs a wait: **Filter sheet with result count** (`sheet-with-a-count`). Large targets, one reload, and the button says what you will get. Pair it with any of the others on the desktop.
+- If people know several things before they start, or each search is slow or costs money: **Search form with a Search button** (`fill-in-then-search`). Nothing moves while they fill in the fields, and the list changes once, when they press Search.
 - If people come to look around, in a shop, a catalogue or an archive: **Faceted filter sidebar** (`panel-at-the-side`). Values with counts show what there is before anybody chooses.
 - If the same handful of questions is asked all day: **Quick filter chips** (`one-press-chips`). One press for each. Everything else is out of reach, so put "Add filter" behind the last chip.
 - If experts filter all day, and send filters to each other: **Query language filter** (`typed-query`). Text is fast to write, exact and easy to pass on.
@@ -20,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people can say what they want but do not know the fields: **Natural-language filter** (`ask-in-words`). One line and Enter. The chips it makes must be read each time, because it can guess wrong.
 - If the list goes to others who must know at a glance what is in it, as in a report: **Sentence filter** (`a-sentence`). The filters read as one sentence, and its words can be pressed.
 - If people find the reason to filter while they read the table: a customer, a status, an amount: **Filter by pressing a value** (`press-a-value`). The value is under the pointer already. Add it to any filter bar, so that other values can be reached too.
+- If people find one good example in the list and ask for the others of its kind: **Filter for more like this row** (`more-like-this-row`). One row fills in several filters at once. For a single value, pressing the value is quicker.
 - If people try filters out, or one filter must survive every "Clear all": **Pause or lock a filter** (`pause-or-lock-a-filter`). A tick switches a filter off without losing it, and a lock keeps it. Add both to filter chips.
 - If the figures or rows are slow, or wrong to read, for everything at once: **Choose before anything loads** (`choose-before-loading`). Ask for the one choice that makes them right, and load nothing before that.
 - If the question is how two groups differ, and people filter, note the figure and filter again: **Compare two selections** (`compare-two-selections`). Both sets stay on the screen, and the difference is worked out.
@@ -32,10 +34,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Add-filter chips | 3 | Nothing | Any number of fields | Yes | At once | Good, chips wrap |
 | Filter sheet with result count | 3 | Nothing | Up to 12 fields | No | With the button | Made for it |
 | Faceted filter sidebar | 1 | Fields, values and counts | 5 to 15 fields | No | At once | Becomes a sheet |
+| Search form with a Search button | 2, then Search | All fields | 3 to 8 known facts | No | With Search | Form folds after the search |
 | Quick filter chips | 1 | Every choice | Up to 10 ready filters | No | At once | Good, but later chips hide |
 | Hidden by filters count | 2, in the bar beside it | Field names, and what is hidden | Lists taken for complete | No | At once | Good, last item of the list |
 | Filter by pressing a value | 2 | Values in the rows | Values already in view | Yes | At once | Good, values are underlined |
 | Choose before anything loads | 1 for the first | What must be chosen | Reports and very large lists | No | At once, never before | Good, choices as buttons |
+| Filter for more like this row | 3, for several at once | Rows as examples | More of the same kind | No | With the button | Good, ticks in a sheet |
 | Column header filters | 2 | Column names | Fields that are columns | No | At once | Needs another button |
 | Natural-language filter | Type, then Enter | Three examples | Any number of fields | Yes, "not" or "except" | After a short wait | Good, with dictation |
 | Pause or lock a filter | 1 for on or off | Filters set, also those off | Trying out, one that stays | No | At once | Good, a line per filter |
@@ -65,52 +69,62 @@ One button opens all filters in a sheet; "Show 34 companies" applies them. Best 
 All values are listed beside the results with counts; tick to narrow. Best for: Shops, catalogues and archives where people learn what there is by looking at the choices. Avoid when: The table needs the width, or people already know the two filters they use. Take search-results-pages/results-with-filter-sidebar when people arrive with a search and need the whole results page; this one when you only add filters to a list you have. In the test: The fewest presses for picking values on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/panel-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/panel-at-the-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/panel-at-the-side.html)
 
-### 5. Quick filter chips (`one-press-chips`)
+### 5. Search form with a Search button (`fill-in-then-search`)
+
+Fill in several fields above the list, then press Search. The list changes once. Best for: Office systems where people look something up from a letter or a call: orders, companies, claims, stock. Avoid when: The list answers at once and people try things out: then filters that work at each press are quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/fill-in-then-search.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/fill-in-then-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/fill-in-then-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/fill-in-then-search.html)
+
+### 6. Quick filter chips (`one-press-chips`)
 
 Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off. Best for: A handful of questions that come up every day, phones, and work done standing up. Avoid when: People need their own values or ranges, or more than about ten chips would be needed. In the test: Unbeatable for a question it knows, useless for one it does not. Three of the five goals had no chip.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/one-press-chips.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/one-press-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/one-press-chips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/one-press-chips.html)
 
-### 6. Hidden by filters count (`hidden-by-filters`)
+### 7. Hidden by filters count (`hidden-by-filters`)
 
 The end of the list says how many rows each filter hides, and one press shows them. Best for: Shared lists where a missing row leads to a wrong step: orders, invoices, contacts, stock, tickets. Avoid when: People browse a catalogue and expect most of it to be left out, or counting is too slow even for one total. In the test: The list admits what it leaves out. Choosing filters is the same as in the bar, but one stops wondering whether a company is missing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/hidden-by-filters.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/hidden-by-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/hidden-by-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/hidden-by-filters.html)
 
-### 7. Filter by pressing a value (`press-a-value`)
+### 8. Filter by pressing a value (`press-a-value`)
 
 Press a value in the table, and choose to show only that or leave it out. Best for: Tables that people read first and narrow afterwards: accounts, orders, tickets, query results, logs. Avoid when: People know what they want before they look, or a press on the row must open the record.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/press-a-value.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/press-a-value.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/press-a-value-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/press-a-value.html)
 
-### 8. Choose before anything loads (`choose-before-loading`)
+### 9. Choose before anything loads (`choose-before-loading`)
 
 The page stays empty until one needed filter, such as owner or city, has a value. Best for: Reports, dashboards and very large lists where the total of everything is slow, or simply wrong to read. Avoid when: The whole list is quick and useful. Then show it, and let people narrow it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/choose-before-loading.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/choose-before-loading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/choose-before-loading-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/choose-before-loading.html)
 
-### 9. Column header filters (`in-the-column-heads`)
+### 10. Filter for more like this row (`more-like-this-row`)
+
+Press "More like this" in a row, tick what has to be the same, and see the others. Best for: Lists where one record leads to the next question: customers like this one, orders with the same fault, similar tickets. Avoid when: People come with the value in mind, or records have nothing in common that matters.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/more-like-this-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/more-like-this-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/more-like-this-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/more-like-this-row.html)
+
+### 11. Column header filters (`in-the-column-heads`)
 
 Press a column heading to sort or filter that column, as in a spreadsheet. Best for: Wide work tables used by people who live in spreadsheets: accounts, stock, logistics. Avoid when: Useful fields are not columns, columns can be hidden, or much of the use is on phones. In the test: Quick and natural for anybody used to spreadsheets: the filter is where the values are. On a phone it is a chain of sheets.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/in-the-column-heads.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/in-the-column-heads.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/in-the-column-heads-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/in-the-column-heads.html)
 
-### 10. Natural-language filter (`ask-in-words`)
+### 12. Natural-language filter (`ask-in-words`)
 
 Type what you want in plain words; it becomes filters you can see and correct. Best for: People who know what they want and not what the fields are called, or many fields and rare visits. Avoid when: The same filter is needed every day, or a wrong reading would be costly and hard to notice. In the test: Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time, and should.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/ask-in-words.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/ask-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/ask-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/ask-in-words.html)
 
-### 11. Pause or lock a filter (`pause-or-lock-a-filter`)
+### 13. Pause or lock a filter (`pause-or-lock-a-filter`)
 
 Each filter has a tick to switch it off for now and a lock that keeps it when you clear. Best for: People who try things out: analysis, logs, stock, finance. And lists where one filter, such as your own team, must always stay. Avoid when: Most people set one filter and leave. Then the tick and the lock are two more things to understand on each chip.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/pause-or-lock-a-filter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/pause-or-lock-a-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/pause-or-lock-a-filter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/pause-or-lock-a-filter.html)
 
-### 12. Query language filter (`typed-query`)
+### 14. Query language filter (`typed-query`)
 
 Type field:value in one line, with suggestions and errors at the exact word. Best for: People who filter all day and share filters as text: support, engineering, logs, large archives. Avoid when: Most people come once a week, or the list is used on phones. In the test: The fastest with a keyboard once suggestions do the remembering. On a phone the line is too short to read back what was written.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/typed-query.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/typed-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/typed-query-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/typed-query.html)
 
-### 13. Compare two selections (`compare-two-selections`)
+### 15. Compare two selections (`compare-two-selections`)
 
 Set filters for A and for B, and read both side by side in one table and one chart. Best for: Reports about groups: two regions, two industries, two kinds of customers, with a question about the difference. Avoid when: The comparison is over time (then compare with the period before), or there are more than three groups (then split a chart by the field).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/compare-two-selections.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/compare-two-selections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/compare-two-selections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/compare-two-selections.html)
 
-### 14. Sentence filter (`a-sentence`)
+### 16. Sentence filter (`a-sentence`)
 
 The filter is a readable sentence, and its underlined words are menus. Best for: Reports and lists for people who rarely filter, and any filter that will be read by somebody else. Avoid when: There are more than about six conditions, or the product is translated into many languages. Take rule-builders/sentence when the sentence is a rule that acts by itself later; this one when it only narrows the list on the page. In the test: The clearest answer to "what am I looking at". Pressing a word is odd once, then obvious.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/a-sentence.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/a-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/previews/a-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/table-filters/a-sentence.html)

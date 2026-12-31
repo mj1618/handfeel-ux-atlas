@@ -3,7 +3,7 @@
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements.
@@ -90,8 +90,8 @@ Quick buttons over the full width, then the dates and the comparison. The handle
 - [Relative date range](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - Alternative to [Date range picker with presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- Alternative to [Line chart with range buttons and dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/range-with-from-and-to.md): Buttons for 1 month to all, and two boxes beside them for any other dates.
 - Alternative to [Time step selector](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/time-step-selector.md) in Chart controls: type, time step, breakdown and records: By hour, day, week or month; Automatic picks a step that fits the period.
-- Alternative to [Shaded periods on a chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-parts/shaded-periods.md) in Chart axes, gaps, limits and marked periods: Named bands behind the line mark sales, outages or weekends; drag to mark one yourself.
 
 ## Tested by agents, not by people
 

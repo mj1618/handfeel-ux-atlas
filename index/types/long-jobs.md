@@ -3,15 +3,17 @@
 
 Start something that takes minutes, carry on, and come back to a clear result.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready, stepper progress, dry run, partial failure, retry failed, row status column, progress per row, run a column.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: long-jobs/send-it-to-the-background, long-jobs/one-bar-for-this-one-for-all.
+10 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: progress bar, progress indicator, background task, background job, job status, activity tray, batch progress, bulk operation, long-running operation, import progress, export ready, stepper progress, dry run, partial failure, retry failed, row status column, progress per row, run a column, two progress bars, overall progress, current file progress, file transfer dialog, skip this file, progress dialog, run in background, background queue, minimise to background, multi-step loader.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If the job is one kind of work, takes up to a few minutes, and people watch it: **Inline progress bar with count** (`count-in-place`). Done, total and time left stand where they pressed the button.
+- If several files or steps of very different size run one after the other: **One bar for this file, one for all** (`one-bar-for-this-one-for-all`). The small bar proves that a large file still moves, the large one says how long all of it takes.
 - If a batch of more than about 20 can fail in part: **Partial success result** (`partly-done`). It shows the few that failed, by cause, and sends only those again. Use it as the end of any other option.
 - If people start jobs on several pages and go on working: **Background task tray** (`goes-to-the-tray`). One button on every page shows what runs, what waits and what failed.
+- If people first want to see that it works, and then get on with something else: **Run in background** (`send-it-to-the-background`). The window shows it, and one press moves it to a list below. Nobody has to choose before the start.
 - If it takes ten minutes to hours and ends in a file or a report: **Notify when ready** (`ready-later`). Nobody needs to watch. A message brings them back, and the file is kept in a list.
 - If the job goes through different kinds of work, and one of them cannot be undone: **Staged progress steps** (`stages-with-names`). People see which step is running, until when stopping is harmless, and what a stuck step needs.
 - If the job changes records in a list, and people need some of those records before the rest is done: **Progress on each table row** (`state-on-each-row`). Each row says whether it is done, so the one order somebody needs can be used at once.
@@ -26,9 +28,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Partial success result | On its own result page | It has finished already | At the end, all together | Fix and resend only those | Any batch over 20 | A reason stored per item |
 | Background task tray | Top bar, on every page | Yes, it follows you | The button says "1 failed" | Try again from the tray | 1 to 30 minutes | A job list on the server |
 | Notify when ready | Email or bell, then a list | Yes, close everything | In the message | Reason and another way | 10 minutes to a day | Email, storage, expiry |
+| Run in background | Window first, then bottom strip | Yes, after one press | In its row, or a message | Try again in the row | 1 to 30 minutes | A job list on the server |
 | Staged progress steps | On the page, step by step | Yes, but come back to look | At the step that stops | Answer there, go on there | 2 to 30 minutes | Every step can resume |
 | Progress on each table row | In the list, on each record | Yes, the states stay there | In the row, at once | Fix or Try again there | 1 to 30 minutes | A state per record, live |
 | Test run first | On the page, in two rounds | The rest waits for your yes | After the first 10 | Change it, test 10 others | Any, if hard to undo | A good pick of samples |
+| One bar for this file, one for all | On the page or a window | Only if the server does it | In a row, at once | Skip it, or try again | 1 minute to an hour | Sizes known before the start |
 | Fix problems while it runs | On the page, list below | Yes, it waits for you | As they happen | Fix it, back in the queue | 3 to 30 minutes | A queue that takes items back |
 
 ## Options
@@ -53,22 +57,32 @@ A button in the top bar lists every running job, on whichever page you are. Best
 You ask for a file and leave. An email tells you when it is ready to download. Best for: Large exports, year-end reports and archives that take ten minutes to a day. Avoid when: It usually takes under a minute: show the progress and start the download. In the test: You ask, you leave, it finds you. The only one where the computer can be off.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/ready-later.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/ready-later.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/ready-later-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/ready-later.html)
 
-### 5. Staged progress steps (`stages-with-names`)
+### 5. Run in background (`send-it-to-the-background`)
+
+A progress window with a “Run in background” button. Press it and the job moves to a list below. Best for: Jobs people start and first want to watch, then leave: sending, importing, exporting, copying. Also desktop-style apps that already show a progress window. Avoid when: Nobody ever watches the job. Then start it behind the page at once and show it in a tray.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/send-it-to-the-background.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/send-it-to-the-background.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/send-it-to-the-background-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/send-it-to-the-background.html)
+
+### 6. Staged progress steps (`stages-with-names`)
 
 Named steps, one below the other: done, running now, still to come. Best for: Jobs made of different kinds of work: publish, migrate, close the month, pay everybody. Avoid when: One step repeated many times: a bar with a count says more. Take agent-work/steps-in-plain-words when an AI chooses the steps and people may correct it on the way; this one when the steps are always the same. In the test: Explains itself. You see what is still harmless to stop, before it is too late.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/stages-with-names.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/stages-with-names.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/stages-with-names-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/stages-with-names.html)
 
-### 6. Progress on each table row (`state-on-each-row`)
+### 7. Progress on each table row (`state-on-each-row`)
 
 Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once. Best for: Bulk work on records that people have in a list: sending invoices, getting prices, filling a column, printing labels. Avoid when: The job makes one file, or works on records nobody has on screen. Take status-trackers/progress-in-a-list to follow orders over days; this one is for a job you started. In the test: The list you know, with an answer on every row. You stop waiting for the whole job and use what is done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/state-on-each-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/state-on-each-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/state-on-each-row.html)
 
-### 7. Test run first (`try-a-few-first`)
+### 8. Test run first (`try-a-few-first`)
 
 Run 10 first, look at the results, then run the other 1,240 or change something. Best for: Jobs that cannot be taken back or cost money per item: emails, letters, payments, AI columns. Avoid when: It can be undone with one press, or there are fewer than about 50 items. In the test: Slower at the start and much calmer at the big button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/try-a-few-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/try-a-few-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/try-a-few-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/try-a-few-first.html)
 
-### 8. Fix problems while it runs (`fix-while-it-runs`)
+### 9. One bar for this file, one for all (`one-bar-for-this-one-for-all`)
+
+Two bars: a thick one for all 24 files, a thin one for the file it is on, with Skip this file. Best for: A handful to some hundred things of very different size: uploads, downloads, copies, backups, imports of several files. Avoid when: There is one file, or every item takes a moment, such as an email. The small bar then only flickers: use one bar with a count.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/one-bar-for-this-one-for-all.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/one-bar-for-this-one-for-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/one-bar-for-this-one-for-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/one-bar-for-this-one-for-all.html)
+
+### 10. Fix problems while it runs (`fix-while-it-runs`)
 
 New idea, not seen in a product yet. Failed ones show under the bar at once. Fix one and it goes back into the queue. Best for: Batches of some minutes with a few faults that a person can fix in seconds: addresses, choices, missing fields. Avoid when: It is over in seconds, nobody watches, or one fault would spoil all the others. In the test: The wait becomes useful. When the bar is full, the job really is finished.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/fix-while-it-runs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/fix-while-it-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/previews/fix-while-it-runs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/long-jobs/fix-while-it-runs.html)
@@ -87,6 +101,7 @@ New idea, not seen in a product yet. Failed ones show under the bar at once. Fix
 - Go on in the place where Stop was. A double press then stops and starts the job again
 - A start button that is back after Stop and begins from zero. It has to say "Send the other 597"
 - A finished message only. When the job changes records in a list, people cannot tell whether the one they need is done, and wait for all
+- One bar for files of very different size. It stands still for minutes on the large one, and people stop a job that works
 
 ## Test results
 

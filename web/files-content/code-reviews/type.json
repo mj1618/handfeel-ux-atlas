@@ -3,7 +3,7 @@
   "name": "Code review pages",
   "section": "files-content",
   "job": "Read a change to the code, talk about it and decide if it goes in.",
-  "summary": "Pull request pages: talk first, all files, one file, commit by commit, guided, and with a live preview.",
+  "summary": "Pull request pages: talk first, all files, one file, only what is new, by commit, guided, and with a preview.",
   "usefulness": 40,
   "aka": [
     "pull request page",
@@ -16,7 +16,15 @@
     "stacked pull requests",
     "pr review",
     "code review diff",
-    "pull request card"
+    "pull request card",
+    "pull request versions",
+    "compare versions of a pull request",
+    "incremental review",
+    "changes since last review",
+    "hide reviewed changes",
+    "re-review",
+    "interdiff",
+    "patch sets"
   ],
   "tags": [
     "pull request",
@@ -37,6 +45,11 @@
       "if": "Reviewers read most changes in full, up to about 20 files",
       "use": "all-files-diff",
       "because": "Everything is in one scroll, with search in the page and a list of files."
+    },
+    {
+      "if": "The author has changed something after your review",
+      "use": "since-my-last-review",
+      "because": "You read the few new lines, with your comments beside them, and not everything again."
     },
     {
       "if": "Files are long, or people lose track of what they have read",
@@ -109,6 +122,13 @@
         "What people see",
         "Result above code",
         "High: preview, link to lines"
+      ],
+      "since-my-last-review": [
+        "What is new for you",
+        "Any, from the second round",
+        "The answers to your comments",
+        "Very good: few lines",
+        "High: keep every version"
       ]
     }
   },
@@ -140,7 +160,8 @@
     "versions-suggestions",
     "code-editors",
     "approvals",
-    "comments"
+    "comments",
+    "change-history"
   ],
   "sources": [
     {
@@ -212,6 +233,22 @@
       "url": "https://www.chromatic.com/docs/review/",
       "publisher": "Chromatic",
       "howUsed": "Reviewing what changed on the screen, linked to the pull request.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pull Request Versions",
+      "url": "https://graphite.com/docs/pull-request-versions",
+      "publisher": "Graphite",
+      "howUsed": "Every update is a version; two menus choose what to compare, V switches, and after an update the page offers to hide what was already reviewed. Basis for \"Only what changed since my review\".",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Merge request diff versions",
+      "url": "https://docs.gitlab.com/user/project/merge_requests/versions/",
+      "publisher": "GitLab",
+      "howUsed": "A version for each push, not for each commit, and a comparison of any two of them. Used for the menu of versions.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -414,6 +451,117 @@
         "many-files"
       ],
       "height": 800,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "since-my-last-review",
+      "name": "Only what changed since my review",
+      "usefulness": 38,
+      "idea": "After an update you read only the lines that differ from the version you already read.",
+      "bestFor": "Every review with a second round, which is most of them: changes were asked for, and the author has made them.",
+      "avoidWhen": "It is the first time you read it, or it was rewritten from the start. Then show all changes.",
+      "tradeoffs": {
+        "gains": [
+          "A second round takes minutes, because three lines are read instead of three hundred",
+          "Each comment stands beside the lines that answer it",
+          "Any two versions can be compared, also those that others read"
+        ],
+        "costs": [
+          "The server must keep every version, also after a forced push",
+          "Somebody who reads only the difference can miss how it fits with the rest",
+          "It has to know what you have really read"
+        ]
+      },
+      "seenIn": [
+        "Graphite (hide reviewed changes)",
+        "GitLab (compare diff versions)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head of the request",
+          "\"2 new versions since your review\", then files and lines, whether your comments were dealt with, and which version you read when",
+          "Bar that stays: Since my review or All changes, the two versions being compared, Finish review",
+          "The changed files with the lines around each change. Your comments and the answers stand at the line that replaced the old one",
+          "At the end, folded: the files that are the same as in the version you read"
+        ],
+        "flow": [
+          "Open the request after an update. Since my review is already chosen",
+          "Read the few lines. Settle your comments or answer them",
+          "Unsure how it fits: All changes shows everything against main, and back again",
+          "Finish review. The version now on the screen counts as read"
+        ],
+        "behaviour": [
+          "A version is made with each push, not with each commit",
+          "Read means that you sent a review, whatever the decision. Opening the page or ticking files does not count",
+          "The difference is worked out between the two full texts, so it is right after a forced push as well",
+          "Changes that came in from main are left out",
+          "If a new version arrives while you read, the page stays as it is and offers the new one",
+          "A comment keeps its line through all versions. If the line was replaced, it stands at the new one, and if it is gone, at the place where it was",
+          "From is always older than To. main is the oldest",
+          "Files that are the same are named and folded, each with a way to all changes",
+          "The choice is not remembered. There is something new: Since my review. First review: All changes"
+        ],
+        "states": [
+          "New since my review",
+          "All changes",
+          "Two versions compared",
+          "Nothing new: You are up to date",
+          "First review: no switch, all changes",
+          "Approved: the new version is the one you read"
+        ],
+        "keyboard": [
+          "V: since my review or all changes",
+          "Up and down in a file: line by line, Enter writes a comment",
+          "Ctrl or Cmd and Enter: add the comment"
+        ],
+        "phone": "The switch takes the full width, the versions and Finish review stand below it. One line number, long lines wrap.",
+        "a11y": [
+          "What is compared stands in words above the files and is read out when it changes",
+          "+ and − in front of the lines, not only colour",
+          "The switch is a group of two buttons that says which is pressed"
+        ],
+        "copy": [
+          "\"2 new versions since your review\", not \"Outdated\"",
+          "\"You read version 2 yesterday at 3:14 pm\"",
+          "\"3 more files are the same as in version 2\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "code-reviews/one-file-at-a-time",
+          "how": "The best case for a review on the way: few lines, one decision"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A command that prints the difference between two versions of a request"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same switch in the review panel of a code editor"
+        }
+      ],
+      "alternatives": [
+        "all-files-diff",
+        "commit-by-commit",
+        "approvals/changes-since-last-approval",
+        "versions-suggestions/side-by-side-diff"
+      ],
+      "states": [
+        "default",
+        "all-changes",
+        "two-versions",
+        "nothing-new",
+        "first-review",
+        "approved"
+      ],
+      "height": 900,
       "width": "full",
       "apps": [
         "any"

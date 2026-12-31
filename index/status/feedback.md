@@ -18,21 +18,21 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Notification centre `notification-centre` | screen | 78 | reviewed | `notification-centres` | 4 of 7 | All messages for a person in one place, new and old |
 | Page banner `page-banner` | component | 77 | reviewed | `banners` | 4 of 4 | Wide message across the top of a page or the whole site |
 | Server error page (500) `server-error-page` | page | 76 | reviewed | `error-pages` | 2 of 3 | Something broke on our side; says what was saved and how to go on |
-| Notification bell `notification-bell` | component | 75 | reviewed | `notification-centres` | 1 of 5 | Button that shows there is news and opens it |
+| Notification bell `notification-bell` | component | 75 | reviewed | `notification-centres` | 3 of 5 | Button that shows there is news and opens it |
 | Cookie banner `cookie-consent` | component | 74 | reviewed | `banners` | 1 of 8 | Asks which cookies may be set |
 | No access page (403) `no-access-page` | page | 72 | reviewed | `error-pages` | 1 of 6 | You may not see this, and who can let you in |
 | Success page `success-page` | page | 71 | reviewed | `order-confirmation-pages` `form-sent-pages` | 2 of 4 | Confirms it worked and says what comes next |
 | Optimistic update `optimistic-update` | flow | 70 | reviewed | `loading` | 1 of 3 | Shows the result at once, before the server has confirmed it |
 | Part of the page failed `section-error` | component | 70 | reviewed | `error-pages` | 1 of 2 | One block could not load; the rest still works |
 | Help article `help-article` | page | 69 | reviewed | `help-centres` | 2 of 3 | One question answered in full, step by step |
-| Offline notice `offline-banner` | component | 66 | built | `sync-presence` | 1 of 4 | Says the connection is gone and what still works |
+| Offline notice `offline-banner` | component | 66 | built | `sync-presence` | 2 of 4 | Says the connection is gone and what still works |
 | New version available `update-available` | component | 66 | built | `sync-presence` | 1 of 5 | Says a newer version of the app is ready to load |
 | Announcement bar `announcement-bar` | section | 65 | reviewed | `promotion-sections` `banners` | 3 of 5 | Thin line of news or an offer above the site header |
 | Help icon with explanation `help-icon` | element | 65 | reviewed | `popovers-tooltips` `field-labels` | 3 of 5 | Small mark that opens an explanation of a term or field |
-| Partial success result `partial-success` | component | 65 | reviewed | `long-jobs` `bulk-actions` | 2 of 3 | Some items worked and some failed, with the list to fix |
+| Partial success result `partial-success` | component | 65 | reviewed | `long-jobs` `bulk-actions` | 3 of 3 | Some items worked and some failed, with the list to fix |
 | Background tasks list `background-tasks` | component | 63 | reviewed | `long-jobs` | 3 of 4 | Follows several long jobs from any page |
 | Feedback widget `feedback-widget` | component | 63 | built | `feedback-forms` | 3 of 4 | Opens a short form from any page to tell the makers what you think |
-| Progress with named stages `staged-progress` | component | 62 | reviewed | `long-jobs` | 2 of 5 | Names each step while a long job runs |
+| Progress with named stages `staged-progress` | component | 62 | reviewed | `long-jobs` | 4 of 5 | Names each step while a long job runs |
 | What's new announcement `whats-new` | component | 62 | reviewed | `product-tours` `changelog-pages` | 5 of 7 | Tells people about new features after a change |
 | Contact support page `contact-support` | page | 61 | reviewed | `contact-pages` `help-centres` | 4 of 4 | Leads to the right way to reach a person |
 | Need help block `get-help-block` | component | 61 | built | `help-blocks` | 3 of 4 | Says who to ask, right where people get stuck |
@@ -44,8 +44,8 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Help panel beside the page `help-panel` | component | 58 | built | `product-tours` `help-blocks` | 2 of 3 | Help for this page opens at the side and stays while you work |
 | System and push notification `system-notification` | component | 58 | reviewed | `notification-centres-on-phone` `peek-hold-notifications` | 0 of 9 | Message shown by the phone or computer, outside the app |
 | Guidance beside a field or task `contextual-guidance` | component | 57 | built | `field-labels` | 3 of 4 | Short advice where the decision is made |
-| Edit conflict `conflict-notice` | component | 56 | reviewed | `saving-changes` | 1 of 4 | Two people changed the same thing; choose or merge |
-| Limit reached notice `limit-reached` | component | 56 | reviewed | `usage-limits` | 3 of 7 | Says a limit is met and what can be done |
+| Edit conflict `conflict-notice` | component | 56 | reviewed | `saving-changes` | 2 of 4 | Two people changed the same thing; choose or merge |
+| Limit reached notice `limit-reached` | component | 56 | reviewed | `usage-limits` | 4 of 7 | Says a limit is met and what can be done |
 | Sync status `sync-status` | element | 56 | built | `sync-presence` | 2 of 3 | Tells whether changes have been sent and are the same everywhere |
 | Reason why something is unavailable `disabled-reason` | element | 55 | reviewed | `buttons` | 1 of 3 | Says why a button or choice is off and what would turn it on |
 | Outage and maintenance banner `outage-banner` | component | 55 | reviewed | `banners` | 1 of 3 | Says a service is or will be down, on every page |

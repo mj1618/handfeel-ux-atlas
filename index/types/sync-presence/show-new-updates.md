@@ -3,7 +3,7 @@
 
 The list stays still. “Show 7 updates” brings in what others changed, and marks it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Task lists, orders, tickets and feeds that others change while you work in them.

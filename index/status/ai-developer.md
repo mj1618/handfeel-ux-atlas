@@ -44,7 +44,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Ask your data `ask-your-data` | component | 48 | reviewed | `report-builders` | 3 of 5 | Type a question in plain words and get a chart or figure |
 | Ghost text completion `ghost-text` | component | 48 | reviewed | `writing-help` | 1 of 3 | Offer the rest of the sentence or line in grey, taken with one key |
 | Tool call card `tool-call-card` | component | 48 | built | `agent-work` | 1 of 4 | Show which tool the AI used, with what, and what came back |
-| Agent task list `agent-task-list` | screen | 47 | built | `agent-work` `ai-screen` | 2 of 4 | All agent jobs in one place, those that need someone first |
+| Agent task list `agent-task-list` | screen | 47 | built | `agent-work` `ai-screen` | 3 of 4 | All agent jobs in one place, those that need someone first |
 | AI projects `ai-projects` | screen | 46 | reviewed | `ai-assistant-pages` | 1 of 1 | Group chats that share files and instructions |
 | Ask about a document `ask-about-documents` | screen | 46 | reviewed | `ai-screen` `ai-answers` | 2 of 4 | Ask questions of a file or a set of files and see the passage |
 | Ask about something selected `ask-about-selection` | component | 46 | reviewed | `ai-answers` | 1 of 3 | Mark words, a row or part of a picture and ask about just that |
@@ -69,14 +69,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Tool permissions for an AI `ai-tool-permissions` | screen | 43 | reviewed | `permissions` | 1 of 4 | Set per tool: never, ask first or always |
 | Voice conversation with an AI `ai-voice-conversations` | screen | 43 | reviewed | `voice-barge-in-live` `voice-attention-ring` | 0 of 4 | Talk with an AI, interrupt it, and keep what was said |
 | AI autonomy setting `autonomy-setting` | component | 43 | reviewed | `ai-permissions` `permissions` `ask-or-guess-line` | 2 of 3 | How far the AI may go without asking |
-| Prompt library `prompt-libraries` | page | 43 | built | `prompt-libraries` | 3 of 5 | Find a good prompt again and share it |
+| Prompt library `prompt-libraries` | page | 43 | built | `prompt-libraries` | 4 of 5 | Find a good prompt again and share it |
 | Prompt with blanks `prompt-template` | component | 43 | reviewed | `prompt-boxes` `ai-assistant-pages` | 2 of 2 | A ready request where only a few words are filled in |
 | Slash commands in a prompt `slash-commands` | component | 43 | reviewed | `launchers` | 1 of 2 | Type / to run a command or use a saved prompt |
 | App builder by prompt `ai-app-builders` | screen | 42 | built | `app-builders` | 5 of 5 | Say what is needed and watch a working page or tool appear |
 | What this AI can and cannot do `ai-capability-notice` | component | 42 | built | `ai-notices` | 1 of 1 | Says plainly what to expect |
 | AI evaluation `ai-evaluations` | screen | 42 | built | `assistant-setup` | 1 of 3 | Find out if a changed prompt or model answers better |
 | Generated interface in an answer `generated-interface` | component | 42 | reviewed | `ai-answers` | 1 of 3 | Answer with a working control, form or chart instead of text |
-| AI answer review `human-review-queue` | screen | 42 | reviewed | `ai-screen` `help-desk-screen` | 2 of 4 | People check answers, mark them and correct the machine |
+| AI answer review `human-review-queue` | screen | 42 | reviewed | `ai-screen` `help-desk-screen` | 3 of 4 | People check answers, mark them and correct the machine |
 | AI score or prediction with reasons `prediction-with-reasons` | component | 42 | built | `attention-insights` | 1 of 3 | A guess about a record, why, and how sure |
 | AI morning brief `ai-morning-brief` | component | 41 | reviewed | `ai-summaries` `mail-inbox` | 2 of 4 | What needs someone today, gathered from mail, calendar and work |
 | AI refusal message `ai-refusal-message` | component | 41 | built | `ai-notices` | 1 of 2 | Say what the AI will not do, why, and what still works |
@@ -86,14 +86,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI training consent `ai-data-use-choice` | component | 40 | built | `ai-settings` | 3 of 3 | Decide whether own data may be used to improve the AI |
 | AI website generator `ai-site-generator` | flow | 40 | built | `page-builders` | 1 of 3 | Describe a business and get a first site to correct |
 | Code playground `code-playground` | screen | 40 | built | `code-blocks` | 1 of 3 | Change code and see at once what it does |
-| Pull request page `code-reviews` | page | 40 | built | `code-reviews` | 6 of 9 | Read a change, talk about it and decide if it goes in |
+| Pull request page `code-reviews` | page | 40 | built | `code-reviews` | 7 of 9 | Read a change, talk about it and decide if it goes in |
 | Edit a sent prompt and branch `edit-and-branch-chat` | component | 40 | reviewed | `ai-answers` | 2 of 3 | Change an earlier request and go on from there |
 | Environment variables `environment-variables` | screen | 40 | built | `key-value-editors` | 3 of 3 | Names and secret values per place |
 | Error list `error-tracking` | screen | 40 | reviewed | `log-explorers` | 2 of 5 | Errors grouped, with how many people they hit |
 | Plan with steps and state `plan-with-steps-and-state` | component | 40 | built | `agent-work` | 1 of 1 | Tasks with progress inside a message |
 | Private AI chat `private-chat` | element | 40 | built | `ai-notices` | 1 of 2 | Talk without it being kept or learned from |
 | SQL editor `query-editors` | screen | 40 | built | `code-editors` | 3 of 12 | Write a question to a database and see rows |
-| Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 1 of 5 | Stop AI costs before they surprise someone |
+| Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 2 of 5 | Stop AI costs before they surprise someone |
 | Task assigned to an agent `assign-to-agent` | component | 39 | built | `agent-work` | 1 of 3 | Give work to an agent the way it is given to a colleague |
 | AI mode switch `assistant-mode-switch` | component | 39 | built | `ai-mode-controls` | 3 of 3 | Choose the kind of work: chat, search, plan, build |
 | Assistant over the screen `assistant-overlay` | component | 39 | mapped |  | 0 of 5 | Ask about what is showing now without leaving it |
@@ -388,7 +388,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Read marks on changed files `viewed-files` | element | 21 | mapped |  | 0 of 2 | Tick files as you read and see what is left |
 | AI companion `ai-companion` | screen | 20 | mapped |  | 0 of 3 | Talk with a made-up person that remembers |
 | Node graph for AI media `ai-media-node-graph` | screen | 20 | mapped |  | 0 of 2 | Wire models, prompts and pictures into a repeatable recipe |
-| Security alert triage `alert-triage` | screen | 20 | reviewed | `triage-queues` | 0 of 0 | Alert, facts, then close or raise |
+| Security alert triage `alert-triage` | screen | 20 | built | `triage-queues` | 0 of 0 | Alert, facts, then close or raise |
 | Block coding `block-coding` | screen | 20 | mapped |  | 0 of 3 | Build a program from pieces that fit together |
 | Bot traffic view `bot-traffic` | screen | 20 | mapped |  | 0 of 0 | Share of robots, and rules to block |
 | Branch protection rules `branch-protection` | screen | 20 | mapped |  | 0 of 2 | What must be true before a change may go in |

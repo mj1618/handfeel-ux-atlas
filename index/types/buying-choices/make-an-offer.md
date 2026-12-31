@@ -3,7 +3,7 @@
 
 Press an amount below the price, send it, and the seller says yes, no, or names another.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Used and single things, last pieces, and larger orders between businesses
@@ -85,4 +85,6 @@ The picture is flat, the panel below. The three answers stand below each other, 
 - [Offers inbox for the seller](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/offers-inbox.md): All offers per product, best on top. Accept, name another price, or let rules answer.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
 - [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
+- Alternative to [Partial refund offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/part-refund-the-buyer-accepts.md) in Returns and refunds: You offer part of the money. It is paid only when the buyer accepts.
+- Alternative to [Offer to people who saved it](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/lower-price-to-those-who-saved-it.md): The seller sends everyone who saved a thing a lower price, for a few days.
 - Alternative to [Sealed bid](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/sealed-bid.md): You hand in one secret bid. All are opened together, and the highest wins.

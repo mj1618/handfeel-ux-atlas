@@ -3,7 +3,7 @@
 
 Orders move across four columns as the team packs them, live on every screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to eight people packing side by side, shop counters with collection, kitchens and same-day delivery.
@@ -77,6 +77,7 @@ One column at a time, chosen with tabs that show the counts. Tickets fill the wi
 - phone: One column fills the screen, with a button that sends the ticket on. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
 - watch: Only your own orders, with one button to send each on. See [Board on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/component.json): Your own cards, one per screen: send each to the next column with one press, or say it is stuck. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/kanban-on-watch/)
 - kiosk: A shared touch screen that people tap in passing. See [Board on a shared wall screen](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kanban-on-kiosk/component.json): A board nobody signs in to: tap an order, tap your name, and it moves with your name on it. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/kanban-on-kiosk/)
+- Equivalent to [Order list with a status menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/change-the-state-in-the-list.md): Change the status in the row, or tick several orders and change them together.
 
 ## Also consider
 

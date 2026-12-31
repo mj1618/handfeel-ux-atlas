@@ -3,7 +3,7 @@
 
 A bar where you pressed the button, with "340 of 1,250" and the time left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: One kind of work that takes 10 seconds to about 10 minutes and that people like to watch.
@@ -91,9 +91,9 @@ The same. Count and time left wrap to two lines when they do not fit. Buttons ar
 - [Progress toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Loading button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Run in background](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/send-it-to-the-background.md): A progress window with a “Run in background” button. Press it and the job moves to a list below.
+- Alternative to [Loading overlay on a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/cover-over-the-table.md) in Loading states: A pale cover locks the rows, and a box on it says what runs and how far.
 - Alternative to [Progress on each table row](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/state-on-each-row.md): Each row in the list says waiting, sending, sent or failed, and sent ones can be used at once.
-- Alternative to [Test run first](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/try-a-few-first.md): Run 10 first, look at the results, then run the other 1,240 or change something.
-- Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.
 
 ## Tested by agents, not by people
 

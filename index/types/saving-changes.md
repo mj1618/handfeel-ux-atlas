@@ -3,8 +3,8 @@
 
 Save what someone changed, and show that it is saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: save button, save and cancel, autosave, auto save, unsaved changes bar, contextual save bar, save bar, sticky save footer, dirty state, draft and publish, scheduled publishing, inline section edit, edit conflict, merge conflict, optimistic locking, leave without saving warning, saved indicator, this event, this and following, all events, apply to existing, edit recurring series, effective date, future-dated change, scheduled price change, change scope.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: saving-changes/deleted-while-you-edited.
+8 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: save button, save and cancel, autosave, auto save, unsaved changes bar, contextual save bar, save bar, sticky save footer, dirty state, draft and publish, scheduled publishing, inline section edit, edit conflict, merge conflict, optimistic locking, leave without saving warning, saved indicator, this event, this and following, all events, apply to existing, edit recurring series, effective date, future-dated change, scheduled price change, change scope, deleted by another user, record was deleted, edit and delete conflict, keep or drop, restore with my changes, record no longer exists.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers or the public see the result: **Draft and publish** (`draft-and-publish`). Work can stay half finished while the live version does not change.
 - If two people can have the same record open. Add this to any of the others: **Edit conflict: compare and choose** (`someone-else-changed-it`). Without it, the second person to save overwrites the first without knowing.
 - If the changed value is also used by other records: open quotes, booked appointments, a repeating series. Add this to any of the others: **Ask what the change applies to** (`ask-what-it-applies-to`). People choose what else changes, and see in numbers what stays as it is.
+- If somebody can delete a record while a colleague has it open. Add this to any of the others: **Deleted while you edited it** (`deleted-while-you-edited`). There is nothing to compare field by field. The question is whether it exists. Not tested yet.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Draft and publish | When you publish | 2 to go live | Draft saved and Live since | Never asks | Undo one, all, or publishing | High |
 | Ask what the change applies to | As far as you choose | 1, or 2 when it asks | Saved, and how many changed | Asks if something changed | One Undo for all of it | Medium to high |
 | Edit conflict: compare and choose | On Save, after choosing | 1, plus 1 per clash | Says what came from whom | Stops: settle or discard first | Undo brings both back | Medium |
+| Deleted while you edited it | When you bring it back | 1, plus 1 to choose | Says it is back, or not | Your changes stay beside the form | Undo leads back to the question | Medium: needs a trash |
 
 ## Options
 
@@ -66,6 +68,11 @@ Save asks how far the change goes: new orders only, existing quotes too, or from
 A colleague saved first: see both versions side by side and choose which to keep. Best for: Any shared record without live editing together: products, customers, bookings, settings, articles. Avoid when: Everybody edits live in the same document, or only one person ever changes it. In the test: An interruption, but a short one. It is always clear whose value is whose.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/someone-else-changed-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/someone-else-changed-it.html)
 
+### 8. Deleted while you edited it (`deleted-while-you-edited`)
+
+A colleague deleted what you are editing: bring it back with your changes, or leave it deleted. Best for: Shared records that people can delete: products, customers, tasks, pages. Also after working offline. Avoid when: Deleted things cannot come back, for example by law. Then only offer to copy the changes or start a new record.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/deleted-while-you-edited.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/deleted-while-you-edited.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/previews/deleted-while-you-edited-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/saving-changes/deleted-while-you-edited.html)
+
 ## Pitfalls
 
 - Writing Saved before the server has answered. Say Saving until it has, and say Not saved when it has not.
@@ -83,6 +90,7 @@ A colleague saved first: see both versions side by side and choose which to keep
 - Clearing or refilling the form when the save comes back. What somebody typed in that second is gone.
 - Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z.
 - Changing a price, a rate or one date of a series without saying what else changes. People find out from a customer.
+- Saving over a deletion without a word. The record is back, and the person who deleted it finds out from a customer.
 
 ## Test results
 
@@ -115,6 +123,6 @@ Goals:
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md), [Event forms and repeats](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md), [Form layouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=saving-changes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.json

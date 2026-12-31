@@ -4,7 +4,7 @@
 Answer customers in time, without missing one or answering twice.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: help desk UI, support inbox page, ticket page, ticket detail page, agent desktop, agent workspace, customer service console, support dashboard, service desk, ticketing system screen, contact centre screen, call centre screen.
+6 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: help desk UI, support inbox page, ticket page, ticket detail page, agent desktop, agent workspace, customer service console, support dashboard, service desk, ticketing system screen, contact centre screen, call centre screen, ticket tabs, tickets in tabs, several tickets open, multiple open tickets.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people answer two to four live chats at once: **Live chat console** (`live-chat-console`). All chats are in view, so nobody waits behind a tab. One chat at a time needs no page of its own.
 - If an AI writes answers and a person must approve them: **AI draft approval queue** (`ai-draft-approval-queue`). Message, draft and sources stand side by side. A good draft took one press to send, a refund two.
 - If customers ring you: **Phone support call screen** (`phone-support-call-screen`). Nobody can scroll through a history while talking. It shows one likely reason and what to say.
+- If people jump between several open tickets in the middle of an answer: **Ticket workspace with tabs** (`support-inboxes/tickets-in-tabs`). Each ticket is a tab that keeps its draft and shows new messages. It is built under support inboxes.
 
 ## Compare
 

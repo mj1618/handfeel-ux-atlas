@@ -3,8 +3,8 @@
 
 Say something about one thing, get an answer, and close the matter.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comments/comment-box, comments/naming-somebody-lets-them-in.
-9 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: comment thread, annotations, mentions, @mention, inline comments, review comments, feedback pins, proofing, suggested edits, track changes, reactions, emoji reactions, quick poll, resolve comment, discussion, comment form, comment box, leave a comment, guest comments, blog comments, comment moderation, mention to share, mention to invite, private comments, private discussion, tag a colleague, add people by mention, group mention.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: comments/comment-box, comments/naming-somebody-lets-them-in, comments/only-your-own-remarks.
+10 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: comment thread, annotations, mentions, @mention, inline comments, review comments, feedback pins, proofing, suggested edits, track changes, reactions, emoji reactions, quick poll, resolve comment, discussion, comment form, comment box, leave a comment, guest comments, blog comments, comment moderation, mention to share, mention to invite, private comments, private discussion, tag a colleague, add people by mention, group mention, beta reader feedback, test readers, blind comments, independent feedback, comments only the author sees, private annotations.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If yes, thanks, or one of three answers is enough: **Reactions and quick poll** (`quick-voices`). One press instead of six replies that say yes. Add it to a comment thread.
 - If work comes back in a new version and you check it: **Before and after for each comment** (`before-and-after-check`). It shows what was missed and what changed without asking. Comments come first, in another option.
 - If talks are private, and a third person joins now and then: **Naming somebody lets them in** (`naming-somebody-lets-them-in`). The name is the invitation, and the box says what they will read. For open pages use under-the-record.
+- If you ask several people for their own opinion of a text: **Private comments from each reader** (`only-your-own-remarks`). Nobody follows the first comment, and three remarks on the same words mean something.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Assigned comments | One person and a day | Names the place | The person says done | Best: only yours show | Same list | A second task list |
 | Reactions and quick poll | A comment | No | Only a poll closes | Counts, not lines | Large targets | A thumb read as approval |
 | Before and after for each comment | A comment and a version | Yes, shows a cut-out | Right, or not yet | One pass, progress shown | Works, more scrolling | Needs saved versions |
+| Private comments from each reader | Words in a text | Yes, to the word | The author presses Done | Same words, one card | Under each paragraph | The same remark many times |
 
 ## Options
 
@@ -80,6 +82,11 @@ One press answers: a thumb under a comment, or a vote in a small poll. Best for:
 New idea, not seen in a product yet. A new version comes back: each comment shows its spot before and after. Say right or not yet. Best for: Work that goes back and forth: designs, brochures, web pages, plans, translations. Avoid when: There are no versions, or the person who does the work also decides if it is right. In the test: Like going down a checklist with the evidence beside it. Good for checking, no use for talking.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/before-and-after-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/before-and-after-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/before-and-after-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/before-and-after-check.html)
 
+### 10. Private comments from each reader (`only-your-own-remarks`)
+
+Each reader sees only their own comments. The author sees them all, beside the same words. Best for: Test readers, course work, tenders and drafts where you want to know what each person thinks alone. Avoid when: A team that works on the text together. They repeat each other and cannot agree.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/only-your-own-remarks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/only-your-own-remarks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/previews/only-your-own-remarks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/comments/only-your-own-remarks.html)
+
 ## Pitfalls
 
 - Naming somebody who cannot open the page, without a word about it. Say it in the box, and offer to let them in.
@@ -95,6 +102,7 @@ New idea, not seen in a product yet. A new version comes back: each comment show
 - Asking guests for a name and an email before they can write. Text first, then the name, and the email is optional.
 - A guest’s comment that vanishes because it waits for approval. Show it to them, and say that it waits.
 - Letting somebody from outside in because their name was typed. Ask for one more tick.
+- Showing private remarks to everybody later. They were written for one person: ask first, or start a new round.
 
 ## Test results
 

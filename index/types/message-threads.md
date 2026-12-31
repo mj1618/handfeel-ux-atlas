@@ -3,8 +3,8 @@
 
 Let people follow what was said, see what is new, and answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-threads/private-notes-between-mails.
-9 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message, thread notes, email notes, note to self, private notes, sticky notes on email.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: message-threads/private-notes-between-mails, message-threads/likely-abuse-kept-apart.
+10 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: chat, message list, chat window, conversation view, thread, direct messages, DM, group chat, team chat, channel, email thread, email chain, reply in thread, video call, video meeting, message request, chat UI, chat messages, conversation thread, direct message, thread notes, email notes, note to self, private notes, sticky notes on email, hidden requests, hidden messages, harassment filter, filtered folder, abusive messages, offensive message filter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have to see or show something: an appointment, a lesson, an interview: **Video call** (`video-call`). A matter with several questions is settled in one go. Nothing is left to read afterwards, so write down what was agreed.
 - If every message belongs to an order, a case or a job, and people come back after hours or days: **Channel with topics** (`topics-in-a-channel`). You read topic by topic with one button and can skip whole ones. Each new one needs a name first.
 - If one person handles a matter by email and phone over weeks: **Private notes between the emails** (`private-notes-between-mails`). What was said on the phone stands between the emails it belongs to. Add it to the email thread.
+- If people who answer the public get insults or threats among real questions: **Likely abuse in its own folder** (`likely-abuse-kept-apart`). They choose when to read it, and a rude message with a real question is still found.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Channel with topics | Best: one place for each | Best: Next, topic by topic | Last lines show your name | Good, wide lines | Topic list, then topic | Messages in the wrong topic |
 | Message requests | One person at a time | New people wait in a list | One decision for each person | Files held back until accepted | List, then the person | A real customer waits unseen |
 | Chat with open questions on top | Mixed, but questions stand apart | Questions on top, then scroll back | Best: a list, no search | Good, wide lines | List takes a third | Wrong or forgotten questions |
+| Likely abuse in its own folder | One person at a time | Waits covered, no alert | A summary says what it wants | Shown on request | List, then the person | A real customer sorted out |
 
 ## Options
 
@@ -80,6 +82,11 @@ A new person waits until you accept, decline or block them. Best for: Public pro
 New idea, not seen in a product yet. Questions to you stay on top of the chat until you answer them. Best for: Teams who ask each other for things in chat all day, and people who are often away for hours. Avoid when: The chat is mostly news and small talk, or a task list already holds what people ask for. In the test: The only one that tells you who waits. For everything else it is a channel with less room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/open-questions.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/open-questions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/open-questions.html)
 
+### 10. Likely abuse in its own folder (`likely-abuse-kept-apart`)
+
+Hurtful messages skip your chats. They wait covered in a folder until you choose to read them. Best for: Shops, public people, councils and support teams who get insults or threats among real questions. Avoid when: A small team that knows everybody who writes. Muting or blocking one person is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/likely-abuse-kept-apart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/likely-abuse-kept-apart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/previews/likely-abuse-kept-apart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/message-threads/likely-abuse-kept-apart.html)
+
 ## Pitfalls
 
 - Jumping to the end when a message arrives while somebody reads further up.
@@ -94,6 +101,8 @@ New idea, not seen in a product yet. Questions to you stay on top of the chat un
 - Marking everything as read on opening. Do it when the end was in view for about a second.
 - Losing half-written text when somebody presses Edit, opens another thread or changes the tab. Keep a draft for each place.
 - A private note that looks like an email, or a box where the two can be mixed up. Give it another colour, a lock and the words, and never quote it.
+- Showing the first words of a hurtful message in a list or in an alert. Show the kind and the number instead.
+- Hiding likely abuse without saying where. A real customer with strong words then waits for ever.
 
 ## Test results
 
@@ -135,6 +144,6 @@ Goals:
 
 ## Often used with it
 
-[Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [File and document lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md)
+[Inbox pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Reporting and moderating content](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md), [Count badges, unread and new marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/count-badges.md), [Dates and times as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-text.md), [File and document lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists.md), [Dividers and grouping](https://mj1618.github.io/handfeel-ux-atlas/index/types/dividers.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=message-threads. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.json

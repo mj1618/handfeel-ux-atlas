@@ -3,7 +3,7 @@
 
 Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, travel and bookings that refund to cards, where the money takes days and people write to ask.
@@ -93,6 +93,7 @@ One column: title, steps downwards with their dates, statement, button, then the
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Order status email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- Alternative to [Return without an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-without-an-account.md): Order number and email open the return. No sign-in, and a return number at the end.
 
 ## Tested by agents, not by people
 

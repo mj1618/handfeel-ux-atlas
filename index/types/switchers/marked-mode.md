@@ -3,7 +3,7 @@
 
 A coloured band and edge say you are in test mode or viewing as a customer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Test data, viewing as a customer, an old version: places where pressing means something else than usual.

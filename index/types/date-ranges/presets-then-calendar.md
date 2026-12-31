@@ -98,6 +98,7 @@ The button takes the full width with the name over the dates. It opens a bottom 
 - [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - Alternative to [Month, quarter or year picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/month-or-quarter.md) in Date and time fields: Twelve months under a year; switch to quarters or whole years, or type q1 2027.
+- Alternative to [Line chart with range buttons and dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/range-with-from-and-to.md) in Line charts and trends: Buttons for 1 month to all, and two boxes beside them for any other dates.
 - Alternative to [Period comparison picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
 
 ## Tested by agents, not by people

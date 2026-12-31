@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More menu that fills itself: menus</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A row that is off can still be reached, and says why underneath */
+  .ui-menu__item[aria-disabled="true"], .ui-menu__item[aria-disabled="true"] > .ui-icon { color: var(--text-muted); cursor: not-allowed; }
+  .ui-menu .ui-menu__item[aria-disabled="true"]:is(:hover, :focus) { background: var(--wash-1); }
+  /* The pointer moves the focus, so only the row with the focus is lit. A finger lights nothing until it presses. */
+  .ui-menu .ui-menu__item:hover:not(:focus, [aria-expanded="true"]) { background: none; }
+  @media (pointer: coarse) { .ui-menu .ui-menu__item:focus:not(:focus-visible, :active) { background: none; } }
+  /* A shadow does not show on a dark page: there, a line marks the edge of what floats */
+  .ui-menu, .ui-popover { outline: 1px solid light-dark(transparent, var(--line-press)); outline-offset: -1px; }
+  body { background: var(--surface); }
+  main { display: grid; gap: 36px; width: min(824px, 100%); margin: 0 auto; padding: 32px 24px 72px; }
+  .spec { min-width: 0; } .cap { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .hold { position: relative; max-width: calc(100% - 16px); } #wide .hold { width: 760px; } #mid .hold { width: 520px; } #slim .hold { width: 300px; }
+  .rec { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; } .top h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top .who { color: var(--text-muted); } .top .sum { margin-left: auto; font-weight: var(--fw-strong); }
+  .acts { display: flex; gap: 8px; min-width: 0; } .acts > .ui-btn { flex: none; } .acts > .ui-btn:first-child { flex: 0 1 auto; min-width: 0; }
+  /* The edge to pull. The line is thin, the place to take hold of it is not. */
+  .edge { position: absolute; top: 0; bottom: 0; right: -16px; width: 24px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; border-radius: var(--r-sm); }
+  .edge::before { content: ''; width: 5px; height: 36px; border-radius: 3px; background: var(--line-field); } .edge:is(:hover, .is-on)::before { background: var(--accent); } .edge:focus-visible { outline: 2px solid var(--accent); }
+  .for { display: none; } @media (max-width: 640px) { .for { display: block; padding-block: 8px 6px; } }
+  @media (min-width: 640.02px) { .spec .ui-menu, .more { width: 216px; } }
+  @media (max-width: 640px) { main { padding: 20px 16px 88px; } #mid, #slim { display: none; } .hold { max-width: calc(100% - 12px); } .edge { width: 44px; right: -28px; } }
+</style>
+</head>
+<body>
+<main id="all"><h1 class="ui-sr">Invoice actions at different widths</h1></main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const STATUS = { overdue: 'Overdue', paid: 'Paid', void: 'Void' };
+  /* One invoice, shown at three widths. What is done in one shows in all. */
+  let inv = { no: 'INV-2050', who: 'Meridian Health Clinic', total: 2118.75, status: ui.state === 'paid' ? 'paid' : 'overdue' };
+  const DO = { remind: ['Send reminder', 'mail'], paid: ['Mark as paid', 'check-circle'], edit: ['Edit', 'edit'], copy: ['Duplicate', 'copy'], pdf: ['Download PDF', 'download'], link: ['Copy link', 'link'], print: ['Print', 'printer'], void: ['Void…', 'x-circle'] };
+  /* The order is the importance: the last one leaves the row first. What is rare or risky is never in the row. */
+  const ROW = { overdue: ['remind', 'paid', 'edit', 'copy', 'pdf'], paid: ['pdf', 'copy'], void: ['copy', 'pdf'] }, ALWAYS = ['link', 'print', 'void'];
+  const offOf = (k) => ({ paid: { edit: 'Paid invoices are locked', void: 'Refund the payment first' }, void: { edit: 'It is void', void: 'It is void already' } })[inv.status]?.[k];
+  $('#all').insertAdjacentHTML('beforeend', ['wide', 'mid', 'slim'].map((id) => `<section class="spec" id="${id}"><p class="cap"></p><div class="hold"><div class="rec"><div class="top"><h2>${inv.no}</h2><span class="st"></span><span class="who">${inv.who}</span><span class="sum ui-num">${ui.money(inv.total)}</span></div><div class="acts" role="group" aria-label="Actions for ${inv.no}"></div></div>${id === 'wide' ? '<div class="edge" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Width of the invoice" data-ui-tip="Drag to change the width"></div>' : ''}</div><div class="ui-menu ui-menu--sheet more" id="m-${id}" popover aria-label="More actions for ${inv.no}"></div></section>`).join(''));
+  const parts = $$('.spec'), menu = (s) => $('.more', s) ?? document.getElementById(`m-${s.id}`);
+
+  const item = (k) => { const [text, icon] = DO[k], off = offOf(k); return `<button type="button" class="ui-menu__item${k === 'void' && !off ? ' ui-menu__item--danger' : ''}" role="menuitem" data-do="${k}"${off ? ' aria-disabled="true"' : ''}>${ui.icon(icon)}${off ? `<span class="ui-two ui-two--wrap"><span>${text}</span><small>${off}</small></span>` : `<span>${text}</span>`}</button>`; };
+  function draw(s) {
+    $('.st', s).innerHTML = `<span class="ui-badge${inv.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[inv.status]}</span>`;
+    $('.acts', s).innerHTML = ROW[inv.status].map((k, i) => `<button type="button" class="ui-btn${i ? '' : ' ui-btn--primary'}" data-do="${k}"><span class="ui-truncate">${DO[k][0]}</span></button>`).join('') + `<button type="button" class="ui-btn" data-ui-menu="m-${s.id}" data-ui-align="end" data-more>More${ui.icon('chevron-down', 'sm')}</button>`;
+    s.fits = -1; fit(s);
+  }
+  /** Shows as many buttons as there is room for, from the left. The others become rows of the menu. */
+  function fit(s) {
+    const row = $('.acts', s), all = $$('[data-do]', row), more = $('[data-more]', row), room = row.clientWidth, had = document.activeElement; if (!room) return;
+    all.forEach((b) => { b.hidden = false; b.style.flexShrink = 0; }); // measured before anything is painted
+    let n = all.length, sum = more.offsetWidth + all.reduce((w, b) => w + b.offsetWidth + 8, 0);
+    while (n > 1 && sum > room) sum -= all[--n].offsetWidth + 8;
+    all.forEach((b, i) => { b.hidden = i >= n; b.style.flexShrink = ''; });
+    if (n === s.fits) return; const m = menu(s), open = m.matches(':popover-open'); s.fits = n; if (open) ui.hide(m);
+    const folded = all.slice(n).map((b) => b.dataset.do), locked = inv.status === 'overdue' ? [] : ['edit'];
+    m.innerHTML = `<div class="ui-menu__label for" role="presentation">${inv.no}, ${inv.who}</div>${[...folded, ...locked].map(item).join('')}${folded.length + locked.length ? '<div class="ui-menu__sep" role="separator"></div>' : ''}${ALWAYS.map(item).join('')}`;
+    $('.cap', s).textContent = folded.length ? `${n} ${n === 1 ? 'button fits' : 'buttons fit'}, ${folded.length} moved into More` : `${n === 2 ? 'Both' : `All ${n}`} buttons fit`;
+    if (open || (had?.hidden && row.contains(had))) more.focus({ focusVisible: false }); // the button with the focus went into the menu
+  }
+  const watch = new ResizeObserver((l) => l.forEach((x) => fit(x.target.closest('.spec')))); // runs before the page is painted
+  parts.forEach((s) => { draw(s); watch.observe($('.acts', s)); }); document.fonts?.ready.then(() => parts.forEach((s) => { s.fits = -1; fit(s); }));
+
+  /* ---- What the actions do, the same from the row and from the menu ---- */
+  const askBox = document.body.appendChild(Object.assign(document.createElement('dialog'), { className: 'ui-dialog ui-dialog--sm ui-dialog--sheet' }));
+  askBox.innerHTML = `<button type="button" class="ui-sheet__grip"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Void ${inv.no}?</h2></div><div class="ui-dialog__body"><p>${inv.who} no longer owes ${ui.money(inv.total)}. The number stays in your records.</p></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>Keep it</button><button type="button" class="ui-btn ui-btn--danger" data-ui-close="ok">Void invoice</button></div>`;
+  function become(status, text, s) {
+    const was = inv.status, set = (v) => { inv.status = v; parts.forEach(draw); $('[data-more]', s).focus({ focusVisible: false }); };
+    set(status); ui.toast(text, { action: 'Undo', onAction: () => { set(was); ui.say('Undone'); } });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'), s = b?.closest('.spec'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const k = b.dataset.do;
+    if (k === 'paid') become('paid', `${inv.no} marked as paid`, s);
+    else if (k === 'void') { askBox.returnValue = ''; ui.open(askBox, $('[data-more]', s)); askBox.addEventListener('close', () => { if (askBox.returnValue === 'ok') become('void', `${inv.no} voided`, s); }, { once: true }); }
+    else ui.toast({ remind: `Reminder emailed to ${inv.who}`, edit: `${inv.no} opens to edit`, copy: 'Copied to INV-2052', pdf: `${inv.no}.pdf is downloading`, link: 'Link copied', print: 'The print window opens' }[k]);
+  });
+
+  /* ---- The edge: pull it, or use the arrow keys ---- */
+  const edge = $('.edge'), hold = edge.parentElement, MIN = 264, max = () => Math.min(760, hold.parentElement.clientWidth - (innerWidth > 640 ? 16 : 12));
+  const size = (w) => { w = Math.round(Math.max(MIN, Math.min(max(), w))); hold.style.width = `${w}px`; edge.setAttribute('aria-valuenow', w); edge.setAttribute('aria-valuemin', MIN); edge.setAttribute('aria-valuemax', max()); };
+  size(hold.offsetWidth); addEventListener('resize', () => size(hold.offsetWidth));
+  edge.addEventListener('pointerdown', (e) => { if (e.button) return; edge.setPointerCapture(e.pointerId); edge.classList.add('is-on'); const from = hold.offsetWidth - e.clientX, move = (m) => size(from + m.clientX), end = () => { edge.classList.remove('is-on'); edge.removeEventListener('pointermove', move); }; edge.addEventListener('pointermove', move); for (const t of ['pointerup', 'pointercancel']) edge.addEventListener(t, end, { once: true }); });
+  edge.addEventListener('keydown', (e) => { const w = hold.offsetWidth, to = { ArrowLeft: w - 40, ArrowRight: w + 40, Home: MIN, End: max() }[e.key]; if (to === undefined) return; e.preventDefault(); size(to); ui.say($('#wide .cap').textContent); });
+  document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('.ui-menu[popover] .ui-menu__item'); if (i && i !== document.activeElement) i.focus({ preventScroll: true, focusVisible: false }); });
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    if (ui.state === 'narrow') size(330);
+    if (hf.preview || ui.state === 'open') $(innerWidth > 640 ? '#mid [data-more]' : '#wide [data-more]').click();
+  }, 60));
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-listings, product-pages, baskets, order-detail-pages, shop-category-pages, buying-choices, campaign-pages, vehicle-listings
+- Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, shop-category-pages, buying-choices, campaign-pages
 - Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, promotion-sections, basket-extras, selling-forms, food-delivery
 
 ## Accounting: invoices, bills, bank, reports
@@ -16,7 +16,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: timelines, integrations, attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, sales-targets
+- Parts: timelines, triage-queues, attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, sales-targets
 
 ## Help desk: inbox, tickets, help centre
 
@@ -40,7 +40,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## HR: staff, leave, rosters, pay
 
-- Screens: team-wiki-pages, people-directories, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages
+- Screens: approvals, team-wiki-pages, hr-screen, job-board-pages, education-screen, course-home-pages, lesson-pages, candidate-pages
 - Parts: change-history, leave, pay-runs, hiring, performance-reviews, staff-news, quizzes, course-builders
 
 ## Analytics: reports, charts, metrics
@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, event-discovery-pages, streaming-homes, recipe-pages
-- Parts: text-editors, toolbars, share-dialogs, carousels, content-moderation, gantt, video-galleries, session-replays
+- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt, video-galleries
 
 ## Health: patients, records, appointments
 
@@ -65,7 +65,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Property: listings, tenants, viewings
 
-- Screens: slot-pickers, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
+- Screens: approvals, quotes, saved-items-pages, client-portal-pages, map-search-pages, listing-detail-pages, review-management, property-screen
 - Parts: getting-paid, bills-expenses, pipelines, file-viewers, gantt, map-parts, inspections, job-sheets
 
 ## Logistics: shipments, routes, warehouse

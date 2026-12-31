@@ -3,7 +3,7 @@
  "name": "Calendar toolbar, mini calendar and events",
  "section": "calendar-booking",
  "job": "Move through a calendar, and see, open and change what is in it.",
- "summary": "The parts of a calendar: toolbar, mini calendar, events, all-day row, now line, details, dragging and sync.",
+ "summary": "The parts of a calendar: toolbar, mini calendar, events, all-day row, details in three ways, dragging and sync.",
  "usefulness": 62,
  "aka": [
   "calendar toolbar",
@@ -41,7 +41,13 @@
   "iCal feed",
   "ICS link",
   "webcal link",
-  "connected calendars"
+  "connected calendars",
+  "floating event window",
+  "movable event window",
+  "event info panel",
+  "event inspector window",
+  "pinned event details",
+  "compare two events"
  ],
  "tags": [
   "calendar",
@@ -95,6 +101,11 @@
    "if": "People keep another calendar as well, at work or on the phone",
    "use": "subscribe-to-a-calendar",
    "because": "Busy times from there stop double bookings, and a feed address shows this calendar anywhere."
+  },
+  {
+   "if": "People compare events, or need one event in view while they look at other days",
+   "use": "event-window-that-stays",
+   "because": "It stays where they put it, and a pinned one keeps its event."
   }
  ],
  "compare": {
@@ -161,6 +172,13 @@
     "Medium: two directions",
     "One column, copy button wide",
     "High: accounts, errors, conflicts"
+   ],
+   "event-window-that-stays": [
+    "Keep and compare events",
+    "Free space over the calendar",
+    "Medium: pin and move",
+    "Docked at the bottom",
+    "High: moving, focus, several windows"
    ]
   }
  },
@@ -188,7 +206,8 @@
   "Moving something that belongs to somebody else and refusing only after the drop. Say it when the drag starts.",
   "An all-day row without a limit: five people on leave push the hours off the screen. Show three lines, then “+2 more”.",
   "Leaving out nights or weekends and the events in them without a word. Say how many are hidden and offer to show them.",
-  "A calendar feed address with no warning. Whoever has it reads the calendar, so call it private and let people replace it."
+  "A calendar feed address with no warning. Whoever has it reads the calendar, so call it private and let people replace it.",
+  "A window that can only be moved by dragging, or that opens over the event it is about."
  ],
  "usedIn": [
   "booking-screen",
@@ -362,6 +381,14 @@
    "publisher": "Calendly",
    "howUsed": "Choose which calendars are checked for conflicts and which one gets new events",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Getting started with BusyCal for Mac",
+   "url": "https://www.busymac.com/docs/busycal/70585-getting-started-with-busycal-for-mac",
+   "publisher": "BusyMac",
+   "howUsed": "Details in the sidebar, as a popover that goes away, or as a movable floating window; and a separate window that stays while you go on. Basis for event-window-that-stays.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -821,6 +848,10 @@
     {
      "ref": "group-bookings/attendees-in-an-event",
      "as": "alternative"
+    },
+    {
+     "ref": "calendar-parts/event-window-that-stays",
+     "as": "alternative"
     }
    ],
    "path": "web/calendar-booking/calendar-parts/event-details-popover.html",
@@ -1075,7 +1106,16 @@
     "crm",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "number-fields/drag-the-whole-span",
+     "as": "alternative"
+    },
+    {
+     "ref": "calendar-parts/event-window-that-stays",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/calendar-parts/drag-to-create-and-move.html",
    "preview": "web/calendar-booking/calendar-parts/previews/drag-to-create-and-move.jpg",
    "previewSize": [
@@ -1322,7 +1362,12 @@
     "projects",
     "education"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "calendar-parts/event-window-that-stays",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/calendar-parts/event-details-drawer.html",
    "preview": "web/calendar-booking/calendar-parts/previews/event-details-drawer.jpg",
    "previewSize": [
@@ -1330,6 +1375,125 @@
     680
    ],
    "previewPhone": "web/calendar-booking/calendar-parts/previews/event-details-drawer-phone.jpg"
+  },
+  {
+   "id": "event-window-that-stays",
+   "name": "Floating event window",
+   "usefulness": 40,
+   "idea": "Details stand in a small window you can move. It stays open while you press other events.",
+   "bestFor": "Desktop calendars used all day, and comparing two or three events before you move something",
+   "avoidWhen": "A quick look at one fact, or small screens. Use the popover; for files and long notes the drawer",
+   "tradeoffs": {
+    "gains": [
+     "Facts stay in view while you go through other days",
+     "Pin one and press another: two events side by side",
+     "The calendar keeps its full width"
+    ],
+    "costs": [
+     "It covers part of the calendar until it is moved",
+     "Windows have to be closed or tidied",
+     "On a phone it can only be docked at the bottom"
+    ]
+   },
+   "seenIn": [
+    "BusyCal (movable, resizable info panel, and details in a new window)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The calendar at full width. The event of an open window has a frame.",
+     "Window, 344 px wide, as high as its content, 12 px corners, shadow. It does not block the page.",
+     "Bar, 40 px: day and time, then four buttons: move, pin, fold, close. Everything else on the bar is there to drag.",
+     "Below: title, kind and owner; date, time and length; place or call; people with their answers; notes in full; “Are you coming?”; Edit and Delete, or Remove."
+    ],
+    "flow": [
+     "Press an event: the window opens on the side with more room.",
+     "Press another event: the same window shows it, in the same place.",
+     "Drag the bar, or press Move and choose a corner. The next window opens where you left the last one.",
+     "Pin: this window keeps its event. The next event opens in a second window beside it.",
+     "Go to other days: the window stays and says “Tue 29 Dec is not in view. Show it”.",
+     "Fold: only the bar with the title is left. Close, or Escape."
+    ],
+    "behaviour": [
+     "One window that is not pinned, at most three in all. A fourth press says so and opens nothing.",
+     "An event has one window. Pressing it again brings its window to the front.",
+     "A window always stays completely inside the page, also when the page gets narrower.",
+     "The window touched last is in front.",
+     "Unpinning closes the other window that is not pinned.",
+     "A press outside closes nothing. That is the difference to a popover.",
+     "Answers, edits and Undo work as in the popover and the drawer, and the calendar follows at once.",
+     "Double-click on the bar folds and unfolds."
+    ],
+    "states": [
+     "default: one window",
+     "two-windows: one pinned, one that follows",
+     "folded: only the bar",
+     "other-days: the event is not in view",
+     "cancelled: who cancelled and why",
+     "closed: only the calendar"
+    ],
+    "keyboard": [
+     "Arrow keys in the calendar: to the next event, and the window follows",
+     "Enter on the event that is open: into its window",
+     "Escape: closes the window; the focus goes back to its event",
+     "Move, then arrows and Enter: a corner, without dragging"
+    ],
+    "phone": "No floating. The window is docked at the bottom, at most 46% of the screen, and scrolls. The calendar above still works, and a pressed event scrolls into view. Fold leaves one bar. No pin and no move.",
+    "a11y": [
+     "A dialog that is not modal, named after the event",
+     "Opening does not take the focus; “Lunch with Rosa is open beside the calendar” is read out",
+     "Dragging always has the Move menu as another way",
+     "No motion with reduced motion"
+    ],
+    "copy": [
+     "The bar shows day and time; folded it shows the title",
+     "“Keep this event here” for the pin"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "calendars-on-phone",
+     "how": "Docked at the bottom while the calendar still scrolls"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "A window over the calendar that is moved with a finger, one at a time"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A real window of the system that also stays over other apps"
+    }
+   ],
+   "alternatives": [
+    "event-details-popover",
+    "event-details-drawer",
+    "drag-to-create-and-move",
+    "message-composers/email-compose-window"
+   ],
+   "states": [
+    "default",
+    "two-windows",
+    "folded",
+    "other-days",
+    "cancelled",
+    "closed"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/calendar-parts/event-window-that-stays.html",
+   "preview": "web/calendar-booking/calendar-parts/previews/event-window-that-stays.jpg",
+   "previewSize": [
+    1020,
+    663
+   ],
+   "previewPhone": "web/calendar-booking/calendar-parts/previews/event-window-that-stays-phone.jpg"
   }
  ],
  "created": "2026-12-29",

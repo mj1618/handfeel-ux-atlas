@@ -3,8 +3,8 @@
 
 Show people what is new, and take them to it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: notification bell, notification dropdown, notification panel, notification inbox, activity centre, activity feed, alerts inbox, updates panel, grouped notifications, actionable notifications, what you missed, two-pane inbox, catch-up summary, mute a thread, approve from notification.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: notification-centres/bell-per-kind.
+6 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: notification bell, notification dropdown, notification panel, notification inbox, activity centre, activity feed, alerts inbox, updates panel, grouped notifications, actionable notifications, what you missed, two-pane inbox, catch-up summary, mute a thread, approve from notification, multiple notification icons, separate notification badges, notification categories, messages and alerts icons, badge per category.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a few busy tasks or threads make most of the noise: **Grouped notifications** (`grouped-by-thing`). Each one takes one row, and can be muted alone: 312 updates fit in 9 rows.
 - If many notifications ask for a yes or no: **Actionable notifications** (`answer-on-the-spot`). People approve or decline in the row, without opening anything.
 - If people come back after days or weeks: **While you were away summary** (`since-you-were-here`). What needs them is on top without a press. It cannot mute anything, so keep the bell.
+- If there are two to four kinds of news, and different people care for different ones: **One bell per kind of news** (`bell-per-kind`). The numbers say what kind is waiting before anything is opened, and each person hides what is not theirs.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Grouped notifications | Hundreds, about 20 topics | No, but noise is muted | 1 to unfold, 2 to open | The topic with the latest update | Medium |
 | Actionable notifications | About 10 questions | Questions yes, news marked read | 1 for yes, 2 for no | Questions, then news | Medium |
 | While you were away summary | Any number, in 5 sentences | Yes, in one press | 0 to know, 2 to answer | What needs you | Large |
+| One bell per kind of news | About 20 a day of each kind | No, only marked as read | 2, then open it again | The newest of one kind | Small |
 
 ## Options
 
@@ -51,6 +53,11 @@ Approve, decline or reply with buttons in the row. Best for: Invitations, bookin
 
 After days away, a few sentences say what changed and what needs you. Best for: People who come back after days or weeks: managers, clients, part-time staff, people back from holiday. Avoid when: People have the product open all day, or need every single event for the record. In the test: Like a colleague telling you what you missed. Clear at once, and no use for anything finer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/since-you-were-here.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/previews/since-you-were-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/previews/since-you-were-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/since-you-were-here.html)
+
+### 6. One bell per kind of news (`bell-per-kind`)
+
+Messages, tasks and calendar each have their own button, number and list. Best for: Shops, offices and teams where one person looks after messages and another after orders or bookings. Avoid when: There are more than four kinds, or most people need all of them. Then one bell with a filter is calmer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/bell-per-kind.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/previews/bell-per-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/previews/bell-per-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/feedback/notification-centres/bell-per-kind.html)
 
 ## Pitfalls
 

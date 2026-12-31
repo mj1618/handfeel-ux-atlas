@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only what changed since my review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type: the head of the request, the lines of code, the talk on a line */
+  body { background: var(--surface); }
+  .prhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; } .prhead h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .prhead h1 span { color: var(--text-muted); font-weight: 400; } .prhead p { margin: 0; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .prhead__end { grid-row: span 2; display: flex; gap: 8px; }
+  .diff { width: 100%; border-collapse: collapse; table-layout: fixed; font: 13px/20px var(--font-mono); tab-size: 2; outline: 0; } .diff td { padding: 0; vertical-align: top; }
+  .diff .no { width: 44px; padding: 1px 8px 1px 0; text-align: right; color: var(--text-muted); user-select: none; font-size: 12px; } .diff .code { position: relative; padding: 1px 12px 1px 28px; white-space: pre-wrap; overflow-wrap: anywhere; } .diff .code::before { content: attr(data-s); position: absolute; left: 12px; color: var(--text-muted); }
+  .diff .add { background: color-mix(in oklab, var(--good) 13%, transparent); } .diff .del { background: color-mix(in oklab, var(--bad) 11%, transparent); } .diff .void { background: var(--bg); } .diff .code.add::before { color: var(--good); } .diff .code.del::before { color: var(--bad); }
+  .diff .kw { color: color-mix(in oklab, var(--info) 78%, var(--text)); } .diff .st { color: color-mix(in oklab, var(--accent-2) 55%, var(--text)); } .diff .cm { color: var(--text-muted); }
+  .diff tr[data-l] { cursor: pointer; } .diff tr.is-cur > .code { box-shadow: inset 0 0 0 1px var(--line-press); } .diff:focus-visible tr.is-cur > .code { box-shadow: inset 0 0 0 2px var(--accent); } .diff tr.is-lit > .no { color: var(--text); } .diff tr.is-lit > td { background: color-mix(in oklab, var(--warn) 20%, transparent); }
+  .say { position: absolute; left: 1px; top: 0; z-index: 1; width: 22px; height: 22px; display: none; place-items: center; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--primary); color: var(--on-primary); cursor: pointer; } tr:is(:hover, .is-cur) > td > .say { display: grid; } .diff:has(tr:hover) tr.is-cur:not(:hover) > td > .say { display: none; }
+  .fold td { background: var(--bg); padding: 0; } .fold button { width: 100%; min-height: 28px; padding: 0 12px 0 52px; border: 0; background: none; color: var(--text-muted); font: var(--fs-13)/20px var(--font-ui); text-align: left; cursor: pointer; } .fold button:hover { color: var(--text); background: var(--wash-1); }
+  .talk > td { font: var(--fs-14)/20px var(--font-ui); white-space: normal; padding: 8px 12px 12px 52px; background: var(--surface); border-block: 1px solid var(--line); cursor: default; }
+  .thread { display: grid; gap: 12px; max-width: 640px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .thread + .thread { margin-top: 8px; } .thread.is-done { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; color: var(--text-muted); } .thread.is-done > span { flex: 1; min-width: 0; }
+  .thread__end, .write__end { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .write { display: grid; gap: 8px; } .write textarea { min-height: 72px; } .write textarea.ui-mono { min-height: 40px; font-size: 13px; }
+  .sug { margin: 8px 0 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font: 13px/20px var(--font-mono); } .sug div { padding: 2px 10px; white-space: pre-wrap; overflow-wrap: anywhere; } .sug .del { background: color-mix(in oklab, var(--bad) 11%, transparent); } .sug .add { background: color-mix(in oklab, var(--good) 13%, transparent); }
+  .file { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .file__head { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg) var(--r-lg) 0 0; } .file__head .path { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; } .plusminus { white-space: nowrap; font: 12px/20px var(--font-mono); } .plusminus b { font-weight: 500; color: var(--good); } .plusminus i { font-style: normal; color: var(--bad); }
+  .path span { color: var(--text-muted); }
+  @media (max-width: 860px) { .diff .no { width: 34px; padding-right: 6px; } .diff .code { font-size: 12px; padding-right: 8px; } .talk > td { padding: 8px; } .say { width: 26px; height: 26px; top: -3px; } .say::after { content: ""; position: absolute; inset: -9px; } .fold button { min-height: 44px; padding-left: 16px; } .prhead { grid-template-columns: minmax(0, 1fr); } .prhead h1 { font-size: 18px; line-height: 24px; } .prhead__end { grid-row: auto; order: 3; margin-top: 8px; } .prhead__end:empty { display: none; } }
+
+/* This option */
+  .page { padding: 24px 32px 40vh; max-width: 1120px; margin: 0 auto; } .since { margin: 20px 0 0; display: grid; gap: 4px; } .since h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .since p { margin: 0; color: var(--text-muted); }
+  .bar { position: sticky; top: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px -32px 0; padding: 12px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar .gap { flex: 1; }
+  .files { display: grid; gap: 20px; padding-top: 20px; min-width: 0; } .file .in { overflow: hidden; border-radius: 0 0 var(--r-lg) var(--r-lg); } .file__head label { display: flex; align-items: center; gap: 8px; padding: 0 8px; white-space: nowrap; } .file.is-shut .file__head { border-bottom: 0; border-radius: var(--r-lg); }
+  .fixed { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); } .same { border-top: 1px solid var(--line); padding-top: 12px; } .same summary { cursor: pointer; min-height: 28px; } .same ul { list-style: none; margin: 4px 0 0; padding: 0; } .same li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 6px 0; } .same .path { font: 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+  #cmp { width: 400px; max-width: calc(100vw - 24px); } .vers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .hist { list-style: none; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; } .hist li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 8px; } .hist small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); } @media (min-width: 641px) { #verdictbox { width: 320px; } }
+  @media (max-width: 860px) { .page { padding: 16px 12px 40vh; } .since h2 { font-size: var(--fs-20); line-height: 28px; } .bar { margin: 12px -12px 0; padding: 8px 12px; } .bar .ui-segment { flex: 1 1 100%; } .bar .ui-segment button { flex: 1; } .bar > .ui-btn { flex: 1; } .bar .gap { display: none; } .file { margin-inline: -12px; border-radius: 0; border-inline: 0; } .file__head { border-radius: 0; } .file__head label span { display: none; } }
+</style>
+</head>
+<body>
+<div class="page"><div id="head"></div><div id="after"></div><section class="since" id="since" tabindex="-1" style="outline:0" aria-live="polite"></section>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="What to show" id="what"><button aria-pressed="true" data-value="since">Since my review</button><button aria-pressed="false" data-value="all">All changes</button></span><button class="ui-btn" id="cmpb" data-ui-popover="cmp"></button><span class="gap"></span><button class="ui-btn ui-btn--primary" id="finish" data-ui-popover="verdictbox" data-ui-align="end"><span id="finishword">Finish review</span></button></div>
+  <main class="files" id="files"></main></div>
+<div class="ui-popover ui-popover--sheet" id="cmp" popover aria-label="Compare two versions"></div>
+<div class="ui-popover ui-popover--sheet" id="verdictbox" popover aria-label="Finish review"></div>
+<script>
+/* ---- The change. The same request, files and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const ME = 'Imogen Katz', FACE = { 'Priya Raghunathan': ['PR', 5], 'Malik Osei': ['MO', 2], 'Imogen Katz': ['IK', 1], 'Hana Field': ['HF', 3] };
+const face = (who, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who][1]}" aria-hidden="true">${FACE[who][0]}</span>`;
+/* The whole text of each file in each version. 0 is main; a version that does not touch a file is not listed. */
+const TEXTS = {
+  'src/settings/shop.ts': { 0: `export const shop = {
+  currency: "AUD",
+  shippingFee: 1295,
+  giftWrapFee: 450,
+};`, 1: `export const shop = {
+  currency: "AUD",
+  shippingFee: 995,
+  freeShippingFrom: 15000,
+  giftWrapFee: 450,
+};` },
+  'src/cart/shipping.ts': { 0: `import { shop } from "../settings/shop";
+import type { Cart } from "./cart";
+
+export function shippingFor(cart: Cart) {
+  return shop.shippingFee;
+}
+
+export function totalWithShipping(cart: Cart) {
+  return cart.total + shippingFor(cart);
+}`, 1: `import { shop } from "../settings/shop";
+import type { Cart } from "./cart";
+
+/** What shipping costs for this cart, in cents. */
+export function shippingFor(cart: Cart) {
+  if (cart.items.length === 0) return 0;
+  if (cart.total > shop.freeShippingFrom) return 0;
+  return shop.shippingFee;
+}
+
+/** How much is missing until shipping is free. */
+export function leftToFreeShipping(cart: Cart) {
+  return Math.max(0, shop.freeShippingFrom - cart.total);
+}
+
+export function totalWithShipping(cart: Cart) {
+  return cart.total + shippingFor(cart);
+}`, 3: `import { shop } from "../settings/shop";
+import type { Cart } from "./cart";
+
+/** What shipping costs for this cart, in cents. */
+export function shippingFor(cart: Cart) {
+  if (cart.items.length === 0) return 0;
+  if (cart.total >= shop.freeShippingFrom) return 0;
+  return shop.shippingFee;
+}
+
+/** How much is missing until shipping is free. */
+export function leftToFreeShipping(cart: Cart) {
+  return Math.max(0, shop.freeShippingFrom - cart.total);
+}
+
+export function totalWithShipping(cart: Cart) {
+  return cart.total + shippingFor(cart);
+}` },
+  'src/cart/CartSummary.tsx': { 0: `import { money } from "../money";
+import { shippingFor } from "./shipping";
+
+export function CartSummary({ cart }: Props) {
+  return (
+    <section className="summary">
+      <Row label="Items" value={money(cart.total)} />
+      <Row label="Shipping" value={money(shippingFor(cart))} />
+    </section>
+  );
+}`, 1: `import { money } from "../money";
+import { leftToFreeShipping, shippingFor } from "./shipping";
+
+export function CartSummary({ cart }: Props) {
+  const left = leftToFreeShipping(cart);
+  return (
+    <section className="summary">
+      <p className="free-shipping" role="status">
+        {left > 0
+          ? \`\${money(left)} to go until free shipping\`
+          : "You have free shipping"}
+      </p>
+      <progress max={cart.total + left} value={cart.total} />
+      <Row label="Items" value={money(cart.total)} />
+      <Row label="Shipping" value={money(shippingFor(cart))} />
+    </section>
+  );
+}`, 4: `import { money } from "../money";
+import { leftToFreeShipping, shippingFor } from "./shipping";
+
+export function CartSummary({ cart }: Props) {
+  const left = leftToFreeShipping(cart);
+  return (
+    <section className="summary">
+      <p className="free-shipping" role="status">
+        {left > 0
+          ? \`\${money(left)} to go until free shipping\`
+          : "You have free shipping"}
+      </p>
+      {left > 0 && <progress max={cart.total + left} value={cart.total} />}
+      <Row label="Items" value={money(cart.total)} />
+      <Row label="Shipping" value={money(shippingFor(cart))} />
+    </section>
+  );
+}` },
+  'src/cart/cart.css': { 0: `.summary {
+  display: grid;
+  gap: 12px;
+}`, 2: `.summary {
+  display: grid;
+  gap: 12px;
+}
+
+.free-shipping {
+  margin: 0;
+  font-weight: 600;
+}` },
+  'test/shipping.test.ts': { 0: `import { shippingFor } from "../src/cart/shipping";
+import { cartOf } from "./helpers";`, 1: `import { shippingFor } from "../src/cart/shipping";
+import { cartOf } from "./helpers";
+
+test("shipping is free above the limit", () => {
+  expect(shippingFor(cartOf(15001))).toBe(0);
+});
+
+test("shipping costs the usual fee below the limit", () => {
+  expect(shippingFor(cartOf(14999))).toBe(995);
+});`, 3: `import { shippingFor } from "../src/cart/shipping";
+import { cartOf } from "./helpers";
+
+test("shipping is free from the limit on", () => {
+  expect(shippingFor(cartOf(15000))).toBe(0);
+  expect(shippingFor(cartOf(15001))).toBe(0);
+});
+
+test("shipping costs the usual fee below the limit", () => {
+  expect(shippingFor(cartOf(14999))).toBe(995);
+});` },
+};
+const VERSIONS = [{ n: 1, when: 'Wed 23 Dec, 4:05 pm', what: 'First version' }, { n: 2, when: 'Sun 27 Dec, 9:20 am', what: 'Styles for the line in the cart' }, { n: 3, when: 'Today, 9:31 am', what: 'Free from exactly $150, with a test' }, { n: 4, when: 'Today, 10:12 am', what: 'Bar goes away when shipping is free' }];
+const textAt = (path, v) => { const t = TEXTS[path]; return t[Math.max(...Object.keys(t).map(Number).filter((n) => n <= v))]; };
+/* Compares two texts line by line (longest common run of lines) and folds what is far from a change */
+function compare(a, b) {
+  const x = a.split('\n'), y = b.split('\n'), L = Array.from({ length: x.length + 1 }, () => Array(y.length + 1).fill(0)); for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { out.push({ s: ' ', t: x[i], o: ++i, n: ++j }); } else if (i < x.length && (j >= y.length || L[i + 1][j] >= L[i][j + 1])) out.push({ s: '-', t: x[i], o: ++i, n: '' }); else out.push({ s: '+', t: y[j], o: '', n: ++j }); }
+  const hot = out.map((l, k) => l.s !== ' ' ? k : -1).filter((k) => k >= 0); return out.map((l, k) => ({ ...l, s: l.s === ' ' && !hot.some((h) => Math.abs(h - k) <= 3) ? '~' : l.s, key: l.s === '-' ? 'o' + l.o : 'n' + l.n }));
+}
+const filesBetween = (from, to) => Object.keys(TEXTS).filter((p) => textAt(p, from) !== textAt(p, to)).map((path) => { const lines = compare(textAt(path, from), textAt(path, to)); return { path, lines, plus: lines.filter((l) => l.s === '+').length, minus: lines.filter((l) => l.s === '-').length }; });
+let FILES = filesBetween(2, 4);
+const fileOf = (path) => FILES.find((f) => f.path === path || f.path.endsWith('/' + path));
+const base = (p) => p.split('/').at(-1), pathHtml = (p) => { const i = p.lastIndexOf('/') + 1; return `<span>${esc(p.slice(0, i))}</span>${esc(p.slice(i))}`; }, pm = (f) => `<span class="plusminus" aria-label="${f.plus} lines added, ${f.minus} removed"><b>+${f.plus}</b> <i>\u2212${f.minus}</i></span>`;
+const START_THREADS = () => [{ id: 't1', file: 'src/settings/shop.ts', key: 'n3', done: false, says: [['Malik Osei', '10:02 am', 'Is the lower fee part of this? The task only mentions the limit.'], ['Priya Raghunathan', '10:40 am', 'Yes, Hana asked for both. I will add it to the description.']] }];
+let threads = START_THREADS(), split = false, opened = new Set(), tid = 10, onTalk = () => {};
+const paintCode = (t) => esc(t).replace(/(\/\*\*.*?\*\/|\/\/.*$)|(&quot;.*?&quot;|`.*?`)|\b(import|export|from|function|return|const|type|if|true)\b/g, (m, c, s, k) => c ? `<span class="cm">${m}</span>` : s ? `<span class="st">${m}</span>` : `<span class="kw">${k}</span>`);
+const sayHtml = ([who, when, text, sug]) => `<div class="ui-comment">${face(who)}<div class="ui-comment__head"><b>${esc(who)}</b><time>${when}</time></div><div class="ui-comment__body">${esc(text)}${sug ? `<div class="sug"><div class="del">\u2212 ${esc(sug[0])}</div><div class="add">+ ${esc(sug[1])}</div></div>` : ''}</div></div>`;
+const threadHtml = (t) => t.done ? `<div class="thread is-done" data-t="${t.id}">${icon('check', 'sm')}<span class="ui-truncate">Settled: ${esc(t.says[0][2])}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-reopen>Open again</button></div>` : `<div class="thread" data-t="${t.id}">${t.says.map(sayHtml).join('')}<div class="thread__end">${t.pending ? '<span class="ui-badge">Not sent yet</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-drop>Delete</button>' : '<button class="ui-btn ui-btn--sm" data-reply>Reply</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-settle>Mark as settled</button>'}</div></div>`;
+/* The lines. only: keys to show; lit: keys to point at */
+function diffHtml(f, o = {}) {
+  const two = split && o.split !== false && innerWidth > 860, cols = two ? 4 : innerWidth > 860 ? 3 : 2, out = [], open = opened.has(f.path);
+  const talk = (key) => { const l = threads.filter((t) => t.file === f.path && t.key === key); return l.length ? `<tr class="talk" data-for="${key}"><td colspan="${cols}">${l.map(threadHtml).join('')}</td></tr>` : ''; };
+  const code = (l) => { const c = l.s === '+' ? ' add' : l.s === '-' ? ' del' : ''; return `<td class="code${c}" data-s="${l.s === '-' ? '\u2212' : l.s === '+' ? '+' : ''}"><button type="button" class="say" tabindex="-1" aria-label="Comment on line ${l.n || l.o}">${icon('plus', 'sm')}</button>${paintCode(l.t) || ' '}</td>`; };
+  const num = (v, c = '', l) => `<td class="no ${c}${l?.s === '+' ? ' add' : l?.s === '-' ? ' del' : ''}">${v}</td>`, row = (l, cells) => `<tr data-l="${l.key}" class="${o.lit?.includes(l.key) ? 'is-lit' : ''}">${cells}</tr>`;
+  const lines = f.lines.filter((l) => !o.only || o.only.includes(l.key));
+  for (let i = 0; i < lines.length; i++) { const l = lines[i];
+    if (l.s === '~' && !open) { if (lines[i - 1]?.s !== '~') { let k = 1; while (lines[i + k]?.s === '~') k++; out.push(`<tr class="fold"><td colspan="${cols}"><button type="button" data-unfold>Show ${k} more line${k === 1 ? '' : 's'}</button></td></tr>`); } continue; }
+    if (!two) { out.push(row(l, (cols > 2 ? num(l.o, 'old', l) : '') + num(l.n, '', l) + code(l)) + talk(l.key)); continue; }
+    if (l.s === '-' || l.s === '+') { const del = [], add = []; while (lines[i]?.s === '-') del.push(lines[i++]); while (lines[i]?.s === '+') add.push(lines[i++]); i--; for (let j = 0; j < Math.max(del.length, add.length); j++) { const a = del[j], b = add[j]; out.push(row(b || a, (a ? num(a.o, '', a) + code(a) : '<td class="no void"></td><td class="code void"></td>') + (b ? num(b.n, '', b) + code(b) : '<td class="no void"></td><td class="code void"></td>')) + (a ? talk(a.key) : '') + (b ? talk(b.key) : '')); } } else out.push(row(l, num(l.o) + code(l) + num(l.n) + code(l)) + talk(l.key)); }
+  return `<table class="diff" tabindex="0" data-path="${f.path}" aria-label="${esc(f.path)}. Arrow keys move between lines, Enter writes a comment">${two ? '<colgroup><col style="width:44px"><col><col style="width:44px"><col></colgroup>' : `<colgroup>${cols > 2 ? '<col style="width:44px"><col style="width:44px">' : '<col style="width:34px">'}<col></colgroup>`}<tbody>${out.join('')}</tbody></table>`;
+}
+const redraw = (d, focus) => { const f = fileOf(d.dataset.path), key = $('.is-cur', d)?.dataset.l, o = d.parentNode.diffOpts || {}, p = d.parentNode; d.outerHTML = diffHtml(f, o); const n = $(`.diff[data-path="${f.path}"]`, p); if (key) $(`tr[data-l="${key}"]`, n)?.classList.add('is-cur'); if (focus) n.focus({ preventScroll: true }); return n; };
+let redrawAll = () => $$('.diff').forEach((d) => redraw(d)), isWide = innerWidth > 860;
+addEventListener('resize', () => { if (innerWidth > 860 !== isWide) { isWide = !isWide; redrawAll(); } });
+const lineOf = (f, key) => f.lines.find((l) => l.key === key);
+function writeOn(d, key, text = '', sug) {
+  $$('.is-cur', d).forEach((r) => r.classList.remove('is-cur')); const tr = $(`tr[data-l="${key}"]`, d); if (!tr) return; tr.classList.add('is-cur'); $$('.writing').forEach((w) => w.remove());
+  const f = fileOf(d.dataset.path), l = lineOf(f, key); let after = tr; if (tr.nextElementSibling?.classList.contains('talk')) after = tr.nextElementSibling; const r = document.createElement('tr'); r.className = 'talk writing';
+  r.innerHTML = `<td colspan="${tr.children.length}"><form class="thread write"><textarea class="ui-textarea" aria-label="Comment on line ${l.n || l.o}" placeholder="What should ${key[0] === 'o' ? 'stay' : 'change'}, and why?">${esc(text)}</textarea><div class="ui-field" data-sug ${sug ? '' : 'hidden'}><label class="ui-label" for="sugbox">New line</label><textarea class="ui-textarea ui-mono" id="sugbox" spellcheck="false">${esc(sug || l.t)}</textarea></div><div class="write__end"><button class="ui-btn ui-btn--primary ui-btn--sm">Add comment</button><button class="ui-btn ui-btn--sm" type="button" data-offer ${sug || key[0] === 'o' ? 'hidden' : ''}>Suggest a new line</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-cancel>Cancel</button></div></form></td>`;
+  after.after(r); const a = $('textarea', r); a.focus(); a.setSelectionRange(a.value.length, a.value.length); r.scrollIntoView({ block: 'nearest' });
+  const shut = () => { r.remove(); d.focus({ preventScroll: true }); };
+  $('[data-cancel]', r).onclick = shut; $('[data-offer]', r).onclick = (e) => { $('[data-sug]', r).hidden = false; e.target.hidden = true; $('#sugbox').focus(); };
+  r.onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); } if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('form', r).requestSubmit(); } };
+  $('form', r).onsubmit = (e) => { e.preventDefault(); const s = $('[data-sug]', r).hidden ? null : $('#sugbox').value, v = a.value.trim(); if (!v && (s === null || s === l.t)) { a.setAttribute('aria-invalid', 'true'); a.focus(); return; } threads.push({ id: 't' + tid++, file: f.path, key, pending: true, says: [[ME, 'Now', v || 'I would write it like this.', s !== null && s !== l.t ? [l.t.trim(), s.trim()] : null]] }); r.remove(); redraw(d, true); ui.say('Comment added. It is sent with your review.'); onTalk(); };
+}
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('.diff'), th = e.target.closest('[data-t]'), t = th && threads.find((x) => x.id === th.dataset.t);
+  if (d && e.target.closest('[data-unfold]')) { opened.add(d.dataset.path); redraw(d, true); return; }
+  if (t) { const again = () => { if (d) redraw(d, true); onTalk(t); };
+    if (e.target.closest('[data-settle]')) { t.done = true; again(); ui.say('Settled'); } else if (e.target.closest('[data-reopen]')) { t.done = false; again(); } else if (e.target.closest('[data-drop]')) { threads = threads.filter((x) => x !== t); again(); ui.toast('Comment deleted', { action: 'Undo', onAction: () => { threads.push(t); again(); } }); }
+    else if (e.target.closest('[data-reply]')) { const end = $('.thread__end', th); end.hidden = true; end.style.display = 'none'; end.insertAdjacentHTML('afterend', '<form class="write"><textarea class="ui-textarea" aria-label="Reply" placeholder="Reply"></textarea><div class="write__end"><button class="ui-btn ui-btn--primary ui-btn--sm">Send reply</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">Cancel</button></div></form>'); const form = $('form', th), a = $('textarea', form); a.focus(); const shut = () => { form.remove(); end.hidden = false; end.style.display = ''; $('[data-reply]', th).focus(); }; $('[type=button]', form).onclick = shut; form.onkeydown = (k) => { if (k.key === 'Escape') { k.preventDefault(); shut(); } if (ui.isKey(k, 'mod+enter')) { k.preventDefault(); form.requestSubmit(); } }; form.onsubmit = (s) => { s.preventDefault(); if (!a.value.trim()) return a.focus(); t.says.push([ME, 'Now', a.value.trim()]); again(); ui.say('Reply sent'); }; }
+    return; }
+  const tr = e.target.closest('tr[data-l]'); if (!d || !tr || !getSelection().isCollapsed) return; if (e.target.closest('.say')) return writeOn(d, tr.dataset.l); const was = tr.classList.contains('is-cur'); $$('.is-cur', d).forEach((r) => r.classList.remove('is-cur')); tr.classList.toggle('is-cur', !was);
+});
+document.addEventListener('keydown', (e) => { const d = e.target; if (!d.classList?.contains('diff')) return; const rows = $$('tr[data-l]', d), i = rows.findIndex((r) => r.classList.contains('is-cur')), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n && !e.altKey && !e.metaKey) { e.preventDefault(); rows[i]?.classList.remove('is-cur'); const r = rows[Math.max(0, Math.min(rows.length - 1, i + n))]; r.classList.add('is-cur'); r.scrollIntoView({ block: 'nearest' }); const l = lineOf(fileOf(d.dataset.path), r.dataset.l); ui.say(`Line ${l.n || l.o}, ${l.s === '+' ? 'added' : l.s === '-' ? 'removed' : 'unchanged'}. ${l.t.trim() || 'empty'}`); } if ((e.key === 'Enter' || e.key === 'c') && i >= 0 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); writeOn(d, rows[i].dataset.l); } });
+const diffInto = (host, f, o = {}) => { host.diffOpts = o; host.innerHTML = diffHtml(f, o); };
+const prHead = (end = '', state = 'Open') => `<header class="prhead"><h1>Free shipping for orders from $150 <span class="ui-num">#482</span></h1><div class="prhead__end">${end}</div><p><span class="ui-badge${state === 'Merged' ? ' ui-badge--accent' : ''}" id="prstate">${state}</span><span>Priya Raghunathan wants to merge 4 commits into main</span></p></header>`;
+/* The decision: one small form, the same everywhere */
+const waiting = () => threads.filter((t) => t.pending), howMany = (n, w) => `${n || 'No'} ${w}${n === 1 ? '' : 's'}`;
+const verdictHtml = (go = 'Send review') => { const n = waiting().length; return `<form class="ui-stack" id="verdict"><div class="ui-choices" role="radiogroup" aria-label="Your decision">${[['approve', 'Approve', 'It can be merged'], ['change', 'Ask for changes', 'It waits until they are made'], ['comment', 'Only comment', 'No decision yet']].map(([v, a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="v" value="${v}" ${(n ? i === 1 : i === 0) ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div><div class="ui-field"><label class="ui-label" for="vtext">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="vtext"></textarea></div><p class="ui-small ui-muted" style="margin:0">${n ? `${howMany(n, 'comment')} on lines will be sent with it.` : 'You have no comments on lines.'}</p><button class="ui-btn ui-btn--primary">${go}</button></form>`; };
+const RESULT = { approve: ['good', 'You approved this change', 'Priya can merge it now.'], change: ['warn', 'You asked for changes', 'Priya has been told. You will hear when there is a new version.'], comment: ['info', 'Your comments were sent', 'You have not decided yet.'] };
+function sendVerdict(form) { const v = new FormData(form).get('v'), text = $('#vtext', form).value.trim(); if (v !== 'approve' && !text && !waiting().length) { const a = $('#vtext', form); a.setAttribute('aria-invalid', 'true'); if (!$('.ui-error', form)) a.insertAdjacentHTML('afterend', `<p class="ui-error">${icon('alert', 'sm')}<span>Say what should change, or comment on a line first</span></p>`); a.focus(); return null; } const sent = waiting(); sent.forEach((t) => { t.pending = false; }); return { v, text, n: sent.length }; }
+const resultHtml = (r) => { const [k, a, b] = RESULT[r.v]; return `<div class="ui-alert ui-alert--${k}" id="sent" tabindex="-1">${icon(k === 'good' ? 'check-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${a}</p><p>${r.n ? howMany(r.n, 'comment') + ' sent. ' : ''}${b}</p></div></div>`; };
+
+/* ---- This option ---- */
+const LAST = 4; let mine, from, to, seen, sent; const el = (id) => document.getElementById(id), vName = (v) => v ? `Version ${v}` : 'main', mode = () => mine && from === mine && to === LAST ? 'since' : from === 0 && to === LAST ? 'all' : '';
+/* A comment holds on to its line: first the old text, then what the line became. at: the texts, newest last */
+const MINE = () => [
+  { id: 't2', file: 'src/cart/shipping.ts', at: ['  if (cart.total > shop.freeShippingFrom) return 0;', '  if (cart.total >= shop.freeShippingFrom) return 0;'], fixed: 3, done: false, says: [[ME, 'Yesterday, 3:10 pm', 'At exactly $150 the customer still pays. The banner says “from $150”.'], ['Priya Raghunathan', '9:33 am', 'Right, changed. There is a test for exactly $150 now.']] },
+  { id: 't3', file: 'src/cart/CartSummary.tsx', at: ['      <progress max={cart.total + left} value={cart.total} />', '      {left > 0 && <progress max={cart.total + left} value={cart.total} />}'], fixed: 4, done: false, says: [[ME, 'Yesterday, 3:14 pm', 'The bar stays there when it is full. Hide it then?'], ['Priya Raghunathan', '10:13 am', 'Yes, it goes away now.']] },
+];
+const pin = () => threads.forEach((t) => { if (!t.at) return; const f = FILES.find((x) => x.path === t.file), l = f && t.at.map((x) => f.lines.find((k) => k.t === x)).filter(Boolean).at(-1); t.key = l ? l.key : ''; });
+const pmSum = () => [FILES.reduce((n, f) => n + f.plus, 0), FILES.reduce((n, f) => n + f.minus, 0)];
+const shell = (f) => { const x = seen.has(f.path); return `<section class="file${x ? ' is-shut' : ''}" data-file="${f.path}" aria-label="${f.path}"><div class="file__head"><span class="path">${pathHtml(f.path)}</span>${pm(f)}<label><input class="ui-check" type="checkbox" data-seen${x ? ' checked' : ''} aria-label="Viewed ${base(f.path)}"><span>Viewed</span></label></div><div class="in"${x ? ' hidden' : ''}></div></section>`; };
+function files() {
+  const same = Object.keys(TEXTS).filter((p) => !FILES.some((f) => f.path === p) && textAt(p, 0) !== textAt(p, to)), nothing = !FILES.length;
+  el('files').innerHTML = (nothing ? `<div class="ui-empty"><h3>Nothing new</h3><p>${mode() === 'since' ? `You have read version ${LAST}, the newest one. You hear when Priya sends another.` : 'These two versions are the same.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-all>Show all changes</button></div></div>` : FILES.map(shell).join('')) + (same.length && !nothing && from ? `<details class="same"><summary>${same.length} more ${same.length === 1 ? 'file is' : 'files are'} the same as in version ${from}</summary><ul>${same.map((p) => `<li><span class="path">${pathHtml(p)}</span><button class="ui-btn ui-btn--sm" data-all="${p}">See it in all changes</button></li>`).join('')}</ul></details>` : '');
+  $$('.file', el('files')).forEach((s) => { if (!seen.has(s.dataset.file)) diffInto($('.in', s), fileOf(s.dataset.file)); });
+}
+function draw() {
+  FILES = filesBetween(from, to); pin(); const [p, m] = pmSum(), k = mode(), n = FILES.length, some = `${n} file${n === 1 ? '' : 's'}, ${p} line${p === 1 ? '' : 's'} added and ${m} removed`, fixed = threads.filter((t) => t.fixed > from && t.fixed <= to && t.key).length;
+  el('since').innerHTML = k === 'since' && !n ? `<h2>You are up to date</h2><p>You reviewed version ${mine}. Nothing has changed since.</p>` : k === 'since' ? `<h2>${LAST - mine} new version${LAST - mine === 1 ? '' : 's'} since your review</h2><p>${some}. ${fixed ? `${fixed === 1 ? 'One of your comments was' : `Both of your comments were`} dealt with.` : ''} You read version ${mine} yesterday at 3:14 pm.</p>` : k === 'all' ? `<h2>All changes</h2><p>${some}, compared with main.${mine ? '' : ' You have not reviewed this yet.'}</p>` : `<h2>${vName(from)} compared with ${vName(to).toLowerCase()}</h2><p>${n ? `${some}.` : 'No difference.'}</p>`;
+  $$('#what button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === k); if (b.dataset.value === 'since') b.hidden = !mine; }); el('what').hidden = !mine; el('what').style.display = mine ? '' : 'none'; el('cmpb').innerHTML = `${icon('history')}<span>${from === to ? 'Compare versions' : from ? `${vName(from)} to ${to}` : `main to version ${to}`}</span>${icon('chevron-down', 'sm')}`; el('cmpb').setAttribute('aria-label', `Compare versions. Now ${vName(from)} to ${vName(to)}`); files(); count();
+}
+function count() { const n = waiting().length; el('finishword').textContent = n ? `Finish review (${n})` : 'Finish review'; }
+onTalk = count; const go = (a, b) => { from = a; to = b; seen = new Set(); draw(); };
+el('what').addEventListener('ui:change', (e) => go(e.detail.value === 'since' ? mine : 0, LAST));
+el('files').addEventListener('change', (e) => { if (!e.target.matches('[data-seen]')) return; const s = e.target.closest('.file'), p = s.dataset.file; e.target.checked ? seen.add(p) : seen.delete(p); s.classList.toggle('is-shut', e.target.checked); $('.in', s).hidden = e.target.checked; if (!e.target.checked && !$('.diff', s)) diffInto($('.in', s), fileOf(p)); });
+el('files').addEventListener('click', (e) => { const b = e.target.closest('[data-all]'); if (!b) return; go(0, LAST); const s = b.dataset.all && $(`[data-file="${b.dataset.all}"]`); if (s) { s.scrollIntoView({ block: 'center' }); $('.diff', s).focus({ preventScroll: true }); } else el('since').focus(); });
+/* Compare any two versions. The older one always stands first. */
+const cmp = () => { const from0 = Math.min(from, LAST - 1), o = (v, list) => list.map((x) => `<option value="${x}"${x === v ? ' selected' : ''}>${x ? `Version ${x}` : 'main'}${x === mine && x ? ', you read it' : x === LAST ? ', newest' : ''}</option>`).join(''); el('cmp').innerHTML = `<div class="vers"><div class="ui-field"><label class="ui-label" for="vf">From</label><span class="ui-select"><select id="vf">${o(from0, [0, 1, 2, 3])}</select></span></div><div class="ui-field"><label class="ui-label" for="vt">To</label><span class="ui-select"><select id="vt">${o(to, [1, 2, 3, 4].filter((x) => x > from0))}</select></span></div></div><ol class="hist">${[...VERSIONS].reverse().map((v) => `<li><b class="ui-num">Version ${v.n}</b><span>${v.what}</span><small>${v.when}${v.n === mine ? '. You reviewed this one' : ''}</small></li>`).join('')}</ol>`; };
+el('cmp').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') cmp(); }); el('cmp').addEventListener('change', (e) => { const f = +el('vf').value, t = Math.max(+el('vt').value, f + 1), id = e.target.id; go(f, t); cmp(); el(id).focus(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'v' || e.metaKey || e.ctrlKey || e.altKey || !mine || e.target.closest('input, textarea, select, .ui-popover')) return; e.preventDefault(); mode() === 'since' ? go(0, LAST) : go(mine, LAST); ui.say(mode() === 'since' ? 'Since my review' : 'All changes'); });
+el('verdictbox').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') el('verdictbox').innerHTML = verdictHtml(); });
+el('verdictbox').addEventListener('submit', (e) => { e.preventDefault(); const r = sendVerdict(e.target); if (!r) return; ui.hide(el('verdictbox')); sent = r; mine = from = to = LAST; if (r.v === 'approve') threads.forEach((t) => { if (t.fixed) t.done = true; }); after(); draw(); scrollTo(0, 0); el('sent').focus({ preventScroll: true }); });
+const after = () => { el('after').innerHTML = sent ? `<div style="padding-top:16px">${resultHtml(sent)}</div>` : ''; };
+document.addEventListener('ui:state', () => { const st = ui.state; el('head').innerHTML = prHead(); sent = null; seen = new Set(); mine = st === 'first-review' ? 0 : st === 'nothing-new' ? LAST : 2; threads = [...START_THREADS().map((t) => ({ ...t, at: ['  shippingFee: 995,'] })), ...(st === 'first-review' ? [] : MINE())]; if (st === 'nothing-new') threads.forEach((t) => { t.done = true; }); from = mine; to = LAST; if (st === 'all-changes') from = 0; if (st === 'two-versions') { from = 3; to = 4; } if (st === 'approved') { sent = { v: 'approve', n: 0 }; mine = from = LAST; threads.forEach((t) => { t.done = true; }); } after(); draw(); });
+</script>
+</body>
+</html>

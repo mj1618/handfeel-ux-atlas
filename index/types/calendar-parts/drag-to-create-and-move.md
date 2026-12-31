@@ -3,7 +3,7 @@
 
 Drag free time to create an event, drag an event to move it, drag its edge to stretch it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planners who change times all day: receptions, dispatch, their own week.
@@ -83,3 +83,5 @@ Two days across. Hold, then drag. The edges can be dragged on events of 45 minut
 - [Quick event popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/day-and-unplanned.md) in Calendars: Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Reschedule or cancel with impact](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/move-or-cancel.md) in Event forms and repeats: Choose a new time or cancel, and see beside it who is affected, the fee and the message.
+- Alternative to [Range slider you can drag whole](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/drag-the-whole-span.md) in Number, money and slider fields: Drag the block and both ends move together; the length stays the same.
+- Alternative to [Floating event window](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-window-that-stays.md): Details stand in a small window you can move. It stays open while you press other events.

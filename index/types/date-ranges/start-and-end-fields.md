@@ -94,8 +94,8 @@ The two fields stay side by side when each has at least 160 px, and stand under 
 - [Date input with calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
 - [Cross-field validation](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
+- Alternative to [Line chart with range buttons and dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/range-with-from-and-to.md) in Line charts and trends: Buttons for 1 month to all, and two boxes beside them for any other dates.
 - Alternative to [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md) in Leave and absence: A short form; beside it the days it costs, what is left, and who else is away.
-- Alternative to [Multiple date picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields/several-separate-days.md) in Date and time fields: Press as many days as you want in one calendar; they are listed beside it.
 
 ## Tested by agents, not by people
 

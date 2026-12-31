@@ -3,7 +3,7 @@
 
 The page stays empty until one needed filter, such as owner or city, has a value.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, dashboards and very large lists where the total of everything is slow, or simply wrong to read
@@ -82,3 +82,4 @@ The two groups stand below each other, and the filters wrap. The empty page foll
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
 - [Table of all locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
+- Alternative to [Search form with a Search button](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/fill-in-then-search.md): Fill in several fields above the list, then press Search. The list changes once.

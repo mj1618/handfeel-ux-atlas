@@ -3,7 +3,7 @@
 
 Press an event and a small card opens beside it with the facts, your answer and Edit.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quick looks: when, where, who, join the call, say yes or no.
@@ -84,3 +84,4 @@ A sheet from the bottom with the same order, answers and buttons across the full
 - [Event details drawer](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-details-drawer.md): Details stay open at the side with people, files and notes, while you press through events.
 - [Quick event popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 - Alternative to [Attendee list inside an event](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/attendees-in-an-event.md) in Classes and guest lists: Names with their answers inside the event card, with your own answer, adding and reminding.
+- Alternative to [Floating event window](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-window-that-stays.md): Details stand in a small window you can move. It stays open while you press other events.

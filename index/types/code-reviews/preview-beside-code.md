@@ -3,7 +3,7 @@
 
 Try the changed page on the left; press a part of it to see its code on the right.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes that people can see: pages, forms, emails. Also for designers and product people who review.

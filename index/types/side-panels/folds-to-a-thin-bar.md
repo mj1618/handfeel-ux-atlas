@@ -3,7 +3,7 @@
 
 The panel folds to a thin bar of icons; press one to open that part.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, maps, documents and mail, where the main thing needs the width and settings are used now and then.
@@ -73,6 +73,7 @@ The bar lies along the bottom with the five words. A part opens above it at 46% 
 - tablet: The same bar at the right edge.
 - foldable: Bar on the outer screen, open panel on the second half when unfolded.
 - desktop: The same, with keys for each part.
+- Equivalent to [Auto-hide panel at the edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/comes-out-at-the-edge.md): Hidden until the pointer touches the edge of the window. Back on the page, it goes away.
 
 ## Also consider
 

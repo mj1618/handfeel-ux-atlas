@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark many days and people at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all leave options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; text-wrap: pretty; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
+  button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  html { --bar-bottom: 76px; } [hidden] { display: none !important; }
+  .wrap { max-width: 1280px; } .lead { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-6) 0 var(--sp-4); } .bar__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; } .bar__end b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .g { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; user-select: none; } .g :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: center; border-bottom: 1px solid var(--line); } .g .n { width: 220px; } .g .e { width: 72px; } .g .f { width: 84px; } .g thead th { border-bottom-color: var(--line-press); vertical-align: bottom; }
+  .g thead tr:first-child th { border: 0; } .wk { width: calc(100% - 4px); min-height: 28px; padding: 0 0 0 6px; border: 0; border-radius: 6px; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .wk:hover { background: var(--wash-1); color: var(--text); } .g .mon { border-left: 1px solid var(--line); }
+  .d { display: grid; justify-items: center; width: calc(100% - 4px); margin: 2px; padding: 3px 0 4px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: none; } .d span { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .d b { line-height: 20px; font-weight: var(--fw-medium); } .d:hover { background: var(--wash-2); } .d[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .d[aria-pressed="true"] span { color: inherit; } .d:disabled { cursor: default; background: var(--surface-2); color: var(--text-muted); }
+  .g .who { text-align: left; } .who label { display: flex; align-items: center; gap: 10px; min-height: 40px; padding-right: var(--sp-2); cursor: pointer; } .who label > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .g td.num { padding-right: 4px; text-align: right; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .g th.num { padding: 0 4px 6px 0; text-align: right; font-size: var(--fs-13); color: var(--text-muted); } .short { color: var(--bad); font-weight: var(--fw-medium); }
+  .c { position: relative; display: block; width: 100%; height: 40px; padding: 0; border: 0; background: none; color: var(--on-primary); cursor: pointer; } .c::before { content: ""; position: absolute; inset: 5px 2px; border-radius: 5px; } .c:hover::before { background: var(--wash-2); } .c .ui-icon { position: absolute; inset: 0; margin: auto; } .is-col { background: var(--wash-accent); } .is-on .c::before { background: var(--primary); } .is-out .c::before { box-shadow: inset 0 0 0 1px var(--line-field); background: none; }
+  .c.is-away::before { background: color-mix(in oklab, var(--text) 20%, var(--surface)); } .is-on .c.is-away::before { background: var(--bad); } .c[aria-disabled] { cursor: default; } .c.is-off::after { content: ""; position: absolute; left: calc(50% - 4px); top: 20px; width: 8px; height: 1px; background: var(--line-field); } .c.is-off::before { background: none; } .is-closed { background: var(--surface-2); }
+  .c.is-half::before { left: 50%; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: var(--sp-3) 0 0; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 16px; height: 14px; border-radius: 4px; background: var(--primary); } .key .k2 { background: color-mix(in oklab, var(--text) 20%, var(--surface)); } .key .k3 { background: none; box-shadow: inset 0 0 0 1px var(--line-field); }
+  .foot { position: fixed; inset: auto 0 0 0; z-index: 4; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div { display: flex; align-items: center; gap: var(--sp-3); max-width: 1280px; min-height: 68px; box-sizing: border-box; margin: 0 auto; padding: 8px var(--sp-8); } .foot p { flex: 1; min-width: 0; margin: 0; line-height: 20px; text-wrap: pretty; } .foot small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .foot small.short { color: var(--bad); }
+  /* Phone: first the days, then the people */
+  .step { margin: var(--sp-6) 0 var(--sp-2); } .cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .cal > span { text-align: center; font-size: var(--fs-12); color: var(--text-muted); } .cal .d { width: 100%; margin: 0; min-height: 44px; align-content: center; box-shadow: inset 0 0 0 1px var(--line); touch-action: manipulation; }
+  .ppl { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .ppl li { border-bottom: 1px solid var(--line); } .ppl .r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; } .ppl label { display: flex; align-items: center; gap: 12px; min-height: 52px; min-width: 0; } .ppl label > span { min-width: 0; } .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 12px 32px; }
+  @media (max-width: 860px) { .wrap { padding-bottom: 150px; } .bar .ui-select, .bar .ui-segment { flex: 1 1 auto; } .foot > div { padding: 8px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); flex-wrap: wrap; } .foot p { flex: 1 0 100%; } .foot .ui-btn { min-height: 44px; } .foot .ui-btn--primary { flex: 1; } html { --bar-bottom: 124px; } .chips .ui-btn, .ppl .ui-btn, .bar .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1" id="h">Leave for several people</h1><p class="lead" id="lead"></p>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="What to do" id="mode"><button aria-pressed="true" data-value="add">Record</button><button aria-pressed="false" data-value="cut">Take away</button></span><span class="ui-select"><select id="kind" aria-label="Kind of leave"><option value="annual">Annual leave</option><option value="closed">Office closed, uses annual leave</option><option value="training">Training, uses no leave</option><option value="unpaid">Unpaid leave</option></select></span><span class="ui-select"><select id="team" aria-label="Team"></select></span>
+    <div class="bar__end"><b id="range" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="prev" data-ui-tip="Four weeks earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" data-ui-tip="Four weeks later"><i data-ui-icon="chevron-right"></i></button></div></div>
+  <div id="out"></div>
+  <p class="key" id="key"><span><i></i><span id="k1">Will be recorded</span></span><span><i class="k2"></i>Away already</span><span><i class="k3"></i>Left out by you</span><span>A short line: does not work that day</span></p>
+</main>
+<div class="foot" data-ui-foot><div><p id="sum" aria-live="polite"></p><button class="ui-btn" type="button" id="clear">Clear</button><button class="ui-btn ui-btn--primary" type="button" id="save"></button></div></div>
+<script>
+/* ---- the same people, days and rules in every option of this type ---- */
+const D = ui.date, iso = D.iso, day = D.fromIso, add = (s, n) => iso(D.addDays(day(s), n)), TODAY = iso(D.today());
+const HOLIDAYS = { '2026-12-25': 'Christmas Day', '2026-12-28': 'Boxing Day holiday', '2027-01-01': 'New Year’s Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-05-03': 'Early May holiday', '2027-05-31': 'Spring holiday', '2027-08-30': 'Summer holiday', '2027-12-27': 'Christmas Day holiday', '2027-12-28': 'Boxing Day holiday' };
+const WEEK = [1, 2, 3, 4, 5], ME = 'priya', NEEDED = 5;
+const TEAM = [
+  { id: 'priya', name: 'Priya Raghunathan', av: 5, days: [1, 2, 3, 4] }, { id: 'aisha', name: 'Aisha Bello', av: 3, days: [2, 3, 4, 5] },
+  { id: 'daniel', name: 'Daniel Kowalczyk', av: 2, days: WEEK }, { id: 'grace', name: 'Grace Nakamura', av: 6, days: WEEK },
+  { id: 'luca', name: 'Luca Ferrante', av: 1, days: WEEK }, { id: 'meilin', name: 'Mei-Lin Hartono', av: 4, days: WEEK },
+  { id: 'sofia', name: 'Sofia Papadopoulos-Whitmore', av: 5, days: WEEK }, { id: 'tom', name: 'Tom Abernathy', av: 2, days: WEEK }];
+const AWAY = [['priya', '2026-12-21', '2026-12-23'], ['daniel', '2026-12-29', '2027-01-08'], ['luca', '2026-12-29', '2026-12-31'], ['aisha', '2026-12-29', '2026-12-30'], ['tom', '2027-01-06', '2027-01-06', 'pm'], ['meilin', '2027-01-18', '2027-01-22'], ['grace', '2027-01-25', '2027-01-29'],
+  ['priya', '2027-02-08', '2027-02-09'], ['sofia', '2027-02-15', '2027-02-19'], ['tom', '2027-02-15', '2027-02-17'], ['aisha', '2027-02-16', '2027-02-18'],
+  ['tom', '2027-03-22', '2027-03-25'], ['luca', '2027-03-30', '2027-04-09'], ['meilin', '2027-03-31', '2027-04-01'],
+  ['daniel', '2027-05-04', '2027-05-14'], ['aisha', '2027-05-25', '2027-05-28'], ['meilin', '2027-05-24', '2027-05-27'], ['tom', '2027-05-24', '2027-05-27'], ['grace', '2027-06-14', '2027-06-25'],
+  ['luca', '2027-07-19', '2027-07-30'], ['tom', '2027-07-26', '2027-08-06'], ['sofia', '2027-08-02', '2027-08-13'], ['daniel', '2027-08-10', '2027-08-13'], ['meilin', '2027-08-16', '2027-08-20'],
+  ['grace', '2027-10-18', '2027-10-22'], ['aisha', '2027-10-26', '2027-10-29'], ['tom', '2027-12-20', '2027-12-24'], ['luca', '2027-12-20', '2027-12-23'], ['sofia', '2027-12-21', '2027-12-31']]
+  .map(([who, from, to, part]) => ({ who, from, to, part }));
+const person = (id) => TEAM.find((p) => p.id === id), first = (p) => p.name.split(' ')[0], initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const dow = (s) => day(s).getDay(), free = (s) => dow(s) === 0 || dow(s) === 6, works = (p, s) => p.days.includes(dow(s)) && !HOLIDAYS[s];
+const span = (a, b) => { const out = []; for (let s = a; s <= b; s = add(s, 1)) out.push(s); return out; };
+const awayOn = (p, s, list = AWAY) => works(p, s) && list.find((l) => l.who === p.id && l.from <= s && l.to >= s);
+/* how many are in on a day; a half day away counts as in */
+const inOn = (s, list = AWAY) => TEAM.filter((p) => works(p, s) && !(awayOn(p, s, list) && !awayOn(p, s, list).part)).length;
+/* what a stretch of leave costs one person: the days that count, and why the others do not */
+const cost = (p, a, b, startHalf, endHalf, booked = AWAY) => {
+  const rows = span(a, b).map((s) => ({ s, why: HOLIDAYS[s] && !free(s) ? 'holiday' : free(s) ? 'weekend' : !works(p, s) ? 'off' : awayOn(p, s, booked) ? 'booked' : 'leave', n: 1 }));
+  rows.forEach((r, i) => { if (r.why !== 'leave') r.n = 0; else if ((i === 0 && startHalf) || (i === rows.length - 1 && endHalf)) r.n = .5; });
+  return { rows, days: rows.reduce((t, r) => t + r.n, 0) };
+};
+/* Priya's balance at the end of a day: 1.6 days on the 1st of each month; after 31 March at most 5 move into the new leave year */
+const START = 7.4, EARN = 1.6, KEEP = 5, r1 = (n) => Math.round(n * 10) / 10;
+const ledger = (to, plans = []) => {
+  const p = person(ME), mine = AWAY.filter((l) => l.who === ME).concat(plans); let bal = START; const rows = [];
+  for (let s = add(TODAY, 1); s <= to; s = add(s, 1)) {
+    if (s.slice(5) === '04-01' && bal > KEEP) { rows.push({ s, what: 'lost', n: r1(KEEP - bal), bal: KEEP }); bal = KEEP; }
+    if (s.slice(8) === '01') { bal = r1(bal + EARN); rows.push({ s, what: 'earned', n: EARN, bal }); }
+    const l = mine.find((x) => x.from <= s && x.to >= s);
+    if (l && works(p, s)) { const n = l.half || (l.startHalf && s === l.from) || (l.endHalf && s === l.to) ? .5 : 1; bal = r1(bal - n); rows.push({ s, what: 'leave', n: -n, bal, l }); }
+  }
+  return { bal, rows };
+};
+const balance = (s, plans) => ledger(s, plans).bal;
+/* words */
+const MON = (s, long) => D.MONTHS[day(s).getMonth()].slice(0, long ? 99 : 3), WD = (s) => D.DAYS[dow(s)].slice(0, 3), num = (s) => day(s).getDate();
+const say = (s, long) => `${WD(s)} ${num(s)} ${MON(s, long)}`, sayRange = (a, b, long) => a === b ? say(a, long) : `${say(a, long)} to ${say(b, long)}`;
+const shortRange = (a, b) => a === b ? `${num(a)} ${MON(a)}` : a.slice(0, 7) === b.slice(0, 7) ? `${num(a)} to ${num(b)} ${MON(b)}` : `${num(a)} ${MON(a)} to ${num(b)} ${MON(b)}`;
+const days = (n) => n === .5 ? 'half a day' : `${r1(n)} ${n === 1 ? 'day' : 'days'}`, cap = (t) => t[0].toUpperCase() + t.slice(1), minus = (n) => String(r1(n)).replace('-', '−');
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+
+/* ---- this option ---- */
+const $ = (id) => document.getElementById(id), narrow = matchMedia('(max-width: 860px)');
+const P = (id, name, av, d = WEEK) => ({ id, name, av, days: d });
+const TEAMS = [{ id: 'support', name: 'Customer support', people: TEAM },
+  { id: 'warehouse', name: 'Warehouse', people: [P('ola', 'Aleksandra Wójcik', 1), P('ben', 'Ben Achterberg', 3), P('chidi', 'Chidi Okonkwo', 6), P('erin', 'Erin Gallagher', 2, [1, 2, 3]), P('hassan', 'Hassan Yildiz', 4), P('jo', 'Jo Pemberton', 5), P('kofi', 'Kofi Mensah', 1), P('lena', 'Lena Bergström', 3, [3, 4, 5]), P('rui', 'Rui Tavares', 2)] },
+  { id: 'office', name: 'Office and finance', people: [P('anneke', 'Anneke de Vries', 4), P('imo', 'Imogen Clarke', 6), P('malik', 'Malik Osei', 5), P('owen', 'Owen Lindqvist', 1), P('ros', 'Rosalind Fairweather-Jones', 3, [1, 2, 4]), P('tariq', 'Tariq Mahmood', 2), P('yuki', 'Yuki Sato', 4)] }];
+const ALL = AWAY.concat([['ola', '2026-12-29', '2027-01-05'], ['chidi', '2027-01-11', '2027-01-15'], ['rui', '2026-12-31', '2026-12-31'], ['hassan', '2027-01-20', '2027-02-03'], ['jo', '2027-01-07', '2027-01-07', 'pm'], ['kofi', '2027-02-08', '2027-02-19'], ['anneke', '2026-12-29', '2027-01-01'], ['malik', '2027-01-04', '2027-01-08'], ['imo', '2027-01-15', '2027-01-15'], ['yuki', '2027-01-18', '2027-01-29'], ['owen', '2026-12-29', '2026-12-30'], ['ben', '2027-02-01', '2027-02-05'], ['tariq', '2027-02-15', '2027-02-19']].map(([who, from, to, part]) => ({ who, from, to, part })));
+const everybody = TEAMS.flatMap((t) => t.people), monday = (s) => add(s, -((dow(s) + 6) % 7));
+/* days of annual leave each person has left today */
+const LEFT = { priya: 7.4, aisha: 11, daniel: 6, grace: 9.5, luca: 8, meilin: 6.5, sofia: 12, tom: 3.5 }; everybody.forEach((p, i) => { LEFT[p.id] ??= 4 + (i * 7) % 11; });
+let booked = [...ALL], start = monday(TODAY), team = 'support', mode = 'add', kind = 'annual', anchor = null, unfolded = null;
+const daysOn = new Set(), people = new Set(), out = new Set(), extra = new Set();     // whole days, whole people, cells taken out, single cells added
+const view = () => span(start, add(start, 25)).filter((s) => !free(s)), rows = () => TEAMS.filter((t) => team === 'all' || t.id === team).flatMap((t) => t.people);
+const away = (p, s) => awayOn(p, s, booked), can = (p, s) => works(p, s) && (mode === 'add' ? !away(p, s) : !!away(p, s)), key = (p, s) => `${p.id}|${s}`;
+const crossed = (p, s) => people.has(p.id) && daysOn.has(s), on = (p, s) => can(p, s) && ((crossed(p, s) && !out.has(key(p, s))) || extra.has(key(p, s)));
+const marked = () => { const l = []; for (const p of everybody) { const d = new Set(people.has(p.id) ? daysOn : []); for (const k of extra) if (k.startsWith(`${p.id}|`)) d.add(k.split('|')[1]); const s = [...d].filter((x) => on(p, x)).sort(); if (s.length) l.push({ p, s }); } return l; };
+const uses = () => kind === 'annual' || kind === 'closed', after = (p, n) => r1(LEFT[p.id] + (mode === 'add' ? (uses() ? -n : 0) : n));
+const spans = (l) => { const a = []; for (const s of [...l].sort()) { const z = a.at(-1); let n = z && add(z[1], 1); while (n && n < s && (free(n) || HOLIDAYS[n])) n = add(n, 1); if (z && n === s) z[1] = s; else a.push([s, s]); } return a; };
+const nOf = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, folk = (n) => n === 1 ? '1 person' : `${n} people`;
+
+function grid() {
+  const v = view(), ppl = rows(), all = ppl.every((p) => people.has(p.id)), some = ppl.some((p) => people.has(p.id));
+  const by = new Map(marked().map((m) => [m.p.id, m.s.length]));
+  return `<table class="g" role="grid" aria-label="People and days"><colgroup><col class="n">${v.map(() => '<col>').join('')}<col class="e"><col class="f"></colgroup><thead><tr><th></th>${[0, 1, 2, 3].map((i) => { const m = v[i * 5]; return `<th colspan="5" class="mon"><button class="wk" type="button" data-week="${m}" data-k="w${m}" aria-label="Whole week from ${say(m, 1)}">${shortRange(m, add(m, 4))}</button></th>`; }).join('')}<th></th><th></th></tr>
+    <tr><th class="who" scope="col"><label><input class="ui-check" type="checkbox" id="all" data-k="all" ${all ? 'checked' : ''} ${some && !all ? 'data-some' : ''}><span>All ${ppl.length} people</span></label></th>${v.map((s, i) => `<th scope="col" class="${i % 5 ? '' : 'mon'}"><button class="d" type="button" data-day="${s}" data-k="d${s}" aria-pressed="${daysOn.has(s)}" aria-label="${say(s, 1)}${HOLIDAYS[s] ? `, ${HOLIDAYS[s]}` : ''}" ${HOLIDAYS[s] ? 'disabled' : `tabindex="${s === (v.includes(anchor) ? anchor : v.find((x) => !HOLIDAYS[x])) ? 0 : -1}"`}><span>${WD(s)[0]}</span><b>${num(s)}</b></button></th>`).join('')}<th class="num" scope="col">${mode === 'add' ? 'Takes' : 'Gives back'}</th><th class="num" scope="col">Left after</th></tr></thead>
+    <tbody>${ppl.map((p, r) => { const n = by.get(p.id) ?? 0, a = after(p, n); return `<tr><th class="who" scope="row"><label><input class="ui-check" type="checkbox" data-p="${p.id}" data-k="p${p.id}" ${people.has(p.id) ? 'checked' : ''}>${face(p)}<span>${p.name}</span></label></th>${v.map((s, i) => { const shut = HOLIDAYS[s], w = works(p, s), aw = away(p, s), y = on(p, s), left = crossed(p, s) && can(p, s) && !y;
+      return `<td class="${i % 5 ? '' : 'mon'}${shut ? ' is-closed' : daysOn.has(s) ? ' is-col' : ''}${y ? ' is-on' : left ? ' is-out' : ''}">${shut ? '' : `<button class="c${aw ? ' is-away' : ''}${aw?.part ? ' is-half' : ''}${w ? '' : ' is-off'}" type="button" data-c="${key(p, s)}" data-k="c${key(p, s)}" data-r="${r}" data-i="${i}" tabindex="-1" aria-pressed="${y}" ${can(p, s) ? '' : 'aria-disabled="true"'} aria-label="${p.name}, ${say(s)}${w ? aw ? ', away already' : '' : ', does not work'}">${y ? ui.icon(mode === 'add' ? 'check' : 'x', 'sm') : ''}</button>`}</td>`; }).join('')}<td class="num">${n ? days(n) : ''}</td><td class="num ${a < 0 ? 'short' : ''}">${n && a < 0 ? `${r1(-a)} short` : r1(n ? a : LEFT[p.id])}</td></tr>`; }).join('')}</tbody></table>`;
+}
+function phone() {
+  const v = view(), ppl = rows(), by = new Map(marked().map((m) => [m.p.id, m.s])), all = ppl.every((p) => people.has(p.id));
+  return `<h2 class="h2 step">Days</h2><div class="cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => `<span aria-hidden="true">${d}</span>`).join('')}${v.map((s, i) => `<button class="d" type="button" data-day="${s}" data-k="d${s}" aria-pressed="${daysOn.has(s)}" aria-label="${say(s, 1)}${HOLIDAYS[s] ? `, ${HOLIDAYS[s]}` : ''}" ${HOLIDAYS[s] ? 'disabled' : ''}><b>${!i || num(s) < num(v[i - 1]) ? `${num(s)} ${MON(s)}` : num(s)}</b></button>`).join('')}</div>
+    <h2 class="h2 step">People</h2><ul class="ppl"><li><label><input class="ui-check" type="checkbox" id="all" data-k="all" ${all ? 'checked' : ''} ${ppl.some((p) => people.has(p.id)) && !all ? 'data-some' : ''}><span>All ${ppl.length} people</span></label></li>${ppl.map((p) => { const s = by.get(p.id) ?? [], n = s.length, a = after(p, n), open = [...daysOn].sort().filter((d) => can(p, d)), sel = people.has(p.id);
+      const why = !sel || !daysOn.size ? `${LEFT[p.id]} days left` : !open.length ? [...daysOn].every((d) => !works(p, d)) ? 'Does not work then' : mode === 'add' ? 'Away already' : 'Not away then' : a < 0 ? `${r1(-a)} days short` : `${a} left after`;
+      return `<li><div class="r"><label><input class="ui-check" type="checkbox" data-p="${p.id}" data-k="p${p.id}" ${sel ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span>${p.name}</span><small class="${n && a < 0 ? 'short' : ''}">${why}</small></span></label>${sel && open.length ? `<button class="ui-btn ui-btn--ghost ui-btn--fold" type="button" data-fold="${p.id}" data-k="f${p.id}" aria-expanded="${unfolded === p.id}" aria-label="${p.name}: ${days(n)}. Choose single days">${days(n)}${ui.icon(unfolded === p.id ? 'chevron-up' : 'chevron-down', 'sm')}</button>` : ''}</div>${unfolded === p.id && sel && open.length ? `<div class="chips">${open.map((d) => `<button class="ui-btn ui-btn--toggle" type="button" data-c="${key(p, d)}" data-k="c${key(p, d)}" aria-pressed="${on(p, d)}">${say(d)}</button>`).join('')}</div>` : ''}</li>`; }).join('')}</ul>`;
+}
+function draw(focus) {
+  const k = focus ?? (document.activeElement?.closest('#out') && document.activeElement.dataset.k), y = $('out'); y.innerHTML = narrow.matches ? phone() : grid(); const all = $('all'); if (all.dataset.some !== undefined) all.indeterminate = true;
+  if (k) y.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+  const v = view(), m = marked(), n = m.reduce((t, x) => t + x.s.length, 0), short = m.filter((x) => mode === 'add' && uses() && after(x.p, x.s.length) < 0).map((x) => first(x.p));
+  const skipped = [...people].map((id) => everybody.find((p) => p.id === id)).filter((p) => daysOn.size && ![...daysOn].some((d) => can(p, d))).map(first), sp = spans(new Set(m.flatMap((x) => x.s))).map(([a, b]) => shortRange(a, b));
+  $('range').textContent = `${shortRange(v[0], v.at(-1))} ${v.at(-1).slice(0, 4)}`; $('key').hidden = narrow.matches; $('k1').textContent = mode === 'add' ? 'Will be recorded' : 'Will be taken away'; document.querySelector('.key i').style.background = mode === 'add' ? '' : 'var(--bad)';
+  $('lead').textContent = narrow.matches ? 'Choose the days and the people, then save once.' : mode === 'add' ? 'Choose days along the top and people down the side. Where they cross, leave is recorded.' : 'Choose days and people. Where they cross, recorded leave is taken away.';
+  $('sum').innerHTML = n ? `<b>${folk(m.length)}, ${sp.length > 3 ? `${sp.length} stretches of days` : list(sp)}</b>${short.length ? `<small class="short">${list(short)} ${short.length > 1 ? 'do' : 'does'} not have enough leave. You can still record it.</small>` : skipped.length ? `<small>${mode === 'add' ? `Nothing to add for ${list(skipped)}: away already or not working` : `Nothing to take away for ${skipped.length > 3 ? folk(skipped.length) : list(skipped)}`}</small>` : ''}` : `<span class="ui-muted">${daysOn.size && !people.size ? 'Now choose the people' : people.size && !daysOn.size ? 'Now choose the days' : daysOn.size ? (mode === 'add' ? 'Everybody you chose is away or not working then' : 'Nobody you chose has leave then') : 'Nothing chosen yet'}</span>`;
+  $('save').textContent = n ? `${mode === 'add' ? 'Record' : 'Take away'} ${days(n)}` : mode === 'add' ? 'Record' : 'Take away'; $('save').disabled = !n; $('clear').hidden = !daysOn.size && !people.size && !extra.size; $('kind').parentElement.hidden = mode === 'cut';
+}
+const reset = () => { daysOn.clear(); people.clear(); out.clear(); extra.clear(); unfolded = null; };
+const range = (a, b) => span(a < b ? a : b, a < b ? b : a).filter((s) => !free(s) && !HOLIDAYS[s]);
+/* Days: press one, drag over several, or Shift-press the last one */
+let drag = null;
+$('out').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-day]'); if (!b || b.disabled || narrow.matches || e.button) return; const s = b.dataset.day; e.preventDefault(); b.focus({ focusVisible: false });
+  if (e.shiftKey && anchor) { range(anchor, s).forEach((x) => daysOn.add(x)); draw(`d${s}`); return; }
+  drag = { from: s, add: !daysOn.has(s), was: new Set(daysOn) }; anchor = s; paint(s); });
+function paint(s) { daysOn.clear(); drag.was.forEach((x) => daysOn.add(x)); range(drag.from, s).forEach((x) => drag.add ? daysOn.add(x) : daysOn.delete(x)); drag.at = s; draw(`d${s}`); }
+addEventListener('pointermove', (e) => { if (!drag) return; const v = [...$('out').querySelectorAll('[data-day]')], b = v.find((x) => { const r = x.getBoundingClientRect(); return e.clientX >= r.left - 2 && e.clientX < r.right + 2; }); if (b && b.dataset.day !== drag.at) paint(b.dataset.day); });
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { drag = null; });
+const toggle = (s) => { daysOn.has(s) ? daysOn.delete(s) : daysOn.add(s); anchor = s; draw(`d${s}`); };
+$('out').addEventListener('click', (e) => { const q = (n) => e.target.closest(`[data-${n}]`); let b;
+  if ((b = q('day'))) { if (narrow.matches || e.detail === 0) toggle(b.dataset.day); return; }
+  if ((b = q('week'))) { const l = range(b.dataset.week, add(b.dataset.week, 4)), full = l.every((s) => daysOn.has(s)); l.forEach((s) => full ? daysOn.delete(s) : daysOn.add(s)); return draw(); }
+  if ((b = q('fold'))) { unfolded = unfolded === b.dataset.fold ? null : b.dataset.fold; return draw(); }
+  if ((b = q('c'))) { const [id, s] = b.dataset.c.split('|'), p = everybody.find((x) => x.id === id), k = b.dataset.c; if (!can(p, s)) return; if (on(p, s)) { extra.delete(k); if (crossed(p, s)) out.add(k); } else if (crossed(p, s)) out.delete(k); else extra.add(k); draw(b.dataset.k); } });
+$('out').addEventListener('change', (e) => { const t = e.target; if (t.id === 'all') rows().forEach((p) => t.checked ? people.add(p.id) : people.delete(p.id)); else if (t.dataset.p) t.checked ? people.add(t.dataset.p) : people.delete(t.dataset.p); draw(); });
+/* One Tab stop for the days. Down goes into the cells, arrows move there */
+$('out').addEventListener('keydown', (e) => { const go = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key], d = e.target.closest('.g [data-day]'), c = e.target.closest('.g [data-c]'); if (!go || (!d && !c)) return; e.preventDefault(); const v = view();
+  let i = v.indexOf(d ? d.dataset.day : c.dataset.c.split('|')[1]), r = d ? -1 : +c.dataset.r; do i += go[1]; while (HOLIDAYS[v[i]]); r += go[0]; if (!v[i] || r < -1 || r >= rows().length) return;
+  if (r < 0) { if (d && e.shiftKey) { range(d.dataset.day, v[i]).forEach((s) => daysOn.add(s)); anchor = v[i]; return draw(`d${v[i]}`); } $('out').querySelectorAll('.d').forEach((x) => { x.tabIndex = x.dataset.day === v[i] ? 0 : -1; }); $('out').querySelector(`[data-day="${v[i]}"]`).focus(); } else $('out').querySelector(`[data-r="${r}"][data-i="${i}"]`)?.focus(); });
+function save() {
+  const m = marked(), n = m.reduce((t, x) => t + x.s.length, 0), was = { booked, left: { ...LEFT }, daysOn: [...daysOn], people: [...people], out: [...out], extra: [...extra], mode }; if (!n) return;
+  if (mode === 'add') booked = booked.concat(m.flatMap(({ p, s }) => s.map((d) => ({ who: p.id, from: d, to: d })))); else { const gone = new Set(m.flatMap(({ p, s }) => s.map((d) => key(p, d)))); booked = booked.flatMap((l) => span(l.from, l.to).some((d) => gone.has(`${l.who}|${d}`)) ? span(l.from, l.to).filter((d) => !gone.has(`${l.who}|${d}`)).map((d) => ({ ...l, from: d, to: d })) : [l]); }
+  m.forEach(({ p, s }) => { LEFT[p.id] = after(p, s.length); }); reset(); draw(); $('h').tabIndex = -1; $('h').focus({ preventScroll: true });
+  ui.toast(`${mode === 'add' ? 'Recorded' : 'Took away'} ${days(n)} for ${folk(m.length)}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { booked = was.booked; Object.assign(LEFT, was.left); reset(); mode = was.mode; was.daysOn.forEach((x) => daysOn.add(x)); was.people.forEach((x) => people.add(x)); was.out.forEach((x) => out.add(x)); was.extra.forEach((x) => extra.add(x)); press(); draw(); } });
+}
+const press = () => $('mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode));
+$('save').onclick = save; $('clear').onclick = () => { reset(); draw(); $('h').tabIndex = -1; $('h').focus({ preventScroll: true }); };
+$('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; out.clear(); extra.clear(); draw(); }); $('kind').onchange = (e) => { kind = e.target.value; draw(); }; $('team').onchange = (e) => { team = e.target.value; const ids = new Set(rows().map((p) => p.id)); [...people].forEach((id) => { if (!ids.has(id)) people.delete(id); }); draw(); };
+$('team').innerHTML = `${TEAMS.map((t) => `<option value="${t.id}">${t.name} (${t.people.length})</option>`).join('')}<option value="all">Everybody (${everybody.length})</option>`;
+$('prev').onclick = () => { start = add(start, -28); draw(); }; $('next').onclick = () => { start = add(start, 28); draw(); }; narrow.addEventListener('change', () => draw());
+const S = ui.state;
+if (S !== 'nothing-chosen') { range('2026-12-29', S === 'not-enough-leave' ? '2027-01-05' : '2026-12-31').forEach((s) => daysOn.add(s)); TEAM.forEach((p) => people.add(p.id)); }
+if (S === 'one-left-out') { ['2026-12-29', '2026-12-30', '2026-12-31'].forEach((s) => out.add(`grace|${s}`)); out.add('tom|2026-12-31'); extra.add('meilin|2027-01-04'); unfolded = 'tom'; }
+if (S === 'take-away') { mode = 'cut'; press(); }
+draw(); if (S === 'recorded') addEventListener('load', () => save());
+</script>
+</body>
+</html>

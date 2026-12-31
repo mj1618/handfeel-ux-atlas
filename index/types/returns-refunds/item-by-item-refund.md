@@ -3,7 +3,7 @@
 
 Set how many of each item come back, and the refund adds itself up beside them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Shop staff refunding orders with several items, discounts, delivery and stock.
@@ -87,6 +87,7 @@ One column. Quantity and amount go under the name, reason takes the full width. 
 - [Refund by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md): Type an amount or pick a common one, give a reason, and see what you keep.
 - [Return inspection](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-inspection.md): Check each item as it arrives. Its condition sets the refund and the shelf.
 - [Order detail page](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/order-detail-page.md) in Orders and dispatch: One order on one page, with the next step in a box on top.
+- Alternative to [Edit order with invoice choice](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/change-goods-after-the-sale.md) in Orders and dispatch: Add or take off items after the sale, and choose the old invoice or a new one.
 - Alternative to [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
 
 ## Tested by agents, not by people

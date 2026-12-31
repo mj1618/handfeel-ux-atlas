@@ -3,7 +3,7 @@
 
 Three cards side by side show what each way out gives, when, and what it costs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Staff on the phone, in chat or at a counter, who want to keep the sale without pushing.

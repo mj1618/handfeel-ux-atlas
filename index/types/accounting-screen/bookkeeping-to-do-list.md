@@ -3,7 +3,7 @@
 
 Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: An owner and a visiting bookkeeper who close each month together

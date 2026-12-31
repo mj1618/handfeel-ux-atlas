@@ -30,7 +30,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Money field `money-field` | component | 84 | reviewed | `number-fields` | 2 of 4 | Type an amount with its currency |
 | Accordion `accordion` | component | 82 | reviewed | `accordions` | 2 of 12 | Headings that open and close the text under them |
 | Address field `address-fields` | component | 82 | reviewed | `address-fields` | 7 of 10 | Give a postal address without mistakes |
-| Clickable card `clickable-card` | component | 82 | built | `cards` | 1 of 2 | Makes a whole card or box one link, while buttons on it still work |
+| Clickable card `clickable-card` | component | 82 | reviewed | `cards` `product-pages` | 2 of 2 | Makes a whole card or box one link, while buttons on it still work |
 | Phone number field `phone-number-field` | component | 82 | reviewed | `text-fields` | 1 of 4 | Type a phone number for any country |
 | Text styles `paragraph` | element | 81 | built | `text-styles` | 3 of 3 | Body, lead, small and caption text that reads as one system |
 | Date range picker `date-ranges` | component | 80 | reviewed | `date-ranges` | 2 of 4 | Pick a start and an end day |
@@ -64,13 +64,13 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Toggle button `toggle-button` | element | 68 | reviewed | `buttons` | 1 of 3 | A button that stays pressed until pressed again |
 | Split button `split-button` | component | 67 | reviewed | `buttons` | 1 of 3 | Main action plus an arrow for its other versions |
 | Character counter `character-counter` | element | 66 | reviewed | `text-fields` | 1 of 5 | Says how much text is left before the limit |
-| Show and hide a part `collapsible` | component | 66 | reviewed | `accordions` | 2 of 4 | One link or heading that shows more below it |
+| Show and hide a part `collapsible` | component | 66 | reviewed | `accordions` `section-headings` | 5 of 5 | One link or heading that shows more below it |
 | Copy button `copy-button` | element | 66 | reviewed | `description-lists` | 2 of 4 | Copies a value and says so |
 | Bulleted and numbered list `icon-list` | element | 66 | built | `text-styles` | 3 of 4 | Short points in a row, with dots, numbers or ticks |
 | Picture field `picture-fields` | component | 66 | reviewed | `uploads` `image-editors` `picture-fields` | 4 of 7 | Choose, crop and change one picture |
 | Star rating `ratings` | component | 66 | reviewed | `ratings` | 4 of 9 | Give or show a score in stars |
 | Select with pictures or details `rich-select` | component | 66 | reviewed | `selects` | 1 of 2 | A list whose rows explain or show each choice |
-| Select all box `select-all` | element | 66 | reviewed | `checkboxes-switches` | 1 of 2 | Ticks or clears a whole group and shows a partial state |
+| Select all box `select-all` | element | 66 | reviewed | `checkboxes-switches` | 2 of 2 | Ticks or clears a whole group and shows a partial state |
 | Show more `show-more` | component | 66 | reviewed | `accordions` | 1 of 2 | Opens the rest of a long text or list |
 | Close button `close-button` | element | 64 | built | `buttons` | 3 of 4 | Closes the thing it sits on |
 | Right keyboard for the field `keyboard-hint` | element | 64 | reviewed | `text-fields-on-phone` | 0 of 2 | Brings up digits, email or search keys on a phone |
@@ -78,7 +78,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Status dropdown badge `status-picker` | component | 64 | reviewed | `status-labels` | 2 of 3 | Change a status or priority from its own label |
 | Several emails field `email-list-field` | component | 62 | reviewed | `multi-selects` | 1 of 1 | Type or paste many addresses at once |
 | Favourite or save button `favourite-button` | element | 62 | reviewed | `buttons` | 4 of 8 | Keep or follow a thing with one press, to find it again or hear about it |
-| Range slider `range-slider` | component | 62 | built | `number-fields` | 0 of 2 | Drag two ends to set a lowest and highest |
+| Range slider `range-slider` | component | 62 | reviewed | `number-fields` | 2 of 2 | Drag two ends to set a lowest and highest |
 | Yes or no question `yes-no-question` | component | 62 | built | `choice-lists` | 3 of 4 | Two clear answers with neither chosen at the start |
 | Avatar stack `avatar-group` | component | 61 | reviewed | `avatars` | 2 of 4 | Several faces together, with a count of the rest |
 | Share button `share-button` | element | 61 | reviewed | `share-dialogs` | 1 of 6 | Send this page or item to somebody |

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover over the table while a job runs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  main { max-width: 808px; margin: 0 auto; padding: 32px 24px 24px; }
+  /* The panel. Its body always has room for six rows, so nothing below it ever moves. */
+  .panel .ui-card__head { min-height: 56px; padding-left: 16px; padding-right: 12px; } .panel .ui-card__title { font-size: var(--fs-16); line-height: 24px; } .panel .ui-card__title:focus { outline: 0; }
+  .panel__body { position: relative; display: grid; align-content: start; min-height: 308px; }
+  .orders { table-layout: fixed; } .orders th:nth-child(1) { width: 92px; } .orders th:nth-child(3) { width: 24%; } .orders th:nth-child(4) { width: 116px; }
+  .orders :is(td, th):first-child { padding-left: 16px; } .orders :is(td, th):last-child { padding-right: 16px; } .orders td { height: 45px; } .orders th { height: 38px; }
+  .orders tbody tr:last-child > * { border-bottom: 0; } .orders td.ui-truncate { max-width: 0; }
+  .miss { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 308px; padding: 24px 16px; text-align: center; } .miss p { margin: 0; } .miss .ui-icon { color: var(--bad); margin-bottom: 4px; } .miss .ui-btn { margin-top: 12px; }
+  /* Sets how long the pretend server takes. Not part of the design. */
+  .demo { display: flex; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 20px; color: var(--text-muted); font-size: var(--fs-13); } [data-preview] .demo { display: none; }
+  .says { display: flex; align-items: center; gap: 4px 10px; min-height: 44px; padding: 6px 12px 6px 16px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .says p { margin: 0; flex: 1; min-width: 0; } .says .ui-icon { flex: none; color: var(--bad); }
+  /* The cover lies over the column names and the rows. The rows shine through, so it is plain what is being worked on. */
+  .cover { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--surface) 72%, transparent); cursor: progress; }
+  .job { display: grid; gap: 4px; width: min(360px, 100%); padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float, var(--surface)); box-shadow: var(--shadow); cursor: default; }
+  .job p { margin: 0; } .job__what { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .job .ui-progress { width: 100%; margin: 10px 0 6px; } .job__far { min-height: 20px; font-variant-numeric: tabular-nums; } .job__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  .is-new-paid > * { background: var(--wash-accent); }
+  @media (max-width: 640px) {
+    main { padding: 16px 12px 24px; }
+    .panel .ui-card__head { flex-wrap: wrap; padding: 8px 12px 12px 16px; gap: 8px; } .panel .ui-card__head .ui-segment { order: 3; flex: 1 0 100%; margin-left: -4px; width: 100%; } .panel .ui-segment > button { flex: 1; height: 44px; } .panel .ui-btn, .small .ui-btn, .part .ui-btn { min-width: 44px; min-height: 44px; } .small .ui-control { min-height: 44px; } .small .ui-input { height: 42px; }
+    .panel__body, .miss { min-height: 390px; }
+    .orders.ui-table--reflow tbody tr, .orders.ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 8px; padding: 11px 16px 11px 8px; height: 65px; } .orders.ui-table--reflow tbody tr:last-child { border-bottom: 0; }
+    .orders.ui-table--reflow tbody :is(td, th) { height: auto; padding: 0; max-width: none; } .orders [data-m="title"] { font-weight: var(--fw-medium); }
+    .demo { flex-direction: column; } .demo .ui-segment { width: 100%; } .demo .ui-segment > button { flex: 1; height: 44px; }
+    .says { min-height: 56px; } .panel .ui-card__head { flex-wrap: nowrap; padding-block: 8px; } .is-new-paid { background: var(--wash-accent); } .is-new-paid > * { background: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .job .ui-progress:indeterminate { animation: none !important; background: var(--surface-2); } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="ui-card panel" aria-labelledby="t-orders" id="orders">
+  <div class="ui-card__head"><h2 class="ui-card__title" id="t-orders" tabindex="-1">Orders</h2>
+    <button type="button" class="ui-btn" id="match">Match payments</button></div>
+  <div class="says" id="says"></div>
+  <div class="panel__body"></div>
+</section>
+<!-- handfeel:component:end -->
+<div class="demo"><span id="demo-l">Demo: play it again with a job of</span><span class="ui-segment" role="group" aria-labelledby="demo-l" id="demo"><button type="button" aria-pressed="false" value="200">0.2 s</button><button type="button" aria-pressed="false" value="2000">2 s</button><button type="button" aria-pressed="true" value="10000">10 s</button><button type="button" aria-pressed="false" value="fail">Fails</button></span></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+
+/* ---- The orders. A refresh finds one more, and that one bill was paid. ---- */
+const ORDERS = [
+  ['#1046', 'Harbour Bakery', 'Unpaid', 420], ['#1045', 'Lakeside Property Management and Maintenance Services', 'Paid', 1280], ['#1044', 'Imogen Clarke', 'Paid', 64.5],
+  ['#1043', 'Northside Dental', 'Paid', 312], ['#1042', 'Malik Osei', 'Refunded', 89], ['#1041', 'Greenway Cycles', 'Unpaid', 756.2]];
+const PAID = ['#1046', '#1041']; // the two that have a payment at the bank
+const mark = { Paid: 'ui-status--done', Unpaid: 'ui-status--warn', Refunded: 'ui-status--stopped' };
+const table = (body, attrs = '') => `<div class="ui-tablewrap" ${attrs}><table class="ui-table ui-table--reflow orders"><caption class="ui-sr">Orders</caption><thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="is-num">Total</th></tr></thead><tbody>${body}</tbody></table></div>`;
+const COUNT = 318; // the table shows the newest six of them
+const orders = (paid) => table(ORDERS.map(([no, who, st, sum]) => { const now = paid && PAID.includes(no); return `<tr${now ? ' class="is-new-paid"' : ''}><td class="ui-num" data-m="meta">${no}</td><td class="ui-truncate" data-m="title" title="${who}">${who}</td><td data-m="meta-end"><span class="ui-status ${mark[now ? 'Paid' : st]}">${now ? 'Paid' : st}</span></td><td class="is-num" data-m="end">${ui.money(sum)}</td></tr>`; }).join(''));
+const card = $('#orders'), box = $('.panel__body', card), title = $('#t-orders'), button = $('#match');
+const QUIET = 300, STAY = 500; // nothing shows for 300 ms; what did show stays for at least 500 ms
+const SAY = { idle: `<p class="ui-muted">${COUNT} orders, the newest first</p>`, busy: '<p class="ui-muted">Orders cannot be changed while payments are matched.</p>',
+  done: '<p>12 orders marked as paid, 2 of them in view.</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-undo>Undo</button>', undone: '<p>The 12 orders are back as they were.</p>', stopped: '<p>You stopped it. No order was changed.</p>',
+  failed: `${ui.icon('alert', 'sm')}<p>The bank stopped answering after 127 of ${COUNT} orders. No order was changed.</p><button type="button" class="ui-btn ui-btn--sm" data-retry>Try again</button>` };
+const says = (k) => { $('#says').innerHTML = SAY[k]; if (k !== 'idle' && k !== 'busy') hf.announce($('#says p').textContent); };
+let speed = '10000', timers = [], frame = 0, paid = false;
+const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+/* The job has three parts, and the words name the one that runs: reading, matching (which can be counted), saving. */
+const PARTS = [[0, 'read'], [.15, 'match'], [.9, 'save']];
+function cover(part, share) {
+  let c = $('.cover', box);
+  if (!c) { box.insertAdjacentHTML('beforeend', '<div class="cover"><div class="job" role="group" aria-labelledby="what"><p class="job__what" id="what"></p><progress class="ui-progress" max="318" aria-labelledby="what"></progress><p class="job__far"></p><div class="job__foot"><span></span><button type="button" class="ui-btn" data-stop>Stop</button></div></div></div>'); c = $('.cover', box); }
+  const n = Math.round(COUNT * Math.min(1, Math.max(0, (share - .15) / .75))), bar = $('progress', c), set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  if (c.dataset.part !== part) { c.dataset.part = part; const t = { read: 'Reading payments from the bank', match: 'Matching payments to orders', save: 'Saving 12 paid orders' }[part]; set($('#what'), t); hf.announce(t); part === 'match' ? bar.value = n : bar.removeAttribute('value'); set($('.job__foot span', c), 'Nothing is changed until the end.');
+    if (part === 'save') { const s = $('[data-stop]', c); if (document.activeElement === s) title.focus({ preventScroll: true }); s.hidden = true; set($('.job__foot span', c), 'This part cannot be stopped.'); } else $('[data-stop]', c).hidden = false; }
+  if (part === 'match') bar.value = n; set($('.job__far', c), part === 'read' ? '42 payments since Friday' : part === 'match' ? `${n} of ${COUNT} orders` : `All ${COUNT} orders are checked`);
+}
+function end(k) {
+  timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(frame); const inside = $('.cover', box)?.contains(document.activeElement);
+  $('.cover', box)?.remove(); $('.ui-tablewrap', box).inert = false; box.setAttribute('aria-busy', 'false'); button.removeAttribute('aria-disabled');
+  if (k === 'done' || k === 'undone') { paid = k === 'done'; box.innerHTML = orders(paid); } says(k); if (inside) title.focus({ preventScroll: true });
+}
+/** at: how much of the job is over already; hold: stay there, for a picture of that moment */
+function run({ at = 0, hold = false } = {}) {
+  timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(frame); $('.cover', box)?.remove(); paid = false; box.innerHTML = orders(false);
+  const fails = speed === 'fail', ms = fails ? 5000 : +speed, t0 = performance.now() - at * ms, still = hold || hf.preview; $('.ui-tablewrap', box).inert = true; box.setAttribute('aria-busy', 'true'); button.setAttribute('aria-disabled', 'true');
+  const show = (x) => cover(PARTS.findLast(([from]) => x >= from)[1], x);
+  if (at || still) { says('busy'); show(at); if (still) return; }
+  if (ms <= QUIET) return later(ms, () => end('done'));
+  const go = () => { says('busy'); const tick = () => { const x = (performance.now() - t0) / ms; if (fails && x >= .45) return end('failed'); if (x >= 1) return end('done'); show(x); frame = requestAnimationFrame(tick); }; tick(); };
+  at ? go() : later(QUIET, go);
+}
+const setSpeed = (v) => { speed = v; $$('#demo button').forEach((b) => b.setAttribute('aria-pressed', b.value === v)); };
+$('#demo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setSpeed(b.value); run(); } });
+button.addEventListener('click', () => { if (button.getAttribute('aria-disabled') !== 'true') run(); });
+box.addEventListener('click', (e) => { if (e.target.closest('[data-stop]')) end('stopped'); });
+$('#says').addEventListener('click', (e) => { if (e.target.closest('[data-undo]')) { end('undone'); title.focus({ preventScroll: true }); } if (e.target.closest('[data-retry]')) { if (speed === 'fail') setSpeed('10000'); title.focus({ preventScroll: true }); run(); } });
+box.innerHTML = orders(false); says('idle');
+({ default: () => run({ at: .45 }), working: () => run({ at: .45 }), reading: () => run({ at: .05, hold: true }), saving: () => run({ at: .95, hold: true }), stopped: () => end('stopped'), failed: () => end('failed'), done: () => end('done'), before: () => {} }[ui.state] ?? (() => {}))();
+</script>
+</body>
+</html>

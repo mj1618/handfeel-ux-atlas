@@ -3,7 +3,7 @@
 
 Edits go into a draft. The live page changes only when you press Publish.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes.md
 Rebuild it with the product's own components. 
 
 - Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations.

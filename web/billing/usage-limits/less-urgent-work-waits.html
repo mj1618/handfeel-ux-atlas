@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Less urgent work waits</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .bar > i { display: block; height: 100%; min-width: 0; transition: width var(--dur-3) var(--ease-out); }
+  .bar .is-used { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .bar .is-warn { background: var(--warn); } .bar .is-bad { background: var(--bad); } .bar .is-new { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  @media (forced-colors: active) { .bar { border: 1px solid; } .bar > i { background: Highlight; } }
+
+  /* ---- this option ---- */
+  .rule { display: grid; gap: var(--sp-3); padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); } .rule__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--sp-6); } .rule__top b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .rule__top span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rule label { justify-self: start; }
+  .list { padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .cols, .it { display: grid; grid-template-columns: 20px minmax(0, 1fr) 144px minmax(0, 236px) 112px; align-items: center; gap: 4px var(--sp-4); }
+  .cols { padding: 0 0 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .it { min-height: 72px; padding: 10px 0; border-bottom: 1px solid var(--line); } .it > .ui-icon { color: var(--text-muted); } .it.is-wait > .ui-icon { color: var(--warn); }
+  .it b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .it > * { min-width: 0; } .it .go { justify-self: end; }
+  .plain { color: var(--text-muted); }
+  @media (max-width: 760px) { .cols { display: none; } .it { grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; padding: 14px 0; gap: 8px var(--sp-3); } .it > .ui-icon { margin-top: 2px; } .it .nm { grid-column: 2 / -1; } .it .out { grid-column: 2 / -1; grid-row: 2; } .it .out { grid-column: 2; } .it .lv { grid-column: 3; grid-row: 2; width: 132px; } .it .go { grid-column: 2 / -1; grid-row: 3; justify-self: start; } .rule { padding: 16px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li aria-current="page">Automations</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="head" tabindex="-1">Automations</h1></div>
+  </header>
+  <section class="rule" aria-label="Runs left"><div class="rule__top"><b id="sum"></b><span id="left"></span></div><p id="why"></p>
+    <label class="ui-choice" id="autow"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>When runs get short, less urgent ones wait</span></span></label></section>
+  <div><div class="cols" aria-hidden="true"><span></span><span>Automation</span><span>How urgent</span><span>Now</span><span></span></div><ul class="list" id="list" aria-label="Automations"></ul></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), { today, addDays, MONTHS } = ui.date, day = (n) => { const d = addDays(today(), n); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; }, num = (n) => Math.round(n).toLocaleString('en-AU');
+const RESET = 12, BACK = '9 January'; // counted from today, 28 December
+const AUTO = [['bill', 'Remind customers about unpaid invoices', 24], ['late', 'Tell the owner when a task is late', 18], ['form', 'New form entry becomes a task', 21], ['copy', 'Copy finished tasks to the archive', 47], ['sync', 'Sync tasks with team calendars', 110]].map(([k, name, a]) => ({ k, name, a, need: a * RESET }));
+const LEVELS = ['Urgent', 'Normal', 'Can wait']; let S, level, own, auto, left;
+const member = () => S === 'member', fresh = () => S === 'back';
+/* Who waits: the least urgent first, and among those the one that uses most, until the rest fits to the reset.
+   What was let through by hand, and what is urgent, never waits. */
+function plan() {
+  const wait = new Set(), sum = () => AUTO.reduce((n, x) => n + (wait.has(x.k) ? 0 : x.need), 0); if (fresh()) return { wait, stop: RESET };
+  if (auto) for (const x of [...AUTO].filter((x) => level[x.k] && !own.has(x.k)).sort((x, y) => level[y.k] - level[x.k] || y.need - x.need)) if (sum() > left) wait.add(x.k);
+  if (auto) for (const x of AUTO.filter((x) => wait.has(x.k)).sort((x, y) => level[x.k] - level[y.k])) if (sum() + x.need <= left) wait.delete(x.k);
+  const rate = AUTO.reduce((n, x) => n + (wait.has(x.k) ? 0 : x.a), 0); return { wait, stop: sum() <= left ? RESET : Math.floor(left / rate) };
+}
+function draw() {
+  const { wait, stop } = plan(), n = wait.size, short = stop < RESET, all = AUTO.reduce((t, x) => t + x.need, 0);
+  $('#sum').textContent = fresh() ? 'Everything runs again' : short ? `All runs are used up on about ${day(stop)}` : n ? `${n} less urgent ${n === 1 ? 'one waits' : 'ones wait'} until ${BACK}` : 'Everything runs';
+  $('#left').textContent = fresh() ? '10,000 new runs since this morning' : `${num(left)} runs left until ${BACK}`;
+  $('#why').textContent = fresh() ? 'The two that waited went on by themselves. They work through what they missed first.' : short ? auto ? 'Too much is urgent. Mark something as Can wait, or add runs. Boards, tasks and files work as usual.' : 'Then all five stop, invoice reminders too. Turn this on to keep the urgent ones going.' : n ? 'They go on by themselves and catch up on what they missed. The others have enough runs.' : `About ${num(all)} runs are needed. If they get short, the ones that can wait stop first.`;
+  $('#auto').checked = auto; $('#autow').hidden = member() || fresh();
+  for (const x of AUTO) {
+    const li = $(`[data-k=${x.k}]`), w = wait.has(x.k), mine = own.has(x.k); li.classList.toggle('is-wait', w || short);
+    const text = fresh() ? level[x.k] === 2 ? 'Catching up' : 'Running' : w ? `Waits until ${BACK}` : short ? `Stops on about ${day(stop)}` : 'Running', sub = fresh() ? level[x.k] === 2 ? `${num(x.need)} missed runs, done by tonight` : '' : w ? 'Then it catches up' : mine ? `You let it run until ${BACK}` : '';
+    const act = member() || fresh() ? '' : w ? 'Run anyway' : mine ? 'Let it wait' : '', key = [text, sub, act].join(); if (li.dataset.key === key) continue; li.dataset.key = key;
+    li.firstElementChild.outerHTML = ui.icon(w ? 'pause' : short ? 'alert' : fresh() && level[x.k] === 2 ? 'refresh' : 'check', 'sm'); $('.out', li).innerHTML = `<span class="${w || short ? '' : 'plain'}">${text}</span>${sub ? `<small>${sub}</small>` : ''}`;
+    const b = $('.go', li); b.hidden = !act; if (act) { b.textContent = act; b.setAttribute('aria-label', `${act}: ${x.name}`); }
+  }
+  return wait;
+}
+function start(s) {
+  S = s; left = s === 'enough' ? 3400 : 820; level = { bill: 0, late: 0, form: 1, copy: 2, sync: 2 }; own = new Set(s === 'run-anyway' ? ['copy'] : []); auto = s !== 'off';
+  $('#list').innerHTML = AUTO.map((x) => `<li class="it" data-k="${x.k}">${ui.icon('check', 'sm')}<span class="nm"><b>${x.name}</b><small>About ${x.a} runs a day</small></span>${member() ? `<span class="lv">${LEVELS[level[x.k]]}</span>` : `<span class="lv ui-select ui-select--sm"><select aria-label="How urgent: ${x.name}">${LEVELS.map((l, i) => `<option value="${i}"${i === level[x.k] ? ' selected' : ''}>${l}</option>`).join('')}</select></span>`}<div class="out"></div><button class="ui-btn ui-btn--sm go" hidden></button></li>`).join(''); draw();
+  if (member()) $('#why').textContent = 'They go on by themselves and catch up on what they missed. Imogen Kaur decides how urgent each one is.';
+  const me = $('#me'); me.textContent = member() ? 'PR' : 'IK'; me.className = `ui-avatar ui-avatar--${member() ? 5 : 3}`; me.setAttribute('aria-label', `Signed in as ${member() ? 'Priya Raghunathan' : 'Imogen Kaur'}`);
+}
+/* After a change: say what it did to the others, with a way back */
+function change(fn, back) { const was = plan().wait; fn(); const now = draw(), a = AUTO.filter((x) => now.has(x.k) && !was.has(x.k)), b = AUTO.filter((x) => was.has(x.k) && !now.has(x.k)), word = (l) => l.length > 1 ? `${l.length} automations` : `“${l[0].name}”`;
+  const text = [b.length && `${word(b)} ${b.length > 1 ? 'run' : 'runs'} now.`, a.length && `${word(a)} ${a.length > 1 ? 'wait' : 'waits'}${b.length ? ' instead' : ''}.`].filter(Boolean).join(' ') || 'Saved. Nothing else changes now.'; ui.toast(text, { action: 'Undo', onAction() { back(); draw(); } }); }
+document.addEventListener('ui:state', () => start(ui.state));
+$('#list').addEventListener('change', (e) => { const k = e.target.closest('li').dataset.k, old = level[k]; const o2 = new Set(own); change(() => { level[k] = +e.target.value; own.delete(k); }, () => { level[k] = old; own = o2; e.target.value = old; }); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('.go'); if (!b) return; const li = b.closest('li'), k = li.dataset.k, o2 = new Set(own); change(() => { own.has(k) ? own.delete(k) : own.add(k); }, () => { own = o2; }); if (b.hidden) $('select', li).focus(); });
+$('#auto').addEventListener('change', () => { const to = $('#auto').checked; change(() => { auto = to; }, () => { auto = !to; }); });
+</script>
+</body>
+</html>

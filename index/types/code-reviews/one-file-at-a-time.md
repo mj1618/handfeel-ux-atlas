@@ -3,7 +3,7 @@
 
 One file fills the window; one button marks it read and opens the next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes with long files or 10 to 60 of them, reading in several sittings, and phones.
@@ -68,6 +68,7 @@ One column with wrapped lines. “Done, next file” fills the foot, near the th
 - phone: The same, one column.
 - foldable: Old version on one half, new version on the other.
 - terminal: A list of files, one open at a time, keys for next and back.
+- Equivalent to [Only what changed since my review](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/since-my-last-review.md): After an update you read only the lines that differ from the version you already read.
 
 ## Also consider
 

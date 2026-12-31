@@ -3,7 +3,7 @@
 
 One list of everything waiting. Each row says why it is here and when it is due.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: One person who gets mixed work from many places: refunds, held orders, bills, messages.
@@ -93,8 +93,8 @@ The column heads go. The reason sits under the title, the due time at the right 
 - [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - [Order list by next action](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
 - Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- Alternative to [Next one opens after saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/next-opens-by-itself.md): Save a record, and the next one from the list opens in its place. You choose what happens after saving.
 - Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/take-the-next.md): A team works from one list. Take one, and your name on it tells the others.
-- Alternative to [Snooze until date or reply](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
 
 ## Tested by agents, not by people
 

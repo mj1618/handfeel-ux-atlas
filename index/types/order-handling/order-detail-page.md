@@ -3,7 +3,7 @@
 
 One order on one page, with the next step in a box on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: Every shop: it is where questions, changes, refunds and part shipments end up.
@@ -87,7 +87,7 @@ One column: next step, items, payment, story, customer. The main button stays at
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - Alternative to [Record page with related documents bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/related-documents-bar.md) in Record pages and their headers: Quote, order, invoice and payment in one row, with the missing one marked.
 - Alternative to [Item-by-item refund](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/item-by-item-refund.md) in Returns and refunds: Set how many of each item come back, and the refund adds itself up beside them.
-- Alternative to [Earnings by order](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts/earnings-by-order.md) in Payouts: Every sale as a row, grouped by the day its money reaches your bank.
+- Alternative to [Order list with expandable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/look-in-without-leaving-the-list.md): Press a row and the items, address and payment open under it, in the list.
 
 ## Tested by agents, not by people
 

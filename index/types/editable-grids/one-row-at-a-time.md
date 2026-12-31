@@ -91,6 +91,7 @@ In the list each row shows name, price, stock, status and Edit. The open row bec
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 - [Popover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
 - [Expandable line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/line-opens-in-full.md) in Repeating rows and line items: Each line is one short row; press it to open all its fields.
+- Alternative to [Form below the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/form-below-the-table.md) in Form layouts: Press a row and its form opens under the table, at full width. All columns stay in view.
 
 ## Tested by agents, not by people
 

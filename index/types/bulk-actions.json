@@ -3,7 +3,7 @@
  "name": "Bulk actions",
  "section": "tables",
  "job": "Change many records at once, without changing the wrong ones.",
- "summary": "Bulk action bar, edit form, chosen rows in their own table, exceptions, pasted lists, rules, batch runs, approval.",
+ "summary": "Action bar, edit form, chosen rows in a table, exceptions, stopped at a step, pasted lists, rules, runs, approval.",
  "usefulness": 79,
  "aka": [
   "batch actions",
@@ -38,7 +38,16 @@
   "select where",
   "select by criteria",
   "select items matching",
-  "wildcard select"
+  "wildcard select",
+  "multi-step action",
+  "action with several steps",
+  "failed step",
+  "resume from failed step",
+  "retry from step",
+  "continue where it stopped",
+  "partial success",
+  "partly done",
+  "automation run failed"
  ],
  "tags": [
   "selection",
@@ -67,6 +76,11 @@
    "if": "Rows in one selection are often in different states: draft, sent, paid",
    "use": "some-cannot",
    "because": "The bar says \"Ship 6 of 10\" before the press, and the dialog names the four and why."
+  },
+  {
+   "if": "One press does several things in turn: print, book, mark, email",
+   "use": "stopped-at-one-step",
+   "because": "If one of them fails, it says which, keeps what is done and carries on from there. Nothing is printed or sent twice."
   },
   {
    "if": "Somebody sends the numbers of the records to change, in an email or a spreadsheet",
@@ -167,6 +181,14 @@
     "Told afterwards",
     "Works, panel fills half",
     "Medium: conditions, live count"
+   ],
+   "stopped-at-one-step": [
+    "Ticking rows",
+    "Actions of several steps",
+    "The steps, in order",
+    "Run stops, step is named",
+    "Good: steps in a sheet",
+    "High: each step must resume"
    ]
   }
  },
@@ -344,6 +366,14 @@
    "url": "https://help.shopify.com/en/manual/shopify-admin/productivity-tools/bulk-editing-products.md",
    "publisher": "Shopify",
    "howUsed": "Select products, choose the properties, and change them for several products in one table.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Button field",
+   "url": "https://baserow.io/user-docs/button-field",
+   "publisher": "Baserow",
+   "howUsed": "A button runs several actions. If one fails, those before it are kept and the message names the one that failed.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -919,7 +949,7 @@
      "as": "alternative"
     },
     {
-     "ref": "bills-expenses/batch-bill-payment",
+     "ref": "order-handling/change-the-state-in-the-list",
      "as": "alternative"
     }
    ],
@@ -1220,7 +1250,12 @@
     "booking",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "bulk-actions/stopped-at-one-step",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/tables/bulk-actions/pick-the-action-first.html",
    "preview": "web/tables/bulk-actions/previews/pick-the-action-first.jpg",
@@ -1229,6 +1264,135 @@
     860
    ],
    "previewPhone": "web/tables/bulk-actions/previews/pick-the-action-first-phone.jpg"
+  },
+  {
+   "id": "stopped-at-one-step",
+   "name": "Bulk action that stops at a failed step",
+   "usefulness": 50,
+   "idea": "One press runs four steps. If one fails, it is named, and you carry on from there.",
+   "bestFor": "Actions that touch other systems: ship, invoice and send, close the month, start a new employee",
+   "avoidWhen": "The action is one single change, or some records fail and others do not: then list the records",
+   "tradeoffs": {
+    "gains": [
+     "It is clear what has happened and what has not",
+     "What is done is not done twice: no second label, no second email",
+     "What has to be changed is asked for at the step itself",
+     "The run can wait: nothing is lost when the box is closed"
+    ],
+    "costs": [
+     "All records wait for the one step",
+     "Every step must be able to start again without doing harm",
+     "A half-finished run stays on the screen until somebody deals with it",
+     "A box with four steps is a lot when all goes well"
+    ]
+   },
+   "seenIn": [
+    "Baserow (a button runs several actions; earlier ones are kept, and the message names the one that failed)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The list with ticks and the dark bar: \"8 selected\", Ship, Export, Clear",
+     "The box: the title says where it stands, \"Stopped at step 2 of 4: book the courier\"",
+     "One line: \"What is done stays done. Carry on starts again at step 2.\"",
+     "The four steps: done with a tick, the result and the time; failed with a cross, the reason and the field to change; the others with their number and \"Not started\"",
+     "Foot: Not now, and the filled button \"Carry on from step 2\"",
+     "After closing: a notice above the list with the same title, what is done, what is not, Carry on and End the run"
+    ],
+    "flow": [
+     "Tick eight orders and press Ship. The box lists the four steps before anything happens",
+     "Press \"Ship 8 orders\". The steps run one after the other, each with a spinner",
+     "Step 2 fails: \"The courier has no pick-up left today for 8 parcels.\" The focus is on the list of pick-up times, with the next free one chosen",
+     "Press \"Carry on from step 2\". Steps 2, 3 and 4 run, step 1 is not repeated",
+     "\"8 orders shipped\". Each step shows its result, the orders change to Shipped and are no longer selected"
+    ],
+    "behaviour": [
+     "A step works for all the records or stops the run. The next one starts only when the one before is done",
+     "The failed step is tried again from its beginning, with what was changed. After the second time it says \"Tried 2 times\"",
+     "Closing the box does not end the run. In a real product it is kept on the server, for everybody who may ship",
+     "Orders of a stopped run are left out of a new one, and the box says so. Several stopped runs stand one below the other",
+     "With only such orders ticked, the button in the bar says \"Carry on shipping\"",
+     "End the run leaves done what is done: \"Run ended. 8 labels printed, nothing else was done.\" with Undo",
+     "While it runs the box can be hidden. If it stops then, the notice appears; if it ends well, a short message",
+     "The step that cannot be taken back, the emails, comes last"
+    ],
+    "states": [
+     "stopped: step 2 failed, with the pick-up to choose",
+     "ask: the four steps before the start",
+     "running: a spinner at the step",
+     "closed: the notice above the list",
+     "done: all four with their results",
+     "before: eight orders ticked"
+    ],
+    "keyboard": [
+     "Tab: pick-up, Not now, Carry on. The focus is on the pick-up when it stops",
+     "Escape: closes the box. The run stays",
+     "After closing, the focus is on the button that opened the box"
+    ],
+    "phone": "The box is a sheet from the bottom with the same order. Not now and Carry on share the width at the foot. The notice stands above the list, its buttons below the text.",
+    "a11y": [
+     "The steps are an ordered list. Each says done, failed or not started in words, and the present one has aria-current=\"step\"",
+     "Each step is read out when it starts, and the stop with its reason",
+     "Tick, cross and number differ in shape, not only in colour"
+    ],
+    "copy": [
+     "Name the step in the title, not \"Something went wrong\"",
+     "The button says where it goes on: \"Carry on from step 2\", not \"Retry\"",
+     "Say what did not happen: \"Not booked, not marked as shipped, no emails sent.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet with the steps; a notification if it stops after the app was left"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "One line per step, and a command to resume: ship --from book"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "For runs at night: which step stopped, why, and a link that opens the run there"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"The labels are printed, but no courier is free today. Shall I book tomorrow at nine?\""
+    }
+   ],
+   "alternatives": [
+    "bulk-actions/some-cannot",
+    "long-jobs/stages-with-names",
+    "long-jobs/partly-done",
+    "bulk-actions/pick-the-action-first"
+   ],
+   "states": [
+    "stopped",
+    "ask",
+    "running",
+    "closed",
+    "done",
+    "before"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics",
+    "accounting",
+    "hr"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/bulk-actions/stopped-at-one-step.html",
+   "preview": "web/tables/bulk-actions/previews/stopped-at-one-step.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/tables/bulk-actions/previews/stopped-at-one-step-phone.jpg"
   },
   {
    "id": "alike-ones-together",
@@ -1513,8 +1677,8 @@
   "index-pages",
   "stacked-lists",
   "inline-messages",
-  "small-screen-tables",
-  "multi-selects"
+  "loading",
+  "small-screen-tables"
  ],
  "path": "web/tables/bulk-actions",
  "doc": "index/types/bulk-actions.md",

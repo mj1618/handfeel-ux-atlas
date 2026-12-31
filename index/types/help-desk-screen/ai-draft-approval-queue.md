@@ -97,7 +97,7 @@ The list is a page of its own. A draft opens in full: message, draft, what it do
 - [Agent result with evidence](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/done-with-proof.md) in Agents at work: The finished work beside its source, with the doubtful ones first and a list of what was left out.
 - Alternative to [Chat with document canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/chat-with-document-canvas.md) in AI product pages: Talk at the left, the document grows at the right, and every change is marked until you keep it.
 - Alternative to [AI answer review](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/ai-answer-review.md) in AI product pages: What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
-- Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
+- Alternative to [Blind review of AI answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/marks-hidden-until-yours.md) in AI product pages: Mark an AI answer first. Then the marks of the others open beside yours, with the differences counted.
 
 ## Tested by agents, not by people
 

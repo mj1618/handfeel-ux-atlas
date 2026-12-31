@@ -3,7 +3,7 @@
  "name": "Repeat and weekday pickers",
  "section": "inputs",
  "job": "Say how often something happens, when it stops, and which dates a change touches.",
- "summary": "Repeat menu, weekday buttons, scope question, repeating tasks, typed rules, a sentence and cron.",
+ "summary": "Repeat menu, weekday buttons, scope questions, repeating tasks, typed rules, a sentence and cron.",
  "usefulness": 55,
  "aka": [
   "recurrence",
@@ -20,7 +20,13 @@
   "this event or all events",
   "cron expression",
   "custom recurrence",
-  "natural language date"
+  "natural language date",
+  "linked tasks",
+  "edit for all assignees",
+  "this person or all",
+  "change task for everyone",
+  "shared recurring task",
+  "task for several people"
  ],
  "tags": [
   "repeat",
@@ -28,7 +34,9 @@
   "weekday",
   "series",
   "calendar",
-  "task"
+  "task",
+  "people",
+  "assignees"
  ],
  "decide": [
   {
@@ -65,6 +73,11 @@
    "if": "Your users are developers who schedule jobs",
    "use": "cron-editor",
    "because": "They know cron; the words and next runs catch mistakes."
+  },
+  {
+   "if": "Several people each have the same repeating task, and somebody changes it",
+   "use": "this-person-or-everyone",
+   "because": "It asks for whom, and shows each person's old and new day before anything moves."
   }
  ],
  "compare": {
@@ -132,6 +145,14 @@
     "Low",
     "Fair",
     "Medium"
+   ],
+   "this-person-or-everyone": [
+    "No rule: asked on saving",
+    "Changes for one or all people",
+    "One press",
+    "High: people are listed",
+    "Very good",
+    "High: linked copies that differ"
    ]
   }
  },
@@ -155,7 +176,8 @@
   "Ten copies of a task that was missed ten times.",
   "T and T, S and S: single letters need the full name for a screen reader, and words underneath for everybody.",
   "A rule stored in UTC. A meeting at 10:00 stays at 10:00 when the clocks change.",
-  "Making people work out “until” when they know “10 times”, or the other way round. Offer both."
+  "Making people work out “until” when they know “10 times”, or the other way round. Offer both.",
+  "Changing the task on everybody's list when somebody opened it from one list. Ask for whom, and start on that one person."
  ],
  "usedIn": [
   "event-editors",
@@ -235,6 +257,15 @@
    "publisher": "Render",
    "howUsed": "The set-up form of a hosted job takes the schedule as a cron expression. Informed cron-editor.",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Feature: Linked Tasks",
+   "url": "https://skylight.zendesk.com/hc/en-us/articles/55207742218267--Feature-Linked-Tasks",
+   "publisher": "Skylight",
+   "product": "Skylight",
+   "howUsed": "A task given to several profiles is linked. Editing asks whether to change it for the current profile only or for all. Basis for this-person-or-everyone.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -601,7 +632,12 @@
     "hr",
     "projects"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "repeat-rules/this-person-or-everyone",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/repeat-rules/this-later-or-all.html",
    "preview": "web/inputs/repeat-rules/previews/this-later-or-all.jpg",
    "previewSize": [
@@ -717,7 +753,12 @@
     "health",
     "property"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "repeat-rules/this-person-or-everyone",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/repeat-rules/counted-from-done.html",
    "preview": "web/inputs/repeat-rules/previews/counted-from-done.jpg",
    "previewSize": [
@@ -725,6 +766,125 @@
     813
    ],
    "previewPhone": "web/inputs/repeat-rules/previews/counted-from-done-phone.jpg"
+  },
+  {
+   "id": "this-person-or-everyone",
+   "name": "This person or everyone",
+   "usefulness": 40,
+   "origin": "sourced",
+   "idea": "Several people have the same repeating task: on saving, choose one of them or all.",
+   "bestFor": "Duties and routines given to several people, where each does their own: reports, checks, chores, medicine.",
+   "avoidWhen": "It is one task that the people do together: then a change is for everybody and there is nothing to ask.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody's list changes behind their back",
+     "It shows person by person what will change",
+     "One person can differ and still be brought back"
+    ],
+    "costs": [
+     "One more question on saving",
+     "Copies that differ need to be shown for good",
+     "Harder to build than one shared task"
+    ]
+   },
+   "seenIn": [
+    "Skylight"
+   ],
+   "spec": {
+    "anatomy": [
+     "The task, and from whose list it was opened",
+     "Day, time and reminder",
+     "Who has it: each person with their day, time and next date. Those who differ are bold, with Same as others",
+     "On saving, a question: only this person, or everyone who has it",
+     "Beside it: every person with old and new, or stays",
+     "A tick for people who were set apart by hand",
+     "A button that says how many: Change for 3 people"
+    ],
+    "flow": [
+     "Open the task from one person's list and change it",
+     "Press Save",
+     "Choose this person or everyone, and look at the list",
+     "Press Change. Undo is offered for ten seconds"
+    ],
+    "behaviour": [
+     "Starts on only this person, the smaller change",
+     "It is not asked when only one person has the task, or nothing changed",
+     "A person set apart by hand is left alone unless ticked",
+     "Only what was changed is copied. Somebody's other time stays when the day changes",
+     "Changes count from the next date on. What is done stays as it was",
+     "Delete asks the same: take it off this list, or off all",
+     "Same as others ends the difference with one press"
+    ],
+    "states": [
+     "Asked on saving, one person",
+     "Everyone, with one set apart",
+     "One person differs",
+     "Delete",
+     "Before saving",
+     "Only one person has it"
+    ],
+    "keyboard": [
+     "Arrow keys: this person or everyone",
+     "Enter on the button: change",
+     "Escape: close, with the change still in the form"
+    ],
+    "phone": "The question comes up from the bottom, with the list of people under the two choices and the buttons always in view.",
+    "a11y": [
+     "The question is the name of the group of radio buttons",
+     "The number of people is announced when the choice changes",
+     "Old and new stand in text, crossed out and bold are extra"
+    ],
+    "copy": [
+     "\"Change it for whom?\"",
+     "\"Only Priya\" and \"Everyone who has it\", never \"this instance\"",
+     "After: \"Changed for Priya only\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same question as a sheet"
+    },
+    {
+     "formFactor": "wall screen",
+     "ref": "",
+     "how": "On a family screen each person has a column: the question names the person whose column was pressed"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"Only for Priya, or for all four?\""
+    }
+   ],
+   "alternatives": [
+    "this-later-or-all",
+    "counted-from-done",
+    "task-lists/checklist-grid"
+   ],
+   "states": [
+    "default",
+    "everyone",
+    "one-differs",
+    "delete",
+    "before-saving",
+    "one-person"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "projects",
+    "health",
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/repeat-rules/this-person-or-everyone.html",
+   "preview": "web/inputs/repeat-rules/previews/this-person-or-everyone.jpg",
+   "previewSize": [
+    784,
+    569
+   ],
+   "previewPhone": "web/inputs/repeat-rules/previews/this-person-or-everyone-phone.jpg"
   },
   {
    "id": "type-it-in-words",

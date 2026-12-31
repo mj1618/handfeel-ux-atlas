@@ -3,7 +3,7 @@
 
 One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Help desks and shared inboxes, where the team and the customer meet in one conversation

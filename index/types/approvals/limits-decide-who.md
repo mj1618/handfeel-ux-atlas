@@ -3,7 +3,7 @@
 
 Set who must approve up to which amount, and try the limits on an example.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Companies where purchases, bills, discounts or refunds need different people at different amounts.
@@ -93,9 +93,9 @@ Each range is a block: amount and remove on one line, the people below, then the
 - [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/auto-approval-rules.md) in Bills, receipts and expense claims: Set a limit for a supplier and see which past bills it would have approved.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions.md): Decide who may see and do what, and check that it is right.
+- Alternative to [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.
 - Alternative to [Purchase request form](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/purchase-request-form.md) in Purchase requests and suppliers: Say what you need, why and what it costs; see the budget and who has to agree.
 - Alternative to [Open shifts and swaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/open-shifts-and-swaps.md) in Shift rosters: Staff take open shifts, or swap and give away their own, without calling the planner.
-- Alternative to [Autonomy level per task](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
 
 ## Tested by agents, not by people
 

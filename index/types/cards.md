@@ -4,7 +4,7 @@
 Show which things on a page belong together, with a box or without one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: card, panel, box, container, tile, surface, section card, card header, card footer, clickable card, linked card, well, inset card, subdued card, nested card, card list, full-bleed card, edge to edge, no card layout, status card, service card, health card, alert card, action required card, expandable card, accordion card, collapsible card, card that opens, expandable tile.
+10 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: card, panel, box, container, tile, surface, section card, card header, card footer, clickable card, linked card, well, inset card, subdued card, nested card, card list, full-bleed card, edge to edge, no card layout, status card, service card, health card, alert card, action required card, expandable card, accordion card, collapsible card, card that opens, expandable tile, quick view, quick look, quick view button on a card, peek, preview from card.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the same page is used on a phone: **Edge-to-edge card on a phone** (`edge-to-edge-on-phone`). Cards lose their sides under 480 px and rows gain about 32 px.
 - If people want a little more about one card, and a page of its own would be too much: **Expandable card (opens in place)** (`opens-in-place`). The details come to the card, and the other cards stay in sight.
 - If something inside a card supports it: a breakdown, details to copy, options of a switch: **Card with an inset panel** (`inset-well`). A quiet fill sets it back without a second border.
+- If people go through many cards by eye and want to check one, or buy it, without leaving the list: **Quick view over the list** (`product-pages/quick-view`). A Quick view button on the card opens a dialog, while the name and picture still open the page
 
 ## Compare
 

@@ -3,7 +3,7 @@
 
 After days away, a few sentences say what changed and what needs you.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md
 Rebuild it with the product's own components. 
 
 - Best for: People who come back after days or weeks: managers, clients, part-time staff, people back from holiday

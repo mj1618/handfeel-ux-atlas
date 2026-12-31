@@ -3,7 +3,7 @@
 
 Click a spot on a picture or page to leave a numbered pin with a comment.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md
 Rebuild it with the product's own components. 
 
 - Best for: Designs, photos, floor plans, PDFs and web pages that several people review.

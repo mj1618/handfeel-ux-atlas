@@ -3,7 +3,7 @@
 
 Talk at the left, the document grows at the right, and every change is marked until you keep it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writing something to send with an AI: a proposal, a policy, a contract, a long email

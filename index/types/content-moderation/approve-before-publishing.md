@@ -78,3 +78,4 @@ A switch at the top shows either the team’s list or the writer’s view. In a 
 - [Moderation queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Email held before it goes, with a notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/held-for-a-while.md) in Message composers: A risky email is stopped after Send. A notice comes back: change it, send it as it is, or do not send.

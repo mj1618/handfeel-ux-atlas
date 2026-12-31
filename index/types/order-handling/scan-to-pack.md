@@ -3,7 +3,7 @@
 
 Scan each item as it goes in the box; a wrong or extra item is caught at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md
 Rebuild it with the product's own components. 
 
 - Best for: A packing table with a scanner and label printer, from about 30 parcels a day or with items that look alike.

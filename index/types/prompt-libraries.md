@@ -4,7 +4,7 @@
 Try, keep and share the prompts that work.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: prompt library, saved prompts, prompt gallery, prompt template library, prompt templates, example gallery, prompt playground, model playground, prompt workbench, prompt editor with variables, test bench for prompts, try a model, prompt evaluation, scheduled AI task, recurring prompt, AI automation, AI schedule, run every morning.
+9 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: prompt library, saved prompts, prompt gallery, prompt template library, prompt templates, example gallery, prompt playground, model playground, prompt workbench, prompt editor with variables, test bench for prompts, try a model, prompt evaluation, scheduled AI task, recurring prompt, AI automation, AI schedule, run every morning, AI action button, AI quick action, AI split button, one-click prompt, contextual AI action, suggested AI action, run prompt on a record.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a changed prompt must not break the cases that worked before: **Prompt test table** (`prompt-test-table`). It runs all cases and counts how many pass in each version.
 - If the same question is asked each morning, or each time something happens: **Scheduled AI tasks** (`scheduled-ai-tasks`). All tasks, their next run and their last result stand in one list.
 - If people find out in a chat that they want an answer regularly: **Scheduled task offered in the chat** (`schedule-in-chat`). They say “every Monday at 8” and turn it on in a card, without a settings page.
+- If the same few jobs are done on each message, order or product: **AI action button on an item** (`jobs-that-suit-the-item`). The usual job is a button on the item. Nobody opens a library or writes anything.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Slash prompts in the chat box | Use a prompt while chatting | Everybody who chats | Type / in the box | No | Good | Low to medium |
 | Prompt playground | Write and try one prompt | People who build with AI | Write, then Run | One answer at a time | Fair: long page | Medium |
 | Scheduled task offered in the chat | Run it without asking | Everybody who chats | Say when, in words | Try it once first | Very good | Medium |
+| AI action button on an item | Do the usual job on an item | Everybody | Press the button on it | No | Very good | Medium: a job for each kind |
 | Prompt gallery with results | Find out what is possible | Newcomers | Press a result you like | Shows an example result | Good | Low, but examples need care |
 | Side-by-side prompt comparison | Choose between versions | People who build with AI | Same input, Run all | Yes, for one input | Fair: one at a time | Medium |
 | Prompt test table | Check many cases | People who build with AI | Run all cases | Yes, counted | Fair: read, not build | High |
@@ -58,17 +60,22 @@ Write a prompt, fill its blanks, set the model and run it; every run is kept. Be
 Say “every Monday at 8” in a chat, or accept the offer under an answer, and turn on a card. Best for: Assistants for everybody, where people find out by asking that they want this regularly. Avoid when: People run more than about ten tasks, or somebody has to look after them for a team. Add the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/schedule-in-chat.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/schedule-in-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/schedule-in-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/schedule-in-chat.html)
 
-### 6. Prompt gallery with results (`prompt-gallery`)
+### 6. AI action button on an item (`jobs-that-suit-the-item`)
+
+Each item has a button with the AI job that suits its kind. The arrow beside it lists the others. Best for: Inboxes, lists and record pages where the same few jobs come again and again: reply, summarise, describe, chase. Avoid when: Requests differ every time, or items have no clear kind. Then a chat box or slash prompts fit better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/jobs-that-suit-the-item.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/jobs-that-suit-the-item.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/jobs-that-suit-the-item-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/jobs-that-suit-the-item.html)
+
+### 7. Prompt gallery with results (`prompt-gallery`)
 
 Cards show what comes out; press one to see its prompt and try it with your own words. Best for: The first weeks with an AI tool, and tools that make pictures, texts or tables. Avoid when: Daily work. People who know what they want find a list faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-gallery.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-gallery-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-gallery.html)
 
-### 7. Side-by-side prompt comparison (`prompt-side-by-side`)
+### 8. Side-by-side prompt comparison (`prompt-side-by-side`)
 
 The same input goes to two to four prompts or models; the answers stand beside each other. Best for: Choosing between two versions of a prompt, or between a cheap and a careful model. Avoid when: A decision for many customers. One input proves little; use the test table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-side-by-side.html)
 
-### 8. Prompt test table (`prompt-test-table`)
+### 9. Prompt test table (`prompt-test-table`)
 
 Rows are cases, columns are versions; every answer passes or fails, and the total is on top. Best for: A prompt that runs hundreds of times a day, and is changed by more than one person. Avoid when: The prompt is used once, or nobody can say what a right answer is.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries/prompt-test-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-test-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/previews/prompt-test-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/prompt-libraries/prompt-test-table.html)
@@ -84,6 +91,6 @@ Rows are cases, columns are versions; every answer passes or fails, and the tota
 
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=prompt-libraries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.json

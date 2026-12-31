@@ -3,7 +3,7 @@
 
 One link with an end date and a password. See how often it was opened, or turn it off.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Sending quotes, reports, files and photos to clients and others who have no account.

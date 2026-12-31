@@ -3,7 +3,7 @@
 
 The same email comes at each stage, with the arrival day on top and all stages below.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: Things that pass through stages while the person waits: deliveries, repairs, applications, refunds, claims.
@@ -96,7 +96,7 @@ Same order. The stages stay a table with three columns: Done or Now, the stage, 
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-status-tracker.md) in Returns and refunds: Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
-- Alternative to [Sent mail log](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/sent-mail-log.md) in Subscriber lists: One row per mail with arrived, opened or failed. Open it to see why and send it again.
+- Alternative to [Your words in the shop's email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/your-words-in-the-template.md): Staff type a few lines on the order, and they go out inside the shop's usual email.
 
 ## Tested by agents, not by people
 

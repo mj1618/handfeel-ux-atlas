@@ -4,7 +4,7 @@
   "section": "forms",
   "usefulness": 85,
   "job": "Save what someone changed, and show that it is saved.",
-  "summary": "Save and Cancel, unsaved changes bar, autosave, drafts, section edit, conflicts, and what a change applies to.",
+  "summary": "Save and Cancel, unsaved changes bar, autosave, drafts, conflicts, deleted records, what a change applies to.",
   "aka": [
     "save button",
     "save and cancel",
@@ -29,7 +29,13 @@
     "effective date",
     "future-dated change",
     "scheduled price change",
-    "change scope"
+    "change scope",
+    "deleted by another user",
+    "record was deleted",
+    "edit and delete conflict",
+    "keep or drop",
+    "restore with my changes",
+    "record no longer exists"
   ],
   "tags": [
     "form",
@@ -75,6 +81,11 @@
       "if": "The changed value is also used by other records: open quotes, booked appointments, a repeating series. Add this to any of the others",
       "use": "ask-what-it-applies-to",
       "because": "People choose what else changes, and see in numbers what stays as it is."
+    },
+    {
+      "if": "Somebody can delete a record while a colleague has it open. Add this to any of the others",
+      "use": "deleted-while-you-edited",
+      "because": "There is nothing to compare field by field. The question is whether it exists. Not tested yet."
     }
   ],
   "compare": {
@@ -142,6 +153,14 @@
         "Asks if something changed",
         "One Undo for all of it",
         "Medium to high"
+      ],
+      "deleted-while-you-edited": [
+        "When you bring it back",
+        "1, plus 1 to choose",
+        "Says it is back, or not",
+        "Your changes stay beside the form",
+        "Undo leads back to the question",
+        "Medium: needs a trash"
       ]
     }
   },
@@ -171,7 +190,8 @@
     "Saving each step of a price or a date by itself. A half-typed price is a real price for a second.",
     "Clearing or refilling the form when the save comes back. What somebody typed in that second is gone.",
     "Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z.",
-    "Changing a price, a rate or one date of a series without saying what else changes. People find out from a customer."
+    "Changing a price, a rate or one date of a series without saying what else changes. People find out from a customer.",
+    "Saving over a deletion without a word. The record is back, and the person who deleted it finds out from a customer."
   ],
   "usedIn": [
     "settings-pages",
@@ -191,7 +211,8 @@
     "inline-messages",
     "versions-suggestions",
     "change-history",
-    "sync-presence"
+    "sync-presence",
+    "file-managers"
   ],
   "sources": [
     {
@@ -328,6 +349,22 @@
       "publisher": "Nearcut",
       "howUsed": "Prices can change on a set date, with a separate question about bookings that already exist. Once set, the plan cannot be edited by the owner, which is the gap we close.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Understanding Synchronization",
+      "url": "https://docs.syncthing.net/users/syncing.html",
+      "publisher": "Syncthing",
+      "howUsed": "A change against a deletion is a conflict of its own; when the deletion wins, the changed file is kept as a copy. Basis for keeping the changes in deleted-while-you-edited.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Part 8, Razor Pages with EF Core in ASP.NET Core: concurrency",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/concurrency?view=aspnetcore-8.0",
+      "publisher": "Microsoft",
+      "howUsed": "The usual poor answer: Unable to save, the department was deleted by another user. What deleted-while-you-edited replaces.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1261,6 +1298,130 @@
         "booking",
         "accounting",
         "hr"
+      ]
+    },
+    {
+      "id": "deleted-while-you-edited",
+      "name": "Deleted while you edited it",
+      "usefulness": 43,
+      "idea": "A colleague deleted what you are editing: bring it back with your changes, or leave it deleted.",
+      "bestFor": "Shared records that people can delete: products, customers, tasks, pages. Also after working offline.",
+      "avoidWhen": "Deleted things cannot come back, for example by law. Then only offer to copy the changes or start a new record.",
+      "tradeoffs": {
+        "gains": [
+          "No typed work is lost because somebody else deleted the record",
+          "A delete is not undone without anybody noticing",
+          "Works in both directions: you edited, or you deleted"
+        ],
+        "costs": [
+          "Needs a trash that keeps the whole record",
+          "One more question in the middle of the work",
+          "Two people can still disagree. It tells them, it does not settle it"
+        ]
+      },
+      "seenIn": [
+        "Syncthing: when a deletion wins, the changed file is kept as a conflict copy",
+        "Business software that refuses the save and says that the record was deleted by another user"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title: who deleted it, and that you were editing it",
+          "Under it: name of the record, the time, and the note the person left when deleting",
+          "Two cards of the same weight: “Bring it back, with your 3 changes” and “Leave it deleted”. Each has one or two sentences on what happens, and its own button",
+          "“Your 3 changes, not saved yet”: field, old value, new value",
+          "Three quiet buttons: Back to editing, Copy my changes, Save as a new product"
+        ],
+        "flow": [
+          "You are editing. As soon as it is known, a notice stands above the form: “Emma deleted this product at 10:40 am”, with Choose now. You can go on typing",
+          "Press Choose now or Save. The page with the two ways opens",
+          "Bring it back: the form is there again with your changes saved, and Emma is told",
+          "Leave it deleted: you are in the list, and your changes are kept with the record in the trash",
+          "Both have Undo, which leads back to the two ways",
+          "The other direction: you press Delete, and she has saved since you opened it. The same page shows her changes and asks: Keep it, or Delete it anyway"
+        ],
+        "behaviour": [
+          "Neither way is chosen beforehand and neither button is filled: both are right in some case",
+          "Bring back means the same record with its number, orders, reviews and links. Only the fields you changed are different",
+          "Before you press, the page says what others will see, such as the price at which it is back in the shop",
+          "Without unsaved changes there is only a notice, no question",
+          "The changes are counted against the version you opened. A value typed and typed back does not count",
+          "Kept changes stay as long as the trash keeps the record, and are offered when somebody puts it back",
+          "Who may not bring back gets “Ask Emma to bring it back” in place of the first card. Your changes wait until she answers",
+          "Save as a new product makes a draft with a new number, without orders and reviews",
+          "After working offline with several such records: one row for each with the same two answers, and nothing is decided in bulk without a press",
+          "A second press within half a second does not count, so a double-click on Save does not choose"
+        ],
+        "states": [
+          "Question: bring back or leave",
+          "Notice above the form while you type",
+          "Brought back, with Undo",
+          "Left deleted, with Undo",
+          "You may not bring it back: ask",
+          "You delete, she edited"
+        ],
+        "keyboard": [
+          "The page starts on its title",
+          "Tab: the two buttons, then the quiet ones",
+          "Enter in the form: save, which opens the question",
+          "After a choice the focus is on the title, and Undo is the next stop"
+        ],
+        "phone": "The two cards stand under each other, Bring it back first, with buttons over the full width. The changes follow below.",
+        "a11y": [
+          "The two cards are sections with headings",
+          "Old values are struck through, and “now” is said before the new one",
+          "The notice and the result are status messages. They do not take the focus while somebody types"
+        ],
+        "copy": [
+          "Name the person and the time: “Emma deleted this product while you were editing it”",
+          "“Bring it back” and “Leave it deleted”, never “Keep” and “Discard” alone: nobody knows whether that is the record or the changes",
+          "Say what stays: “kept with it in the trash until 27 January”",
+          "Not “Error: record not found”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same two answers as a sheet over the form. Common after a day without a signal."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The two cards side by side, as on a desktop."
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Version control names the file as deleted by them and asks to add or remove it."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "If it is found out later: tell the person what was deleted, and link to the kept changes."
+        }
+      ],
+      "alternatives": [
+        "someone-else-changed-it",
+        "file-managers/bin-with-days",
+        "sync-presence/waiting-to-send",
+        "confirmations"
+      ],
+      "states": [
+        "question",
+        "notice",
+        "brought-back",
+        "left-deleted",
+        "may-not-bring-back",
+        "you-delete-she-edited"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any",
+        "commerce",
+        "crm",
+        "projects"
       ]
     }
   ],

@@ -3,7 +3,7 @@
 
 Photos and files stand above the text while they upload, and show in the conversation once sent.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chats with customers and colleagues where people show things: damage, rooms, plans, invoices, receipts

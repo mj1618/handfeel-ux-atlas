@@ -3,7 +3,7 @@
  "name": "Work queues and triage",
  "section": "lists",
  "job": "Work through what is waiting, in the right order, without losing any of it.",
- "summary": "Reasons on each row, one case at a time, a shared team queue, snooze, a stop line, new dates and dismissing.",
+ "summary": "Reasons on each row, one case at a time, next opens after saving, a shared queue, snooze, a stop line, dismissing.",
  "usefulness": 69,
  "aka": [
   "inbox",
@@ -22,7 +22,13 @@
   "remind me later",
   "defer",
   "reschedule all",
-  "recommendations list"
+  "recommendations list",
+  "save and next",
+  "open next after saving",
+  "next in overview",
+  "auto-advance",
+  "next ticket",
+  "after saving"
  ],
  "tags": [
   "queue",
@@ -46,6 +52,11 @@
    "if": "There are ten or more decisions of the same kind",
    "use": "one-at-a-time",
    "because": "The proof and the buttons stay in one place, so a yes is one press."
+  },
+  {
+   "if": "People open records from a list, change them on their own page and save",
+   "use": "next-opens-by-itself",
+   "because": "Saving brings the next one, so nobody goes back to the list each time. Let each person switch it off."
   },
   {
    "if": "Several people work from the same list",
@@ -138,6 +149,14 @@
     "Silencing too much",
     "Good: choices stacked",
     "Low"
+   ],
+   "next-opens-by-itself": [
+    "One full record, the next named",
+    "2: choose, save",
+    "5 to 100, any kind",
+    "Not noticing the page changed",
+    "Good: buttons under the thumb",
+    "Low: remember list and order"
    ]
   }
  },
@@ -159,7 +178,8 @@
   "Two people answering the same customer, because nobody sees who has opened it.",
   "Counting to zero when new work arrives all day. Say what has to be done today instead.",
   "Snoozing past the deadline without a warning.",
-  "An empty list when loading failed. Say that it failed, or people think they are done."
+  "An empty list when loading failed. Say that it failed, or people think they are done.",
+  "Opening the next record without saying what happened to the last one. Name what was saved, with Undo."
  ],
  "usedIn": [
   "help-desk-screen",
@@ -174,7 +194,8 @@
   "bulk-actions",
   "toasts",
   "table-filters",
-  "empty-states"
+  "empty-states",
+  "record-pages"
  ],
  "sources": [
   {
@@ -301,6 +322,14 @@
    "publisher": "UiPath",
    "howUsed": "Predicts from the average handling time whether a queue will miss its deadlines. The closest thing found to safe-to-stop, but shown to the person who runs the robots and not as a place to stop.",
    "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Tabs",
+   "url": "https://user-docs.zammad.org/en/latest/advanced/tabs.html",
+   "publisher": "Zammad",
+   "howUsed": "After updating a ticket: close the tab, go to the next one in the overview in the same tab, or stay. The choice is remembered, and next only works when the ticket came from an overview.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -438,11 +467,11 @@
      "as": "alternative"
     },
     {
-     "ref": "triage-queues/take-the-next",
+     "ref": "triage-queues/next-opens-by-itself",
      "as": "alternative"
     },
     {
-     "ref": "triage-queues/later-with-a-date",
+     "ref": "triage-queues/take-the-next",
      "as": "alternative"
     }
    ],
@@ -591,11 +620,11 @@
      "as": "alternative"
     },
     {
-     "ref": "notification-centres/inbox-to-work-through",
+     "ref": "triage-queues/next-opens-by-itself",
      "as": "alternative"
     },
     {
-     "ref": "kanban/one-column-at-a-time",
+     "ref": "notification-centres/inbox-to-work-through",
      "as": "alternative"
     }
    ],
@@ -606,6 +635,140 @@
     800
    ],
    "previewPhone": "web/lists/triage-queues/previews/one-at-a-time-phone.jpg"
+  },
+  {
+   "origin": "sourced",
+   "id": "next-opens-by-itself",
+   "name": "Next one opens after saving",
+   "usefulness": 61,
+   "idea": "Save a record, and the next one from the list opens in its place. You choose what happens after saving.",
+   "bestFor": "Tickets, orders, bills and applications that already have their own full page and are worked through from a list.",
+   "avoidWhen": "Every case needs the same yes or no: a one-at-a-time review is faster. Or people pick single rows and rarely do two in a row.",
+   "tradeoffs": {
+    "gains": [
+     "No way back to the list between two cases",
+     "Uses the ordinary record page, with all its fields",
+     "Each person sets it once: next, list or stay"
+    ],
+    "costs": [
+     "The page changes under you, so it must say clearly what was saved",
+     "No overview while you work",
+     "Nothing to follow when the record was opened from a search"
+    ]
+   },
+   "seenIn": [
+    "Zammad (Next in overview, Close tab, Stay on tab)",
+    "Zendesk (Play mode)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Top line: path back to the list, “35 left”, one before and next",
+     "Saved line, only after saving: what was saved, and Undo and go back",
+     "The record: title, why it is here and when it is due, its facts, then the answer with a note",
+     "Bar at the bottom that never moves. Left: “Opens next” with the title of the next one. Right: “Then: next one” with a menu, and Save and open next"
+    ],
+    "flow": [
+     "Open a row in the list",
+     "Choose an answer, add a note, press Save and open next",
+     "The next record stands there, at its top, with “Refunded $248.00 to Rosa Delgado” above it",
+     "Wrong? Press Undo and go back: the record is open again with your answer still filled in",
+     "After the last one the list opens and says that nothing is left"
+    ],
+    "behaviour": [
+     "Next means next in the list as it was sorted and filtered when the record was opened",
+     "The menu has three choices: Open the next one, Go back to the list, Stay on this page. The choice is remembered for the person, and the Save button says what it will do",
+     "A record that a colleague has open is left out, and the saved line names it",
+     "Records answered meanwhile by somebody else are left out as well",
+     "Opened from a search or a link there is no next one. Saving stays on the page, and the other two choices say why they are off",
+     "Next and before, without saving, keep half-written answers",
+     "“Leave it open and only save my note” saves and moves on. The record stays in the list",
+     "The page is used again: one tab, not one for each record",
+     "The Save button takes no press for half a second after a new record has opened, so a double press does not save that one too",
+     "Nothing chosen: an error at the choices, and the page stays"
+    ],
+    "states": [
+     "Next one just opened, with the saved line",
+     "First one, nothing saved yet",
+     "Back in the list, the finished row marked and the next one focused",
+     "Stay here: the record with its result and Open the next one",
+     "A colleague has the next one: left out and named",
+     "Last one: “This is the last one. Then the list opens.”",
+     "Not from a list: stays on the page"
+    ],
+    "keyboard": [
+     "Ctrl or Command and Enter: save, also from the text field",
+     "Tab: path, one before, next, the answer, the note, the menu, Save",
+     "After saving the focus goes to the title of the new record"
+    ],
+    "phone": "One column. The bar at the bottom has the next title on top and the two buttons below it. The path shows only the list.",
+    "a11y": [
+     "What was saved is announced, then the new title gets the focus and is read",
+     "The title of the window changes with the record",
+     "The menu is named “After saving: Open the next one”",
+     "Choices that are off stay readable and say why"
+    ],
+    "copy": [
+     "The button says both things: “Save and open next”, “Save and go to list”, “Save”",
+     "Saved line in the past, with name and amount: “Refunded $248.00 to Rosa Delgado”",
+     "“Undo and go back”, because it does both"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page. The next record slides in from the right after saving"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "mail-inbox-on-tablet",
+     "how": "List and record side by side: the mark in the list moves down by itself"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same window is filled again, and the list in the other window follows"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Saved. Next: Yusuf Demir, due at one.” Then it waits for the answer"
+    }
+   ],
+   "alternatives": [
+    "one-at-a-time",
+    "approvals/approvals-inbox",
+    "record-pages/through-the-list",
+    "list-and-detail/two-panes",
+    "why-its-here"
+   ],
+   "states": [
+    "just-opened-the-next",
+    "first-one",
+    "back-to-the-list",
+    "stay-here",
+    "a-colleague-has-it",
+    "last-one",
+    "not-from-a-list"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "support",
+    "commerce",
+    "accounting",
+    "crm",
+    "hr",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/lists/triage-queues/next-opens-by-itself.html",
+   "preview": "web/lists/triage-queues/previews/next-opens-by-itself.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/lists/triage-queues/previews/next-opens-by-itself-phone.jpg"
   },
   {
    "id": "take-the-next",

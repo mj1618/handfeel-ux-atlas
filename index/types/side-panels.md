@@ -4,7 +4,7 @@
 Change the details of what is selected while you see the result.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inspector, inspector panel, property panel, properties pane, settings sidebar, format pane, right sidebar, collapsible side panel, collapsible sidebar right, attributes panel, style panel, block settings, object properties.
+7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inspector, inspector panel, property panel, properties pane, settings sidebar, format pane, right sidebar, collapsible side panel, collapsible sidebar right, attributes panel, style panel, block settings, object properties, auto-hide panel, auto-hide sidebar, edge reveal, hover panel, peek panel, hidden sidebar, full screen mode panel.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the page or drawing needs the width, or screens are small: **Collapsible side panel** (`folds-to-a-thin-bar`). The panel takes a narrow strip until somebody needs it.
 - If people select many things and make them alike: **Several selected: mixed values** (`several-things-selected`). It shows where they differ and changes all with one press.
 - If there are 40 settings or more, or people know the name but not the place: **Search the settings** (`search-the-settings`). A word finds it, also a word of their own such as "rounded".
+- If the page needs the whole width, and people work with a mouse: **Auto-hide panel at the edge** (`comes-out-at-the-edge`). It takes no width at all, and comes and goes with one movement of the mouse. Needs a button as well.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Collapsible side panel | Up to 30 | Two | One part | Most: 76 px when folded | Medium: open it first | Medium |
 | Several selected: mixed values | Only shared ones | One | Yes, with Mixed | Less by 320 px | Medium: learn Mixed | High |
 | Search the settings | 40 and more | A word, then one | While scrolling | Less by 320 px | High, if words match | Medium: synonyms |
+| Auto-hide panel at the edge | Up to about 25 | None, move to the edge | While it is out | All of it | Low: nothing shows it | Medium: timing |
 
 ## Options
 
@@ -59,6 +61,11 @@ Select many things and change them together; what differs says Mixed. Best for: 
 Type a word above the list and only the matching settings stay. Best for: Tools with 40 settings or more for one thing, and people who come rarely. Avoid when: There are fewer than 20 settings: reading them is faster than typing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/search-the-settings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/search-the-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/search-the-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/search-the-settings.html)
 
+### 7. Auto-hide panel at the edge (`comes-out-at-the-edge`)
+
+Hidden until the pointer touches the edge of the window. Back on the page, it goes away. Best for: Full-screen work with a mouse, where every pixel counts: drawing, maps, reading, slides, video. Avoid when: People come rarely, or on touch screens. Nothing on the screen tells them that the panel exists.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels/comes-out-at-the-edge.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/comes-out-at-the-edge.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/previews/comes-out-at-the-edge-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/app-shells/side-panels/comes-out-at-the-edge.html)
+
 ## Pitfalls
 
 - The panel jumps back to the top, or closes its groups, each time something else is selected.
@@ -71,6 +78,8 @@ Type a word above the list and only the matching settings stay. Best for: Tools 
 - The selected thing hidden behind the panel on a phone.
 - A fault on a closed tab or in a closed group that nobody sees.
 - Showing 0 or an empty field when several things differ. Say Mixed.
+- A panel that comes out at the edge and has no button. Nobody finds it, and with keys or a finger it does not exist.
+- A panel that hides while somebody types in it, because the mouse was pushed aside.
 
 ## Often used with it
 

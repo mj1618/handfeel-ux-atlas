@@ -3,7 +3,7 @@
 
 Before it runs, it shows which records will go, which will not, and why.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Actions with rules that depend on the state of each record: ship, invoice, pay, refund, archive.
@@ -92,7 +92,7 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 - [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - Alternative to [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - Alternative to [Toolbar that turns into bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/turns-into-bulk-actions.md) in Toolbars over tables and lists: Tick a row and the search row becomes a dark bar with the count and the actions.
-- Alternative to [Batch bill payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/batch-bill-payment.md) in Bills, receipts and expense claims: Tick the bills to pay and see what is left in the account before you send.
+- Alternative to [Order list with a status menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/change-the-state-in-the-list.md) in Orders and dispatch: Change the status in the row, or tick several orders and change them together.
 
 ## Tested by agents, not by people
 

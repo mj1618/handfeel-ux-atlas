@@ -3,7 +3,7 @@
 
 Put your automations in order. A line shows which ones the remaining runs are enough for.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. In the products we looked at, a limit stops everything at once, or people hunt for something to pause. Here the order decides, and the line shows what fits until the reset. The closest thing is a home battery that switches off non-essential circuits first. In the test the important automations were safe without a single press, against three presses on the usage meters. It fails if use is so uneven that the line jumps every day, or if everything is called important.
@@ -87,6 +87,7 @@ No handle: the arrows are 44 px and do the same. What happens to it stands under
 - [Usage meters with reset date](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/meters-with-a-date.md): One bar per resource: how much is left, when it resets, and whether it lasts until then.
 - [Spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- Alternative to [Less urgent work waits](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-limits/less-urgent-work-waits.md): Mark each job as Urgent, Normal or Can wait. When runs get short, the last kind pauses until the reset.
 
 ## Tested by agents, not by people
 

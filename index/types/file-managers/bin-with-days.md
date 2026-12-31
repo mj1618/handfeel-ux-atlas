@@ -3,7 +3,7 @@
 
 A list of deleted files with the days left, and Put back on every row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product where people delete files, records or pages that others may miss later
@@ -95,7 +95,8 @@ Each file is a card: name and old folder, then the days left with Put back at th
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Storage cleanup](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/storage-cleanup.md): What fills your storage, largest first. Tick files and see how much space you win.
 - Alternative to [Removed content page](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages/page-gone.md) in Error and no-access pages: Says what was here, who removed it, when and why, and opens what replaced it.
-- Alternative to [Restore selected records](https://mj1618.github.io/handfeel-ux-atlas/index/types/storage-and-backups/restore-selected-records.md) in Storage, backups and deletion: Compares a backup with now. Tick the records that should come back.
+- Alternative to [Delete for me or for everybody](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/for-me-or-for-everybody.md): Deleting a shared file asks: only from your files, or for everybody who uses it?
+- Alternative to [Deleted while you edited it](https://mj1618.github.io/handfeel-ux-atlas/index/types/saving-changes/deleted-while-you-edited.md) in Saving changes: A colleague deleted what you are editing: bring it back with your changes, or leave it deleted.
 
 ## Tested by agents, not by people
 

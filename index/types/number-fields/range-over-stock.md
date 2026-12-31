@@ -3,7 +3,7 @@
 
 Two handles under a bar chart that shows how many items sit at each price.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Filtering many products, homes or bookings by price, size or date.
@@ -85,6 +85,7 @@ In a sheet from the bottom with the button fixed under it. Handles are 24 px in 
 - [Slider with number input](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Quick filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
+- Alternative to [Range slider you can drag whole](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/drag-the-whole-span.md): Drag the block and both ends move together; the length stays the same.
 
 ## Tested by agents, not by people
 

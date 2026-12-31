@@ -3,7 +3,7 @@
 
 Press a column heading to sort or filter that column, as in a spreadsheet.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Wide work tables used by people who live in spreadsheets: accounts, stock, logistics

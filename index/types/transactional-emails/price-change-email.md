@@ -3,7 +3,7 @@
 
 Old and new price side by side, from which day, why, and what you can do about it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A new price for people who already pay: rentals, plans, memberships, and shop prices for regular customers.

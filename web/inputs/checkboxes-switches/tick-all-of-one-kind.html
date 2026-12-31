@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox list with select all by type</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 780px; margin-inline: auto; padding: var(--sp-8) var(--sp-6); }
+  .stage h1 { margin: 0 0 var(--sp-4); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .list { margin: 0; padding: var(--sp-2) 0; list-style: none; }
+  .list label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 104px; gap: 0 var(--sp-3); align-items: center; min-height: 40px; padding: 6px var(--sp-5); cursor: pointer; user-select: none; }
+  .list label:has(:disabled) { cursor: not-allowed; color: var(--text-muted); }
+  @media (hover: hover) { .list label:hover:not(:has(:disabled)), .kind:hover { background: var(--wash-1); } }
+  .list .ui-check, .kind .ui-check { width: 20px; height: 20px; margin: 0; }
+  .what { min-width: 0; overflow-wrap: anywhere; } .what small { display: block; font-size: var(--fs-13); line-height: 18px; }
+  .type { color: var(--text-muted); } .price s { margin-right: 6px; color: var(--text-muted); }
+  .none { margin: 0; padding: var(--sp-10) var(--sp-5); text-align: center; color: var(--text-muted); }
+  .bar { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); position: sticky; bottom: 0; z-index: 2; border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); }
+  .kinds { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .kind { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; align-items: center; min-width: 0; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: pointer; user-select: none; }
+  .kind:has(:checked, :indeterminate) { border-color: var(--primary); background: var(--wash-accent); }
+  .kind b { font-size: var(--fs-20); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .kind b small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .kind > span { grid-column: 2; font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; }
+  #go { min-width: 168px; }
+  html { scroll-padding-bottom: 110px; --bar-bottom: 100px; }
+  @media (max-width: 640px) {
+    .stage { padding: var(--sp-5) var(--sp-4); }
+    html { scroll-padding-bottom: 170px; --bar-bottom: 160px; }
+    .list label { grid-template-columns: 20px minmax(0, 1fr) auto; min-height: 52px; padding-inline: var(--sp-4); } .list .type { grid-column: 2; grid-row: 2; font-size: var(--fs-13); line-height: 18px; } .list .ui-check { grid-row: 1; } .list .price { grid-column: 3; grid-row: 1 / 3; text-align: right; } .price s { display: block; margin: 0; font-size: var(--fs-13); line-height: 16px; }
+    .bar { flex-direction: column; align-items: stretch; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); }
+    .kinds { gap: 6px; } .kind { gap: 2px 8px; padding: 8px; align-content: start; } .kind > span { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 id="t"></h1>
+  <form class="ui-card" novalidate aria-labelledby="t">
+    <ul class="list" id="list"></ul>
+    <p class="none" id="none" tabindex="-1" hidden>No changes left. The price list is up to date.</p>
+    <div class="ui-card__foot bar" id="bar"><fieldset class="kinds" id="kinds"><legend class="ui-sr">Tick all of one type</legend></fieldset><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+  </form>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), KINDS = [['new', 'New'], ['price', 'Changed'], ['gone', 'Removed']], word = Object.fromEntries(KINDS);
+  // name, type, price, old price or the reason it cannot be ticked
+  const ALL = [['Cable tray, 120 cm', 'new', '24.00'], ['CD sleeves, pack of 100', 'gone', '9.50'], ['Copy paper A4, 5 reams', 'price', '42.50', '39.00'], ['Desk lamp with USB charger', 'new', '64.00'], ['Desk phone, corded', 'gone', '58.00', 'Still in 2 open orders'], ['Filing cabinet, 3 drawers', 'price', '179.00', '189.00'], ['Footrest, adjustable', 'new', '49.00'], ['Label printer rolls, 12 pack', 'gone', '31.00'], ['Monitor arm for two screens', 'new', '129.00'], ['Office chair, mesh back', 'price', '259.00', '245.00'], ['Toner, black, high capacity', 'price', '94.00', '89.00'], ['Whiteboard, magnetic, 180 x 120 cm, with pen tray', 'new', '210.00']]
+    .map(([name, kind, price, more], id) => ({ id, name, kind, price, was: kind === 'price' ? more : '', why: kind === 'gone' ? more : '' }));
+  let left = [...ALL], picks = new Set(), last = null, own = {};   // own: the hand-made ticks of a type that a press on its count wrote over
+  const can = (k) => left.filter((x) => !x.why && (!k || x.kind === k)), box = (id) => $(`c${id}`);
+
+  function build() {
+    $('t').textContent = `${left.length} ${left.length === 1 ? 'change' : 'changes'} in the new price list`;
+    $('list').innerHTML = left.map((x) => `<li><label><input class="ui-check" type="checkbox" id="c${x.id}" data-id="${x.id}" aria-labelledby="n${x.id} k${x.id}" ${x.why ? `disabled aria-describedby="w${x.id}"` : ''}><span class="what"><span id="n${x.id}">${x.name}</span>${x.why ? `<small id="w${x.id}">${x.why}</small>` : ''}</span><span class="ui-num price">${x.was ? `<s><span class="ui-sr">was </span>$${x.was}</s>` : ''}$${x.price}</span><span class="type" id="k${x.id}">${word[x.kind]}</span></label></li>`).join('');
+    $('kinds').querySelectorAll('.kind').forEach((x) => x.remove());
+    $('kinds').insertAdjacentHTML('beforeend', KINDS.filter(([k]) => can(k).length).map(([k, w]) => `<label class="kind"><input class="ui-check" type="checkbox" data-kind="${k}"><b></b><span>${w}</span></label>`).join(''));
+    $('list').hidden = !left.length; $('none').hidden = !!left.length; $('bar').hidden = !can().length; draw();
+  }
+  function draw() {
+    for (const x of can()) box(x.id).checked = picks.has(x.id);
+    for (const i of $('kinds').querySelectorAll('input')) {
+      const all = can(i.dataset.kind), n = all.filter((x) => picks.has(x.id)).length; i.checked = n === all.length; i.indeterminate = n > 0 && n < all.length;
+      i.nextElementSibling.innerHTML = i.indeterminate ? `${n} <small>of ${all.length}</small>` : all.length; i.setAttribute('aria-label', `All ${word[i.dataset.kind].toLowerCase()}, ${n} of ${all.length} ticked`);
+    }
+    $('go').textContent = picks.size ? `Apply ${picks.size} ${picks.size === 1 ? 'change' : 'changes'}` : 'Apply changes'; picks.size ? $('go').removeAttribute('aria-disabled') : $('go').setAttribute('aria-disabled', 'true');
+  }
+  /* A press on a count: some goes to all, all to none, none back to what was ticked by hand */
+  function press(k) {
+    const all = can(k).map((x) => x.id), on = all.filter((id) => picks.has(id));
+    if (on.length === all.length) all.forEach((id) => picks.delete(id));
+    else if (!on.length && own[k]) { own[k].forEach((id) => picks.add(id)); delete own[k]; }
+    else { if (on.length) own[k] = on; all.forEach((id) => picks.add(id)); }
+    draw(); ui.say(`${word[k]}: ${all.filter((id) => picks.has(id)).length} of ${all.length} ticked. ${picks.size} in all.`);
+  }
+  $('kinds').addEventListener('change', (e) => press(e.target.dataset.kind));
+  $('list').addEventListener('click', (e) => {
+    const i = e.target.closest('input'); if (!i) return; const x = left.find((y) => y.id === +i.dataset.id), row = can(); let hit = [x];
+    if (e.shiftKey && last && row.includes(last)) { const [a, b] = [row.indexOf(last), row.indexOf(x)].sort((p, q) => p - q); hit = row.slice(a, b + 1); }
+    hit.forEach((y) => { i.checked ? picks.add(y.id) : picks.delete(y.id); delete own[y.kind]; }); last = x; draw();
+  });
+  document.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const go = $('go'); if (!picks.size || go.ariaBusy === 'true') return;
+    go.setAttribute('aria-busy', 'true'); const done = new Set(picks), before = left; await new Promise((r) => setTimeout(r, 500)); go.removeAttribute('aria-busy');
+    left = left.filter((x) => !done.has(x.id)); picks = new Set(); own = {}; last = null; build(); ui.settle($('bar'));
+    (left.length ? $('list').querySelector('input:enabled') ?? go : $('none')).focus?.({ focusVisible: false, preventScroll: true });
+    ui.toast(`${done.size} ${done.size === 1 ? 'change' : 'changes'} applied`, { action: 'Undo', onAction() { left = before; picks = done; build(); $('go').focus(); } });
+  });
+  const S = hf.preview && ui.state === 'default' ? 'one-type' : ui.state;
+  if (S === 'one-type') can('new').forEach((x) => picks.add(x.id));
+  if (S === 'some') { can('price').forEach((x) => picks.add(x.id)); picks.add(0); picks.add(3); }
+  if (S === 'applied') left = left.filter((x) => x.kind !== 'new');
+  build();
+});
+</script>
+</body>
+</html>

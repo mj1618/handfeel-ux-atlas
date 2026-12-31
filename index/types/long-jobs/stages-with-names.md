@@ -3,7 +3,7 @@
 
 Named steps, one below the other: done, running now, still to come.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs made of different kinds of work: publish, migrate, close the month, pay everybody.
@@ -88,9 +88,9 @@ The same vertical line at full width. The question of a stuck step has a full-wi
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Automation overviews and runs](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs.md): See that automations work, find out why one did not, and put it right.
 - [Agent step log](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/steps-in-plain-words.md) in Agents at work: A list of steps in plain words: done, running now and still to come. Open one to see the work.
+- Alternative to [Loading overlay on a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/cover-over-the-table.md) in Loading states: A pale cover locks the rows, and a box on it says what runs and how far.
+- Alternative to [Bulk action that stops at a failed step](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/stopped-at-one-step.md) in Bulk actions: One press runs four steps. If one fails, it is named, and you carry on from there.
 - Alternative to [Tool call card](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/tool-call-card.md) in Agents at work: One line in the chat for each tool the AI used. Open it to see what it sent and what came back.
-- Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
-- Alternative to [Run detail by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-detail.md) in Automation overviews and runs: One run from top to bottom, opened at the step that failed, with the field to repair it.
 
 ## Tested by agents, not by people
 

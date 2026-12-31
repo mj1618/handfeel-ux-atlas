@@ -3,7 +3,7 @@
   "name": "Agents at work",
   "section": "ai",
   "job": "See what an AI agent is doing, answer its questions, and check that the work is right.",
-  "summary": "Step log, editable plan, task list, work on a task record, result with evidence, assumptions log, tool call card.",
+  "summary": "Step log, editable plan, task list, taking over a job, task record, result with evidence, assumptions, tool cards.",
   "usefulness": 57,
   "aka": [
     "AI agent progress",
@@ -28,7 +28,14 @@
     "call chip",
     "plan block",
     "task card",
-    "MCP tool result"
+    "MCP tool result",
+    "take over a session",
+    "continue on another device",
+    "read-only agent session",
+    "session handoff",
+    "external sessions",
+    "resume elsewhere",
+    "fork a session"
   ],
   "tags": [
     "ai",
@@ -75,6 +82,11 @@
       "if": "The AI works inside a chat and uses other systems, such as mail, files or your books",
       "use": "tool-call-card",
       "because": "Each use is one line in the conversation, so people see what was read and what was changed."
+    },
+    {
+      "if": "People start jobs on one device and look after them on another",
+      "use": "watch-then-take-over",
+      "because": "Everything is in one list, reading is safe, and one press moves the steering here."
     }
   ],
   "compare": {
@@ -142,6 +154,14 @@
         "Open the call, try again",
         "The result goes under the name",
         "Medium: names and results per tool"
+      ],
+      "watch-then-take-over": [
+        "Any time, from another place",
+        "The job, first read only",
+        "Where it runs, or after taking over",
+        "Take over, then tell it",
+        "List, then job with a bar",
+        "High: every place reports live"
       ]
     }
   },
@@ -187,7 +207,8 @@
     "approvals",
     "permissions",
     "notification-centres",
-    "change-history"
+    "change-history",
+    "usage-limits"
   ],
   "sources": [
     {
@@ -350,6 +371,14 @@
       "accessed": "2026-12-29",
       "verified": true,
       "product": "Slack"
+    },
+    {
+      "title": "Sessions Started Outside Kepler",
+      "url": "https://help.gitkraken.com/kepler/kepler-external-sessions/",
+      "publisher": "GitKraken",
+      "howUsed": "Sessions from other places are listed and read-only; a bar in place of the message box says where they run and offers Fork or Continue here; questions are answered where they were asked; quiet sessions are flagged. Basis for \"Watch a job, then take it over\".",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "created": "2026-12-28",
@@ -1236,6 +1265,122 @@
         "support",
         "crm",
         "commerce"
+      ]
+    },
+    {
+      "id": "watch-then-take-over",
+      "name": "Watch a job, then take it over",
+      "usefulness": 39,
+      "idea": "Jobs you started on another device are in the list too. Read along, or take one over to steer it here.",
+      "bestFor": "Assistants that people use in several places: computer, phone, terminal, a tablet in the warehouse.",
+      "avoidWhen": "All jobs run on your server and can be steered from everywhere at once. Then there is nothing to take over.",
+      "tradeoffs": {
+        "gains": [
+          "A job started at the desk can be watched and steered from the phone",
+          "Only one place steers at a time, so two people or devices never give opposite orders",
+          "Reading along changes nothing, so looking is safe"
+        ],
+        "costs": [
+          "One more press before you can answer something that waits elsewhere",
+          "Every place has to report what its jobs do, and say when it goes silent",
+          "People must understand that a copy is a second job"
+        ]
+      },
+      "seenIn": [
+        "GitKraken Kepler (sessions started outside: read-only, Fork or Continue here)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "List in two groups: Here, and Started elsewhere. A row has the name, the place and the state",
+          "The job: title, Read only, when and where it was started",
+          "What it did, step by step, live. The same view for both groups",
+          "At the bottom, where the message box would be: an eye, where it runs, one sentence, Make a copy and Take over here",
+          "After taking over: the message box"
+        ],
+        "flow": [
+          "Open a job that runs on the office computer. It opens to read, and its steps go on",
+          "Press Take over here. In the middle of a step it asks once and says what will happen",
+          "The step ends, the job moves to Here, a line in the log says when and from where",
+          "The message box is there with the cursor in it. Give it back is offered for a moment",
+          "Or Make a copy: a second job with the same history, that waits for your first message"
+        ],
+        "behaviour": [
+          "Jobs from other places show up by themselves, no import",
+          "One place steers, all others read. Taking over turns the other place to read only at once",
+          "A question is shown everywhere but answered only where the job is. After taking over, the answers stand under the question",
+          "A job that rests or has gone silent is taken over without a question",
+          "No sign of life for some minutes: \"No sign from the office computer since 8:31 am\". It is not shown as working any more",
+          "Taking over a silent job goes on from the last step that arrived",
+          "A copy does nothing until somebody writes to it. The first job goes on where it is",
+          "If the other place takes a job back, the message box turns into the bar and says when"
+        ],
+        "states": [
+          "Working elsewhere",
+          "Waits for an answer there",
+          "Idle: last active at",
+          "No sign: warning, with what happens if you take over",
+          "Taken over: message box, line in the log",
+          "Taken back there: bar with Take it back",
+          "Nothing elsewhere: one line that says that jobs show up by themselves"
+        ],
+        "keyboard": [
+          "Up and down: move in the list, Enter opens",
+          "Tab: list, then the bar",
+          "Escape in the question: keep reading along"
+        ],
+        "phone": "The list first, a job fills the screen. The bar stays at the bottom with both buttons side by side.",
+        "a11y": [
+          "Read only stands in words beside the title",
+          "The question has the focus on the safe answer",
+          "\"You steer this job now\" is read out, and the focus goes to the message box or to the first answer"
+        ],
+        "copy": [
+          "Name the place as people do: \"the office computer\", not a machine name",
+          "\"You are reading along. To steer it from here, take it over\"",
+          "\"Make a copy\", not \"Fork\", outside tools for developers"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The most common use: started at the desk, read and taken over on the way"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "List and job side by side, as on a computer"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One command lists the jobs of all places, another continues one here"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Read out only: where it is and what it waits for. No taking over"
+        }
+      ],
+      "alternatives": [
+        "all-that-is-running",
+        "steps-in-plain-words",
+        "long-jobs/goes-to-the-tray"
+      ],
+      "states": [
+        "default",
+        "waits-there",
+        "idle",
+        "no-signal",
+        "taken-over",
+        "taken-back-there",
+        "nothing-elsewhere"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     }
   ]

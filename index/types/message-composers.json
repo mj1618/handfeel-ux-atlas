@@ -3,7 +3,7 @@
  "name": "Message composers",
  "section": "messaging",
  "job": "Let someone write a message to the right person and send it without regret.",
- "summary": "Ten ways: chat line, files, new conversation, To and Cc, email window, notes, saved replies, AI, later, checks.",
+ "summary": "Eleven ways: chat line, files, new talk, To and Cc, email window, notes, saved replies, AI, later, checks, held mail.",
  "usefulness": 72,
  "aka": [
   "chat input",
@@ -29,7 +29,15 @@
   "new message",
   "new chat",
   "start a chat",
-  "group chat"
+  "group chat",
+  "held email",
+  "email on hold",
+  "outbound hold",
+  "release a held email",
+  "misdirected email",
+  "wrong recipient warning",
+  "data loss prevention notice",
+  "moderation email"
  ],
  "tags": [
   "messaging",
@@ -90,6 +98,11 @@
    "if": "A wrong date or amount in a reply costs money",
    "use": "checks-before-you-send",
    "because": "It compares the text with the order while you write. A newer idea: try it on real replies first."
+  },
+  {
+   "if": "A wrong address or file would be a serious leak, and people write from many mail programs",
+   "use": "held-for-a-while",
+   "because": "The mail server stops it, whatever it was written in, and the sender decides with the reason in view."
   }
  ],
  "compare": {
@@ -181,6 +194,14 @@
     "Undo, back as a draft",
     "Works well, lines wrap",
     "Medium: paste, chips, checking"
+   ],
+   "held-for-a-while": [
+    "Emails with sensitive files",
+    "You type, before the hold",
+    "Wrong address, wrong file",
+    "Held until you decide",
+    "Works well, buttons stacked",
+    "High: rules on mail server"
    ]
   }
  },
@@ -196,7 +217,8 @@
   "The channel (email, chat, text message) as a choice in the head of the box",
   "Dragging a person from To to Cc, besides the menu on the name",
   "Dragging the file previews into another order",
-  "A short description on each photo for people who cannot see it"
+  "A short description on each photo for people who cannot see it",
+  "How long an email is held: a day, three days or a week"
  ],
  "pitfalls": [
   "Text that is gone after a reload, a failed send or a switch between reply and note",
@@ -214,7 +236,9 @@
   "On a phone, a box so tall that the message you answer is out of sight",
   "Throwing away a wrong address from a pasted list without a word: show it in red and let people correct it",
   "Starting to upload only after Send is pressed: people wait, and learn too late that a file is too big",
-  "A second group with the same people, because nobody was told that one exists"
+  "A second group with the same people, because nobody was told that one exists",
+  "Holding an email without telling the sender. They believe it has arrived. Write at once, and say in the first line that it was not sent.",
+  "Letting a held email go out by itself when nobody answers. When the time is up it goes back to the drafts."
  ],
  "usedIn": [
   "support-inboxes",
@@ -429,6 +453,14 @@
    "publisher": "Microsoft",
    "howUsed": "New message, names in To, an optional group name, then the text; people can be added later",
    "accessed": "2026-12-29",
+   "verified": true
+  },
+  {
+   "title": "Introducing the Hybrid Nudge Experience",
+   "url": "https://blog.knowbe4.com/introducing-hybrid-nudge-mode-knowbe4-prevent",
+   "publisher": "KnowBe4",
+   "howUsed": "After a risky email is sent, the sender gets an email with the reasons and the actions edit before sending, cancel and release. Basis for held-for-a-while.",
+   "accessed": "2026-12-31",
    "verified": true
   }
  ],
@@ -1914,16 +1946,142 @@
     548
    ],
    "previewPhone": "web/messaging/message-composers/previews/checks-before-you-send-phone.jpg"
+  },
+  {
+   "id": "held-for-a-while",
+   "name": "Email held before it goes, with a notice",
+   "usefulness": 36,
+   "idea": "A risky email is stopped after Send. A notice comes back: change it, send it as it is, or do not send.",
+   "bestFor": "Companies where one wrong address or file does real harm: health, law, finance, staff records",
+   "avoidWhen": "Chat and quick support replies. A hold there is a delay; use an undo of ten seconds",
+   "tradeoffs": {
+    "gains": [
+     "Catches what nobody saw while writing, from every mail program and phone",
+     "The sender decides, with the reason and the email in one place",
+     "Nothing leaves while the question is open"
+    ],
+    "costs": [
+     "The sender has already moved on and has to come back",
+     "Too many holds, and people press Send as it is without reading",
+     "Needs a rule on the mail server, not only a page"
+    ]
+   },
+   "seenIn": [
+    "KnowBe4 Prevent (after sending, an email to the sender with edit, cancel and release)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Inbox at the left, 300 px. The notice is an ordinary email in it: “Mail check”, “Your email to Dana was held”.",
+     "Notice, title: “Your email to Dana has not been sent”. Below: “It was stopped after you pressed Send. Dana has seen nothing.”",
+     "Reasons, one row each: a warning icon, what is wrong in bold, and the exact address or file below it.",
+     "Three buttons in this order: Change it first (filled), Send as it is, Do not send (without a frame).",
+     "One line on time: until when it waits, and what happens after that.",
+     "The email itself in a frame: To, Subject, text, files. The address and the file from the reasons are marked."
+    ],
+    "flow": [
+     "Write and press Send. The email looks sent, as in any mail program.",
+     "The rule on the server finds something. Within seconds the notice arrives in the inbox, with a message on screen: “Your email to Dana was held”, Open.",
+     "Change it first: the email opens in the writing box inside the notice. The wrong address has a button with the known one, the file has a cross.",
+     "Send again: it is checked again. If it is fine, the notice turns into “Sent to Dana, 4:43 pm”. If not, it is held again with the reasons that are left.",
+     "Send as it is: a second question in the same place names the address and what leaves with it. “Go back” comes first, “Yes, send as it is” is red.",
+     "Do not send: text and files go to the drafts. “Undo, hold it again” brings the notice back."
+    ],
+    "behaviour": [
+     "Only two or three clear rules stop an email: an address nobody here has written to that is close to a known one, a file with data about other people, card or health numbers.",
+     "The check runs on the server, so it also works for phones and other mail programs.",
+     "One notice for each email, however many reasons there are.",
+     "It waits three days. After that it goes to the drafts, never to the other person.",
+     "The row in the inbox always shows the state: not sent yet, being changed, sent, in your drafts.",
+     "For the strictest rules a second person releases it: “Send as it is” is replaced by “Ask Priya to release it”. The sender can take the question back.",
+     "What was sent in spite of a reason is kept with the reason.",
+     "The notice never holds the file itself as an attachment, only its name."
+    ],
+    "states": [
+     "default: held, two reasons",
+     "before-sending: the reply with the wrong address and file, ready to send",
+     "changing: the email in the writing box, faults marked",
+     "send-anyway: the second question",
+     "sent: changed and sent",
+     "not-sent: in the drafts, with a way back",
+     "second-person: only Priya can release it"
+    ],
+    "keyboard": [
+     "Tab: inbox, then the three buttons, then the email",
+     "Ctrl or Cmd + Enter in the box: send again",
+     "After Send as it is the focus is on the question, not on its red button"
+    ],
+    "phone": "The notice fills the screen, with “Inbox” to go back. The three buttons stand below each other over the whole width, above the email. The button with the known address wraps under the wrong one.",
+    "a11y": [
+     "The message on screen stays until it is closed and is read out",
+     "After each decision the focus goes to the new title",
+     "Marks have words in the reasons, not only a colour"
+    ],
+    "copy": [
+     "Say first that it was not sent, then why",
+     "Name the address and the file: “Customer prices 2027.xlsx has the names and prices of 214 customers”",
+     "“Send as it is”, not “Release”; “Do not send”, not “Cancel”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same notice in the mail app; the three buttons work without signing in again"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "“Your email to Dana was held”, with Do not send. Changing it waits for the phone"
+    },
+    {
+     "formFactor": "chat",
+     "ref": "",
+     "how": "A bot writes to the sender with the reasons and the same three buttons"
+    }
+   ],
+   "alternatives": [
+    "when-and-how",
+    "checks-before-you-send",
+    "form-validation/warn-but-allow",
+    "content-moderation/approve-before-publishing"
+   ],
+   "states": [
+    "default",
+    "before-sending",
+    "changing",
+    "send-anyway",
+    "sent",
+    "not-sent",
+    "second-person"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "health",
+    "accounting",
+    "hr",
+    "support",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/message-composers/held-for-a-while.html",
+   "preview": "web/messaging/message-composers/previews/held-for-a-while.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/messaging/message-composers/previews/held-for-a-while-phone.jpg"
   }
  ],
  "created": "2026-12-28",
  "linkedFrom": [
+  "transactional-emails",
   "invoice-editors",
   "comments",
   "writing-help",
   "crm-screen",
-  "message-templates",
-  "polls"
+  "message-templates"
  ],
  "path": "web/messaging/message-composers",
  "doc": "index/types/message-composers.md",

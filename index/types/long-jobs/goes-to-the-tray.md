@@ -3,7 +3,7 @@
 
 A button in the top bar lists every running job, on whichever page you are.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where people start sending, importing and exporting and then work on other pages.
@@ -91,9 +91,9 @@ The button is in the top bar beside the search. The panel comes up from the bott
 - [Progress toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Agent task list](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
+- Alternative to [Run in background](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/send-it-to-the-background.md): A progress window with a “Run in background” button. Press it and the job moves to a list below.
 - Alternative to [Blocking wait dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/busy-dialog.md) in Results, celebrations and error details: A window over the screen says what is running. Nothing else can be pressed until it ends.
 - Alternative to [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
-- Alternative to [Downloads pop-up in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/downloads-pop-up.md) in Digital goods and downloads: A button in the bar fills up while files arrive; press it to open, pause or retry them.
 
 ## Tested by agents, not by people
 

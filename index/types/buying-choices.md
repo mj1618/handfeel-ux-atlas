@@ -4,7 +4,7 @@
 Buy in another way than once at the full price, and ask before buying.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: subscribe and save, repeat delivery, purchase options, selling plans, best offer, haggle, counter offer, offers inbox, auction page, place a bid, proxy bidding, sealed bid, dutch auction, descending price, clock auction, product q&a, ask a question, ask the seller.
+9 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: subscribe and save, repeat delivery, purchase options, selling plans, best offer, haggle, counter offer, offers inbox, auction page, place a bid, proxy bidding, sealed bid, dutch auction, descending price, clock auction, product q&a, ask a question, ask the seller, offer to likers, offer to watchers, send offer to buyers, private discount, price drop for people who saved it.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the thing is rare and several people want it: **Auction page** (`auction-page`). People name their limit once and the page bids for them.
 - If buyers know the value and must not react to each other: **Sealed bid** (`sealed-bid`). One bid each, opened together, nobody has to watch the clock.
 - If several equal things have to be sold within minutes: **Falling price auction** (`falling-price`). The first press ends it, so a sale takes seconds.
+- If many people saved a thing and nobody buys it: **Offer to people who saved it** (`lower-price-to-those-who-saved-it`). The seller starts the talk with a price, instead of waiting for an offer.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Switch to a subscription in the cart | The shop, two prices | At once | 1 | Only to change it | Short product pages |
 | Auction page | The highest bidder | Days | 2 | No, it bids for you | Rare things, many buyers |
 | Offers inbox for the seller | The seller decides | Until answered | 1 per offer | Yes, every day or two | Sellers with many offers |
+| Offer to people who saved it | The seller, for a few | 1 to 4 days | 1 | No, the message comes | Saved often, not sold |
 | Sealed bid | Each buyer, in secret | Days, one moment | 3 | Only for the result | Experts, tenders, property |
 | Falling price auction | Time, then the first press | Seconds to minutes | 1 | No, or set a limit | Fresh goods, many lots |
 
@@ -63,12 +65,17 @@ Write the most you would pay. The page bids for you in small steps until time ru
 All offers per product, best on top. Accept, name another price, or let rules answer. Best for: Sellers and shops with several offers a week. Avoid when: A handful of offers a year: an email with three buttons is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/offers-inbox.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/offers-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/offers-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/offers-inbox.html)
 
-### 7. Sealed bid (`sealed-bid`)
+### 7. Offer to people who saved it (`lower-price-to-those-who-saved-it`)
+
+The seller sends everyone who saved a thing a lower price, for a few days. Best for: Single and used things that many people saved and nobody bought. Avoid when: The price is simply too high for everybody: lower it. When buyers already write with their price, take make-an-offer or offers-inbox.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/lower-price-to-those-who-saved-it.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/lower-price-to-those-who-saved-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/lower-price-to-those-who-saved-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/lower-price-to-those-who-saved-it.html)
+
+### 8. Sealed bid (`sealed-bid`)
 
 You hand in one secret bid. All are opened together, and the highest wins. Best for: Property, tenders, whole lots and buyers who know the value. Avoid when: People who are new to it, or cheap things.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/sealed-bid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/sealed-bid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/sealed-bid.html)
 
-### 8. Falling price auction (`falling-price`)
+### 9. Falling price auction (`falling-price`)
 
 The price starts high and drops every few seconds. The first person to press buys. Best for: Flowers, fish, last tickets, and clearing several equal things fast. Avoid when: Dear things people have to think about, or slow connections.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/falling-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/falling-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/previews/falling-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/buying-choices/falling-price.html)
@@ -85,9 +92,10 @@ The price starts high and drops every few seconds. The first person to press buy
 - A question field that does not say who answers and when.
 - Old questions about an earlier version of the thing, still on top.
 - A search that finds nothing and leaves people there. Turn the words into a question.
+- A "private" lower price sent again every few days. People learn to save and wait.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md), [Order confirmation and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-confirmation-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=buying-choices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.json

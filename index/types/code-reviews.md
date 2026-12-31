@@ -4,13 +4,14 @@
 Read a change to the code, talk about it and decide if it goes in.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: pull request page, pull request review, merge request, code review, change review, diff view, files changed, stacked pull requests, pr review, code review diff, pull request card.
+7 options, most useful first. Usefulness 40 of 100, which is how likely a normal product needs this. Also called: pull request page, pull request review, merge request, code review, change review, diff view, files changed, stacked pull requests, pr review, code review diff, pull request card, pull request versions, compare versions of a pull request, incremental review, changes since last review, hide reviewed changes, re-review, interdiff, patch sets.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
 - If you need the one page every request has: **Pull request conversation** (`conversation-first`). It says why, what is still open, and whether it can be merged.
 - If reviewers read most changes in full, up to about 20 files: **All changed files on one page** (`all-files-diff`). Everything is in one scroll, with search in the page and a list of files.
+- If the author has changed something after your review: **Only what changed since my review** (`since-my-last-review`). You read the few new lines, with your comments beside them, and not everything again.
 - If files are long, or people lose track of what they have read: **One file at a time** (`one-file-at-a-time`). One button moves on, and the last step is the decision.
 - If authors build big changes from small commits: **Commit by commit (stacked changes)** (`commit-by-commit`). Each step is judged alone, and the first ones can go in while others wait.
 - If the reviewer does not know this part of the code: **Guided review in reading order** (`guided-tour`). It starts with what matters and explains each piece in a sentence.
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Pull request conversation | Why, and what is open | Any | The idea | Good | Medium |
 | All changed files on one page | The first file | Up to about 20 files | The code | Works, much scrolling | Medium |
+| Only what changed since my review | What is new for you | Any, from the second round | The answers to your comments | Very good: few lines | High: keep every version |
 | One file at a time | One file, full width | 10 to 60 files | The code | Good | Medium |
 | Commit by commit (stacked changes) | The steps | Large, in small steps | The code, step by step | Good | High: merging in parts |
 | Guided review in reading order | What matters most | Medium, unknown code | Behaviour and gaps | Best | High: needs AI |
@@ -39,22 +41,27 @@ Why the change is made, the talk about it, and a box that says what still blocks
 Every changed file below the other, with a file list and a tick for each one read. Best for: The usual review of a change with up to about 20 files, by people who know the code. Avoid when: There are 50 files or more, or the files are very long.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/all-files-diff.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/all-files-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/all-files-diff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/all-files-diff.html)
 
-### 3. One file at a time (`one-file-at-a-time`)
+### 3. Only what changed since my review (`since-my-last-review`)
+
+After an update you read only the lines that differ from the version you already read. Best for: Every review with a second round, which is most of them: changes were asked for, and the author has made them. Avoid when: It is the first time you read it, or it was rewritten from the start. Then show all changes.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/since-my-last-review.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/since-my-last-review.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/since-my-last-review-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/since-my-last-review.html)
+
+### 4. One file at a time (`one-file-at-a-time`)
 
 One file fills the window; one button marks it read and opens the next. Best for: Changes with long files or 10 to 60 of them, reading in several sittings, and phones. Avoid when: People jump between files all the time to compare them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/one-file-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/one-file-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/one-file-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/one-file-at-a-time.html)
 
-### 4. Commit by commit (stacked changes) (`commit-by-commit`)
+### 5. Commit by commit (stacked changes) (`commit-by-commit`)
 
 A big change as small steps in order; approve each, and merge the first ones early. Best for: Teams that split large work into small commits that build on each other. Avoid when: Commits are a diary of attempts. Then the steps explain nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/commit-by-commit.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/commit-by-commit.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/commit-by-commit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/commit-by-commit.html)
 
-### 5. Guided review in reading order (`guided-tour`)
+### 6. Guided review in reading order (`guided-tour`)
 
 Short stops that explain the change, most important lines first, whatever file they are in. Best for: Reviewers who are new to this code, and changes written by AI or spread over many files. Avoid when: The change is a few lines, or every line must be read for safety.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/guided-tour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/guided-tour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/guided-tour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/guided-tour.html)
 
-### 6. Preview beside the code (`preview-beside-code`)
+### 7. Preview beside the code (`preview-beside-code`)
 
 Try the changed page on the left; press a part of it to see its code on the right. Best for: Changes that people can see: pages, forms, emails. Also for designers and product people who review. Avoid when: The change has no visible result, such as a data job or an interface for programs.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/preview-beside-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/preview-beside-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/previews/preview-beside-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/code-reviews/preview-beside-code.html)
@@ -73,6 +80,6 @@ Try the changed page on the left; press a part of it to see its code on the righ
 
 ## Often used with it
 
-[Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md)
+[Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Error pages and deployments](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=code-reviews. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.json

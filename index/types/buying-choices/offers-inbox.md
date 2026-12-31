@@ -3,7 +3,7 @@
 
 All offers per product, best on top. Accept, name another price, or let rules answer.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sellers and shops with several offers a week
@@ -82,3 +82,4 @@ Each offer in three parts: name and amount, until when, three buttons across the
 - [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ux-atlas/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- Alternative to [Offer to people who saved it](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/lower-price-to-those-who-saved-it.md): The seller sends everyone who saved a thing a lower price, for a few days.

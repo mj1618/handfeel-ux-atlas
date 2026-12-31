@@ -3,7 +3,7 @@
 
 Each row shows its main action as a button, with the rest behind three dots.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md
 Rebuild it with the product's own components. 
 
 - Best for: Tables and lists where people do the same thing to row after row.
@@ -84,8 +84,8 @@ Each row shows customer, status and amount on the left, a short button such as R
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 - Alternative to [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- Alternative to [More menu that fills itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/fills-as-space-runs-out.md): Buttons stand in a row. When it gets narrow, the last ones move into the More menu.
 - Alternative to [Cards with actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/cards-with-work.md) in Card grids: Each card shows a state and has its own switch, button and menu.
-- Alternative to [Right-click context menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus/right-click-where-you-are.md): Right-click a row, or several selected rows, and the menu opens at the pointer.
 
 ## Tested by agents, not by people
 

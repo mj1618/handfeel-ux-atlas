@@ -3,7 +3,7 @@
 
 Every changed file below the other, with a file list and a tick for each one read.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The usual review of a change with up to about 20 files, by people who know the code.
@@ -79,3 +79,4 @@ No file list and always one column. Lines wrap and have one number. The bar keep
 - [Guided review in reading order](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/guided-tour.md): Short stops that explain the change, most important lines first, whatever file they are in.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 - Alternative to [Pull request conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/conversation-first.md): Why the change is made, the talk about it, and a box that says what still blocks it.
+- Alternative to [Only what changed since my review](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/since-my-last-review.md): After an update you read only the lines that differ from the version you already read.

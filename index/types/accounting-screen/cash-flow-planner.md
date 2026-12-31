@@ -3,7 +3,7 @@
 
 Six weeks side by side; drag a bill to a later week and see if the money lasts.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Owners who decide each week which bill to pay when, with little money to spare

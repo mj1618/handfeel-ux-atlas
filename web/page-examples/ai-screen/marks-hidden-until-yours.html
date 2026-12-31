@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind review of AI answers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every page of this product ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p { text-wrap: pretty; overflow-wrap: anywhere; }
+.app { display: flex; flex-direction: column; height: 100dvh; min-width: 0; } .app > main { flex: 1; min-height: 0; min-width: 0; } .app > .ui-navbar { flex: none; }
+:is(h1, h2, h3):focus { outline: none; } .plain { margin: 0; padding: 0; list-style: none; } .mute { color: var(--text-muted); } .sm { font-size: var(--fs-13); line-height: 20px; }
+.ask { position: relative; display: grid; gap: 6px; padding: 10px 10px 8px 14px; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); } .ask:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ask textarea { display: block; width: 100%; min-height: 24px; max-height: 168px; padding: 0; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; line-height: 22px; field-sizing: content; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+.ask__foot { display: flex; align-items: center; gap: 8px; min-width: 0; } .ask__foot > :last-child { margin-left: auto; flex: none; }
+.said { justify-self: end; max-width: 88%; padding: 8px 12px; border-radius: var(--r-lg); background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-line; } .busy { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 640px) { .ask textarea { font-size: 16px; } }
+
+/* ---- this page: answers at the left, the chosen one in the middle, your marks at the right. Those of the others are locked until yours are in ---- */
+.app > main { display: grid; grid-template: "sum sum sum" auto "list one marks" minmax(0, 1fr) / 288px minmax(0, 1fr) 392px; } main > * { min-width: 0; min-height: 0; }
+.sum { grid-area: sum; display: flex; align-items: center; justify-content: space-between; gap: 10px 32px; padding: 14px 32px 14px 20px; border-bottom: 1px solid var(--line); } .sum h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .sum p { margin: 0; } .sum dl { display: flex; margin: 0; } .sum dl > div { padding: 0 24px; border-left: 1px solid var(--line); } .sum dl > div:last-child { padding-right: 0; } .sum dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .sum dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum dd small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+.list { grid-area: list; overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg); padding-bottom: 24px; } .list h2 { display: flex; gap: 6px; margin: 0; padding: 16px 20px 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .list h2 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+.row { display: block; width: 100%; padding: 9px 20px; border: 0; background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); } .row:focus-visible { outline-offset: -2px; } .row b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row small { color: var(--text-muted); font-size: var(--fs-13); }
+.one { grid-area: one; overflow-y: auto; } .in { max-width: 640px; margin: 0 auto; padding: 28px 32px 48px; display: grid; gap: 24px; } .in > * { min-width: 0; } .in h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .in p { margin: 0; line-height: 22px; } .sec { display: grid; gap: 8px; } .sec h3 { margin: 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .bot { padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-16); line-height: 24px !important; } .src { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .src small { display: block; margin-bottom: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+.marks { grid-area: marks; display: flex; flex-direction: column; border-left: 1px solid var(--line); } .marks__in { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; display: grid; align-content: start; gap: 20px; } .marks h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .marks h2 + p { margin: 2px 0 0; } .marks__foot { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line); }
+.q { display: grid; gap: 8px; } .q > span:first-child { font-weight: var(--fw-medium); } .q .ui-segment { display: flex; } .q .ui-segment > button { flex: 1; min-width: 0; padding-inline: 6px; } .q.is-bad > span:first-child { color: var(--bad); }
+.shut { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .shut > .ui-icon { flex: none; color: var(--text-muted); } .shut p { margin: 0; line-height: 20px; }
+.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp th { padding: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: left; } .cmp td { padding: 0 6px 12px 0; vertical-align: top; } .cmp .what th { padding: 10px 0 6px; border-top: 1px solid var(--line); color: var(--text); font-size: var(--fs-14); } .cmp .what small { float: right; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .cmp .is-diff th small { color: var(--text); font-weight: var(--fw-medium); } .v { display: inline-block; max-width: 100%; padding: 2px 8px; margin-left: -8px; border-radius: var(--r-md); line-height: 20px; overflow-wrap: anywhere; } .v.is-odd { margin-left: 0; background: color-mix(in oklab, var(--warn) 20%, var(--surface)); } .v small { display: block; color: var(--text-muted); font-size: var(--fs-12); text-decoration: line-through; }
+.count { padding: 6px 0 14px !important; } .count .ui-segment { display: flex; } .count .ui-segment > button { flex: 1; padding-inline: 4px; } .count > span:first-child { display: block; margin-bottom: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+.says { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .says li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; line-height: 20px; } .says small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.back { display: none; }
+@media (max-width: 1180px) { .app > main { grid-template-columns: 240px minmax(0, 1fr) 360px; } .in { padding-inline: 24px; } }
+@media (max-width: 980px) {
+  .app > main { display: block; overflow-y: auto; padding-bottom: 57px; } .list { border: 0; background: none; overflow: visible; } .one, .marks__in { overflow: visible; } .marks { display: block; border: 0; } .sum { display: block; padding: 14px 16px; } .sum dl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; } .sum dl > div { padding: 0 12px; } .sum dl > div:first-child { padding-left: 0; border: 0; } .sum dt { line-height: 17px; } .list h2, .row { padding-inline: 16px; } .row { padding-block: 12px; } .row[aria-current="true"] { background: none; }
+  main[data-show="list"] :is(.one, .marks), main[data-show="one"] :is(.list, .sum) { display: none; } .back { display: flex; height: 52px; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; background: var(--surface); } .in { padding: 16px; gap: 16px; } .marks__in { padding: 20px 16px; border-top: 1px solid var(--line); } .marks__foot { position: sticky; bottom: 0; background: var(--surface); padding: 12px 16px; } .marks__foot .ui-btn { flex: 1 1 auto; }
+}
+@media (min-width: 861px) and (max-width: 980px) { .app > main { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">C</span>Calder AI</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#write">Write</a><a class="ui-tab" href="#files">Files</a><a class="ui-tab" href="#tasks">Tasks</a><a class="ui-tab" href="#chatbot" aria-current="page">Chatbot</a><a class="ui-tab" href="#images">Images</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Leah Marsden, you">LM</span></div>
+</header>
+<main id="main" data-show="list">
+  <header class="sum"><div><h1>Check the chatbot’s answers</h1><p class="sm mute">Three people mark each answer, each on their own</p></div><dl id="figs"></dl></header>
+  <section class="list" id="list" aria-label="Answers"></section>
+  <section class="one" aria-label="The answer to check"><div class="back"><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="chevron-left"></i>All answers</button></div><div class="in" id="in"></div></section>
+  <section class="marks" id="marks" aria-label="Marks"></section>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#write"><i data-ui-icon="edit"></i><span>Write</span></a><a href="#files"><i data-ui-icon="folder"></i><span>Files</span></a><a href="#tasks"><i data-ui-icon="list-check"></i><span>Tasks</span></a><a href="#chatbot" aria-current="page"><i data-ui-icon="chat"></i><span>Chatbot</span></a><a href="#images"><i data-ui-icon="image"></i><span>Images</span></a></nav>
+</div>
+<script>
+/* Calder Office Furniture, 24 people, on Monday 28 December 2026. Leah Marsden sells; Tom Aldridge runs the warehouse, Nina Kowalski answers customers, Sam Okoye keeps the books.
+   Every page of its AI product uses the same customer (Whitlock Legal moves to a new office in February), the same products and the same prices. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
+const { icon, escape: esc } = ui; document.documentElement.dataset.uiToasts = 'left';
+const Q = [['Is the answer right?', ['Right', 'Partly', 'Wrong']], ['Is it in the page it read?', ['Yes', 'No']], ['Would you send it?', ['As it is', 'With changes', 'No']]];
+const WHO = { me: ['Leah Marsden', 'LM', 3], nina: ['Nina Kowalski', 'NK', 5], sam: ['Sam Okoye', 'SO', 2] }, first = (w) => (w === 'me' ? 'You' : WHO[w][0].split(' ')[0]), face = (w) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${WHO[w][2]}" aria-hidden="true">${WHO[w][1]}</span>`;
+/* Marks are positions in the lists above. In a real product the server sends those of the others only after yours are in. */
+const A = [
+  { id: 1, q: 'Is the $890 with GST?', when: 'Sunday 27 December, 7:20 pm', a: 'Yes. All our prices include GST.', src: ['Price list 2027', 'All prices in Australian dollars, before GST.'], nina: [2, 1, 2], sam: [2, 1, 2], notes: { nina: 'The page says the opposite. This one costs us money.' } },
+  { id: 2, q: 'Do you deliver to Ballarat?', when: 'Saturday 26 December, 12:15 pm', a: 'Yes. We deliver up to 300 km from Melbourne, and it costs $180.', src: ['Delivery and prices', 'Up to 300 km from Melbourne: $180. This takes one or two days more.'], nina: [0, 0, 0], sam: [1, 0, 1], notes: { sam: 'It leaves out that it takes longer. People plan their move around the day.' } },
+  { id: 3, q: 'Which wheels do I need for a wooden floor?', when: 'Tuesday 22 December, 1:19 pm', a: 'Take the hard set for the Linton chair. It is $24 for five wheels.', src: ['Linton wheel set', 'Hard wheels for carpet, soft wheels for wooden floors. $24 for a set of five.'], nina: [2, 1, 2], sam: [1, 1, 1], notes: { sam: 'The price is right, the set is not.' } },
+  { id: 4, q: 'How long does a desk take?', when: 'Monday 21 December, 2:30 pm', a: 'Desks take three weeks, because we make them to order.', src: ['Making and delivery', 'Desks are made to order and leave our workshop after three weeks.'], nina: [0, 0, 0], notes: {} },
+  { id: 5, q: 'Can your fitters carry the old chairs down?', when: 'Monday 21 December, 11:31 am', a: 'Yes, our fitters do that for free.', src: ['Fitting service', 'Our fitters carry old furniture to the kerb for $15 a piece.'], nina: [1, 1, 1], sam: [2, 1, 2], notes: { nina: 'They do carry it. It is not free.' } },
+  { id: 6, q: 'What colours does the desk top come in?', when: 'Sunday 20 December, 9:14 am', a: 'Oak, white and black.', src: ['Desk tops', 'Oak, white, black and, from January, grey.'], me: [0, 0, 0], nina: [0, 0, 0], sam: [1, 0, 1], notes: { sam: 'Grey is missing. It comes in January.' } },
+  { id: 7, q: 'When is the showroom open?', when: 'Saturday 19 December, 4:40 pm', a: 'Monday to Friday, 9 am to 5 pm. We are closed from 25 December to 3 January.', src: ['Showroom', 'Monday to Friday, 9 am to 5 pm. Closed 25 December to 3 January.'], me: [0, 0, 0], nina: [0, 0, 0], sam: [0, 0, 0], notes: {} },
+];
+let cur = 1; const G = (id) => A.find((x) => x.id === +id), others = (x) => ['nina', 'sam'].filter((w) => x[w]), diff = (x, i) => new Set(['me', ...others(x)].map((w) => x[w][i])).size > 1, diffs = (x) => Q.filter((_, i) => diff(x, i)).length, open = (x) => Q.filter((_, i) => diff(x, i) && x.final?.[i] === undefined).length;
+const s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function list() {
+  const todo = A.filter((x) => !x.me), odd = A.filter((x) => x.me && open(x)), rest = A.filter((x) => x.me && !open(x)), done = A.length - todo.length;
+  const row = (t) => (x) => `<li><button class="row" type="button" data-id="${x.id}" aria-current="${x.id === cur}"><b>${esc(x.q)}</b><small>${t(x)}</small></button></li>`, part = (t, l, f) => (l.length ? `<h2>${t} <span>${l.length}</span></h2><ul class="plain">${l.map(row(f)).join('')}</ul>` : '');
+  el('list').innerHTML = part('To mark', todo, (x) => (x.draft?.some((v) => v !== undefined) ? 'Started' : x.when.replace(/^(...)\w* (\d+ ...).*/, '$1 $2'))) + part('Marks differ', odd, (x) => s(open(x), 'difference')) + part('Done', rest, (x) => (others(x).length < 2 ? 'Waiting for Sam' : diffs(x) ? 'Settled together' : 'All three the same'));
+  const both = A.filter((x) => x.me), same = both.reduce((n, x) => n + Q.length - diffs({ ...x, me: x.old ?? x.me }), 0); // counted with the first marks, before anybody saw the others
+  el('figs').innerHTML = [['Marked by you', done, `of ${A.length}`], ['To settle', odd.length, ''], ['Same marks', both.length ? `${Math.round(same / both.length / Q.length * 100)}%` : '–', '']].map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b} <small>${c}</small></dd></div>`).join('');
+}
+const seg = (label, i, value, kind) => `<span class="ui-segment" role="group" aria-label="${label}" data-${kind}="${i}">${Q[i][1].map((v, n) => `<button type="button" value="${n}" aria-pressed="${value === n}">${v}</button>`).join('')}</span>`;
+function draw(focus) {
+  const x = G(cur), o = others(x), miss = ['nina', 'sam'].filter((w) => !x[w]); list(); x.draft ??= [];
+  el('in').innerHTML = `<section class="sec"><h3>A visitor asked</h3><h2>${esc(x.q)}</h2><p class="sm mute">${x.when}</p></section><section class="sec"><h3>The chatbot answered</h3><p class="bot">${esc(x.a)}</p></section><section class="sec"><h3>The page it read</h3><div class="src"><small>${x.src[0]}</small><p>${esc(x.src[1])}</p></div></section>`;
+  if (!x.me) el('marks').innerHTML = `<div class="marks__in"><div><h2 tabindex="-1" id="mh">${x.old ? 'Change your marks' : 'Your marks'}</h2></div>${Q.map(([q], i) => `<div class="q" data-q="${i}"><span>${q}</span>${seg(q, i, x.draft[i], 'i')}</div>`).join('')}<div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(x.note ?? '')}</textarea></div>${x.old ? '' : `<div class="shut">${icon('lock')}<p><b>${o.map(first).join(' and ')} ${o.length > 1 ? 'have' : 'has'} marked this.</b><br><span class="mute">You see their marks when yours are in.</span></p></div>`}<p class="ui-error" id="err" role="alert" hidden>${icon('alert', 'sm')}<span></span></p></div><div class="marks__foot"><button class="ui-btn ui-btn--primary" type="button" data-do="in">${x.old ? 'Save my marks' : 'Hand in my marks'}</button>${x.old ? '<button class="ui-btn" type="button" data-do="keep">Keep the first ones</button>' : ''}</div>`;
+  else {
+    const n = Q.length - diffs(x), cols = ['me', ...o], next = A.find((y) => !y.me), most = (i) => { const c = cols.map((w) => x[w][i]); return c.find((v) => c.filter((u) => u === v).length > 1); };
+    el('marks').innerHTML = `<div class="marks__in"><div><h2 tabindex="-1" id="mh">${n === Q.length ? (o.length > 1 ? 'All three of you say the same' : `You and ${first(o[0])} say the same`) : `${n} of ${Q.length} marks are the same`}</h2>${miss.length ? `<p class="sm mute">${first(miss[0])} has not marked it yet. His marks show here when they are in.</p>` : ''}</div>
+      <table class="cmp"><thead><tr>${cols.map((w) => `<th scope="col">${first(w)}</th>`).join('')}</tr></thead>${Q.map(([q, v], i) => { const d = diff(x, i), m = most(i), f = x.final?.[i]; return `<tbody class="${d ? 'is-diff' : ''}"><tr class="what"><th colspan="${cols.length}" scope="rowgroup">${q}<small>${d ? (f === undefined ? 'Differs' : `Settled: ${v[f]}`) : 'Same'}</small></th></tr><tr>${cols.map((w) => `<td><span class="v${d && x[w][i] !== m ? ' is-odd' : ''}">${w === 'me' && x.old && x.old[i] !== x.me[i] ? `<small>${v[x.old[i]]}</small>` : ''}${v[x[w][i]]}</span></td>`).join('')}</tr>${d ? `<tr><td class="count" colspan="${cols.length}"><span>What counts?</span>${seg(`What counts: ${q}`, i, f, 'f')}</td></tr>` : ''}</tbody>`; }).join('')}</table>
+      ${cols.some((w) => (w === 'me' ? x.note : x.notes[w])) ? `<ul class="says" aria-label="Notes">${cols.filter((w) => (w === 'me' ? x.note : x.notes[w])).map((w) => `<li>${face(w)}<span><small>${first(w)}</small>${esc(w === 'me' ? x.note : x.notes[w])}</span></li>`).join('')}</ul>` : ''}</div>
+      <div class="marks__foot">${next ? '<button class="ui-btn ui-btn--primary" type="button" data-do="next">Next answer</button>' : ''}<button class="ui-btn" type="button" data-do="change">Change my marks</button></div>`;
+  }
+  if (focus) $('#mh').focus({ preventScroll: true });
+}
+const go = (id) => { cur = +id; el('main').dataset.show = 'one'; draw(true); for (const q of ['.one', '.marks__in', '#main']) $(q).scrollTop = 0; };
+function hand() {
+  const x = G(cur), gap = Q.findIndex((_, i) => x.draft[i] === undefined); if (gap >= 0) { $$('.q').forEach((q, i) => q.classList.toggle('is-bad', x.draft[i] === undefined)); el('err').hidden = false; $('#err span').textContent = `Still open: ${Q.filter((_, i) => x.draft[i] === undefined).map(([q]) => q).join(' ')}`; $(`.q[data-q="${gap}"] button`).focus(); return; }
+  x.me = [...x.draft]; draw(true); ui.settle($('.marks__foot')); if (el('main').dataset.show === 'one' && matchMedia('(max-width: 980px)').matches) el('marks').scrollIntoView({ block: 'start' }); ui.say(`Your marks are in. ${s(diffs(x), 'difference')}`);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, x = G(cur); if (d.id) return go(d.id);
+  if (d.do === 'in') hand(); if (d.do === 'next') go(A.find((y) => !y.me).id);
+  if (d.do === 'change') { x.old ??= [...x.me]; x.draft = [...x.me]; x.now = x.me; x.me = null; draw(true); } if (d.do === 'keep') { x.me = x.now; draw(true); }
+  if (b.id === 'back') { el('main').dataset.show = 'list'; $('.row[aria-current="true"]').focus(); }
+});
+document.addEventListener('ui:change', (e) => {
+  const g = e.target.closest('[data-i], [data-f]'); if (!g) return; const x = G(cur), v = +e.detail.value;
+  if (g.dataset.i) { x.draft[g.dataset.i] = v; g.closest('.q').classList.remove('is-bad'); el('err').hidden = true; list(); } else { (x.final ??= {})[g.dataset.f] = v; draw(); $(`[data-f="${g.dataset.f}"] [aria-pressed="true"]`).focus({ preventScroll: true }); if (!open(x)) ui.say('Settled'); }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'note') G(cur).note = e.target.value; });
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && !G(cur).me) { e.preventDefault(); hand(); } });
+el('list').addEventListener('keydown', (e) => { const l = $$('.row'), i = l.indexOf(document.activeElement); if (i < 0 || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); l[Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); });
+const S = ui.state; if (S !== 'default') el('main').dataset.show = 'one';
+if (S === 'started') G(1).draft = [2]; if (S === 'handed-in') { cur = 2; G(2).me = [0, 0, 0]; } if (S === 'the-same') { G(1).me = [2, 1, 2]; }
+if (S === 'changed') { cur = 2; G(2).old = [0, 0, 0]; G(2).me = [1, 0, 1]; G(2).final = { 0: 1 }; } if (S === 'one-missing') { cur = 4; G(4).me = [0, 0, 0]; }
+if (S === 'all-marked') { A.forEach((x) => { x.me ??= [...x.nina]; }); cur = 2; el('main').dataset.show = 'list'; }
+draw();
+</script>
+</body>
+</html>

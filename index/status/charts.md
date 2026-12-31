@@ -26,7 +26,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Area chart `area-chart` | component | 60 | built | `trend-charts` | 0 of 2 | A line with the space below it filled, for amounts that add up |
 | Chart as table `chart-as-table` | component | 60 | built | `chart-cards` | 2 of 4 | The same numbers as rows, for reading, copying and screen readers |
 | Grouped bar chart `grouped-bar-chart` | component | 60 | reviewed | `bar-share-charts` | 1 of 3 | Two or three series side by side in each group |
-| Range buttons on a chart `range-buttons-on-a-chart` | element | 60 | built | `trend-charts` | 1 of 4 | Jump to common spans: day, week, month, year, all |
+| Range buttons on a chart `range-buttons-on-a-chart` | element | 60 | built | `trend-charts` | 2 of 4 | Jump to common spans: day, week, month, year, all |
 | Chart export `chart-export` | element | 58 | built | `chart-cards` | 5 of 5 | Save a chart as picture or data |
 | Dashboard visual designs `dashboard-visual-designs` | page | 58 | built | `dashboard-designs` | 6 of 6 | Whole looks for a dashboard, to choose a style from |
 | Goal line on a chart `goal-line-on-a-chart` | element | 58 | built | `chart-legends-tooltips` | 2 of 4 | A line for target, limit or average to read the data against |

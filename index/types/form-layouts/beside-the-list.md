@@ -3,7 +3,7 @@
 
 The form opens in a panel on the right while the list stays in view.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts.md
 Rebuild it with the product's own components. 
 
 - Best for: Working through records: filling gaps, checking, updating
@@ -86,6 +86,7 @@ The panel covers the whole screen and the list waits behind it. The head keeps "
 - phone: When the change is one decision per record, swipe the rows instead of opening a form. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/two-stage-swipe-triage/)
 - tablet: List and form side by side when held sideways, one at a time when upright. See [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - Equivalent to [Row edit mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+- Equivalent to [Form below the table](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/form-below-the-table.md): Press a row and its form opens under the table, at full width. All columns stay in view.
 
 ## Also consider
 

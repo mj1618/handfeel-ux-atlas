@@ -83,3 +83,4 @@ Two products per row. A bar at the bottom shows the number of pieces and opens t
 - [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md): Let someone add several lines to a quote, invoice, order or bill, with correct totals.
+- Alternative to [Shop window without a checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/goods-without-a-checkout.md) in Shop home pages: All goods with prices, but no basket: keep a few, compare them, ask or come by.

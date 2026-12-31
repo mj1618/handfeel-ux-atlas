@@ -3,7 +3,7 @@
 
 The first lines are there to read; Show more opens the rest below them.
 
-One of 4 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
+One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accordions.md
 Rebuild it with the product's own components. 
 
 - Best for: Texts of unknown length that people skim: descriptions, reviews, comments, notes.

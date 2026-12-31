@@ -3,7 +3,7 @@
 
 Each line has its name and value at its end; press one to turn the others grey.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six named things in one unit: channels, shops, products, teams, plans.

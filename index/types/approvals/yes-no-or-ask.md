@@ -3,7 +3,7 @@
 
 One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Most requests: purchases, leave, discounts, access. Also as the page an email or chat message links to.
@@ -100,8 +100,8 @@ One column: request first, answer card last. As soon as something happened (ques
 - [Approve with conditions](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approve-with-conditions.md): Say “Yes, if”: tick what must be true, and the order goes out by itself once it is.
 - [Actionable notifications](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- Alternative to [Approvals one after another](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/in-a-set-order.md): Numbered steps, one person each. The next one can answer only when the one before has said yes.
 - Alternative to [Allow once or always](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/allow-once-or-always.md) in AI approvals and permissions: A small question in the chat: allow this action once, always, or not at all.
-- Alternative to [Waiting for approval banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md): A box on top of the record says who must approve and since when, with Remind and Withdraw.
 
 ## Tested by agents, not by people
 

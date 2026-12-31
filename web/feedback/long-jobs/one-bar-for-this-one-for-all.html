@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bar for this file, one for all</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .wrap { display: grid; gap: var(--sp-6); width: min(720px, 100%); margin: 0 auto; padding: var(--sp-8) var(--sp-4) var(--sp-10); } .wrap > * { min-width: 0; }
+  .job { display: grid; gap: var(--sp-5); padding: var(--sp-5); } .job > * { min-width: 0; } .job [hidden] { display: none; }
+  .job p { margin: 0; text-wrap: pretty; }
+  .job__top { display: flex; align-items: flex-start; gap: var(--sp-2) var(--sp-3); } .job__top > div:first-child { flex: 1; min-width: 0; } .job__top h1 { margin: 0; padding: 4px 0 2px; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); outline: 0; } .job__top p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .job__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--sp-4); font-variant-numeric: tabular-nums; } .line b { font-weight: var(--fw-strong); }
+  .total { display: grid; gap: 8px; } .total .ui-progress { height: 12px; border-radius: 6px; }
+  .one { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-4); align-items: center; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .one .name { min-width: 0; line-height: 20px; overflow-wrap: anywhere; } .one small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .one .ui-progress { grid-column: 1 / -1; }
+  .aside { display: grid; } .aside > div { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .aside small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .aside .is-bad { color: var(--bad); }
+  .files { max-height: 264px; margin: var(--sp-2) 0 0; padding: 0; overflow: auto; list-style: none; border-top: 1px solid var(--line); } .files li { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px; gap: var(--sp-4); padding: 7px 4px 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .files span { overflow-wrap: anywhere; } .files span + span { color: var(--text-muted); } .files span:last-child { text-align: right; } .files .is-now { font-weight: var(--fw-medium); }
+  .fold { justify-self: start; margin: calc(var(--sp-2) * -1) 0 calc(var(--sp-2) * -1) -10px; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: calc(var(--sp-3) * -1); font-size: var(--fs-13); color: var(--text-muted); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-5) var(--sp-4); } .forms figure { display: grid; grid-template-rows: auto 1fr; gap: 6px; margin: 0; min-width: 0; } .forms figcaption { font-size: var(--fs-13); color: var(--text-muted); }
+  .box { display: grid; align-content: start; gap: 8px; padding: var(--sp-3) var(--sp-4); } .box .line { font-size: var(--fs-13); color: var(--text-muted); } .box b { font-weight: var(--fw-medium); } .box .line b { color: var(--text); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .job__top { flex-wrap: wrap; } .job__top > div:first-child { flex-basis: 100%; } .job__acts .ui-btn { min-height: 44px; } .files li { grid-template-columns: minmax(0, 1fr) 84px; } .files li span:nth-child(2) { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="ui-card job" id="job" aria-labelledby="t">
+    <div class="job__top"><div><h1 id="t" tabindex="-1"></h1><p id="where"></p></div><div class="job__acts" id="acts"></div></div>
+    <div class="total" id="total"><div class="line"><b>All files</b><span class="ui-muted" id="left"></span></div><progress class="ui-progress" id="pAll" aria-label="All files"></progress><div class="line"><span id="count"></span></div></div>
+    <div class="one" id="one"><div class="name"><b id="file"></b><small id="size"></small></div><button class="ui-btn" type="button" id="skip">Skip this file</button><progress class="ui-progress" id="pOne" aria-label="This file"></progress></div>
+    <div class="aside" id="aside" hidden></div>
+    <div><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold fold" type="button" id="fold" aria-expanded="false" aria-controls="files"></button><ol class="files" id="files" tabindex="0" aria-label="All 24 files" hidden></ol></div>
+  </section>
+  <div class="try"><span>Try it:</span><button class="ui-btn ui-btn--sm" type="button" id="break">Make this file fail</button><button class="ui-btn ui-btn--sm" type="button" id="again">Start over</button><span>The demo runs about ten times faster than real life.</span></div>
+  <section class="ui-stack" aria-labelledby="f"><h2 class="ui-heading" id="f" style="margin:0">Usual forms</h2>
+    <div class="forms">
+      <figure><figcaption>Small, two bars in a corner panel</figcaption><div class="ui-card box"><div class="line"><b>Uploading 24 files</b><span>5 min left</span></div><progress class="ui-progress ui-progress--thick" max="24" value="9" aria-label="All files, small form"></progress><div class="line"><span>office-tour.mp4</span><span>33%</span></div><progress class="ui-progress" max="100" value="33" aria-label="This file, small form"></progress></div></figure>
+      <figure><figcaption>Steps instead of files</figcaption><div class="ui-card box"><div class="line"><b>Closing the year</b><span>Step 3 of 5</span></div><progress class="ui-progress ui-progress--thick" max="5" value="2.4" aria-label="All steps"></progress><div class="line"><span>Checking invoices</span><span>512 of 1,250</span></div><progress class="ui-progress" max="1250" value="512" aria-label="This step"></progress></div></figure>
+      <figure><figcaption>Size of this file not known</figcaption><div class="ui-card box"><div class="line"><b>Copying 6 folders</b><span>2 of 6 done</span></div><progress class="ui-progress ui-progress--thick" max="6" value="2" aria-label="All folders"></progress><div class="line"><span>Receipts</span><span>318 found so far</span></div><progress class="ui-progress" aria-label="This folder"></progress></div></figure>
+      <figure><figcaption>Only one file: only one bar</figcaption><div class="ui-card box"><div class="line"><b>Uploading price-list-2027.pdf</b></div><progress class="ui-progress ui-progress--thick" max="84" value="52" aria-label="Uploading the price list"></progress><div class="line"><span>52 of 84 MB</span><span>Less than a minute left</span></div></div></figure>
+    </div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* name, size in MB */
+const FILES = [['december-invoices-1.pdf', 48], ['december-invoices-2.pdf', 52], ['price-list-2027.pdf', 84], ['receipts-october.zip', 126], ['receipts-november.zip', 141], ['receipts-december.zip', 118], ['customers.csv', 2], ['suppliers.csv', 1],
+  ['office-tour.mp4', 640], ['harbour-bakery-contract.pdf', 6], ['northside-dental-contract.pdf', 5], ['lakeside-property-management-and-maintenance-services-contract-signed.pdf', 7], ['bellbird-school-contract.pdf', 6], ['bank-statements-2026.zip', 96], ['payslips-december.zip', 38], ['staff-photos.zip', 312], ['logo-files.zip', 74], ['spring-catalogue.pdf', 210], ['training-invoicing.mp4', 455], ['training-bank-feeds.mp4', 388], ['gst-july-to-september.pdf', 3], ['gst-october-to-december.pdf', 3], ['insurance-2027.pdf', 9], ['lease-second-floor.pdf', 12]].map(([name, mb], i) => ({ i, name, mb, got: 0, is: 'wait' }));
+const ALL = FILES.reduce((s, f) => s + f.mb, 0), REAL = 6, FAST = 10;
+let mode = 'running', now = null, quarter = 0;
+const of = (is) => FILES.filter((f) => f.is === is), size = (n) => n < 1 ? '1 MB' : `${Math.round(n)} MB`;
+const settled = () => FILES.reduce((s, f) => s + (['done', 'skip', 'fail'].includes(f.is) ? f.mb : f.got), 0);    // a skipped file is dealt with: the large bar never goes back
+const left = () => { const s = (ALL - settled()) / REAL; return s < 50 ? 'Less than a minute left' : s < 90 ? 'About a minute left' : `About ${Math.round(s / 60)} minutes left`; };
+const queue = () => of('wait').sort((a, b) => (a.last ?? a.i) - (b.last ?? b.i));
+const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+const btn = (act, text, kind = '') => `<button class="ui-btn ${kind}" type="button" data-act="${act}">${text}</button>`;
+
+/* What changes ten times a second */
+function tick() {
+  $('pAll').max = ALL; $('pAll').value = settled();
+  put($('left'), mode === 'paused' ? 'Paused' : left());
+  const n = of('done').length, s = of('skip').length, f = of('fail').length;
+  put($('count'), `${n} of 24 uploaded${s ? `, ${s} skipped` : ''}${f ? `, ${f} failed` : ''}`);
+  if (now) { $('pOne').max = now.mb; $('pOne').value = now.got; put($('size'), `${size(now.got)} of ${size(now.mb)}`); }
+}
+/* What changes when a file ends or something is pressed */
+function draw() {
+  const n = of('done').length, s = of('skip').length, f = of('fail').length, open = 24 - n, end = mode === 'done' || mode === 'stopped';
+  put($('t'), mode === 'done' ? (open ? `${n} of 24 files uploaded` : 'All 24 files uploaded') : mode === 'stopped' ? `Stopped after ${n} of 24 files` : mode === 'paused' ? 'Paused' : 'Uploading 24 files');
+  put($('where'), mode === 'done' ? 'In Shared files, December. Finished at 2:36 pm.' : mode === 'stopped' ? `The ${n} uploaded files stay in Shared files, December. The other ${open} are not there.` : 'To Shared files, December. Keep this page open.');
+  const want = mode === 'done' ? btn('open', 'Open the folder', 'ui-btn--primary') : mode === 'stopped' ? btn('rest', `Upload the other ${open}`, 'ui-btn--primary') : btn('pause', mode === 'paused' ? 'Go on' : 'Pause') + btn('stop', 'Stop all');
+  if ($('acts').dataset.is !== want) { const had = $('acts').contains(document.activeElement) && document.activeElement.dataset.act; $('acts').dataset.is = want; $('acts').innerHTML = want; if (had) ($('acts').querySelector(`[data-act="${had}"]`) ?? $('t')).focus({ preventScroll: true }); }
+  $('total').hidden = end; $('one').hidden = end || !now; if (now) put($('file'), now.name);
+  const rows = [...of('fail'), ...of('skip')], a = $('aside'), sig = rows.map((x) => x.i + x.is).join() + mode;
+  if (a.dataset.is !== sig) { const had = a.contains(document.activeElement); a.dataset.is = sig; a.hidden = !rows.length || mode === 'stopped';
+    a.innerHTML = rows.map((x) => `<div>${x.is === 'fail' ? `<span class="is-bad">${ui.icon('x-circle')}</span>` : ui.icon('chevrons-right')}<span>${esc(x.name)}<small>${x.is === 'fail' ? 'Could not be read. Is it open in another program?' : `Skipped, ${size(x.mb)}`}</small></span><button class="ui-btn ui-btn--sm" type="button" data-back="${x.i}" aria-label="${x.is === 'fail' ? 'Try again' : 'Upload after all'}: ${esc(x.name)}">${x.is === 'fail' ? 'Try again' : 'Upload after all'}</button></div>`).join('');
+    if (had) (a.querySelector('button') ?? $('t')).focus({ preventScroll: true }); }
+  $('fold').innerHTML = `${$('files').hidden ? 'Show all files' : 'Hide the files'}${ui.icon($('files').hidden ? 'chevron-down' : 'chevron-up', 'sm')}`;
+  if (!$('files').hidden) $('files').innerHTML = FILES.map((x) => `<li class="${x === now ? 'is-now' : ''}"><span>${esc(x.name)}</span><span>${size(x.mb)}</span><span>${{ done: 'Uploaded', skip: 'Skipped', fail: 'Failed', now: mode === 'paused' ? 'Paused' : mode === 'stopped' ? 'Not sent' : 'Uploading', wait: mode === 'stopped' ? 'Not sent' : 'Waiting' }[x.is]}</span></li>`).join('');
+  $('break').hidden = mode !== 'running'; tick();
+}
+function next() { now = queue()[0] ?? null; if (now) now.is = 'now'; else { mode = 'done'; const lost = 24 - of('done').length; ui.say(lost ? `${24 - lost} of 24 files uploaded, ${lost} not` : 'All 24 files uploaded'); if ($('one').contains(document.activeElement)) { draw(); $('t').focus({ preventScroll: true }); } } draw(); }
+function leave(is) { const f = now; f.is = is; f.got = 0; next(); return f; }
+
+$('skip').onclick = () => { const f = leave('skip'); if (now) ui.settle($('skip')); ui.say(`${f.name} skipped.${now ? ` Now ${now.name}` : ''}`); };        // a second press would skip the next file too
+$('break').onclick = () => { const f = leave('fail'); ui.say(`${f.name} could not be read. The others go on.`); };
+$('fold').onclick = () => { $('files').hidden = !$('files').hidden; $('fold').setAttribute('aria-expanded', !$('files').hidden); draw(); if (now) $('files').scrollTop = Math.max(0, (now.i - 2) * 35); };
+$('aside').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (!b) return; const f = FILES[b.dataset.back]; f.is = 'wait'; f.last = 100 + Math.max(0, ...FILES.map((x) => (x.last ?? 99) - 99)); if (mode === 'done') { mode = 'running'; next(); } else draw(); ui.settle($('aside')); ui.say(`${f.name} comes at the end`); });
+$('acts').addEventListener('click', (e) => { const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  if (act === 'pause') { mode = mode === 'paused' ? 'running' : 'paused'; draw(); }
+  if (act === 'stop') { if (now) { now.is = 'wait'; now.got = 0; now = null; } mode = 'stopped'; draw(); $('t').focus({ preventScroll: true }); ui.settle($('acts')); }
+  if (act === 'rest') { mode = 'running'; for (const f of FILES) if (['skip', 'fail'].includes(f.is)) f.is = 'wait'; next(); $('t').focus({ preventScroll: true }); ui.settle($('acts')); }
+  if (act === 'open') ui.toast('Opens Shared files, December'); });
+function begin(n, got = 0) { for (const f of FILES) { f.is = f.i < n ? 'done' : 'wait'; f.got = 0; delete f.last; } mode = 'running'; now = null; if (n < 24) { next(); now.got = got; } quarter = Math.floor(settled() / ALL * 4); }
+$('again').onclick = () => { begin(0); draw(); $('t').focus({ preventScroll: true }); };
+
+let then = performance.now();
+setInterval(() => { const at = performance.now(), dt = Math.min(at - then, 1000) / 1000; then = at; if (hf.paused || mode !== 'running' || !now) return;
+  now.got = Math.min(now.mb, now.got + dt * REAL * FAST);
+  if (now.got >= now.mb) { now.is = 'done'; next(); } else tick();
+  const q = Math.floor(settled() / ALL * 4); if (q > quarter && mode === 'running') { quarter = q; ui.say(`${of('done').length} of 24 files uploaded. ${left()}.`); }
+}, 100);
+
+function state(s) {
+  begin(8, 212);
+  if (s === 'skipped') { leave('skip'); while (now && now.i < 15) { now.is = 'done'; next(); } now.got = 96; }
+  if (s === 'one-failed') { while (now.i < 13) { now.is = 'done'; next(); } leave('fail'); now.got = 11; }
+  if (s === 'paused') mode = 'paused';
+  if (s === 'stopped') { now.is = 'wait'; now.got = 0; now = null; mode = 'stopped'; }
+  if (s === 'done') { leave('skip'); while (now) { now.is = 'done'; next(); } }
+  quarter = Math.floor(settled() / ALL * 4); draw();
+}
+state(ui.state);
+</script>
+</body>
+</html>

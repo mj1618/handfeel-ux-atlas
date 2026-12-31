@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run in background</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .ui-pagehead__title h1 { outline: 0; }
+  .ui-main { display: flex; flex-direction: column; min-height: 100dvh; } .ui-main > .ui-page { flex: 1; width: 100%; }
+  .bar { display: none; }
+  /* The job in front */
+  #front { width: min(480px, calc(100vw - 32px)); } #front h2 { outline: 0; } #front .ui-dialog__body { display: grid; gap: var(--sp-4); } #front p { margin: 0; text-wrap: pretty; } .meter { display: grid; gap: 8px; }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--sp-4); font-variant-numeric: tabular-nums; } .line b { font-weight: var(--fw-strong); }
+  .bad { color: var(--bad); } .good { color: var(--good); }
+  /* The jobs behind, at the bottom of every page */
+  .dock { position: sticky; bottom: 0; z-index: 4; border-top: 1px solid var(--line-press); background: var(--surface); } .dock[hidden] { display: none; }
+  .dock__head { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 40px; padding: 0 var(--sp-8); border: 0; background: var(--surface-2); color: inherit; font: inherit; text-align: left; cursor: pointer; } .dock__head b { font-weight: var(--fw-strong); outline: 0; } .dock__head span { flex: 1; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .dock ul { max-height: 40dvh; margin: 0; padding: 0; overflow: auto; list-style: none; }
+  .job { display: grid; grid-template-columns: 20px minmax(0, 1.1fr) minmax(0, .7fr) minmax(0, 1.4fr) 152px; gap: 4px var(--sp-4); align-items: center; min-height: 48px; padding: 4px var(--sp-8); border-top: 1px solid var(--line); } .job > * { min-width: 0; } .job:hover { background: var(--wash-1); } .job b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .job small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .job__acts { display: flex; justify-content: flex-end; gap: 4px; } .job > .mk { display: flex; color: var(--text-muted); } .job > .mk.good { color: var(--good); } .job > .mk.bad { color: var(--bad); }
+  @media (max-width: 859px) { .bar { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 0 var(--sp-3); border-bottom: 1px solid var(--line); } }
+  @media (max-width: 760px) { .dock__head { padding: 0 var(--sp-4); min-height: 48px; } .job { grid-template-columns: 20px minmax(0, 1fr); padding: 10px var(--sp-4); gap: 4px var(--sp-3); } .job > * { grid-column: 2; } .job > .mk { grid-column: 1; grid-row: 1; } .job__acts { justify-content: flex-start; margin-left: -10px; } .job .ui-btn { min-height: 44px; } main .ui-pagehead .ui-btn { min-height: 44px; } #front .ui-dialog__foot { flex-wrap: wrap; } #front .ui-dialog__foot .ui-btn { flex: 1 1 auto; min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar"><button class="ui-switcher" type="button"><span class="ui-avatar ui-avatar--square ui-avatar--mark">P</span><span class="ui-switcher__text"><b>Pell and Rowe</b></span></button><nav aria-label="Main"><ul class="ui-nav" id="nav"></ul></nav></aside>
+  <main class="ui-main">
+    <div class="bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-dialog="menu" aria-label="Menu"><i data-ui-icon="menu"></i></button><b>Pell and Rowe</b></div>
+    <div class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="act"></button></div></header><div class="ui-tablewrap" id="table"></div></div>
+    <section class="dock" id="dock" data-ui-foot aria-label="Background jobs" hidden><button class="dock__head" type="button" id="fold" aria-expanded="true" aria-controls="jobs"><b>Background jobs</b><span id="sum"></span><i id="foldi"></i></button><ul id="jobs"></ul></section>
+  </main>
+</div>
+<dialog class="ui-dialog" id="front" aria-labelledby="ft"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ft" tabindex="-1"></h2></div><div class="ui-dialog__body" id="fb"></div><div class="ui-dialog__foot" id="ff"></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="Menu"><div class="ui-dialog__body"><ul class="ui-nav" id="nav2"></ul></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (n) => Math.floor(n).toLocaleString('en-AU');
+/* The same pages and jobs as in the background task tray */
+const PAGES = {
+  invoices: { t: 'Invoices', i: 'receipt', act: 'Send December invoices', job: 'send', head: ['Customer', 'Status', 'Amount'], rows: [['Harbour Bakery', 'INV-3046', 'Draft', 420], ['Northside Dental', 'INV-3112', 'Draft', 2150.75], ['Lakeside Property Management and Maintenance Services', 'INV-3187', 'Draft', 4290], ['Bellbird Primary School', 'INV-3391', 'Draft', 1920], ['Okafor and Daughters', 'INV-3402', 'Draft', 310], ['Corner Street Cafe', 'INV-3518', 'Draft', 188.2], ['Marlow Physiotherapy', 'INV-3905', 'Draft', 845], ['Greenway Cleaning', 'INV-3260', 'Draft', 560]] },
+  customers: { t: 'Customers', i: 'users', act: 'Export customers', job: 'export', head: ['Customer', 'Terms', 'Owes'], rows: [['Abbott Street Florist', 'Since 2021', '14 days', 148], ['Acacia Aged Care', 'Since 2019', '30 days', 6120], ['Adeyemi Plumbing', 'Since 2024', '14 days', 905.5], ['Alder and Finch Architects', 'Since 2020', '30 days', 3380], ['Bayside Printing', 'Since 2022', '7 days', 412.35], ['Harbour Bakery', 'Since 2018', '14 days', 420]] },
+  bank: { t: 'Bank', i: 'bank', act: 'Import transactions', job: 'bank', head: ['Transaction', 'Account', 'Amount'], rows: [['Harbour Bakery', '27 Dec', 'Business account', 420], ['Card payments', '27 Dec', 'Business account', 1204], ['City Power', '26 Dec', 'Business account', -318.4], ['Office rent', '24 Dec', 'Business account', -2600], ['Rosewood Accounting', '24 Dec', 'Business account', 1150]] } };
+const JOBS = {
+  send: { name: 'Sending December invoices', done: 'December invoices sent', page: 'invoices', total: 1250, verb: 'sent', real: 4, link: 'See them' },
+  bank: { name: 'Importing bank transactions', done: 'Bank transactions imported', page: 'bank', total: 4800, verb: 'imported', real: 20, link: 'See them' },
+  export: { name: 'Exporting customers', done: 'Customers exported', page: 'customers', total: 2140, verb: 'exported', real: 10, link: 'Download' } };
+const FAST = 8, MOST = 2, narrow = matchMedia('(max-width: 760px)'); let page = 'invoices', jobs = [], id = 0, front = null, always = false, sentAll = false;
+const running = () => jobs.filter((j) => j.state === 'running'), behind = () => jobs.filter((j) => j !== front);
+const left = (j) => { const s = (j.total - j.n) / j.real; return s < 50 ? 'Less than a minute left' : s < 90 ? 'About a minute left' : `About ${Math.round(s / 60)} minutes left`; };
+const add = (kind, more = {}) => { const j = { id: ++id, kind, ...JOBS[kind], n: 0, state: running().length < MOST ? 'running' : 'waiting', ...more }; jobs.push(j); return j; };
+const say = (j) => ({ running: `${num(j.n)} of ${num(j.total)} ${j.verb}`, waiting: 'Starts when another job is done', done: `${num(j.total)} ${j.verb}, finished at 2:36 pm`, stopped: `Stopped: ${num(j.n)} ${j.verb}, ${num(j.total - Math.floor(j.n))} not`, failed: `Stopped at ${num(j.n)} of ${num(j.total)}: the bank did not answer` })[j.state];
+const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+const btn = (act, text, kind, label) => `<button class="ui-btn ${kind}" type="button" data-act="${act}"${label ? ` aria-label="${esc(`${text}: ${label}`)}"` : ''}>${text}</button>`;
+const rest = (j) => j.kind === 'send' ? `Send the other ${num(j.total - Math.floor(j.n))}` : j.state === 'failed' ? 'Try again' : 'Go on';
+
+function drawFront() {
+  const j = front; if (!j) return; const run = j.state === 'running', wait = j.state === 'waiting';
+  $('ft').textContent = j.state === 'done' ? j.done : j.name;
+  $('fb').innerHTML = `${run || wait ? `<div class="meter"><progress class="ui-progress ui-progress--thick" id="fp" max="${j.total}" value="${j.n}" aria-label="${esc(j.name)}"></progress><div class="line"><span id="fn">${say(j)}</span><span class="ui-muted" id="fl">${run ? left(j) : ''}</span></div></div><p class="ui-muted">Keep this open to watch, or carry on working. It goes on in the background until it is done.</p><label class="ui-choice"><input class="ui-check" type="checkbox" id="always" ${always ? 'checked' : ''}><span>Start in the background next time</span></label>` : `<p>${j.state === 'done' ? `<span class="good" aria-hidden="true" style="display:inline-block;vertical-align:-4px;margin-right:6px">${ui.icon('check-circle')}</span>` : ''}${say(j)}.</p>`}`;
+  $('ff').innerHTML = run || wait ? btn('stop', 'Stop', 'is-start') + btn('back', 'Run in background', 'ui-btn--primary') : j.state === 'done' ? btn('close', 'Close', '') + btn('open', j.link, 'ui-btn--primary') : btn('close', 'Close', '') + btn('rest', rest(j), 'ui-btn--primary');
+}
+function drawDock() {
+  const l = behind(), had = $('jobs').contains(document.activeElement) ? [document.activeElement.closest('li').dataset.id, document.activeElement.dataset.act] : null; $('dock').hidden = !l.length;
+  $('jobs').innerHTML = l.map((j) => { const small = (a, t) => btn(a, t, 'ui-btn--ghost ui-btn--sm', j.state === 'done' ? j.done : j.name), mk = { done: ['good', 'check-circle'], failed: ['bad', 'x-circle'], waiting: ['', 'clock'], stopped: ['', 'stop'] }[j.state] ?? ['', PAGES[j.page].i];
+    return `<li class="job" data-id="${j.id}"><span class="mk ${mk[0]}">${ui.icon(mk[1])}</span><b>${esc(j.state === 'done' ? j.done : j.name)}</b>${j.state === 'running' ? `<progress class="ui-progress" max="${j.total}" value="${j.n}" aria-label="${esc(j.name)}"></progress><small data-line>${line(j)}</small>` : `<small style="grid-column-end:span ${narrow.matches ? 1 : 2}">${say(j)}</small>`}<span class="job__acts">${{ running: small('show', 'Show') + small('stop', 'Stop'), waiting: small('drop', 'Cancel'), done: small('open', j.link) + small('drop', 'Clear'), stopped: small('rest', 'Go on') + small('drop', 'Clear'), failed: small('rest', 'Try again') + small('drop', 'Clear') }[j.state]}</span></li>`; }).join('');
+  if (had) ($('jobs').querySelector(`[data-id="${had[0]}"] [data-act="${had[1]}"]`) ?? $('jobs').querySelector(`[data-id="${had[0]}"] button`) ?? (l.length ? $('fold') : $('h'))).focus({ preventScroll: true });
+  sum();
+}
+const line = (j) => `${say(j)}, ${left(j).toLowerCase()}`;
+function sum() { const l = behind(), n = (s) => l.filter((j) => j.state === s).length; put($('sum'), [[n('failed'), 'failed'], [n('running'), 'running'], [n('waiting'), 'waiting'], [n('stopped'), 'stopped'], [n('done'), 'finished']].filter(([x]) => x).map(([x, w]) => `${x} ${w}`).join(', ')); }
+function fold(open) { $('fold').setAttribute('aria-expanded', open); $('jobs').hidden = !open; $('foldi').innerHTML = ui.icon(open ? 'chevron-down' : 'chevron-up', 'sm'); }
+function go(to, focus) {
+  page = to; const p = PAGES[page]; $('h').textContent = p.t;
+  for (const n of ['nav', 'nav2']) $(n).innerHTML = Object.entries(PAGES).map(([k, x]) => `<li><a class="ui-nav__item" href="#${k}" data-page="${k}" ${k === page ? 'aria-current="page"' : ''}>${ui.icon(x.i)}<span>${x.t}</span></a></li>`).join('');
+  $('table').innerHTML = `<table class="ui-table ui-table--reflow"><thead><tr><th>${p.head[0]}</th><th>${p.head[1]}</th><th class="is-num">${p.head[2]}</th></tr></thead><tbody>${p.rows.map(([a, b, c, d]) => `<tr><td data-m="title"><span class="ui-two"><span>${esc(a)}</span><small>${b}</small></span></td><td data-m="status">${c === 'Draft' && sentAll ? 'Sent' : c}</td><td class="is-num" data-m="end">${ui.money(d)}</td></tr>`).join('')}</tbody></table>`;
+  button(); if (focus) $('h').focus({ preventScroll: true });
+}
+const mine = () => jobs.find((j) => j.page === page && j.state !== 'done');
+function button() { const j = mine(), a = $('act'); a.hidden = page === 'invoices' && sentAll; a.classList.toggle('ui-btn--primary', !j); put(a, !j ? PAGES[page].act : ['running', 'waiting'].includes(j.state) ? 'Show progress' : rest(j)); }
+function draw() { drawFront(); drawDock(); button(); }
+/* In front, and to the back */
+function bring(j) { front = j; draw(); if (!$('front').open) ui.open('front'); $('ff').querySelector('.ui-btn--primary').focus({ focusVisible: false }); ui.settle($('ff')); }
+function send(quiet) { const j = front; front = null; if ($('dock').hidden) fold(!narrow.matches); const d = $('front'), to = () => { ui.close('front'); draw(); (quiet ? $('h') : $('jobs').hidden ? $('fold') : $('jobs').querySelector(`[data-id="${j.id}"] button`)).focus({ preventScroll: true, focusVisible: false }); if (!quiet) ui.say(`${j.name} goes on in the background`); ui.settle($('dock')); };
+  if (quiet || !d.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return to();
+  drawDock(); const a = d.getBoundingClientRect(), b = ($('jobs').hidden ? $('fold') : $('jobs').querySelector(`[data-id="${j.id}"]`)).getBoundingClientRect();   // it shrinks into its row, so nobody has to look for it
+  d.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px, ${b.top + b.height / 2 - a.top - a.height / 2}px) scale(.5, .12)`, opacity: .2 }], { duration: 220, easing: 'ease-in' }).finished.then(to); }
+function next() { const w = jobs.find((j) => j.state === 'waiting'); if (w && running().length < MOST) w.state = 'running'; }
+function act(what, j) {
+  if (what === 'back') return send();
+  if (what === 'show') return bring(j);
+  if (what === 'stop') { j.state = 'stopped'; next(); draw(); ui.say(say(j)); if (j === front) { $('ft').focus({ preventScroll: true }); ui.settle($('ff')); } else ui.settle($('dock')); }
+  if (what === 'rest') { j.state = running().length < MOST ? 'running' : 'waiting'; draw(); if (j === front) { $('ft').focus({ preventScroll: true }); ui.settle($('ff')); } else ui.settle($('dock')); }
+  if (what === 'drop') { jobs = jobs.filter((x) => x !== j); draw(); ui.settle($('dock')); }
+  if (what === 'close') { if (j.state === 'done') jobs = jobs.filter((x) => x !== j); send(true); }
+  if (what === 'open') { jobs = jobs.filter((x) => x !== j); if (j === front) send(true); else drawDock(); if (j.kind === 'export') ui.toast('customers.csv downloaded', { kind: 'good' }); else go(j.page, true); }
+}
+function finish(j) { j.state = 'done'; j.n = j.total; next(); if (j.kind === 'send') { sentAll = true; if (page === 'invoices') go(page); } const f = j === front; draw(); if (f) { $('ft').focus({ preventScroll: true }); ui.settle($('ff')); ui.say(j.done); } else ui.toast(j.done, { kind: 'good', action: j.link, onAction: () => { if (jobs.includes(j)) act('open', j); } }); }
+$('ff').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && front) act(b.dataset.act, front); });
+$('jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act, jobs.find((j) => j.id === +b.closest('li').dataset.id)); });
+$('fb').addEventListener('change', (e) => { if (e.target.id === 'always') always = e.target.checked; });
+/* Escape and a press outside never stop a job: they send it to the back */
+const away = (e) => { e.preventDefault(); if (front) act(['running', 'waiting'].includes(front.state) ? 'back' : 'close', front); };
+$('front').addEventListener('cancel', away); $('front').addEventListener('ui:dismiss', away);
+$('fold').onclick = () => fold($('jobs').hidden);
+$('act').onclick = () => { const j = mine(); if (j) { if (['stopped', 'failed'].includes(j.state)) act('rest', j); return bring(j); } const n = add(PAGES[page].job); if (always) { if ($('dock').hidden) fold(!narrow.matches); draw(); ui.toast(n.state === 'waiting' ? 'Added to the background jobs. It starts when another one is done.' : 'Started in the background.', { action: 'Show', onAction: () => { if (jobs.includes(n)) bring(n); } }); } else bring(n); };
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-page]'); if (!a) return; e.preventDefault(); if ($('menu').open) ui.close('menu'); go(a.dataset.page, true); });
+
+let then = performance.now();
+setInterval(() => { const at = performance.now(), dt = Math.min(at - then, 1000) / 1000; then = at; if (hf.paused) return;
+  for (const j of running()) { j.n += dt * j.real * FAST; if (j.n >= j.total) { finish(j); continue; }
+    if (j === front) { $('fp').value = j.n; put($('fn'), say(j)); put($('fl'), left(j)); } else { const r = $('jobs').querySelector(`[data-id="${j.id}"]`); if (r) { r.querySelector('progress').value = j.n; put(r.querySelector('[data-line]'), line(j)); } } }
+}, 200);
+
+const s = ui.state;
+if (s === 'in-the-background') { add('send', { n: 546 }); page = 'customers'; }
+else if (s === 'several') { add('send', { n: 546 }); add('bank', { n: 1310 }); add('export'); page = 'customers'; }
+else if (s === 'finished') { add('send', { n: 1250, state: 'done' }); add('bank', { n: 1310 }); sentAll = true; page = 'customers'; }
+else if (s === 'failed') { add('bank', { n: 2310, state: 'failed' }); add('send', { n: 546 }); page = 'customers'; }
+else if (s !== 'start') front = add('send', { n: 340 });
+fold(!narrow.matches || s === 'failed'); go(page); draw();
+if (front) addEventListener('load', () => setTimeout(() => bring(front), 30));
+</script>
+</body>
+</html>

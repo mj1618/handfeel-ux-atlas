@@ -3,8 +3,8 @@
 
 Let someone enter a number, an amount of money or a range.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: number-fields/split-to-100, number-fields/measure-with-its-unit, number-fields/slider-with-marked-steps, number-fields/tally-counter.
-13 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field, dual range slider, dollar or percent toggle, guest picker, passenger selector, travellers and rooms, party size, occupancy picker, measurement field, unit input, input with unit selector, number with unit, unit converter field, metric and imperial, height input, weight input, feet and inches, dimensions field, length width height, stepped slider, slider with stops, snap slider, discrete slider, slider with marks, range slider with ticks, tick slider, percent split, allocation input, must total 100, split evenly, budget split, tally counter, tally, clicker counter, people counter, click counter, count up button, headcount.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: number-fields/split-to-100, number-fields/measure-with-its-unit, number-fields/slider-with-marked-steps, number-fields/drag-the-whole-span, number-fields/tally-counter.
+14 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: stepper, currency input, money input, quantity picker, range slider, spinner, spinbutton, percentage field, price filter, numeric input, preset amounts, calculator field, dual range slider, dollar or percent toggle, guest picker, passenger selector, travellers and rooms, party size, occupancy picker, measurement field, unit input, input with unit selector, number with unit, unit converter field, metric and imperial, height input, weight input, feet and inches, dimensions field, length width height, stepped slider, slider with stops, snap slider, discrete slider, slider with marks, range slider with ticks, tick slider, percent split, allocation input, must total 100, split evenly, budget split, tally counter, tally, clicker counter, people counter, click counter, count up button, headcount, draggable range, drag range slider, fixed length range, time window slider, sliding window, move the whole range.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are three to seven steps in order, and each changes a price or a size: **Slider with stops** (`slider-with-marked-steps`). Every step is in view with its place in the order, and nobody lands on an odd value.
 - If one whole is divided over several rows, such as a cost over departments: **Percentages that add up to 100** (`split-to-100`). The line says what is left, and one press gives it to the last row.
 - If people count things as they happen: visitors at a door, cartons, faults: **Tally counter** (`tally-counter`). One press for each, without looking down. Nobody keeps a number in their head and types it at the end.
+- If a stretch of a known length has to find its place, such as two hours in a day: **Range slider you can drag whole** (`drag-the-whole-span`). One drag moves both ends together, and the length stays as it was
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Percentages that add up to 100 | Yes, one per row | Yes, counts as zero | With sliders or Split evenly | Yes, money and what is left | Money under the name | Medium: rounding to the cent |
 | Measurement with its unit | Yes, in any unit | Yes | No | Yes, in the other system | Decimal keypad, unit menu | Medium: spellings and rounding |
 | Slider with stops | Only the marked ones | No | Yes, fully | Yes, while dragging | Good, labels can be pressed | Low |
+| Range slider you can drag whole | By steps only | No | Yes, all of it | Yes, while dragging | Good, wide block to grab | Medium: three handles, edges |
 | Calculator field | Yes, and it adds up | Yes | No | Yes, while typing | Needs extra keys | Medium: a small parser |
 | Tally counter | Yes, press by press | No, starts at zero | Yes, all of it | Yes, against the limit | Best there: one big button | Low |
 
@@ -98,12 +100,17 @@ A number with a unit menu that converts. Or type 5 ft 3 and get 160 cm. Best for
 Drag along a line with marked values; the handle settles on a mark. Best for: A few steps in a clear order, with a result to compare: plan sizes, storage, priority, zoom, text size. Avoid when: People know the exact number, or the choices have no order. With two or three choices show buttons.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/slider-with-marked-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/slider-with-marked-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/slider-with-marked-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/slider-with-marked-steps.html)
 
-### 12. Calculator field (`sums-in-the-field`)
+### 12. Range slider you can drag whole (`drag-the-whole-span`)
+
+Drag the block and both ends move together; the length stays the same. Best for: A stretch whose length matters more than its place: a delivery window, a visit, opening hours, three months to compare. Avoid when: The two ends have nothing to do with each other, as in a price filter, or people know the exact times (use two time fields).
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/drag-the-whole-span.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/drag-the-whole-span.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/drag-the-whole-span-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/drag-the-whole-span.html)
+
+### 13. Calculator field (`sums-in-the-field`)
 
 Type a sum such as 12*45+20 and the field works it out. Best for: Invoices, expenses and quotes, where people reach for a calculator. Avoid when: Public forms, where a minus or a slash is more likely a typing mistake. In the test: A normal money field until you type a sign, then a calculator that shows its work.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/sums-in-the-field.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/sums-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/sums-in-the-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/sums-in-the-field.html)
 
-### 13. Tally counter (`tally-counter`)
+### 14. Tally counter (`tally-counter`)
 
 One big button that shows the count. Press it once for each thing you see. Best for: Counting while watching: visitors, cartons, cars, faults, animals, votes by hand. Avoid when: The number is already known, or it goes up in tens.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields/tally-counter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/tally-counter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/previews/tally-counter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/number-fields/tally-counter.html)
@@ -133,6 +140,7 @@ One big button that shows the count. Press it once for each thing you see. Best 
 - Shares rounded one by one: three times 33.3% is 99.9%, and a cent of the bill is missing
 - Changing other rows while somebody is still typing in one. Offer the change as a button
 - A slider with stops whose spoken value is the number of the stop, "3", and not "50 people"
+- A range that gets shorter when it is pushed against the end of the scale. It has to stop there and keep its length
 
 ## Test results
 

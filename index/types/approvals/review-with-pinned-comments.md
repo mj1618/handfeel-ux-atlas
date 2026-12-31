@@ -3,7 +3,7 @@
 
 Press a place on the drawing to comment there, then approve that version or request changes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions.
@@ -92,9 +92,9 @@ The document first at full width, then reviewers and comments below it. The two 
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md): Find out who changed what and when, see the old value, and go back if needed.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- Alternative to [Approvals side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/any-order-together.md): Everybody is asked at once and answers in any order. It goes on when enough of them said yes.
 - Alternative to [Pull request conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/conversation-first.md) in Code review pages: Why the change is made, the talk about it, and a box that says what still blocks it.
 - Alternative to [Grading workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen/grading-workspace.md) in Education screens: One student's work beside the criteria. Give points, comment on the words, go to the next.
-- Alternative to [Preview beside the code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/preview-beside-code.md) in Code review pages: Try the changed page on the left; press a part of it to see its code on the right.
 
 ## Tested by agents, not by people
 

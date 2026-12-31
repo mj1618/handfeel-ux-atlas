@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This person or everyone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 760px; margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-14); } @media (max-width: 640px) { .stage { padding: var(--sp-6) var(--sp-4); } }
+  .stage h2, .stage h3, .stage p { margin: 0; } .stage h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .stage h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .muted { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ed { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-4); margin: var(--sp-5) 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .who { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-top: 1px solid var(--line-press); } .who li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 136px; gap: 0 var(--sp-3); align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .who .is-own { font-weight: var(--fw-strong); }
+  .ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); } .ask .ui-choices--list { align-self: start; } .ask .ui-choice { padding: 12px; } .own { margin-top: var(--sp-4); }
+  .chg h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .chg ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-variant-numeric: tabular-nums; } .chg li { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 48px; padding: 4px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .chg li > span:nth-child(2) { flex: 1; min-width: 0; } .chg li > span:last-child { text-align: right; } .chg li.is-no { color: var(--text-muted); } .chg s { display: block; color: var(--text-muted); } .chg b { font-weight: var(--fw-strong); }
+  .ui-dialog__head p { margin: 0; }
+  @media (max-width: 640px) { .ask { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .who li > :last-child { justify-self: end; } .who li { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; } .who .ui-person { grid-column: 1 / -1; } .who .when { padding-left: 40px; } }
+</style>
+</head>
+<body>
+<main class="stage"><h1 class="ui-sr">Change a repeating task that several people have</h1>
+  <h2>Send the weekly report</h2><p class="muted" id="sub"></p>
+  <div class="ed"><div class="ui-field"><label class="ui-label" for="day">Every week on</label><span class="ui-select"><select id="day"></select></span></div><div class="ui-field"><label class="ui-label" for="time">Due by</label><span class="ui-select"><select id="time"></select></span></div><div class="ui-field"><label class="ui-label" for="rem">Reminder</label><span class="ui-select"><select id="rem"><option>1 hour before</option><option>The day before</option><option>None</option></select></span></div></div>
+  <div class="acts"><button class="ui-btn ui-btn--primary" id="save" type="button">Save</button><button class="ui-btn ui-btn--danger-quiet" id="del" type="button">Delete</button><span class="muted" id="msg" role="status" style="align-self:center"></span></div>
+  <h3 style="margin-top:var(--sp-8)" id="wt"></h3><ul class="who" id="who" aria-labelledby="wt"></ul></main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="ask" aria-labelledby="at"><button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button><div class="ui-dialog__head"><div style="flex:1;min-width:0"><h2 class="ui-dialog__title" id="at"></h2><p class="muted" id="as"></p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ask"><div><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="at" id="how"></div><label class="ui-choice own" id="own" hidden><input class="ui-check" type="checkbox" id="ownc"><span class="ui-choice__text"><span id="ownt"></span><span class="muted" id="owns"></span></span></label></div><div class="chg"><h3 id="ct" role="status"></h3><ul id="cl"></ul></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close type="button">Cancel</button><button class="ui-btn ui-btn--primary" id="go" type="button"></button></div></dialog>
+<script>
+const D = ui.date, $ = (id) => document.getElementById(id), HERE = 0; let P, how = 'one', act, was, off = false; /* off: the person whose list this is no longer has the task */
+const TIMES = ['9:00', '10:00', '12:00', '14:00', '15:00', '16:00', '17:00']; $('time').innerHTML = TIMES.map((t) => `<option>${t}</option>`).join(''); $('day').innerHTML = [1, 2, 3, 4, 5].map((d) => `<option value="${d}">${D.DAYS[d]}</option>`).join('');
+/* One task, four people. own: this person's copy was changed alone, so it no longer follows the others */
+const TEAM = { w: 5, t: '16:00', r: '1 hour before' }, fresh = () => [['Priya Raghunathan', 5], ['Malik Osei', 2], ['Imogen Kerr', 1], ['Tomas Arvedson', 4]].map(([n, c], i) => ({ n, c, ...TEAM, own: i === 2, t: i === 2 ? '12:00' : TEAM.t }));
+let team; const first = (p) => p.n.split(' ')[0], pic = (p) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${p.c}">${p.n.split(' ').map((x) => x[0]).join('')}</span>`, people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`, me = () => P[HERE];
+const next = (p) => { const d = D.today(), a = D.addDays(d, (p.w - d.getDay() + 7) % 7); return `${D.DAYS[a.getDay()].slice(0, 3)} ${D.text(a, false)}`; }, when = (p) => `${D.DAYS[p.w]}s, ${p.t}`;
+const want = () => ({ w: +$('day').value, t: $('time').value, r: $('rem').value }), diff = () => { const a = want(), b = me() ?? team; return ['w', 't', 'r'].filter((k) => a[k] !== b[k]); }, reach = () => how === 'one' ? [me()] : P.filter((p) => p === me() || !p.own || $('ownc').checked || act === 'delete');
+const after = (p) => { const w = want(), x = { ...p }; diff().forEach((k) => { x[k] = w[k]; }); return x; };
+function set() { const p = me() ?? team; $('day').value = p.w; $('time').value = p.t; $('rem').value = p.r; }
+function page() {
+  const gone = !P.length || off; $('sub').textContent = !P.length ? 'Nobody has this task any more.' : off ? 'Priya no longer has it. The others keep it.' : `You opened it from ${first(me())}’s list. ${P.length === 1 ? 'Nobody else has it.' : `${P.length} people have it, each does their own.`}`; $('save').disabled = $('del').disabled = gone; $('wt').textContent = !P.length ? '' : `Who has it: ${people(P.length)}`;
+  $('who').innerHTML = P.map((p, i) => `<li><span class="ui-person">${pic(p)}<span class="ui-two"><span>${p.n}</span><small>Next: ${next(p)}</small></span></span><span class="when${p.own ? ' is-own' : ''}">${when(p)}</span>${p.own ? `<button class="ui-btn ui-btn--sm" type="button" data-same="${i}" aria-label="Make ${first(p)} the same as the others again">Same as others</button>` : '<span></span>'}</li>`).join('');
+}
+function ask(a) {
+  act = a; const f = diff(), w = want(), p = me(); $('msg').textContent = ''; if (a === 'save' && !f.length) { $('msg').textContent = 'Nothing has changed.'; return; } if (P.length === 1) { how = 'one'; return run(); }
+  how = 'one'; $('ownc').checked = false; $('at').textContent = a === 'save' ? 'Change it for whom?' : 'Delete it for whom?';
+  $('as').textContent = a === 'save' ? `Send the weekly report: ${f.map((k) => k === 'w' ? `${D.DAYS[p.w]}s to ${D.DAYS[w.w]}s` : k === 't' ? `${p.t} to ${w.t}` : `reminder ${w.r.toLowerCase()}`).join(', ')}` : 'Send the weekly report. What is already done stays on record.';
+  $('how').innerHTML = [['one', `Only ${first(p)}`, a === 'save' ? 'The others keep it as it is' : 'It stays on the other lists'], ['all', `Everyone who has it`, `${people(P.length)}, from the next one on`]].map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${v}"${v === how ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span><span class="muted">${s}</span></span></label>`).join('');
+  list(); ui.open('ask', $(a === 'save' ? 'save' : 'del')); $('how').querySelector('input').focus();
+}
+function list() {
+  const own = P.filter((p) => p.own && p !== me()); $('own').hidden = how === 'one' || !own.length || act === 'delete'; if (own.length) { $('ownt').textContent = `Also ${own.map(first).join(' and ')}, ${own.length === 1 ? when(own[0]) : 'who differ'}`; $('owns').textContent = `${own.length === 1 ? 'This one was' : 'These were'} set apart by hand. We leave ${own.length === 1 ? 'it' : 'them'} alone unless you tick this.`; }
+  const r = reach(), n = r.length, del = act === 'delete'; $('ct').textContent = del ? `${people(n)} ${n === 1 ? 'loses' : 'lose'} it` : `Changes for ${people(n)}`; $('go').textContent = del ? `Delete for ${n === P.length ? `all ${n}` : first(me())}` : how === 'one' ? `Change for ${first(me())}` : `Change for ${people(n)}`; $('go').className = `ui-btn ui-btn--${del ? 'danger' : 'primary'}`;
+  $('cl').innerHTML = P.map((p) => { const on = r.includes(p), x = after(p), f = diff(); return `<li${on ? '' : ' class="is-no"'}>${pic(p)}<span>${p.n}</span><span>${!on ? `stays ${when(p)}` : del ? `<s>${when(p)}</s>` : f.every((k) => k === 'r') ? `${when(p)}<br><b>${x.r}</b>` : `<s>${when(p)}</s><b>${when(x)}</b>`}</span></li>`; }).join('');
+}
+function run() {
+  const r = reach(), n = r.length, mine = first(me()); was = { P, team, off }; const del = act === 'delete';
+  if (del) { P = P.filter((p) => !r.includes(p)); off = true; } else { const w = want(), f = diff(); if (how === 'all') f.forEach((k) => { team = { ...team, [k]: w[k] }; }); P = P.map((p) => r.includes(p) ? after(p) : p); P.forEach((p) => { p.own = ['w', 't', 'r'].some((k) => p[k] !== team[k]); }); if (P.length === 1) { team = { w: P[0].w, t: P[0].t, r: P[0].r }; P[0].own = false; } }
+  ui.close('ask'); if (!off) set(); page(); ui.toast(del ? n > 1 || !P.length ? `Deleted for everyone` : `Deleted for ${mine}. ${P.length} still have it` : n === 1 ? `Changed for ${mine} only` : `Changed for ${people(n)}`, { ms: 10000, action: 'Undo', onAction() { ({ P, team, off } = was); set(); page(); } });
+}
+$('how').addEventListener('change', (e) => { how = e.target.value; list(); }); $('ownc').addEventListener('change', list); $('save').addEventListener('click', () => ask('save')); $('del').addEventListener('click', () => ask('delete')); $('go').addEventListener('click', run);
+$('who').addEventListener('click', (e) => { const b = e.target.closest('[data-same]'); if (!b) return; was = { P, team, off }; const i = +b.dataset.same; P = P.map((p, j) => j === i ? { ...p, ...team, own: false } : p); set(); page(); ($('who').querySelector('[data-same]') ?? $('save')).focus(); ui.toast(`${first(P[i])} has it on ${when(P[i])} again, like the others`, { action: 'Undo', onAction() { ({ P, team, off } = was); set(); page(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; P = fresh(); off = false; team = { ...TEAM }; if (s === 'one-differs') P[0] = { ...P[0], w: 4, own: true }; if (s === 'one-person') P = P.slice(0, 1); set(); page(); ui.close('ask'); if (['before-saving', 'one-differs', 'one-person'].includes(s)) return; if (s !== 'delete') $('day').value = 4; setTimeout(() => { ask(s === 'delete' ? 'delete' : 'save'); if (s === 'everyone') { const l = $('how').querySelector('[value=all]'); l.checked = true; l.focus(); how = 'all'; list(); } }, 60); });
+</script>
+</body>
+</html>

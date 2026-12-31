@@ -3,7 +3,7 @@
 
 Choose a job and get only the records that are ready for it, already ticked.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md
 Rebuild it with the product's own components. 
 
 - Best for: Jobs that come back: invoicing shipped orders, paying bills, sending reminders, printing labels.
@@ -90,6 +90,7 @@ The jobs stay in one row on top. Run choices stand under each other. Each group 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md): Before it runs, it shows which records will go, which will not, and why.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/alike-ones-together.md): Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Order list by next action](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
+- Alternative to [Bulk action that stops at a failed step](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/stopped-at-one-step.md): One press runs four steps. If one fails, it is named, and you carry on from there.
 
 ## Tested by agents, not by people
 

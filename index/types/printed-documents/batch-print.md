@@ -82,6 +82,7 @@ The notes come first, and the question after printing takes their place. Then th
 - phone: Tick orders and send the set to a named printer in the office.
 - tablet: At the packing table: big rows, one Print button, and the question afterwards full screen.
 - voice: "Print today's packing slips", answered with the number of pages and the orders left out.
+- Equivalent to [Many invoices in one PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/many-invoices-in-one-pdf.md) in Accounting screens: Choose dates or a state, look through the pages, and download or print one PDF.
 
 ## Also consider
 
@@ -91,7 +92,6 @@ The notes come first, and the question after printing takes their place. Then th
 - [Invoice PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - Alternative to [Pick list to tick off](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/pick-list.md): Place first, large quantities, a box to tick and room to write, in the order you walk.
 - Alternative to [Label sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/label-sheet.md): Set how many of each, press the first free label on the sheet, and see where every label lands.
-- Alternative to [Print-friendly page](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-parts/print-friendly-page.md) in Parts of an article: On paper only the text remains, with link addresses, boxes to tick and where it came from.
 
 ## Tested by agents, not by people
 

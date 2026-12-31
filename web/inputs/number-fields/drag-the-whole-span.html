@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range slider you can drag whole</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .cap { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .stage { max-width: 560px; margin: 0 auto; padding: 40px 24px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); } .stage > section { min-width: 0; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 16px; padding: 16px 0 12px; } .top > div { min-width: 0; }
+  .top h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .top output { display: block; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .top .ui-btn-group { flex: none; }
+  /* The ends hang outside the block, so the whole block stays free to grab, however short it is */
+  .day { --end: 24px; position: relative; padding: 0 var(--end); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .line { position: relative; height: 48px; border-radius: var(--r-md); background: var(--surface-2); cursor: pointer; }
+  .line > i { position: absolute; top: 0; bottom: 0; left: var(--at); width: 1px; background: var(--line); }
+  .span { position: absolute; top: 0; bottom: 0; left: var(--a); width: calc(var(--b) - var(--a)); display: grid; place-items: center; background: var(--primary); color: var(--on-primary); cursor: grab; touch-action: none; }
+  .span > .ui-icon { rotate: 90deg; }
+  .end { position: absolute; top: 0; bottom: 0; width: var(--end); display: grid; place-items: center; background: var(--primary); cursor: ew-resize; touch-action: none; }
+  .end::before { content: ""; width: 6px; height: 24px; border-radius: 3px; background: var(--on-primary); }
+  .end.is-a { left: calc(var(--a) - var(--end)); border-radius: var(--r-md) 0 0 var(--r-md); } .end.is-b { left: var(--b); border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .fixed .span { border-radius: var(--r-md); }
+  .is-held, .is-held * { cursor: grabbing !important; } .is-held .end { cursor: ew-resize; }
+  :is(.span, .end):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+  @media (hover: hover) { .span:hover, .end:hover { background: color-mix(in oklab, var(--primary) 88%, var(--text)); } }
+  .marks { position: relative; height: 24px; margin-top: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .marks > span { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; }
+  .out { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-top: 10px; } .out b { font-weight: var(--fw-strong); }
+  @media (pointer: coarse), (max-width: 640px) { .line { height: 56px; } } @media (max-width: 480px) { .stage { padding: 24px 16px; gap: 32px; } .top output { font-size: var(--fs-20); line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section aria-labelledby="c1"><h2 class="cap" id="c1">Drag the block to move it, or an end to change its length</h2>
+    <div class="top"><div><h3 id="w-l">Delivery window</h3><output id="w-o"></output></div><span class="ui-btn-group"><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="w-less" aria-label="Half an hour earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="w-more" aria-label="Half an hour later"><i data-ui-icon="chevron-right"></i></button></span></div>
+    <div class="day" id="w" role="group" aria-labelledby="w-l"></div>
+    <div class="out"><span class="ui-muted" id="w-len"></span><b class="ui-num" id="w-fee"></b></div></section>
+  <section aria-labelledby="c2"><h2 class="cap" id="c2">Fixed length: only the place moves</h2>
+    <div class="top"><div><h3 id="m-l">Three months to compare</h3><output id="m-o"></output></div><span class="ui-btn-group"><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="m-less" aria-label="One month earlier"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="m-more" aria-label="One month later"><i data-ui-icon="chevron-right"></i></button></span></div>
+    <div class="day fixed" id="m" role="group" aria-labelledby="m-l"></div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  /* o: min, max, step, page, a, b, short (least length, or 0 when it is fixed), say(a, b), ends [name, name], tell(v), lines, marks, show(a, b) */
+  function span(id, o) {
+    const el = $(id), pc = (v) => `${((v - o.min) / (o.max - o.min)) * 100}%`, snap = (v) => Math.round(v / o.step) * o.step; let { a, b } = o;
+    const end = (side, i) => (o.short ? `<div class="end is-${side}" role="slider" tabindex="0" data-part="${side}" aria-label="${o.ends[i]}"></div>` : '');
+    el.innerHTML = `<div class="line">${o.lines.map((v) => `<i style="--at:${pc(v)}"></i>`).join('')}${end('a', 0)}<div class="span" role="slider" tabindex="0" data-part="all" aria-labelledby="${id}-l">${ui.icon('grip', 'sm')}</div>${end('b', 1)}</div><div class="marks" aria-hidden="true">${o.marks.map(([v, t]) => `<span style="--at:${pc(v)}">${t}</span>`).join('')}</div>`;
+    const line = el.firstElementChild, part = (p) => line.querySelector(`[data-part="${p}"]`);
+    const aria = (n, lo, hi, now, text) => { if (n) for (const [k, v] of [['min', lo], ['max', hi], ['now', now], ['text', text]]) n.setAttribute(`aria-value${k}`, v); };
+    function draw() {
+      line.style.setProperty('--a', pc(a)); line.style.setProperty('--b', pc(b)); $(`${id}-o`).textContent = o.say(a, b); o.show?.(a, b);
+      aria(part('all'), o.min, o.max - (b - a), a, o.say(a, b)); if (o.short) { aria(part('a'), o.min, b - o.short, a, o.tell(a)); aria(part('b'), a + o.short, o.max, b, o.tell(b)); }
+      for (const [n, off] of [['less', a <= o.min], ['more', b >= o.max]]) off ? $(`${id}-${n}`).setAttribute('aria-disabled', 'true') : $(`${id}-${n}`).removeAttribute('aria-disabled');
+    }
+    /* At an edge the block stops and keeps its length. An end stops at the shortest length and never pushes the other end. */
+    function go(p, v) {
+      if (p === 'all') { const len = b - a; a = clamp(snap(v), o.min, o.max - len); b = a + len; } else if (p === 'a') a = clamp(snap(v), o.min, b - o.short); else b = clamp(snap(v), a + o.short, o.max);
+      draw();
+    }
+    let held = null;
+    line.addEventListener('pointerdown', (e) => {
+      if (e.button) return; e.preventDefault(); const r = line.getBoundingClientRect(), at = o.min + ((e.clientX - r.left) / r.width) * (o.max - o.min); let p = e.target.closest('[data-part]')?.dataset.part;
+      held = { x: e.clientX, unit: (o.max - o.min) / r.width, was: [a, b] };
+      if (!p) { p = 'all'; go(p, at - (b - a) / 2); }   // a press beside the block brings the whole block there
+      Object.assign(held, { p, from: p === 'b' ? b : a }); part(p).focus({ focusVisible: false }); line.setPointerCapture(e.pointerId); el.classList.toggle('is-held', p === 'all');
+    });
+    line.addEventListener('pointermove', (e) => { if (held) go(held.p, held.from + (e.clientX - held.x) * held.unit); });
+    const drop = () => { held = null; el.classList.remove('is-held'); }; line.addEventListener('pointerup', drop); line.addEventListener('lostpointercapture', drop);
+    line.addEventListener('pointercancel', () => { if (held) { [a, b] = held.was; draw(); } drop(); });
+    line.addEventListener('keydown', (e) => {
+      const p = e.target.dataset.part; if (!p || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Escape' && held) { [a, b] = held.was; draw(); drop(); return; }
+      const v = p === 'b' ? b : a, to = { ArrowLeft: v - o.step, ArrowDown: v - o.step, ArrowRight: v + o.step, ArrowUp: v + o.step, PageDown: v - o.page, PageUp: v + o.page, Home: o.min, End: o.max }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(p, to); }
+    });
+    for (const [n, d] of [['less', -1], ['more', 1]]) $(`${id}-${n}`).addEventListener('click', () => { go('all', a + d * o.step); ui.say(o.say(a, b)); });
+    draw();
+  }
+
+  /* Hours of the day as numbers: 10.5 is 10:30 am */
+  const time = (h, bare) => `${Math.floor(h) % 12 || 12}${h % 1 ? ':30' : ''}${bare ? '' : h < 12 ? ' am' : ' pm'}`, half = (a, b) => (a < 12) === (b < 12);
+  const S = ui.state, [a, b] = { 'end-of-day': [16, 18], shortest: [13, 14], 'whole-day': [8, 18] }[S] ?? [10, 12];
+  span('w', { min: 8, max: 18, step: 0.5, page: 1, short: 1, a, b, ends: ['Earliest', 'Latest'], tell: (v) => time(v), say: (x, y) => `${time(x, half(x, y))} to ${time(y)}`,
+    lines: [10, 12, 14, 16], marks: [[8, '8 am'], [10, '10'], [12, '12'], [14, '2'], [16, '4'], [18, '6 pm']],
+    show(x, y) { const len = y - x, fee = len < 2 ? 24 : len < 3 ? 15 : len < 4 ? 10 : 0; $('w-len').textContent = `${len} ${len === 1 ? 'hour' : 'hours'}${len === 1 ? ', the shortest' : ''}`; $('w-fee').textContent = fee ? `Delivery $${fee}.00` : 'Free delivery'; } });
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], m = S === 'end-of-day' ? 9 : 3;
+  span('m', { min: 0, max: 12, step: 1, page: 3, short: 0, a: m, b: m + 3, say: (x, y) => `${M[x]} to ${M[y - 1]} 2026`, lines: [3, 6, 9], marks: [[0.5, 'Jan'], [3.5, 'Apr'], [6.5, 'Jul'], [9.5, 'Oct']] });
+});
+</script>
+</body>
+</html>

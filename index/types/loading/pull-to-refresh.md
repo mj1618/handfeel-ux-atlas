@@ -3,7 +3,7 @@
 
 Pull the list down and let go to load what is new. The old rows stay.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders, messages, bookings and other newest-first lists in a phone app or a web app on a phone

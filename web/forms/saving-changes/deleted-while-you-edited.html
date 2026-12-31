@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deleted while you edited it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 976px; margin-inline: auto; width: 100%; gap: var(--sp-6); } h1, h2, h3, p { margin: 0; } h1:focus { outline: 0; }
+  .ui-pagehead h1 { overflow-wrap: anywhere; text-wrap: balance; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .way { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .way > .ui-icon { width: 24px; height: 24px; color: var(--text-muted); } .way h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .way p { color: var(--text-muted); text-wrap: pretty; } .way .ui-btn { margin-top: auto; } .way p + .ui-btn { margin-top: auto; } .way p { margin-bottom: var(--sp-2); }
+  .list h2 { padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .list dl { margin: 0; } .list dl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px var(--sp-5); padding: 10px 0; border-bottom: 1px solid var(--line); } .list dt { color: var(--text-muted); } .list dd { margin: 0; overflow-wrap: anywhere; } .list del { color: var(--text-muted); } .list dd .ui-icon { display: inline-block; vertical-align: -3px; margin-inline: 6px; color: var(--text-muted); }
+  .else { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .form { max-width: 640px; display: grid; gap: var(--sp-5); } .form[hidden], .two[hidden] { display: none; } .form .ui-alert { flex-wrap: wrap; } .form .ui-alert__body { flex: 1 1 260px; } #name { overflow-wrap: anywhere; }
+  .acts { display: flex; gap: var(--sp-2); }
+  @media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .way { padding: var(--sp-4); } .way .ui-btn { width: 100%; } .list dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .else .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northfield Goods</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x">Orders</a><a class="ui-tab" href="#x" aria-current="page">Products</a><a class="ui-tab" href="#x">Customers</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Sam Taylor">ST</span></div></header>
+<header class="ui-topbar"><span class="ui-truncate">Products</span></header>
+<main class="ui-page">
+  <div class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h1" tabindex="-1"></h1></div><p class="ui-pagehead__lead" id="lead"></p></div>
+  <div class="two" id="two"></div>
+  <section class="list" id="diff" aria-labelledby="diff-h"><h2 id="diff-h"></h2><dl id="diff-l"></dl></section>
+  <div class="else" id="else"></div>
+  <div class="form" id="form"><div id="news"></div>
+    <form id="f" novalidate aria-label="Product"><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="f-title">Name</label><input class="ui-input" id="f-title" autocomplete="off"></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="f-cat">Category</label><span class="ui-select"><select id="f-cat"><option>Drinkware</option><option>Kitchen</option><option>Gifts</option></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="f-price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-price" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="ui-field"><label class="ui-label" for="f-about">Description</label><textarea class="ui-textarea" id="f-about" rows="4"></textarea></div>
+    </div><div class="acts" style="margin-top:var(--sp-5)"><button class="ui-btn ui-btn--primary" id="save">Save</button><button class="ui-btn ui-btn--danger-quiet" type="button" id="del">Delete product</button></div></form>
+    <ul class="ui-list ui-list--flush" id="shop" aria-label="Products"></ul></div>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), esc = ui.escape, LABEL = { title: 'Name', cat: 'Category', price: 'Price', about: 'Description' }, KEYS = Object.keys(LABEL), PRODUCT = 'Ceramic mug 350 ml';
+  const BASE = { title: PRODUCT, cat: 'Drinkware', price: '18.00', about: 'A sturdy everyday mug with a wide handle. It holds 350 ml and stacks neatly.' };
+  const MINE = { ...BASE, cat: 'Kitchen', price: '19.50', about: `${BASE.about} Safe in the dishwasher.` }, HERS = { ...BASE, cat: 'Gifts', price: '19.00' };
+  /* base: what both started from. form: what is typed. view: which page is shown. */
+  let base, form, view, may, asked, saved, news;
+  const n = (c, w = 'change') => `${c} ${c === 1 ? w : `${w}s`}`, changes = (to) => KEYS.filter((k) => to[k] !== base[k]);
+  const show = (k, v) => (k === 'price' ? `$${esc(v)}` : esc(v) || 'Empty');
+  const way = (icon, title, text, id, label) => `<section class="way">${ui.icon(icon)}<h2>${title}</h2><p>${text}</p><button class="ui-btn" type="button" data-do="${id}">${label}</button></section>`;
+  const PAGE = {
+    /* You edited, she deleted */
+    question: () => { const c = changes(form).length, with3 = c ? `, with your ${n(c)}` : ''; return {
+      h: 'Emma deleted this product while you were editing it', lead: `${PRODUCT}, deleted at 10:40 am. Her note: “The supplier stopped making it.” Nothing happens until you choose.`,
+      two: (may ? way('undo', `Bring it back${with3}`, `It is in the shop again${form.price !== base.price ? ` for $${esc(form.price)}` : ''}, with its orders and reviews. Emma is told.`, 'keep', 'Bring it back')
+        : way('users', 'Ask Emma to bring it back', `Only shop managers can bring back a product. She sees your ${n(c)} and says yes or no.`, 'ask', asked ? 'Emma was asked' : 'Ask Emma'))
+        + way('trash', 'Leave it deleted', `It stays out of the shop.${c ? ` Your ${n(c)} ${c === 1 ? 'is' : 'are'} kept with it in the trash until 27 January.` : ''}`, 'drop', 'Leave it deleted'),
+      list: c ? `Your ${n(c)}, not saved yet` : '', to: form, more: [['edit', 'Back to editing'], ['copy', 'Copy my changes'], ['new', 'Save as a new product']] }; },
+    /* You delete, she edited */
+    other: () => ({ h: `Emma changed this product after you opened it`, lead: `You are deleting ${PRODUCT}. She saved ${n(changes(HERS).length)} at 10:40 am. It is not deleted yet.`,
+      two: way('check', 'Keep it, with her changes', 'It stays in the shop as Emma saved it.', 'stay', 'Keep it') + way('trash', 'Delete it anyway', 'It goes to the trash with her changes, until 27 January. Emma is told.', 'gone', 'Delete it'), list: `Emma’s ${n(changes(HERS).length)}, saved 10:40 am`, to: HERS, more: [] }),
+  };
+  const alert = (kind, icon, title, text, act = '') => `<div class="ui-alert ui-alert--${kind}" role="status">${ui.icon(icon)}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div>${act}</div>`;
+  const btn = (d, w) => `<button class="ui-btn ui-btn--sm" type="button" data-do="${d}">${w}</button>`;
+  const fill = (v) => KEYS.forEach((k) => { $(`f-${k}`).value = v[k]; }), read = () => { form = Object.fromEntries(KEYS.map((k) => [k, $(`f-${k}`).value.trim()])); };
+  function go(v, focus = true) {
+    view = v; const p = PAGE[v]?.(), isForm = !p;
+    $('two').hidden = $('diff').hidden = $('else').hidden = isForm; $('else').style.display = isForm ? 'none' : ''; $('form').hidden = !isForm;
+    if (p) {
+      $('h1').textContent = p.h; $('lead').textContent = p.lead; $('two').innerHTML = p.two; $('diff').hidden = !p.list; $('diff-h').textContent = p.list;
+      $('diff-l').innerHTML = changes(p.to).map((k) => `<div><dt>${LABEL[k]}</dt><dd><del>${show(k, base[k])}</del>${ui.icon('arrow-right', 'sm')}<span class="ui-sr">now </span><span>${show(k, p.to[k])}</span></dd></div>`).join('');
+      $('else').innerHTML = p.more.filter(([d]) => d !== 'copy' || changes(p.to).length).map(([d, w]) => `<button class="ui-btn ui-btn--ghost" type="button" data-do="${d}">${w}</button>`).join('');
+      if (asked) $('two').querySelector('[data-do="ask"]')?.setAttribute('aria-disabled', 'true'); ui.settle($('two'));
+    } else {
+      const out = v === 'left' || v === 'deleted'; $('h1').textContent = out ? 'Products' : v === 'fresh' ? `${form.title}, new` : form.title; $('lead').textContent = out ? '3 products in Drinkware' : v === 'notice' ? 'Not saved' : `Saved ${saved}`;
+      $('news').innerHTML = news ?? ''; $('f').hidden = out; $('shop').hidden = !out; $('del').hidden = may !== 'other'; if (!out) fill(form);
+    }
+    if (focus) { $('h1').focus(); scrollTo(0, 0); }
+  }
+  const NOTICE = () => alert('warn', 'trash', 'Emma deleted this product at 10:40 am', 'You can go on typing. When you save, you choose if it comes back.', btn('decide', 'Choose now'));
+  $('shop').innerHTML = [['Ceramic mug 400 ml', 'MUG-400', '21.00'], ['Espresso cup, set of 4', 'CUP-04', '36.00'], ['Glass teapot with a bamboo lid, 1.2 litres', 'POT-12', '48.00']].map(([t, sku, price]) => `<li><a class="ui-list__row" href="#x"><span class="ui-two ui-two--wrap ui-list__main"><span>${t}</span><small>${sku}</small></span><span class="ui-list__end"><span class="ui-num">$${price}</span></span></a></li>`).join('');
+  const DO = {
+    keep: () => { const c = changes(form).length; saved = '10:43 am'; news = alert('good', 'check-circle', 'The product is back in the shop', `${c ? `Your ${n(c)} ${c === 1 ? 'is' : 'are'} in. ` : ''}Emma was told.`, btn('undo', 'Undo')); go('kept'); },
+    drop: () => { const c = changes(form).length; news = alert('info', 'trash', `${PRODUCT} stays deleted`, c ? `Your ${n(c)} ${c === 1 ? 'is' : 'are'} kept with it in the trash until 27 January.` : 'You find it in the trash until 27 January.', btn('undo', 'Undo')); go('left'); },
+    undo: () => { news = ''; go(may === 'other' ? 'other' : 'question'); },
+    ask: (b) => { if (asked) return; asked = true; b.textContent = 'Emma was asked'; b.setAttribute('aria-disabled', 'true'); ui.toast('Emma was asked. Your changes are kept until she answers.', { kind: 'good' }); },
+    edit: () => { news = NOTICE(); go('notice', false); $('f-price').focus(); },
+    decide: () => { read(); go('question'); },
+    copy: (b) => { navigator.clipboard?.writeText(changes(form).map((k) => `${LABEL[k]}: ${form[k]}`).join('\n')).catch(() => {}); b.textContent = 'Copied'; ui.say('Copied'); },
+    new: () => { saved = '10:43 am'; news = alert('good', 'check-circle', 'Saved as a new product', 'It is a draft with a new SKU, without the orders and reviews of the old one. The old one stays deleted.', btn('undo', 'Undo')); go('fresh'); },
+    stay: () => { form = { ...HERS }; saved = '10:40 am by Emma'; news = alert('info', 'info', 'Nothing was deleted', 'This is the product as Emma saved it.', btn('undo', 'Undo')); go('kept'); },
+    gone: () => { news = alert('info', 'trash', `${PRODUCT} was deleted`, 'It is in the trash until 27 January, with Emma’s changes. She was told.', btn('undo', 'Undo')); go('deleted'); },
+  };
+  document.querySelector('main').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](b); });
+  $('f').onsubmit = (e) => { e.preventDefault(); read(); if (view === 'notice') go('question'); else { base = { ...form }; saved = '10:44 am'; news = ''; go(view, false); ui.toast('Saved', { kind: 'good' }); } };
+  $('del').onclick = () => { go('other'); };
+  const set = (o = {}) => { base = { ...BASE }; form = { ...MINE }; may = true; asked = false; saved = '10:20 am'; news = ''; Object.assign(form, o); };
+  const STATES = {
+    question: () => { set(); go('question', false); },
+    notice: () => { set(); news = NOTICE(); go('notice', false); },
+    'brought-back': () => { set(); DO.keep(); },
+    'left-deleted': () => { set(); DO.drop(); },
+    'may-not-bring-back': () => { set(); may = false; go('question', false); },
+    'you-delete-she-edited': () => { set(BASE); may = 'other'; go('other', false); },
+  };
+  document.addEventListener('ui:state', () => (STATES[ui.state] ?? STATES.question)());
+}
+</script>
+</body>
+</html>

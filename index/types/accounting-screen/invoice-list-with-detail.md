@@ -3,7 +3,7 @@
 
 Invoices on the left; the chosen one beside it, with what is owed and what happened.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that send invoices every week and have to follow them up
@@ -93,6 +93,7 @@ The list fills the screen. Pressing a row opens the invoice as its own page with
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - [Aged receivables table](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/who-owes-by-age.md) in Payments in and reminders: One row per customer, one column per age of the debt. Press a figure to see its invoices.
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Many invoices in one PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen/many-invoices-in-one-pdf.md): Choose dates or a state, look through the pages, and download or print one PDF.
 
 ## Tested by agents, not by people
 

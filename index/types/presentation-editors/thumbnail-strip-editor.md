@@ -3,7 +3,7 @@
 
 Small slides at the left, one large slide you change by pressing on it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: General presentation tools, and any product where people make slides that must look a certain way.
@@ -86,3 +86,4 @@ The strip lies at the bottom as a row, with a plus button in front. Tool row scr
 - [Card deck editor (cards that grow)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/card-deck-editor.md): Write on cards below each other; each card grows as tall as its content.
 - [Artboard with pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/artboard.md) in Canvas, whiteboard and drawing editors: A page with real edges on a larger surface: place, size, and export what is on it.
 - Alternative to [Slide sorter (grid of all slides)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-sorter.md): All slides in one grid with sections; choose several and move them together.
+- Alternative to [Slides with an owner and a status](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slides-with-an-owner.md): Beside each slide stands who does it and whether it is to do, in progress or done.

@@ -33,7 +33,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Hero designs `hero-designs` | section | 67 | built | `hero-designs` | 8 of 8 | Give the first screen of a site a look of its own |
 | Small business website `small-business-website` | page | 67 | reviewed | `local-business-pages` | 6 of 6 | Whole small site for a firm people visit or call |
 | Location and map section `location-section` | section | 66 | reviewed | `contact-pages` | 1 of 4 | Where it is, how to get there and when it is open |
-| Online shop website `online-shop-website` | page | 66 | reviewed | `shop-home-pages` `shop-home-designs` | 3 of 4 | Whole site: products, cart, checkout, help |
+| Online shop website `online-shop-website` | page | 66 | reviewed | `shop-home-pages` `shop-home-designs` | 4 of 4 | Whole site: products, cart, checkout, help |
 | Page title band `page-title-band` | section | 66 | reviewed | `page-headers` | 0 of 4 | Name of an inner page with a picture, path or lead |
 | Services page `services-page` | page | 66 | built | `services-pages` | 3 of 4 | What a firm does and how to pick one |
 | Shop home page designs `shop-home-designs` | page | 66 | built | `shop-home-designs` | 6 of 6 | Give an online shop's front page a look that fits its goods |

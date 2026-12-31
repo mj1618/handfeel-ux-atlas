@@ -3,7 +3,7 @@
 
 Press a value in the table, and choose to show only that or leave it out.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tables that people read first and narrow afterwards: accounts, orders, tickets, query results, logs
@@ -81,3 +81,4 @@ Values have a dotted underline, because there is no pointer to show that they ca
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Selectable data tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-controls/data-tiles-as-legend.md) in Chart controls: type, time step, breakdown and records: Each total is a tile in the colour of its line; press it to add the line or take it away.
+- Alternative to [Filter for more like this row](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/more-like-this-row.md): Press "More like this" in a row, tick what has to be the same, and see the others.

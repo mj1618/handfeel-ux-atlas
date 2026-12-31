@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides with an owner and a status</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same slides in every option of this type: 16:9, always light, text in hundredths of the slide's width */
+  html, body { height: 100%; } body { margin: 0; }
+  .slide { position: relative; display: block; width: 100%; max-width: none; margin: 0; padding: 0; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 4px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); text-align: left; }
+  .slide.is-dark { background: #17332c; color: #f4f7f5; --text-muted: #c3d3cc; --mark: #f4b860; }
+  .slide { --mark: #1f6b57; }
+  .bx { position: absolute; font-size: calc(var(--s) * 1cqw); line-height: 1.2; overflow-wrap: anywhere; }
+  .bx-title { font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+  .bx-sub { color: var(--text-muted); } .bx-text { line-height: 1.35; }
+  .bx-text ul { margin: 0; padding: 0; list-style: none; } .bx-text li { position: relative; padding-left: 1.1em; margin-bottom: .55em; } .bx-text li::before { content: ""; position: absolute; left: 0; top: .52em; width: .4em; height: .4em; border-radius: 50%; background: var(--mark); }
+  .bx-figure { font-weight: 650; letter-spacing: -.03em; line-height: 1; color: var(--mark); white-space: nowrap; }
+  .bars { display: flex; align-items: stretch; gap: 3cqw; height: 100%; } .bars > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 1.9cqw; gap: .8cqw; }
+  .bars i { display: block; border-radius: .4cqw .4cqw 0 0; background: #b9cbc3; } .bars .is-top i { background: var(--mark); } .bars .is-top b { color: var(--mark); } .bars b { font-weight: 600; font-variant-numeric: tabular-nums; } .bars span { color: var(--text-muted); }
+  .show { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0d1110; border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; }
+  .show:not([open]) { display: none; } .show .slide { width: min(100vw, calc(100dvh * 16 / 9)); border-radius: 0; box-shadow: none; } .show:focus { outline: 0; }
+  .show__bar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .show__bar span { padding: 0 8px; }
+
+/* This option */
+  body { display: flex; flex-direction: column; background: var(--bg); } h1, h2, p { margin: 0; }
+  .top { display: flex; align-items: center; gap: 12px 16px; min-height: 60px; padding: 0 16px 0 24px; background: var(--surface); border-bottom: 1px solid var(--line); } .top h1 { font-size: var(--fs-16); line-height: 24px; min-width: 0; } .top .far { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .top .far .ui-progress { width: 96px; } .top .gap { flex: 1; }
+  .work { flex: 1; min-height: 0; display: grid; grid-template-columns: 336px minmax(0, 1fr); } .strip { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); } .strip__top { padding: 12px 16px; display: flex; gap: 8px; } .strip .ui-segment { flex: 1; }
+  .list { list-style: none; margin: 0; padding: 0 8px 24px; overflow-y: auto; flex: 1; } .s { display: grid; grid-template-columns: 20px 132px minmax(0, 1fr); gap: 0 10px; align-items: center; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .s:hover { background: var(--wash-1); } .s.is-on { background: var(--wash-accent); } .s:focus-visible { outline-offset: -2px; } .s > .n { text-align: right; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .s .st { display: grid; gap: 6px; justify-items: start; min-width: 0; font-size: var(--fs-13); } .s .who { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; } .s .who span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .s .nobody { color: var(--text-muted); }
+  .one { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 16px 32px 32px; overflow-y: auto; } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 36px; } .bar b { font-weight: var(--fw-strong); } .bar .fld { display: flex; align-items: center; gap: 8px; color: var(--text-muted); } .bar .ui-btn { color: var(--text); } .one .slide { width: min(100%, calc((100dvh - 200px) * 16 / 9)); min-width: 280px; border-radius: 6px; } .one .bx[contenteditable] { outline: 0; border-radius: 3px; cursor: text; } .one .bx[contenteditable]:hover { box-shadow: 0 0 0 1px var(--line-press); } .one .bx[contenteditable]:focus { box-shadow: 0 0 0 2px var(--accent); }
+  .stack { position: relative; width: min(100%, 840px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; } .stack .slide { width: 100%; min-width: 0; } .hint { color: var(--text-muted); font-size: var(--fs-13); } .back { display: none; } #pickb { display: none; }
+  @media (max-width: 860px) { html, body { height: auto; } .top { flex-wrap: wrap; padding: 10px 16px; } .top .gap { display: none; } .top h1 { flex: 1; } .top .far { order: 3; width: 100%; } .top .far .ui-progress { flex: 1; } .work { display: block; } .strip { border: 0; } .list { overflow: visible; } #pickb { display: inline-flex; } .one { display: none; padding: 12px 16px 32px; } .is-open .strip { display: none; } .is-open .one { display: flex; } .back { display: inline-flex; margin-left: -10px; } .one .slide { width: 100%; } .bar .fld { flex: 1 1 100%; justify-content: space-between; } .bar .fld .ui-btn { min-width: 200px; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<header class="top"><h1 class="ui-truncate">Q4 sales review</h1><span class="far"><span id="far"></span><progress class="ui-progress" id="prog" aria-label="Slides done"></progress></span><span class="gap"></span><button class="ui-btn" id="play"><i data-ui-icon="play"></i>Present</button></header>
+<div class="work" id="work"><nav class="strip" aria-label="Slides"><div class="strip__top"><span class="ui-segment" role="group" aria-label="Which slides" id="which"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="mine">Mine</button><button aria-pressed="false" data-value="open">Not done</button></span><button class="ui-btn" id="pickb">Select</button></div><ol class="list" id="list"></ol></nav>
+<main class="one" id="one"><button class="ui-btn ui-btn--ghost ui-btn--sm back" id="back" style="align-self:flex-start"><i data-ui-icon="arrow-left sm"></i>All slides</button><div class="bar" id="bar"></div><div id="big"></div></main></div>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Owner"></div><div class="ui-menu ui-menu--sheet" id="how" popover aria-label="Status"></div>
+<script>
+/* ---- The deck. The same eight slides in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const DECK = () => [
+  { id: 's1', kind: 'cover', title: 'Q4 sales review', body: ['Harrow Homewares, 28 December 2026'], notes: 'Welcome everyone. Fifteen minutes, then two decisions.' },
+  { id: 's2', kind: 'figure', title: 'Sales grew 16% to $824,000', figure: '$824,000', body: ['Up from $710,000 in the third quarter', '9,240 orders, $89 on average', 'Online shop 71%, stores 29%'], notes: 'The growth is all online. Stores stayed level.' },
+  { id: 's3', kind: 'chart', title: 'November was our best month yet', data: [['Jul', 228], ['Aug', 236], ['Sep', 246], ['Oct', 241], ['Nov', 302], ['Dec', 281]], body: ['Sales by month, in thousands of dollars'], notes: 'The sale week brought in $96,000 of the $302,000.' },
+  { id: 's4', kind: 'text', title: 'Three products made half the sales', body: ['Table lamps, $168,000', 'Linen sets, $141,000', 'Stoneware, $104,000'], notes: 'We ran out of lamps for six days in December.' },
+  { id: 's5', kind: 'figure', title: 'One order in nine arrived late', figure: '1 in 9', body: ['1,027 late orders, most of them in December', 'Packing took two days longer than usual', 'Late orders caused 4 of 10 refunds'], notes: 'This is the slide to talk about.' },
+  { id: 's6', kind: 'text', title: 'What we change in January', body: ['A second packing shift, Monday to Thursday', 'A second courier for Queensland and WA', 'Lamps ordered eight weeks ahead'], notes: 'The packing shift costs $6,200 a month.' },
+  { id: 's7', kind: 'figure', title: 'The goal for Q1 is $760,000', figure: '$760,000', body: ['Fewer than 1 late order in 30', 'Refunds below 2% of sales'], notes: 'Q1 is always quieter. Last year it was $655,000.' },
+  { id: 's8', kind: 'cover', title: 'Two decisions for today', body: ['1. Start the packing shift on 4 January', '2. Sign with the second courier'], notes: 'Ask for a yes or no on each.' },
+];
+/* A slide's content becomes boxes: x, y, w, h in % of the slide, s = letter size in % of its width */
+const fit = (text, size) => text.length > 110 ? size * .55 : text.length > 64 ? size * .7 : text.length > 40 ? size * .86 : size;
+function layout(s) {
+  const T = (y, size, h = 22) => ({ t: 'title', x: 7, y, w: 86, h, s: fit(s.title, size), text: s.title });
+  if (s.kind === 'cover') return [T(33, 7.2, 26), { t: 'sub', x: 7, y: 62, w: 80, h: 22, s: 2.9, text: s.body.join('\n') }];
+  if (s.kind === 'chart') return [T(9, 4.6, 14), { t: 'sub', x: 7, y: 23, w: 80, h: 7, s: 2.1, text: s.body[0] || '' }, { t: 'chart', x: 7, y: 35, w: 86, h: 56, s: 2, data: s.data }];
+  if (s.kind === 'figure') return [T(9, 4.6, 14), { t: 'figure', x: 7, y: 36, w: 40, h: 22, s: (s.figure || '').length > 9 ? 6 : 8.4, text: s.figure || '' }, { t: 'text', x: 52, y: 35, w: 41, h: 54, s: 2.7, text: s.body.join('\n') }];
+  const many = s.body.length > 5; return [T(9, 4.6, 14), { t: 'text', x: 7, y: 32, w: 82, h: 58, s: many ? 2.3 : 3.3, text: s.body.join('\n') }];
+}
+const inBox = (b) => b.t === 'chart' ? bars(b.data) : b.t === 'text' ? `<ul>${b.text.split('\n').map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(b.text).replace(/\n/g, '<br>');
+const bars = (data) => { const top = Math.max(...data.map((d) => d[1]), 1); return `<div class="bars">${data.map(([n, v]) => `<div class="${v === top ? 'is-top' : ''}"><b>${v.toLocaleString('en-AU')}</b><i style="height:${v / top * 78}%"></i><span>${esc(n)}</span></div>`).join('')}</div>`; };
+const boxHtml = (b, i, extra = '') => `<div class="bx bx-${b.t}" data-b="${i}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;--s:${b.s}" ${extra}>${inBox(b)}</div>`;
+const slideHtml = (s, o = {}) => `<div class="slide ui-paper${s.kind === 'cover' ? ' is-dark' : ''}" ${o.hidden === false ? '' : 'aria-hidden="true"'}>${(s.boxes || layout(s)).map((b, i) => boxHtml(b, i)).join('')}</div>`;
+const words = (s) => [s.title, s.figure, ...s.body, ...(s.data || []).map((d) => d.join(' '))].filter(Boolean).join('. ');
+/* Present: the whole window, arrows, Escape. Returns to where it was started. */
+function present(slides, at = 0, done) {
+  const by = document.activeElement, d = document.createElement('dialog'); d.className = 'show'; d.setAttribute('aria-label', 'Presenting'); document.body.append(d);
+  let i = Math.max(0, at);
+  const draw = () => { d.innerHTML = slideHtml(slides[i]) + `<div class="show__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="-1" aria-label="Slide before" ${i ? '' : 'disabled'}>${icon('chevron-left')}</button><span class="ui-num">${i + 1} / ${slides.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-s="1" aria-label="Next slide" ${i < slides.length - 1 ? '' : 'disabled'}>${icon('chevron-right')}</button><button class="ui-btn ui-btn--ghost" data-x>End</button></div>`; ui.say(`Slide ${i + 1} of ${slides.length}. ${words(slides[i])}`); };
+  const go = (n) => { const to = Math.min(slides.length - 1, Math.max(0, i + n)); if (to !== i) { i = to; draw(); d.focus(); } };
+  d.tabIndex = -1; draw(); d.showModal(); d.focus();
+  d.onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.s) go(+b.dataset.s); else if (b) d.close(); else go(e.clientX < innerWidth / 3 ? -1 : 1); };
+  d.onkeydown = (e) => { const n = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key] || (e.key === ' ' && e.target === d ? 1 : 0); if (n) { e.preventDefault(); go(n); } };
+  d.onclose = () => { d.remove(); by?.focus?.(); done?.(i); };
+}
+
+/* ---- This option ---- */
+const ME = 'Imogen Kaur', TEAM = { [ME]: ['IK', 3], 'Priya Raghunathan': ['PR', 5], 'Malik Osei': ['MO', 2], 'Tomasz Wierzbicki': ['TW', 1] }, STATUS = { todo: ['To do', ''], part: ['In progress', ' ui-status--part'], done: ['Done', ' ui-status--done'] };
+const el = (id) => document.getElementById(id), face = (p, z = 'xs') => p ? `<span class="ui-avatar ui-avatar--${z} ui-avatar--${TEAM[p][1]}" aria-hidden="true">${TEAM[p][0]}</span>` : `<span class="ui-avatar ui-avatar--${z} ui-avatar--none" aria-hidden="true">${icon('user', 'sm')}</span>`, mark = (s) => `<span class="ui-status${STATUS[s][1]}">${STATUS[s][0]}</span>`, first = (p) => p === ME ? 'You' : p.split(' ')[0];
+let deck, on, cur, anchor, which, picking, kept = new Set(); /* kept: changed just now, so it stays in the filtered list until another slide is chosen */ const by = (id) => deck.find((s) => s.id === id), nr = (s) => deck.indexOf(s) + 1, chosen = () => deck.filter((s) => on.has(s.id)), shown = () => deck.filter((s) => kept.has(s.id) || which === 'all' || (which === 'mine' ? s.who === ME : s.st !== 'done'));
+const rowHtml = (s) => `<li><button type="button" class="s${on.has(s.id) ? ' is-on' : ''}" data-id="${s.id}" ${s.id === cur ? 'aria-current="true"' : ''} aria-pressed="${on.has(s.id)}" tabindex="${s.id === cur ? 0 : -1}" aria-label="Slide ${nr(s)}: ${esc(s.title)}. ${STATUS[s.st][0]}. ${s.who || 'Nobody yet'}"><span class="n">${nr(s)}</span>${slideHtml(s)}<span class="st">${mark(s.st)}<span class="who${s.who ? '' : ' nobody'}">${face(s.who)}<span>${s.who ? first(s.who) : 'Nobody yet'}</span></span></span></button></li>`;
+function list(focus) { const l = shown(); el('list').innerHTML = l.map(rowHtml).join('') || `<li class="ui-empty"><h3>${which === 'mine' ? 'No slide is yours' : 'Every slide is done'}</h3><p>${which === 'mine' ? 'Take one from the full list.' : 'The deck is ready to present.'}</p></li>`; if (l.length && !$('.s[tabindex="0"]', el('list'))) $('.s', el('list')).tabIndex = 0; const d = deck.filter((s) => s.st === 'done').length; el('far').textContent = `${d} of ${deck.length} done`; el('prog').max = deck.length; el('prog').value = d; el('pickb').textContent = picking ? (on.size ? 'Owner, status' : 'Cancel') : 'Select'; if (focus) $(`.s[data-id="${focus}"]`)?.focus({ preventScroll: true }); }
+const same = (k) => { const c = chosen(); return c.every((s) => s[k] === c[0][k]) ? c[0][k] : undefined; };
+function bar() { const c = chosen(), w = same('who'), s = same('st'); el('bar').innerHTML = `<b>${c.length > 1 ? `${c.length} slides` : `Slide ${nr(c[0])}`}</b><span class="fld"><span>Owner</span><button class="ui-btn" id="whob" data-ui-menu="who" data-ui-key="a" data-ui-tip="Who does it">${w === undefined ? 'Several' : `${face(w)}${w || 'Nobody yet'}`}${icon('chevron-down', 'sm')}</button></span><span class="fld"><span>Status</span><button class="ui-btn" id="howb" data-ui-menu="how" data-ui-key="s" data-ui-tip="How far it is">${s ? mark(s) : 'Several'}${icon('chevron-down', 'sm')}</button></span>`; }
+function big() { const c = chosen(); if (c.length > 1) { el('big').innerHTML = `<div class="ui-stack ui-stack--sm"><div class="stack">${c.slice(0, 12).map((s) => slideHtml(s)).join('')}</div><p class="hint">Owner and status change for all ${c.length} at once.</p></div>`; return; }
+  const s = c[0]; el('big').innerHTML = `<div class="slide ui-paper${s.kind === 'cover' ? ' is-dark' : ''}">${layout(s).map((b, i) => boxHtml(b, i, ['title', 'sub', 'text', 'figure'].includes(b.t) ? `contenteditable="plaintext-only" role="textbox" aria-multiline="true" spellcheck="false" aria-label="${{ title: 'Title', figure: 'Figure' }[b.t] || 'Text'}"` : '')).join('')}</div>`; }
+const draw = (focus) => { list(focus); bar(); big(); };
+/* One change for one or many slides. The new owner is told; Undo takes that back too. */
+function set(k, v, back) { const c = chosen(), was = c.map((s) => [s, s[k]]); if (c.every((s) => s[k] === v)) return; c.forEach((s) => { s[k] = v; kept.add(s.id); }); const n = c.length > 1 ? `${c.length} slides` : `Slide ${nr(c[0])}`; list(); bar(); el(back)?.focus();
+  const all = k === 'st' && deck.every((s) => s.st === 'done'); ui.toast(all ? 'All slides are done. The deck is ready.' : k === 'st' ? `${n}: ${STATUS[v][0]}` : v ? v === ME ? `${n}: yours now` : `${n}: ${first(v)} has been told` : `${n}: nobody has it now`, { action: 'Undo', onAction() { was.forEach(([s, o]) => { s[k] = o; }); draw(); el(back)?.focus(); } }); }
+el('who').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; const w = same('who'); el('who').innerHTML = [...Object.keys(TEAM), null].map((p) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p === w}" data-p="${p || ''}">${icon('check')}<span class="ui-row">${face(p)}${p === ME ? `${p} (you)` : p || 'Nobody yet'}</span><span class="ui-menu__end">${deck.filter((s) => s.who === p).length || ''}</span></button>`).join(''); });
+el('how').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; const w = same('st'); el('how').innerHTML = Object.keys(STATUS).map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === w}" data-st="${s}">${icon('check')}<span>${mark(s)}</span></button>`).join(''); });
+el('who').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { ui.hide(el('who')); set('who', b.dataset.p || null, 'whob'); } }); el('how').addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (b) { ui.hide(el('how')); set('st', b.dataset.st, 'howb'); } });
+function choose(id, e = {}) { const l = shown().map((s) => s.id); if (picking) { on.has(id) ? on.delete(id) : on.add(id); cur = id; return list(id); } if (e.shiftKey && l.includes(anchor)) { const [a, b] = [l.indexOf(anchor), l.indexOf(id)].sort((x, y) => x - y); on = new Set(l.slice(a, b + 1)); } else if (e.metaKey || e.ctrlKey) { if (on.has(id) && on.size > 1) on.delete(id); else on.add(id); anchor = id; } else { on = new Set([id]); anchor = id; } cur = on.has(id) ? id : [...on][0]; kept.clear(); draw(id); }
+const openOne = () => { if (innerWidth > 860) return; el('work').classList.add('is-open'); scrollTo(0, 0); el('back').focus({ preventScroll: true }); };
+el('list').addEventListener('click', (e) => { const b = e.target.closest('.s'); if (!b) return; choose(b.dataset.id, e); if (!picking) openOne(); });
+el('list').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('.s'); if (!b) return; if (ui.isKey(e, 'mod+a')) { e.preventDefault(); on = new Set(shown().map((s) => s.id)); return draw(b.dataset.id); } if (!d) return; e.preventDefault(); const l = shown(), t = l[l.findIndex((s) => s.id === b.dataset.id) + d]; if (t) { choose(t.id, { shiftKey: e.shiftKey }); $(`.s[data-id="${t.id}"]`)?.scrollIntoView({ block: 'nearest' }); } });
+el('back').onclick = () => { el('work').classList.remove('is-open'); if (on.size > 1) { on = new Set([cur]); draw(); } $(`.s[data-id="${cur}"]`)?.focus(); };
+el('pickb').onclick = () => { if (!picking) { picking = true; on = new Set(); list(); } else { picking = false; if (on.size) { cur = [...on][0]; draw(); openOne(); } else { on = new Set([cur]); draw(); } } };
+el('which').addEventListener('ui:change', (e) => { which = e.detail.value; kept.clear(); const l = shown(); if (l.length && !l.some((s) => on.has(s.id))) { cur = l[0].id; on = new Set([cur]); } draw(); });
+/* Typing changes the slide and its small picture, never the box somebody types in */
+el('big').addEventListener('input', (e) => { const b = e.target.closest('[data-b]'), s = by(cur); if (!b) return; const lines = b.innerText.split('\n').map((x) => x.trim()).filter(Boolean); if (b.classList.contains('bx-title')) s.title = lines.join(' '); else if (b.classList.contains('bx-figure')) s.figure = lines.join(' '); else s.body = lines; $(`.s[data-id="${cur}"] .slide`).outerHTML = slideHtml(s); });
+el('big').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.blur(); $(`.s[data-id="${cur}"]`)?.focus(); } });
+el('play').onclick = () => { const n = deck.filter((s) => s.st !== 'done').length; present(deck, nr(by(cur)) - 1); if (n) ui.say(`${n} slides are not done yet`); };
+document.addEventListener('ui:state', () => { const st = ui.state, W = Object.keys(TEAM), P = [['Imogen Kaur', 'done'], ['Priya Raghunathan', 'done'], ['Priya Raghunathan', 'part'], ['Malik Osei', 'done'], ['Imogen Kaur', 'part'], ['Tomasz Wierzbicki', 'todo'], [null, 'todo'], ['Imogen Kaur', 'todo']]; deck = DECK().map((s, i) => ({ ...s, who: P[i][0], st: P[i][1] })); which = 'all'; picking = false; cur = 's3'; el('work').classList.remove('is-open');
+  if (st === 'nobody-yet') { deck.forEach((s) => { s.who = null; s.st = 'todo'; }); cur = 's1'; } if (st === 'all-done') deck.forEach((s) => { s.who ||= ME; s.st = 'done'; }); if (st === 'mine') { which = 'mine'; cur = 's1'; } if (st === 'many') deck = Array.from({ length: 48 }, (_, i) => ({ ...deck[i % 8], id: `m${i}`, who: i % 11 === 6 ? null : W[(i * 7 + 2) % 4], st: i < 20 ? 'done' : i < 31 ? 'part' : 'todo' })); if (st === 'many') cur = 'm20';
+  on = new Set(st === 'several' ? ['s6', 's7', 's8'] : [cur]); if (st === 'several') cur = 's6'; anchor = cur; queueMicrotask(() => $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === which))); draw(); if (st === 'several') openOne(); });
+</script>
+</body>
+</html>

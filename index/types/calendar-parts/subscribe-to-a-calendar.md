@@ -3,7 +3,7 @@
 
 Connect another calendar so it blocks your time, or copy a private address that shows this one elsewhere.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Booking tools, CRM, HR and team calendars whose people already live in another calendar.

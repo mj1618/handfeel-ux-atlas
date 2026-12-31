@@ -3,7 +3,7 @@
  "name": "Number, money and slider fields",
  "section": "inputs",
  "job": "Let someone enter a number, an amount of money or a range.",
- "summary": "Number and money inputs, steppers, tally counters, sliders, preset amounts, percent splits, measures, price ranges.",
+ "summary": "Number and money inputs, steppers, tally counters, sliders, preset amounts, percent splits, measures, ranges.",
  "usefulness": 88,
  "aka": [
   "stepper",
@@ -54,7 +54,13 @@
   "people counter",
   "click counter",
   "count up button",
-  "headcount"
+  "headcount",
+  "draggable range",
+  "drag range slider",
+  "fixed length range",
+  "time window slider",
+  "sliding window",
+  "move the whole range"
  ],
  "tags": [
   "number",
@@ -132,6 +138,11 @@
    "if": "People count things as they happen: visitors at a door, cartons, faults",
    "use": "tally-counter",
    "because": "One press for each, without looking down. Nobody keeps a number in their head and types it at the end."
+  },
+  {
+   "if": "A stretch of a known length has to find its place, such as two hours in a day",
+   "use": "drag-the-whole-span",
+   "because": "One drag moves both ends together, and the length stays as it was"
   }
  ],
  "compare": {
@@ -247,6 +258,14 @@
     "Yes, against the limit",
     "Best there: one big button",
     "Low"
+   ],
+   "drag-the-whole-span": [
+    "By steps only",
+    "No",
+    "Yes, all of it",
+    "Yes, while dragging",
+    "Good, wide block to grab",
+    "Medium: three handles, edges"
    ]
   }
  },
@@ -261,7 +280,8 @@
   "Other kinds in a guest picker: seniors, students, pets, rooms, tickets at different prices",
   "Three boxes with one unit menu for length, width and height",
   "Metric or Imperial as one switch for the whole page, when all fields change together",
-  "Shares as parts (2 to 1 to 1) or as money instead of percent"
+  "Shares as parts (2 to 1 to 1) or as money instead of percent",
+  "A range of a fixed length, without handles at its ends"
  ],
  "pitfalls": [
   "A press that drops the cursor inside the old number: typing 389 into 1,240.50 gives 3891,240.50. Select it all on the first press",
@@ -286,7 +306,8 @@
   "Rounding at every change of unit, so that going to lb and back gives 2.49 kg",
   "Shares rounded one by one: three times 33.3% is 99.9%, and a cent of the bill is missing",
   "Changing other rows while somebody is still typing in one. Offer the change as a button",
-  "A slider with stops whose spoken value is the number of the stop, \"3\", and not \"50 people\""
+  "A slider with stops whose spoken value is the number of the stop, \"3\", and not \"50 people\"",
+  "A range that gets shorter when it is pushed against the end of the scale. It has to stop there and keep its length"
  ],
  "usedIn": [
   "product-editors",
@@ -550,6 +571,14 @@
    "url": "https://en.wikipedia.org/wiki/Tally_counter",
    "publisher": "Wikipedia",
    "howUsed": "What the hand-held device does: one press for each, a reset, used at doors and for counting stock.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Range",
+   "url": "https://quasar.dev/vue-components/range",
+   "publisher": "Quasar",
+   "howUsed": "A range that can be moved as a whole, with or without ends that can be moved alone, and with steps.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1618,7 +1647,12 @@
     "analytics"
    ],
    "width": "small",
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "number-fields/drag-the-whole-span",
+     "as": "alternative"
+    }
+   ],
    "origin": "sourced",
    "path": "web/inputs/number-fields/range-over-stock.html",
    "preview": "web/inputs/number-fields/previews/range-over-stock.jpg",
@@ -2003,6 +2037,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "number-fields/drag-the-whole-span",
+     "as": "alternative"
+    },
+    {
      "ref": "price-setup/draggable-tiers",
      "as": "alternative"
     }
@@ -2014,6 +2052,121 @@
     390
    ],
    "previewPhone": "web/inputs/number-fields/previews/slider-with-marked-steps-phone.jpg"
+  },
+  {
+   "id": "drag-the-whole-span",
+   "name": "Range slider you can drag whole",
+   "usefulness": 47,
+   "idea": "Drag the block and both ends move together; the length stays the same.",
+   "bestFor": "A stretch whose length matters more than its place: a delivery window, a visit, opening hours, three months to compare.",
+   "avoidWhen": "The two ends have nothing to do with each other, as in a price filter, or people know the exact times (use two time fields).",
+   "tradeoffs": {
+    "gains": [
+     "One movement instead of two, and the length cannot slip",
+     "The length is visible as a length",
+     "Trying another place shows the new price or result at once"
+    ],
+    "costs": [
+     "Nobody expects it from a thin line: it has to look like a block with a grip",
+     "Exact only to the step, here half an hour",
+     "Three things to grab need room: no scale with hundreds of steps on a phone"
+    ]
+   },
+   "seenIn": [
+    "Quasar: a range with a drag range setting"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Name of the value, and below it the stretch in large words: 10 am to 12 pm",
+     "At the right two arrow buttons, half an hour earlier and later",
+     "Scale 48 px high in a quiet fill, with a hairline every two hours and the hours below it",
+     "The block, filled, with a grip in the middle. At each end a handle of 24 px, outside the stretch it marks, so that even the shortest block can be grabbed",
+     "Below: the length at the left, what it costs at the right",
+     "Second form: a fixed length without end handles, only the block"
+    ],
+    "flow": [
+     "Grab the block anywhere and drag: both ends move, and the words, the length and the price follow at every step",
+     "Drag an end: only that end moves and the length changes",
+     "Press beside the block: the whole block jumps there, centred on the press, and can be dragged on in the same movement",
+     "Press an arrow button: the block moves by one step"
+    ],
+    "behaviour": [
+     "Steps of half an hour from 8 am to 6 pm. The fixed form moves by whole months",
+     "The block stays under the point where it was grabbed",
+     "At an edge of the scale the block stops and keeps its length. Drag back and it comes along again",
+     "An end stops at the shortest length, one hour, and never pushes the other end",
+     "Escape during a drag puts it back",
+     "The price depends on the length: 1 hour $24, 2 hours $15, 3 hours $10, 4 hours or more free",
+     "The arrow buttons do nothing at the edge and look like it"
+    ],
+    "states": [
+     "Two hours in the middle of the day",
+     "At the end of the day: the Later button is off",
+     "Shortest: 1 hour, the shortest",
+     "Whole day: the block fills the scale and cannot move, only its ends can",
+     "Held: the pointer is a closed hand"
+    ],
+    "keyboard": [
+     "Tab: earliest end, the block, latest end, in a fixed form only the block",
+     "Arrow keys on the block: move it by one step. On an end: move that end",
+     "Page Up and Page Down: one hour, or three months",
+     "Home and End: to the edge of the scale"
+    ],
+    "phone": "The same, 56 px high. Swiping up and down over the scale still scrolls the page. The arrow buttons stand beside the words and are 44 px or more.",
+    "a11y": [
+     "Three sliders in a group with the name of the value: Earliest, the whole block, Latest",
+     "The block reads as its stretch: 10 am to 12 pm. An end reads as a time",
+     "The arrow buttons and a press on the scale do the same without a drag",
+     "The limits of each slider follow the other end"
+    ],
+    "copy": [
+     "Write the stretch as people say it: 10:30 am to 12:30 pm, am or pm only once when both are the same",
+     "Say the length in words beside it: 2 hours"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same block, higher, with the arrow buttons for small steps"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "crown-value-scrubber",
+     "how": "The length is fixed and the crown moves the start"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Same length, one hour later.”"
+    }
+   ],
+   "alternatives": [
+    "range-over-stock",
+    "slider-with-marked-steps",
+    "gantt/zoom-and-overview",
+    "calendar-parts/drag-to-create-and-move"
+   ],
+   "states": [
+    "default",
+    "end-of-day",
+    "shortest",
+    "whole-day"
+   ],
+   "height": 580,
+   "width": "small",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/inputs/number-fields/drag-the-whole-span.html",
+   "preview": "web/inputs/number-fields/previews/drag-the-whole-span.jpg",
+   "previewSize": [
+    560,
+    474
+   ],
+   "previewPhone": "web/inputs/number-fields/previews/drag-the-whole-span-phone.jpg"
   },
   {
    "id": "sums-in-the-field",

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link heading with a separate arrow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8); }
+  h1, h2, h3, p { margin: 0; }
+  .rows { border-top: 1px solid var(--line); }
+  .row { border-bottom: 1px solid var(--line); }
+  /* Two targets in one line. Only the half under the pointer answers. */
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; padding: 6px 0; margin-left: -8px; }
+  .head h3 { min-width: 0; font: inherit; }
+  .go { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); min-height: 44px; padding: 11px 8px; border-radius: var(--r-md); color: var(--text); text-decoration: none; }
+  .go b { font-weight: var(--fw-medium); font-size: var(--fs-16); line-height: 22px; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } .go span { color: var(--text-muted); font-size: var(--fs-13); }
+  .peek { width: 44px; height: 44px; } .peek .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } .peek[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  @media (hover: hover) { .go:hover { background: var(--wash-1); } .go:hover b { text-decoration-color: currentColor; } }
+  .go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .in { margin: 0; padding: 0 52px 16px 16px; list-style: none; } .in a { display: block; padding: 6px 8px; border-radius: var(--r-md); color: var(--text); text-decoration: none; overflow-wrap: anywhere; } .in a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  @media (hover: hover) { .in a:hover { background: var(--wash-1); text-decoration: underline; } }
+  .can-find [hidden="until-found"] { display: block !important; content-visibility: hidden; }
+  .page { display: grid; gap: var(--sp-4); justify-items: start; } .page h1:focus-visible { outline-offset: 4px; } .page .ui-btn { margin-left: -10px; } .page ul { justify-self: stretch; margin-inline: -8px; padding: 0; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-6) var(--sp-4); } .in { padding-right: 0; } .in a { padding-block: 11px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="list" aria-labelledby="t"><div class="ui-heading"><h2 id="t">Help topics</h2></div><div class="rows" id="rows"></div></section>
+  <section class="page" id="page" hidden><a class="ui-btn ui-btn--ghost" href="#topics" id="back"><i data-ui-icon="arrow-left"></i><span></span></a><h1 class="ui-title" id="title" tabindex="-1"></h1><p class="ui-muted" id="lead"></p><ul class="in" id="all"></ul></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const TOPICS = [
+  ['delivery', 'Delivery', ['When will my order arrive?', 'How much is delivery?', 'Do you deliver to an office with a loading dock?', 'Change the delivery day']],
+  ['returns', 'Returns and refunds', ['How do I return something?', 'When do I get my money back?', 'What if part of my order is missing or damaged, and I only notice a few days later?']],
+  ['orders', 'Changing or cancelling an order', ['Can I change an order?', 'Cancel an order', 'Add something to an order']],
+  ['payment', 'Payment and invoices', ['Ways to pay', 'Get a copy of an invoice', 'Pay by 30-day account', 'Add a purchase order number', 'Why was my card declined?']],
+  ['warranty', 'Assembly and warranty', ['Assembly instructions', 'What the warranty covers']],
+  ['contact', 'Contact us', []]];
+const slug = (id, i) => `${id}-${i + 1}`, links = (id, list) => list.map((x, i) => `<li><a href="#${slug(id, i)}">${x}</a></li>`).join('');
+const canFind = 'onbeforematch' in document.body, CLOSED = canFind ? 'until-found' : ''; if (canFind) document.documentElement.classList.add('can-find');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+$('rows').innerHTML = TOPICS.map(([id, name, list]) => `<div class="row"><div class="head"><h3><a class="go" href="#${id}" id="go-${id}"><b>${name}</b>${list.length ? `<span>${list.length} answers</span>` : ''}</a></h3>${list.length ? `<button class="ui-btn ui-btn--icon peek" type="button" id="b-${id}" aria-expanded="false" aria-controls="in-${id}" aria-label="Show what is in ${name}"><i data-ui-icon="chevron-down"></i></button>` : ''}</div>${list.length ? `<div id="in-${id}" hidden><ul class="in">${links(id, list)}</ul></div>` : ''}</div>`).join('');
+
+function set(id, open, move) {
+  const b = $(`b-${id}`), p = $(`in-${id}`), from = p.offsetHeight; p.running?.cancel(); b.setAttribute('aria-expanded', open); if (open) p.removeAttribute('hidden');
+  const done = () => { p.running = null; p.style.overflow = ''; if (b.getAttribute('aria-expanded') === 'false') p.setAttribute('hidden', CLOSED); };
+  if (!move || calm.matches) return done();
+  p.style.overflow = 'clip'; const run = p.running = p.animate([{ height: `${p.running || !open ? from : 0}px` }, { height: `${open ? p.scrollHeight : 0}px` }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' }); run.onfinish = () => { if (p.running === run) done(); };
+}
+for (const [id, , list] of TOPICS) if (list.length) { set(id, false); $(`b-${id}`).addEventListener('click', (e) => set(id, e.currentTarget.getAttribute('aria-expanded') !== 'true', true)); $(`in-${id}`).addEventListener('beforematch', () => set(id, true)); }
+
+/* Real addresses: a new tab, Copy link and the Back button all work. The list stays as it was left. */
+let from = null, scroll = 0;
+function route(first) {
+  const at = location.hash.slice(1), topic = TOPICS.find(([id, , list]) => at === id || list.some((_, i) => slug(id, i) === at));
+  if (topic) {
+    if (!$('list').hidden) scroll = scrollY; const [id, name, list] = topic, one = at === id ? null : list[+at.split('-').at(-1) - 1]; from = at;
+    $('title').textContent = one ?? name; $('lead').textContent = one ? `This is the page with the answer. It belongs to ${name}.` : list.length ? `Everything about ${name.toLowerCase()} on a page of its own.` : 'Call 1800 975 711, Monday to Friday, 8 am to 6 pm.';
+    $('all').innerHTML = one ? '' : links(id, list); $('all').hidden = !!one || !list.length; $('back').querySelector('span').textContent = 'Help topics'; $('list').hidden = true; $('page').hidden = false; scrollTo(0, 0); if (!first) { ui.settle($('page')); $('title').focus({ focusVisible: false }); }
+  } else if ($('list').hidden) { $('page').hidden = true; $('list').hidden = false; ui.settle($('list')); scrollTo(0, scroll); (document.querySelector(`#rows a[href="#${from}"]:not([hidden] a)`) ?? $(`go-${from.replace(/-\d+$/, '')}`)).focus({ preventScroll: true }); }
+}
+addEventListener('hashchange', () => route());
+document.addEventListener('DOMContentLoaded', () => {
+  if (ui.state === 'default') set('delivery', true);
+  if (ui.state === 'all-open') TOPICS.forEach(([id, , list]) => list.length && set(id, true));
+  if (ui.state === 'page' && !location.hash) history.replaceState(null, '', '#delivery');
+  route(true);
+});
+</script>
+</body>
+</html>

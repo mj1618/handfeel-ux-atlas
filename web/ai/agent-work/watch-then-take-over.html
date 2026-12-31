@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch a job, then take it over</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  .stage { max-width: 824px; margin: 0 auto; padding: 32px; display: grid; gap: var(--sp-4); }
+  .job { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); min-width: 0; }
+  .job__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .job__head > div { flex: 1 1 240px; min-width: 0; } .job__head h1, .job__head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__head p { margin: 2px 0 0; color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; background: var(--surface); flex: none; }
+  .mark--done { border-color: transparent; background: var(--surface-2); color: var(--text); } .mark--now { border-color: var(--accent); color: var(--accent); } .mark--stop { border-color: var(--warn); color: var(--warn); }
+  h1:focus, h2:focus, h3:focus { outline: none; } h1:focus-visible, h2:focus-visible, h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .job { border-width: 0 0 1px; border-radius: 0; } .job__head { padding: 16px; } .try { padding: 0 16px; } }
+  /* ---- this option ---- */
+  html, body { height: 100%; } body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: 344px minmax(0, 1fr); height: 100dvh; } .side { border-right: 1px solid var(--line); overflow-y: auto; padding: 20px 12px 32px; background: var(--bg); } .side h1 { padding: 0 12px 4px; }
+  .side h2 { padding: 16px 12px 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .side ul { list-style: none; margin: 0; padding: 0; }
+  .r { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; width: 100%; padding: 10px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .r:hover { background: var(--wash-1); } .r[aria-current] { background: var(--wash-accent); } .r:focus-visible { outline-offset: -2px; } .r > :first-child { margin-top: 2px; color: var(--text-muted); } .r b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .r small { grid-column: 2; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .r.is-need > .ui-icon { color: var(--warn); }
+  .one { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; } .one > * { padding-inline: 40px; } .in { max-width: 720px; width: 100%; } .top { padding-block: 24px 16px; } .top h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; color: var(--text-muted); }
+  .body { overflow-y: auto; padding-block: 8px 32px; } .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; } .log li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; } .log small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; } .log .is-move { color: var(--text-muted); } .log .me { justify-self: start; } .ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .bar { border-top: 1px solid var(--line-press); background: var(--surface); padding-block: 16px 20px; } .bar.is-read { background: var(--bg); } .bar .in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .bar .txt { flex: 1 1 260px; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; } .bar .txt b { font-weight: var(--fw-strong); } .bar .txt p { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .bar form { display: flex; gap: 8px; flex: 1; min-width: 0; } .bar form .ui-input { flex: 1; min-width: 0; }
+  .back { display: none; }
+  @media (max-width: 860px) { .two { display: block; height: auto; } .side { border: 0; min-height: 100dvh; padding: 16px 4px 32px; } .one { display: none; min-height: 100dvh; grid-template-rows: auto 1fr auto; } .is-open .side { display: none; } .is-open .one { display: grid; } .one > * { padding-inline: 16px; } .top { padding-block: 8px 12px; } .back { display: inline-flex; margin: 0 0 4px -10px; } .body { overflow: visible; } .bar { position: sticky; bottom: 0; padding-block: 12px 16px; } .bar .btns { width: 100%; } .btns .ui-btn { flex: 1; } }
+  .btns { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="two" id="two"><nav class="side" aria-label="Assistant tasks"><h1 id="title" tabindex="-1">Assistant tasks</h1><div id="list"></div></nav>
+<main class="one" id="one"><header class="top"><button class="ui-btn ui-btn--ghost ui-btn--sm back" id="back"><i data-ui-icon="arrow-left sm"></i>All tasks</button><h2 id="name" tabindex="-1"></h2><p class="top__line" id="line"></p></header><section class="body" id="body" aria-label="What it did"><ol class="log in" id="log"></ol></section><footer class="bar" id="bar" data-ui-foot></footer></main></div>
+<dialog class="ui-dialog ui-dialog--sm" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body"><p id="sure-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep reading along</button><button class="ui-btn ui-btn--primary" data-ui-close="take">Take over</button></div></dialog>
+<script>
+/* ---- the business: Northgate Home, an online shop for kitchen and table ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui, el = (id) => document.getElementById(id);
+/* where: the place that holds the job; null is here. kind: run, ask, rest (finished its turn), lost (no sign of life), told (here, waiting for a message) */
+const JOBS = () => [
+  { id: 1, name: 'Enter the December supplier bills', where: 'Office computer', from: 'Office computer', kind: 'run', when: '9:02 am', now: 'Reading bills', n: 58, of: 84, unit: 'bills', steps: [['me', 'Enter all supplier bills that came in December. Leave out what is not a bill.'], ['Opened the 86 files in the bills mailbox', ''], ['Sorted bills from other papers', '84 bills, 2 statements']] },
+  { id: 2, name: 'Remind customers with overdue invoices', where: 'Warehouse tablet', from: 'Warehouse tablet', kind: 'ask', when: '8:40 am', ask: '6 reminders are written. The largest goes to Bellbird Primary School, $4,290.00, 19 days late. Send them?', ways: ['Send 6 reminders', 'Not now'], steps: [['me', 'Remind everybody who is more than two weeks late.'], ['Found the overdue invoices', '6 invoices, $11,304.60'], ['Wrote a reminder for each', 'In the words of your last reminder']] },
+  { id: 3, name: 'Compare delivery prices of three couriers', where: 'Your phone', from: 'Your phone', kind: 'rest', when: '7:50 am', last: '8:12 am', steps: [['me', 'Which courier is cheapest for parcels under 5 kg?'], ['Read the price lists of three couriers', ''], ['Counted your parcels by size', '412 parcels in December'], ['Answered', 'Southern Couriers, by about $0.80 a parcel']] },
+  { id: 4, name: 'Check stock counts against the warehouse sheet', where: 'Office computer', from: 'Office computer', kind: 'lost', when: '8:05 am', last: '8:31 am', steps: [['me', 'Compare our stock with the sheet from the warehouse.'], ['Compared the counts', '120 of 260 products, 7 differ']] },
+  { id: 5, name: 'Write descriptions for the autumn products', where: null, kind: 'run', when: '8:55 am', now: 'Writing descriptions', n: 22, of: 48, unit: 'products', steps: [['me', 'Write a short description for each product in the autumn list.'], ['Read the product sheets', '48 products']] },
+];
+let jobs, cur, timer; const job = () => jobs.find((j) => j.id === cur), the = (w) => w === 'Your phone' ? 'your phone' : `the ${w[0].toLowerCase()}${w.slice(1)}`, cap = (s) => s[0].toUpperCase() + s.slice(1), NOW = '9:14 am';
+const says = (j) => ({ run: `${j.now}, ${j.n} of ${j.of}`, ask: 'Waits for an answer', rest: `Idle since ${j.last}`, lost: `No sign since ${j.last}`, told: 'Waits for your message' })[j.kind];
+function list(focus) {
+  const row = (j) => `<li><button class="r${j.kind === 'ask' || j.kind === 'lost' ? ' is-need' : ''}" data-id="${j.id}"${j.id === cur ? ' aria-current="true"' : ''}>${j.kind === 'run' ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : icon({ ask: 'help', rest: 'check', lost: 'alert', told: 'chat' }[j.kind], 'sm')}<b>${esc(j.name)}</b><small>${j.where ? `${j.where}. ` : ''}<span data-s="${j.id}">${says(j)}</span></small></button></li>`;
+  const here = jobs.filter((j) => !j.where), away = jobs.filter((j) => j.where); el('list').innerHTML = `<h2>Here</h2><ul>${here.map(row).join('') || '<li class="ui-muted ui-small" style="padding:4px 12px">Nothing runs here</li>'}</ul><h2>Started elsewhere</h2>${away.length ? `<ul>${away.map(row).join('')}</ul>` : '<p class="ui-muted ui-small" style="padding:4px 12px">Jobs you start on another device show up here by themselves</p>'}`; if (focus) $(`.r[data-id="${focus}"]`)?.focus();
+}
+function log() {
+  const j = job(), done = j.steps.map(([a, b]) => a === 'me' ? `<li><span></span><span class="ui-bubble ui-bubble--me me">${esc(b)}</span></li>` : a === 'move' ? `<li class="is-move">${icon('arrow-right', 'sm')}<span>${esc(b)}</span></li>` : `<li><span class="mark mark--done">${icon('check', 'sm')}</span><span>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</span></li>`);
+  if (j.kind === 'run') done.push(`<li aria-current="step"><span class="mark" style="border:0"><span class="ui-spinner" aria-hidden="true"></span></span><span><b>${j.now}</b><small id="n">${j.n} of ${j.of} ${j.unit}</small></span></li>`);
+  if (j.kind === 'ask') done.push(`<li aria-current="step"><span class="mark mark--stop">${icon('help', 'sm')}</span><span><b>${j.ask}</b>${j.where ? '' : `<span class="ways">${j.ways.map((w, i) => `<button class="ui-btn" data-way="${i}">${w}</button>`).join('')}</span>`}</span></li>`);
+  if (j.kind === 'lost') done.push(`<li><span class="mark mark--stop">${icon('alert', 'sm')}</span><span>Was at product 121<small>Nothing more has arrived from ${the(j.where)}</small></span></li>`);
+  el('log').innerHTML = done.join('');
+}
+function bar() {
+  const j = job(), b = el('bar'); b.classList.toggle('is-read', !!j.where); if (!j.where) { b.innerHTML = `<div class="in"><form id="say"><input class="ui-input ui-input--lg" id="msg" aria-label="Message to the assistant" placeholder="${j.kind === 'told' ? 'What should the copy do?' : 'Tell it something'}" autocomplete="off"><button class="ui-btn ui-btn--lg">Send</button></form></div>`; return; }
+  const t = j.stolen ? [`Taken over on ${the(j.where)} at 9:12 am`, 'You can go on reading here.'] : { run: [`It runs on ${the(j.where)}`, 'You are reading along. To steer it from here, take it over.'], ask: [`It waits for an answer on ${the(j.where)}`, 'Answer there, or take it over and answer here.'], rest: [`It was started on ${the(j.where)}`, `Nothing is running. Last active at ${j.last}.`], lost: [`No sign from ${the(j.where)} since ${j.last}`, 'It may be asleep or offline. If you take over, the job goes on from product 121.'] }[j.kind];
+  b.innerHTML = `<div class="in"><div class="txt">${icon(j.kind === 'lost' ? 'alert' : 'eye')}<b>${t[0]}</b><p>${t[1]}</p></div><div class="btns"><button class="ui-btn" id="copy">Make a copy</button><button class="ui-btn ui-btn--primary" id="take">${j.stolen ? 'Take it back' : 'Take over here'}</button></div></div>`;
+}
+function show(id, focus) { cur = id; const j = job(); list(); el('name').textContent = j.name; el('line').innerHTML = `${j.where ? '<span class="ui-badge ui-badge--outline">Read only</span>' : ''}<span>Started ${j.copy ? 'as a copy just now' : `by you at ${j.when}${j.from ? ` on ${the(j.from)}` : ''}`}</span>`; log(); bar(); if (focus) { el('two').classList.add('is-open'); if (innerWidth <= 860) scrollTo(0, 0); } }
+/* Only one place at a time can steer. Taking over in the middle of a step asks first; an idle or silent job moves at once. */
+function take() { const j = job(); if (j.kind === 'run') { el('sure-t').textContent = `Take over from ${the(j.where)}?`; el('sure-p').textContent = `It is reading bill ${j.n} of ${j.of}. It finishes that bill and then goes on here. On ${the(j.where)} the job can only be read from then on.`; ui.open('sure', el('take')); } else move(); }
+function move() {
+  const j = job(), was = { ...j, steps: [...j.steps] }, w = j.where; j.steps.push(['move', `Taken over from ${the(w)} at ${NOW}`]); j.where = null; j.stolen = false; if (j.kind === 'lost') Object.assign(j, { kind: 'run', now: 'Comparing the counts', n: 120, of: 260, unit: 'products' }); if (j.kind === 'rest') j.kind = 'told';
+  show(j.id); (j.kind === 'ask' ? $('[data-way]') : el('msg')).focus(); ui.say('You steer this job now'); ui.toast(`You steer it now. ${cap(the(w))} reads along.`, { action: 'Give it back', onAction() { Object.assign(j, was, { n: j.of === was.of ? j.n : was.n }); show(j.id); el('take').focus(); } });
+}
+function copy() { const j = job(), c = { id: Math.max(...jobs.map((x) => x.id)) + 1, name: `${j.name}, copy`, where: null, copy: true, kind: 'told', steps: [...j.steps, ['move', `Copied from ${the(j.where)} at ${NOW}. The first one goes on there.`]] }; jobs.push(c); show(c.id, true); el('msg').focus(); ui.toast('The copy does nothing until you write to it'); }
+el('sure').addEventListener('close', () => { if (el('sure').returnValue === 'take') setTimeout(move); });
+el('list').addEventListener('click', (e) => { const b = e.target.closest('.r'); if (b) { const id = +b.dataset.id; show(id, true); if (innerWidth > 860) $(`.r[data-id="${id}"]`).focus(); else el('name').focus({ preventScroll: true }); } });
+el('list').addEventListener('keydown', (e) => { const by = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!by) return; e.preventDefault(); const a = $$('.r'); a[a.indexOf(e.target.closest('.r')) + by]?.focus(); });
+el('back').onclick = () => { el('two').classList.remove('is-open'); $(`.r[data-id="${cur}"]`)?.focus(); };
+el('bar').addEventListener('click', (e) => { if (e.target.closest('#take')) take(); if (e.target.closest('#copy')) copy(); });
+el('bar').addEventListener('submit', (e) => { e.preventDefault(); const v = el('msg').value.trim(), j = job(); if (!v) return el('msg').focus(); el('msg').value = ''; j.steps.push(['me', v]); if (j.kind === 'told') Object.assign(j, { kind: 'run', now: 'Working on it', n: 1, of: 5, unit: 'steps' }); list(); log(); el('body').scrollTop = 1e6; el('msg').placeholder = 'Tell it something'; });
+el('log').addEventListener('click', (e) => { const w = e.target.closest('[data-way]'); if (!w) return; const j = job(), yes = w.dataset.way === '0'; j.steps.push(['me', j.ways[w.dataset.way]]); if (yes) Object.assign(j, { kind: 'run', now: 'Sending reminders', n: 0, of: 6, unit: 'reminders' }); else j.kind = 'told'; list(); log(); el('msg').focus(); });
+function tick() { if (window.hf?.paused) return; for (const j of jobs) { if (j.kind !== 'run') continue; j.n++; const s = $(`[data-s="${j.id}"]`); if (j.n >= j.of) { j.steps.push([j.now, `${j.of} ${j.unit}`]); j.kind = j.where ? 'rest' : 'told'; j.last = NOW; const f = document.activeElement?.closest?.('.r')?.dataset.id; list(f); if (j.id === cur) { log(); if (j.where) bar(); } continue; } if (s) s.textContent = says(j); if (j.id === cur && el('n')) el('n').textContent = `${j.n} of ${j.of} ${j.unit}`; } }
+document.addEventListener('ui:state', () => { const st = ui.state; clearInterval(timer); jobs = JOBS(); el('two').classList.remove('is-open');
+  if (st === 'nothing-elsewhere') { jobs = jobs.filter((j) => !j.where); return show(5, true); } if (st === 'taken-back-there') { Object.assign(jobs[4], { where: 'Office computer', stolen: true }); show(5, true); } else show({ 'waits-there': 2, idle: 3, 'no-signal': 4 }[st] || 1, true);
+  if (st === 'taken-over') { const j = job(); j.steps.push(['move', `Taken over from ${the(j.where)} at ${NOW}`]); j.where = null; show(1, true); } timer = setInterval(tick, 1300); });
+</script>
+</body>
+</html>

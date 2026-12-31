@@ -3,7 +3,7 @@
 
 Details stay open at the side with people, files and notes, while you press through events.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Preparing a day, visits with notes and files, and going through events one by one.
@@ -87,3 +87,4 @@ A full page with “Calendar” as the way back, the same order, and the arrows 
 - [Event details popover](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-details-popover.md): Press an event and a small card opens beside it with the facts, your answer and Edit.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers.md): View or edit one record without leaving the page.
 - [Properties and side panels](https://mj1618.github.io/handfeel-ux-atlas/index/types/side-panels.md): Change the details of what is selected while you see the result.
+- Alternative to [Floating event window](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/event-window-that-stays.md): Details stand in a small window you can move. It stays open while you press other events.

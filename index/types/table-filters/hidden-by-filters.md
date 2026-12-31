@@ -3,7 +3,7 @@
 
 The end of the list says how many rows each filter hides, and one press shows them.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Shared lists where a missing row leads to a wrong step: orders, invoices, contacts, stock, tickets

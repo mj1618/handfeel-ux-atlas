@@ -3,7 +3,7 @@
 
 One Add filter button offers every field; each condition becomes a chip you can edit.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with ten or more fields, where each person uses a different two or three
@@ -98,7 +98,7 @@ Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open 
 - [Sentence filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
 - Alternative to [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - Alternative to [Search, filters and main button in one row](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/search-filters-and-action.md) in Toolbars over tables and lists: Search at the left, filters beside it, view settings and New invoice at the right.
-- Alternative to [Result count line with filter chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-toolbars/result-count-line.md) in Toolbars over tables and lists: "37 of 310 invoices" above the list, with a chip for each filter and Clear filters.
+- Alternative to [Search form with a Search button](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters/fill-in-then-search.md): Fill in several fields above the list, then press Search. The list changes once.
 
 ## Tested by agents, not by people
 

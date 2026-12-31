@@ -92,7 +92,7 @@ Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thu
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
 - Alternative to [Three-pane inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
 - Alternative to [Push side panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
-- Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
+- Alternative to [Next one opens after saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/next-opens-by-itself.md) in Work queues and triage: Save a record, and the next one from the list opens in its place. You choose what happens after saving.
 
 ## Tested by agents, not by people
 

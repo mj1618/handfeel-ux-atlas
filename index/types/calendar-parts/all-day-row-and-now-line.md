@@ -3,7 +3,7 @@
 
 Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every day and week view with hours: team calendars, bookings, staff plans.

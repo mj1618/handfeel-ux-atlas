@@ -3,7 +3,7 @@
 
 What the chatbot could not answer last week, by topic; write the answer once and try it on those questions.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who runs a chatbot for customers and wants it to get better each week
@@ -90,4 +90,5 @@ Figures and topics are one page, a topic is the next one with Back. The answer b
 - [Support manager dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
 - [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
+- Alternative to [Blind review of AI answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen/marks-hidden-until-yours.md): Mark an AI answer first. Then the marks of the others open beside yours, with the differences counted.
 - Alternative to [AI visit note review](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.

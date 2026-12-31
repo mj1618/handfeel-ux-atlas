@@ -3,7 +3,7 @@
 
 A bar for each day of the week; drag it up or down. School days move together.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tablets, consoles and video services where the whole time counts.
@@ -79,3 +79,4 @@ Seven narrow bars fit in the width. A tap sets the height, the line can be dragg
 - [Time limits per app](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/app-time-limits.md): All apps with today’s use; for each one choose minutes a day, always allowed or blocked.
 - [Opening hours and booking rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours.md): Let a business say when it is open and when people can book.
 - [Ask for more time](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/ask-for-more-time.md): The child asks for 15, 30 or 60 minutes with a reason; the parent answers with one press.
+- Alternative to [Rules by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/parental-controls/rules-by-time-of-day.md): School, homework, dinner and bedtime each have their own rules, and switch by themselves through the week.

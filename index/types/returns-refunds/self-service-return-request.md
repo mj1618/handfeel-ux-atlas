@@ -3,7 +3,7 @@
 
 The customer picks items, a reason and what they want, and gets a return code at once.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md
 Rebuild it with the product's own components. 
 
 - Best for: Online shops with more than a few returns a week, above all for clothes, shoes and gifts.
@@ -91,7 +91,7 @@ One step per screen with Continue and Back at the bottom. The other steps shrink
 - [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.
 - Alternative to [Order page with item actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages/order-with-item-actions.md) in Order detail pages: Every item has its own buttons: buy again, return, review, get help, track or cancel.
 - Alternative to [Instant decision](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages/result-at-once.md) in Form sent and thank-you pages: The answer follows in seconds: approved, declined or sent to a person, with the reason.
-- Alternative to [Refund status tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-status-tracker.md): Shows the amount, the card it goes to, the step it is at and the last day it should arrive.
+- Alternative to [Return without an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/return-without-an-account.md): Order number and email open the return. No sign-in, and a return number at the end.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
   "name": "File managers",
   "section": "files-content",
   "job": "Let people find, look at, sort out and get back the files of a team.",
-  "summary": "Folders as a table, icons or columns, recent files, shared with me, pictures, a picker, a trash, storage cleanup.",
+  "summary": "Folders as a table, icons or columns, recent, shared with me, pictures, a picker, trash, cleanup, shared deletes.",
   "usefulness": 60,
   "aka": [
     "file browser",
@@ -43,7 +43,14 @@
     "get info",
     "file details panel",
     "request access",
-    "shortcut to a shared file"
+    "shortcut to a shared file",
+    "delete for me",
+    "delete for everyone",
+    "delete for everybody",
+    "remove from my files",
+    "remove or destroy",
+    "delete shared file",
+    "transfer ownership"
   ],
   "tags": [
     "files",
@@ -108,6 +115,11 @@
       "if": "Folders are deep, screens are wide and people browse all day",
       "use": "column-browser",
       "because": "Every level stays in view. Offer it as a second view beside the table."
+    },
+    {
+      "if": "People own files that others use too, and can delete them",
+      "use": "for-me-or-for-everybody",
+      "because": "Tidying up your own list must not take a file from the team. Add it to any of the others. Not tested yet."
     }
   ],
   "compare": {
@@ -191,6 +203,14 @@
         "No",
         "Good, facts in a sheet",
         "Medium: rights and requests"
+      ],
+      "for-me-or-for-everybody": [
+        "Delete on a shared file",
+        "Letting go without harm",
+        "Yes: a choice for each",
+        "No",
+        "Very good, as a sheet",
+        "Medium: owners and rights"
       ]
     }
   },
@@ -260,7 +280,7 @@
       "verified": true
     },
     {
-      "title": "Delete and restore files in Google Drive",
+      "title": "Delete files in Google Drive",
       "url": "https://support.google.com/drive/answer/2375102?hl=en&co=GENIE.Platform%3DDesktop",
       "product": "Google Drive",
       "publisher": "Google",
@@ -410,6 +430,14 @@
       "publisher": "Microsoft",
       "howUsed": "Properties of an object in a window or beside it, with the general facts first. Written for an older Windows. Informed the panel in shared-with-me.",
       "accessed": "2026-12-29",
+      "verified": true
+    },
+    {
+      "title": "CryptDrive",
+      "url": "https://docs.cryptpad.org/en/user_guide/drive.html",
+      "publisher": "CryptPad",
+      "howUsed": "Removing takes a document out of one drive, destroying deletes it for all; the owner is asked which on emptying the trash. Basis for for-me-or-for-everybody.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -1560,6 +1588,128 @@
       "apps": [
         "content",
         "projects"
+      ]
+    },
+    {
+      "id": "for-me-or-for-everybody",
+      "name": "Delete for me or for everybody",
+      "usefulness": 44,
+      "origin": "sourced",
+      "idea": "Deleting a shared file asks: only from your files, or for everybody who uses it?",
+      "bestFor": "Shared files that belong to one person: team drives, client folders, documents, chats with attachments.",
+      "avoidWhen": "Files belong to the team and not to a person. Then deleting is always for everybody, and a trash is enough.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody loses a file because somebody else tidied up",
+          "It names who is affected before anything happens",
+          "The harmless answer is the one already chosen"
+        ],
+        "costs": [
+          "A question where deleting was one press, though only for shared files of your own",
+          "The file needs a new owner when the old one lets go",
+          "“For everybody” cannot take back copies that others have made"
+        ]
+      },
+      "seenIn": [
+        "CryptPad: on emptying the trash, the owner chooses to remove or to destroy",
+        "Google Drive: Remove for files of others, Move to trash for your own"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title: Delete “Winter sale plan.docx”?",
+          "One line with the faces and names of those who use it too",
+          "Two cards to choose from: “Only for me”, with who keeps it, and “For everybody”, with who loses it, where it is in use, and how long it can be put back",
+          "Under “Only for me”: New owner, with a name already in it",
+          "Cancel, and one button that says the answer: “Remove from my files” or, in red, “Delete for everybody”",
+          "For several files: one row per file that is yours and shared, each with the two answers, and one line about the rest"
+        ],
+        "flow": [
+          "Press Delete on a file of yours that others use. The window opens with “Only for me” chosen",
+          "Press Remove from my files: it leaves your list, the others notice nothing, and the new owner is told",
+          "Or choose For everybody: the button turns red and says so. The file goes to the trash for 30 days",
+          "Both end with a message with Undo",
+          "Emptying the trash asks the same for each file that others still use"
+        ],
+        "behaviour": [
+          "The question comes only for a file that is yours and that somebody else uses",
+          "Yours alone: straight to the trash, with Undo and no question",
+          "Somebody else’s: the button is a cross and not a bin. It only takes the file off your list, with Undo: “Birchwell Ceramics still has it”",
+          "The new owner is the person who may edit it and used it last. You can choose another",
+          "No one left who may edit: say so, and offer only For everybody or Cancel",
+          "Several files start on “Only for me”, and the red button appears as soon as one is for everybody",
+          "“For everybody” also closes links to it and leaves an empty place where it was used, so name that place",
+          "It can be put back for 30 days by whoever deleted it. It then returns to everybody",
+          "Emptying the trash has no Undo. What others keep stays with them"
+        ],
+        "states": [
+          "Yours and shared: only for me is chosen",
+          "For everybody chosen: red button",
+          "Several files, a choice for each",
+          "Somebody else’s file: taken off at once",
+          "Emptying the trash",
+          "The list with nothing open"
+        ],
+        "keyboard": [
+          "The window starts on its title",
+          "Arrow keys: from one answer to the other",
+          "Enter: do what the button says",
+          "Escape: close, nothing deleted",
+          "Afterwards the focus goes to the title of the list, and Undo is in the message"
+        ],
+        "phone": "The window comes up from the bottom. The new owner takes the full width, and both buttons share the last row.",
+        "a11y": [
+          "The two answers are a radio group, for several files a named pair of buttons each",
+          "The number of people is said in names, not only faces",
+          "The red button says “for everybody” in words"
+        ],
+        "copy": [
+          "“Only for me” and “For everybody”. Not “Remove” and “Delete”, which mean the same to most people",
+          "Names, not numbers, up to about four people",
+          "“Noor, Elliot and Malik keep it.”",
+          "The button repeats the answer: “Delete for everybody”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet with the two answers as two large buttons, as chat apps do for messages."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same window. A swipe on a shared file opens it and does not delete."
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The file system’s bin asks when a file in a synced shared folder is deleted."
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The new owner gets a message: “Priya gave you Winter sale plan.docx”."
+        }
+      ],
+      "alternatives": [
+        "bin-with-days",
+        "shared-with-me",
+        "confirmations",
+        "share-dialogs/people-and-roles"
+      ],
+      "states": [
+        "yours-and-shared",
+        "for-everybody",
+        "several",
+        "somebody-elses",
+        "empty-trash",
+        "list"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "any",
+        "content"
       ]
     }
   ],

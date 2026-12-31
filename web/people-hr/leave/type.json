@@ -3,7 +3,7 @@
   "name": "Leave and absence",
   "section": "people-hr",
   "job": "Ask for time off, answer requests, and see who is away.",
-  "summary": "Request with balance, approval with the team, who is away, a year planner, balance over time, suggested dates.",
+  "summary": "Request with balance, approval with the team, who is away, many people at once, a year planner, balance, dates.",
   "usefulness": 54,
   "aka": [
     "time off request",
@@ -18,7 +18,13 @@
     "who's away",
     "leave balance",
     "vacation tracker",
-    "sick leave"
+    "sick leave",
+    "bulk leave entry",
+    "batch leave",
+    "office closure",
+    "company shutdown days",
+    "record leave for several employees",
+    "time-off calendar"
   ],
   "tags": [
     "leave",
@@ -46,6 +52,11 @@
       "if": "Somebody has to say yes, and a minimum of people must stay",
       "use": "leave-approval-with-team-calendar",
       "because": "It says in words whether enough people are in, and offers other dates instead of a bare no."
+    },
+    {
+      "if": "The office enters leave for others, such as a closed week or a training day",
+      "use": "mark-many-days-and-people",
+      "because": "Days and people are chosen once, and it shows who is already away or short of leave before saving."
     },
     {
       "if": "People plan most of the year in one sitting",
@@ -120,6 +131,14 @@
         "After each suggestion",
         "One",
         "Good: short rows"
+      ],
+      "mark-many-days-and-people": [
+        "Office staff, for others",
+        "Days and people",
+        "Everybody, four weeks",
+        "After saving, for each person",
+        "Many, for many people",
+        "Two lists instead of the grid"
       ]
     }
   },
@@ -144,7 +163,8 @@
     "No way to take a request back or change it before it is answered.",
     "Not holding requested days, so the same days are planned twice.",
     "Sick days during leave that still use up annual leave. Whether they come back depends on the country: make it a rule you can set.",
-    "First come, first served at Christmas. Collect wishes until a date, then answer them together."
+    "First come, first served at Christmas. Collect wishes until a date, then answer them together.",
+    "Entering a closed week for everybody without leaving out people who are away or do not work then. They lose the days twice."
   ],
   "usedIn": [
     "hr-screen",
@@ -158,7 +178,8 @@
     "team-schedulers",
     "people-directories",
     "pay-runs",
-    "notification-centres"
+    "notification-centres",
+    "bulk-actions"
   ],
   "sources": [
     {
@@ -255,6 +276,14 @@
       "publisher": "oneHR",
       "howUsed": "Booking starts with a press on the first day in the leave calendar.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Batch Processing of Employee Annual Leave on the Calendar",
+      "url": "https://www.brightpay.co.uk/docs/24-25/annual-leave/batch-processing-of-employee-annual-leave-on-the-calendar/",
+      "publisher": "BrightPay",
+      "howUsed": "Several dates chosen on the calendar, then set for several employees in one go, and unset in the same way.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -647,6 +676,125 @@
       "width": "full",
       "apps": [
         "hr"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "mark-many-days-and-people",
+      "name": "Mark many days and people at once",
+      "usefulness": 46,
+      "idea": "Pick days along the top and people down the side. Where they cross, leave is recorded in one go.",
+      "bestFor": "Office staff who enter leave for others: a closed week at Christmas, a training day, leave written on a paper list.",
+      "avoidWhen": "People ask for their own leave. Then one request with its balance is clearer, and somebody answers it.",
+      "tradeoffs": {
+        "gains": [
+          "One entry instead of one for each person",
+          "Shows before saving who is away already, does not work, or has too little leave",
+          "Single days can be taken out without starting again"
+        ],
+        "costs": [
+          "A wrong tick changes many balances at once, so Undo is a must",
+          "Skips asking and answering",
+          "The grid needs a wide screen; a phone gets two lists instead"
+        ]
+      },
+      "seenIn": [
+        "BrightPay (several dates, Set for Multiple Employees, and unset)"
+      ],
+      "spec": {
+        "anatomy": [
+          "Bar: Record or Take away, the kind of leave, the team, the dates shown with earlier and later",
+          "Grid: four weeks of weekdays along the top, each week with its own heading, people down the side with tick boxes, All 8 people on top",
+          "Cell where a chosen day and a chosen person cross: filled with a check. Grey: away already. Short line: does not work that day. Outline: left out by you",
+          "Two columns at the right for each person: what it takes, and what is left after",
+          "Bar at the bottom: “6 people, 29 to 31 Dec”, who is left out and why, Clear, and Record 16 days"
+        ],
+        "flow": [
+          "Press the days, or drag over them, or press the heading of a week",
+          "Tick the people, or all of them",
+          "Look at the crossing cells and the last column. Press a cell to take that one day out, or an empty cell to add one",
+          "Press Record 16 days. The cells turn grey, and a message offers Undo",
+          "To correct it later, choose Take away, the same days and people, and press Take away"
+        ],
+        "behaviour": [
+          "Days and people can be chosen in any order. Nothing is saved before the button",
+          "Only days that count are filled: no weekends, holidays, days somebody does not work, or days already away. So the total is the real number of leave days",
+          "Shift and a press choose everything from the last day to this one. Dragging from a chosen day takes days off again",
+          "Chosen days stay chosen when you go to other weeks, and the bar at the bottom names all of them",
+          "Changing the team keeps the days and drops people who are not in it",
+          "Too little leave is a warning with the name and the number of days short. It can still be recorded",
+          "Training and unpaid leave take nothing from the balance",
+          "Undo stays for ten seconds and brings the choice back as well",
+          "Each person gets their own message about what was recorded"
+        ],
+        "states": [
+          "Days and people chosen",
+          "Nothing chosen: “Nothing chosen yet”, the button is off",
+          "Only days or only people: “Now choose the people”",
+          "Single days left out or added",
+          "Not enough leave: in red in the row and in the bar",
+          "Recorded: grey cells, new balances, Undo",
+          "Take away: red cells with a cross, the days given back"
+        ],
+        "keyboard": [
+          "Tab: bar, week headings, one stop for the days, then the tick boxes",
+          "Left and right move along the days, Space chooses one, Shift and an arrow choose as you go",
+          "Arrow down goes into the cells. Arrows move there, Space takes one out or adds it"
+        ],
+        "phone": "Two steps on one page: the days as a small calendar to tap, then the people as a list with tick boxes and what is left. “3 days” beside a name opens that person’s days, to take one out. The bar with the total stays at the bottom.",
+        "a11y": [
+          "Day buttons say the full date and whether they are chosen",
+          "Each cell is named with person and day, and says “away already” or “does not work”",
+          "The total at the bottom is announced after each change",
+          "Check, cross and outline tell the states apart without colour"
+        ],
+        "copy": [
+          "The button holds the total: “Record 16 days”",
+          "Say why somebody is left out: “Nothing to add for Daniel and Luca: away already or not working”",
+          "“1.5 short” in the row, “You can still record it” in the bar"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Two lists: tap the days, tick the people, one button with the total"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "calendars-on-tablet",
+          "how": "The same grid, drag over the days with a finger"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The wall chart in the office: draw a line through the week for everybody"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "In payroll programs: press the days with Ctrl held, then “for several people” from the menu of the leave button"
+        }
+      ],
+      "alternatives": [
+        "team-absence-calendar",
+        "year-calendar-leave-planner",
+        "leave-request-with-balance",
+        "bulk-actions"
+      ],
+      "states": [
+        "days-and-people-chosen",
+        "nothing-chosen",
+        "one-left-out",
+        "not-enough-leave",
+        "recorded",
+        "take-away"
+      ],
+      "height": 700,
+      "width": "full",
+      "apps": [
+        "hr",
+        "accounting"
       ]
     },
     {

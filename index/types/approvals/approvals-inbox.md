@@ -3,7 +3,7 @@
 
 All requests in a list, the open one beside it. Answer, and the next one opens.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents.
@@ -104,9 +104,9 @@ First only the list. A press opens the request on the full screen, with All requ
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Next one opens after saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/next-opens-by-itself.md) in Work queues and triage: Save a record, and the next one from the list opens in its place. You choose what happens after saving.
 - Alternative to [Approve or decline by email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/approval-email.md) in Transactional emails: The facts and two buttons, Approve and Decline. One more press on a page confirms.
 - Alternative to [Waiting for approval banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/waiting-for-approval-banner.md): A box on top of the record says who must approve and since when, with Remind and Withdraw.
-- Alternative to [Approve new members](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/approve-new-members.md) in Team members and invitations: People who asked to join, each with who they are, a role to give, and Accept or Decline.
 
 ## Tested by agents, not by people
 

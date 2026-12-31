@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals one after another</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } [hidden] { display: none !important; }
+  .top { display: grid; gap: var(--sp-3); } .top__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .by { display: flex; align-items: center; gap: 10px; min-width: 0; } .by > span:last-child { min-width: 0; }
+  .facts { display: grid; margin: 0; } .facts > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 4px var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); }
+  .say { display: grid; gap: var(--sp-3); } .say .ui-row { flex-wrap: wrap; } .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+
+/* This option */
+  .page { max-width: 1040px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-6) 56px; align-items: start; }
+  .cols h2 { margin-bottom: var(--sp-4); outline: 0; }
+  .chain { margin: 0; padding: 0; list-style: none; } .chain > li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--sp-4); padding-bottom: var(--sp-5); } .chain > li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 36px; bottom: 4px; width: 2px; background: var(--line); } .chain > li.is-yes:not(:last-child)::before { background: var(--primary); }
+  .no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-press); background: var(--surface); color: var(--text-muted); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .is-yes > .no { background: var(--primary); color: var(--on-primary); box-shadow: none; } .is-now > .no { box-shadow: inset 0 0 0 2px var(--primary); color: var(--text); } .is-no > .no { background: var(--bad); color: var(--surface); box-shadow: none; }
+  .step { min-width: 0; padding-top: 2px; } .step__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-4); } .step__top b { font-weight: var(--fw-strong); } .is-later .step__top b { font-weight: var(--fw-regular); } .step__top > span:last-child { font-size: var(--fs-13); color: var(--text-muted); } .step q { display: block; margin-top: 4px; quotes: "“" "”"; line-height: 20px; }
+  .is-now.is-me .step { padding: var(--sp-4) var(--sp-5) var(--sp-5); margin-top: -10px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .step .say { margin-top: var(--sp-4); }
+  .step textarea { width: 100%; } .take { margin: 4px 0 0 -10px; }
+  .order { max-width: 640px; } .order ol { margin: 0 0 var(--sp-4); padding: 0; list-style: none; border-top: 1px solid var(--line); } .order li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .order .ui-row { gap: 4px; } .order__add { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-bottom: var(--sp-6); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols > aside { grid-row: 1; } .cols > aside .more { display: none; } .cols > aside h2 { display: none; } }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } h1 { font-size: 22px; line-height: 28px; } .is-now.is-me .step { padding: var(--sp-4); } .chain > li { gap: 0 var(--sp-3); } .say .ui-row .ui-btn { flex: 1 1 auto; } .say .ui-row .ui-btn--primary { flex-basis: 100%; } .order .ui-btn--icon { min-width: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="top"><div class="top__title"><h1>10 office chairs</h1><span id="badge"></span></div><div class="by"><span class="ui-avatar ui-avatar--2" aria-hidden="true">MB</span><span class="ui-two ui-two--wrap"><span>Marcus Bell</span><small id="asked">Office manager, asked today at 9:12 am</small></span></div></header>
+  <div class="cols" id="view">
+    <section aria-labelledby="ct"><h2 id="ct" tabindex="-1"></h2><ol class="chain" id="chain"></ol></section>
+    <aside aria-label="The request"><h2>The request</h2><dl class="facts"><div><dt>Amount</dt><dd><b>$3,490.00</b><small>Corliss Office Furniture</small></dd></div><div><dt>What</dt><dd>10 task chairs, black, $349.00 each</dd></div><div class="more"><dt>Why</dt><dd>Ten people move to the second floor on Monday 11 January.</dd></div><div class="more"><dt>Needed by</dt><dd>Monday 4 January<small>Later, the chairs come after the move.</small></dd></div><div class="more"><dt>Budget</dt><dd>$1,400.00 left after this</dd></div></dl></aside>
+  </div>
+  <section class="order" id="edit" aria-labelledby="et" hidden><h2 id="et" style="margin-bottom:4px">Who approves, and in what order</h2><p class="fine" style="margin-bottom:var(--sp-4)">Each person is asked when the one before has said yes.</p><ol id="rows"></ol><div class="order__add"><span class="ui-select"><select id="who" aria-label="Person to add"></select></span><button class="ui-btn ui-btn--lg" type="button" id="add"><i data-ui-icon="plus"></i>Add as last</button></div><button class="ui-btn ui-btn--primary" type="button" id="send"></button></section>
+  <div class="try" id="try"></div>
+</main>
+<script>
+/* The same request in every option of this type: 10 office chairs, asked for by Marcus Bell */
+const $ = (id) => document.getElementById(id), I = ui.icon, esc = ui.escape;
+const btn = (act, text, kind = '', more = '') => `<button type="button" class="ui-btn ${kind}" data-act="${act}" ${more}>${text}</button>`;
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.av}" aria-hidden="true">${p.ini}</span>`, first = (p) => p.name.split(' ')[0];
+const P = { dana: { name: 'Dana Brooks', ini: 'DB', av: 3, role: 'Budget for the second floor' }, helen: { name: 'Helen Marchetti', ini: 'HM', av: 6, role: 'Purchases over $3,000.00' }, tom: { name: 'Tom Eriksen', ini: 'TE', av: 1, role: 'Finance, pays the supplier' }, aiko: { name: 'Aiko Lindgren', ini: 'AL', av: 4, role: 'Building and safety' } };
+const ME = 'helen'; let order = ['dana', 'helen', 'tom'], said = {}, ask = null, form = null, words = '', at = 'chain', sent = false;
+const now = () => order.find((id) => said[id]?.kind !== 'yes'), stopped = () => order.find((id) => said[id]?.kind === 'no'), done = () => !now();
+const names = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+
+function mine() {   // what you can do in your own step
+  if (form) return `<div class="say"><div class="ui-field"><label class="ui-label" for="w">${form === 'no' ? 'Why not? Marcus will read this.' : 'What do you want to know from Marcus?'}</label><textarea class="ui-textarea" id="w" rows="2">${esc(words)}</textarea><p class="ui-error" id="we" hidden>${I('alert', 'sm')}<span>${form === 'no' ? 'Write a reason, so that Marcus can change it' : 'Write what you want to know'}</span></p></div><div class="ui-row">${btn('sendform', form === 'no' ? 'Reject request' : 'Send question', form === 'no' ? 'ui-btn--danger' : 'ui-btn--primary')}${btn('cancel', 'Cancel')}</div></div>`;
+  const next = order[order.indexOf(ME) + 1];
+  return `<div class="say">${ask ? `<p class="fine">You asked Marcus: “${esc(ask)}” It stays your turn until you answer.</p>` : `<p>${next ? `After your yes it goes to ${P[next].name}.` : 'After your yes the order goes out today at 5:00 pm.'}</p>`}<div class="ui-row">${btn('yes', 'Approve $3,490.00', 'ui-btn--primary')}${btn('ask', 'Ask')}${btn('no', 'Reject')}</div></div>`;
+}
+function draw(focus) {
+  const cur = now(), no = stopped(), n = order.length; $('view').hidden = at !== 'chain'; $('edit').hidden = at === 'chain';
+  $('badge').innerHTML = at !== 'chain' ? '<span class="ui-status">Draft</span>' : done() ? '<span class="ui-status ui-status--done">Approved</span>' : no ? '<span class="ui-status ui-status--stopped ui-status--bad">Rejected</span>' : cur === ME ? '<span class="ui-status ui-status--part">Waiting for you</span>' : `<span class="ui-status ui-status--part">Waiting for ${P[cur].name}</span>`;
+  $('asked').textContent = at === 'chain' ? `Office manager, asked ${sent ? 'just now' : 'today at 9:12 am'}` : 'Office manager, not sent yet';
+  if (at !== 'chain') return edit(focus);
+  $('ct').textContent = done() ? `All ${n} said yes` : no ? `Stopped at step ${order.indexOf(no) + 1} of ${n}` : `Step ${order.indexOf(cur) + 1} of ${n}: ${cur === ME ? 'your turn' : P[cur].name}`;
+  $('chain').innerHTML = order.map((id, i) => { const p = P[id], s = said[id], me = id === ME, is = s?.kind === 'yes' ? 'yes' : s?.kind === 'no' ? 'no' : id === cur && !no ? 'now' : 'later', before = P[order[i - 1]], who = me ? 'You' : p.name;
+    const when = is === 'yes' ? `Approved ${s.when}` : is === 'no' ? `Rejected ${s.when}` : is === 'now' ? `${me ? 'Your turn since' : 'Asked'} ${(said[order[i - 1]]?.when ?? (sent ? 'just now' : 'today, 9:12 am')).replace('today, ', me ? '' : 'today, ')}`.replace('since just now', 'now') : no ? 'Was not asked' : `After ${order[i - 1] === ME ? 'you' : first(before)}`;
+    const early = me && is === 'later' && !no, back = me && is === 'yes' && !order.slice(i + 1).some((x) => said[x]);
+    return `<li class="is-${is}${me ? ' is-me' : ''}" ${is === 'now' ? 'aria-current="step"' : ''}><span class="no" aria-hidden="true">${is === 'yes' ? I('check', 'sm') : is === 'no' ? I('x', 'sm') : i + 1}</span><div class="step"><div class="step__top"><b>${who}</b><span>${when}</span></div><p class="fine">${p.role}</p>${s?.note ? `<q>${esc(s.note)}</q>` : ''}${me && is === 'now' ? mine() : ''}${early ? `<div class="ui-alert ui-alert--warn" style="margin-top:12px">${I('clock')}<div class="ui-alert__body"><p class="ui-alert__title">You cannot answer yet</p><p>${P[cur].name} comes before you. You get a message when it is your turn.</p></div></div>` : ''}${is === 'now' && !me ? `<div style="margin-top:8px">${said.reminded === id ? `<span class="ui-btn ui-btn--done">${I('check')}Reminded</span>` : btn('remind', `Remind ${first(p)}`)}</div>` : ''}${back ? btn('back', 'Take my yes back', 'ui-btn--ghost ui-btn--sm take') : ''}</div></li>`; }).join('')
+    + `<li class="is-${done() ? 'yes' : 'later'}"><span class="no" aria-hidden="true">${I('truck', 'sm')}</span><div class="step"><div class="step__top"><b>${no ? 'The order does not go out' : 'The order goes to Corliss'}</b><span>${done() ? 'Today at 5:00 pm' : ''}</span></div><p class="fine">${no ? `Marcus can change it and send it again. It then starts with ${first(P[order[0]])}.` : done() ? 'Marcus has been told' : `When all ${n} have said yes`}</p></div></li>`;
+  const next = cur && cur !== ME && !no ? cur : null; $('try').innerHTML = next ? `<span>Try it:</span>${btn('play', `Answer yes as ${first(P[next])}`, 'ui-btn--sm')}` : ''; $('try').hidden = !next;
+  if (focus) { ($(focus) ?? $('ct')).focus({ preventScroll: focus === 'ct' }); if (focus === 'ct') ui.settle($('chain')); }
+}
+/* Setting the order, before it is sent */
+function edit(focus) {
+  $('rows').innerHTML = order.map((id, i) => `<li><span class="no" aria-hidden="true">${i + 1}</span><span class="ui-two ui-two--wrap"><span>${P[id].name}</span><small>${P[id].role}</small></span><span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="-1" data-id="${id}" aria-label="Move ${P[id].name} up" ${i ? '' : 'disabled'}>${I('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-move="1" data-id="${id}" aria-label="Move ${P[id].name} down" ${i < order.length - 1 ? '' : 'disabled'}>${I('arrow-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-out="${id}" aria-label="Remove ${P[id].name}" ${order.length > 1 ? '' : 'disabled'}>${I('x')}</button></span></li>`).join('');
+  const free = Object.keys(P).filter((id) => !order.includes(id)); $('who').innerHTML = free.map((id) => `<option value="${id}">${P[id].name}</option>`).join(''); document.querySelector('.order__add').hidden = !free.length;
+  $('send').textContent = `Send to ${P[order[0]].name}`; $('try').hidden = true;
+  if (focus) { const [id, by] = focus, b = $('rows').querySelector(`[data-id="${id}"][data-move="${by}"]:not(:disabled)`) ?? $('rows').querySelector(`[data-id="${id}"]:not(:disabled)`) ?? $('rows').querySelector('button:not(:disabled)') ?? $('send'); b.focus({ preventScroll: true }); }
+}
+$('rows').addEventListener('click', (e) => { const m = e.target.closest('[data-move]'), o = e.target.closest('[data-out]');
+  if (m) { const i = order.indexOf(m.dataset.id), j = i + +m.dataset.move; [order[i], order[j]] = [order[j], order[i]]; edit([m.dataset.id, m.dataset.move]); ui.say(`${P[m.dataset.id].name} is now number ${j + 1} of ${order.length}`); }
+  if (o) { const was = [...order]; order = order.filter((x) => x !== o.dataset.out); edit([order[0], 1]); ui.toast(`${P[o.dataset.out].name} removed`, { action: 'Undo', onAction() { order = was; edit(); } }); } });
+$('add').onclick = () => { const id = $('who').value; order.push(id); edit([id, -1]); ui.say(`${P[id].name} added as number ${order.length}`); };
+$('send').onclick = () => { at = 'chain'; sent = true; said = {}; draw('ct'); ui.say(`Sent to ${P[order[0]].name}`); };
+document.addEventListener('click', (e) => { const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  if (act === 'yes') { said[ME] = { kind: 'yes', when: 'just now' }; ask = null; draw('ct'); ui.say(done() ? 'Approved. The order goes out at 5:00 pm.' : `Approved. It is with ${P[now()].name} now.`); }
+  if (act === 'ask' || act === 'no') { form = act; words = ''; draw('w'); }
+  if (act === 'cancel') { const f = form; form = null; draw(); document.querySelector(`[data-act="${f}"]`)?.focus(); }
+  if (act === 'sendform') { if (!words.trim()) { $('we').hidden = false; $('w').setAttribute('aria-invalid', 'true'); $('w').focus(); return; } if (form === 'no') said[ME] = { kind: 'no', when: 'just now', note: words.trim() }; else ask = words.trim(); const f = form; form = null; draw('ct'); ui.say(f === 'no' ? 'Rejected. Marcus has been told.' : 'Question sent to Marcus'); }
+  if (act === 'back') { delete said[ME]; draw('ct'); ui.say('Taken back. It is your turn again.'); }
+  if (act === 'remind') { said.reminded = now(); draw('ct'); ui.toast(`${first(P[now()])} got a message`); }
+  if (act === 'play') { said[now()] = { kind: 'yes', when: 'just now' }; draw('ct'); } });
+$('chain').addEventListener('input', (e) => { if (e.target.id === 'w') { words = e.target.value; $('we').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+const D1 = { kind: 'yes', when: 'today, 11:20 am', note: 'Fits the budget. The old chairs stay downstairs.' }, H1 = { kind: 'yes', when: 'today, 1:40 pm' }, S = ui.state;
+if (S === 'set-the-order') at = 'edit'; else if (S === 'passed-on') said = { dana: D1, helen: H1 }; else if (S === 'approved') said = { dana: D1, helen: H1, tom: { kind: 'yes', when: 'today, 2:15 pm' } }; else if (S === 'rejected') said = { dana: D1, helen: { kind: 'no', when: 'today, 1:40 pm', note: 'Nine are enough. Priya keeps the chair she has.' } }; else if (S !== 'too-early') said = { dana: D1 };
+draw();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One case fills the screen with its proof and three answers. Then the next one comes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md
 Rebuild it with the product's own components. 
 
 - Best for: Ten to a hundred decisions of the same kind: refunds, photos, applications, flagged payments.
@@ -97,8 +97,8 @@ One column: photo, question, checks. The three answers sit at the bottom under t
 - [Access review](https://mj1618.github.io/handfeel-ux-atlas/index/types/permissions/access-review.md) in Roles and permissions: Every few months, keep or remove access, with the odd cases listed first.
 - [Media clean-up list](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/media-clean-up-list.md) in Media library pages: Not all files, only what is wrong with them, and each row has its fix in it.
 - Alternative to [Alert on the row](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
+- Alternative to [Next one opens after saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/next-opens-by-itself.md): Save a record, and the next one from the list opens in its place. You choose what happens after saving.
 - Alternative to [Notification inbox page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
-- Alternative to [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
 
 ## Tested by agents, not by people
 

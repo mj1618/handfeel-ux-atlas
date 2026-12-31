@@ -3,7 +3,7 @@
  "name": "Progress and long jobs",
  "section": "feedback",
  "job": "Start something that takes minutes, carry on, and come back to a clear result.",
- "summary": "Progress bars, steps, background tasks, and results where some of it failed.",
+ "summary": "Progress bars, one or two at once, steps, background jobs, and results where some of it failed.",
  "usefulness": 70,
  "aka": [
   "progress bar",
@@ -23,7 +23,17 @@
   "retry failed",
   "row status column",
   "progress per row",
-  "run a column"
+  "run a column",
+  "two progress bars",
+  "overall progress",
+  "current file progress",
+  "file transfer dialog",
+  "skip this file",
+  "progress dialog",
+  "run in background",
+  "background queue",
+  "minimise to background",
+  "multi-step loader"
  ],
  "tags": [
   "progress",
@@ -42,6 +52,11 @@
    "because": "Done, total and time left stand where they pressed the button."
   },
   {
+   "if": "Several files or steps of very different size run one after the other",
+   "use": "one-bar-for-this-one-for-all",
+   "because": "The small bar proves that a large file still moves, the large one says how long all of it takes."
+  },
+  {
    "if": "A batch of more than about 20 can fail in part",
    "use": "partly-done",
    "because": "It shows the few that failed, by cause, and sends only those again. Use it as the end of any other option."
@@ -50,6 +65,11 @@
    "if": "People start jobs on several pages and go on working",
    "use": "goes-to-the-tray",
    "because": "One button on every page shows what runs, what waits and what failed."
+  },
+  {
+   "if": "People first want to see that it works, and then get on with something else",
+   "use": "send-it-to-the-background",
+   "because": "The window shows it, and one press moves it to a list below. Nobody has to choose before the start."
   },
   {
    "if": "It takes ten minutes to hours and ends in a file or a report",
@@ -150,6 +170,22 @@
     "Fix it, back in the queue",
     "3 to 30 minutes",
     "A queue that takes items back"
+   ],
+   "send-it-to-the-background": [
+    "Window first, then bottom strip",
+    "Yes, after one press",
+    "In its row, or a message",
+    "Try again in the row",
+    "1 to 30 minutes",
+    "A job list on the server"
+   ],
+   "one-bar-for-this-one-for-all": [
+    "On the page or a window",
+    "Only if the server does it",
+    "In a row, at once",
+    "Skip it, or try again",
+    "1 minute to an hour",
+    "Sizes known before the start"
    ]
   }
  },
@@ -175,7 +211,8 @@
   "Reading every number out to screen readers. Announce quarters, problems and the end",
   "Go on in the place where Stop was. A double press then stops and starts the job again",
   "A start button that is back after Stop and begins from zero. It has to say \"Send the other 597\"",
-  "A finished message only. When the job changes records in a list, people cannot tell whether the one they need is done, and wait for all"
+  "A finished message only. When the job changes records in a list, people cannot tell whether the one they need is done, and wait for all",
+  "One bar for files of very different size. It stands still for minutes on the large one, and people stop a job that works"
  ],
  "usedIn": [
   "imports-exports",
@@ -348,6 +385,22 @@
    "howUsed": "The same job as the demo: each invoice in the list changes from Emailing to Emailed or Failed, with the reason on it, and nobody has to stay.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Progress Window",
+   "url": "https://winscp.net/eng/docs/ui_progress",
+   "publisher": "WinSCP",
+   "howUsed": "A bar for the whole transfer and one for the current file, skipping only the current file, and moving a running transfer to the background.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Transfer Queue / Background Operations",
+   "url": "https://winscp.net/eng/docs/transfer_queue",
+   "publisher": "WinSCP",
+   "howUsed": "A running job can be moved to a queue, two run at once and the others wait, and background can be made the default.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -474,15 +527,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "long-jobs/send-it-to-the-background",
+     "as": "alternative"
+    },
+    {
+     "ref": "loading/cover-over-the-table",
+     "as": "alternative"
+    },
+    {
      "ref": "long-jobs/state-on-each-row",
-     "as": "alternative"
-    },
-    {
-     "ref": "long-jobs/try-a-few-first",
-     "as": "alternative"
-    },
-    {
-     "ref": "long-jobs/fix-while-it-runs",
      "as": "alternative"
     }
    ],
@@ -756,15 +809,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "long-jobs/send-it-to-the-background",
+     "as": "alternative"
+    },
+    {
      "ref": "result-messages/busy-dialog",
      "as": "alternative"
     },
     {
      "ref": "automation-runs/run-log",
-     "as": "alternative"
-    },
-    {
-     "ref": "digital-downloads/downloads-pop-up",
      "as": "alternative"
     }
    ],
@@ -919,6 +972,130 @@
    "previewPhone": "web/feedback/long-jobs/previews/ready-later-phone.jpg"
   },
   {
+   "origin": "sourced",
+   "id": "send-it-to-the-background",
+   "name": "Run in background",
+   "usefulness": 56,
+   "idea": "A progress window with a “Run in background” button. Press it and the job moves to a list below.",
+   "bestFor": "Jobs people start and first want to watch, then leave: sending, importing, exporting, copying. Also desktop-style apps that already show a progress window.",
+   "avoidWhen": "Nobody ever watches the job. Then start it behind the page at once and show it in a tray.",
+   "tradeoffs": {
+    "gains": [
+     "The person chooses: watch it, or work on",
+     "It is clear where the job went, because the window shrinks into its row",
+     "Nothing in the top bar until there is something to show"
+    ],
+    "costs": [
+     "The window is in the way until it is sent away",
+     "One more press for people who never watch",
+     "The list takes room at the bottom of every page"
+    ]
+   },
+   "seenIn": [
+    "WinSCP (Proceed in Background, background queue)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Progress window, 480 px, over the page: name of the job, thick bar, “340 of 1,250 sent”, time left",
+     "Below: one sentence that says it goes on behind the page, and the tick box “Start in the background next time”",
+     "Foot: Stop at the left, Run in background as the filled button at the right",
+     "Background jobs: a strip across the bottom of every page with a heading, a count (“2 running, 1 waiting”) and an arrow to fold it",
+     "A row for each job: icon, name, thin bar, “576 of 1,250 sent, about 3 minutes left”, Show, Stop",
+     "The start button on the page of the job reads “Show progress” while it runs"
+    ],
+    "flow": [
+     "Press Send December invoices. The progress window opens in front",
+     "Watch it, or press Run in background: the window shrinks into its row at the bottom and the page is free",
+     "Go to any other page. The strip stays",
+     "Press Show in a row and the window is back with the same numbers",
+     "The job ends in front: the window says so, with Close and See them. It ends behind: a message with one button, and the row says finished",
+     "With the tick box on, the next job goes straight to the strip"
+    ],
+    "behaviour": [
+     "Escape and a press outside the window mean Run in background. They never stop the job",
+     "The job is the same one before and after. Nothing starts again when the window comes or goes",
+     "Two jobs run at a time. Others wait in the order they were started and begin by themselves",
+     "Only one window is in front at a time",
+     "Stop keeps what is done: “576 sent, 674 not”. Go on sends the rest and never starts from zero",
+     "Finished, stopped and failed rows stay until somebody opens or clears them",
+     "The strip is not there when nothing is in it. It keeps folded or open as the person left it",
+     "If a job cannot leave the window, because the next step needs its result, leave the button out and say why",
+     "A new window ignores a second press for half a second, so a double press on Run in background does not hit a row button"
+    ],
+    "states": [
+     "In front, running",
+     "In the background, one job",
+     "Several: two running, one waiting",
+     "Finished in the background: green check, See them or Download, Clear",
+     "Failed: red mark, where it stopped and why, Try again",
+     "Stopped: what is done and what is not, Go on",
+     "Before the start: no strip"
+    ],
+    "keyboard": [
+     "Enter in the window: Run in background, which has the focus",
+     "Escape: the same",
+     "Afterwards the focus is on Show in the row of that job, or on the heading of the strip when it is folded",
+     "Tab goes through the buttons of each row"
+    ],
+    "phone": "The window is a dialog with two large buttons. The strip starts folded to one line, “Background jobs, 1 running”, and opens over up to 40% of the screen with the rows stacked.",
+    "a11y": [
+     "The window is a modal dialog named after the job",
+     "Announce “goes on in the background” when it leaves, and the end of a job once. Not the numbers",
+     "Buttons in rows are named with their job: “Show: Sending December invoices”",
+     "With reduced motion the window closes without shrinking"
+    ],
+    "copy": [
+     "Button: “Run in background”. Not “Hide” or “Minimise”: people fear that it stops",
+     "Say that it goes on: “Keep this open to watch, or carry on working. It goes on in the background until it is done.”",
+     "Waiting: “Starts when another job is done”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "peek-hold-notifications",
+     "how": "Leaving the app does the same: the job goes on and shows in the list of notifications"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The window minimises to the taskbar or dock, and its icon shows the progress"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "process-tree-signal-menu",
+     "how": "Pause the command and send it behind the prompt, then list the jobs and bring one back"
+    }
+   ],
+   "alternatives": [
+    "goes-to-the-tray",
+    "count-in-place",
+    "uploads/background-upload-queue",
+    "toasts/progress-toast"
+   ],
+   "states": [
+    "in-front",
+    "start",
+    "in-the-background",
+    "several",
+    "finished",
+    "failed"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/long-jobs/send-it-to-the-background.html",
+   "preview": "web/feedback/long-jobs/previews/send-it-to-the-background.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/feedback/long-jobs/previews/send-it-to-the-background-phone.jpg"
+  },
+  {
    "id": "stages-with-names",
    "name": "Staged progress steps",
    "usefulness": 54,
@@ -1042,15 +1219,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "loading/cover-over-the-table",
+     "as": "alternative"
+    },
+    {
+     "ref": "bulk-actions/stopped-at-one-step",
+     "as": "alternative"
+    },
+    {
      "ref": "agent-work/tool-call-card",
-     "as": "alternative"
-    },
-    {
-     "ref": "result-messages/busy-dialog",
-     "as": "alternative"
-    },
-    {
-     "ref": "automation-runs/run-detail",
      "as": "alternative"
     }
    ],
@@ -1204,6 +1381,10 @@
     "analytics"
    ],
    "linkedFrom": [
+    {
+     "ref": "loading/cover-over-the-table",
+     "as": "alternative"
+    },
     {
      "ref": "free-tool-pages/batch-converter",
      "as": "alternative"
@@ -1359,6 +1540,127 @@
    "previewPhone": "web/feedback/long-jobs/previews/try-a-few-first-phone.jpg"
   },
   {
+   "origin": "sourced",
+   "id": "one-bar-for-this-one-for-all",
+   "name": "One bar for this file, one for all",
+   "usefulness": 47,
+   "idea": "Two bars: a thick one for all 24 files, a thin one for the file it is on, with Skip this file.",
+   "bestFor": "A handful to some hundred things of very different size: uploads, downloads, copies, backups, imports of several files.",
+   "avoidWhen": "There is one file, or every item takes a moment, such as an email. The small bar then only flickers: use one bar with a count.",
+   "tradeoffs": {
+    "gains": [
+     "A large file does not look stuck: the small bar still moves",
+     "One bad or slow file can be skipped without stopping the rest",
+     "The large bar answers how long it takes"
+    ],
+    "costs": [
+     "Two bars to understand instead of one",
+     "Needs the size of every file before it starts",
+     "Meaningless for many tiny items"
+    ]
+   },
+   "seenIn": [
+    "WinSCP (total transfer and current file, Skip this file)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title “Uploading 24 files”, under it where they go, at the right Pause and Stop all",
+     "All files: thick bar with the time left above its right end and “8 of 24 uploaded” below",
+     "A line, then this file: its name in bold, “284 of 640 MB”, Skip this file at the right, a thin bar below",
+     "Files that were skipped or failed, one row each, with Upload after all or Try again",
+     "Show all files: opens a list with name, size and what happened to each"
+    ],
+    "flow": [
+     "The upload starts. The eye goes to the large bar and the time left",
+     "A long video holds things up: the small bar shows that it moves",
+     "Press Skip this file: the next file starts at once, and the skipped one moves to a row below",
+     "At the end the title says “23 of 24 files uploaded”, and the skipped one can still be uploaded"
+    ],
+    "behaviour": [
+     "The large bar counts size, not files, so it moves evenly. The line below counts files",
+     "A skipped or failed file counts as dealt with, so the large bar never goes back",
+     "The small bar starts at zero for each file, without sliding back",
+     "Time left is one number, for all files, rounded: “About 4 minutes left”",
+     "A failed file never stops the others",
+     "Upload after all and Try again put the file at the end of the line",
+     "After Skip the button takes no press for half a second. A double press would skip the next file too",
+     "Stop all keeps the finished files, throws away the half one, and offers “Upload the other 16”",
+     "With one file show one bar. When the total size is not known, count files in the large bar",
+     "In steps instead of files it works the same: step 3 of 5 above, 512 of 1,250 below"
+    ],
+    "states": [
+     "Uploading",
+     "Skipped: a row with Upload after all",
+     "One failed: reason and Try again, the others go on",
+     "Paused: both bars stand still, Go on",
+     "Stopped: what is there, what is not",
+     "Done, all or all but some",
+     "Size of this file not known: the small bar runs without an end"
+    ],
+    "keyboard": [
+     "Tab: Pause, Stop all, Skip this file, the rows below, Show all files",
+     "Enter on Skip keeps the focus on Skip for the next file",
+     "After Stop all the focus goes to the title"
+    ],
+    "phone": "The same order in one column, Pause and Stop all under the title. The list of files leaves out the sizes. Long file names wrap.",
+    "a11y": [
+     "Two progress bars with the names “All files” and “This file”",
+     "Announce each quarter of the large bar, a failed file and the end. Never each new file",
+     "Skipping says which file was skipped and which one runs now"
+    ],
+    "copy": [
+     "Name the thing: “All files”, not “Total progress”",
+     "“Skip this file”, so nobody fears that it stops everything. The other button is “Stop all”",
+     "Failed: “Could not be read. Is it open in another program?”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One notification with the large bar and “9 of 24”. The file name is the second line"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The copy window of the system, with the large bar repeated on the app icon"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "Two lines that are rewritten in place: the file, and the total with the time left"
+    }
+   ],
+   "alternatives": [
+    "count-in-place",
+    "stages-with-names",
+    "fix-while-it-runs",
+    "uploads/background-upload-queue",
+    "uploads/dropzone-with-file-list"
+   ],
+   "states": [
+    "uploading",
+    "skipped",
+    "one-failed",
+    "paused",
+    "stopped",
+    "done"
+   ],
+   "height": 740,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/feedback/long-jobs/one-bar-for-this-one-for-all.html",
+   "preview": "web/feedback/long-jobs/previews/one-bar-for-this-one-for-all.jpg",
+   "previewSize": [
+    736,
+    749
+   ],
+   "previewPhone": "web/feedback/long-jobs/previews/one-bar-for-this-one-for-all-phone.jpg"
+  },
+  {
    "id": "fix-while-it-runs",
    "name": "Fix problems while it runs",
    "usefulness": 43,
@@ -1473,6 +1775,10 @@
    "linkedFrom": [
     {
      "ref": "long-jobs/state-on-each-row",
+     "as": "alternative"
+    },
+    {
+     "ref": "long-jobs/one-bar-for-this-one-for-all",
      "as": "alternative"
     }
    ],

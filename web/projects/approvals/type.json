@@ -3,7 +3,7 @@
   "name": "Approvals",
   "section": "projects",
   "job": "Let someone say yes, no or ask a question, and know what happens next.",
-  "summary": "Request page, waiting banner, inbox, changes since last time, pinned comments, limits, conditions, defaults, plans.",
+  "summary": "Request page, several people in order or side by side, inbox, changes, comments, limits, conditions, defaults, plans.",
   "usefulness": 62,
   "aka": [
     "approval workflow",
@@ -26,7 +26,18 @@
     "awaiting approval",
     "pending approval",
     "remind approver",
-    "withdraw request"
+    "withdraw request",
+    "sequential approval",
+    "serial approval",
+    "multi-step approval",
+    "approval order",
+    "approval sequence",
+    "parallel approval",
+    "approve in any order",
+    "all must approve",
+    "any one can approve",
+    "approval quorum",
+    "approval step"
   ],
   "tags": [
     "approve",
@@ -60,6 +71,16 @@
       "if": "The same person gets several requests a day",
       "use": "approvals-inbox",
       "because": "The next request opens by itself, and nothing gets lost in email."
+    },
+    {
+      "if": "Several people must say yes, and a later one needs the answer of an earlier one",
+      "use": "in-a-set-order",
+      "because": "Whose turn it is is always clear, and nobody is asked about something that was already rejected."
+    },
+    {
+      "if": "Several people must say yes, and each looks at a different part",
+      "use": "any-order-together",
+      "because": "All are asked at once, so it takes as long as the slowest one, and all objections come together."
     },
     {
       "if": "The same request comes back every month",
@@ -173,6 +194,22 @@
         "Nobody reminds, so it waits",
         "Very good, on top",
         "Low"
+      ],
+      "in-a-set-order": [
+        "Budget, then director, then finance",
+        "One person at a time",
+        "A minute, but waits add up",
+        "One absent person stops everything",
+        "Very good, steps stacked",
+        "Medium: turns, messages, deputies"
+      ],
+      "any-order-together": [
+        "Budget, safety, legal, finance",
+        "Several, whenever it suits them",
+        "A minute each, no queue",
+        "Each one relies on the others",
+        "Good, your row first",
+        "Medium: rule, count, partial re-ask"
       ]
     }
   },
@@ -181,10 +218,10 @@
     "Faces of the people who are asked, or only their names",
     "Ready-made reasons for a no, or only a text field",
     "Approve, Accept or Sign off: use the word the trade uses",
-    "All of several people, any one of them, or a set number",
     "A note with a yes, always optional",
     "Where the request arrives: email, chat, bell. The link opens the same page",
-    "A signature or password after the yes, where law asks for it"
+    "A signature or password after the yes, where law asks for it",
+    "With several people: show the others’ answers at once, or only after your own"
   ],
   "pitfalls": [
     "No proof on the page: the approver has to open three other places, or says yes without looking.",
@@ -416,6 +453,14 @@
       "publisher": "Ramp",
       "howUsed": "New or changed bank details and unusual amounts are flagged on the bill, with advice to confirm by a phone number that was verified before. Basis for the tick box with the old number.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Approval Sequence",
+      "url": "https://help.hcl-software.com/unica/MarketingOperations/en/12.0.0/MktOps/Approvals/Notes_on_responding_to_approval.html",
+      "publisher": "HCL Software",
+      "howUsed": "Approvers have sequence numbers: later numbers wait and get a warning when they answer too early, equal numbers answer in any order, and the next number starts when all of them are done.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -708,6 +753,132 @@
       ]
     },
     {
+      "origin": "sourced",
+      "id": "in-a-set-order",
+      "name": "Approvals one after another",
+      "usefulness": 58,
+      "idea": "Numbered steps, one person each. The next one can answer only when the one before has said yes.",
+      "bestFor": "Requests where a later yes depends on an earlier one: budget first, then the director, then finance. Also where the most expensive time should come last.",
+      "avoidWhen": "The answers do not depend on each other. Then ask everybody at once: it takes as long as the slowest person, not all of them added up.",
+      "tradeoffs": {
+        "gains": [
+          "Everybody sees whose turn it is",
+          "Later people are not bothered with what is rejected early",
+          "Each one can rely on the answers before"
+        ],
+        "costs": [
+          "Slow: the waits add up",
+          "One person on holiday stops everything behind",
+          "The last one tends to nod it through"
+        ]
+      },
+      "seenIn": [
+        "Unica Plan (approvers with sequence numbers)"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with its state, who asks and since when",
+          "Heading that says where it is: “Step 2 of 3: your turn”",
+          "The steps down the page: a circle with number, check or cross, joined by a line that fills up. Name, why this person is asked, at the right what happened and when",
+          "The step whose turn it is has a box. If it is yours, the box holds Approve with the amount, Ask and Reject, and says who gets it next",
+          "The last step is what happens in the end: the order goes to Corliss",
+          "At the right, or on top on a phone: the request with amount, reason, date and budget"
+        ],
+        "flow": [
+          "The first person gets a message. The others get none yet",
+          "A yes moves the box to the next step, and that person gets the message",
+          "Ask sends a question to the person who asked. The turn stays with you",
+          "Reject needs a reason and stops the chain. Later people are never asked",
+          "After the last yes the order goes out, and the person who asked is told",
+          "Before sending: put the people in order with the arrows, add or remove one, then “Send to Dana Brooks”"
+        ],
+        "behaviour": [
+          "Only the person whose turn it is has buttons",
+          "Somebody who opens it too early, from a link or a list, sees “You cannot answer yet”, who comes before, and that a message will follow",
+          "A yes can be taken back until the next person has answered",
+          "After a rejection and a change it starts again at step 1, because everybody has to see the new version",
+          "Anybody in the chain and the person who asked can remind the one who has it, once a day",
+          "A deputy with dates takes over the step of somebody who is away. The step shows both names",
+          "The order can be changed for steps that have not begun. Finished ones are locked",
+          "One step can hold several people who answer in any order. See Approvals side by side",
+          "Double presses: the new buttons take no press for half a second"
+        ],
+        "states": [
+          "Your turn",
+          "Too early: the warning instead of the buttons",
+          "Passed on: your yes, with Take my yes back, and the next person has it",
+          "Approved: all steps checked, when the order goes out",
+          "Rejected: reason, later steps “Was not asked”, where it starts again",
+          "Setting the order, before it is sent",
+          "Question asked: still your turn, the question stands above the buttons"
+        ],
+        "keyboard": [
+          "Tab: Approve, Ask, Reject. No single letters, because one press spends money",
+          "After an answer the focus goes to the heading, which says the new step",
+          "Setting the order: the arrows are buttons, and the focus moves along with the person"
+        ],
+        "phone": "Amount and what it is on top, then the steps. Approve at full width in your step, Ask and Reject below it side by side.",
+        "a11y": [
+          "The steps are an ordered list, the current one is marked as the current step",
+          "State in words at each step, not only a check or a colour",
+          "Moving somebody announces “Dana Brooks is now number 2 of 3”",
+          "The warning is text on the page, not a message that goes away"
+        ],
+        "copy": [
+          "“Step 2 of 3: your turn”",
+          "“After your yes it goes to Tom Eriksen.”",
+          "Too early: “You cannot answer yet. Dana Brooks comes before you.” Never only “No permission”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification only when it is your turn. It opens the same page at your step"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "One mail to one person at a time, with the answers so far. Its link shows the warning when it is too early"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "edge-hugging-list-action",
+          "how": "Amount, who said yes before you, approve at the end"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "The form with signature lines from top to bottom, passed from desk to desk"
+        }
+      ],
+      "alternatives": [
+        "any-order-together",
+        "status-trackers/who-has-it-now",
+        "limits-decide-who",
+        "waiting-for-approval-banner",
+        "yes-no-or-ask"
+      ],
+      "states": [
+        "your-turn",
+        "too-early",
+        "passed-on",
+        "approved",
+        "rejected",
+        "set-the-order"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "accounting",
+        "projects",
+        "hr",
+        "commerce",
+        "content",
+        "property"
+      ]
+    },
+    {
       "id": "waiting-for-approval-banner",
       "name": "Waiting for approval banner",
       "usefulness": 56,
@@ -831,6 +1002,131 @@
         "hr",
         "projects",
         "content"
+      ]
+    },
+    {
+      "origin": "sourced",
+      "id": "any-order-together",
+      "name": "Approvals side by side",
+      "usefulness": 55,
+      "idea": "Everybody is asked at once and answers in any order. It goes on when enough of them said yes.",
+      "bestFor": "Checks that do not depend on each other: budget, safety, legal and finance each look at their own part.",
+      "avoidWhen": "One answer decides whether the others are needed at all, or a later person must see what an earlier one said.",
+      "tradeoffs": {
+        "gains": [
+          "As fast as the slowest person, not all of them added up",
+          "All objections arrive together, so it is changed once",
+          "Everybody has one clear question to answer"
+        ],
+        "costs": [
+          "People look at things that somebody else then rejects",
+          "With many names each one relies on the others",
+          "You need a rule for how many are enough"
+        ]
+      },
+      "seenIn": [
+        "Unica Plan (same sequence number, any order)"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with its state, who asks, the amount at the right",
+          "“2 of 4 have answered” with one bar piece for each person, and a sentence with the rule",
+          "One column for each person: face, name, their part (“Budget”), the one question they answer, their answer at the bottom",
+          "Your column has a frame with Approve and Say no",
+          "Columns without an answer have a clock and Remind"
+        ],
+        "flow": [
+          "Everybody gets the message at the same moment",
+          "Press Approve in your column. The count goes up",
+          "Say no asks for a reason, which all of them can read",
+          "When the rule is met the order goes out, and those who have not answered are told that it is not needed any more",
+          "Before sending: tick the people, choose the rule (all, all but one, any one), press Ask four people"
+        ],
+        "behaviour": [
+          "Nobody waits for anybody. Your buttons are there from the first moment",
+          "A no does not end it. The others can still answer, and the person who asked then gets everything at once",
+          "If the no already decides it, the sentence says so: “Aiko Lindgren said no, so it will go back to Marcus”",
+          "An answer can be changed until the rule is met or all have answered",
+          "After a change only the people whose part it touches are asked again. The others keep their yes, and their column says that it still counts",
+          "The bar puts answered pieces first, so it fills from the left whoever answers",
+          "Remind goes to one person, once a day",
+          "With more than about six people use rows instead of columns, yours first",
+          "It can be one step in a chain: these four together, then the director"
+        ],
+        "states": [
+          "Your answer is missing",
+          "Waiting for others: your answer, with Change my answer",
+          "One said no, others can still answer",
+          "Approved",
+          "Not approved: how many yes and no, back to the person who asked",
+          "Changed afterwards: who is asked again, whose yes still counts",
+          "Choosing people and rule",
+          "Nobody chosen: the send button is off, with the reason"
+        ],
+        "keyboard": [
+          "Tab goes to Approve and Say no in your column, then to Remind in the others",
+          "After an answer the focus goes to the count",
+          "Cancel gives the focus back to Say no"
+        ],
+        "phone": "The columns become rows under each other. Yours is the first, with large buttons.",
+        "a11y": [
+          "The columns are a list named “Who is asked”",
+          "The count is a heading in words. The bar is hidden from screen readers",
+          "Yes and no are words with a mark, not only colours",
+          "Your answer and the new count are announced together"
+        ],
+        "copy": [
+          "“Answer in any order. The order goes out when all four have said yes.”",
+          "Give each person a question: “Can we pay it in January?”",
+          "Afterwards: “Not needed any more”, so nobody wonders"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A notification to everybody at once. It opens the page with your row on top"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The same mail to all, each with their own question and button. The count is on the page, because a mail does not change"
+        },
+        {
+          "formFactor": "chat",
+          "ref": "",
+          "how": "One message in the channel with a line for each person that changes in place"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "In a meeting: the columns on the wall, filled in while people speak"
+        }
+      ],
+      "alternatives": [
+        "in-a-set-order",
+        "review-with-pinned-comments",
+        "polls",
+        "status-trackers/who-has-it-now",
+        "yes-no-or-ask"
+      ],
+      "states": [
+        "your-answer",
+        "waiting-for-others",
+        "one-said-no",
+        "approved",
+        "changed-afterwards",
+        "choose-people-and-rule"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "projects",
+        "accounting",
+        "content",
+        "hr",
+        "commerce",
+        "property"
       ]
     },
     {

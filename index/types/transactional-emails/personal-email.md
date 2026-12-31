@@ -3,7 +3,7 @@
 
 A few sentences from a named person, with no logo or button. A reply reaches them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md
 Rebuild it with the product's own components. 
 
 - Best for: A welcome, a quote, an apology, a question to somebody who stopped using the product.
@@ -83,6 +83,7 @@ Nothing changes. Lines wrap by themselves, because none was broken by hand.
 - [Comment email you can reply to](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/comment-email-with-reply.md): Shows the whole comment. Reply from your inbox, and the answer appears in the product.
 - [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 - [Book a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/calls-to-action/talk-to-someone.md) in Calls to action, newsletter and contact: The next free times with a named person as buttons: press one, leave a number, done.
+- Alternative to [Your words in the shop's email](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails/your-words-in-the-template.md): Staff type a few lines on the order, and they go out inside the shop's usual email.
 - Alternative to [Letter-style newsletter](https://mj1618.github.io/handfeel-ux-atlas/index/types/marketing-emails/letter-newsletter.md) in Newsletters and promotion emails: Plain text from one person, without logo or pictures. One link, and you can reply.
 
 ## Tested by agents, not by people

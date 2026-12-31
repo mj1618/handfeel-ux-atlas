@@ -3,7 +3,7 @@
 
 A big change as small steps in order; approve each, and merge the first ones early.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that split large work into small commits that build on each other.
@@ -76,3 +76,4 @@ The steps become a row of four marks on top, the name stands only as the heading
 - [One file at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/one-file-at-a-time.md): One file fills the window; one button marks it read and opens the next.
 - [Guided review in reading order](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/guided-tour.md): Short stops that explain the change, most important lines first, whatever file they are in.
 - [Changes since last approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+- Alternative to [Only what changed since my review](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-reviews/since-my-last-review.md): After an update you read only the lines that differ from the version you already read.
